@@ -70,3 +70,7 @@ Subida 45 studs/s² até 26 studs/s; queda até 60 studs/s; entrada da força em
 4. Revisão e merge do PR.
 
 **Estado:** IN_PROGRESS, implementado e testado no Studio, aguardando playtest e revisão.
+
+
+## Revisão de evidência posterior (ChatGPT, 2026-12-25)
+Vídeo v01 revisado: [análise completa](../GT-001-VIDEO-REVIEW.md). Núcleo visual aprovado; teste manual inicial do criador positivo; o vídeo é de um cliente conduzido por script segundo log. Não substitui G01–G15 nem comprova R, dois clientes, celular físico ou internet. Resultados originais preservados; gate ainda depende das pendências acima. Próxima ação: preflight GT-002 com os testes restantes e revisão/integração autorizada do PR #2.

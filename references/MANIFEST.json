@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "concept_reference_baseline",
   "project": "GRAVITYTOWN",
   "origin": "Pranchas originais geradas para este projeto por IA; aprovadas como direção de referência inicial para revisão dos criadores, não assets 3D nem especificações funcionais. Não copiar obras existentes.",
@@ -135,6 +135,129 @@
       ],
       "sha": "d30f37f45945da8301de40b31b5cfc0ab4a0c500",
       "read_before_asset_creation": true
+    }
+  ],
+  "vhs_reference_catalog": "references/VHS_UPTOWN_CANON.md",
+  "vhs_stills": [
+    {
+      "id": "VHS-01A",
+      "path": "references/vhs-stills/VHS-01A-table-anchor-ring.png",
+      "tape": 1,
+      "timecode_seconds": 0,
+      "subject": "Corrente, mosquetão e anel de mesa",
+      "usage": "GT-002: ferragem de âncora, anel, corrente curta/clip; GT-006: objetos cotidianos protegidos.",
+      "sha": "ea72d1fe7a8f056a476a921e56c3d4a70ef3fb7f",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-01B",
+      "path": "references/vhs-stills/VHS-01B-market-safety-street.png",
+      "tape": 1,
+      "timecode_seconds": 6.266,
+      "subject": "Rua de mercado, redes, relógios, corrimãos e toldos",
+      "usage": "GT-003/006: composição da rua, anéis/corrimãos contínuos, rede vazada, relógios, toldos, comércio. Não fazer mapa inteiro no GT-002.",
+      "sha": "785daf8467c323c521c84d14e5e30e483ca1db7b",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-01C",
+      "path": "references/vhs-stills/VHS-01C-rail-hold-in-up.png",
+      "tape": 1,
+      "timecode_seconds": 31.266,
+      "subject": "Avatar suspenso segurando corrimão durante UP",
+      "usage": "GT-002: pose, cabo/ligação e feedback de ancoragem, preservar hitbox e câmera estável; não simular ragdoll do filme.",
+      "sha": "32dfdc768c38a885bf0f6e56a6b3fc3b0b5b4c5f",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-02A",
+      "path": "references/vhs-stills/VHS-02A-roof-7-dispatch.png",
+      "tape": 2,
+      "timecode_seconds": 0,
+      "subject": "Caixa ROOF 7 UPPER DISTRICT na esteira",
+      "usage": "GT-002: caixa Roof 7, etiqueta grande, esteira/bancada curta, madeira, latão e pintura verde. É referência primária da primeira encomenda.",
+      "sha": "2067b3f03ddc83490a43ff49ce012ade6774423a",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-02B",
+      "path": "references/vhs-stills/VHS-02B-cargo-caught-by-net.png",
+      "tape": 2,
+      "timecode_seconds": 28.6,
+      "subject": "Caixa junto à rede e ferramenta de recuperação",
+      "usage": "GT-007/009: recuperar mercadoria retida pela rede usando equipamento validado; GT-002 apenas dummy já existente se possível, sem missão/payout novo.",
+      "sha": "04a2d7ee2d83f2d553482eebd60443dbffde7b7f",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-02C",
+      "path": "references/vhs-stills/VHS-02C-cargo-locked.png",
+      "tape": 2,
+      "timecode_seconds": 42.86,
+      "subject": "Caixa travada no suporte e sinal LOCKED",
+      "usage": "GT-002: suporte/clip com estados legíveis OPEN/LOCKED, sinal visual e caixa anexa. Pickup validado = trava segura, sem exigir novo passo obrigatório.",
+      "sha": "02547eb0ad8f06d4a175c7dd33679ea1053db6fe",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-03A",
+      "path": "references/vhs-stills/VHS-03A-return-countdown-worker.png",
+      "tape": 3,
+      "timecode_seconds": 13.333,
+      "subject": "Placa física de retorno e trabalhador com uniforme e capacete",
+      "usage": "GT-002: placa diegética de fase/retorno ligada ao relógio server atual; GT-003/006 uniforme de trabalhador original, figuras de escala.",
+      "sha": "2c2d97708df266b886b309cd944919f41e6d453e",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-03B",
+      "path": "references/vhs-stills/VHS-03B-roof-7-delivery-counter.png",
+      "tape": 3,
+      "timecode_seconds": 40,
+      "subject": "Cliente de Roof 7, balcão e placa CLIP IN",
+      "usage": "GT-002: balcão de Roof 7 — Upper Dock, etiqueta de destino, plaquinha CLIP IN e materiais; GT-003/006 comerciantes e mercado.",
+      "sha": "21f59818e9789ed440ba39064229228b3de67238",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-03C",
+      "path": "references/vhs-stills/VHS-03C-city-skyline.png",
+      "tape": 3,
+      "timecode_seconds": 53.333,
+      "subject": "Vista elevada da cidade vertical, telhas, tijolos, colinas e luz dourada",
+      "usage": "GT-003/006/008: atração vertical, skyline, atmosfera, vistas de longo alcance com geometria barata no fundo. Não gerar cidade completa no GT-002.",
+      "sha": "7b965ddcf855fee0ef0f95337bff0eda1891503a",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-04A",
+      "path": "references/vhs-stills/VHS-04A-market-cafe.png",
+      "tape": 4,
+      "timecode_seconds": 0,
+      "subject": "Café, fachada, letreiros, toldos, morador e roupa de tecido",
+      "usage": "GT-003/006: mercado/café, roupas, tecido e luz, objetos domésticos protegidos, variedade de civis.",
+      "sha": "355e7b370da3af404eed7913e3cc4664182f4724",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-04B",
+      "path": "references/vhs-stills/VHS-04B-vertical-clock-lifts.png",
+      "tape": 4,
+      "timecode_seconds": 41.666,
+      "subject": "Torre de rotas e lifts, relógio, placas, sinalização e guinchos",
+      "usage": "GT-003/006: grande landmark relógio e sinalização; GT-008/009: elevadores, cabos, guinchos, infraestrutura de entrega. Nenhum veículo no GT-002.",
+      "sha": "2b0912c8161b16aa04ee36a8573d162de769645f",
+      "read_before_related_asset_creation": true
+    },
+    {
+      "id": "VHS-04C",
+      "path": "references/vhs-stills/VHS-04C-visitor-anchor-hook.png",
+      "tape": 4,
+      "timecode_seconds": 66.666,
+      "subject": "Gancho de visitante, suporte e mão do avatar",
+      "usage": "GT-002: gancho inicial gratuito visual sobre mecânica existente; GT-003/012: empréstimo de visitante e orientação narrativa.",
+      "sha": "e418411cf3b979f590f5865b3f87e476c598ddf5",
+      "read_before_related_asset_creation": true
     }
   ]
 }

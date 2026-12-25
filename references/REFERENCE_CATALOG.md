@@ -2,6 +2,9 @@
 
 Abra a imagem em tamanho completo antes de gerar. A = superior esquerda; B = superior direita; C = inferior esquerda; D = inferior direita. Todas as pranchas são imagens originais para GRAVITYTOWN, geradas com IA para guiar arte, não imagens copiadas de jogos existentes. **Estado: direção visual inicial, não asset final validado.**
 
+## Referência primária adicional: fitas UPtown
+[Catálogo VHS](VHS_UPTOWN_CANON.md) — 12 stills autênticos das quatro fitas, com timestamps e mapeamento asset/gameplay. Combine com as pranchas abaixo, preservando a assinatura visual das fitas.
+
 ## REF-001-uptown-city — UPtown — cidade, ruas, telhados e central
 Tarefas previstas: GT-003, GT-006, GT-008.
 

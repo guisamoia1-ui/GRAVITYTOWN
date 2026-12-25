@@ -12,6 +12,9 @@
 
 Leia GDD, WORLD_BIBLE, systems/FACTIONS_PROGRESSION, DELIVERY, GRAVITY, MULTIPLAYER_COMBAT, world/DISTRICTS, ART_DIRECTION e references/PRODUCTION_BRIEFS, VISUAL_QUALITY_GATE. Se não vê a imagem, pedir anexo. Não copiar franquias.
 
+## Canon visual das quatro fitas
+Além das pranchas, abra [catálogo VHS](../references/VHS_UPTOWN_CANON.md): VHS-01B (rua de mercado/rede), VHS-03C (skyline), VHS-04A/B (café, relógio e torre), VHS-03B (comércio e Roof 7). UPtown deve parecer civilização adaptada à gravidade, não cidade normal com forças invertidas. Construa um trecho compacto com módulos, rail, anel, rede, placa útil e landmark visível; Downtown língua própria de sucata e segurança, não recolor. Não introduzir máquinas funcionais novas ou expandir mapa além do gate.
+
 ## Entrega da task
 - Escolha inicial de facção clara, confirmação e spawn seguros; jogador mantém avatar; server valida opção no estado correto. Dois hubs compactos com funções equivalentes, central de entregas, rota segura, checkpoint e destino alto/baixo; fronteira compartilhada neutra. Não gerar todos os distritos do lore.
 - Old Uptown: verde/creme, tijolos/latão, relógio, mercado e estruturas; Scrapmarket: ferro, rocha, iluminação âmbar, tecidos e módulos recuperados. Use kit modular planejado, avatares blocados, luz e material de RPG realista. Distinção pela arquitetura e cultura, não só cor.

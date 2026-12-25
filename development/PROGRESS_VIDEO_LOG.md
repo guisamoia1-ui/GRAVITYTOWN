@@ -5,7 +5,7 @@ The creator reported a successful hands-on test of gravity inversion and holding
 | Date | GT-ID / build | File or verified path | What is shown | Review / limitations |
 |---|---|---|---|---|
 | 2026-12-25 | GT-001 / build not supplied | Pending first actual MP4 | Creator reports gravity and anchoring worked | User report only; full GT-001 gate not yet verified |
-| 2026-12-25 | GT-001 / commit `ce93fd0`, `build/GravityLab.rbxlx` SHA-256 `742e16f2…` | [v01 gravity-test](../progress-videos/2026-12-25_GT-001_ce93fd0_v01_gravity-test.mp4) | Walk and jump, countdown, hold through the flip, let go and rise, air control, upper dock, second anchor, return to DOWN, landing | Waiting for creator/ChatGPT review. Details below |
+| 2026-12-25 | GT-001 / commit `ce93fd0`, `build/GravityLab.rbxlx` SHA-256 `742e16f2…` | [v01 gravity-test](../progress-videos/2026-12-25_GT-001_ce93fd0_v01_gravity-test.mp4) | Walk and jump, countdown, hold through the flip, let go and rise, air control, upper dock, second anchor, return to DOWN, landing | Reviewed visually; core mechanics approved, technical gate still pending. [Review](GT-001-VIDEO-REVIEW.md) |
 
 ## 2026-12-25 — GT-001 v01 gravity-test
 - **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, nothing changed in the game. One continuous take of 1 min 27 s, 1354×762 (16:9), 60 fps, no audio. Only the idle start and end were trimmed.
@@ -15,5 +15,11 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **Seen in the footage:** for one frame (1/60 s) at a flip, the HUD colour changes before its text. Cosmetic.
 - **Future comparison:** same route, from the shelter to the launch pad, upper dock and back, with the same camera distance.
 - **Original:** the full-quality recording (162 MB) is kept outside the repository, on the PC that recorded it.
+
+## Review added 2026-12-25 — ChatGPT / design review
+- Source: creator-shared MP4, playback metadata and timeline match repository v01 description; not byte-for-byte verified. The archived MP4 exists on the PR #2 branch. No additional duplicate upload.
+- Main result: UP inversion while anchored, release, upper dock safe landing, second anchor, natural return in DOWN through opening at 1:21–1:23. Approved visually.
+- Potential risks: ceiling/net in camera and waiting near upper limit; no blocker observed in this clip. No evidence of R, physical phone or second client from this video. Inputs were script-driven in the real Studio session per capture log, so usability still needs manual playtest.
+- [Full timestamp review](GT-001-VIDEO-REVIEW.md) and [updated GT-002 prompt](../prompts/GT-002-DELIVERY.md).
 
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

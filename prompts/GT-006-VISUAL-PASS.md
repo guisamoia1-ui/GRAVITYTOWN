@@ -11,6 +11,9 @@
 - Máquinas futuras: [REF-006](../references/boards/REF-006-transport-machines.png) A–D é referência para expansão, não requisito inicial. Pulse/tether/shield REF-009 A–C ficam bloqueados até tarefas autorizadas.
 
 Leia referências visualmente; aplicar template ART_ASSET_CREATION_TEMPLATE por pacote, PRODUCTION_BRIEFS e VISUAL_QUALITY_GATE. Se não conseguir ver PNG, pedir anexo. Preservar avatar Roblox, proporções, estética retrô industrial dos filmes, visual RPG premium realista nos materiais e luz. 
+## Canon visual UPtown (obrigatório)
+Abra os 12 stills de [VHS_UPTOWN_CANON.md](../references/VHS_UPTOWN_CANON.md) além das pranchas. Compare a rua/landmark do slice aos frames VHS-01B/VHS-04B, caixa e despacho a VHS-02A/C e balcão VHS-03B, atmosfera a VHS-03C/VHS-04A. Produza módulos próprios com materiais/luz plausíveis, infraestrutura adaptada, layout facilmente atravessável e boa leitura da câmera; sem VHS overlay permanente. Use fonte original das fitas somente se disponível/autorizada e otimizada para jogo. Na revisão, screenshots in-game com mesma escala de avatar e ângulo comparável, justificar diferenças e testar dispositivo. Não prometer fidelidade pixel a pixel a render offline.
+
 ## Objetivo
 Converter o slice funcional em ambiente de produção coerente: modular kit, materiais, NPCs, props, iluminação, feedback visual/sonoro original, otimização e legibilidade. A primeira versão artística já deve ter intenção, acabamento e detalhes adequados a este universo, sem entrega de "caixa cinza final". Greybox funcional é preservado em branch/versão para regressão.
 
