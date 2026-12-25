@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.2-progress-archive — 2026-12-25
+- Criador relatou teste positivo de gravidade e ancoragem no GT-001; registro do resultado informado, sem alegar verificação integral.
+- Criado diretório `progress-videos/` e instruções de arquivo/log para capturas reais, revisão e marketing futuro antes/depois.
+- Prompt GT-001-VIDEO-EVIDENCE criado; não altera o protótipo, não começa GT-002. Aguardando primeiro MP4 e build/QA restantes.
+
 ## v0.1.1-visual-reference — 2026-12-25
 - Biblioteca `references/` com 9 pranchas originais PNG e 36 quadrantes (ambientes, mundo vertical, kit de mobilidade, cargas/mochilas, transporte, facções, infraestrutura, utilidade/combate).
 - Catálogo com imagens reais, manifesto por ID/quadrante, briefs de produção e quality gate; estética realistic-stylized RPG compatível Roblox, preservando linguagem das fitas.
