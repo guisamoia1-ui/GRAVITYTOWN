@@ -31,6 +31,11 @@ Nenhum agente deve usar "sem bugs" como garantia. O objetivo é prevenir erros c
 | D05 | Rejoin/desconectar ao entregar | comportamento documentado, nenhuma concessão dupla; persistência gate |
 | D06 | Inventário cheio/saldo insuficiente | erro claro, sem saldo negativo |
 | D07 | Repetir compra/requests inválidos | idempotente, sem crédito arbitrário |
+| D08 | Contrato local durante UP e DOWN | rota acessível em ambas as fases sem espera obrigatória |
+| D09 | Retirar, ancorar/soltar, subir e entregar na Upper Dock | caixa visível/única, pouso local estável, payout correto, não teleporta |
+| D10 | Pegar retorno e descer pela abertura quando DOWN | entrega no térreo e recuperação possível, sem atalho R |
+| D11 | Mesma rota com/sem Gravity Controller Mk II | benefício único, perceptível/medido, caps preservados |
+| D12 | Carregar/ancorar/voar com câmera perto da rede, desktop e mobile | avatar/carga/destino legíveis, sem clipping impeditivo; teste 2 clientes e dispositivo físico |
 | F01 | Escolha e spawn de ambos lados | contratos, ambiente e reputação coerentes |
 | F02 | Avanço sem pagar | jogador acessa rota/equipamento essencial |
 | F03 | Side A/B com mesmo tier | compare rewards/min e tempo; corrigir desbalanceamento significativo |

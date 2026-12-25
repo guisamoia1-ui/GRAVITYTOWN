@@ -1,37 +1,37 @@
 # Estado do projeto
 
-**Baseline documental:** 2026-12-25 — v0.2.0-gravity-lab  
-**Fase:** Fundação de design e biblioteca visual concluídas; GT-001 implementado, testado no Studio e jogado pelo criador, que relatou inversão e ancoragem funcionando. Aguardando análise do vídeo e revisão do PR.  
-**Build Roblox:** `build/GravityLab.rbxlx`, protótipo graybox (commit `ce93fd0`). Não publicado.  
-**Fonte de verdade:** branch main deste repositório.
+**Baseline documental:** 2026-12-25 — v0.2.1-gt001-review (revisão, sem alterar a build)
+**Fase:** GT-001 implementado e testado no Studio segundo QA do Claude; teste manual do criador positivo; vídeo v01 analisado, núcleo gravitacional aprovado visualmente. Gate técnico final pendente.
+**Build Roblox:** `build/GravityLab.rbxlx` (commit declarado `ce93fd0` no PR #2), graybox, não publicado. Revisão baseada no PR #2, não integrada à main.
+**Fonte de verdade:** branch main após integração autorizada; enquanto PR #2 aberto, consultar sua branch e este PR de revisão documental.
 
 | Entregável | Estado | Evidência |
 |---|---|---|
 | Visão UPtown/Downtown e entregas gravitacionais | READY | GDD e WORLD_BIBLE |
 | Especificações e roadmap | READY | docs e backlog |
 | Biblioteca visual de produção v1 | READY | references/README.md / 9 pranchas |
-| GT-001: sandbox de gravidade/ancoragem | IN_PROGRESS (testado no Studio e pelo criador; falta o gate) | [QA](development/qa/GT-001-QA.md), [runbook](development/GT-001-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
-| GT-002: entrega básica e evolução | PROPOSED | prompts/GT-002-DELIVERY.md; depende de gate GT-001 |
+| GT-001: sandbox de gravidade/ancoragem | IN_PROGRESS — aprovado visualmente, gate final pendente | [QA](development/qa/GT-001-QA.md), [runbook](development/GT-001-RUNBOOK.md), [revisão](development/GT-001-VIDEO-REVIEW.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
+| GT-002: entrega básica e evolução | READY para preflight; implementação condicionada ao gate GT-001 | [prompt revisado](prompts/GT-002-DELIVERY.md) |
 | GT-003: facções e distritos | PROPOSED | prompts/GT-003-DUAL-FACTIONS.md; depende de GT-002 |
 | GT-004: integração multiplayer vertical slice | PROPOSED | Depende de GT-003 |
 | Monetização comercial | PROPOSED | Fora do protótipo |
 | Qualidade visual final | PROPOSED | prompts/GT-006-VISUAL-PASS.md, após prova do core loop |
 
 ## Próxima tarefa
-**Fechar o gate do GT-001** ([Issue #1](https://github.com/guisamoia1-ui/GRAVITYTOWN/issues/1)): analisar o [vídeo](development/PROGRESS_VIDEO_LOG.md), testar em um celular físico e revisar o PR. O criador já relatou sucesso na inversão gravitacional e na ancoragem. GT-002 só começa depois da aprovação.
+Fechar o gate de [GT-001, Issue #1](https://github.com/guisamoia1-ui/GRAVITYTOWN/issues/1) e [PR #2](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/2): núcleo aprovado no vídeo, QA 33/33 unitários e 46/46 suíte multi-cliente reportados pelo executor; validar celular físico, gravação de dois clientes/recuperação, revisar/autorizar integração. Não declarar teste não executado. Depois executar GT-002 conforme o prompt revisado (primeira entrega real terrestre, subida com carga, retorno, recompensa/upgrade de sessão). Se celular físico indisponível, registrar NOT RUN e solicitar decisão explícita dos criadores sobre gate; não iniciar expansão que depende da aprovação. Sem ciclo de polimento de graybox.
 
 ## Bloqueios e questões abertas
-- Fluxo confirmado: código versionado em `src/`, place gerado por `tools/build-place.ps1`. Rojo não é usado nem foi validado.
-- Física medida no Studio, com G01–G15 no relatório de QA. Diversão, desempenho em celular e jogo pela internet ainda não: os parâmetros continuam hipóteses de tuning.
-- Nomes de produto e nomes de distritos/equipamentos são working names. GRAVITYTOWN é nome do repositório/projeto; UPtown e Downtown são áreas do universo.
-- Repositório público. Não subir informações privadas ou segredos.
-- Evidências de novas fitas/prints serão avaliadas quando compartilhadas, não presumidas.
+- P1 GT-001-T1: celular físico (toque, alcance, leitura, conforto, FPS); vídeo v01 é de um cliente, inputs conduzidos por script segundo log. Gamepad e internet real NOT RUN. A revisão não reexecutou testes do Studio.
+- P2: toque curto perdido em travamentos (QA); confirmar legibilidade da câmera na rede/tela superior em GT-002, sem remover limites de segurança. O vídeo não mostra R; retorno natural em DOWN demonstrado.
+- Ritmo 60/60 e diversão/ganhos/min ainda hipóteses. Evitar espera passiva: rota local acessível em ambas fases, planejamento e objetivos de retorno. Medir no GT-002.
+- Fluxo confirmado no PR #2: código versionado em src/, place gerado com tools/build-place.ps1; Rojo não validado. Não alterar apenas o gerado.
+- Nomes provisórios, repositório público, proteger dados e segredos. Não publicar experiência ou monetização sem autorização.
 
 ## Próxima atualização
-Registrar commit/PR, build, método de teste, resultados, screenshots/vídeos autorizados (ou links/referências não confidenciais), erros encontrados e próxima tarefa. Cada sessão começa lendo este arquivo.
+Registrar commit/PR, build, método, resultados, evidências autorizadas, erros, tuning e próxima ação. Cada sessão começa lendo este arquivo.
 
 ## Biblioteca visual v1
-[references/README.md](references/README.md): 9 PNG originais, 36 quadrantes e textos de produção. Próximos prompts usam referências exatas; não alterar escopo de GT-001. Aguardar gravação/prints, commit e testes reais do Claude para revisar. Conceitos não são modelos/funcionalidades verificadas.
+[references/README.md](references/README.md): 9 PNG originais, 36 quadrantes. GT-002 utiliza referências 001/004/005/008/009 por quadrante; graybox permanece para testar rotas, poucos props de produção preparados desde conceitos. Não confundir conceito com asset já validado.
 
 ## Arquivo de evolução
-[Política de gravação](development/PROGRESS_VIDEO_ARCHIVE.md), [log](development/PROGRESS_VIDEO_LOG.md) e diretório progress-videos/. Preservar clipes anteriores para revisão e futuros edits de antes/depois. Primeiro MP4: GT-001, 2026-12-25.
+[Política](development/PROGRESS_VIDEO_ARCHIVE.md), [log](development/PROGRESS_VIDEO_LOG.md). Primeiro MP4 está arquivado na branch GT-001 do PR #2. Preserve o original; GT-002 repete abrigo → launch → upper dock → retorno para comparação e envia o vídeo real primeiro ao criador.

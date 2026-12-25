@@ -3,7 +3,7 @@
 | ID | Prioridade | Estado inicial | Tarefa | Depende |
 |---|---|---|---|---|
 | GT-001 | P0 | IN_PROGRESS | Gravity Lab: clock, selective forces, anchor, recovery, HUD/actions, 2 clients | Fundação |
-| GT-002 | P0 | PROPOSED | Delivery Loop: pickup→flight→deliver, cargo, gancho básico, payout idempotente, upgrade | GT-001 gate |
+| GT-002 | P0 | READY (preflight; execução condicionada) | Delivery Loop: local + UP + retorno DOWN, carga/tether, payout idempotente, primeiro upgrade | GT-001 gate |
 | GT-003 | P0 | PROPOSED | Dual Factions: seleção, dois hubs, rotas por lado, reputação e fronteira | GT-002 gate |
 | GT-004 | P0 | PROPOSED | Vertical Slice: onboarding, multiplayer, sistemas integrados, mobile/perf, QA | GT-003 gate |
 | GT-005 | P0 | PROPOSED | Persistência versionada/segura, migrações e transações de progressão | Loop validado |
@@ -29,7 +29,7 @@
 ## Gestão
 Issue e PR referenciam GT-ID. Detalhar critérios a cada fase, não começar item PROPOSED antes da dependência. Bug fix pode ser aberto separadamente com severidade e ligação. Não mover checkboxes sem teste; não criar dezenas de tickets sem contexto. Reavaliar prioridades com feedback do usuário e build real.
 
-Situação em 2026-12-25: 001.A a 001.E demonstradas no Studio, com evidência por critério em [qa/GT-001-QA.md](qa/GT-001-QA.md). Em 001.F falta o gate: playtest dos criadores, incluindo celular físico. GT-002 continua bloqueado até lá.
+Situação em 2026-12-25: 001.A–E reportadas pelo executor no [QA](qa/GT-001-QA.md); revisão visual GT-001 positiva ([análise](GT-001-VIDEO-REVIEW.md)). 001.F ainda aberto: celular físico, evidência de dois clientes e revisão/integração PR #2. GT-002 READY para preflight; implementação só após gate aprovado. Não fechar checkboxes de testes não executados.
 
 Pendências abertas pelo GT-001:
 | ID | Severidade | Pendência |
@@ -37,7 +37,17 @@ Pendências abertas pelo GT-001:
 | GT-001-B1 | P2 | Um toque curto pode se perder quando o servidor ou o cliente trava naquele instante (repro no relatório de QA). |
 | GT-001-T1 | P1 | Playtest em celular físico: conforto, alcance do polegar e FPS. |
 | GT-001-T2 | P2 | Teste com gamepad físico. |
+| GT-001-V1 | P2 | Verificar legibilidade da câmera perto da rede/tela no topo (00:57–01:19); hipótese, não clipping confirmado. |
+| GT-002-UX1 | P2 | Validar ritmo de entrega em ambas as fases para evitar espera passiva, sem alterar o 60/60 antes de medir. |
+
+## Subtarefas GT-002
+- [ ] 002.A Preflight G, gate e integração autorizada da baseline GT-001; branch dedicada.
+- [ ] 002.B Dispatch e terminais, rota local, UP e retorno DOWN; waypoint legível.
+- [ ] 002.C Máquina de estados/posse de uma carga e representação visual, falha/reset/rejoin.
+- [ ] 002.D Payout/reputação de sessão e upgrade de controle, validação e idempotência.
+- [ ] 002.E Arte focada em props (refs 001/004/005/008/009), HUD/controles e câmera; evitar expansão.
+- [ ] 002.F QA D01–D12, G regressão, 2 clientes, mobile, gravação de comparação e relatório/PR.
 
 ## Pranchetas e tarefas de criação (biblioteca v1)
-GT-001 em execução segundo relato do criador; manter escopo e verificar gate (REF-008 D apenas contexto visual). GT-002 e GT-003 têm prompts preparados, bloqueados pelos gates anteriores; GT-006 tem visual pass definido. Ver [biblioteca](../references/README.md), [GT-002](../prompts/GT-002-DELIVERY.md), [GT-003](../prompts/GT-003-DUAL-FACTIONS.md) e [GT-006](../prompts/GT-006-VISUAL-PASS.md). 
+GT-001 aprovado visualmente, gate final pendente. GT-002 tem prompt revisado com preflight e referências; GT-003 permanece bloqueado pelo gate GT-002; GT-006 tem visual pass definido. Ver [biblioteca](../references/README.md), [GT-002](../prompts/GT-002-DELIVERY.md), [GT-003](../prompts/GT-003-DUAL-FACTIONS.md) e [GT-006](../prompts/GT-006-VISUAL-PASS.md). 
 Os demais detalhes/novos prompts devem indicar imagens específicas do MANIFEST. REF-006 (máquinas) é para GT-008/009 e expansão; REF-009 A–C combate e defesa para GT-007/009/010; sem implementar antecipadamente.

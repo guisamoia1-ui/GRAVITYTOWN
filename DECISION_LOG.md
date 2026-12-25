@@ -40,3 +40,9 @@ Pedido dos criadores: buscar realismo de RPG preservando identidade estética Ro
 | D-025 | EXPERIMENTO | Ao entrar, os controles só abrem quando o relógio do cliente alinha com o do servidor, com limite de 8 s. O jogador vê `Getting ready...` e espera dentro do abrigo. | Sem isso, os primeiros apertos chegam tarde e a âncora aparece e some. Compensar o atraso no servidor exigiria confiar no tempo enviado pelo cliente. | Espera medida de 3,4 s com 200 ms de ping. A futura tela de entrada pode cobrir esse tempo. |
 
 D-005 (60/60) segue EXPERIMENTO: o ciclo real foi executado e cronometrado, mas o ritmo ainda não foi julgado por jogadores.
+
+## D-026 — EXPERIMENTO: ritmo útil em ambos os sentidos (2026-12-25, revisão ChatGPT)
+Contexto: no v01 o avatar chega ao alto em ~35 s e fica em voo solto perto do limite superior por parte de UP; não havia tarefa no graybox. Alternativas: encurtar ciclos arbitrariamente, teleporte ou manter a fantasia e tornar a espera útil. Testar 60/60 atual com rota térrea acessível sempre, UP de propósito, retorno DOWN, doca estável e contratos/upgrade enquanto aguarda. Medir tempo ocioso, sucesso e ganho/min. GT-002, sistemas de entrega, GDD; não confirmar diversão sem playtest.
+
+## D-027 — EXPERIMENTO: economia de sessão, carga autoritativa e primeira melhoria (2026-12-25, revisão ChatGPT)
+GT-002 deve testar uma instância ativa/owner, representação visual anexa sem interferir nas forças, cancelar com R/auto-resgate/reset/leave para impedir atalho, reward idempotente server-only fora da resimulação, três rotas e uma melhoria de controle lateral. Alternativa: caixa solta/physics completa e catálogo ampliado, mais complexos antes do loop. Números 100/140/140 Credits, 1/2/2 rep, upgrade 300 e +15% controle são hipóteses com config central, ajustar por testes; sem facção definitiva, Robux, save ou combate. Impacto: prompt GT-002, D01–D12 e QA.
