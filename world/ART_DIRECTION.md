@@ -1,0 +1,20 @@
+# Direção artística e narrativa audiovisual
+
+Objetivo: jogo original que pareça um lugar vivido, reconhecível como o universo das fitas UPtown, não um parque genérico de simulator.
+
+## UPtown
+Forma: blocos de tijolos, madeira, telhados, relógios, toldos com listras, cobre/latão, tubulações, maquinaria, elevadores, redes de proteção, passarelas. Paleta verde desaturado, creme, tijolo ferrugem, cobre e luz solar dourada. NPCs com expressão, roupas de trabalho, ferramentas coerentes. Atmosfera aconchegante com perigo previsível. Sinos e sinais de fase sincronizados.
+
+## Downtown
+Cidade inferior estratificada, oficinas de sucata e reaproveitamento, estruturas reforçadas, trilhos, passarelas e guinchos, aço escuro e placas gastas, luz âmbar/vermelho contida e zonas frias. Visualiza improvisação sem tornar a cena ilegível; pessoas criaram soluções para uma vida difícil. Contraste de materiais, iluminação, sons e comportamento, mesma linguagem Roblox estilizada. Original, nada de copiar personagens, arte ou cenários de outros animes/jogos.
+
+## Legibilidade e asset pipeline
+- Jogador/caixa/âncora/corrimão/ponto de entrega se leem a distância. Paleta de segurança e sinais não dependem só de cor. Repetir símbolos úteis, não texto decorativo.
+- Não adicionar números gigantes, neon aleatório, excesso de VFX, UI redundante ou estética pay-to-win. Raridade visível em detalhe/material, não tamanho obrigatório.
+- Câmera estável, efeitos de gravidade opcionais/reduzíveis, silhuetas e animações expressivas Roblox. Física de itens marcados, cenários fixos; usar animação e efeitos para NPCs sem simular toda a cidade.
+- Assinatura visual de cada facção em uniformes, ferramentas, caixas, estações, emblemas originais. Evitar excesso de detalhe em mobile.
+- Para cada asset: ID, versão, autor/proveniência/licença, dimensões/escala, pivô, colisão, materiais, tags, LOD/otimização, screenshots e uso. Asset list por tarefa. Não subir vídeo/arquivos pesados confidenciais ao repo público.
+- Greybox antes de arte final. Três estágios: blockout aprovado → modelagem/material/pivô/colisão → iluminação/VFX/teste. Prints de comparação, testes em diferentes dispositivos, revisões por gate.
+
+## Áudio e marketing
+Sino de 10/5s, sinal da inversão, impacto de ancoragem, estado da caixa, retorno da gravidade, ambience de mercados/oficinas. Áudio original/licenciado, não depender de ouvir para jogar. Vídeos VHS do protagonista podem lançar capítulos; episódio mostra ação real presente no jogo ou é claramente ficção. Thumbnail com uma ação legível (caixa escapando + subir), paisagem própria e identidade MISTERS. Não prometer features não implementadas. Cenas seguem bible e time do fenômeno; nenhum arco novo altera baseline sem decisão.

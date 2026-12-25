@@ -1,0 +1,36 @@
+# Contrato de desenvolvimento — GRAVITYTOWN
+
+Aplicável a Claude, ChatGPT, humanos e quaisquer ferramentas que trabalhem neste repositório.
+
+## Missão e papéis
+- A MISTERS Studio (criadores) é proprietária da direção e aprova mudanças fundamentais; testa builds no Roblox Studio e fornece gravações/screenshots.
+- Claude é responsável por execução e implementação, integração de sistemas, código, assets próprios, testes e relatórios.
+- ChatGPT atua como direção de game design, especificação, planejamento, revisão crítica e manutenção documental com base no repositório e nas evidências recebidas.
+- Nenhum agente deve alegar acesso contínuo, testes que não executou, resultados não medidos ou comunicação automática entre chats. O GitHub é o mecanismo de sincronização; a equipe deve compartilhar links de commits, PRs e evidências.
+- Não recriar personagens, layouts, enredos ou assets de obras existentes. As inspirações são abstratas, não uma licença para copiar.
+
+## Antes de trabalhar
+1. Leia PROJECT_STATUS.md, DECISION_LOG.md, GAME_DESIGN_DOCUMENT.md, a tarefa no BACKLOG e os documentos relacionados. Leia CLAUDE.md.
+2. Confira branch, commit, estrutura e instruções existentes. Não sobrescreva trabalho de outro colaborador; não force push.
+3. Identifique requisitos aprovados, parâmetros experimentais e pendências. Proponha alternativas quando houver conflito, sem decidir silenciosamente mudanças de visão.
+4. Informe qual tarefa foi selecionada, escopo, dependências, entregáveis e plano de teste.
+5. Use branch feature/gt-XXX-descricao ou fix/gt-XXX-descricao. PRs pequenos, nenhuma tarefa concluída apenas pelo texto de um prompt.
+
+## Definition of Done
+- Critérios de aceite da tarefa demonstrados, não apenas código escrito.
+- Estado de jogo autoritativo no servidor onde necessário; cliente não decide dinheiro, reputação ou dados persistentes.
+- Reentrada, respawn, desconexão, falha, transições do ciclo e multiplayer revisados quando pertinentes.
+- Testes executados e resultados (pass/fail/not run) registrados; se Studio indisponível, não chamar de concluído, listar passos manuais.
+- Logs sem erros inesperados, sem loops de física descontrolados, sem duplicação de recompensas, sem travamento da câmera.
+- Código e documentação consistentes, sem segredos/personal data, sem recursos copiados.
+- Relatório de entrega com versão, commit/PR, arquivos, testes, mudanças, limitações, riscos e próximo passo.
+- Atualizar PROJECT_STATUS.md e CHANGELOG.md quando houver progresso real; registrar decisão material em DECISION_LOG.md; preservar histórico.
+- Toda alteração de design aprovada deve ser rastreável ao documento canônico. Valores de tuning não são garantias.
+
+## Gestão de trabalho
+Status permitidos: PROPOSED, READY, IN_PROGRESS, BLOCKED, IMPLEMENTED_UNVERIFIED, VERIFIED, DONE. DONE exige integração e evidência. Builds incompletas ficam claramente identificadas.
+
+Se encontrar um problema, registrar repro (build, dispositivo, preparação, passos, esperado, observado, severidade), hipótese e solução; não confundir evidência com hipótese. Prioridade P0 (não jogável, perda de dados, segurança), P1 (bloqueio importante), P2 (polimento), P3 (ideia). Corrigir P0 imediatamente antes de expansão. Evitar ciclos intermináveis: agrupar feedback por gate, corrigir regressões e não parar o projeto para alterações cosméticas enquanto o loop não foi validado.
+
+## Escopo e responsabilidade
+Não publicar experiência, monetização real, instalações pagas, alterações de visibilidade/permissões ou remover assets sem autorização específica. Não executar ações fora do escopo da tarefa. Não incluir pagamentos aleatórios, técnicas manipulativas ou bloqueios competitivos por dinheiro. Proteger o jogador e os dados.

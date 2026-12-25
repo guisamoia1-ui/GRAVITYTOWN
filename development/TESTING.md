@@ -1,0 +1,60 @@
+# Quality gates e matriz de testes
+
+Nenhum agente deve usar "sem bugs" como garantia. O objetivo é prevenir erros comuns, demonstrar comportamento e diminuir regressões. Cada critério recebe PASS, FAIL ou NOT RUN + evidência (build/commit, dispositivo, teste, resultado). NOT RUN não é PASS.
+
+## Matriz mínima GT-001
+| ID | Cenário | Resultado esperado |
+|---|---|---|
+| G01 | Iniciar servidor DOWN e aguardar duas transições | 1 evento por phaseId, tempo coerente, direção muda |
+| G02 | Cliente B entra no meio de UP | snapshot correto, countdown coerente, sem esperar novo ciclo |
+| G03 | Jogador ancorado quando UP ativa | continua em posição segura; soltar funciona |
+| G04 | Jogador solto UP/DOWN | trajetória coerente e cap; controle horizontal |
+| G05 | Agarrar alvo distantes/inválidos | rejeição, sem teleporte/force |
+| G06 | Spam de anchor/release | sem estado impossível ou cooldown abusado |
+| G07 | Reset/respawn durante UP e durante DOWN | forças limpas, spawn seguro, controle restaurado |
+| G08 | Atingir teto/piso/limite superior | parar/recuperar, sem clipping ou ficar no limbo |
+| G09 | Objetos não interativos em inversão | arquitetura fica fixa; dummy selecionado responde |
+| G10 | Aviso de 10/5s e troca | UI/indicadores claros, sem duplicar ou negativo |
+| G11 | Mobile virtual/desktop | interação acessível, câmera não gira inesperadamente |
+| G12 | 2 clientes com inputs simultâneos | mesma fase e sem interferir estado de outro |
+| G13 | Leave de um cliente durante interação | cleanup, outro não afetado, sem erro |
+| G14 | Stress por 5 ciclos | sem conexões/forças acumulando; logs inspecionados |
+| G15 | Teste de pausa/lag/reentrada | rejeição segura; snapshot reconcilia |
+
+## Matriz GT-002+
+| ID | Cenário | Esperado |
+|---|---|---|
+| D01 | Aceitar, pegar e entregar no destino | recompensa/reputação uma vez, próximo objetivo |
+| D02 | Tentar entregar sem pickup/fora do destino | rejeita |
+| D03 | Duas requisições de deliver concorrentes/replay | somente uma recompensa |
+| D04 | Reset/queda/cancelamento com cargo | limpeza ou recuperação, sem duplicação |
+| D05 | Rejoin/desconectar ao entregar | comportamento documentado, nenhuma concessão dupla; persistência gate |
+| D06 | Inventário cheio/saldo insuficiente | erro claro, sem saldo negativo |
+| D07 | Repetir compra/requests inválidos | idempotente, sem crédito arbitrário |
+| F01 | Escolha e spawn de ambos lados | contratos, ambiente e reputação coerentes |
+| F02 | Avanço sem pagar | jogador acessa rota/equipamento essencial |
+| F03 | Side A/B com mesmo tier | compare rewards/min e tempo; corrigir desbalanceamento significativo |
+| M01 | safe zone e ataque indevido | não afeta alvo |
+| M02 | Entrada/saída de contested | aviso e consentimento, limites enforce server |
+| M03 | Dois jogadores, eventos/contratos simultâneos | estado isolado e fase igual |
+| P01 | Save e rejoin | preserva estado aprovado; não tratar sessão como persistência |
+| P02 | Save/load erro ou timeout | não sobrescreve dados antigos, ação segura |
+| P03 | Replay/transação intermitente | sem perda/duplicação |
+
+## Playtest manual
+- Jogador novo: consegue identificar fase, primeiro contrato, ancoragem, carregar/entregar, próximo upgrade? medir tempo e observar confusão.
+- Jogador experiente: sensação de controle, diferença entre upgrade e habilidade, risco da carga, rotas alternativas, falhas recuperáveis. Fase não deve produzir espera ociosa.
+- Comparar dispositivos mobile/desktop e dois clientes Studio. Medir frame time/calor/memória quando disponível e registrar configuração; meta inicial de 30 FPS mobile a validar, não proclamar resultado sem medição.
+- Gravação mínima de cada gate: mostrar versão/build, ciclo completo, ancoragem/soltar, travessia, retorno/checkpoint, dois clientes quando pertinente; incluir output/logs. Screenshots úteis para leitura UI, não prova de multiplayer/segurança. Se usuário mandar vídeos, registrar timestamp e comportamento observável.
+
+## Bug report
+Use GT-ID, build/commit, data, ambiente, preparação, passos numerados, esperado, observado, frequência, severidade, screenshots/timestamps ou link autorizado, hipótese (se separada), teste de regressão, status. P0 antes de qualquer expansão; P1 antes de gate final; P2/P3 priorizados depois dos fundamentos.
+
+## Report template
+- Build/commit/PR:
+- Escopo, arquivos:
+- Test ID → PASS/FAIL/NOT RUN + evidência:
+- Problemas conhecidos:
+- Decisões/tuning (motivo, alternativa):
+- Repro/como testar:
+- Próxima ação e estado (IMPLEMENTED_UNVERIFIED se Studio indisponível):

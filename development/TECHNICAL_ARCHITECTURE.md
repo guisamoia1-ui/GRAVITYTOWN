@@ -1,0 +1,39 @@
+# Arquitetura técnica proposta — Roblox/Luau
+
+Não é uma arquitetura implementada; validar ferramentas, APIs atuais e Studio durante GT-001. Proteger as decisões de design, não impor detalhes que não foram testados.
+
+## Fluxo de código
+Se houver sync disponível (ex.: Rojo), preferir arquivos Luau versionados e place/config reproduzível. Não introduzir dependências sem necessidade. Caso não haja sync, fornecer scripts e passos explícitos por serviço do Roblox Studio, hierarquia, instalação, rollback e testes; não dizer que publicou ou abriu Studio se não o fez. Quando usar APIs específicas, verificar documentação oficial atual.
+
+Estrutura lógica (nomes orientativos, ajustar ao projeto confirmado):
+- Shared/config: GravityConfig, ItemCatalog, ContractCatalog, FactionConfig, schemas, constantes, tipos/string keys. Uma fonte de verdade para tuning.
+- Server/services: GravityService (ciclo, snapshot), CharacterTraversalService (estado, validação, recuperação), AnchorService (alvo), ContractService (estado/payout), ProfileService (persistência posterior), EconomyService (transações), FactionService (permissões/ranks), ZoneService (segurança), EventService (futuro).
+- Client/controllers: GravityController (HUD/reconciliação, efeitos), InputController (desktop/mobile), TraversalController (controle responsivo compatível com server), ContractController (UI), Audio/Camera (feedback, acessibilidade). Cliente não grava estado do jogo autoritativo.
+- World: distrito/rota definidos por IDs estáveis, spawn/checkpoint, alvos de âncora e entrega marcados; pastas/coleções sem depender de nomes de objetos decorativos; config para limites.
+- Server entrypoint inicializa serviços em ordem pequena, sem require circular; uma conexão por responsabilidade, cleanup idempotente.
+- Tests: validação de funções puras, fixtures de config, casos de integração e manual em Studio. README de rodar/testar, sem segredos.
+
+## Separação de responsabilidades e contratos de rede
+| Pedido | Entrada cliente | Verificação servidor | Saída |
+|---|---|---|---|
+| anchor/release | targetId e intenção | personagem válido, proximidade, LOS, estado, alvo tagueado, rate e cooldown | estado autorizado/rejeição |
+| hook | alvo/direção dentro do contrato | range/LOS/cap/cooldown, alvo válido e estado | tether state |
+| contract accept/pickup/drop/deliver | contractId/targetId | elegibilidade, localização, ownership, estado, prazo, qualidade, nonce | resultado e snapshot |
+| purchase/equip | itemId/revision | catálogo, saldo, rank, regra da facção, slots, idempotência | entitlement/equip snapshot |
+| faction select | factionId | só escolha válida e estado autorizado | spawn/faction snapshot |
+
+Nunca aceitar payout, progressão, posição, fase, dano ou saldo declarados pelo cliente como verdade; IDs e argumentos limitados, rate limits, replays tratados, ownership e prioridade. Evitar RemoteEvent geral com comandos arbitrários. Mensagens não usar segredos. Teste de requests inválidos e duplicados. Cliente pode prever visual e reconciliar correções, mas não pode outorgar prêmios.
+
+## Física, relógio e desempenho
+Uma fase global por servidor; timestamp base monotônico/adequado sincronizado, previne drift, eventos em fronteiras uma vez por ID; late join usa snapshot. Implementação deve preservar mundo fixo/objetos seletivos, massa e cap; verificar forças duplicadas, network ownership e tradeoff de responsividade. Câmera sem flip brusco. Limites de recuperação para sair de qualquer zona. Remover forças/conexões nos lifecycle hooks, não criar loops por frame independentes para cada NPC/prop, agrupar operações e reciclar assets quando mensurado.
+Budget provisório: priorizar mobile com meta inicial 30 FPS estável em dispositivo de referência escolhido; medir frame time, memória, CPU server, replicação e picos durante inversão. Não inventar números se não mediu. Game final poderá usar streaming/segmentação; testar acesso a partes que ainda não replicaram, checkpoint, carregamento e fallback; não perseguir arquitetura de escala sem evidência.
+
+## Dados e transações
+GT-001: estado de sessão só; não persistir. GT-002: economia local de sessão server-side e adapter de persistência, sem fingir que dados sobrevivem se ainda não implementados. Gate de persistência antes de expansão/compras reais. Esquema versionado proposto: schemaVersion, profileId/userId (server), faction, Credits, Rep por lado, Parts, inventory/entitlements, equipped, licenses, storyFlags, lastCheckpoint, completion keys/journal. Não armazenar secrets, chat, GPS ou dados pessoais. Save com retries/backoff, concorrência/sessão, migration, falha segura, idempotência e observabilidade; não sobrescrever dados se load falhou. Testar desconexão durante entrega/transação, rejoin, retries. Não usar DataStore de produção em testes sem autorização.
+Economia usa uma operação de transição e recompensa persistível/reconciliável com ID único; replay não paga de novo. Não prometer transação atômica distribuída sem mecanismo validado. Receipts/entitlements quando monetização autorizada, sem confiar em cliente.
+
+## Qualidade código
+Funções puras onde possível, tipos claros, nomes ingleses, parâmetros config, sem duplicação de lógica, logs de contexto (sem spamming), erros tratáveis. UI separada de gameplay. Assets versionados/tagueados com provenance. Nenhum placeholder deve se tornar produção silenciosamente. Checar lifecycle/desconexão, tempo e concorrência antes de afirmar pronto.
+
+## Aceite técnico
+Reproduzir instalação em clone limpo/Studio reconstruído, sem erros de runtime inesperados. Deixar comandos/runbook, versão da ferramenta e evidência real. Se ferramenta ausente, fornecer passos para usuário e marcar IMPLEMENTED_UNVERIFIED. Segurança, limites e testes obrigatórios são parte da tarefa, não polimento.

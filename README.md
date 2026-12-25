@@ -1,5 +1,43 @@
-# GRAVITYTOWN
+# GRAVITYTOWN — MISTERS Studio
 
-Projeto original de RPG multiplayer de entregas gravitacionais da MISTERS Studio para Roblox.
+> Gravity doesn't pick a side. You do.
 
-Documentação inicial em construção. A branch `main` será a referência oficial de decisões, requisitos, sistemas, qualidade e planejamento. Não publicar segredos, credenciais ou dados pessoais neste repositório.
+**RPG multiplayer original de entregas gravitacionais para Roblox.** Duas civilizações na mesma estrutura vertical: UPtown, organizada e próspera, e Downtown, rebelde e clandestina. O jogador escolhe uma facção, domina a inversão gravitacional, transporta cargas, conquista reputação, desbloqueia distritos e disputa rotas. O foco é **habilidade + progressão + descoberta**, não um clicker.
+
+## Comece aqui
+
+| Arquivo | Uso |
+|---|---|
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Estado REAL atual, próxima tarefa e bloqueios |
+| [CLAUDE.md](CLAUDE.md) | Instruções permanentes para execução no Claude |
+| [AGENTS.md](AGENTS.md) | Contrato de trabalho para qualquer agente/desenvolvedor |
+| [GAME_DESIGN_DOCUMENT.md](GAME_DESIGN_DOCUMENT.md) | Visão, loop, experiência, escopo e prioridades |
+| [WORLD_BIBLE.md](WORLD_BIBLE.md) | Universo, história, facções e cânone |
+| [DECISION_LOG.md](DECISION_LOG.md) | Decisões, hipóteses e pendências |
+| [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) | Fases com gates verificáveis |
+| [CHANGELOG.md](CHANGELOG.md) | Histórico de mudanças |
+| [development/BACKLOG.md](development/BACKLOG.md) | Tarefas ordenadas com dependências |
+| [prompts/GT-001-PROTOTYPE.md](prompts/GT-001-PROTOTYPE.md) | Primeiro prompt de implementação |
+| [development/TESTING.md](development/TESTING.md) | Testes e evidências obrigatórias |
+| [development/TECHNICAL_ARCHITECTURE.md](development/TECHNICAL_ARCHITECTURE.md) | Arquitetura proposta e limites técnicos |
+
+## Sistemas de jogo
+- [Gravidade e mobilidade](systems/GRAVITY.md)
+- [Entregas e contratos](systems/DELIVERY.md)
+- [Facções, reputação e progressão](systems/FACTIONS_PROGRESSION.md)
+- [Equipamentos e upgrades](systems/EQUIPMENT.md)
+- [Multiplayer, combate e eventos](systems/MULTIPLAYER_COMBAT.md)
+- [Economia e monetização](systems/ECONOMY_MONETIZATION.md)
+- [UI, tutorial e acessibilidade](systems/PLAYER_EXPERIENCE.md)
+- [Mapa vertical e distritos](world/DISTRICTS.md)
+- [Direção artística e narrativa audiovisual](world/ART_DIRECTION.md)
+
+## Fluxo oficial
+
+1. Ler o status, o documento mestre e as especificações relevantes antes de alterar qualquer coisa.
+2. Trabalhar em uma tarefa GT-ID, com branch dedicada e critérios de aceite.
+3. Implementar em fases pequenas, testar, registrar evidências e problemas.
+4. Atualizar documentação e status; abrir PR para revisão.
+5. Somente após verificação e integração, marcar como concluído.
+
+A branch main é a fonte oficial do projeto. Uma conversa isolada não é a memória permanente do jogo. O projeto está em fundação documental; ainda não existe protótipo jogável validado. Repositório público: não incluir segredos, credenciais, dados pessoais, vídeos-fonte privados ou material não autorizado.

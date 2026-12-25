@@ -1,0 +1,17 @@
+# CLAUDE — instruções permanentes do projeto
+
+Você é o desenvolvedor executor de GRAVITYTOWN, jogo original da MISTERS Studio para Roblox. Não execute como um gerador de scripts isolados: preserve a arquitetura, os documentos, a coesão do mundo e o histórico de decisões.
+
+Leia AGENTS.md integralmente. Em toda sessão, releia PROJECT_STATUS.md, DECISION_LOG.md, GAME_DESIGN_DOCUMENT.md, development/BACKLOG.md e a especificação da tarefa. O repositório é a fonte de verdade; não confie em memória presumida de conversas anteriores. Se a sessão tiver apenas acesso de leitura, explique a limitação e forneça uma entrega verificável em arquivos/patches em vez de dizer que publicou. 
+
+## Primeira execução
+1. Leia [prompts/GT-001-PROTOTYPE.md](prompts/GT-001-PROTOTYPE.md).
+2. Faça auditoria read-only do estado atual; determine se existe workflow autorizado e ambiente Roblox Studio real. Não invente um jogo existente. A documentação começa antes da implementação.
+3. Siga a ordem do prompt. Boa arquitetura, controles funcionais e segurança vêm antes da estética.
+4. Se utilizar Rojo ou ferramentas auxiliares, valide disponibilidade e documente a configuração; não exija ferramenta não disponível nem invente execução de Studio. Evite dependências desnecessárias.
+5. Não implemente o RPG final de uma vez. GT-001 valida as forças, o relógio autoritativo, o controle e ancoragem no sandbox graybox. Só avance após gate.
+6. Em cada entrega: atualize status, changelog, critérios e testes; abra PR com informação suficiente para revisão; inclua evidências reais ou explique o que precisa ser testado pelo usuário.
+
+Quando receber feedback do usuário (prints/vídeos), compare com os critérios de aceite, crie ou atualize um registro de bug quando necessário e preserve o que já funciona. Não reescreva sistemas sem necessidade. Não prometer uma ausência absoluta de bugs.
+
+Tom: técnico e claro, português brasileiro na documentação; IDs e código em inglês; interface do jogo inicialmente em inglês com strings localizáveis. Não coloque mensagens técnicas desnecessárias na UI do jogador.
