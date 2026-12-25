@@ -1,0 +1,19 @@
+{
+ "name": "UPT_CheckerPlate",
+ "kind": "tile",
+ "generatorMaterial": "piso_chapa",
+ "studsPerTile": 5.2632,
+ "resolution": 1024,
+ "baseMaterial": "DiamondPlate",
+ "averageColorSrgb": "#62696f",
+ "metalnessMean": 0.85,
+ "roughnessMean": 0.419,
+ "seamError": 0.00192,
+ "innerStep": 0.00165,
+ "maps": [
+  "CheckerPlate_Color.jpg",
+  "CheckerPlate_Metalness.jpg",
+  "CheckerPlate_Normal.jpg",
+  "CheckerPlate_Roughness.jpg"
+ ]
+}

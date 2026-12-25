@@ -1,0 +1,180 @@
+{
+ "id": "UPT-INF-011",
+ "name": "GuardRailUpper45",
+ "title": "Guarda-corpo do bairro alto com anéis de ancoragem, módulo de 4,5 studs",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "base do primeiro poste",
+ "boundsStuds": {
+  "min": [
+   -0.1214,
+   -0.0022,
+   -0.1217
+  ],
+  "max": [
+   4.6207,
+   2.1764,
+   0.1217
+  ],
+  "size": [
+   4.7421,
+   2.1785,
+   0.2435
+  ]
+ },
+ "triangles": 1184,
+ "filmTriangles": 1184,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.411,
+  "texelsPerStud": 112.6
+ },
+ "components": [
+  {
+   "name": "Rail",
+   "component": "Rail",
+   "kind": "atlas",
+   "triangles": 1012,
+   "sizeStuds": [
+    4.6217,
+    2.1785,
+    0.2435
+   ],
+   "centerFromAssetOrigin": [
+    2.1895,
+    1.0871,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.1895,
+    -1.0871,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "EndPost",
+   "component": "EndPost",
+   "kind": "atlas",
+   "triangles": 172,
+   "sizeStuds": [
+    0.2414,
+    2.176,
+    0.2414
+   ],
+   "centerFromAssetOrigin": [
+    4.5,
+    1.0873,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    4.5,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -1.0873,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "Ring1": [
+   0.75,
+   1.72,
+   0.0
+  ],
+  "Ring2": [
+   2.25,
+   1.72,
+   0.0
+  ],
+  "Ring3": [
+   3.75,
+   1.72,
+   0.0
+  ],
+  "RailEnd": [
+   4.5,
+   2.05,
+   0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     2.25,
+     1.05,
+     0.0
+    ],
+    "size": [
+     4.5,
+     2.1,
+     0.2
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "AnchorRail",
+  "Modular"
+ ],
+ "labels": [],
+ "notes": [
+  "Repetir a cada 4,5 studs. EndPost só na última peça.",
+  "Colisão única: barreira fina que não deixa o avatar atravessar."
+ ],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "guarda",
+  "filmObjects": [
+   "Doca",
+   "Passarela_norte",
+   "Varanda",
+   "Praca4_guarda"
+  ],
+  "tapes": [
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "REF-004-Q3",
+  "REF-001-Q2"
+ ],
+ "use": "Passarelas, varandas e docas.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "GuardRailUpper45.glb",
+ "glbBytes": 312940
+}

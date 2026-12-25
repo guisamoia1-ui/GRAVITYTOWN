@@ -1,0 +1,211 @@
+{
+ "id": "UPT-PRP-031",
+ "name": "DriftDebris",
+ "title": "Folhas e papel que flutuam",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da fila",
+ "boundsStuds": {
+  "min": [
+   -0.6918,
+   -0.0043,
+   -0.0917
+  ],
+  "max": [
+   0.7004,
+   0.0368,
+   0.0917
+  ],
+  "size": [
+   1.3921,
+   0.0411,
+   0.1835
+  ]
+ },
+ "triangles": 96,
+ "filmTriangles": 96,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.632,
+  "texelsPerStud": 427.0
+ },
+ "components": [
+  {
+   "name": "LeafOlive",
+   "component": "LeafOlive",
+   "kind": "atlas",
+   "triangles": 24,
+   "sizeStuds": [
+    0.2007,
+    0.0407,
+    0.1432
+   ],
+   "centerFromAssetOrigin": [
+    0.6,
+    0.016,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.016,
+    -0.0
+   ],
+   "openEdges": 20,
+   "doubleSided": false
+  },
+  {
+   "name": "LeafRust",
+   "component": "LeafRust",
+   "kind": "atlas",
+   "triangles": 24,
+   "sizeStuds": [
+    0.1721,
+    0.0411,
+    0.1446
+   ],
+   "centerFromAssetOrigin": [
+    0.2,
+    0.0162,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.2,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.0162,
+    -0.0
+   ],
+   "openEdges": 20,
+   "doubleSided": false
+  },
+  {
+   "name": "PaperScrap",
+   "component": "PaperScrap",
+   "kind": "atlas",
+   "triangles": 24,
+   "sizeStuds": [
+    0.2635,
+    0.0411,
+    0.1835
+   ],
+   "centerFromAssetOrigin": [
+    -0.2,
+    0.0162,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.2,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0162,
+    -0.0
+   ],
+   "openEdges": 20,
+   "doubleSided": false
+  },
+  {
+   "name": "LeafGreen",
+   "component": "LeafGreen",
+   "kind": "atlas",
+   "triangles": 24,
+   "sizeStuds": [
+    0.1836,
+    0.0407,
+    0.1211
+   ],
+   "centerFromAssetOrigin": [
+    -0.6,
+    0.0164,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.6,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.0164,
+    -0.0
+   ],
+   "openEdges": 20,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0043,
+     0.0162,
+     0.0
+    ],
+    "size": [
+     1.3921,
+     0.0411,
+     0.1835
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "GravityProp",
+  "Ambient"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/montar da cena 1.py",
+  "function": "bloco detrito",
+  "filmObjects": [
+   "Detrito00..55"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01C"
+ ],
+ "use": "Detritos leves que denunciam a direção da gravidade. Em quantidade, preferir ParticleEmitter com esta cor.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "DriftDebris.glb",
+ "glbBytes": 48136
+}

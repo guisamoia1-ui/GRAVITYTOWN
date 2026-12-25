@@ -1,0 +1,18 @@
+{
+ "name": "UPT_EnamelRed",
+ "kind": "tile",
+ "generatorMaterial": "vermelho_mun",
+ "studsPerTile": 4.0,
+ "resolution": 512,
+ "baseMaterial": "Metal",
+ "averageColorSrgb": "#c3261d",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.422,
+ "seamError": 0.00041,
+ "innerStep": 0.00044,
+ "maps": [
+  "EnamelRed_Color.jpg",
+  "EnamelRed_Normal.jpg",
+  "EnamelRed_Roughness.jpg"
+ ]
+}

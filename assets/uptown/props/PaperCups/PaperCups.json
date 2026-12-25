@@ -1,0 +1,172 @@
+{
+ "id": "UPT-PRP-004",
+ "name": "PaperCups",
+ "title": "Copo de papel aberto e copo TOURIST com tampa de trava",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da fila",
+ "boundsStuds": {
+  "min": [
+   -1.0768,
+   -0.4203,
+   -0.4268
+  ],
+  "max": [
+   1.005,
+   0.6803,
+   0.4268
+  ],
+  "size": [
+   2.0817,
+   1.1006,
+   0.8535
+  ]
+ },
+ "triangles": 2398,
+ "filmTriangles": 4446,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.769,
+  "texelsPerStud": 158.9
+ },
+ "components": [
+  {
+   "name": "PaperCup",
+   "component": "PaperCup",
+   "kind": "atlas",
+   "triangles": 558,
+   "sizeStuds": [
+    0.71,
+    0.86,
+    0.71
+   ],
+   "centerFromAssetOrigin": [
+    0.65,
+    0.01,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.01,
+    -0.0
+   ],
+   "openEdges": 230,
+   "doubleSided": false
+  },
+  {
+   "name": "TouristCup",
+   "component": "TouristCup",
+   "kind": "atlas",
+   "triangles": 1840,
+   "sizeStuds": [
+    0.8535,
+    1.1006,
+    0.8535
+   ],
+   "centerFromAssetOrigin": [
+    -0.65,
+    0.13,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.65,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.13,
+    -0.0
+   ],
+   "openEdges": 328,
+   "doubleSided": true
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.0359,
+     0.13,
+     0.0
+    ],
+    "size": [
+     2.0817,
+     1.1006,
+     0.8535
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup",
+  "GravityProp"
+ ],
+ "labels": [
+  {
+   "texto": "TOURIST",
+   "altura_studs": 0.08,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f4ead2",
+   "componente": "TouristCup",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "TOURIST",
+   "altura_studs": 0.08,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f4ead2",
+   "componente": "TouristCup",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "copo",
+  "filmObjects": [
+   "Copo",
+   "Copo_turista"
+  ],
+  "tapes": [
+   1
+  ]
+ },
+ "refs": [
+  "VHS-01A"
+ ],
+ "use": "Copo comum e copo de visitante com trava.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "PaperCups.glb",
+ "glbBytes": 421528
+}

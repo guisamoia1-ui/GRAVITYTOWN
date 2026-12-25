@@ -1,0 +1,236 @@
+{
+ "id": "UPT-PRP-032",
+ "name": "ShelfGoods",
+ "title": "Garrafas e latas de prateleira",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "base, centro da fila",
+ "boundsStuds": {
+  "min": [
+   -1.1566,
+   -0.002,
+   -0.1542
+  ],
+  "max": [
+   1.13,
+   0.6806,
+   0.1542
+  ],
+  "size": [
+   2.2866,
+   0.6827,
+   0.3085
+  ]
+ },
+ "triangles": 1104,
+ "filmTriangles": 1104,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.632,
+  "texelsPerStud": 116.8
+ },
+ "components": [
+  {
+   "name": "BottleGreen",
+   "component": "BottleGreen",
+   "kind": "atlas",
+   "triangles": 176,
+   "sizeStuds": [
+    0.26,
+    0.6804,
+    0.26
+   ],
+   "centerFromAssetOrigin": [
+    1.0,
+    0.3402,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.3402,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "BottleAmber",
+   "component": "BottleAmber",
+   "kind": "atlas",
+   "triangles": 176,
+   "sizeStuds": [
+    0.2614,
+    0.6813,
+    0.2614
+   ],
+   "centerFromAssetOrigin": [
+    0.5,
+    0.3399,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.3399,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "BottleClear",
+   "component": "BottleClear",
+   "kind": "atlas",
+   "triangles": 176,
+   "sizeStuds": [
+    0.2628,
+    0.682,
+    0.2628
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.3396,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.3396,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "TinRed",
+   "component": "TinRed",
+   "kind": "atlas",
+   "triangles": 288,
+   "sizeStuds": [
+    0.3097,
+    0.3671,
+    0.305
+   ],
+   "centerFromAssetOrigin": [
+    -0.5,
+    0.1815,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.5,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.1815,
+    -0.0
+   ],
+   "openEdges": 144,
+   "doubleSided": true
+  },
+  {
+   "name": "TinTeal",
+   "component": "TinTeal",
+   "kind": "atlas",
+   "triangles": 288,
+   "sizeStuds": [
+    0.3132,
+    0.3667,
+    0.3085
+   ],
+   "centerFromAssetOrigin": [
+    -1.0,
+    0.1819,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.1819,
+    -0.0
+   ],
+   "openEdges": 144,
+   "doubleSided": true
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.0133,
+     0.3393,
+     0.0
+    ],
+    "size": [
+     2.2866,
+     0.6827,
+     0.3085
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "garrafa, lata",
+  "filmObjects": [
+   "Roof7"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03B",
+  "REF-002"
+ ],
+ "use": "Mercadoria das prateleiras da ROOF 7.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ShelfGoods.glb",
+ "glbBytes": 145640
+}

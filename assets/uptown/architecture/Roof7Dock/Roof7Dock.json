@@ -1,0 +1,818 @@
+{
+ "id": "UPT-ARC-013",
+ "name": "Roof7Dock",
+ "title": "Doca da ROOF 7",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -8.0192,
+   -0.0021,
+   -8.9803
+  ],
+  "max": [
+   8.0187,
+   23.3018,
+   8.9822
+  ],
+  "size": [
+   16.0379,
+   23.3039,
+   17.9625
+  ]
+ },
+ "triangles": 15378,
+ "filmTriangles": 16904,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_Bulbo",
+   "UPT_BulboLonge",
+   "UPT_CheckerPlate",
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_EsmaltePetro",
+   "UPT_EsmalteVerm",
+   "UPT_FlowerOrange",
+   "UPT_Foliage",
+   "UPT_HazardStripe",
+   "UPT_IronDark",
+   "UPT_Rope",
+   "UPT_SteelMetal",
+   "UPT_Vaso",
+   "UPT_WebbingOrange",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "Dock__WoodLight",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 944,
+   "sizeStuds": [
+    12.7542,
+    1.4283,
+    10.9653
+   ],
+   "centerFromAssetOrigin": [
+    0.125,
+    14.9265,
+    3.3598
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.125,
+    -14.9265,
+    -3.3598
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__EnamelTeal",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 1892,
+   "sizeStuds": [
+    13.6654,
+    23.2028,
+    17.9067
+   ],
+   "centerFromAssetOrigin": [
+    0.4727,
+    11.5993,
+    -0.027
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4727,
+    -11.5993,
+    0.027
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__CopperMetal",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 704,
+   "sizeStuds": [
+    12.9517,
+    9.5028,
+    11.5528
+   ],
+   "centerFromAssetOrigin": [
+    0.1252,
+    18.5504,
+    3.1847
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1252,
+    -18.5504,
+    -3.1847
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__CheckerPlate",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_CheckerPlate",
+   "triangles": 132,
+   "sizeStuds": [
+    10.6504,
+    0.0529,
+    4.438
+   ],
+   "centerFromAssetOrigin": [
+    1.1748,
+    14.3869,
+    2.2286
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.1748,
+    -14.3869,
+    -2.2286
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5d646a",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__HazardStripe",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_HazardStripe",
+   "triangles": 132,
+   "sizeStuds": [
+    0.6604,
+    1.4957,
+    2.9807
+   ],
+   "centerFromAssetOrigin": [
+    6.1798,
+    15.1329,
+    3.468
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -6.1798,
+    -15.1329,
+    -3.468
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e0a02c",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__BrassMetal",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 2400,
+   "sizeStuds": [
+    12.9227,
+    0.1734,
+    11.0728
+   ],
+   "centerFromAssetOrigin": [
+    0.1247,
+    16.49,
+    3.4103
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1247,
+    -16.49,
+    -3.4103
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__IronDark",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 1640,
+   "sizeStuds": [
+    16.0379,
+    9.6427,
+    17.8139
+   ],
+   "centerFromAssetOrigin": [
+    -0.0003,
+    15.1797,
+    0.0752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0003,
+    -15.1797,
+    -0.0752
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__SteelMetal",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 2736,
+   "sizeStuds": [
+    12.703,
+    0.3242,
+    10.9612
+   ],
+   "centerFromAssetOrigin": [
+    0.075,
+    16.25,
+    3.41
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.075,
+    -16.25,
+    -3.41
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__Glow",
+   "component": "Dock",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 700,
+   "sizeStuds": [
+    7.8921,
+    0.4028,
+    7.8726
+   ],
+   "centerFromAssetOrigin": [
+    0.4996,
+    12.7,
+    3.6098
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4996,
+    -12.7,
+    -3.6098
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__Rope",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_Rope",
+   "triangles": 120,
+   "sizeStuds": [
+    1.04,
+    1.04,
+    0.76
+   ],
+   "centerFromAssetOrigin": [
+    5.25,
+    15.02,
+    7.46
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -5.25,
+    -15.02,
+    -7.46
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#cdb68a",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__WebbingOrange",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_WebbingOrange",
+   "triangles": 220,
+   "sizeStuds": [
+    11.8317,
+    2.3241,
+    9.9912
+   ],
+   "centerFromAssetOrigin": [
+    -0.2265,
+    15.5617,
+    3.3103
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2265,
+    -15.5617,
+    -3.3103
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9822b",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__Vaso",
+   "component": "Dock",
+   "kind": "plain",
+   "material": "UPT_Vaso",
+   "triangles": 384,
+   "sizeStuds": [
+    9.4711,
+    0.8614,
+    2.8583
+   ],
+   "centerFromAssetOrigin": [
+    -1.3892,
+    14.83,
+    7.2272
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.3892,
+    -14.83,
+    -7.2272
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#a5522f",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__FlowerOrange",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_FlowerOrange",
+   "triangles": 770,
+   "sizeStuds": [
+    9.7641,
+    0.8585,
+    3.0024
+   ],
+   "centerFromAssetOrigin": [
+    -1.401,
+    15.67,
+    7.2156
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.401,
+    -15.67,
+    -7.2156
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9743c",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__Foliage",
+   "component": "Dock",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 1750,
+   "sizeStuds": [
+    9.6605,
+    0.9318,
+    2.9787
+   ],
+   "centerFromAssetOrigin": [
+    -1.3623,
+    15.6979,
+    7.2921
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.3623,
+    -15.6979,
+    -7.2921
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "Dock__Glow_2",
+   "component": "Dock",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 140,
+   "sizeStuds": [
+    0.312,
+    0.32,
+    0.2967
+   ],
+   "centerFromAssetOrigin": [
+    1.55,
+    19.5,
+    8.16
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.55,
+    -19.5,
+    -8.16
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__Text",
+   "component": "Signs",
+   "kind": "text",
+   "material": "UPT_EnamelCream",
+   "triangles": 498,
+   "sizeStuds": [
+    0.0,
+    0.4746,
+    0.8958
+   ],
+   "centerFromAssetOrigin": [
+    4.822,
+    17.4045,
+    7.9542
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.822,
+    -17.4045,
+    -7.9542
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__EsmaltePetro",
+   "component": "Signs",
+   "kind": "plain",
+   "material": "UPT_EsmaltePetro",
+   "triangles": 44,
+   "sizeStuds": [
+    0.06,
+    0.8,
+    1.5
+   ],
+   "centerFromAssetOrigin": [
+    4.77,
+    17.4,
+    7.9476
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.77,
+    -17.4,
+    -7.9476
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f6468",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__EsmalteVerm",
+   "component": "Signs",
+   "kind": "plain",
+   "material": "UPT_EsmalteVerm",
+   "triangles": 44,
+   "sizeStuds": [
+    0.03,
+    0.68,
+    1.38
+   ],
+   "centerFromAssetOrigin": [
+    4.798,
+    17.4,
+    7.9476
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.798,
+    -17.4,
+    -7.9476
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b4281c",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__BrassMetal",
+   "component": "Signs",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 128,
+   "sizeStuds": [
+    0.0306,
+    0.6114,
+    1.3111
+   ],
+   "centerFromAssetOrigin": [
+    4.815,
+    17.4,
+    7.9475
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.815,
+    -17.4,
+    -7.9475
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  -0.75,
+  45.6,
+  -39.86
+ ],
+ "lights": [
+  {
+   "at": [
+    3.35,
+    20.4,
+    3.26
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 260.0,
+   "name": "Doca_luz"
+  },
+  {
+   "at": [
+    -3.45,
+    20.6,
+    4.26
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 150.0,
+   "name": "Doca_luz2"
+  }
+ ],
+ "previewSpot": {
+  "at": [
+   0.75,
+   14.4,
+   3.86
+  ],
+  "dir": [
+   0.5,
+   -1,
+   0.4
+  ],
+  "radius": 9
+ },
+ "placements": {
+  "file": "Roof7Dock.placements.json",
+  "total": 4,
+  "byAsset": {
+   "WoodCrateKit/CrateMedium": 4
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     0.125,
+     14.297,
+     3.3598
+    ],
+    "size": [
+     12.754,
+     0.169,
+     10.965
+    ]
+   },
+   {
+    "center": [
+     0.125,
+     14.08,
+     -2.14
+    ],
+    "size": [
+     12.951,
+     0.561,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     0.125,
+     14.08,
+     8.86
+    ],
+    "size": [
+     12.95,
+     0.56,
+     0.2
+    ]
+   },
+   {
+    "center": [
+     6.5,
+     14.08,
+     3.36
+    ],
+    "size": [
+     0.202,
+     0.562,
+     11.202
+    ]
+   },
+   {
+    "center": [
+     -6.25,
+     14.08,
+     3.36
+    ],
+    "size": [
+     0.201,
+     0.561,
+     11.201
+    ]
+   }
+  ],
+  "found": 5
+ },
+ "tags": [
+  "Station",
+  "Walkable"
+ ],
+ "labels": [
+  {
+   "texto": "LOCK"
+  },
+  {
+   "texto": "BEFORE 6:01"
+  }
+ ],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "doca",
+  "filmObjects": [
+   "Doca",
+   "Placas_doca",
+   "Caixote_rua",
+   "txt_LOCK",
+   "txt_BEFORE 6:01"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "REF-005"
+ ],
+ "use": "Chegada do elevador no alto. DockLock prende a plataforma na borda leste.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   0.8,
+   -1,
+   0.5
+  ],
+  [
+   -0.6,
+   1,
+   0.6
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "Roof7Dock.glb",
+ "glbBytes": 766116
+}

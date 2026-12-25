@@ -1,0 +1,1473 @@
+{
+ "id": "UPT-ARC-006",
+ "name": "ClockGatehouse",
+ "title": "Pórtico do relógio com arco",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -14.8504,
+   0.0,
+   -19.0415
+  ],
+  "max": [
+   14.8507,
+   27.8017,
+   19.0421
+  ],
+  "size": [
+   29.7011,
+   27.8017,
+   38.0836
+  ]
+ },
+ "triangles": 3092,
+ "filmTriangles": 3092,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_BrickCream",
+   "UPT_BrickRed",
+   "UPT_BulboB",
+   "UPT_CopperMetal",
+   "UPT_CorrugatedCopper",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_IronDark",
+   "UPT_PlasterCream",
+   "UPT_PlasterTeal",
+   "UPT_RoofMetal",
+   "UPT_StonePaving"
+  ]
+ },
+ "components": [
+  {
+   "name": "Gatehouse__BrickRed",
+   "component": "Gatehouse",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 36,
+   "sizeStuds": [
+    28.2003,
+    17.001,
+    7.0014
+   ],
+   "centerFromAssetOrigin": [
+    -0.3998,
+    9.5002,
+    13.8086
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.3998,
+    -9.5002,
+    -13.8086
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "Gatehouse__EnamelCream",
+   "component": "Gatehouse",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 240,
+   "sizeStuds": [
+    28.6021,
+    19.2021,
+    7.7021
+   ],
+   "centerFromAssetOrigin": [
+    -0.5,
+    10.6007,
+    13.9086
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.5,
+    -10.6007,
+    -13.9086
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Gatehouse__CopperMetal",
+   "component": "Gatehouse",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 220,
+   "sizeStuds": [
+    28.3035,
+    23.6025,
+    7.7808
+   ],
+   "centerFromAssetOrigin": [
+    -0.5,
+    12.8009,
+    14.0972
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.5,
+    -12.8009,
+    -14.0972
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Gatehouse__EnamelTeal",
+   "component": "Gatehouse",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 348,
+   "sizeStuds": [
+    24.801,
+    8.6007,
+    2.4781
+   ],
+   "centerFromAssetOrigin": [
+    0.5002,
+    16.6004,
+    16.4695
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.5002,
+    -16.6004,
+    -16.4695
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Gatehouse__BrickCream",
+   "component": "Gatehouse",
+   "kind": "tile",
+   "material": "UPT_BrickCream",
+   "triangles": 12,
+   "sizeStuds": [
+    6.6,
+    2.0,
+    6.0
+   ],
+   "centerFromAssetOrigin": [
+    0.5,
+    19.0,
+    14.3086
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.5,
+    -19.0,
+    -14.3086
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb48d",
+   "transparency": 0
+  },
+  {
+   "name": "Gatehouse__BrassMetal",
+   "component": "Gatehouse",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 500,
+   "sizeStuds": [
+    10.7835,
+    8.3192,
+    4.9375
+   ],
+   "centerFromAssetOrigin": [
+    0.5002,
+    20.7604,
+    16.5734
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.5002,
+    -20.7604,
+    -16.5734
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Gatehouse__Glow",
+   "component": "Gatehouse",
+   "kind": "neon",
+   "material": "UPT_BulboB",
+   "triangles": 384,
+   "sizeStuds": [
+    24.1004,
+    1.1007,
+    1.1007
+   ],
+   "centerFromAssetOrigin": [
+    0.5002,
+    21.3,
+    16.1086
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.5002,
+    -21.3,
+    -16.1086
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "Gatehouse__IronDark",
+   "component": "Gatehouse",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 32,
+   "sizeStuds": [
+    0.4333,
+    16.5,
+    0.4267
+   ],
+   "centerFromAssetOrigin": [
+    -13.0,
+    9.25,
+    17.7019
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    13.0,
+    -9.25,
+    -17.7019
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Gatehouse__RoofMetal",
+   "component": "Gatehouse",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 64,
+   "sizeStuds": [
+    28.2685,
+    1.9007,
+    8.7688
+   ],
+   "centerFromAssetOrigin": [
+    -0.4498,
+    19.15,
+    13.8086
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.4498,
+    -19.15,
+    -13.8086
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "BackStreet__StonePaving",
+   "component": "BackStreet",
+   "kind": "tile",
+   "material": "UPT_StonePaving",
+   "triangles": 12,
+   "sizeStuds": [
+    20.0,
+    1.0,
+    16.0
+   ],
+   "centerFromAssetOrigin": [
+    -0.5,
+    0.5,
+    3.3086
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.5,
+    -0.5,
+    -3.3086
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#a39480",
+   "transparency": 0
+  },
+  {
+   "name": "BackStreet__BrickCream",
+   "component": "BackStreet",
+   "kind": "tile",
+   "material": "UPT_BrickCream",
+   "triangles": 192,
+   "sizeStuds": [
+    11.0042,
+    7.1404,
+    12.9004
+   ],
+   "centerFromAssetOrigin": [
+    -0.5,
+    4.1502,
+    -3.6916
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.5,
+    -4.1502,
+    3.6916
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb48d",
+   "transparency": 0
+  },
+  {
+   "name": "BackStreet__PlasterCream",
+   "component": "BackStreet",
+   "kind": "tile",
+   "material": "UPT_PlasterCream",
+   "triangles": 12,
+   "sizeStuds": [
+    24.0,
+    22.0,
+    8.0
+   ],
+   "centerFromAssetOrigin": [
+    -0.5,
+    16.0,
+    -14.6914
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.5,
+    -16.0,
+    14.6914
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#dcc9a2",
+   "transparency": 0
+  },
+  {
+   "name": "BackStreet__EnamelCream",
+   "component": "BackStreet",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 36,
+   "sizeStuds": [
+    29.7011,
+    11.5007,
+    26.7007
+   ],
+   "centerFromAssetOrigin": [
+    0.0002,
+    21.5997,
+    -5.6911
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -21.5997,
+    5.6911
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "BackStreet__CopperMetal",
+   "component": "BackStreet",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 280,
+   "sizeStuds": [
+    26.3521,
+    26.8039,
+    26.6775
+   ],
+   "centerFromAssetOrigin": [
+    -1.501,
+    14.3998,
+    -5.5277
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.501,
+    -14.3998,
+    5.5277
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "BackStreet__IronDark",
+   "component": "BackStreet",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 480,
+   "sizeStuds": [
+    20.5279,
+    18.8035,
+    18.4042
+   ],
+   "centerFromAssetOrigin": [
+    -0.6801,
+    10.4,
+    -1.3914
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.6801,
+    -10.4,
+    1.3914
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "BackStreet__BrassMetal",
+   "component": "BackStreet",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 136,
+   "sizeStuds": [
+    17.3026,
+    22.8007,
+    0.3111
+   ],
+   "centerFromAssetOrigin": [
+    -2.1993,
+    16.4,
+    -10.3463
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.1993,
+    -16.4,
+    10.3463
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "BackStreet__PlasterTeal",
+   "component": "BackStreet",
+   "kind": "tile",
+   "material": "UPT_PlasterTeal",
+   "triangles": 12,
+   "sizeStuds": [
+    8.0,
+    18.0,
+    12.0
+   ],
+   "centerFromAssetOrigin": [
+    -10.5,
+    10.0,
+    1.3086
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    10.5,
+    -10.0,
+    -1.3086
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3d7a74",
+   "transparency": 0
+  },
+  {
+   "name": "BackStreet__CorrugatedCopper",
+   "component": "BackStreet",
+   "kind": "tile",
+   "material": "UPT_CorrugatedCopper",
+   "triangles": 12,
+   "sizeStuds": [
+    8.5,
+    15.0,
+    12.0
+   ],
+   "centerFromAssetOrigin": [
+    10.25,
+    8.5,
+    1.3086
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -10.25,
+    -8.5,
+    -1.3086
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#a8623a",
+   "transparency": 0
+  },
+  {
+   "name": "BackStreet__EnamelTeal",
+   "component": "BackStreet",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 84,
+   "sizeStuds": [
+    8.9471,
+    15.0042,
+    12.446
+   ],
+   "centerFromAssetOrigin": [
+    10.2014,
+    8.5,
+    1.3566
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -10.2014,
+    -8.5,
+    -1.3566
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  0.5,
+  -1.0,
+  -47.3086
+ ],
+ "lights": [
+  {
+   "at": [
+    -0.5,
+    8.2,
+    12.3086
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 420.0,
+   "name": "Arco"
+  },
+  {
+   "at": [
+    -0.5,
+    12.0,
+    0.3086
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 700.0,
+   "name": "Fundo"
+  }
+ ],
+ "previewSpot": {
+  "at": [
+   0.5,
+   1.0,
+   21.3086
+  ],
+  "dir": [
+   -0.3,
+   -1,
+   0.2
+  ],
+  "radius": 10
+ },
+ "placements": {
+  "file": "ClockGatehouse.placements.json",
+  "total": 93,
+  "byAsset": {
+   "WindowKit/WindowA": 24,
+   "WindowKit/WindowF": 26,
+   "WindowKit/WindowD": 21,
+   "WindowKit/WindowB": 22
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.5,
+     16.0,
+     -14.6914
+    ],
+    "size": [
+     24.0,
+     22.0,
+     8.0
+    ]
+   },
+   {
+    "center": [
+     -10.5,
+     10.0,
+     1.3086
+    ],
+    "size": [
+     8.0,
+     18.0,
+     12.0
+    ]
+   },
+   {
+    "center": [
+     10.25,
+     8.5,
+     1.3086
+    ],
+    "size": [
+     8.5,
+     15.0,
+     12.0
+    ]
+   },
+   {
+    "center": [
+     9.3,
+     9.5,
+     13.8086
+    ],
+    "size": [
+     8.801,
+     17.001,
+     7.001
+    ]
+   },
+   {
+    "center": [
+     -10.2,
+     9.5,
+     13.8086
+    ],
+    "size": [
+     8.6,
+     17.0,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     -0.3,
+     13.7,
+     13.8086
+    ],
+    "size": [
+     11.201,
+     8.601,
+     7.001
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     0.5,
+     3.3086
+    ],
+    "size": [
+     20.0,
+     1.0,
+     16.0
+    ]
+   },
+   {
+    "center": [
+     0.5,
+     15.6,
+     14.8086
+    ],
+    "size": [
+     7.003,
+     7.403,
+     5.603
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     27.1,
+     -14.6914
+    ],
+    "size": [
+     24.7,
+     0.5,
+     8.7
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     18.0,
+     13.9086
+    ],
+    "size": [
+     28.602,
+     0.452,
+     7.702
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     9.5,
+     13.9086
+    ],
+    "size": [
+     28.601,
+     0.451,
+     7.701
+    ]
+   },
+   {
+    "center": [
+     0.5,
+     19.0,
+     14.3086
+    ],
+    "size": [
+     6.6,
+     2.0,
+     6.0
+    ]
+   },
+   {
+    "center": [
+     10.25,
+     16.1,
+     1.3086
+    ],
+    "size": [
+     9.201,
+     0.501,
+     12.701
+    ]
+   },
+   {
+    "center": [
+     -10.5,
+     19.1,
+     1.3086
+    ],
+    "size": [
+     8.701,
+     0.501,
+     12.701
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     26.5,
+     -14.6914
+    ],
+    "size": [
+     24.35,
+     0.22,
+     8.35
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     17.64,
+     13.9086
+    ],
+    "size": [
+     28.303,
+     0.204,
+     7.404
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     9.14,
+     13.9086
+    ],
+    "size": [
+     28.303,
+     0.203,
+     7.403
+    ]
+   },
+   {
+    "center": [
+     10.25,
+     15.5,
+     1.3086
+    ],
+    "size": [
+     8.85,
+     0.22,
+     12.35
+    ]
+   },
+   {
+    "center": [
+     -10.5,
+     18.5,
+     1.3086
+    ],
+    "size": [
+     8.354,
+     0.224,
+     12.354
+    ]
+   },
+   {
+    "center": [
+     0.5,
+     20.0,
+     14.3086
+    ],
+    "size": [
+     7.403,
+     0.404,
+     6.804
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     3.52,
+     -2.4914
+    ],
+    "size": [
+     11.004,
+     0.844,
+     0.904
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     6.46,
+     -8.0914
+    ],
+    "size": [
+     11.004,
+     0.844,
+     0.904
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     3.1,
+     -1.6914
+    ],
+    "size": [
+     11.003,
+     0.844,
+     0.904
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     6.04,
+     -7.2914
+    ],
+    "size": [
+     11.003,
+     0.844,
+     0.904
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     5.62,
+     -6.4914
+    ],
+    "size": [
+     11.003,
+     0.843,
+     0.903
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     2.68,
+     -0.8914
+    ],
+    "size": [
+     11.003,
+     0.843,
+     0.903
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     5.2,
+     -5.6914
+    ],
+    "size": [
+     11.002,
+     0.842,
+     0.902
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     2.26,
+     -0.0914
+    ],
+    "size": [
+     11.002,
+     0.842,
+     0.902
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     4.78,
+     -4.8914
+    ],
+    "size": [
+     11.001,
+     0.841,
+     0.901
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     1.84,
+     0.7086
+    ],
+    "size": [
+     11.001,
+     0.841,
+     0.901
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     7.3,
+     -9.6914
+    ],
+    "size": [
+     11.001,
+     0.841,
+     0.901
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     1.42,
+     1.5086
+    ],
+    "size": [
+     11.001,
+     0.841,
+     0.901
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     4.36,
+     -4.0914
+    ],
+    "size": [
+     11.001,
+     0.841,
+     0.901
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     3.94,
+     -3.2914
+    ],
+    "size": [
+     11.0,
+     0.84,
+     0.9
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     6.88,
+     -8.8914
+    ],
+    "size": [
+     11.0,
+     0.84,
+     0.9
+    ]
+   },
+   {
+    "center": [
+     -0.5,
+     1.0,
+     2.3086
+    ],
+    "size": [
+     11.0,
+     0.84,
+     0.9
+    ]
+   },
+   {
+    "center": [
+     11.25,
+     16.0,
+     -10.5714
+    ],
+    "size": [
+     0.553,
+     22.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     -12.25,
+     16.0,
+     -10.5714
+    ],
+    "size": [
+     0.552,
+     22.002,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     -6.38,
+     10.0,
+     -4.4414
+    ],
+    "size": [
+     0.304,
+     18.004,
+     0.554
+    ]
+   },
+   {
+    "center": [
+     -6.38,
+     10.0,
+     7.0586
+    ],
+    "size": [
+     0.303,
+     18.003,
+     0.553
+    ]
+   },
+   {
+    "center": [
+     -6.75,
+     10.0,
+     7.4286
+    ],
+    "size": [
+     0.551,
+     18.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     -14.25,
+     10.0,
+     7.4286
+    ],
+    "size": [
+     0.551,
+     18.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     5.88,
+     8.5,
+     7.0586
+    ],
+    "size": [
+     0.304,
+     15.004,
+     0.554
+    ]
+   },
+   {
+    "center": [
+     5.88,
+     8.5,
+     -4.4414
+    ],
+    "size": [
+     0.304,
+     15.004,
+     0.554
+    ]
+   },
+   {
+    "center": [
+     14.25,
+     8.5,
+     7.4286
+    ],
+    "size": [
+     0.552,
+     15.002,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     6.25,
+     8.5,
+     7.4286
+    ],
+    "size": [
+     0.551,
+     15.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     4.95,
+     3.6,
+     17.3586
+    ],
+    "size": [
+     0.901,
+     5.201,
+     0.501
+    ]
+   },
+   {
+    "center": [
+     -5.95,
+     3.6,
+     17.3586
+    ],
+    "size": [
+     0.9,
+     5.2,
+     0.5
+    ]
+   },
+   {
+    "center": [
+     -5.865,
+     6.5792,
+     17.3886
+    ],
+    "size": [
+     1.254,
+     0.904,
+     0.404
+    ],
+    "quaternion": [
+     -0.0,
+     0.0,
+     -0.05607,
+     0.99843
+    ]
+   },
+   {
+    "center": [
+     -5.5964,
+     7.3207,
+     17.3886
+    ],
+    "size": [
+     1.253,
+     0.902,
+     0.404
+    ],
+    "quaternion": [
+     -0.0,
+     0.0,
+     -0.16751,
+     0.98587
+    ]
+   },
+   {
+    "center": [
+     -5.0724,
+     8.0077,
+     17.3886
+    ],
+    "size": [
+     1.252,
+     0.902,
+     0.403
+    ],
+    "quaternion": [
+     -0.0,
+     0.0,
+     -0.27684,
+     0.96092
+    ]
+   },
+   {
+    "center": [
+     3.3184,
+     8.6042,
+     17.3886
+    ],
+    "size": [
+     1.252,
+     0.901,
+     0.402
+    ],
+    "quaternion": [
+     0.0,
+     0.0,
+     0.38268,
+     0.92388
+    ]
+   },
+   {
+    "center": [
+     -4.3184,
+     8.6042,
+     17.3886
+    ],
+    "size": [
+     1.252,
+     0.901,
+     0.402
+    ],
+    "quaternion": [
+     0.0,
+     0.0,
+     -0.38268,
+     0.92388
+    ]
+   },
+   {
+    "center": [
+     4.0723,
+     8.0083,
+     17.3886
+    ],
+    "size": [
+     1.251,
+     0.901,
+     0.401
+    ],
+    "quaternion": [
+     0.0,
+     0.0,
+     0.27684,
+     0.96092
+    ]
+   },
+   {
+    "center": [
+     4.5968,
+     7.3225,
+     17.3886
+    ],
+    "size": [
+     1.251,
+     0.9,
+     0.401
+    ],
+    "quaternion": [
+     0.0,
+     0.0,
+     0.16751,
+     0.98587
+    ]
+   },
+   {
+    "center": [
+     4.866,
+     6.5807,
+     17.3886
+    ],
+    "size": [
+     1.25,
+     0.9,
+     0.4
+    ],
+    "quaternion": [
+     0.0,
+     0.0,
+     0.05607,
+     0.99843
+    ]
+   }
+  ],
+  "found": 56
+ },
+ "tags": [
+  "Landmark"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "portico, predio",
+  "filmObjects": [
+   "Portico",
+   "Fundo_rua",
+   "Casa_fundo",
+   "Casa_f1",
+   "Casa_f2",
+   "jan"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "VHS-01C",
+  "REF-001-Q3"
+ ],
+ "use": "Fecha a rua ao norte. Recebe StationTowerClock e GravityFlipBoard no alto do arco.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.4,
+   -1,
+   0.3
+  ],
+  [
+   0.5,
+   -1,
+   0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ClockGatehouse.glb",
+ "glbBytes": 175872
+}

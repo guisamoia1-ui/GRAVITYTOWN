@@ -1,0 +1,717 @@
+{
+ "id": "UPT-INF-001",
+ "name": "DispatchConveyor",
+ "title": "Central de entregas: bancada com esteira de roletes",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -0.846,
+   -0.0018,
+   -1.4703
+  ],
+  "max": [
+   0.846,
+   2.4622,
+   1.3521
+  ],
+  "size": [
+   1.6921,
+   2.4639,
+   2.8224
+  ]
+ },
+ "triangles": 1948,
+ "filmTriangles": 4240,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.802,
+  "texelsPerStud": 147.0
+ },
+ "components": [
+  {
+   "name": "Frame",
+   "component": "Frame",
+   "kind": "atlas",
+   "triangles": 796,
+   "sizeStuds": [
+    1.691,
+    2.4639,
+    2.8224
+   ],
+   "centerFromAssetOrigin": [
+    -0.0005,
+    1.2302,
+    -0.0591
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0005,
+    -1.2302,
+    0.0591
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller01",
+   "component": "Roller01",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.6904,
+    0.153,
+    0.153
+   ],
+   "centerFromAssetOrigin": [
+    0.0002,
+    1.965,
+    -1.21
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    -1.21
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller02",
+   "component": "Roller02",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.692,
+    0.1514,
+    0.1514
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    1.965,
+    -0.99
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    -0.99
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller03",
+   "component": "Roller03",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.691,
+    0.153,
+    0.153
+   ],
+   "centerFromAssetOrigin": [
+    -0.0005,
+    1.965,
+    -0.77
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    -0.77
+   ],
+   "pivotFromMeshCenter": [
+    0.0005,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller04",
+   "component": "Roller04",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.6917,
+    0.1507,
+    0.1507
+   ],
+   "centerFromAssetOrigin": [
+    0.0002,
+    1.965,
+    -0.55
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    -0.55
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller05",
+   "component": "Roller05",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.692,
+    0.1528,
+    0.1528
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    1.965,
+    -0.33
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    -0.33
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller06",
+   "component": "Roller06",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.691,
+    0.15,
+    0.15
+   ],
+   "centerFromAssetOrigin": [
+    0.0002,
+    1.965,
+    -0.11
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    -0.11
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller07",
+   "component": "Roller07",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.692,
+    0.1521,
+    0.1521
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    1.965,
+    0.11
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    0.11
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller08",
+   "component": "Roller08",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.6903,
+    0.153,
+    0.153
+   ],
+   "centerFromAssetOrigin": [
+    0.0002,
+    1.965,
+    0.33
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    0.33
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller09",
+   "component": "Roller09",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.6919,
+    0.1514,
+    0.1514
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    1.965,
+    0.55
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    0.55
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller10",
+   "component": "Roller10",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.6909,
+    0.153,
+    0.153
+   ],
+   "centerFromAssetOrigin": [
+    -0.0005,
+    1.965,
+    0.77
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    0.77
+   ],
+   "pivotFromMeshCenter": [
+    0.0005,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller11",
+   "component": "Roller11",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.6916,
+    0.1507,
+    0.1507
+   ],
+   "centerFromAssetOrigin": [
+    0.0002,
+    1.965,
+    0.99
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    0.99
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Roller12",
+   "component": "Roller12",
+   "kind": "atlas",
+   "triangles": 96,
+   "sizeStuds": [
+    1.6919,
+    0.1528,
+    0.1528
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    1.965,
+    1.21
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    1.965,
+    1.21
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "Roller01": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller02": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller03": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller04": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller05": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller06": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller07": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller08": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller09": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller10": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller11": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Roller12": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "BoxSeat": [
+   -0.0,
+   2.57,
+   -0.78
+  ],
+  "BeltStart": [
+   -0.0,
+   2.04,
+   1.35
+  ],
+  "BeltEnd": [
+   -0.0,
+   2.04,
+   -1.35
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.0,
+     1.94,
+     -0.0
+    ],
+    "size": [
+     1.6,
+     0.24,
+     2.7
+    ]
+   },
+   {
+    "center": [
+     -0.8,
+     2.04,
+     -0.0
+    ],
+    "size": [
+     0.14,
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "center": [
+     0.8,
+     2.04,
+     -0.0
+    ],
+    "size": [
+     0.14,
+     0.4,
+     2.7
+    ]
+   },
+   {
+    "center": [
+     -0.0,
+     0.69,
+     -0.0
+    ],
+    "size": [
+     1.25,
+     0.1,
+     2.4
+    ]
+   },
+   {
+    "center": [
+     -0.655,
+     0.94,
+     -1.21
+    ],
+    "size": [
+     0.18,
+     1.9,
+     0.18
+    ]
+   },
+   {
+    "center": [
+     0.655,
+     0.94,
+     -1.21
+    ],
+    "size": [
+     0.18,
+     1.9,
+     0.18
+    ]
+   },
+   {
+    "center": [
+     -0.655,
+     0.94,
+     1.21
+    ],
+    "size": [
+     0.18,
+     1.9,
+     0.18
+    ]
+   },
+   {
+    "center": [
+     0.655,
+     0.94,
+     1.21
+    ],
+    "size": [
+     0.18,
+     1.9,
+     0.18
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Station",
+  "Animatable",
+  "Dispatch"
+ ],
+ "labels": [
+  {
+   "texto": "PREPARE",
+   "altura_studs": 0.103,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "Frame",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "RING UP. TAG ON.",
+   "altura_studs": 0.064,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "Frame",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Doze roletes separados: giram no próprio eixo.",
+  "A caixa anda sobre os roletes: usar um volume liso invisível com AssemblyLinearVelocity, não a colisão dos roletes."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "bancada",
+  "filmObjects": [
+   "Bancada",
+   "Placas_bancada",
+   "txt_PREPARE",
+   "txt_RING UP. TAG ON."
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02A",
+  "VHS-02B",
+  "REF-005"
+ ],
+ "use": "Onde a caixa ROOF 7 é preparada e etiquetada.",
+ "previewFront": false,
+ "previewStates": [
+  {},
+  {}
+ ],
+ "glb": "DispatchConveyor.glb",
+ "glbBytes": 553336
+}

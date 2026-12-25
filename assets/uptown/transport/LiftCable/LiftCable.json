@@ -1,0 +1,123 @@
+{
+ "id": "UPT-TRN-012",
+ "name": "LiftCable",
+ "title": "Cabo de aço, módulo de 10 studs",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "ponta de baixo",
+ "boundsStuds": {
+  "min": [
+   -0.055,
+   0.0,
+   -0.055
+  ],
+  "max": [
+   0.055,
+   10.0,
+   0.055
+  ],
+  "size": [
+   0.11,
+   10.0,
+   0.11
+  ]
+ },
+ "triangles": 32,
+ "filmTriangles": 32,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.043,
+  "texelsPerStud": 28.8
+ },
+ "components": [
+  {
+   "name": "Cable",
+   "component": "Cable",
+   "kind": "atlas",
+   "triangles": 32,
+   "sizeStuds": [
+    0.11,
+    10.0,
+    0.11
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    5.0,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     5.0,
+     0.0
+    ],
+    "size": [
+     0.11,
+     10.0,
+     0.11
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Transport"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/montar das cenas 2 e 3.py",
+  "function": "bloco Cabo_aco",
+  "filmObjects": [
+   "Cabo0",
+   "Cabo1"
+  ],
+  "tapes": [
+   2,
+   3
+  ]
+ },
+ "refs": [
+  "VHS-02C"
+ ],
+ "use": "Escalar só na altura. Para cabo que muda de tamanho, uma Part cilíndrica ou RodConstraint resolve melhor.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "LiftCable.glb",
+ "glbBytes": 18268
+}

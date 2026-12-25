@@ -1,0 +1,579 @@
+{
+ "id": "UPT-ARC-001",
+ "name": "MainStreet",
+ "title": "Rua principal: calçamento, corrimões, balaustrada",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -9.5253,
+   0.0,
+   -47.9868
+  ],
+  "max": [
+   9.525,
+   4.5022,
+   47.9853
+  ],
+  "size": [
+   19.0504,
+   4.5022,
+   95.9721
+  ]
+ },
+ "triangles": 19286,
+ "filmTriangles": 19956,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_BrickCream",
+   "UPT_CheckerPlate",
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_Giz",
+   "UPT_HazardStripe",
+   "UPT_IronDark",
+   "UPT_SteelMetal",
+   "UPT_StonePaving"
+  ]
+ },
+ "components": [
+  {
+   "name": "Main__StonePaving",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_StonePaving",
+   "triangles": 12,
+   "sizeStuds": [
+    18.5,
+    1.0,
+    80.0
+   ],
+   "centerFromAssetOrigin": [
+    0.275,
+    0.5,
+    7.985
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.275,
+    -0.5,
+    -7.985
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#a39480",
+   "transparency": 0
+  },
+  {
+   "name": "Main__CheckerPlate",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_CheckerPlate",
+   "triangles": 480,
+   "sizeStuds": [
+    4.8292,
+    0.0816,
+    79.9439
+   ],
+   "centerFromAssetOrigin": [
+    4.3875,
+    1.012,
+    -8.0148
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.3875,
+    -1.012,
+    8.0148
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5d646a",
+   "transparency": 0
+  },
+  {
+   "name": "Main__SteelMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 9024,
+   "sizeStuds": [
+    10.0386,
+    0.3558,
+    79.6224
+   ],
+   "centerFromAssetOrigin": [
+    1.6619,
+    1.16,
+    -8.015
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.6619,
+    -1.16,
+    8.015
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Main__HazardStripe",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_HazardStripe",
+   "triangles": 324,
+   "sizeStuds": [
+    3.3939,
+    1.9678,
+    79.9018
+   ],
+   "centerFromAssetOrigin": [
+    3.3199,
+    1.9682,
+    -8.0159
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.3199,
+    -1.9682,
+    8.0159
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e0a02c",
+   "transparency": 0
+  },
+  {
+   "name": "Main__IronDark",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 4248,
+   "sizeStuds": [
+    14.2726,
+    3.0174,
+    79.558
+   ],
+   "centerFromAssetOrigin": [
+    -1.9692,
+    2.4934,
+    7.7351
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.9692,
+    -2.4934,
+    -7.7351
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Main__CopperMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 200,
+   "sizeStuds": [
+    14.2718,
+    3.1564,
+    80.0011
+   ],
+   "centerFromAssetOrigin": [
+    -2.1098,
+    2.5725,
+    7.9848
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.1098,
+    -2.5725,
+    -7.9848
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Main__BrickCream",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_BrickCream",
+   "triangles": 24,
+   "sizeStuds": [
+    0.7007,
+    1.0007,
+    80.0004
+   ],
+   "centerFromAssetOrigin": [
+    -9.075,
+    1.5,
+    7.9848
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    9.075,
+    -1.5,
+    -7.9848
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb48d",
+   "transparency": 0
+  },
+  {
+   "name": "Main__EnamelCream",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 24,
+   "sizeStuds": [
+    0.9007,
+    0.1607,
+    80.0004
+   ],
+   "centerFromAssetOrigin": [
+    -9.075,
+    2.05,
+    7.9848
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    9.075,
+    -2.05,
+    -7.9848
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Main__EnamelTeal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 568,
+   "sizeStuds": [
+    14.2088,
+    3.0542,
+    78.24
+   ],
+   "centerFromAssetOrigin": [
+    -2.0927,
+    2.525,
+    7.985
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.0927,
+    -2.525,
+    -7.985
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Main__BrassMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 4172,
+   "sizeStuds": [
+    14.3492,
+    0.8841,
+    78.3709
+   ],
+   "centerFromAssetOrigin": [
+    -2.0975,
+    4.0601,
+    7.985
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.0975,
+    -4.0601,
+    -7.985
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Main__Text",
+   "component": "Main",
+   "kind": "text",
+   "material": "UPT_Giz",
+   "triangles": 210,
+   "sizeStuds": [
+    0.0,
+    0.1812,
+    13.0261
+   ],
+   "centerFromAssetOrigin": [
+    4.886,
+    3.2707,
+    5.8568
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.886,
+    -3.2707,
+    -5.8568
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#f3ecd8",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  -0.025,
+  -1.0,
+  -7.985
+ ],
+ "lights": [
+  {
+   "at": [
+    -5.175,
+    6.4,
+    -0.015
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 260.0,
+   "name": "Poste1_luz"
+  },
+  {
+   "at": [
+    -5.575,
+    6.4,
+    -16.015
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 260.0,
+   "name": "Poste2_luz"
+  },
+  {
+   "at": [
+    -4.975,
+    6.4,
+    14.985
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 260.0,
+   "name": "Poste3_luz"
+  }
+ ],
+ "previewSpot": {
+  "at": [
+   1.525,
+   1.0,
+   16.985
+  ],
+  "dir": [
+   -0.5,
+   -1,
+   0.35
+  ],
+  "radius": 9
+ },
+ "placements": {
+  "file": "MainStreet.placements.json",
+  "total": 12,
+  "byAsset": {
+   "StreetBench": 3,
+   "TrashBin": 3,
+   "StreetLamp": 3,
+   "Planter": 3
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     0.275,
+     0.5,
+     7.985
+    ],
+    "size": [
+     18.5,
+     1.0,
+     80.0
+    ]
+   },
+   {
+    "center": [
+     -9.075,
+     1.5,
+     28.235
+    ],
+    "size": [
+     0.7,
+     1.0,
+     39.5
+    ]
+   },
+   {
+    "center": [
+     -9.075,
+     1.5,
+     -18.515
+    ],
+    "size": [
+     0.701,
+     1.001,
+     27.001
+    ]
+   },
+   {
+    "center": [
+     3.275,
+     1.012,
+     -8.0159
+    ],
+    "size": [
+     2.604,
+     0.082,
+     79.942
+    ]
+   },
+   {
+    "center": [
+     6.025,
+     1.012,
+     -8.0147
+    ],
+    "size": [
+     1.554,
+     0.082,
+     79.944
+    ]
+   }
+  ],
+  "found": 5
+ },
+ "tags": [
+  "District",
+  "Walkable"
+ ],
+ "labels": [
+  {
+   "texto": "CLIP IN"
+  },
+  {
+   "texto": "CLIP IN"
+  }
+ ],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "rua",
+  "filmObjects": [
+   "Rua",
+   "Banco",
+   "Lixeira",
+   "Jardim",
+   "Poste1..3"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-001-Q3"
+ ],
+ "use": "Espinha do primeiro distrito. O trilho de ancoragem corre em x 4,9, a 3 studs do chão (medida do filme).",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.35,
+   -1,
+   0.55
+  ],
+  [
+   -1,
+   0.5,
+   0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "MainStreet.glb",
+ "glbBytes": 974040
+}

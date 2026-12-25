@@ -1,0 +1,449 @@
+{
+ "id": "UPT-TRN-002",
+ "name": "CargoLiftOpen",
+ "title": "Plataforma de carga aberta (primeiro desenho do LIFT 2)",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do piso",
+ "boundsStuds": {
+  "min": [
+   -3.1011,
+   -0.2111,
+   -2.56
+  ],
+  "max": [
+   3.1003,
+   4.1454,
+   2.701
+  ],
+  "size": [
+   6.2014,
+   4.3565,
+   5.261
+  ]
+ },
+ "triangles": 4960,
+ "filmTriangles": 5208,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_FolhaV",
+   "UPT_IronDark",
+   "UPT_Juta",
+   "UPT_LampPlat",
+   "UPT_SteelMetal",
+   "UPT_Vaso",
+   "UPT_WebbingOrange"
+  ]
+ },
+ "components": [
+  {
+   "name": "Platform__EnamelTeal",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 396,
+   "sizeStuds": [
+    5.6392,
+    3.5632,
+    5.0607
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    1.5705,
+    0.0003
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -1.5705,
+    -0.0003
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__IronDark",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 924,
+   "sizeStuds": [
+    4.8042,
+    0.3234,
+    4.8042
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    0.0097,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0097,
+    0.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__CopperMetal",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 300,
+   "sizeStuds": [
+    5.8363,
+    3.4535,
+    5.0614
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    1.9254,
+    0.0696
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -1.9254,
+    -0.0696
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__SteelMetal",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 464,
+   "sizeStuds": [
+    6.2014,
+    3.4926,
+    5.072
+   ],
+   "centerFromAssetOrigin": [
+    -0.0004,
+    1.5502,
+    0.165
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0004,
+    -1.5502,
+    -0.165
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__Juta",
+   "component": "Platform",
+   "kind": "plain",
+   "material": "UPT_Juta",
+   "triangles": 640,
+   "sizeStuds": [
+    2.7523,
+    1.1593,
+    1.24
+   ],
+   "centerFromAssetOrigin": [
+    -0.5558,
+    1.9353,
+    -0.75
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.5558,
+    -1.9353,
+    0.75
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b69a63",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__Vaso",
+   "component": "Platform",
+   "kind": "plain",
+   "material": "UPT_Vaso",
+   "triangles": 128,
+   "sizeStuds": [
+    0.84,
+    0.6,
+    0.84
+   ],
+   "centerFromAssetOrigin": [
+    0.1,
+    3.3,
+    0.9
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1,
+    -3.3,
+    -0.9
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#a5522f",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__FolhaV",
+   "component": "Platform",
+   "kind": "plain",
+   "material": "UPT_FolhaV",
+   "triangles": 1536,
+   "sizeStuds": [
+    0.8645,
+    0.5512,
+    0.9882
+   ],
+   "centerFromAssetOrigin": [
+    0.0489,
+    3.8698,
+    0.8945
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0489,
+    -3.8698,
+    -0.8945
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#55763a",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__WebbingOrange",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_WebbingOrange",
+   "triangles": 112,
+   "sizeStuds": [
+    1.987,
+    3.0032,
+    3.6643
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    1.694,
+    0.1681
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -1.694,
+    -0.1681
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9822b",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__Text",
+   "component": "Platform",
+   "kind": "text",
+   "material": "UPT_EnamelCream",
+   "triangles": 76,
+   "sizeStuds": [
+    1.0057,
+    0.22,
+    0.0
+   ],
+   "centerFromAssetOrigin": [
+    -0.4044,
+    -0.0095,
+    -2.56
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.4044,
+    0.0095,
+    2.56
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__Glow",
+   "component": "Platform",
+   "kind": "neon",
+   "material": "UPT_LampPlat",
+   "triangles": 384,
+   "sizeStuds": [
+    5.1804,
+    0.3807,
+    0.3807
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    3.8,
+    2.4
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -3.8,
+    -2.4
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb14a",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "BoxHook": [
+   2.25,
+   1.45,
+   -1.7
+  ]
+ },
+ "filmPosition": null,
+ "lights": [],
+ "previewSpot": null,
+ "placements": {
+  "file": "CargoLiftOpen.placements.json",
+  "total": 6,
+  "byAsset": {
+   "WoodCrateKit/CrateLarge": 6
+  }
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     -0.02,
+     -0.0
+    ],
+    "size": [
+     5.06,
+     0.38,
+     5.06
+    ]
+   },
+   {
+    "center": [
+     -0.0,
+     1.7,
+     2.35
+    ],
+    "size": [
+     5.6,
+     3.4,
+     0.34
+    ]
+   }
+  ],
+  "found": 2
+ },
+ "tags": [
+  "Transport"
+ ],
+ "labels": [
+  {
+   "texto": "LIFT 2"
+  }
+ ],
+ "notes": [
+  "Foi substituída por CargoLift2 a partir da Fita 02. Tem o gancho em U que segura a caixa pelo lado de fora."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "plataforma",
+  "filmObjects": [
+   "Plataforma",
+   "Carga0..5",
+   "Carga_macia",
+   "Plataforma_luz"
+  ],
+  "tapes": [
+   1
+  ]
+ },
+ "refs": [
+  "VHS-01C"
+ ],
+ "use": "Variante só de carga, sem guarda-corpo de passageiro.",
+ "previewFront": false,
+ "previewDirs": null,
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "CargoLiftOpen.glb",
+ "glbBytes": 248352
+}

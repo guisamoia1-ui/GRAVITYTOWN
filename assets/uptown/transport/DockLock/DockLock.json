@@ -1,0 +1,473 @@
+{
+ "id": "UPT-TRN-004",
+ "name": "DockLock",
+ "title": "Trava da doca: mostrador OPEN/LOCKED, alavanca e duas garras",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da carcaça",
+ "boundsStuds": {
+  "min": [
+   -0.611,
+   -1.0704,
+   -0.2322
+  ],
+  "max": [
+   0.37,
+   1.3317,
+   0.2337
+  ],
+  "size": [
+   0.981,
+   2.4021,
+   0.4659
+  ]
+ },
+ "triangles": 1736,
+ "filmTriangles": 2896,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.812,
+  "texelsPerStud": 340.6
+ },
+ "components": [
+  {
+   "name": "Case",
+   "component": "Case",
+   "kind": "atlas",
+   "triangles": 264,
+   "sizeStuds": [
+    0.74,
+    0.66,
+    0.411
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0155
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.0155
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Drum",
+   "component": "Drum",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    0.6042,
+    0.3842,
+    0.1405
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.02,
+    -0.1402
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.02,
+    -0.14
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.0002
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Lever",
+   "component": "Lever",
+   "kind": "atlas",
+   "triangles": 284,
+   "sizeStuds": [
+    0.2821,
+    1.3225,
+    0.2375
+   ],
+   "centerFromAssetOrigin": [
+    -0.47,
+    0.6705,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.47,
+    0.16,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.5105,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "ClawA",
+   "component": "ClawA",
+   "kind": "atlas",
+   "triangles": 168,
+   "sizeStuds": [
+    0.2915,
+    0.8004,
+    0.3584
+   ],
+   "centerFromAssetOrigin": [
+    0.0164,
+    -0.6702,
+    0.0545
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -0.36,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0164,
+    0.3102,
+    -0.0545
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "ClawB",
+   "component": "ClawB",
+   "kind": "atlas",
+   "triangles": 168,
+   "sizeStuds": [
+    0.2936,
+    0.8,
+    0.358
+   ],
+   "centerFromAssetOrigin": [
+    -0.0164,
+    -0.669,
+    -0.0532
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -0.36,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0164,
+    0.309,
+    0.0532
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LampOff",
+   "component": "LampOff",
+   "kind": "atlas",
+   "triangles": 240,
+   "sizeStuds": [
+    0.204,
+    0.1973,
+    0.204
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.418,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.38,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.038,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LampRed",
+   "component": "LampRed",
+   "kind": "atlas",
+   "triangles": 48,
+   "sizeStuds": [
+    0.2,
+    0.06,
+    0.2
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.35,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.38,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.03,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LampGreen",
+   "component": "LampGreen",
+   "kind": "atlas",
+   "triangles": 48,
+   "sizeStuds": [
+    0.2007,
+    0.0607,
+    0.2007
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.35,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.38,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.03,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LampRed_Glow",
+   "component": "LampRed",
+   "kind": "neon",
+   "triangles": 192,
+   "sizeStuds": [
+    0.17,
+    0.17,
+    0.17
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.43,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.38,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.05,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ff1408",
+   "transparency": 0
+  },
+  {
+   "name": "LampGreen_Glow",
+   "component": "LampGreen",
+   "kind": "neon",
+   "triangles": 192,
+   "sizeStuds": [
+    0.17,
+    0.17,
+    0.17
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.43,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.38,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.05,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#18d850",
+   "transparency": 0
+  }
+ ],
+ "motion": {
+  "Drum": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 180,
+   "unit": "graus"
+  },
+  "Lever": {
+   "type": "rotate",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "min": 16,
+   "max": -78,
+   "unit": "graus"
+  },
+  "ClawA": {
+   "type": "rotate",
+   "axis": [
+    -0.8988,
+    0.0,
+    0.4384
+   ],
+   "min": 62,
+   "max": 0,
+   "unit": "graus"
+  },
+  "ClawB": {
+   "type": "rotate",
+   "axis": [
+    0.8988,
+    0.0,
+    -0.4384
+   ],
+   "min": 62,
+   "max": 0,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "RailGrip": [
+   0.0,
+   -0.9,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.0,
+     0.0,
+     0.04
+    ],
+    "size": [
+     0.76,
+     0.68,
+     0.34
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Lock",
+  "StateDisplay",
+  "Animatable"
+ ],
+ "labels": [
+  {
+   "texto": "LOCKED",
+   "altura_studs": 0.128,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "Drum",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "OPEN",
+   "altura_studs": 0.128,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "Drum",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Lever: 16 graus aberta, -78 travada. Garras: 62 graus abertas, 0 fechadas.",
+  "LampOff, LampRed e LampGreen ocupam o mesmo lugar: deixar visível só uma."
+ ],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "trava_doca",
+  "filmObjects": [
+   "Trava_doca_caixa",
+   "Trava_doca_tambor",
+   "Alavanca_doca",
+   "Garra_doca-1",
+   "Garra_doca1"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "VHS-02C",
+  "REF-008-Q3"
+ ],
+ "use": "Mesmo idioma visual do LOCKED da caixa, em escala de máquina: puxa a alavanca, as garras mordem o corrimão da plataforma, o tambor vira.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "hide": [
+    "LampOff",
+    "LampGreen"
+   ],
+   "pose": {
+    "Lever": 16,
+    "ClawA": 62,
+    "ClawB": 62
+   }
+  },
+  {
+   "hide": [
+    "LampOff",
+    "LampRed"
+   ],
+   "pose": {
+    "Drum": 180,
+    "Lever": -78
+   }
+  }
+ ],
+ "glb": "DockLock.glb",
+ "glbBytes": 510196
+}

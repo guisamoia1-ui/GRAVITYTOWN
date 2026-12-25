@@ -1,0 +1,147 @@
+{
+ "id": "UPT-INF-035",
+ "name": "ClipInRailSign",
+ "title": "Plaquinha CLIP IN do corrimão",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da placa",
+ "boundsStuds": {
+  "min": [
+   -0.625,
+   -0.31,
+   -0.025
+  ],
+  "max": [
+   0.625,
+   0.31,
+   0.025
+  ],
+  "size": [
+   1.25,
+   0.62,
+   0.05
+  ]
+ },
+ "triangles": 44,
+ "filmTriangles": 924,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.977,
+  "texelsPerStud": 197.3
+ },
+ "components": [
+  {
+   "name": "Sign",
+   "component": "Sign",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    1.25,
+    0.62,
+    0.05
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     1.25,
+     0.62,
+     0.05
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Sign"
+ ],
+ "labels": [
+  {
+   "texto": "CLIP IN",
+   "altura_studs": 0.181,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f3ecd8",
+   "componente": "Sign",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "CLIP IN",
+   "altura_studs": 0.181,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f3ecd8",
+   "componente": "Sign",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "No filme o texto existe só na face oeste; aqui está nas duas."
+ ],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "rua",
+  "filmObjects": [
+   "Plaquinha",
+   "txt_CLIP IN"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-001-Q3"
+ ],
+ "use": "Prende no corrimão da rua, a 2,28 studs do chão.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ClipInRailSign.glb",
+ "glbBytes": 97008
+}

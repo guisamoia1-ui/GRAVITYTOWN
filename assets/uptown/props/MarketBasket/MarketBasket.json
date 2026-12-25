@@ -1,0 +1,205 @@
+{
+ "id": "UPT-PRP-011",
+ "name": "MarketBasket",
+ "title": "Cesto da feira com tampa e trinco",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -0.7807,
+   -0.0,
+   -0.6357
+  ],
+  "max": [
+   0.7807,
+   0.9587,
+   0.5307
+  ],
+  "size": [
+   1.5614,
+   0.9587,
+   1.1664
+  ]
+ },
+ "triangles": 2672,
+ "filmTriangles": 2672,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.775,
+  "texelsPerStud": 188.4
+ },
+ "components": [
+  {
+   "name": "Basket",
+   "component": "Basket",
+   "kind": "atlas",
+   "triangles": 2288,
+   "sizeStuds": [
+    1.5614,
+    0.9587,
+    1.1113
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.4793,
+    -0.0249
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.4793,
+    0.0249
+   ],
+   "openEdges": 6,
+   "doubleSided": false
+  },
+  {
+   "name": "Lid",
+   "component": "Lid",
+   "kind": "atlas",
+   "triangles": 308,
+   "sizeStuds": [
+    1.5428,
+    0.091,
+    1.0442
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.79,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    0.74,
+    0.52
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.05,
+    0.52
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Latch",
+   "component": "Latch",
+   "kind": "atlas",
+   "triangles": 76,
+   "sizeStuds": [
+    0.1836,
+    0.2575,
+    0.0714
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.593,
+    -0.6
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.5,
+    -0.6
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.093,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "Lid": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 72,
+   "unit": "graus"
+  },
+  "Latch": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 150,
+   "unit": "graus"
+  }
+ },
+ "attachments": {},
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.38,
+     -0.0
+    ],
+    "size": [
+     1.56,
+     0.76,
+     1.06
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Container",
+  "Lockable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/elenco4.py",
+  "function": "cesto_feira",
+  "filmObjects": [
+   "Cesto_feira",
+   "Cesto_feira_tampa",
+   "Cesto_feira_trinco"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04B",
+  "VHS-04C"
+ ],
+ "use": "Fechar o cesto antes das 18h: minijogo simples de travar carga.",
+ "previewFront": false,
+ "previewStates": [
+  {},
+  {
+   "pose": {
+    "Lid": 72,
+    "Latch": 150
+   }
+  }
+ ],
+ "glb": "MarketBasket.glb",
+ "glbBytes": 768044
+}

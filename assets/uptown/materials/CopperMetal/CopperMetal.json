@@ -1,0 +1,19 @@
+{
+ "name": "UPT_CopperMetal",
+ "kind": "tile",
+ "generatorMaterial": "cobre_novo",
+ "studsPerTile": 4.0,
+ "resolution": 512,
+ "baseMaterial": "Metal",
+ "averageColorSrgb": "#b4673a",
+ "metalnessMean": 1.0,
+ "roughnessMean": 0.302,
+ "seamError": 0.00047,
+ "innerStep": 0.0005,
+ "maps": [
+  "CopperMetal_Color.jpg",
+  "CopperMetal_Metalness.jpg",
+  "CopperMetal_Normal.jpg",
+  "CopperMetal_Roughness.jpg"
+ ]
+}

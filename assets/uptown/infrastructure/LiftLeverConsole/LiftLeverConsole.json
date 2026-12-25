@@ -1,0 +1,195 @@
+{
+ "id": "UPT-INF-004",
+ "name": "LiftLeverConsole",
+ "title": "Console de alavanca UP / HOLD",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -0.5754,
+   0.0,
+   -0.351
+  ],
+  "max": [
+   0.5754,
+   4.9722,
+   0.3904
+  ],
+  "size": [
+   1.1507,
+   4.9722,
+   0.7414
+  ]
+ },
+ "triangles": 520,
+ "filmTriangles": 1284,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.827,
+  "texelsPerStud": 115.4
+ },
+ "components": [
+  {
+   "name": "Console",
+   "component": "Console",
+   "kind": "atlas",
+   "triangles": 220,
+   "sizeStuds": [
+    1.1507,
+    3.2014,
+    0.7414
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    1.6007,
+    0.0197
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -1.6007,
+    -0.0197
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Lever",
+   "component": "Lever",
+   "kind": "atlas",
+   "triangles": 300,
+   "sizeStuds": [
+    0.44,
+    2.1191,
+    0.4
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    3.9126,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    3.05,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.8626,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "Lever": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 35,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "LeverHandle": [
+   0.0,
+   4.7,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     1.45,
+     -0.0
+    ],
+    "size": [
+     1.15,
+     2.9,
+     0.75
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Interactable",
+  "Animatable"
+ ],
+ "labels": [
+  {
+   "texto": "UP",
+   "altura_studs": 0.136,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "Console",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "HOLD",
+   "altura_studs": 0.117,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "Console",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Peça da versão V1/V2 do filme, anterior às fitas numeradas."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco/cenario.py",
+  "function": "alavanca, estacao (console)",
+  "filmObjects": [
+   "Alavanca"
+  ],
+  "tapes": [
+   "V1",
+   "V2"
+  ]
+ },
+ "refs": [
+  "REF-005",
+  "REF-006"
+ ],
+ "use": "Acionamento simples de máquina. Veio do primeiro corte (V1/V2).",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "Lever": 0
+   }
+  },
+  {
+   "pose": {
+    "Lever": 35
+   }
+  }
+ ],
+ "glb": "LiftLeverConsole.glb",
+ "glbBytes": 392628
+}

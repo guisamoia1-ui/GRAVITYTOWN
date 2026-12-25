@@ -1,0 +1,215 @@
+{
+ "id": "UPT-PRP-024",
+ "name": "MarketStalls",
+ "title": "Barracas de feira com lona listrada (2)",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "chão, entre as duas",
+ "boundsStuds": {
+  "min": [
+   -4.4003,
+   -0.0022,
+   -1.5014
+  ],
+  "max": [
+   4.4014,
+   4.3014,
+   1.2014
+  ],
+  "size": [
+   8.8017,
+   4.3036,
+   2.7028
+  ]
+ },
+ "triangles": 2120,
+ "filmTriangles": 2120,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.731,
+  "texelsPerStud": 82.8
+ },
+ "components": [
+  {
+   "name": "StallTeal",
+   "component": "StallTeal",
+   "kind": "atlas",
+   "triangles": 920,
+   "sizeStuds": [
+    3.8028,
+    4.3032,
+    2.7028
+   ],
+   "centerFromAssetOrigin": [
+    2.5,
+    2.1498,
+    -0.15
+   ],
+   "pivotFromAssetOrigin": [
+    2.5,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -2.1498,
+    0.15
+   ],
+   "openEdges": 32,
+   "doubleSided": true
+  },
+  {
+   "name": "StallCopper",
+   "component": "StallCopper",
+   "kind": "atlas",
+   "triangles": 920,
+   "sizeStuds": [
+    3.8007,
+    4.3025,
+    2.7007
+   ],
+   "centerFromAssetOrigin": [
+    -2.5,
+    2.1491,
+    -0.15
+   ],
+   "pivotFromAssetOrigin": [
+    -2.5,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -2.1491,
+    0.15
+   ],
+   "openEdges": 32,
+   "doubleSided": true
+  },
+  {
+   "name": "StallTeal_Glow",
+   "component": "StallTeal",
+   "kind": "neon",
+   "triangles": 140,
+   "sizeStuds": [
+    0.2535,
+    0.26,
+    0.2411
+   ],
+   "centerFromAssetOrigin": [
+    2.5,
+    3.25,
+    -1.1
+   ],
+   "pivotFromAssetOrigin": [
+    2.5,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -3.25,
+    1.1
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "StallCopper_Glow",
+   "component": "StallCopper",
+   "kind": "neon",
+   "triangles": 140,
+   "sizeStuds": [
+    0.2535,
+    0.26,
+    0.2411
+   ],
+   "centerFromAssetOrigin": [
+    -2.5,
+    3.25,
+    -1.1
+   ],
+   "pivotFromAssetOrigin": [
+    -2.5,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -3.25,
+    1.1
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0005,
+     2.1496,
+     -0.15
+    ],
+    "size": [
+     8.8017,
+     4.3036,
+     2.7028
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Shop",
+  "Furniture"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "barraca",
+  "filmObjects": [
+   "Praca",
+   "Lojas_praca"
+  ],
+  "tapes": [
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "VHS-04B"
+ ],
+ "use": "Feira das praças.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "MarketStalls.glb",
+ "glbBytes": 591480
+}

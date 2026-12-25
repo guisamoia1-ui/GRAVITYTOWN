@@ -1,0 +1,237 @@
+{
+ "id": "UPT-INF-012",
+ "name": "AnchorRings",
+ "title": "Anéis de ancoragem: mesa, balcão, piso e barra",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da TableRing",
+ "boundsStuds": {
+  "min": [
+   -3.101,
+   -0.0521,
+   -0.2203
+  ],
+  "max": [
+   0.25,
+   0.4134,
+   0.2203
+  ],
+  "size": [
+   3.351,
+   0.4656,
+   0.4407
+  ]
+ },
+ "triangles": 1358,
+ "filmTriangles": 1358,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.683,
+  "texelsPerStud": 321.4
+ },
+ "components": [
+  {
+   "name": "TableRing",
+   "component": "TableRing",
+   "kind": "atlas",
+   "triangles": 428,
+   "sizeStuds": [
+    0.5,
+    0.4155,
+    0.26
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.2057,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.2057,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "CounterRing",
+   "component": "CounterRing",
+   "kind": "atlas",
+   "triangles": 242,
+   "sizeStuds": [
+    0.2628,
+    0.2062,
+    0.2028
+   ],
+   "centerFromAssetOrigin": [
+    -1.0,
+    0.1003,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.1003,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FloorRing",
+   "component": "FloorRing",
+   "kind": "atlas",
+   "triangles": 212,
+   "sizeStuds": [
+    0.4407,
+    0.3284,
+    0.4407
+   ],
+   "centerFromAssetOrigin": [
+    -2.0,
+    0.15,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -2.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.15,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "BarRing",
+   "component": "BarRing",
+   "kind": "atlas",
+   "triangles": 476,
+   "sizeStuds": [
+    0.2021,
+    0.4042,
+    0.4042
+   ],
+   "centerFromAssetOrigin": [
+    -3.0,
+    0.15,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -3.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.15,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "TableRingCenter": [
+   0.0,
+   0.206,
+   -0.0
+  ],
+  "CounterRingCenter": [
+   -1.0,
+   0.1,
+   -0.0
+  ],
+  "FloorRingCenter": [
+   -2.0,
+   0.15,
+   -0.0
+  ],
+  "BarRingCenter": [
+   -3.0,
+   0.15,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -1.4255,
+     0.1807,
+     0.0
+    ],
+    "size": [
+     3.351,
+     0.4656,
+     0.4407
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Anchor",
+  "AnchorPoint"
+ ],
+ "labels": [],
+ "notes": [
+  "Quatro anéis independentes espaçados em 1 stud: separar depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/chegada/praca4.py",
+  "function": "argola, argola4, argola_piso, estacao_visitante",
+  "filmObjects": [
+   "Mesa_alta",
+   "Quiosque",
+   "Praca4_piso",
+   "Estacao_visitante"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A",
+  "VHS-04C",
+  "REF-008-Q3"
+ ],
+ "use": "Pontos de prender linha, caneca, caixa e jogador.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "AnchorRings.glb",
+ "glbBytes": 389616
+}

@@ -1,0 +1,18 @@
+{
+ "name": "UPT_Blackboard",
+ "kind": "tile",
+ "generatorMaterial": "lousa",
+ "studsPerTile": 4.0,
+ "resolution": 256,
+ "baseMaterial": "SmoothPlastic",
+ "averageColorSrgb": "#1f2a28",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.902,
+ "seamError": 4e-05,
+ "innerStep": 4e-05,
+ "maps": [
+  "Blackboard_Color.jpg",
+  "Blackboard_Normal.jpg",
+  "Blackboard_Roughness.jpg"
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "id": "UPT-PRP-012",
+ "name": "WoodCrateKit",
+ "title": "Caixotes de madeira (3 fechados, 1 aberto)",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro geométrico da fila; cada caixote tem pivô no próprio centro",
+ "boundsStuds": {
+  "min": [
+   -4.1617,
+   -0.7014,
+   -0.801
+  ],
+  "max": [
+   4.5017,
+   0.7014,
+   0.8018
+  ],
+  "size": [
+   8.6634,
+   1.4028,
+   1.6028
+  ]
+ },
+ "triangles": 4884,
+ "filmTriangles": 4884,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.764,
+  "texelsPerStud": 86.2
+ },
+ "components": [
+  {
+   "name": "CrateLarge",
+   "component": "CrateLarge",
+   "kind": "atlas",
+   "triangles": 1276,
+   "sizeStuds": [
+    1.8028,
+    1.4028,
+    1.6028
+   ],
+   "centerFromAssetOrigin": [
+    3.6003,
+    0.0,
+    0.0004
+   ],
+   "pivotFromAssetOrigin": [
+    3.6,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0003,
+    0.0,
+    -0.0004
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "CrateMedium",
+   "component": "CrateMedium",
+   "kind": "atlas",
+   "triangles": 1276,
+   "sizeStuds": [
+    1.6035,
+    1.2535,
+    1.5035
+   ],
+   "centerFromAssetOrigin": [
+    1.2004,
+    0.0,
+    0.0004
+   ],
+   "pivotFromAssetOrigin": [
+    1.2,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0004,
+    0.0,
+    -0.0004
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "CrateLow",
+   "component": "CrateLow",
+   "kind": "atlas",
+   "triangles": 1276,
+   "sizeStuds": [
+    1.8035,
+    1.2042,
+    1.4035
+   ],
+   "centerFromAssetOrigin": [
+    -1.2,
+    0.0,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -1.2,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "CrateOpen",
+   "component": "CrateOpen",
+   "kind": "atlas",
+   "triangles": 1056,
+   "sizeStuds": [
+    1.1235,
+    0.5242,
+    1.1535
+   ],
+   "centerFromAssetOrigin": [
+    -3.6,
+    0.0,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -3.6,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.17,
+     0.0,
+     0.0004
+    ],
+    "size": [
+     8.6634,
+     1.4028,
+     1.6028
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Cargo",
+  "Kit"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "caixote_malha",
+  "filmObjects": [
+   "Caixote",
+   "Caixote_pilha",
+   "Caixote_rua",
+   "Caixote_feira",
+   "Caixa_aberta",
+   "Caixa_fruta"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02A",
+  "REF-005"
+ ],
+ "use": "Carga genérica. Os cenários usam este kit nas listas de encaixe.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "WoodCrateKit.glb",
+ "glbBytes": 1084132
+}

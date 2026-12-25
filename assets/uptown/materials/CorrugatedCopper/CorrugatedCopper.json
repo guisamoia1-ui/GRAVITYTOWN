@@ -1,0 +1,19 @@
+{
+ "name": "UPT_CorrugatedCopper",
+ "kind": "tile",
+ "generatorMaterial": "metal_ond_cobre",
+ "studsPerTile": 4.08,
+ "resolution": 512,
+ "baseMaterial": "CorrodedMetal",
+ "averageColorSrgb": "#9b5a34",
+ "metalnessMean": 0.6,
+ "roughnessMean": 0.448,
+ "seamError": 0.00029,
+ "innerStep": 0.00037,
+ "maps": [
+  "CorrugatedCopper_Color.jpg",
+  "CorrugatedCopper_Metalness.jpg",
+  "CorrugatedCopper_Normal.jpg",
+  "CorrugatedCopper_Roughness.jpg"
+ ]
+}

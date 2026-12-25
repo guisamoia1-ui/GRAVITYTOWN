@@ -1,0 +1,374 @@
+{
+ "id": "UPT-INF-030",
+ "name": "GravityFlipBoard",
+ "title": "Painel de abas da estação: WELCOME TO UPTOWN / GRAVITY UP 60 SECONDS",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do painel",
+ "boundsStuds": {
+  "min": [
+   -4.8,
+   -1.5001,
+   -0.3006
+  ],
+  "max": [
+   4.8,
+   2.0007,
+   0.4507
+  ],
+  "size": [
+   9.6,
+   3.5007,
+   0.7513
+  ]
+ },
+ "triangles": 5556,
+ "filmTriangles": 9968,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness",
+   "Emissive"
+  ],
+  "atlasUse": 0.786,
+  "texelsPerStud": 63.5
+ },
+ "components": [
+  {
+   "name": "Board",
+   "component": "Board",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    9.6,
+    3.5007,
+    0.6711
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.2503,
+    0.1152
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.2503,
+    -0.1152
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FlapWelcome",
+   "component": "FlapWelcome",
+   "kind": "atlas",
+   "triangles": 1056,
+   "sizeStuds": [
+    8.5532,
+    1.0942,
+    0.0612
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    0.62,
+    -0.27
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.62,
+    -0.27
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FlapUptown",
+   "component": "FlapUptown",
+   "kind": "atlas",
+   "triangles": 1056,
+   "sizeStuds": [
+    8.5525,
+    1.0942,
+    0.0612
+   ],
+   "centerFromAssetOrigin": [
+    0.0009,
+    -0.62,
+    -0.27
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -0.62,
+    -0.27
+   ],
+   "pivotFromMeshCenter": [
+    -0.0009,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FlapGravityUp",
+   "component": "FlapGravityUp",
+   "kind": "atlas",
+   "triangles": 1056,
+   "sizeStuds": [
+    8.5524,
+    1.0942,
+    0.0612
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    0.62,
+    -0.27
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.62,
+    -0.27
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FlapSeconds",
+   "component": "FlapSeconds",
+   "kind": "atlas",
+   "triangles": 1056,
+   "sizeStuds": [
+    8.5542,
+    1.0942,
+    0.0612
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.62,
+    -0.27
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -0.62,
+    -0.27
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Board_Glow",
+   "component": "Board",
+   "kind": "neon",
+   "triangles": 1200,
+   "sizeStuds": [
+    9.44,
+    2.4,
+    0.1902
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.18
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.18
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ffb14a",
+   "transparency": 0
+  }
+ ],
+ "motion": {
+  "FlapWelcome": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 90,
+   "unit": "graus"
+  },
+  "FlapUptown": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 90,
+   "unit": "graus"
+  },
+  "FlapGravityUp": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 90,
+   "unit": "graus"
+  },
+  "FlapSeconds": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 90,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "TopRow": [
+   0.0,
+   0.62,
+   -0.32
+  ],
+  "BottomRow": [
+   0.0,
+   -0.62,
+   -0.32
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     0.05
+    ],
+    "size": [
+     9.6,
+     3.4,
+     0.7
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Sign",
+  "Animatable",
+  "GravityCycle"
+ ],
+ "labels": [
+  {
+   "texto": "WELCOME TO",
+   "altura_studs": 0.629,
+   "fonte": "Arial Black",
+   "cor_srgb": "#ffe9b8",
+   "componente": "FlapWelcome",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "UPTOWN",
+   "altura_studs": 0.629,
+   "fonte": "Arial Black",
+   "cor_srgb": "#ffe9b8",
+   "componente": "FlapUptown",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "GRAVITY UP",
+   "altura_studs": 0.629,
+   "fonte": "Arial Black",
+   "cor_srgb": "#ffe9b8",
+   "componente": "FlapGravityUp",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "60 SECONDS",
+   "altura_studs": 0.629,
+   "fonte": "Arial Black",
+   "cor_srgb": "#ffe9b8",
+   "componente": "FlapSeconds",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Cada linha tem duas fileiras de 12 abas. Girar 90 graus esconde a linha durante a troca.",
+  "FlapWelcome e FlapGravityUp ocupam a linha de cima; FlapUptown e FlapSeconds a de baixo: deixar visível um par.",
+  "Para contagem ao vivo usar SurfaceGui em TopRow e BottomRow, com a aba lisa atrás."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "placa_viva",
+  "filmObjects": [
+   "Placa",
+   "Aba_0..n"
+  ],
+  "tapes": [
+   1,
+   2,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "VHS-04B",
+  "REF-002-Q4"
+ ],
+ "use": "Aviso público do ciclo. Os textos dos segundos devem vir do relógio do servidor.",
+ "previewFront": true,
+ "previewStates": [
+  {
+   "hide": [
+    "FlapGravityUp",
+    "FlapSeconds"
+   ]
+  },
+  {
+   "hide": [
+    "FlapWelcome",
+    "FlapUptown"
+   ]
+  }
+ ],
+ "glb": "GravityFlipBoard.glb",
+ "glbBytes": 881336
+}

@@ -1,0 +1,184 @@
+{
+ "id": "UPT-PRP-028",
+ "name": "DockBell",
+ "title": "Sino da doca com badalo",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "boca do sino",
+ "boundsStuds": {
+  "min": [
+   -0.62,
+   -0.3315,
+   -0.62
+  ],
+  "max": [
+   0.62,
+   1.2506,
+   0.62
+  ],
+  "size": [
+   1.24,
+   1.5821,
+   1.24
+  ]
+ },
+ "triangles": 756,
+ "filmTriangles": 756,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.676,
+  "texelsPerStud": 161.1
+ },
+ "components": [
+  {
+   "name": "Bell",
+   "component": "Bell",
+   "kind": "atlas",
+   "triangles": 592,
+   "sizeStuds": [
+    1.24,
+    1.2507,
+    1.24
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    0.6253,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.6253,
+    0.0
+   ],
+   "openEdges": 56,
+   "doubleSided": true
+  },
+  {
+   "name": "Clapper",
+   "component": "Clapper",
+   "kind": "atlas",
+   "triangles": 164,
+   "sizeStuds": [
+    0.2563,
+    1.0825,
+    0.2439
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    0.2098,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.2098,
+    0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "Bell": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": -20,
+   "max": 20,
+   "unit": "graus"
+  },
+  "Clapper": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": -32,
+   "max": 32,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "Hanger": [
+   -0.0,
+   1.25,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.4596,
+     0.0
+    ],
+    "size": [
+     1.24,
+     1.5821,
+     1.24
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Animatable",
+  "Alert"
+ ],
+ "labels": [],
+ "notes": [
+  "O badalo passa do sino: girar Bell e Clapper em volta do Hanger, não do centro."
+ ],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "torre",
+  "filmObjects": [
+   "Sino3",
+   "Badalo"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "REF-008-Q3"
+ ],
+ "use": "Aviso das 18h na doca.",
+ "previewFront": false,
+ "previewStates": [
+  {},
+  {
+   "pose": {
+    "Bell": 20,
+    "Clapper": 32
+   }
+  }
+ ],
+ "glb": "DockBell.glb",
+ "glbBytes": 338940
+}

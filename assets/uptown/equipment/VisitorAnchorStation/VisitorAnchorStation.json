@@ -1,0 +1,216 @@
+{
+ "id": "UPT-EQP-008",
+ "name": "VisitorAnchorStation",
+ "title": "Estação de ancoragem do visitante no corrimão",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -2.742,
+   -0.0017,
+   -0.2421
+  ],
+  "max": [
+   2.5015,
+   3.1318,
+   0.2421
+  ],
+  "size": [
+   5.2435,
+   3.1334,
+   0.4842
+  ]
+ },
+ "triangles": 1548,
+ "filmTriangles": 2516,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.624,
+  "texelsPerStud": 219.2
+ },
+ "components": [
+  {
+   "name": "Station",
+   "component": "Station",
+   "kind": "atlas",
+   "triangles": 964,
+   "sizeStuds": [
+    3.7761,
+    1.8035,
+    0.3261
+   ],
+   "centerFromAssetOrigin": [
+    0.212,
+    2.23,
+    -0.0313
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.212,
+    -2.23,
+    0.0313
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Rail",
+   "component": "Rail",
+   "kind": "atlas",
+   "triangles": 584,
+   "sizeStuds": [
+    5.2435,
+    3.1028,
+    0.4842
+   ],
+   "centerFromAssetOrigin": [
+    -0.1203,
+    1.5497,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.1203,
+    -1.5497,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "VisitorHook": [
+   -1.15,
+   2.6,
+   -0.12
+  ],
+  "LineLock1": [
+   -0.75,
+   2.58,
+   -0.13
+  ],
+  "LineLock2": [
+   -1.55,
+   2.58,
+   -0.13
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     3.0,
+     -0.0
+    ],
+    "size": [
+     5.0,
+     0.22,
+     0.22
+    ]
+   },
+   {
+    "center": [
+     0.0,
+     1.45,
+     -0.0
+    ],
+    "size": [
+     5.0,
+     0.12,
+     0.12
+    ]
+   },
+   {
+    "center": [
+     -2.5,
+     1.45,
+     -0.0
+    ],
+    "size": [
+     0.3,
+     2.9,
+     0.3
+    ]
+   },
+   {
+    "center": [
+     0.62,
+     1.45,
+     -0.0
+    ],
+    "size": [
+     0.3,
+     2.9,
+     0.3
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "AnchorStation",
+  "Tutorial"
+ ],
+ "labels": [
+  {
+   "texto": "VISITOR LINE",
+   "altura_studs": 0.117,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "Station",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "O trecho de corrimão veio de cenario.rua(), encurtado para 5 studs."
+ ],
+ "source": {
+  "generator": "source-generators/film/praca4.py",
+  "function": "estacao_visitante",
+  "filmObjects": [
+   "Estacao_visitante",
+   "txt_VISITOR LINE"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04C",
+  "REF-004-Q3"
+ ],
+ "use": "Primeira ancoragem do jogador: pega a trava no gancho e prende no trilho.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "VisitorAnchorStation.glb",
+ "glbBytes": 448604
+}

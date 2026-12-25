@@ -1,0 +1,19 @@
+{
+ "name": "UPT_SteelMetal",
+ "kind": "tile",
+ "generatorMaterial": "aco_novo",
+ "studsPerTile": 4.0,
+ "resolution": 512,
+ "baseMaterial": "Metal",
+ "averageColorSrgb": "#b9bec4",
+ "metalnessMean": 1.0,
+ "roughnessMean": 0.282,
+ "seamError": 0.0007,
+ "innerStep": 0.00074,
+ "maps": [
+  "SteelMetal_Color.jpg",
+  "SteelMetal_Metalness.jpg",
+  "SteelMetal_Normal.jpg",
+  "SteelMetal_Roughness.jpg"
+ ]
+}

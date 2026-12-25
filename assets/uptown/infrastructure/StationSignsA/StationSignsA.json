@@ -1,0 +1,437 @@
+{
+ "id": "UPT-INF-032",
+ "name": "StationSignsA",
+ "title": "Placas esmaltadas de instrução (7 peças)",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "canto inferior esquerdo da folha",
+ "boundsStuds": {
+  "min": [
+   -5.1007,
+   -0.0021,
+   -0.0604
+  ],
+  "max": [
+   0.0014,
+   4.4504,
+   0.0305
+  ],
+  "size": [
+   5.1021,
+   4.4525,
+   0.0909
+  ]
+ },
+ "triangles": 1512,
+ "filmTriangles": 15068,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.882,
+  "texelsPerStud": 150.9
+ },
+ "components": [
+  {
+   "name": "SignPrepare",
+   "component": "SignPrepare",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    1.35,
+    0.62,
+    0.0903
+   ],
+   "centerFromAssetOrigin": [
+    -0.675,
+    0.31,
+    -0.0152
+   ],
+   "pivotFromAssetOrigin": [
+    -0.675,
+    0.31,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.0151
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignClipFirst",
+   "component": "SignClipFirst",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    1.0042,
+    1.0042,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    -2.2,
+    0.5,
+    -0.0149
+   ],
+   "pivotFromAssetOrigin": [
+    -2.2,
+    0.5,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignListen",
+   "component": "SignListen",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    1.5035,
+    0.7435,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    -3.8,
+    0.37,
+    -0.0149
+   ],
+   "pivotFromAssetOrigin": [
+    -3.8,
+    0.37,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignRecoveryHook",
+   "component": "SignRecoveryHook",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    1.1528,
+    0.7228,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    -0.575,
+    1.71,
+    -0.0149
+   ],
+   "pivotFromAssetOrigin": [
+    -0.575,
+    1.71,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignLockBefore",
+   "component": "SignLockBefore",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    1.5021,
+    0.8021,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    -2.25,
+    1.75,
+    -0.0149
+   ],
+   "pivotFromAssetOrigin": [
+    -2.25,
+    1.75,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignClipInBefore",
+   "component": "SignClipInBefore",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    1.7514,
+    1.2514,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    -4.225,
+    1.975,
+    -0.0149
+   ],
+   "pivotFromAssetOrigin": [
+    -4.225,
+    1.975,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignRoof7Deliveries",
+   "component": "SignRoof7Deliveries",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    2.3007,
+    1.5007,
+    0.0907
+   ],
+   "centerFromAssetOrigin": [
+    -1.15,
+    3.7,
+    -0.015
+   ],
+   "pivotFromAssetOrigin": [
+    -1.15,
+    3.7,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0,
+    0.015
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -2.5496,
+     2.2241,
+     -0.0149
+    ],
+    "size": [
+     5.1021,
+     4.4525,
+     0.0909
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Sign"
+ ],
+ "labels": [
+  {
+   "texto": "PREPARE",
+   "altura_studs": 0.103,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignPrepare",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "RING UP. TAG ON.",
+   "altura_studs": 0.064,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignPrepare",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "CLIP",
+   "altura_studs": 0.149,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignClipFirst",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "FIRST",
+   "altura_studs": 0.128,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignClipFirst",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "THEN CARGO",
+   "altura_studs": 0.069,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignClipFirst",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "LISTEN FOR",
+   "altura_studs": 0.091,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignListen",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "THE CLICK",
+   "altura_studs": 0.112,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignListen",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "RECOVERY",
+   "altura_studs": 0.101,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignRecoveryHook",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "HOOK",
+   "altura_studs": 0.128,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignRecoveryHook",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "LOCK",
+   "altura_studs": 0.16,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignLockBefore",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "BEFORE 6:01",
+   "altura_studs": 0.096,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignLockBefore",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "CLIP IN",
+   "altura_studs": 0.181,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignClipInBefore",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "BEFORE YOU GO",
+   "altura_studs": 0.083,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignClipInBefore",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "ROOF 7",
+   "altura_studs": 0.245,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "SignRoof7Deliveries",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "DELIVERIES",
+   "altura_studs": 0.128,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "SignRoof7Deliveries",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Sete placas independentes numa folha só (uma textura para todas): separar depois de importar.",
+  "Os textos fazem parte da textura. Para traduzir, trocar por SurfaceGui sobre a placa lisa."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2/alto3.py",
+  "function": "placa_esm",
+  "filmObjects": [
+   "Placas_bancada",
+   "Avisos",
+   "Placas_rack",
+   "Placas_doca",
+   "Roof7_placas"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02A",
+  "VHS-02B",
+  "VHS-03B",
+  "REF-005"
+ ],
+ "use": "Ensinam o circuito sem interface: preparar, prender, ouvir o clique, travar.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "StationSignsA.glb",
+ "glbBytes": 465676
+}

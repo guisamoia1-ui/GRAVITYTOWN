@@ -1,0 +1,18 @@
+{
+ "name": "UPT_BrickCream",
+ "kind": "tile",
+ "generatorMaterial": "par_tijolo_creme",
+ "studsPerTile": 7.14,
+ "resolution": 1024,
+ "baseMaterial": "Brick",
+ "averageColorSrgb": "#baa07c",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.851,
+ "seamError": 0.00031,
+ "innerStep": 0.00882,
+ "maps": [
+  "BrickCream_Color.jpg",
+  "BrickCream_Normal.jpg",
+  "BrickCream_Roughness.jpg"
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "id": "UPT-INF-042",
+ "name": "StationNet",
+ "title": "Rede da estação em corda modelada",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -3.8543,
+   -0.001,
+   -3.155
+  ],
+  "max": [
+   3.8553,
+   0.501,
+   3.1542
+  ],
+  "size": [
+   7.7096,
+   0.5021,
+   6.3092
+  ]
+ },
+ "triangles": 11128,
+ "filmTriangles": 11128,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_Rope"
+  ]
+ },
+ "components": [
+  {
+   "name": "Main__Rope",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_Rope",
+   "triangles": 11128,
+   "sizeStuds": [
+    7.7096,
+    0.5021,
+    6.3092
+   ],
+   "centerFromAssetOrigin": [
+    0.0005,
+    0.25,
+    -0.0004
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0005,
+    -0.25,
+    0.0004
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb68a",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  9.0057,
+  6.5572,
+  -13.6943
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": null,
+ "collision": {
+  "mode": "manual",
+  "boxes": [],
+  "found": 0
+ },
+ "tags": [
+  "SafetyNet"
+ ],
+ "labels": [],
+ "notes": [
+  "11 mil triângulos: para celular, um plano com o material CargoNet (fios em transparência) faz o mesmo papel com 2 triângulos."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "rede_estacao",
+  "filmObjects": [
+   "Rede_estacao"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02B",
+  "REF-004-Q2"
+ ],
+ "use": "Mesma rede com os fios em volume, para close.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.8,
+   -1,
+   0.7
+  ],
+  [
+   0.7,
+   1,
+   0.6
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "StationNet.glb",
+ "glbBytes": 441120
+}

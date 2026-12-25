@@ -1,0 +1,229 @@
+{
+ "id": "UPT-PRP-029",
+ "name": "ShopHangingSigns",
+ "title": "Placas penduradas KNOTS & HOOKS e PIP'S PRODUCE",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "parede, entre as duas placas",
+ "boundsStuds": {
+  "min": [
+   -0.0007,
+   -0.5021,
+   -1.6053
+  ],
+  "max": [
+   3.0021,
+   1.1092,
+   1.6053
+  ],
+  "size": [
+   3.0028,
+   1.6113,
+   3.2106
+  ]
+ },
+ "triangles": 616,
+ "filmTriangles": 8144,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness",
+   "Emissive"
+  ],
+  "atlasUse": 0.885,
+  "texelsPerStud": 229.0
+ },
+ "components": [
+  {
+   "name": "SignKnots",
+   "component": "SignKnots",
+   "kind": "atlas",
+   "triangles": 308,
+   "sizeStuds": [
+    3.0014,
+    1.6099,
+    0.2106
+   ],
+   "centerFromAssetOrigin": [
+    1.5007,
+    0.3035,
+    -1.5
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -1.5
+   ],
+   "pivotFromMeshCenter": [
+    -1.5007,
+    -0.3035,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignPips",
+   "component": "SignPips",
+   "kind": "atlas",
+   "triangles": 308,
+   "sizeStuds": [
+    3.0028,
+    1.6113,
+    0.2106
+   ],
+   "centerFromAssetOrigin": [
+    1.5007,
+    0.3035,
+    1.5
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    0.0,
+    1.5
+   ],
+   "pivotFromMeshCenter": [
+    -1.5007,
+    -0.3035,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     1.5007,
+     0.3035,
+     0.0
+    ],
+    "size": [
+     3.0028,
+     1.6113,
+     3.2106
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Sign",
+  "Shop"
+ ],
+ "labels": [
+  {
+   "texto": "KNOTS",
+   "altura_studs": 0.213,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f7e9c6",
+   "componente": "SignKnots",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "& HOOKS",
+   "altura_studs": 0.213,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f7e9c6",
+   "componente": "SignKnots",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "KNOTS",
+   "altura_studs": 0.213,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f7e9c6",
+   "componente": "SignKnots",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "& HOOKS",
+   "altura_studs": 0.213,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f7e9c6",
+   "componente": "SignKnots",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "PIP'S",
+   "altura_studs": 0.213,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f7e9c6",
+   "componente": "SignPips",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "PRODUCE",
+   "altura_studs": 0.213,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f7e9c6",
+   "componente": "SignPips",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "PIP'S",
+   "altura_studs": 0.213,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f7e9c6",
+   "componente": "SignPips",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "PRODUCE",
+   "altura_studs": 0.213,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f7e9c6",
+   "componente": "SignPips",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Texto nos dois lados. O pivô de cada placa fica na parede, na altura do centro da placa."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "aba_letreiro",
+  "filmObjects": [
+   "Lojas_detalhe",
+   "txt_KNOTS",
+   "txt_PIP'S"
+  ],
+  "tapes": [
+   1
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-002"
+ ],
+ "use": "Fachadas de loja da rua de chegada.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ShopHangingSigns.glb",
+ "glbBytes": 618644
+}

@@ -1,0 +1,1182 @@
+{
+ "id": "UPT-INF-046",
+ "name": "HighBridges",
+ "title": "Pontes altas habitadas",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -54.5986,
+   -0.002,
+   -25.5613
+  ],
+  "max": [
+   54.5986,
+   78.9335,
+   25.5621
+  ],
+  "size": [
+   109.1972,
+   78.9356,
+   51.1234
+  ]
+ },
+ "triangles": 34430,
+ "filmTriangles": 34430,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BulboLonge",
+   "UPT_CopperMetal",
+   "UPT_EnamelTeal",
+   "UPT_IronDark",
+   "UPT_WebbingOrange",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "Bridges__EnamelTeal",
+   "component": "Bridges",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 9912,
+   "sizeStuds": [
+    109.1972,
+    72.7355,
+    49.9047
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    42.2499,
+    -0.609
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -42.2499,
+    0.609
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Bridges__CopperMetal",
+   "component": "Bridges",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 4824,
+   "sizeStuds": [
+    96.6011,
+    51.2463,
+    49.3488
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    53.3104,
+    -0.5723
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -53.3104,
+    0.5723
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Bridges__IronDark",
+   "component": "Bridges",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 4904,
+   "sizeStuds": [
+    88.9707,
+    74.8643,
+    49.4686
+   ],
+   "centerFromAssetOrigin": [
+    0.9344,
+    37.4301,
+    -0.3029
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.9344,
+    -37.4301,
+    0.3029
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Bridges__WoodLight",
+   "component": "Bridges",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 876,
+   "sizeStuds": [
+    91.2623,
+    29.0236,
+    49.9042
+   ],
+   "centerFromAssetOrigin": [
+    0.8311,
+    34.4403,
+    0.61
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.8311,
+    -34.4403,
+    -0.61
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "Bridges__Glow",
+   "component": "Bridges",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 12942,
+   "sizeStuds": [
+    89.5411,
+    28.1336,
+    49.242
+   ],
+   "centerFromAssetOrigin": [
+    0.95,
+    33.3753,
+    -0.0559
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.95,
+    -33.3753,
+    0.0559
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "Bridges__WebbingOrange",
+   "component": "Bridges",
+   "kind": "tile",
+   "material": "UPT_WebbingOrange",
+   "triangles": 972,
+   "sizeStuds": [
+    59.576,
+    16.1138,
+    40.7755
+   ],
+   "centerFromAssetOrigin": [
+    -2.3114,
+    28.8454,
+    4.8607
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.3114,
+    -28.8454,
+    -4.8607
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9822b",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  8.0,
+  52.0,
+  -31.91
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": {
+  "file": "HighBridges.placements.json",
+  "total": 85,
+  "byAsset": {
+   "HouseKit/House03": 6,
+   "HouseKit/House01": 2,
+   "HouseKit/House11": 10,
+   "HouseKit/House07": 8,
+   "HouseKit/House02": 3,
+   "HouseKit/House00": 5,
+   "HouseKit/House10": 2,
+   "HouseKit/House05": 5,
+   "HouseKit/House08": 1,
+   "HouseKit/House09": 1,
+   "HouseKit/House06": 2,
+   "HouseKit/House04": 2,
+   "TownsfolkSimple/Person1": 12,
+   "TownsfolkSimple/Person4": 9,
+   "TownsfolkSimple/Person3": 8,
+   "TownsfolkSimple/Person2": 5,
+   "TownsfolkSimple/Person0": 4
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     -24.0826,
+     39.7,
+     -1.09
+    ],
+    "size": [
+     29.437,
+     0.503,
+     8.503
+    ]
+   },
+   {
+    "center": [
+     -5.8996,
+     44.7,
+     -20.09
+    ],
+    "size": [
+     26.171,
+     0.502,
+     8.502
+    ]
+   },
+   {
+    "center": [
+     -30.4434,
+     48.7,
+     18.91
+    ],
+    "size": [
+     24.717,
+     0.504,
+     8.504
+    ]
+   },
+   {
+    "center": [
+     34.4481,
+     44.7,
+     -20.09
+    ],
+    "size": [
+     24.028,
+     0.504,
+     8.504
+    ]
+   },
+   {
+    "center": [
+     11.0741,
+     39.7,
+     -1.09
+    ],
+    "size": [
+     16.188,
+     0.504,
+     8.504
+    ]
+   },
+   {
+    "center": [
+     -9.1811,
+     48.7,
+     18.91
+    ],
+    "size": [
+     16.216,
+     0.5,
+     8.5
+    ]
+   },
+   {
+    "center": [
+     6.5022,
+     48.7,
+     18.91
+    ],
+    "size": [
+     14.325,
+     0.501,
+     8.501
+    ]
+   },
+   {
+    "center": [
+     14.7699,
+     44.7,
+     -20.09
+    ],
+    "size": [
+     13.973,
+     0.503,
+     8.503
+    ]
+   },
+   {
+    "center": [
+     -38.0715,
+     44.7,
+     -20.09
+    ],
+    "size": [
+     13.457,
+     0.5,
+     8.5
+    ]
+   },
+   {
+    "center": [
+     26.7615,
+     39.7,
+     -1.09
+    ],
+    "size": [
+     12.249,
+     0.5,
+     8.5
+    ]
+   },
+   {
+    "center": [
+     20.8111,
+     48.7,
+     18.91
+    ],
+    "size": [
+     12.167,
+     0.501,
+     8.501
+    ]
+   },
+   {
+    "center": [
+     -25.5718,
+     44.7,
+     -20.09
+    ],
+    "size": [
+     10.748,
+     0.501,
+     8.501
+    ]
+   },
+   {
+    "center": [
+     -3.6589,
+     39.7,
+     -1.09
+    ],
+    "size": [
+     10.657,
+     0.504,
+     8.503
+    ]
+   },
+   {
+    "center": [
+     31.1802,
+     48.7,
+     18.91
+    ],
+    "size": [
+     7.242,
+     0.502,
+     8.502
+    ]
+   },
+   {
+    "center": [
+     36.5692,
+     39.7,
+     -1.09
+    ],
+    "size": [
+     4.462,
+     0.501,
+     8.501
+    ]
+   },
+   {
+    "center": [
+     -18.5659,
+     39.6,
+     -5.34
+    ],
+    "size": [
+     40.572,
+     0.954,
+     0.454
+    ]
+   },
+   {
+    "center": [
+     -18.5667,
+     39.6,
+     3.16
+    ],
+    "size": [
+     40.57,
+     0.953,
+     0.454
+    ]
+   },
+   {
+    "center": [
+     -1.8125,
+     48.6,
+     14.66
+    ],
+    "size": [
+     31.057,
+     0.953,
+     0.454
+    ]
+   },
+   {
+    "center": [
+     -1.8125,
+     48.6,
+     23.16
+    ],
+    "size": [
+     31.056,
+     0.953,
+     0.453
+    ]
+   },
+   {
+    "center": [
+     -5.9001,
+     44.6,
+     -24.34
+    ],
+    "size": [
+     26.273,
+     0.954,
+     0.454
+    ]
+   },
+   {
+    "center": [
+     -5.9001,
+     44.6,
+     -15.84
+    ],
+    "size": [
+     26.272,
+     0.953,
+     0.453
+    ]
+   },
+   {
+    "center": [
+     -32.499,
+     44.6,
+     -24.34
+    ],
+    "size": [
+     24.706,
+     0.953,
+     0.453
+    ]
+   },
+   {
+    "center": [
+     -30.4438,
+     48.6,
+     14.66
+    ],
+    "size": [
+     24.814,
+     0.951,
+     0.451
+    ]
+   },
+   {
+    "center": [
+     -30.4438,
+     48.6,
+     23.16
+    ],
+    "size": [
+     24.813,
+     0.951,
+     0.451
+    ]
+   },
+   {
+    "center": [
+     -32.4993,
+     44.6,
+     -15.84
+    ],
+    "size": [
+     24.703,
+     0.951,
+     0.451
+    ]
+   },
+   {
+    "center": [
+     34.4485,
+     44.6,
+     -24.34
+    ],
+    "size": [
+     24.127,
+     0.953,
+     0.453
+    ]
+   },
+   {
+    "center": [
+     34.4481,
+     44.6,
+     -15.84
+    ],
+    "size": [
+     24.125,
+     0.951,
+     0.451
+    ]
+   },
+   {
+    "center": [
+     11.0741,
+     39.6,
+     3.16
+    ],
+    "size": [
+     16.288,
+     0.954,
+     0.454
+    ]
+   },
+   {
+    "center": [
+     11.0741,
+     39.6,
+     -5.34
+    ],
+    "size": [
+     16.287,
+     0.953,
+     0.453
+    ]
+   },
+   {
+    "center": [
+     14.7699,
+     44.6,
+     -24.34
+    ],
+    "size": [
+     14.072,
+     0.951,
+     0.451
+    ]
+   },
+   {
+    "center": [
+     14.7699,
+     44.6,
+     -15.84
+    ],
+    "size": [
+     14.071,
+     0.951,
+     0.451
+    ]
+   },
+   {
+    "center": [
+     26.7615,
+     39.6,
+     3.16
+    ],
+    "size": [
+     12.353,
+     0.954,
+     0.454
+    ]
+   },
+   {
+    "center": [
+     20.8111,
+     48.6,
+     14.66
+    ],
+    "size": [
+     12.269,
+     0.953,
+     0.454
+    ]
+   },
+   {
+    "center": [
+     26.7615,
+     39.6,
+     -5.34
+    ],
+    "size": [
+     12.349,
+     0.95,
+     0.45
+    ]
+   },
+   {
+    "center": [
+     20.8111,
+     48.6,
+     23.16
+    ],
+    "size": [
+     12.267,
+     0.951,
+     0.451
+    ]
+   },
+   {
+    "center": [
+     31.1802,
+     48.6,
+     14.66
+    ],
+    "size": [
+     7.342,
+     0.953,
+     0.453
+    ]
+   },
+   {
+    "center": [
+     31.1802,
+     48.6,
+     23.16
+    ],
+    "size": [
+     7.34,
+     0.95,
+     0.45
+    ]
+   },
+   {
+    "center": [
+     36.5692,
+     39.6,
+     3.16
+    ],
+    "size": [
+     4.566,
+     0.954,
+     0.454
+    ]
+   },
+   {
+    "center": [
+     36.5692,
+     39.6,
+     -5.34
+    ],
+    "size": [
+     4.562,
+     0.951,
+     0.451
+    ]
+   },
+   {
+    "center": [
+     -25.4916,
+     39.25,
+     -1.09
+    ],
+    "size": [
+     0.3,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -44.5,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     44.7784,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -38.5,
+     39.25,
+     -1.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -13.4844,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     3.2824,
+     39.25,
+     -1.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -1.8517,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -0.3602,
+     48.25,
+     18.91
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -30.6457,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     15.8846,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     30.5357,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -28.6957,
+     48.25,
+     18.91
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -16.9892,
+     48.25,
+     18.91
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     15.0284,
+     48.25,
+     18.91
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     30.4605,
+     48.25,
+     18.91
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -16.0844,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -4.4517,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     27.9357,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     42.1784,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -9.8839,
+     39.25,
+     -1.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     18.8824,
+     39.25,
+     -1.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     31.3372,
+     39.25,
+     -1.09
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -29.5,
+     48.25,
+     18.91
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     27.8605,
+     48.25,
+     18.91
+    ],
+    "size": [
+     0.284,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     -1.3892,
+     48.25,
+     18.91
+    ],
+    "size": [
+     0.283,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     13.2846,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.283,
+     0.504,
+     8.304
+    ]
+   },
+   {
+    "center": [
+     1.7142,
+     39.25,
+     -1.09
+    ],
+    "size": [
+     0.283,
+     0.503,
+     8.303
+    ]
+   },
+   {
+    "center": [
+     -12.4839,
+     39.25,
+     -1.09
+    ],
+    "size": [
+     0.283,
+     0.503,
+     8.303
+    ]
+   },
+   {
+    "center": [
+     -3.9892,
+     48.25,
+     18.91
+    ],
+    "size": [
+     0.283,
+     0.503,
+     8.303
+    ]
+   },
+   {
+    "center": [
+     -31.5,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.283,
+     0.503,
+     8.303
+    ]
+   },
+   {
+    "center": [
+     -18.6844,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.283,
+     0.503,
+     8.303
+    ]
+   },
+   {
+    "center": [
+     10.6846,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.283,
+     0.503,
+     8.303
+    ]
+   },
+   {
+    "center": [
+     25.3357,
+     44.25,
+     -20.09
+    ],
+    "size": [
+     0.283,
+     0.503,
+     8.303
+    ]
+   }
+  ],
+  "found": 140
+ },
+ "tags": [
+  "Background",
+  "District"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "pontes_altas",
+  "filmObjects": [
+   "Pontes_altas",
+   "casa",
+   "casa_pend",
+   "gente"
+  ],
+  "tapes": [
+   1
+  ]
+ },
+ "refs": [
+  "REF-007",
+  "VHS-03C"
+ ],
+ "use": "Pontes com casas que cruzam o céu da rua. Fundo.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.5,
+   -1,
+   0.25
+  ],
+  [
+   0.7,
+   -1,
+   0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "HighBridges.glb",
+ "glbBytes": 1495916
+}

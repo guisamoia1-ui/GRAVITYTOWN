@@ -1,0 +1,136 @@
+{
+ "id": "UPT-INF-052",
+ "name": "FloorLineTrack",
+ "title": "Trilho de piso da linha pessoal, módulo de 4 studs",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -2.25,
+   -0.01,
+   -0.25
+  ],
+  "max": [
+   2.25,
+   0.0848,
+   0.25
+  ],
+  "size": [
+   4.5,
+   0.0948,
+   0.5
+  ]
+ },
+ "triangles": 384,
+ "filmTriangles": 384,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.318,
+  "texelsPerStud": 94.7
+ },
+ "components": [
+  {
+   "name": "Track",
+   "component": "Track",
+   "kind": "atlas",
+   "triangles": 384,
+   "sizeStuds": [
+    4.5,
+    0.0948,
+    0.5
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0374,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0374,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "Start": [
+   2.0,
+   0.05,
+   0.0
+  ],
+  "End": [
+   -2.0,
+   0.05,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0374,
+     0.0
+    ],
+    "size": [
+     4.5,
+     0.0948,
+     0.5
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Anchor",
+  "Kit"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "trilho_piso",
+  "filmObjects": [
+   "Estacao (trecho)"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02A",
+  "REF-005"
+ ],
+ "use": "Trilho embutido por onde corre o FloorCar da linha do trabalhador.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "FloorLineTrack.glb",
+ "glbBytes": 160320
+}

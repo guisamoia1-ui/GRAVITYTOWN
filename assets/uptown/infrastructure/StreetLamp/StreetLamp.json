@@ -1,0 +1,210 @@
+{
+ "id": "UPT-INF-040",
+ "name": "StreetLamp",
+ "title": "Poste de rua com dois lampiões e argolas de ancoragem",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -1.3317,
+   -0.0114,
+   -0.4411
+  ],
+  "max": [
+   1.3317,
+   6.8,
+   0.4408
+  ],
+  "size": [
+   2.6635,
+   6.8114,
+   0.8819
+  ]
+ },
+ "triangles": 1884,
+ "filmTriangles": 1884,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.27,
+  "texelsPerStud": 148.0
+ },
+ "components": [
+  {
+   "name": "Post",
+   "component": "Post",
+   "kind": "atlas",
+   "triangles": 1564,
+   "sizeStuds": [
+    2.6635,
+    6.8114,
+    0.8819
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    3.3943,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.3943,
+    0.0002
+   ],
+   "openEdges": 48,
+   "doubleSided": false
+  },
+  {
+   "name": "Post_Glow",
+   "component": "Post",
+   "kind": "neon",
+   "triangles": 280,
+   "sizeStuds": [
+    2.2925,
+    0.3,
+    0.2782
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    5.66,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.66,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "Post_Glass",
+   "component": "Post",
+   "kind": "glass",
+   "triangles": 40,
+   "sizeStuds": [
+    2.58,
+    0.72,
+    0.5516
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    5.66,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.66,
+    -0.0
+   ],
+   "openEdges": 40,
+   "doubleSided": false,
+   "colorSrgb": "#ffe0a8",
+   "transparency": 0.78
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "LampWest": [
+   1.0,
+   5.6,
+   0.0
+  ],
+  "LampEast": [
+   -1.0,
+   5.6,
+   -0.0
+  ],
+  "RingWest": [
+   0.34,
+   2.6,
+   0.0
+  ],
+  "RingEast": [
+   -0.34,
+   2.6,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     3.4,
+     -0.0
+    ],
+    "size": [
+     0.5,
+     6.8,
+     0.5
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Lamp",
+  "Anchor"
+ ],
+ "labels": [],
+ "notes": [
+  "PointLight nos dois pontos Lamp: cor #ffb25e, alcance em torno de 16 studs (sugestão a calibrar no Studio)."
+ ],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "poste",
+  "filmObjects": [
+   "Poste1..4",
+   "Poste_praca0..2"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-001-Q3"
+ ],
+ "use": "Iluminação de rua; as argolas a 2,6 studs servem de ancoragem.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "StreetLamp.glb",
+ "glbBytes": 371656
+}

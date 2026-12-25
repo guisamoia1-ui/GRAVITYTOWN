@@ -1,0 +1,258 @@
+{
+ "id": "UPT-EQP-011",
+ "name": "VisitorBeltIndicator",
+ "title": "Cinto de visitante com mostrador OPEN/LOCKED",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da cintura",
+ "boundsStuds": {
+  "min": [
+   -1.0055,
+   -0.5372,
+   -0.837
+  ],
+  "max": [
+   0.9514,
+   0.2256,
+   0.6274
+  ],
+  "size": [
+   1.9569,
+   0.7629,
+   1.4644
+  ]
+ },
+ "triangles": 2604,
+ "filmTriangles": 3764,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.702,
+  "texelsPerStud": 287.7
+ },
+ "components": [
+  {
+   "name": "Belt",
+   "component": "Belt",
+   "kind": "atlas",
+   "triangles": 1732,
+   "sizeStuds": [
+    1.9569,
+    0.4028,
+    1.2777
+   ],
+   "centerFromAssetOrigin": [
+    -0.0271,
+    0.0,
+    -0.0115
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0271,
+    0.0,
+    0.0115
+   ],
+   "openEdges": 32,
+   "doubleSided": false
+  },
+  {
+   "name": "IndicatorCase",
+   "component": "IndicatorCase",
+   "kind": "atlas",
+   "triangles": 264,
+   "sizeStuds": [
+    0.4609,
+    0.4113,
+    0.2559
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.02,
+    -0.7091
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.02,
+    -0.7
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.0091
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "IndicatorDrum",
+   "component": "IndicatorDrum",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    0.3741,
+    0.2377,
+    0.0874
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0324,
+    -0.7868
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0324,
+    -0.7868
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Ring",
+   "component": "Ring",
+   "kind": "atlas",
+   "triangles": 476,
+   "sizeStuds": [
+    0.4044,
+    0.4044,
+    0.0724
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.335,
+    -0.7405
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -0.18,
+    -0.74
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.155,
+    0.0005
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "IndicatorDrum": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 180,
+   "unit": "graus"
+  },
+  "Ring": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 70,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "FrontRing": [
+   0.0,
+   -0.34,
+   -0.74
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "size": [
+     1.9,
+     0.5,
+     1.6
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Wearable",
+  "StateDisplay"
+ ],
+ "labels": [
+  {
+   "texto": "LOCKED",
+   "altura_studs": 0.079,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "IndicatorDrum",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "OPEN",
+   "altura_studs": 0.079,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "IndicatorDrum",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/elenco4.py",
+  "function": "fecho_june",
+  "filmObjects": [
+   "Cinto_june",
+   "Fecho_june_caixa",
+   "Fecho_june_tambor",
+   "Argola_june"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04C",
+  "REF-009-Q2"
+ ],
+ "use": "Mostra no próprio personagem se a ancoragem está travada.",
+ "previewFront": true,
+ "previewStates": [
+  {},
+  {
+   "pose": {
+    "IndicatorDrum": 180
+   }
+  }
+ ],
+ "glb": "VisitorBeltIndicator.glb",
+ "glbBytes": 756236
+}
