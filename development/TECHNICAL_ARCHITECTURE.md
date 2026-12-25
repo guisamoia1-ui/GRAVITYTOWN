@@ -37,3 +37,17 @@ Funções puras onde possível, tipos claros, nomes ingleses, parâmetros config
 
 ## Aceite técnico
 Reproduzir instalação em clone limpo/Studio reconstruído, sem erros de runtime inesperados. Deixar comandos/runbook, versão da ferramenta e evidência real. Se ferramenta ausente, fornecer passos para usuário e marcar IMPLEMENTED_UNVERIFIED. Segurança, limites e testes obrigatórios são parte da tarefa, não polimento.
+
+## Implementado no GT-001
+Correspondência entre esta proposta e o código. A árvore completa está no [runbook](GT-001-RUNBOOK.md#árvore-de-serviços).
+
+| Proposta | Código | Observação |
+|---|---|---|
+| GravityConfig, strings | `src/shared/GravityConfig.luau`, `Strings.luau` | Única fonte de tuning e de textos |
+| GravityService | `src/server/GravityService.luau`, `src/shared/GravityClock.luau` | Só ele escreve o snapshot |
+| CharacterTraversalService, AnchorService | `src/shared/Simulation/`, `src/shared/AnchorRules.luau` | Mesmo código no servidor e no cliente. O resultado do servidor vale |
+| GravityController, InputController | `src/client/HudController.luau`, `src/shared/Simulation/PlayerInput.luau` | A interface só lê estado |
+| Sincronização de entrada | `src/client/SyncGate.luau` | Abre os controles quando o relógio alinha |
+| World por tags e IDs | `src/shared/WorldRegistry.luau` | Tags e atributo `Id`, nunca nomes decorativos |
+
+Contrato de rede: a linha *anchor/release* da tabela acima previa um `targetId` enviado pelo cliente. Na implementação o cliente envia só o estado do botão, e o servidor escolhe a âncora válida mais próxima.

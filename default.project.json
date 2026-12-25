@@ -1,0 +1,58 @@
+{
+  "name": "GravityLab",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "AuthorityMode": "Server",
+        "NextGenerationReplication": "Enabled",
+        "PlayerScriptsUseInputActionSystem": "Enabled",
+        "SignalBehavior": "Deferred",
+        "UseFixedSimulation": "Enabled",
+        "StreamingEnabled": true,
+        "Gravity": 196.2,
+        "FallenPartsDestroyHeight": -500
+      },
+      "GravityLab": { "$path": "src/world/GravityLab.model.json" }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [0.36, 0.34, 0.32],
+        "OutdoorAmbient": [0.5, 0.48, 0.45],
+        "Brightness": 2,
+        "ClockTime": 15.5,
+        "GlobalShadows": true
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "GravityLab": {
+        "$path": "src/shared",
+        "ClockSnapshot": { "$className": "Configuration" }
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "GravityLabServer": { "$path": "src/server" },
+      "GravityLabTestServer": { "$path": "tests/integration/TestServer.server.luau" }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "GravityLabDev": {
+        "$className": "Configuration",
+        "$attributes": { "Enabled": false, "DownSeconds": 12, "UpSeconds": 12 }
+      },
+      "UnitTest": { "$path": "tests/unit" }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "GravityLabClient": { "$path": "src/client" },
+        "GravityLabTestClient": { "$path": "tests/integration/TestClient.client.luau" }
+      }
+    }
+  }
+}

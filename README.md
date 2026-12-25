@@ -18,6 +18,8 @@
 | [CHANGELOG.md](CHANGELOG.md) | Histórico de mudanças |
 | [development/BACKLOG.md](development/BACKLOG.md) | Tarefas ordenadas com dependências |
 | [prompts/GT-001-PROTOTYPE.md](prompts/GT-001-PROTOTYPE.md) | Primeiro prompt de implementação |
+| [development/GT-001-RUNBOOK.md](development/GT-001-RUNBOOK.md) | Abrir, jogar e testar o protótipo Gravity Lab |
+| [development/qa/GT-001-QA.md](development/qa/GT-001-QA.md) | Resultados de teste do protótipo |
 | [development/TESTING.md](development/TESTING.md) | Testes e evidências obrigatórias |
 | [development/TECHNICAL_ARCHITECTURE.md](development/TECHNICAL_ARCHITECTURE.md) | Arquitetura proposta e limites técnicos |
 
@@ -40,11 +42,11 @@
 4. Atualizar documentação e status; abrir PR para revisão.
 5. Somente após verificação e integração, marcar como concluído.
 
-A branch main é a fonte oficial do projeto. Uma conversa isolada não é a memória permanente do jogo. O projeto está em fundação documental; ainda não existe protótipo jogável validado. Repositório público: não incluir segredos, credenciais, dados pessoais, vídeos-fonte privados ou material não autorizado.
+A branch main é a fonte oficial do projeto. Uma conversa isolada não é a memória permanente do jogo. O primeiro protótipo jogável, o Gravity Lab, foi testado no Studio e aguarda a aprovação dos criadores. Repositório público: não incluir segredos, credenciais, dados pessoais, vídeos-fonte privados ou material não autorizado.
 
 ## Biblioteca oficial de referências visuais
 
 **[references/README.md](references/README.md)** — pranchas ORIGINAIS de ambientes, equipamentos, personagens, cargas, máquinas de transporte e infraestrutura. [Galeria visual](references/REFERENCE_CATALOG.md) e [briefs de produção](references/PRODUCTION_BRIEFS.md). TODO prompt de criação artística deve apontar os IDs/caminhos/painéis exatos. A qualidade desejada é RPG realistic-stylized com avatares Roblox, não realismo humano nem assets genéricos. A task GT-001 em andamento permanece funcional/graybox; [GT-002](prompts/GT-002-DELIVERY.md), [GT-003](prompts/GT-003-DUAL-FACTIONS.md) e [GT-006](prompts/GT-006-VISUAL-PASS.md) estão planejadas com referências obrigatórias, bloqueadas pelos gates.
 
 ## Histórico audiovisual do desenvolvimento
-[progress-videos/](progress-videos/) — preservar capturas reais datadas e versionadas de cada milestone. [Política](development/PROGRESS_VIDEO_ARCHIVE.md) e [log](development/PROGRESS_VIDEO_LOG.md). Enviar cada gravação simples primeiro ao criador para revisão, e depois arquivar para futuros edits de antes/depois. Ainda aguardando o primeiro vídeo GT-001.
+[progress-videos/](progress-videos/) — preservar capturas reais datadas e versionadas de cada milestone. [Política](development/PROGRESS_VIDEO_ARCHIVE.md) e [log](development/PROGRESS_VIDEO_LOG.md). Enviar cada gravação simples primeiro ao criador para revisão, e depois arquivar para futuros edits de antes/depois. Primeiro vídeo: GT-001, 2026-12-25.
