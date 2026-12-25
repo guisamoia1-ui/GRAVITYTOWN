@@ -17,7 +17,7 @@
 | Qualidade visual final | PROPOSED | Após prova do core loop |
 
 ## Próxima tarefa
-GT-001 — sandbox graybox, relógio DOWN/UP, forças controláveis, ancoragem, limites de altitude e recuperação; documentação e teste de dois clientes. Entregar primeiro um build que se possa testar, não mapas finais.
+[GT-001 — Issue #1](https://github.com/guisamoia1-ui/GRAVITYTOWN/issues/1) — sandbox graybox, relógio DOWN/UP, forças controláveis, ancoragem, limites de altitude e recuperação; documentação e teste de dois clientes. Entregar primeiro um build que se possa testar, não mapas finais.
 
 ## Bloqueios e questões abertas
 - Ainda não foi apresentado um projeto Roblox/Studio, código ou ferramenta de sincronização. Claude deve confirmar ambiente e fluxo.
