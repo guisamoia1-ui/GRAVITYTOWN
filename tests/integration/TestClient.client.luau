@@ -256,6 +256,15 @@ local function holder()
 	goTo(Vector3.new(-28, 0, 3), ends - 2)
 	press()
 	check("G03", "holds on before the flip", stateOf() == "ANCHORED", tostring(root():GetAttribute("GT_AnchorId")))
+	task.wait(0.7) -- the avatar has settled on its hold point, with its feet close to the floor
+	local rest, hop = root():GetAttribute("GT_HoldPoint") :: Vector3, 0
+	jumpBinding:Fire(true)
+	local slipped = drive(time() + 0.4, function()
+		hop = math.max(hop, (root().Position - rest).Magnitude)
+		return stateOf() ~= "ANCHORED"
+	end)
+	jumpBinding:Fire(false)
+	check("G03", "a jump near the floor does not tug at the hold", not slipped and hop < 0.6, string.format("%s, moved %.2f studs", stateOf(), hop))
 
 	local starts
 	starts, ends = phaseWindow(2)

@@ -170,7 +170,7 @@ function PlayerTraversal.step(
 	end
 	if state.State == "RECOVERING" then
 		if now < state.RecoverUntil then
-			humanoid.WalkSpeed = 0
+			humanoid.WalkSpeed, humanoid.JumpPower = 0, 0
 			TraversalState.write(root, state)
 			return -- the checkpoint is inside a stable zone, so normal gravity settles the avatar
 		end
@@ -180,7 +180,7 @@ function PlayerTraversal.step(
 	-- 2. Anchoring.
 	updateAnchoring(state, root.Position, anchorPressed, now)
 	if state.State == "ANCHORED" then
-		humanoid.WalkSpeed = 0
+		humanoid.WalkSpeed, humanoid.JumpPower = 0, 0 -- a jump would tug at the hold for a step
 		root.AssemblyLinearVelocity =
 			GravityMotion.holdVelocity(root.Position, state.HoldPoint, deltaTime, workspace.Gravity, ANCHOR)
 		TraversalState.write(root, state)
@@ -188,6 +188,7 @@ function PlayerTraversal.step(
 	end
 
 	-- 3. Loose or walking.
+	humanoid.JumpPower = MOTION.JumpPower
 	local ramp = GravityMotion.ramp(clock.elapsed, MOTION.TransitionRampSeconds)
 	local speed = root.AssemblyLinearVelocity.Y
 	local airborne = humanoid.FloorMaterial == Enum.Material.Air

@@ -11,6 +11,7 @@ export type MotionConfig = {
 	TransitionRampSeconds: number,
 	LiftOffSpeed: number,
 	WalkSpeed: number,
+	JumpPower: number,
 	AirSpeed: number,
 	AirAcceleration: number,
 }
@@ -49,6 +50,7 @@ GravityConfig.Motion = {
 	TransitionRampSeconds = 0.75, -- the new pull fades in after a flip, so there is no burst
 	LiftOffSpeed = 6, -- minimum upward speed when leaving the floor in UP
 	WalkSpeed = 16,
+	JumpPower = 50,
 	AirSpeed = 20,
 	AirAcceleration = 60, -- also the braking when the stick is released
 } :: MotionConfig
