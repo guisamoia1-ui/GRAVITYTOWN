@@ -7,7 +7,7 @@
 - **Como repetir:** [runbook](../GT-001-RUNBOOK.md#testes)
 
 ## Resultado
-Os 15 critérios passaram **no Studio**. Isso não fecha o gate: ninguém jogou em celular físico, com gamepad ou pela internet, e falta a opinião dos criadores sobre a sensação do movimento.
+Os 15 critérios passaram **no Studio**. O criador também jogou e relatou que a inversão gravitacional e a ancoragem funcionaram (2026-12-25). Isso não fecha o gate: não há registro de teste em celular físico, com gamepad ou pela internet.
 
 | ID | Resultado | Evidência |
 |---|---|---|
@@ -64,9 +64,9 @@ Nas rodadas 5 e 6, um dos clientes registrou 13 erros de scripts internos do Rob
 Subida 45 studs/s² até 26 studs/s; queda até 60 studs/s; entrada da força em 0,75 s; ar 20 studs/s e 60 studs/s²; âncora com alcance 12, espera de 0,35 s e ruptura a 18; recuperação de 1,25 s. Todos em `src/shared/GravityConfig.luau`. São hipóteses a ajustar com o playtest.
 
 ## O que falta para o gate
-1. Criadores jogam o [roteiro de 3 minutos](../GT-001-RUNBOOK.md#roteiro-de-3-minutos) e dizem se o movimento está agradável.
+1. Criadores analisam o [vídeo v01](../PROGRESS_VIDEO_LOG.md) e dizem se o movimento está agradável.
 2. Celular físico: alcance do polegar, leitura e FPS.
-3. Gravação do ciclo completo com dois clientes.
+3. Gravação com dois clientes. O vídeo v01 mostra um cliente só.
 4. Revisão e merge do PR.
 
 **Estado:** IN_PROGRESS, implementado e testado no Studio, aguardando playtest e revisão.
