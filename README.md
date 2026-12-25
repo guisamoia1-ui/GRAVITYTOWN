@@ -18,6 +18,8 @@
 | [CHANGELOG.md](CHANGELOG.md) | Histórico de mudanças |
 | [development/BACKLOG.md](development/BACKLOG.md) | Tarefas ordenadas com dependências |
 | [prompts/GT-001-PROTOTYPE.md](prompts/GT-001-PROTOTYPE.md) | Primeiro prompt de implementação |
+| [development/GT-001-RUNBOOK.md](development/GT-001-RUNBOOK.md) | Abrir, jogar e testar o protótipo Gravity Lab |
+| [development/qa/GT-001-QA.md](development/qa/GT-001-QA.md) | Resultados de teste do protótipo |
 | [development/TESTING.md](development/TESTING.md) | Testes e evidências obrigatórias |
 | [development/TECHNICAL_ARCHITECTURE.md](development/TECHNICAL_ARCHITECTURE.md) | Arquitetura proposta e limites técnicos |
 
@@ -40,7 +42,7 @@
 4. Atualizar documentação e status; abrir PR para revisão.
 5. Somente após verificação e integração, marcar como concluído.
 
-A branch main é a fonte oficial do projeto. Uma conversa isolada não é a memória permanente do jogo. O projeto está em fundação documental; ainda não existe protótipo jogável validado. Repositório público: não incluir segredos, credenciais, dados pessoais, vídeos-fonte privados ou material não autorizado.
+A branch main é a fonte oficial do projeto. Uma conversa isolada não é a memória permanente do jogo. O primeiro protótipo jogável, o Gravity Lab, foi testado no Studio e aguarda a aprovação dos criadores. Repositório público: não incluir segredos, credenciais, dados pessoais, vídeos-fonte privados ou material não autorizado.
 
 ## Biblioteca oficial de referências visuais
 

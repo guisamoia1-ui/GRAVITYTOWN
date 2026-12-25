@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.2.0-gravity-lab — 2026-12-25 (GT-001, não integrado à main)
+**Added**
+- Gravity Lab: arena graybox com áreas inferior, térrea e superior, cinco âncoras, três zonas estáveis, checkpoints e três caixotes de teste.
+- Ciclo de gravidade DOWN/UP de 60 s + 60 s controlado pelo servidor, com HUD, contagem e avisos em 10 s e 5 s.
+- Movimento previsto no cliente e decidido pelo servidor: subida e queda com limite, manobra no ar, prender-se, soltar-se e recuperação automática.
+- Controles para teclado e toque. Gamepad mapeado, sem teste.
+- Gerador do place sem dependências externas, 33 testes unitários e suíte multi-cliente automática.
+- Runbook, relatório de QA e decisões D-019 a D-025.
+
+**Fixed** (durante os testes; detalhes no relatório de QA)
+- Caixotes soldados ao chão, botão de recuperação sem resposta, âncora mostrada e desfeita logo após entrar, fase piscando na virada e tranco ao pular preso.
+
+**Known issues**
+- Toque curto pode se perder se o servidor ou o cliente travar naquele instante (P2).
+- Não testado em celular físico, com gamepad ou pela internet.
+
+**Tests:** [relatório de QA](development/qa/GT-001-QA.md).
+
 ## v0.1.1-visual-reference — 2026-12-25
 - Biblioteca `references/` com 9 pranchas originais PNG e 36 quadrantes (ambientes, mundo vertical, kit de mobilidade, cargas/mochilas, transporte, facções, infraestrutura, utilidade/combate).
 - Catálogo com imagens reais, manifesto por ID/quadrante, briefs de produção e quality gate; estética realistic-stylized RPG compatível Roblox, preservando linguagem das fitas.
