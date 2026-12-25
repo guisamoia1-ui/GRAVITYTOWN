@@ -23,3 +23,11 @@ Você é o developer executor de GRAVITYTOWN. Leia CLAUDE.md, AGENTS.md, PROJECT
 
 ## Pull request
 Resumo, GT-ID, contexto, arquivos, pontos de decisão, tests PASS/FAIL/NOT RUN, build/commit, imagem/vídeo autorizado ou passos, riscos, rollback, known issues e próximo passo. Revisar mudanças na base antes de integrar.
+
+## Referências visuais obrigatórias em qualquer prompt de criação
+- ID/painel/caminho de cada referência usada (ex.: references/boards/REF-004-gear-traversal.png, A para gancho).
+- Abrir a PNG (se não possível, pedir anexo, marcar NOT VIEWED).
+- O que preservar: silhueta, função visual, material, proporções, paleta, diferenciação e detalhes.
+- O que adaptar: pivô, rig, collision/LOD, escala, desempenho, interações e testes; não transformar conceitos em funcionalidade não autorizada.
+- Entrega visual: 3/4, laterais/costas, screenshot com escala e integração, comparação à origem, quality gate.
+Consultar references/README.md e prompts/ART_ASSET_CREATION_TEMPLATE.md. Não expandir tarefa funcional já em execução só por incluir referências.

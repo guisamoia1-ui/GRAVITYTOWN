@@ -28,3 +28,7 @@
 
 ## Gestão
 Issue e PR referenciam GT-ID. Detalhar critérios a cada fase, não começar item PROPOSED antes da dependência. Bug fix pode ser aberto separadamente com severidade e ligação. Não mover checkboxes sem teste; não criar dezenas de tickets sem contexto. Reavaliar prioridades com feedback do usuário e build real.
+
+## Pranchetas e tarefas de criação (biblioteca v1)
+GT-001 em execução segundo relato do criador; manter escopo e verificar gate (REF-008 D apenas contexto visual). GT-002 e GT-003 têm prompts preparados, bloqueados pelos gates anteriores; GT-006 tem visual pass definido. Ver [biblioteca](../references/README.md), [GT-002](../prompts/GT-002-DELIVERY.md), [GT-003](../prompts/GT-003-DUAL-FACTIONS.md) e [GT-006](../prompts/GT-006-VISUAL-PASS.md). 
+Os demais detalhes/novos prompts devem indicar imagens específicas do MANIFEST. REF-006 (máquinas) é para GT-008/009 e expansão; REF-009 A–C combate e defesa para GT-007/009/010; sem implementar antecipadamente.

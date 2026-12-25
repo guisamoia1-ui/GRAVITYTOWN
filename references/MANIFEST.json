@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0",
+  "status": "concept_reference_baseline",
+  "project": "GRAVITYTOWN",
+  "origin": "Pranchas originais geradas para este projeto por IA; aprovadas como direção de referência inicial para revisão dos criadores, não assets 3D nem especificações funcionais. Não copiar obras existentes.",
+  "panel_order": [
+    "A top_left",
+    "B top_right",
+    "C bottom_left",
+    "D bottom_right"
+  ],
+  "boards": [
+    {
+      "id": "REF-001-uptown-city",
+      "path": "references/boards/REF-001-uptown-city.png",
+      "title": "UPtown — cidade, ruas, telhados e central",
+      "phase": "GT-003, GT-006, GT-008",
+      "panels": [
+        "Praça cívica com torre-relógio, tijolos, arcadas, níveis acima e objetivo visual.",
+        "Mercado de rua com toldos verde/creme, mercadorias presas, redes aéreas, luz quente.",
+        "Rota de telhado com passarela, guincho, corrimão e plataforma de lançamento.",
+        "Interior da central de delivery: esteira, engrenagens, relógios, caixas, mecanismos de recuperação."
+      ],
+      "sha": "5f861ac5f175e514018cacb7ff31bcba167e68ce",
+      "read_before_asset_creation": true
+    },
+    {
+      "id": "REF-002-downtown-city",
+      "path": "references/boards/REF-002-downtown-city.png",
+      "title": "Downtown — abismo habitado",
+      "phase": "GT-003, GT-006, GT-008",
+      "panels": [
+        "Vista do abismo com camadas urbanas em rochas, passarelas, ferro e luz âmbar.",
+        "Scrapmarket: oficinas, bancas, tecido vermelho gasto, civis, caixas e redes.",
+        "Black Rail: trilho de carga junto à parede de rocha, guindaste, plataformas e tubulações.",
+        "Oficina clandestina com bancada, ferramentas, mapas, carga e equipamentos artesanais."
+      ],
+      "sha": "a31bacfb550f806b7fb59a79e0255002ffd3b2f5",
+      "read_before_asset_creation": true
+    },
+    {
+      "id": "REF-003-vertical-world",
+      "path": "references/boards/REF-003-vertical-world.png",
+      "title": "Geografia vertical e expansão",
+      "phase": "GT-003, GT-008 (portos/zonas futuras)",
+      "panels": [
+        "Vista macro da fronteira contínua: cidade nobre acima, estruturas industriais abaixo, ponte e precipício.",
+        "Cloud Harbor: cais aéreo, dirigíveis, guindastes, carga segura e cidade distante.",
+        "Black Rail: estação profunda, trilho e múltiplos níveis industriais.",
+        "The Divide: travessia/mercado de fronteira, caminhos em ambos sentidos; zona neutra legível."
+      ],
+      "sha": "ee57dac769c57e1e5ec7e3b245e6514a837366cd",
+      "read_before_asset_creation": true
+    },
+    {
+      "id": "REF-004-gear-traversal",
+      "path": "references/boards/REF-004-gear-traversal.png",
+      "title": "Kit de mobilidade gravitacional",
+      "phase": "GT-002, GT-006",
+      "panels": [
+        "Gancho de corda, carretel, latão/verde, pega, vistas complementares; ferramenta fictícia, não arma de fogo.",
+        "Gravity Boots: fivelas, sola de ancoragem fictícia, vistas laterais e traseiras.",
+        "Gravity Core: módulo de mochila, câmara central, anéis, mostradores e arnês; frente/traseira.",
+        "Controller: luvas/controles de pulso escuro e verde, dials e mecanismos."
+      ],
+      "sha": "5702e6a44b544e01dca34e80d6b336b583a9d317",
+      "read_before_asset_creation": true
+    },
+    {
+      "id": "REF-005-delivery-cargo",
+      "path": "references/boards/REF-005-delivery-cargo.png",
+      "title": "Cargas, armazenamento e evolução de mochilas",
+      "phase": "GT-002, GT-007",
+      "panels": [
+        "Caixas comuns em três tamanhos e avatar de escala; madeira, cintas, etiquetas abstratas.",
+        "Cargas especializadas: espécime frágil, caixa luxuosa, carga pesada reforçada; vistas/estados.",
+        "Mochilas de UPtown básico a avançado, com vistas e encaixe no avatar.",
+        "Mochilas Downtown de sucata reforçada, proteção de carga, carrinho manual, vistas."
+      ],
+      "sha": "498994607210a5b7facbaf306bf4791f9e9e9e44",
+      "read_before_asset_creation": true
+    },
+    {
+      "id": "REF-006-transport-machines",
+      "path": "references/boards/REF-006-transport-machines.png",
+      "title": "Máquinas de transporte e locomoção",
+      "phase": "GT-008, GT-009, expansão futura",
+      "panels": [
+        "Guincho/cesta de carga, anel de docking, cabos e mecanismo de apoio.",
+        "Dirigível de carga vintage, lona, cabine, cabos, propulsão estilizada e amarração.",
+        "Locomotiva/carrinho de Black Rail, caixa gradeada de mercadorias, robustez industrial.",
+        "Planador individual de lona e estrutura tubular, arnês e carga protegida."
+      ],
+      "sha": "6980723dc99b62199979750d61fd4dd8047fe25a",
+      "read_before_asset_creation": true
+    },
+    {
+      "id": "REF-007-factions-characters",
+      "path": "references/boards/REF-007-factions-characters.png",
+      "title": "Personagens, uniformes e ranks",
+      "phase": "GT-003, GT-006",
+      "panels": [
+        "Skyward Union — entregadores iniciantes (frente/costas), verde/creme/latão, bolsas funcionais.",
+        "Skyward Union — guarda e mecânica experientes, capas/utilitários e materiais diferenciados.",
+        "Undertow Syndicate — entregadores iniciantes, tecido escuro, lenço vermelho, cintas e remendos.",
+        "Undertow — enforcer e mecânica avançados; ferramentas gravitacionais fantasiosas, mantendo porte Roblox."
+      ],
+      "sha": "53e7865d250c179a2374f5e5157a775bb9177fe9",
+      "read_before_asset_creation": true
+    },
+    {
+      "id": "REF-008-gravity-infrastructure",
+      "path": "references/boards/REF-008-gravity-infrastructure.png",
+      "title": "Infraestrutura e leitura de gameplay",
+      "phase": "GT-001 contexto; GT-002, GT-003, GT-006",
+      "panels": [
+        "Corrimão verde, anel de ancoragem grande, rede e marcações de rota em mercado.",
+        "Plataforma circular de lançamento e docking, borda, biruta, anéis e caminho claramente acessível.",
+        "Checkpoint inferior com ganchos na rocha, rede, escada e trilho de retorno.",
+        "Conceito de inversão: um jogador preso por cabo, outro ascendendo com carga; caixa detida pela rede, horizonte estável."
+      ],
+      "sha": "e03c925d9773239738de50552681fb5778c22d53",
+      "read_before_asset_creation": true
+    },
+    {
+      "id": "REF-009-gravity-tools-combat",
+      "path": "references/boards/REF-009-gravity-tools-combat.png",
+      "title": "Ferramentas gravitacionais de utilidade e confronto",
+      "phase": "GT-007, GT-009, GT-010 após gates",
+      "panels": [
+        "Luva de pulso gravitacional fictício, linguagem de anéis/brass e luz contida.",
+        "Cargo Shield recolhido e ativado: placa arredondada de proteção no caixote, campo âmbar.",
+        "Bastão/anel de tether Downtown, metal reaproveitado, pano vermelho, ferramenta fantasiosa.",
+        "Progressão de Gravity Controller básico, intermediário e avançado, mesma função/silhueta evolutiva."
+      ],
+      "sha": "d30f37f45945da8301de40b31b5cfc0ab4a0c500",
+      "read_before_asset_creation": true
+    }
+  ]
+}

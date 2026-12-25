@@ -34,3 +34,6 @@ Se encontrar um problema, registrar repro (build, dispositivo, preparação, pas
 
 ## Escopo e responsabilidade
 Não publicar experiência, monetização real, instalações pagas, alterações de visibilidade/permissões ou remover assets sem autorização específica. Não executar ações fora do escopo da tarefa. Não incluir pagamentos aleatórios, técnicas manipulativas ou bloqueios competitivos por dinheiro. Proteger o jogador e os dados.
+
+## Política visual obrigatória (v1)
+Toda tarefa de asset/cenário/personagem/equipamento deve incluir ID/caminho/quadrante de imagem de [references/REFERENCE_CATALOG.md](references/REFERENCE_CATALOG.md), além do brief e quality gate. Abrir o arquivo visual real, não fingir acesso. Se faltar referência, criar/registrar conceito original ou solicitar imagem específica *antes* de produzir arte definitiva. Preparar primeira versão artística com silhueta, materiais, proporções, detalhes, iluminação e animação adequados ao alvo RPG realistic-stylized/Roblox. Graybox de mecânica é exceção explícita e temporária, não entrega de arte final. Registrar comparação da build/asset às refs, escala, material, recursos e testes. Referências não substituem arquitetura funcional nem licenças. Não redistribuir imagens/arte de terceiros não autorizadas; links de crédito podem complementar.

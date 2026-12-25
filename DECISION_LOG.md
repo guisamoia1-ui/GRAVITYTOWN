@@ -23,3 +23,6 @@ Estados: BASELINE (direção aceita em conceito), EXPERIMENTO (a testar), ABERTO
 | D-017 | BASELINE | Repositório como memória persistente; PRs/testes, status honesto, revisão com evidências. | Colaboração ChatGPT/Claude/criadores. |
 
 Para nova decisão: data, autor/equipe, ID, contexto, alternativas, decisão, impacto, documentos afetados, status. Não alterar baselines silenciosamente.
+
+## D-018 — BASELINE: referência visual obrigatória (2026-12-25)
+Pedido dos criadores: buscar realismo de RPG preservando identidade estética Roblox e retroindustrial das fitas. Biblioteca original v1 em [references/README.md](references/README.md): 9 pranchas, 36 quadrantes. Usar conceito visual específico por asset antes da modelagem de produção, com ID, painel e caminho no prompt. Realistic-stylized é alvo de materiais/luz/arquitetura; personagens conservam proporção blocada Roblox. Otimização e gameplay determinam implementação, não copiar renders literalmente. Não expandir GT-001 ou iniciar features futuras antes do gate. A estética e quality gate são baseline; detalhes, nomes, medidas e modelos permanecem sujeitos à validação.
