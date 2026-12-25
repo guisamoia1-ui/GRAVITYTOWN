@@ -8,6 +8,7 @@
 - Controles para teclado e toque. Gamepad mapeado, sem teste.
 - Gerador do place sem dependências externas, 33 testes unitários e suíte multi-cliente automática.
 - Runbook, relatório de QA e decisões D-019 a D-025.
+- Primeiro vídeo de progresso em `progress-videos/`, com entrada no [log](development/PROGRESS_VIDEO_LOG.md).
 
 **Fixed** (durante os testes; detalhes no relatório de QA)
 - Caixotes soldados ao chão, botão de recuperação sem resposta, âncora mostrada e desfeita logo após entrar, fase piscando na virada e tranco ao pular preso.
@@ -17,6 +18,11 @@
 - Não testado em celular físico, com gamepad ou pela internet.
 
 **Tests:** [relatório de QA](development/qa/GT-001-QA.md).
+
+## v0.1.2-progress-archive — 2026-12-25
+- Criador relatou teste positivo de gravidade e ancoragem no GT-001; registro do resultado informado, sem alegar verificação integral.
+- Criado diretório `progress-videos/` e instruções de arquivo/log para capturas reais, revisão e marketing futuro antes/depois.
+- Prompt GT-001-VIDEO-EVIDENCE criado; não altera o protótipo, não começa GT-002. Aguardando primeiro MP4 e build/QA restantes.
 
 ## v0.1.1-visual-reference — 2026-12-25
 - Biblioteca `references/` com 9 pranchas originais PNG e 36 quadrantes (ambientes, mundo vertical, kit de mobilidade, cargas/mochilas, transporte, facções, infraestrutura, utilidade/combate).

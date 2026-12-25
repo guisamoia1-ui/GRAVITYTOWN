@@ -47,3 +47,6 @@ A branch main é a fonte oficial do projeto. Uma conversa isolada não é a mem�
 ## Biblioteca oficial de referências visuais
 
 **[references/README.md](references/README.md)** — pranchas ORIGINAIS de ambientes, equipamentos, personagens, cargas, máquinas de transporte e infraestrutura. [Galeria visual](references/REFERENCE_CATALOG.md) e [briefs de produção](references/PRODUCTION_BRIEFS.md). TODO prompt de criação artística deve apontar os IDs/caminhos/painéis exatos. A qualidade desejada é RPG realistic-stylized com avatares Roblox, não realismo humano nem assets genéricos. A task GT-001 em andamento permanece funcional/graybox; [GT-002](prompts/GT-002-DELIVERY.md), [GT-003](prompts/GT-003-DUAL-FACTIONS.md) e [GT-006](prompts/GT-006-VISUAL-PASS.md) estão planejadas com referências obrigatórias, bloqueadas pelos gates.
+
+## Histórico audiovisual do desenvolvimento
+[progress-videos/](progress-videos/) — preservar capturas reais datadas e versionadas de cada milestone. [Política](development/PROGRESS_VIDEO_ARCHIVE.md) e [log](development/PROGRESS_VIDEO_LOG.md). Enviar cada gravação simples primeiro ao criador para revisão, e depois arquivar para futuros edits de antes/depois. Primeiro vídeo: GT-001, 2026-12-25.

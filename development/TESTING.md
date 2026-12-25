@@ -58,3 +58,6 @@ Use GT-ID, build/commit, data, ambiente, preparação, passos numerados, esperad
 - Decisões/tuning (motivo, alternativa):
 - Repro/como testar:
 - Próxima ação e estado (IMPLEMENTED_UNVERIFIED se Studio indisponível):
+
+## Arquivo audiovisual de evolução
+Para cada milestone, registrar captura real curta conforme [política](PROGRESS_VIDEO_ARCHIVE.md) e [log](PROGRESS_VIDEO_LOG.md), enviar ao criador em primeiro lugar, guardar cópia em progress-videos/ e preservar a versão antiga. Não confundir vídeo ou relato de usuário de algumas ações com aprovação de toda a matriz. Captura pode documentar ações observáveis, mas não substituir testes técnicos/G regressão.
