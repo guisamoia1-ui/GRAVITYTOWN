@@ -51,3 +51,10 @@ Pendências abertas pelo GT-001:
 ## Pranchetas e tarefas de criação (biblioteca v1)
 GT-001 aprovado visualmente, gate final pendente. GT-002 tem prompt revisado com preflight e referências; GT-003 permanece bloqueado pelo gate GT-002; GT-006 tem visual pass definido. Ver [biblioteca](../references/README.md), [GT-002](../prompts/GT-002-DELIVERY.md), [GT-003](../prompts/GT-003-DUAL-FACTIONS.md) e [GT-006](../prompts/GT-006-VISUAL-PASS.md). 
 Os demais detalhes/novos prompts devem indicar imagens específicas do MANIFEST. REF-006 (máquinas) é para GT-008/009 e expansão; REF-009 A–C combate e defesa para GT-007/009/010; sem implementar antecipadamente.
+
+
+## Aplicação futura do canon VHS (não antecipar gates)
+- GT-002: visual de caixa Roof 7 e LOCKED, balcão, placa física sincronizada e cabo/anel dentro dos props já previstos. Audit de fontes originais e qualidade de captura.
+- GT-003/006: rua hero compacta, café/mercado, relógio/landmark, redes e cultura de moradores; referências VHS-01B, VHS-03C, VHS-04A/B.
+- GT-007/009: contrato opcional de recuperar caixa capturada pela rede (VHS-02B); posse/recuperação/co-op, sem drop livre até gate.
+- GT-008: lifts, guinchos e rotas verticais (VHS-04B); GT-012: NPC de visitante/chapters e colecionáveis VHS. Escopo e tuning a detalhar pelos gates.

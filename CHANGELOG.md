@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.2-vhs-canon — 2026-12-25 (documentação e referências)
+- Quatro fitas UPtown analisadas e 12 stills autênticos catalogados em references/vhs-stills/ e VHS_UPTOWN_CANON.md; matriz de aplicação à mecânica/arte futura.
+- GT-002 agora referencia Roof 7, clip LOCKED, sinalização diegética, cabo/âncora e source-asset audit, sem ampliar o gate de contratos/upgrade. GT-003/006 usam frames para mercado e landmarks; resgate/lifts ficam em GT-007/008/009.
+- Atualizados catálogo/manifest, direção de arte, status, prompts e instruções de produção. Nenhuma alteração de scripts, place, testes executados, relógio ou gate GT-001.
+
 ## v0.2.1-gt001-review — 2026-12-25 (direção/QA documental, não muda build)
 - Analisado vídeo real v01: núcleo visual de GT-001 aprovado; retorno natural DOWN confirmado por quadros intermediários. Nenhum teste de Studio reexecutado nesta revisão; QA e código permanecem no PR #2.
 - Riscos de leitura de câmera/rede e ritmo de espera registrados; gate técnico não fechado (celular físico, evidência dois clientes/recuperação e revisão/integração).

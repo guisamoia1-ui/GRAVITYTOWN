@@ -46,3 +46,10 @@ Contexto: no v01 o avatar chega ao alto em ~35 s e fica em voo solto perto do li
 
 ## D-027 — EXPERIMENTO: economia de sessão, carga autoritativa e primeira melhoria (2026-12-25, revisão ChatGPT)
 GT-002 deve testar uma instância ativa/owner, representação visual anexa sem interferir nas forças, cancelar com R/auto-resgate/reset/leave para impedir atalho, reward idempotente server-only fora da resimulação, três rotas e uma melhoria de controle lateral. Alternativa: caixa solta/physics completa e catálogo ampliado, mais complexos antes do loop. Números 100/140/140 Credits, 1/2/2 rep, upgrade 300 e +15% controle são hipóteses com config central, ajustar por testes; sem facção definitiva, Robux, save ou combate. Impacto: prompt GT-002, D01–D12 e QA.
+
+
+## D-028 — BASELINE: as quatro fitas são canon visual primário de UPtown (2026-12-25, orientação de design)
+Criador pediu aproveitar beleza e mecânicas dos vídeos originais. Foram analisados quatro clipes e arquivados 12 fotogramas de referência, não as fitas inteiras. [Catálogo](references/VHS_UPTOWN_CANON.md): preservar identidade cultural e arquitetônica (cidade adaptada à gravidade), usar as pranchas complementares para desenvolvimento e adaptar ao desempenho Roblox. Não mudar cronologia/jogabilidade com base em estética cinematográfica. Fontes originais 3D/geradores não verificadas; auditoria pelo executor. Impacto: ART_DIRECTION, catálogo, GT-002/003/006, sem alterar escopo da implementação.
+
+## D-029 — EXPERIMENTO: elementos das fitas na primeira entrega (2026-12-25)
+Roof 7 como nome provisório de Upper Dock, etiqueta de destino na caixa, clip LOCKED como feedback do pickup validado, placa diegética ligada ao relógio de fase existente e cabo de ancoragem. Fazem o mesmo loop GT-002 com identidade e feedback, não exigem um novo sistema de carga solta. Recuperação de caixas em rede e lift físico são planejamentos GT-007/009 e GT-008 respectivamente; sem aprovação de escopo adicional. Testar legibilidade e preservar caps, segurança e desempenho.
