@@ -1,0 +1,225 @@
+{
+ "id": "UPT-PRP-001",
+ "name": "CoffeeCan",
+ "title": "Lata de café da encomenda (2 cores)",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base, entre as duas latas",
+ "boundsStuds": {
+  "min": [
+   -0.4617,
+   -0.0017,
+   -0.1593
+  ],
+  "max": [
+   0.4603,
+   0.4653,
+   0.1593
+  ],
+  "size": [
+   0.9221,
+   0.467,
+   0.3186
+  ]
+ },
+ "triangles": 576,
+ "filmTriangles": 5440,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.883,
+  "texelsPerStud": 347.2
+ },
+ "components": [
+  {
+   "name": "CanRed",
+   "component": "CanRed",
+   "kind": "atlas",
+   "triangles": 288,
+   "sizeStuds": [
+    0.3207,
+    0.4655,
+    0.3158
+   ],
+   "centerFromAssetOrigin": [
+    0.3,
+    0.2325,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.3,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.2325,
+    -0.0
+   ],
+   "openEdges": 144,
+   "doubleSided": true
+  },
+  {
+   "name": "CanTeal",
+   "component": "CanTeal",
+   "kind": "atlas",
+   "triangles": 288,
+   "sizeStuds": [
+    0.3235,
+    0.467,
+    0.3186
+   ],
+   "centerFromAssetOrigin": [
+    -0.3,
+    0.2318,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.3,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.2318,
+    -0.0
+   ],
+   "openEdges": 144,
+   "doubleSided": true
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.0007,
+     0.2318,
+     0.0
+    ],
+    "size": [
+     0.9221,
+     0.467,
+     0.3186
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Cargo",
+  "Pickup"
+ ],
+ "labels": [
+  {
+   "texto": "COFFEE",
+   "altura_studs": 0.061,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "CanRed",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "COFFEE",
+   "altura_studs": 0.061,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "CanRed",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "COFFEE",
+   "altura_studs": 0.061,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "CanRed",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "COFFEE",
+   "altura_studs": 0.061,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "CanRed",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "COFFEE",
+   "altura_studs": 0.061,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "CanTeal",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "COFFEE",
+   "altura_studs": 0.061,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "CanTeal",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "COFFEE",
+   "altura_studs": 0.061,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "CanTeal",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "COFFEE",
+   "altura_studs": 0.061,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "CanTeal",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/elenco3.py",
+  "function": "lata_cafe",
+  "filmObjects": [
+   "Lata0..5"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03B"
+ ],
+ "use": "Conteúdo da caixa ROOF 7; encaixa em Can1 a Can6 de CargoBoxRoof7Open.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "CoffeeCan.glb",
+ "glbBytes": 340040
+}

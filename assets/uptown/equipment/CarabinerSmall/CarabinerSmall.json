@@ -1,0 +1,139 @@
+{
+ "id": "UPT-EQP-005",
+ "name": "CarabinerSmall",
+ "title": "Mosquetão pessoal",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro",
+ "boundsStuds": {
+  "min": [
+   -0.206,
+   -0.3058,
+   -0.0561
+  ],
+  "max": [
+   0.206,
+   0.326,
+   0.0561
+  ],
+  "size": [
+   0.412,
+   0.6318,
+   0.1121
+  ]
+ },
+ "triangles": 280,
+ "filmTriangles": 280,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.562,
+  "texelsPerStud": 283.9
+ },
+ "components": [
+  {
+   "name": "Carabiner",
+   "component": "Carabiner",
+   "kind": "atlas",
+   "triangles": 280,
+   "sizeStuds": [
+    0.412,
+    0.6318,
+    0.1121
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0101,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0101,
+    0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "Top": [
+   0.0,
+   0.25,
+   -0.0
+  ],
+  "Bottom": [
+   0.0,
+   -0.24,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "size": [
+     0.36,
+     0.6,
+     0.1
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Anchor"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "mosquetao",
+  "filmObjects": [
+   "Mosquetao",
+   "Mosq_visitante",
+   "Mosq_plataforma",
+   "Mosq_mara"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A",
+  "REF-008-Q3"
+ ],
+ "use": "Ponta da linha pessoal, presa no corrimão ou nas argolas.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "CarabinerSmall.glb",
+ "glbBytes": 102908
+}

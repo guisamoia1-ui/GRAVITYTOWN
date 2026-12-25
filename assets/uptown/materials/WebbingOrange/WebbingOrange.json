@@ -1,0 +1,18 @@
+{
+ "name": "UPT_WebbingOrange",
+ "kind": "tile",
+ "generatorMaterial": "fita_seg",
+ "studsPerTile": 1.197,
+ "resolution": 512,
+ "baseMaterial": "Fabric",
+ "averageColorSrgb": "#d9822b",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.752,
+ "seamError": 0.00029,
+ "innerStep": 0.00023,
+ "maps": [
+  "WebbingOrange_Color.jpg",
+  "WebbingOrange_Normal.jpg",
+  "WebbingOrange_Roughness.jpg"
+ ]
+}

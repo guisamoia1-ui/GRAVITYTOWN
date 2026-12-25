@@ -1,0 +1,18 @@
+{
+ "name": "UPT_ClothTeal",
+ "kind": "tile",
+ "generatorMaterial": "pano_petro",
+ "studsPerTile": 1.197,
+ "resolution": 512,
+ "baseMaterial": "Fabric",
+ "averageColorSrgb": "#2a7073",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.902,
+ "seamError": 0.00023,
+ "innerStep": 0.00019,
+ "maps": [
+  "ClothTeal_Color.jpg",
+  "ClothTeal_Normal.jpg",
+  "ClothTeal_Roughness.jpg"
+ ]
+}

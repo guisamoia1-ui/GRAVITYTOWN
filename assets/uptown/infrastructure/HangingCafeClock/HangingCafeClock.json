@@ -1,0 +1,263 @@
+{
+ "id": "UPT-INF-022",
+ "name": "HangingCafeClock",
+ "title": "Relógio pendurado do café",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do mostrador",
+ "boundsStuds": {
+  "min": [
+   -0.6831,
+   -0.683,
+   -0.241
+  ],
+  "max": [
+   0.6831,
+   1.217,
+   0.241
+  ],
+  "size": [
+   1.3661,
+   1.9001,
+   0.4821
+  ]
+ },
+ "triangles": 1336,
+ "filmTriangles": 1336,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.457,
+  "texelsPerStud": 141.0
+ },
+ "components": [
+  {
+   "name": "Clock",
+   "component": "Clock",
+   "kind": "atlas",
+   "triangles": 1204,
+   "sizeStuds": [
+    1.3661,
+    1.9001,
+    0.4821
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.267,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.267,
+    -0.0
+   ],
+   "openEdges": 320,
+   "doubleSided": false
+  },
+  {
+   "name": "HandHour",
+   "component": "HandHour",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.0663,
+    0.4028,
+    0.0153
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    0.1,
+    -0.185
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.185
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.1,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "HandMinute",
+   "component": "HandMinute",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.0459,
+    0.5735,
+    0.0153
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    0.185,
+    -0.2
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.2
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.185,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "HandSecond",
+   "component": "HandSecond",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.0204,
+    0.6242,
+    0.0153
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    0.21,
+    -0.215
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.215
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.21,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "HandHour": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "HandMinute": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "HandSecond": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "Hub": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "CeilingMount": [
+   0.0,
+   1.21,
+   0.1
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "size": [
+     1.4,
+     1.4,
+     0.45
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Clock",
+  "Animatable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/praca4.py",
+  "function": "relogio_cafe",
+  "filmObjects": [
+   "Relogio_cafe",
+   "CafeP_h",
+   "CafeP_m",
+   "CafeP_s"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04B",
+  "REF-002-Q4"
+ ],
+ "use": "Relógio de interior ou de toldo.",
+ "previewFront": true,
+ "previewStates": [
+  {
+   "pose": {
+    "HandHour": 172.5,
+    "HandMinute": 270,
+    "HandSecond": 60
+   }
+  },
+  {
+   "pose": {
+    "HandHour": 180,
+    "HandMinute": 0,
+    "HandSecond": 0
+   }
+  }
+ ],
+ "glb": "HangingCafeClock.glb",
+ "glbBytes": 352664
+}

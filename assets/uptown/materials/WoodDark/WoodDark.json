@@ -1,0 +1,18 @@
+{
+ "name": "UPT_WoodDark",
+ "kind": "tile",
+ "generatorMaterial": "mad_escura",
+ "studsPerTile": 5.0,
+ "resolution": 512,
+ "baseMaterial": "Wood",
+ "averageColorSrgb": "#5b3720",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.6,
+ "seamError": 0.00562,
+ "innerStep": 0.00459,
+ "maps": [
+  "WoodDark_Color.jpg",
+  "WoodDark_Normal.jpg",
+  "WoodDark_Roughness.jpg"
+ ]
+}

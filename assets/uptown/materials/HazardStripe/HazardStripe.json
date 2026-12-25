@@ -1,0 +1,18 @@
+{
+ "name": "UPT_HazardStripe",
+ "kind": "tile",
+ "generatorMaterial": "faixa_risco",
+ "studsPerTile": 2.4,
+ "resolution": 512,
+ "baseMaterial": "Metal",
+ "averageColorSrgb": "#a57729",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.551,
+ "seamError": 0.24143,
+ "innerStep": 0.00052,
+ "maps": [
+  "HazardStripe_Color.jpg",
+  "HazardStripe_Normal.jpg",
+  "HazardStripe_Roughness.jpg"
+ ]
+}

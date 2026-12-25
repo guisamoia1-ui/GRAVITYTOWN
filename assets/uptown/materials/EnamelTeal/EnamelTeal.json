@@ -1,0 +1,19 @@
+{
+ "name": "UPT_EnamelTeal",
+ "kind": "tile",
+ "generatorMaterial": "petroleo_metal",
+ "studsPerTile": 4.0,
+ "resolution": 512,
+ "baseMaterial": "Metal",
+ "averageColorSrgb": "#1f5f62",
+ "metalnessMean": 0.3,
+ "roughnessMean": 0.452,
+ "seamError": 0.00024,
+ "innerStep": 0.00026,
+ "maps": [
+  "EnamelTeal_Color.jpg",
+  "EnamelTeal_Metalness.jpg",
+  "EnamelTeal_Normal.jpg",
+  "EnamelTeal_Roughness.jpg"
+ ]
+}

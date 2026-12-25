@@ -1,0 +1,670 @@
+{
+ "id": "UPT-INF-049",
+ "name": "GuidedLifts",
+ "title": "Três elevadores guiados: trilhos, casas de máquina, rodas",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -7.4659,
+   -0.0003,
+   -15.6671
+  ],
+  "max": [
+   7.4668,
+   49.3631,
+   15.6651
+  ],
+  "size": [
+   14.9327,
+   49.3635,
+   31.3321
+  ]
+ },
+ "triangles": 6960,
+ "filmTriangles": 6960,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_BulboLonge",
+   "UPT_CheckerPlate",
+   "UPT_CopperMetal",
+   "UPT_EnamelTeal",
+   "UPT_HazardStripe",
+   "UPT_IronDark",
+   "UPT_SteelMetal"
+  ]
+ },
+ "components": [
+  {
+   "name": "Tracks__SteelMetal",
+   "component": "Tracks",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 208,
+   "sizeStuds": [
+    13.3209,
+    47.3342,
+    29.019
+   ],
+   "centerFromAssetOrigin": [
+    0.8064,
+    24.061,
+    -0.1659
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.8064,
+    -24.061,
+    0.1659
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Tracks__EnamelTeal",
+   "component": "Tracks",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 2756,
+   "sizeStuds": [
+    13.9775,
+    47.3227,
+    29.8329
+   ],
+   "centerFromAssetOrigin": [
+    0.4232,
+    23.661,
+    -0.6487
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4232,
+    -23.661,
+    0.6487
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Tracks__CopperMetal",
+   "component": "Tracks",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 1276,
+   "sizeStuds": [
+    13.2103,
+    49.3546,
+    29.9256
+   ],
+   "centerFromAssetOrigin": [
+    0.8211,
+    24.6858,
+    -0.7043
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.8211,
+    -24.6858,
+    0.7043
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Tracks__IronDark",
+   "component": "Tracks",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 620,
+   "sizeStuds": [
+    7.7523,
+    47.2489,
+    28.8605
+   ],
+   "centerFromAssetOrigin": [
+    -1.8729,
+    23.6613,
+    -1.0639
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.8729,
+    -23.6613,
+    1.0639
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Tracks__Glow",
+   "component": "Tracks",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 672,
+   "sizeStuds": [
+    5.3466,
+    33.7187,
+    20.7305
+   ],
+   "centerFromAssetOrigin": [
+    -0.5096,
+    22.6733,
+    0.2815
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.5096,
+    -22.6733,
+    -0.2815
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "Tracks__CheckerPlate",
+   "component": "Tracks",
+   "kind": "tile",
+   "material": "UPT_CheckerPlate",
+   "triangles": 24,
+   "sizeStuds": [
+    7.8004,
+    0.2007,
+    7.6004
+   ],
+   "centerFromAssetOrigin": [
+    -2.4239,
+    0.561,
+    11.7348
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.4239,
+    -0.561,
+    -11.7348
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5d646a",
+   "transparency": 0
+  },
+  {
+   "name": "Tracks__HazardStripe",
+   "component": "Tracks",
+   "kind": "tile",
+   "material": "UPT_HazardStripe",
+   "triangles": 48,
+   "sizeStuds": [
+    7.8014,
+    0.2221,
+    7.8611
+   ],
+   "centerFromAssetOrigin": [
+    -2.4238,
+    0.621,
+    11.7345
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.4238,
+    -0.621,
+    -11.7345
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e0a02c",
+   "transparency": 0
+  },
+  {
+   "name": "BaseWheel1__BrassMetal",
+   "component": "BaseWheel1",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 416,
+   "sizeStuds": [
+    1.9831,
+    1.9855,
+    0.2242
+   ],
+   "centerFromAssetOrigin": [
+    -6.4743,
+    1.961,
+    14.435
+   ],
+   "pivotFromAssetOrigin": [
+    11.6259,
+    1.661,
+    25.435
+   ],
+   "pivotFromMeshCenter": [
+    18.1002,
+    -0.3,
+    11.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "BaseWheel1__CopperMetal",
+   "component": "BaseWheel1",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 36,
+   "sizeStuds": [
+    1.275,
+    1.1656,
+    0.1334
+   ],
+   "centerFromAssetOrigin": [
+    -6.4741,
+    1.961,
+    14.435
+   ],
+   "pivotFromAssetOrigin": [
+    11.6259,
+    1.661,
+    25.435
+   ],
+   "pivotFromMeshCenter": [
+    18.1,
+    -0.3,
+    11.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "BaseWheel2__BrassMetal",
+   "component": "BaseWheel2",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 416,
+   "sizeStuds": [
+    1.665,
+    1.6676,
+    0.2242
+   ],
+   "centerFromAssetOrigin": [
+    -1.9743,
+    1.961,
+    9.435
+   ],
+   "pivotFromAssetOrigin": [
+    11.6259,
+    1.661,
+    25.435
+   ],
+   "pivotFromMeshCenter": [
+    13.6002,
+    -0.3,
+    16.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "BaseWheel2__CopperMetal",
+   "component": "BaseWheel2",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 36,
+   "sizeStuds": [
+    1.05,
+    0.9707,
+    0.1334
+   ],
+   "centerFromAssetOrigin": [
+    -1.9741,
+    1.961,
+    9.435
+   ],
+   "pivotFromAssetOrigin": [
+    11.6259,
+    1.661,
+    25.435
+   ],
+   "pivotFromMeshCenter": [
+    13.6,
+    -0.3,
+    16.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "BaseWheel3__BrassMetal",
+   "component": "BaseWheel3",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 416,
+   "sizeStuds": [
+    1.453,
+    1.4555,
+    0.2242
+   ],
+   "centerFromAssetOrigin": [
+    4.9757,
+    3.161,
+    -1.965
+   ],
+   "pivotFromAssetOrigin": [
+    11.6259,
+    1.661,
+    25.435
+   ],
+   "pivotFromMeshCenter": [
+    6.6502,
+    -1.5,
+    27.4
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "BaseWheel3__CopperMetal",
+   "component": "BaseWheel3",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 36,
+   "sizeStuds": [
+    0.9,
+    0.8408,
+    0.1334
+   ],
+   "centerFromAssetOrigin": [
+    4.9759,
+    3.161,
+    -1.965
+   ],
+   "pivotFromAssetOrigin": [
+    11.6259,
+    1.661,
+    25.435
+   ],
+   "pivotFromMeshCenter": [
+    6.65,
+    -1.5,
+    27.4
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  }
+ ],
+ "motion": {
+  "BaseWheel1": {
+   "type": "rotate",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "BaseWheel2": {
+   "type": "rotate",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "BaseWheel3": {
+   "type": "rotate",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "Track1Base": [
+   -4.5741,
+   0.461,
+   14.235
+  ],
+  "Track1Top": [
+   -3.3741,
+   47.661,
+   -14.565
+  ],
+  "Track2Base": [
+   -0.0741,
+   0.461,
+   9.235
+  ],
+  "Track2Top": [
+   1.0259,
+   46.261,
+   -2.065
+  ],
+  "ChainBase": [
+   6.2259,
+   1.661,
+   -2.165
+  ],
+  "ChainTop": [
+   6.6259,
+   44.661,
+   0.835
+  ]
+ },
+ "filmPosition": [
+  -11.6259,
+  -1.661,
+  -25.435
+ ],
+ "lights": [],
+ "previewSpot": {
+  "at": [
+   -2.3741,
+   0.461,
+   16.435
+  ],
+  "dir": [
+   -1,
+   -0.6,
+   0.25
+  ],
+  "radius": 9
+ },
+ "placements": {
+  "file": "GuidedLifts.placements.json",
+  "total": 14,
+  "byAsset": {
+   "GuidedCage": 6,
+   "ChainBasket": 8
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     -3.3741,
+     48.661,
+     -15.165
+    ],
+    "size": [
+     3.104,
+     1.404,
+     1.004
+    ]
+   },
+   {
+    "center": [
+     1.0259,
+     47.261,
+     -2.665
+    ],
+    "size": [
+     2.7,
+     1.4,
+     1.0
+    ]
+   },
+   {
+    "center": [
+     6.2259,
+     2.161,
+     -2.165
+    ],
+    "size": [
+     2.202,
+     1.002,
+     1.602
+    ]
+   },
+   {
+    "center": [
+     -4.5741,
+     0.561,
+     14.235
+    ],
+    "size": [
+     3.5,
+     0.2,
+     2.6
+    ]
+   },
+   {
+    "center": [
+     -0.0741,
+     0.561,
+     9.235
+    ],
+    "size": [
+     3.101,
+     0.201,
+     2.601
+    ]
+   }
+  ],
+  "found": 5
+ },
+ "tags": [
+  "Transport",
+  "Station"
+ ],
+ "labels": [],
+ "notes": [
+  "As gaiolas e os cestos nascem todos na base: o filme os distribui ao longo do trilho em tempo de cena."
+ ],
+ "source": {
+  "generator": "source-generators/film/praca4.py",
+  "function": "elevadores",
+  "filmObjects": [
+   "Elevadores",
+   "Eng_pe",
+   "Engrenagem4",
+   "Gaiola",
+   "Cesto_guia"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04B",
+  "REF-004-Q1"
+ ],
+ "use": "Carga que sobe da praça baixa ao nível alto. Os pontos Base e Top dão o caminho de cada gaiola.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -1,
+   -0.8,
+   0.25
+  ],
+  [
+   0.6,
+   -1,
+   0.4
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {
+    "BaseWheel1": 0,
+    "BaseWheel2": 0,
+    "BaseWheel3": 0
+   }
+  },
+  {
+   "pose": {
+    "BaseWheel1": 360,
+    "BaseWheel2": 360,
+    "BaseWheel3": 360
+   }
+  }
+ ],
+ "glb": "GuidedLifts.glb",
+ "glbBytes": 377536
+}

@@ -1,0 +1,7 @@
+*.glb binary
+*.jpg binary
+*.png binary
+*.py text eol=lf
+*.json text eol=lf
+*.luau text eol=lf
+*.md text eol=lf

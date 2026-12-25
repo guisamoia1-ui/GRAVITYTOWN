@@ -1,0 +1,19 @@
+{
+ "name": "UPT_RoofMetal",
+ "kind": "tile",
+ "generatorMaterial": "telhado",
+ "studsPerTile": 4.76,
+ "resolution": 512,
+ "baseMaterial": "Metal",
+ "averageColorSrgb": "#39454b",
+ "metalnessMean": 0.3,
+ "roughnessMean": 0.546,
+ "seamError": 0.00017,
+ "innerStep": 0.00017,
+ "maps": [
+  "RoofMetal_Color.jpg",
+  "RoofMetal_Metalness.jpg",
+  "RoofMetal_Normal.jpg",
+  "RoofMetal_Roughness.jpg"
+ ]
+}

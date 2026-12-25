@@ -1,0 +1,798 @@
+{
+ "id": "UPT-ARC-009",
+ "name": "SouthStreetBuildings",
+ "title": "Três prédios da rua de chegada",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -15.35,
+   -0.0014,
+   -25.3279
+  ],
+  "max": [
+   15.35,
+   38.8014,
+   25.5225
+  ],
+  "size": [
+   30.7,
+   38.8028,
+   50.8504
+  ]
+ },
+ "triangles": 1336,
+ "filmTriangles": 1336,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_BrickCream",
+   "UPT_BrickRed",
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_IronDark",
+   "UPT_PlasterCream"
+  ]
+ },
+ "components": [
+  {
+   "name": "PlasterBuilding__PlasterCream",
+   "component": "PlasterBuilding",
+   "kind": "tile",
+   "material": "UPT_PlasterCream",
+   "triangles": 24,
+   "sizeStuds": [
+    11.5503,
+    24.0003,
+    14.0007
+   ],
+   "centerFromAssetOrigin": [
+    9.2752,
+    19.9998,
+    -17.8275
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -9.2752,
+    -19.9998,
+    17.8275
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#dcc9a2",
+   "transparency": 0
+  },
+  {
+   "name": "PlasterBuilding__EnamelCream",
+   "component": "PlasterBuilding",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 12,
+   "sizeStuds": [
+    12.2,
+    0.5,
+    14.7
+   ],
+   "centerFromAssetOrigin": [
+    9.25,
+    32.1,
+    -17.8275
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -9.25,
+    -32.1,
+    17.8275
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "PlasterBuilding__EnamelTeal",
+   "component": "PlasterBuilding",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 84,
+   "sizeStuds": [
+    11.946,
+    15.6042,
+    14.4471
+   ],
+   "centerFromAssetOrigin": [
+    9.202,
+    24.2,
+    -17.876
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -9.202,
+    -24.2,
+    17.876
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "PlasterBuilding__BrassMetal",
+   "component": "PlasterBuilding",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 68,
+   "sizeStuds": [
+    0.3104,
+    16.4,
+    1.0151
+   ],
+   "centerFromAssetOrigin": [
+    3.1548,
+    24.6,
+    -21.9923
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.1548,
+    -24.6,
+    21.9923
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "PlasterBuilding__IronDark",
+   "component": "PlasterBuilding",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 200,
+   "sizeStuds": [
+    5.0299,
+    16.4035,
+    13.0706
+   ],
+   "centerFromAssetOrigin": [
+    5.5128,
+    24.6,
+    -18.6936
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -5.5128,
+    -24.6,
+    18.6936
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "PlasterBuilding__CopperMetal",
+   "component": "PlasterBuilding",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 68,
+   "sizeStuds": [
+    1.0151,
+    16.4,
+    0.3104
+   ],
+   "centerFromAssetOrigin": [
+    7.4264,
+    24.6,
+    -25.1727
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -7.4264,
+    -24.6,
+    25.1727
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "BrickBuilding__BrickCream",
+   "component": "BrickBuilding",
+   "kind": "tile",
+   "material": "UPT_BrickCream",
+   "triangles": 12,
+   "sizeStuds": [
+    11.2,
+    30.0,
+    20.0
+   ],
+   "centerFromAssetOrigin": [
+    9.4,
+    23.0,
+    -0.8275
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -9.4,
+    -23.0,
+    0.8275
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb48d",
+   "transparency": 0
+  },
+  {
+   "name": "BrickBuilding__EnamelCream",
+   "component": "BrickBuilding",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 144,
+   "sizeStuds": [
+    11.9,
+    30.3521,
+    20.7
+   ],
+   "centerFromAssetOrigin": [
+    9.4,
+    23.1739,
+    -0.8275
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -9.4,
+    -23.1739,
+    0.8275
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "BrickBuilding__BrassMetal",
+   "component": "BrickBuilding",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 136,
+   "sizeStuds": [
+    0.3111,
+    30.8007,
+    8.2103
+   ],
+   "centerFromAssetOrigin": [
+    3.4548,
+    23.4,
+    4.8555
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.4548,
+    -23.4,
+    -4.8555
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "BrickBuilding__IronDark",
+   "component": "BrickBuilding",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 248,
+   "sizeStuds": [
+    9.741,
+    30.8028,
+    19.684
+   ],
+   "centerFromAssetOrigin": [
+    8.2684,
+    23.4,
+    -1.4872
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -8.2684,
+    -23.4,
+    1.4872
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "EndBuilding__BrickRed",
+   "component": "EndBuilding",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 12,
+   "sizeStuds": [
+    18.5,
+    28.0,
+    12.0
+   ],
+   "centerFromAssetOrigin": [
+    -5.75,
+    14.0,
+    19.1725
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    5.75,
+    -14.0,
+    -19.1725
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "EndBuilding__EnamelCream",
+   "component": "EndBuilding",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 36,
+   "sizeStuds": [
+    19.2,
+    28.3507,
+    12.7
+   ],
+   "centerFromAssetOrigin": [
+    -5.75,
+    14.1747,
+    19.1725
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    5.75,
+    -14.1747,
+    -19.1725
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "EndBuilding__CopperMetal",
+   "component": "EndBuilding",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 172,
+   "sizeStuds": [
+    18.85,
+    28.8028,
+    12.6768
+   ],
+   "centerFromAssetOrigin": [
+    -5.75,
+    14.4,
+    19.0091
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    5.75,
+    -14.4,
+    -19.0091
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "EndBuilding__IronDark",
+   "component": "EndBuilding",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 120,
+   "sizeStuds": [
+    6.0682,
+    21.1614,
+    0.3042
+   ],
+   "centerFromAssetOrigin": [
+    -2.027,
+    12.0,
+    12.9225
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.027,
+    -12.0,
+    -12.9225
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  6.0,
+  -8.0,
+  30.8275
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": {
+  "file": "SouthStreetBuildings.placements.json",
+  "total": 130,
+  "byAsset": {
+   "WindowKit/WindowB": 29,
+   "WindowKit/WindowD": 33,
+   "WindowKit/WindowC": 28,
+   "WindowKit/WindowA": 40
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     9.4,
+     23.0,
+     -0.8275
+    ],
+    "size": [
+     11.2,
+     30.0,
+     20.0
+    ]
+   },
+   {
+    "center": [
+     -5.75,
+     14.0,
+     19.1725
+    ],
+    "size": [
+     18.5,
+     28.0,
+     12.0
+    ]
+   },
+   {
+    "center": [
+     9.25,
+     24.2,
+     -17.8275
+    ],
+    "size": [
+     11.5,
+     15.6,
+     14.0
+    ]
+   },
+   {
+    "center": [
+     9.8,
+     12.2,
+     -17.8275
+    ],
+    "size": [
+     10.501,
+     8.401,
+     14.001
+    ]
+   },
+   {
+    "center": [
+     9.4,
+     38.1,
+     -0.8275
+    ],
+    "size": [
+     11.9,
+     0.5,
+     20.7
+    ]
+   },
+   {
+    "center": [
+     -5.75,
+     28.1,
+     19.1725
+    ],
+    "size": [
+     19.2,
+     0.5,
+     12.7
+    ]
+   },
+   {
+    "center": [
+     9.25,
+     32.1,
+     -17.8275
+    ],
+    "size": [
+     12.2,
+     0.5,
+     14.7
+    ]
+   },
+   {
+    "center": [
+     9.4,
+     37.5,
+     -0.8275
+    ],
+    "size": [
+     11.551,
+     0.221,
+     20.351
+    ]
+   },
+   {
+    "center": [
+     -5.75,
+     27.5,
+     19.1725
+    ],
+    "size": [
+     18.85,
+     0.22,
+     12.35
+    ]
+   },
+   {
+    "center": [
+     9.25,
+     31.5,
+     -17.8275
+    ],
+    "size": [
+     11.85,
+     0.22,
+     14.35
+    ]
+   },
+   {
+    "center": [
+     3.68,
+     23.0,
+     8.9225
+    ],
+    "size": [
+     0.304,
+     30.004,
+     0.554
+    ]
+   },
+   {
+    "center": [
+     3.68,
+     23.0,
+     -10.5775
+    ],
+    "size": [
+     0.303,
+     30.004,
+     0.553
+    ]
+   },
+   {
+    "center": [
+     4.05,
+     23.0,
+     -10.9475
+    ],
+    "size": [
+     0.553,
+     30.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     14.75,
+     23.0,
+     -10.9475
+    ],
+    "size": [
+     0.552,
+     30.002,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     -14.75,
+     14.0,
+     13.0525
+    ],
+    "size": [
+     0.551,
+     28.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     3.25,
+     14.0,
+     13.0525
+    ],
+    "size": [
+     0.551,
+     28.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     3.75,
+     24.2,
+     -24.9475
+    ],
+    "size": [
+     0.554,
+     15.604,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     14.75,
+     24.2,
+     -24.9475
+    ],
+    "size": [
+     0.553,
+     15.604,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     3.38,
+     24.2,
+     -11.0775
+    ],
+    "size": [
+     0.302,
+     15.602,
+     0.552
+    ]
+   },
+   {
+    "center": [
+     3.38,
+     24.2,
+     -24.5775
+    ],
+    "size": [
+     0.301,
+     15.601,
+     0.551
+    ]
+   }
+  ],
+  "found": 20
+ },
+ "tags": [
+  "Building"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/chegada.py",
+  "function": "construir_fita1, cenario.predio",
+  "filmObjects": [
+   "Sul1",
+   "Sul1_terreo",
+   "Sul2",
+   "Sul_fundo",
+   "jan"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A",
+  "REF-001-Q3"
+ ],
+ "use": "Volumes de fachada com janelas do kit. Mudar cor e altura no gerador cria outros prédios.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -1,
+   0.55,
+   0.35
+  ],
+  [
+   -1,
+   0.1,
+   0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "SouthStreetBuildings.glb",
+ "glbBytes": 98588
+}

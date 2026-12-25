@@ -1,0 +1,131 @@
+{
+ "id": "UPT-PRP-023",
+ "name": "StandingTable",
+ "title": "Mesa alta em pé com argola de copo",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -1.1003,
+   -0.0007,
+   -1.1003
+  ],
+  "max": [
+   1.1003,
+   3.0341,
+   1.1003
+  ],
+  "size": [
+   2.2007,
+   3.0348,
+   2.2007
+  ]
+ },
+ "triangles": 3032,
+ "filmTriangles": 3032,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.487,
+  "texelsPerStud": 84.3
+ },
+ "components": [
+  {
+   "name": "Table",
+   "component": "Table",
+   "kind": "atlas",
+   "triangles": 3032,
+   "sizeStuds": [
+    2.2007,
+    3.0348,
+    2.2007
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    1.5167,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -1.5167,
+    -0.0
+   ],
+   "openEdges": 80,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "CupRing": [
+   -0.05,
+   2.62,
+   -0.45
+  ]
+ },
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     1.5167,
+     0.0
+    ],
+    "size": [
+     2.2007,
+     3.0348,
+     2.2007
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Furniture",
+  "CupLock"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/chegada.py",
+  "function": "mesa_alta",
+  "filmObjects": [
+   "Mesa_alta"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A"
+ ],
+ "use": "O copo prende na argola antes das 18h.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "StandingTable.glb",
+ "glbBytes": 492480
+}

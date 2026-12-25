@@ -1,0 +1,128 @@
+{
+ "id": "UPT-PRP-006",
+ "name": "ToyPlane",
+ "title": "Aviãozinho de madeira preso por cordão",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "olhal do nariz",
+ "boundsStuds": {
+  "min": [
+   -0.5253,
+   -0.2545,
+   -0.0523
+  ],
+  "max": [
+   0.5253,
+   0.2411,
+   0.866
+  ],
+  "size": [
+   1.0507,
+   0.4956,
+   0.9183
+  ]
+ },
+ "triangles": 572,
+ "filmTriangles": 572,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.759,
+  "texelsPerStud": 343.2
+ },
+ "components": [
+  {
+   "name": "Plane",
+   "component": "Plane",
+   "kind": "atlas",
+   "triangles": 572,
+   "sizeStuds": [
+    1.0507,
+    0.4956,
+    0.9183
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.0067,
+    0.4069
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0067,
+    -0.4069
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "NoseRing": [
+   0.0,
+   0.0,
+   -0.04
+  ]
+ },
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     -0.0067,
+     0.4069
+    ],
+    "size": [
+     1.0507,
+     0.4956,
+     0.9183
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup",
+  "GravityProp"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/elenco3.py",
+  "function": "aviao",
+  "filmObjects": [
+   "Aviao"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A"
+ ],
+ "use": "Brinquedo de criança; pode boiar preso a um cordão.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ToyPlane.glb",
+ "glbBytes": 536896
+}

@@ -1,0 +1,177 @@
+{
+ "id": "UPT-TRN-005",
+ "name": "MonorailBasket",
+ "title": "Trole e cesto do monotrilho",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do trilho",
+ "boundsStuds": {
+  "min": [
+   -0.7503,
+   -2.4021,
+   -0.7503
+  ],
+  "max": [
+   0.7503,
+   0.2707,
+   0.7503
+  ],
+  "size": [
+   1.5007,
+   2.6728,
+   1.5007
+  ]
+ },
+ "triangles": 932,
+ "filmTriangles": 932,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.668,
+  "texelsPerStud": 206.0
+ },
+ "components": [
+  {
+   "name": "Trolley",
+   "component": "Trolley",
+   "kind": "atlas",
+   "triangles": 200,
+   "sizeStuds": [
+    0.4807,
+    0.8218,
+    1.0014
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    -0.1402,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.1402,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Basket",
+   "component": "Basket",
+   "kind": "atlas",
+   "triangles": 732,
+   "sizeStuds": [
+    1.5007,
+    2.1309,
+    1.5007
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -1.3367,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    1.3367,
+    -0.0
+   ],
+   "openEdges": 96,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "Basket": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": -10,
+   "max": 10,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "RailCenter": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     -1.0657,
+     0.0
+    ],
+    "size": [
+     1.5007,
+     2.6728,
+     1.5007
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Transport",
+  "Animatable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/chegada.py",
+  "function": "monotrilho",
+  "filmObjects": [
+   "Trole0..2",
+   "Cesto_trilho0..2"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-004-Q1"
+ ],
+ "use": "Corre no trilho de MonorailTrack; o cesto balança em volta do trole e vira para cima às 18h.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "Basket": -10
+   }
+  },
+  {
+   "pose": {
+    "Basket": 10
+   }
+  }
+ ],
+ "glb": "MonorailBasket.glb",
+ "glbBytes": 629012
+}

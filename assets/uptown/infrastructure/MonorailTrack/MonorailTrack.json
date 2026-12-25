@@ -1,0 +1,209 @@
+{
+ "id": "UPT-INF-048",
+ "name": "MonorailTrack",
+ "title": "Trilho do monotrilho, 56 studs, com três cestos",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -1.842,
+   -0.0021,
+   -28.0004
+  ],
+  "max": [
+   1.3001,
+   7.2319,
+   28.0004
+  ],
+  "size": [
+   3.1421,
+   7.2341,
+   56.0007
+  ]
+ },
+ "triangles": 636,
+ "filmTriangles": 636,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_CopperMetal",
+   "UPT_EnamelTeal",
+   "UPT_IronDark"
+  ]
+ },
+ "components": [
+  {
+   "name": "Track__EnamelTeal",
+   "component": "Track",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 448,
+   "sizeStuds": [
+    3.1421,
+    7.2341,
+    56.0007
+   ],
+   "centerFromAssetOrigin": [
+    -0.271,
+    3.6149,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.271,
+    -3.6149,
+    -0.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Track__CopperMetal",
+   "component": "Track",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 44,
+   "sizeStuds": [
+    0.36,
+    0.08,
+    56.0
+   ],
+   "centerFromAssetOrigin": [
+    1.09,
+    6.38,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.09,
+    -6.38,
+    -0.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Track__IronDark",
+   "component": "Track",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 144,
+   "sizeStuds": [
+    2.2828,
+    2.6706,
+    45.1212
+   ],
+   "centerFromAssetOrigin": [
+    -0.61,
+    5.7,
+    2.4994
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.61,
+    -5.7,
+    -2.4994
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  -7.39,
+  1.0,
+  -0.0
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": {
+  "file": "MonorailTrack.placements.json",
+  "total": 6,
+  "byAsset": {
+   "MonorailBasket/Trolley": 3,
+   "MonorailBasket/Basket": 3
+  }
+ },
+ "collision": {
+  "mode": "manual",
+  "boxes": [],
+  "found": 0
+ },
+ "tags": [
+  "Transport"
+ ],
+ "labels": [],
+ "notes": [
+  "Os três cestos nascem no mesmo ponto: o filme os distribui e move ao longo do trilho em tempo de cena."
+ ],
+ "source": {
+  "generator": "source-generators/film/chegada.py",
+  "function": "monotrilho",
+  "filmObjects": [
+   "Monotrilho",
+   "Trole0..2",
+   "Cesto_trilho0..2"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-004-Q1"
+ ],
+ "use": "Trilho suspenso do lado do vale; os cestos são MonorailBasket.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -1,
+   -0.5,
+   0.35
+  ],
+  [
+   1,
+   0.4,
+   0.35
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "MonorailTrack.glb",
+ "glbBytes": 40408
+}

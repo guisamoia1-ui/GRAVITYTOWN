@@ -1,0 +1,130 @@
+{
+ "id": "UPT-TRN-009",
+ "name": "Counterweight",
+ "title": "Contrapeso do elevador",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do bloco",
+ "boundsStuds": {
+  "min": [
+   -0.5411,
+   -1.3,
+   -0.441
+  ],
+  "max": [
+   0.5411,
+   1.5414,
+   0.441
+  ],
+  "size": [
+   1.0821,
+   2.8414,
+   0.8821
+  ]
+ },
+ "triangles": 220,
+ "filmTriangles": 220,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.843,
+  "texelsPerStud": 109.2
+ },
+ "components": [
+  {
+   "name": "Counterweight",
+   "component": "Counterweight",
+   "kind": "atlas",
+   "triangles": 220,
+   "sizeStuds": [
+    1.0821,
+    2.8414,
+    0.8821
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.1207,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.1207,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "Cable": [
+   0.0,
+   1.54,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "size": [
+     1.08,
+     2.6,
+     0.88
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Transport",
+  "Animatable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "travessias",
+  "filmObjects": [
+   "Contrapeso"
+  ],
+  "tapes": [
+   2,
+   3
+  ]
+ },
+ "refs": [
+  "VHS-02C",
+  "REF-004-Q1"
+ ],
+ "use": "Desce quando a plataforma sobe, na mesma velocidade.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "Counterweight.glb",
+ "glbBytes": 346376
+}

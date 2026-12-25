@@ -1,0 +1,14 @@
+{
+ "name": "UPT_CargoNet",
+ "kind": "net",
+ "generatorMaterial": "corda (cenario.rede)",
+ "studsPerTile": 1,
+ "resolution": 256,
+ "baseMaterial": "Fabric",
+ "alphaMode": "Transparency",
+ "averageColorSrgb": "#cdb68a",
+ "maps": [
+  "CargoNet_Color.png",
+  "CargoNet_Normal.jpg"
+ ]
+}

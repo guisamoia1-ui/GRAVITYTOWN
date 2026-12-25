@@ -1,0 +1,163 @@
+{
+ "id": "UPT-EQP-012",
+ "name": "SteelSoles",
+ "title": "Solas de aço (aderência nas placas da cidade)",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "entre os tornozelos",
+ "boundsStuds": {
+  "min": [
+   -0.9606,
+   -0.4255,
+   -0.6814
+  ],
+  "max": [
+   0.96,
+   0.0018,
+   0.4814
+  ],
+  "size": [
+   1.9206,
+   0.4273,
+   1.1628
+  ]
+ },
+ "triangles": 352,
+ "filmTriangles": 352,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.768,
+  "texelsPerStud": 91.7
+ },
+ "components": [
+  {
+   "name": "SoleLeft",
+   "component": "SoleLeft",
+   "kind": "atlas",
+   "triangles": 176,
+   "sizeStuds": [
+    0.7006,
+    0.4254,
+    1.1607
+   ],
+   "centerFromAssetOrigin": [
+    -0.6103,
+    -0.2123,
+    -0.0997
+   ],
+   "pivotFromAssetOrigin": [
+    -0.6,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0103,
+    0.2123,
+    0.0997
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SoleRight",
+   "component": "SoleRight",
+   "kind": "atlas",
+   "triangles": 176,
+   "sizeStuds": [
+    0.7014,
+    0.4273,
+    1.1628
+   ],
+   "centerFromAssetOrigin": [
+    0.6093,
+    -0.2119,
+    -0.1
+   ],
+   "pivotFromAssetOrigin": [
+    0.6,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0093,
+    0.2119,
+    0.1
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "LeftAnkle": [
+   -0.6,
+   0.0,
+   -0.0
+  ],
+  "RightAnkle": [
+   0.6,
+   0.0,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.0003,
+     -0.2119,
+     -0.1
+    ],
+    "size": [
+     1.9206,
+     0.4273,
+     1.1628
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Wearable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/montar da cena 4.py",
+  "function": "bloco Sola_aco",
+  "filmObjects": [
+   "Sola_aco"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02B",
+  "REF-009-Q2"
+ ],
+ "use": "Equipamento inicial de aderência. Usar como acessório nos pés.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "SteelSoles.glb",
+ "glbBytes": 128964
+}

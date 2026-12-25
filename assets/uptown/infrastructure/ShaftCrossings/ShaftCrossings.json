@@ -1,0 +1,411 @@
+{
+ "id": "UPT-INF-047",
+ "name": "ShaftCrossings",
+ "title": "Travessias do poço: torre, tubos, passarela, lâmpadas",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -5.8014,
+   -0.001,
+   -7.0442
+  ],
+  "max": [
+   5.8022,
+   29.5596,
+   7.0442
+  ],
+  "size": [
+   11.6036,
+   29.5607,
+   14.0883
+  ]
+ },
+ "triangles": 5358,
+ "filmTriangles": 5358,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_Bulbo",
+   "UPT_BulboB",
+   "UPT_CopperMetal",
+   "UPT_EnamelTeal",
+   "UPT_IronDark"
+  ]
+ },
+ "components": [
+  {
+   "name": "Structure__EnamelTeal",
+   "component": "Structure",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 1304,
+   "sizeStuds": [
+    11.5875,
+    29.5031,
+    14.0883
+   ],
+   "centerFromAssetOrigin": [
+    0.0084,
+    14.7505,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0084,
+    -14.7505,
+    -0.0
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Structure__IronDark",
+   "component": "Structure",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 2258,
+   "sizeStuds": [
+    11.5414,
+    27.2336,
+    14.0024
+   ],
+   "centerFromAssetOrigin": [
+    0.03,
+    13.9946,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.03,
+    -13.9946,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Structure__CopperMetal",
+   "component": "Structure",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 268,
+   "sizeStuds": [
+    11.5035,
+    29.2197,
+    14.0024
+   ],
+   "centerFromAssetOrigin": [
+    -0.0497,
+    14.9498,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0497,
+    -14.9498,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Structure__Glow",
+   "component": "Structure",
+   "kind": "neon",
+   "material": "UPT_BulboB",
+   "triangles": 192,
+   "sizeStuds": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "centerFromAssetOrigin": [
+    -5.2,
+    27.5,
+    -2.9
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    5.2,
+    -27.5,
+    2.9
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "Structure__BrassMetal",
+   "component": "Structure",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 40,
+   "sizeStuds": [
+    10.6,
+    0.2473,
+    0.26
+   ],
+   "centerFromAssetOrigin": [
+    0.4,
+    11.84,
+    0.3
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4,
+    -11.84,
+    -0.3
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Structure__Glow_2",
+   "component": "Structure",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 1296,
+   "sizeStuds": [
+    9.1339,
+    8.201,
+    3.3231
+   ],
+   "centerFromAssetOrigin": [
+    0.1448,
+    20.0495,
+    -0.9498
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1448,
+    -20.0495,
+    0.9498
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  7.9,
+  0.0,
+  -16.0
+ ],
+ "lights": [
+  {
+   "at": [
+    -1.7,
+    15.6,
+    1.4
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 160.0,
+   "name": "Passarela"
+  }
+ ],
+ "previewSpot": null,
+ "placements": {
+  "file": "ShaftCrossings.placements.json",
+  "total": 2,
+  "byAsset": {
+   "TownsfolkSimple/Person1": 1,
+   "TownsfolkSimple/Person3": 1
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     4.8,
+     27.5,
+     -1.0
+    ],
+    "size": [
+     1.903,
+     0.223,
+     12.003
+    ]
+   },
+   {
+    "center": [
+     4.8,
+     19.5,
+     1.0
+    ],
+    "size": [
+     1.902,
+     0.222,
+     12.002
+    ]
+   },
+   {
+    "center": [
+     0.2,
+     17.2,
+     1.55
+    ],
+    "size": [
+     11.201,
+     0.161,
+     2.101
+    ]
+   },
+   {
+    "center": [
+     -5.2,
+     24.4,
+     -2.9
+    ],
+    "size": [
+     1.203,
+     0.122,
+     1.203
+    ]
+   },
+   {
+    "center": [
+     -5.2,
+     18.4,
+     -2.9
+    ],
+    "size": [
+     1.202,
+     0.122,
+     1.202
+    ]
+   },
+   {
+    "center": [
+     -5.2,
+     12.4,
+     -2.9
+    ],
+    "size": [
+     1.201,
+     0.121,
+     1.201
+    ]
+   },
+   {
+    "center": [
+     -5.2,
+     6.4,
+     -2.9
+    ],
+    "size": [
+     1.201,
+     0.121,
+     1.201
+    ]
+   },
+   {
+    "center": [
+     -5.2,
+     0.4,
+     -2.9
+    ],
+    "size": [
+     1.2,
+     0.12,
+     1.2
+    ]
+   }
+  ],
+  "found": 8
+ },
+ "tags": [
+  "Station",
+  "Background"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "travessias",
+  "filmObjects": [
+   "Travessias",
+   "Gente_pass0",
+   "Gente_pass1"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02C",
+  "REF-004-Q1"
+ ],
+ "use": "O que passa perto do passageiro durante a subida.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -1,
+   -0.6,
+   0.3
+  ],
+  [
+   -0.6,
+   -1,
+   0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ShaftCrossings.glb",
+ "glbBytes": 259296
+}

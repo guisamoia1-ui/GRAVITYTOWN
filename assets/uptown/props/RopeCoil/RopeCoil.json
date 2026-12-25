@@ -1,0 +1,122 @@
+{
+ "id": "UPT-PRP-014",
+ "name": "RopeCoil",
+ "title": "Rolo de corda",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do rolo",
+ "boundsStuds": {
+  "min": [
+   -0.3513,
+   -0.3461,
+   -0.1351
+  ],
+  "max": [
+   0.3513,
+   0.3461,
+   0.1356
+  ],
+  "size": [
+   0.7027,
+   0.6921,
+   0.2707
+  ]
+ },
+ "triangles": 1080,
+ "filmTriangles": 1080,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.3,
+  "texelsPerStud": 98.4
+ },
+ "components": [
+  {
+   "name": "Coil",
+   "component": "Coil",
+   "kind": "atlas",
+   "triangles": 1080,
+   "sizeStuds": [
+    0.7027,
+    0.6921,
+    0.2707
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0,
+    0.0003
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0003
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     0.0003
+    ],
+    "size": [
+     0.7027,
+     0.6921,
+     0.2707
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/montar da cena 3.py",
+  "function": "bloco Rolo_corda",
+  "filmObjects": [
+   "Rolo_corda"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "REF-008-Q3"
+ ],
+ "use": "Mercadoria e enfeite de doca.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "RopeCoil.glb",
+ "glbBytes": 149208
+}

@@ -1,0 +1,945 @@
+{
+ "id": "UPT-INF-045",
+ "name": "NorthWalkway",
+ "title": "Passarela norte com NET ZONE e MARKET STAIRS",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -21.6966,
+   -0.0021,
+   -12.1618
+  ],
+  "max": [
+   21.6956,
+   21.85,
+   12.1614
+  ],
+  "size": [
+   43.3922,
+   21.8521,
+   24.3232
+  ]
+ },
+ "triangles": 32317,
+ "filmTriangles": 33726,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_Bulbo",
+   "UPT_CargoNet",
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_EsmaltePetro",
+   "UPT_EsmalteVerm",
+   "UPT_IronDark",
+   "UPT_Rope",
+   "UPT_SteelMetal",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "Walkway__WoodLight",
+   "component": "Walkway",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 996,
+   "sizeStuds": [
+    42.9664,
+    0.1692,
+    22.9685
+   ],
+   "centerFromAssetOrigin": [
+    -0.0742,
+    14.317,
+    0.54
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0742,
+    -14.317,
+    -0.54
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "Walkway__EnamelTeal",
+   "component": "Walkway",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 4892,
+   "sizeStuds": [
+    43.2211,
+    21.3042,
+    23.067
+   ],
+   "centerFromAssetOrigin": [
+    -0.0743,
+    10.65,
+    0.5728
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0743,
+    -10.65,
+    -0.5728
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Walkway__CopperMetal",
+   "component": "Walkway",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 1072,
+   "sizeStuds": [
+    43.2018,
+    7.5617,
+    23.2031
+   ],
+   "centerFromAssetOrigin": [
+    -0.0747,
+    17.5987,
+    0.5402
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0747,
+    -17.5987,
+    -0.5402
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Walkway__BrassMetal",
+   "component": "Walkway",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 8928,
+   "sizeStuds": [
+    43.1731,
+    0.1734,
+    22.9721
+   ],
+   "centerFromAssetOrigin": [
+    -0.075,
+    16.49,
+    0.6403
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.075,
+    -16.49,
+    -0.6403
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Walkway__IronDark",
+   "component": "Walkway",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 1776,
+   "sizeStuds": [
+    43.3922,
+    10.8391,
+    24.3232
+   ],
+   "centerFromAssetOrigin": [
+    -0.0005,
+    14.7826,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0005,
+    -14.7826,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Walkway__SteelMetal",
+   "component": "Walkway",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 11696,
+   "sizeStuds": [
+    43.0007,
+    4.0875,
+    22.3127
+   ],
+   "centerFromAssetOrigin": [
+    -0.0749,
+    18.1316,
+    0.9142
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0749,
+    -18.1316,
+    -0.9142
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Walkway__Glow",
+   "component": "Walkway",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 1260,
+   "sizeStuds": [
+    41.8928,
+    0.3042,
+    0.2824
+   ],
+   "centerFromAssetOrigin": [
+    -0.1747,
+    19.4,
+    -2.86
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.1747,
+    -19.4,
+    2.86
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "Walkway__Net",
+   "component": "Walkway",
+   "kind": "net",
+   "material": "UPT_CargoNet",
+   "triangles": 254,
+   "sizeStuds": [
+    24.0,
+    10.038,
+    3.7
+   ],
+   "centerFromAssetOrigin": [
+    -8.5749,
+    16.519,
+    0.09
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    8.5749,
+    -16.519,
+    -0.09
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#cdb68a",
+   "transparency": 0
+  },
+  {
+   "name": "Walkway__Rope",
+   "component": "Walkway",
+   "kind": "tile",
+   "material": "UPT_Rope",
+   "triangles": 688,
+   "sizeStuds": [
+    24.1439,
+    9.9015,
+    3.8425
+   ],
+   "centerFromAssetOrigin": [
+    -8.5674,
+    16.3745,
+    0.0971
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    8.5674,
+    -16.3745,
+    -0.0971
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb68a",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__EsmaltePetro",
+   "component": "Signs",
+   "kind": "plain",
+   "material": "UPT_EsmaltePetro",
+   "triangles": 36,
+   "sizeStuds": [
+    10.3004,
+    1.5504,
+    3.6103
+   ],
+   "centerFromAssetOrigin": [
+    0.3753,
+    21.0748,
+    0.3648
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.3753,
+    -21.0748,
+    -0.3648
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f6468",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__EsmalteVerm",
+   "component": "Signs",
+   "kind": "plain",
+   "material": "UPT_EsmalteVerm",
+   "triangles": 12,
+   "sizeStuds": [
+    2.28,
+    0.68,
+    0.03
+   ],
+   "centerFromAssetOrigin": [
+    -3.5749,
+    21.45,
+    2.168
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    3.5749,
+    -21.45,
+    -2.168
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b4281c",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__BrassMetal",
+   "component": "Signs",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 256,
+   "sizeStuds": [
+    10.1111,
+    1.3614,
+    3.5806
+   ],
+   "centerFromAssetOrigin": [
+    0.3753,
+    21.075,
+    0.41
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.3753,
+    -21.075,
+    -0.41
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__Text",
+   "component": "Signs",
+   "kind": "text",
+   "material": "UPT_EnamelCream",
+   "triangles": 451,
+   "sizeStuds": [
+    9.136,
+    0.9134,
+    3.55
+   ],
+   "centerFromAssetOrigin": [
+    0.3118,
+    21.0746,
+    0.417
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.3118,
+    -21.0746,
+    -0.417
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  8.5749,
+  45.6,
+  -50.64
+ ],
+ "lights": [],
+ "previewSpot": {
+  "at": [
+   1.4251,
+   14.4,
+   -2.66
+  ],
+  "dir": [
+   -0.3,
+   -1,
+   0.4
+  ],
+  "radius": 9
+ },
+ "placements": null,
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.0742,
+     14.317,
+     -2.66
+    ],
+    "size": [
+     42.966,
+     0.169,
+     2.604
+    ]
+   },
+   {
+    "center": [
+     -16.8749,
+     14.317,
+     5.3409
+    ],
+    "size": [
+     2.604,
+     0.169,
+     13.367
+    ]
+   },
+   {
+    "center": [
+     -0.0749,
+     14.1,
+     -1.36
+    ],
+    "size": [
+     43.2,
+     0.564,
+     0.204
+    ]
+   },
+   {
+    "center": [
+     -0.0749,
+     14.1,
+     -3.96
+    ],
+    "size": [
+     43.201,
+     0.561,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     3.9251,
+     14.317,
+     -7.46
+    ],
+    "size": [
+     3.404,
+     0.169,
+     6.968
+    ]
+   },
+   {
+    "center": [
+     -3.5749,
+     14.3168,
+     0.3395
+    ],
+    "size": [
+     4.803,
+     0.168,
+     3.367
+    ]
+   },
+   {
+    "center": [
+     -15.5749,
+     14.1,
+     5.34
+    ],
+    "size": [
+     0.201,
+     0.561,
+     13.601
+    ]
+   },
+   {
+    "center": [
+     -18.1749,
+     14.1,
+     5.34
+    ],
+    "size": [
+     0.2,
+     0.56,
+     13.6
+    ]
+   },
+   {
+    "center": [
+     5.6251,
+     14.1,
+     -7.46
+    ],
+    "size": [
+     0.203,
+     0.563,
+     7.203
+    ]
+   },
+   {
+    "center": [
+     2.2251,
+     14.1,
+     -7.46
+    ],
+    "size": [
+     0.202,
+     0.562,
+     7.202
+    ]
+   },
+   {
+    "center": [
+     -3.5749,
+     14.1,
+     2.04
+    ],
+    "size": [
+     5.001,
+     0.561,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     -1.1749,
+     14.1,
+     0.34
+    ],
+    "size": [
+     0.203,
+     0.563,
+     3.603
+    ]
+   },
+   {
+    "center": [
+     -5.9749,
+     14.1,
+     0.34
+    ],
+    "size": [
+     0.202,
+     0.562,
+     3.602
+    ]
+   },
+   {
+    "center": [
+     3.9251,
+     14.1,
+     -10.96
+    ],
+    "size": [
+     3.601,
+     0.561,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     -16.8749,
+     14.1,
+     12.04
+    ],
+    "size": [
+     2.804,
+     0.563,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     21.4251,
+     14.1,
+     -2.66
+    ],
+    "size": [
+     0.202,
+     0.562,
+     2.802
+    ]
+   },
+   {
+    "center": [
+     -21.5749,
+     14.1,
+     -2.66
+    ],
+    "size": [
+     0.201,
+     0.561,
+     2.801
+    ]
+   },
+   {
+    "center": [
+     15.7651,
+     14.4,
+     -5.8
+    ],
+    "size": [
+     0.904,
+     0.143,
+     1.804
+    ]
+   },
+   {
+    "center": [
+     18.7051,
+     14.4,
+     -8.74
+    ],
+    "size": [
+     0.904,
+     0.143,
+     1.804
+    ]
+   },
+   {
+    "center": [
+     18.2851,
+     14.4,
+     -8.32
+    ],
+    "size": [
+     0.904,
+     0.143,
+     1.804
+    ]
+   },
+   {
+    "center": [
+     21.2251,
+     14.4,
+     -11.26
+    ],
+    "size": [
+     0.904,
+     0.143,
+     1.804
+    ]
+   },
+   {
+    "center": [
+     15.3451,
+     14.4,
+     -5.38
+    ],
+    "size": [
+     0.904,
+     0.143,
+     1.804
+    ]
+   },
+   {
+    "center": [
+     14.9251,
+     14.4,
+     -4.96
+    ],
+    "size": [
+     0.903,
+     0.143,
+     1.803
+    ]
+   },
+   {
+    "center": [
+     17.8651,
+     14.4,
+     -7.9
+    ],
+    "size": [
+     0.903,
+     0.143,
+     1.803
+    ]
+   },
+   {
+    "center": [
+     20.8051,
+     14.4,
+     -10.84
+    ],
+    "size": [
+     0.903,
+     0.143,
+     1.803
+    ]
+   },
+   {
+    "center": [
+     17.4451,
+     14.4,
+     -7.48
+    ],
+    "size": [
+     0.902,
+     0.142,
+     1.802
+    ]
+   },
+   {
+    "center": [
+     20.3851,
+     14.4,
+     -10.42
+    ],
+    "size": [
+     0.902,
+     0.142,
+     1.802
+    ]
+   },
+   {
+    "center": [
+     17.0251,
+     14.4,
+     -7.06
+    ],
+    "size": [
+     0.901,
+     0.141,
+     1.801
+    ]
+   },
+   {
+    "center": [
+     19.9651,
+     14.4,
+     -10.0
+    ],
+    "size": [
+     0.901,
+     0.141,
+     1.801
+    ]
+   },
+   {
+    "center": [
+     16.6051,
+     14.4,
+     -6.64
+    ],
+    "size": [
+     0.901,
+     0.141,
+     1.801
+    ]
+   },
+   {
+    "center": [
+     19.5451,
+     14.4,
+     -9.58
+    ],
+    "size": [
+     0.901,
+     0.141,
+     1.801
+    ]
+   },
+   {
+    "center": [
+     16.1851,
+     14.4,
+     -6.22
+    ],
+    "size": [
+     0.9,
+     0.14,
+     1.8
+    ]
+   },
+   {
+    "center": [
+     19.1251,
+     14.4,
+     -9.16
+    ],
+    "size": [
+     0.9,
+     0.14,
+     1.8
+    ]
+   },
+   {
+    "center": [
+     3.9251,
+     20.7,
+     -1.41
+    ],
+    "size": [
+     3.201,
+     0.801,
+     0.061
+    ]
+   }
+  ],
+  "found": 34
+ },
+ "tags": [
+  "Walkable",
+  "District"
+ ],
+ "labels": [
+  {
+   "texto": "NET ZONE"
+  },
+  {
+   "texto": "MARKET  STAIRS"
+  }
+ ],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "passarela_norte",
+  "filmObjects": [
+   "Passarela_norte",
+   "Placas_norte",
+   "txt_*"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "REF-003"
+ ],
+ "use": "Ligação entre a doca e o mercado do alto.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.3,
+   -1,
+   0.5
+  ],
+  [
+   0.5,
+   1,
+   0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "NorthWalkway.glb",
+ "glbBytes": 1389708
+}

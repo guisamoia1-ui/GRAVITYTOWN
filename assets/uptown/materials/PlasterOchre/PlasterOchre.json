@@ -1,0 +1,18 @@
+{
+ "name": "UPT_PlasterOchre",
+ "kind": "tile",
+ "generatorMaterial": "reboco_ocre",
+ "studsPerTile": 8.0,
+ "resolution": 512,
+ "baseMaterial": "Plaster",
+ "averageColorSrgb": "#c98f4a",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.899,
+ "seamError": 0.00072,
+ "innerStep": 0.00067,
+ "maps": [
+  "PlasterOchre_Color.jpg",
+  "PlasterOchre_Normal.jpg",
+  "PlasterOchre_Roughness.jpg"
+ ]
+}

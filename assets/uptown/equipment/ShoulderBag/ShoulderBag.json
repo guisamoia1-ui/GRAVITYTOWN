@@ -1,0 +1,130 @@
+{
+ "id": "UPT-EQP-013",
+ "name": "ShoulderBag",
+ "title": "Bolsa de viagem pequena",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "argola da alça",
+ "boundsStuds": {
+  "min": [
+   -0.4253,
+   -0.9092,
+   -0.1868
+  ],
+  "max": [
+   0.4253,
+   0.0556,
+   0.21
+  ],
+  "size": [
+   0.8506,
+   0.9648,
+   0.3968
+  ]
+ },
+ "triangles": 836,
+ "filmTriangles": 836,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.812,
+  "texelsPerStud": 230.2
+ },
+ "components": [
+  {
+   "name": "Bag",
+   "component": "Bag",
+   "kind": "atlas",
+   "triangles": 836,
+   "sizeStuds": [
+    0.8506,
+    0.9648,
+    0.3968
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.4268,
+    0.0116
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.4268,
+    -0.0116
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "StrapRing": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     -0.62,
+     -0.0
+    ],
+    "size": [
+     0.86,
+     0.58,
+     0.42
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Wearable",
+  "Bag"
+ ],
+ "labels": [],
+ "notes": [
+  "Não é uma mochila de carga: os filmes não têm nenhuma."
+ ],
+ "source": {
+  "generator": "source-generators/film/elenco4.py",
+  "function": "bolsa",
+  "filmObjects": [
+   "June_bolsa"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04A"
+ ],
+ "use": "Única bolsa vestível dos filmes. Serve de base visual para a primeira bolsa de carga.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ShoulderBag.glb",
+ "glbBytes": 647996
+}

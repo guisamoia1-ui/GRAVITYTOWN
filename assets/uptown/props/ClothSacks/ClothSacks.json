@@ -1,0 +1,182 @@
+{
+ "id": "UPT-PRP-007",
+ "name": "ClothSacks",
+ "title": "Sacos de pano amarrados, com argola (3 cores)",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "argola do saco do meio (o volume pende para baixo)",
+ "boundsStuds": {
+  "min": [
+   -1.7221,
+   -1.2521,
+   -0.4221
+  ],
+  "max": [
+   1.72,
+   0.0564,
+   0.4221
+  ],
+  "size": [
+   3.4421,
+   1.3085,
+   0.8442
+  ]
+ },
+ "triangles": 1272,
+ "filmTriangles": 1272,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.672,
+  "texelsPerStud": 147.2
+ },
+ "components": [
+  {
+   "name": "SackTan",
+   "component": "SackTan",
+   "kind": "atlas",
+   "triangles": 424,
+   "sizeStuds": [
+    0.84,
+    1.3054,
+    0.84
+   ],
+   "centerFromAssetOrigin": [
+    1.3,
+    -0.5973,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    1.3,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.5973,
+    -0.0
+   ],
+   "openEdges": 24,
+   "doubleSided": false
+  },
+  {
+   "name": "SackOlive",
+   "component": "SackOlive",
+   "kind": "atlas",
+   "triangles": 424,
+   "sizeStuds": [
+    0.8421,
+    1.3074,
+    0.8421
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.5973,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.5973,
+    -0.0
+   ],
+   "openEdges": 24,
+   "doubleSided": false
+  },
+  {
+   "name": "SackSand",
+   "component": "SackSand",
+   "kind": "atlas",
+   "triangles": 424,
+   "sizeStuds": [
+    0.8442,
+    1.3071,
+    0.8442
+   ],
+   "centerFromAssetOrigin": [
+    -1.3,
+    -0.5985,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -1.3,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.5985,
+    -0.0
+   ],
+   "openEdges": 24,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.001,
+     -0.5978,
+     0.0
+    ],
+    "size": [
+     3.4421,
+     1.3085,
+     0.8442
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Cargo",
+  "Hangable"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/elenco3.py",
+  "function": "saco",
+  "filmObjects": [
+   "Saco_ca0",
+   "Saco_ca1",
+   "Saco_doca1"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A"
+ ],
+ "use": "Carga leve pendurada em mosquetão.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ClothSacks.glb",
+ "glbBytes": 740052
+}

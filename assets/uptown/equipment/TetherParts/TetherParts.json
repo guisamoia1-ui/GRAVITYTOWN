@@ -1,0 +1,242 @@
+{
+ "id": "UPT-EQP-014",
+ "name": "TetherParts",
+ "title": "Partes de linha: fita, elos de corrente e cabo de aço",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "base da fita",
+ "boundsStuds": {
+  "min": [
+   -1.8561,
+   -0.0014,
+   -0.0639
+  ],
+  "max": [
+   0.085,
+   1.0014,
+   0.0639
+  ],
+  "size": [
+   1.9411,
+   1.0028,
+   0.1278
+  ]
+ },
+ "triangles": 580,
+ "filmTriangles": 580,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.724,
+  "texelsPerStud": 214.2
+ },
+ "components": [
+  {
+   "name": "StrapUnit",
+   "component": "StrapUnit",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.17,
+    1.0,
+    0.035
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.5,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.5,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "ChainLinkA",
+   "component": "ChainLinkA",
+   "kind": "atlas",
+   "triangles": 168,
+   "sizeStuds": [
+    0.1271,
+    0.2239,
+    0.0427
+   ],
+   "centerFromAssetOrigin": [
+    -0.6,
+    0.5,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.6,
+    0.5,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "ChainLinkB",
+   "component": "ChainLinkB",
+   "kind": "atlas",
+   "triangles": 168,
+   "sizeStuds": [
+    0.0428,
+    0.2246,
+    0.1278
+   ],
+   "centerFromAssetOrigin": [
+    -0.6,
+    0.645,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.6,
+    0.645,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "ChainLinkLarge",
+   "component": "ChainLinkLarge",
+   "kind": "atlas",
+   "triangles": 168,
+   "sizeStuds": [
+    0.2043,
+    0.3592,
+    0.0685
+   ],
+   "centerFromAssetOrigin": [
+    -1.2,
+    0.5,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -1.2,
+    0.5,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SteelCableUnit",
+   "component": "SteelCableUnit",
+   "kind": "atlas",
+   "triangles": 32,
+   "sizeStuds": [
+    0.1122,
+    1.0028,
+    0.1122
+   ],
+   "centerFromAssetOrigin": [
+    -1.8,
+    0.5,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -1.8,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.5,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.8856,
+     0.5,
+     0.0
+    ],
+    "size": [
+     1.9411,
+     1.0028,
+     0.1278
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Tether"
+ ],
+ "labels": [],
+ "notes": [
+  "StrapUnit e SteelCableUnit medem 1 stud: esticar pelo comprimento.",
+  "Para cabos longos, preferir Beam ou RopeConstraint; os elos servem de textura e de detalhe perto da câmera."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "fita, elo_malha",
+  "filmObjects": [
+   "Cinta",
+   "Elo_*",
+   "Cabo_aco"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A",
+  "REF-008-Q3"
+ ],
+ "use": "Blocos de montar a linha entre o cinto e a argola.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "TetherParts.glb",
+ "glbBytes": 156196
+}

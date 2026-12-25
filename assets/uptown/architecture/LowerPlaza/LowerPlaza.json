@@ -1,0 +1,748 @@
+{
+ "id": "UPT-ARC-016",
+ "name": "LowerPlaza",
+ "title": "Praça baixa com degraus, placas de aço e guarda-corpo",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -6.265,
+   -0.0017,
+   -12.275
+  ],
+  "max": [
+   6.2661,
+   25.6811,
+   12.2754
+  ],
+  "size": [
+   12.5311,
+   25.6829,
+   24.5504
+  ]
+ },
+ "triangles": 12520,
+ "filmTriangles": 12520,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_BrickCream",
+   "UPT_BrickRed",
+   "UPT_CheckerPlate",
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_HazardStripe",
+   "UPT_IronDark",
+   "UPT_SteelMetal",
+   "UPT_StonePaving"
+  ]
+ },
+ "components": [
+  {
+   "name": "Floor__StonePaving",
+   "component": "Floor",
+   "kind": "tile",
+   "material": "UPT_StonePaving",
+   "triangles": 88,
+   "sizeStuds": [
+    11.6,
+    1.5004,
+    24.0
+   ],
+   "centerFromAssetOrigin": [
+    -0.115,
+    20.8502,
+    -0.075
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.115,
+    -20.8502,
+    0.075
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#a39480",
+   "transparency": 0
+  },
+  {
+   "name": "Floor__EnamelCream",
+   "component": "Floor",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 88,
+   "sizeStuds": [
+    1.6003,
+    1.0004,
+    13.5007
+   ],
+   "centerFromAssetOrigin": [
+    4.9548,
+    21.3998,
+    -0.325
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.9548,
+    -21.3998,
+    0.325
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Floor__HazardStripe",
+   "component": "Floor",
+   "kind": "tile",
+   "material": "UPT_HazardStripe",
+   "triangles": 1100,
+   "sizeStuds": [
+    6.6814,
+    1.2507,
+    23.2031
+   ],
+   "centerFromAssetOrigin": [
+    2.4043,
+    21.6097,
+    0.1245
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.4043,
+    -21.6097,
+    -0.1245
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e0a02c",
+   "transparency": 0
+  },
+  {
+   "name": "Floor__CopperMetal",
+   "component": "Floor",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 532,
+   "sizeStuds": [
+    10.0014,
+    4.6868,
+    15.591
+   ],
+   "centerFromAssetOrigin": [
+    1.2654,
+    23.3377,
+    0.7498
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.2654,
+    -23.3377,
+    -0.7498
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Floor__SteelMetal",
+   "component": "Floor",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 1512,
+   "sizeStuds": [
+    8.9247,
+    3.2184,
+    15.3629
+   ],
+   "centerFromAssetOrigin": [
+    0.7793,
+    22.5936,
+    0.6759
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.7793,
+    -22.5936,
+    -0.6759
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Floor__CheckerPlate",
+   "component": "Floor",
+   "kind": "tile",
+   "material": "UPT_CheckerPlate",
+   "triangles": 704,
+   "sizeStuds": [
+    10.0414,
+    0.0856,
+    23.2621
+   ],
+   "centerFromAssetOrigin": [
+    -0.8557,
+    21.014,
+    0.1257
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.8557,
+    -21.014,
+    -0.1257
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5d646a",
+   "transparency": 0
+  },
+  {
+   "name": "Floor__BrickCream",
+   "component": "Floor",
+   "kind": "tile",
+   "material": "UPT_BrickCream",
+   "triangles": 88,
+   "sizeStuds": [
+    11.9504,
+    2.6007,
+    24.5504
+   ],
+   "centerFromAssetOrigin": [
+    -0.2898,
+    19.4,
+    0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2898,
+    -19.4,
+    -0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb48d",
+   "transparency": 0
+  },
+  {
+   "name": "Floor__BrickRed",
+   "component": "Floor",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 264,
+   "sizeStuds": [
+    7.2032,
+    20.0035,
+    24.2031
+   ],
+   "centerFromAssetOrigin": [
+    -2.5148,
+    10.0,
+    0.0252
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.5148,
+    -10.0,
+    -0.0252
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "Floor__EnamelTeal",
+   "component": "Floor",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 88,
+   "sizeStuds": [
+    0.4207,
+    3.4007,
+    9.4204
+   ],
+   "centerFromAssetOrigin": [
+    5.985,
+    23.85,
+    -0.5752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -5.985,
+    -23.85,
+    0.5752
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Railing__CopperMetal",
+   "component": "Railing",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 128,
+   "sizeStuds": [
+    11.3764,
+    1.0543,
+    23.7764
+   ],
+   "centerFromAssetOrigin": [
+    -0.0022,
+    22.5989,
+    -0.1872
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0022,
+    -22.5989,
+    0.1872
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Railing__EnamelTeal",
+   "component": "Railing",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 832,
+   "sizeStuds": [
+    11.4326,
+    2.0542,
+    23.832
+   ],
+   "centerFromAssetOrigin": [
+    0.035,
+    22.025,
+    -0.2247
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.035,
+    -22.025,
+    0.2247
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Railing__BrassMetal",
+   "component": "Railing",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 2496,
+   "sizeStuds": [
+    11.4731,
+    0.1734,
+    23.8724
+   ],
+   "centerFromAssetOrigin": [
+    0.0349,
+    23.09,
+    -0.2245
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0349,
+    -23.09,
+    0.2245
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Railing__IronDark",
+   "component": "Railing",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 1144,
+   "sizeStuds": [
+    11.5435,
+    0.0816,
+    23.9428
+   ],
+   "centerFromAssetOrigin": [
+    0.0347,
+    21.04,
+    -0.2243
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0347,
+    -21.04,
+    0.2243
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Railing__SteelMetal",
+   "component": "Railing",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 3456,
+   "sizeStuds": [
+    10.7769,
+    0.3242,
+    23.1503
+   ],
+   "centerFromAssetOrigin": [
+    -0.253,
+    22.85,
+    0.0804
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.253,
+    -22.85,
+    -0.0804
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  -15.085,
+  -22.2,
+  -5.925
+ ],
+ "lights": [
+  {
+   "at": [
+    3.885,
+    26.4,
+    9.325
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 330.0,
+   "name": "Poste_praca0_luz"
+  },
+  {
+   "at": [
+    -3.715,
+    26.4,
+    0.125
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 330.0,
+   "name": "Poste_praca1_luz"
+  },
+  {
+   "at": [
+    2.485,
+    26.4,
+    -8.675
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 330.0,
+   "name": "Poste_praca2_luz"
+  }
+ ],
+ "previewSpot": {
+  "at": [
+   0.085,
+   21.0,
+   1.925
+  ],
+  "dir": [
+   -0.6,
+   -1,
+   0.5
+  ],
+  "radius": 9
+ },
+ "placements": {
+  "file": "LowerPlaza.placements.json",
+  "total": 10,
+  "byAsset": {
+   "StreetLamp": 3,
+   "StreetBench": 4,
+   "TrashBin": 1,
+   "Planter": 2
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.115,
+     20.55,
+     -0.075
+    ],
+    "size": [
+     11.6,
+     0.9,
+     24.0
+    ]
+   },
+   {
+    "center": [
+     -6.015,
+     19.4,
+     -0.075
+    ],
+    "size": [
+     0.5,
+     2.6,
+     24.4
+    ]
+   },
+   {
+    "center": [
+     0.485,
+     10.0,
+     11.525
+    ],
+    "size": [
+     1.204,
+     20.004,
+     1.203
+    ]
+   },
+   {
+    "center": [
+     -5.515,
+     10.0,
+     -11.475
+    ],
+    "size": [
+     1.203,
+     20.003,
+     1.203
+    ]
+   },
+   {
+    "center": [
+     -5.515,
+     10.0,
+     -5.875
+    ],
+    "size": [
+     1.202,
+     20.002,
+     1.202
+    ]
+   },
+   {
+    "center": [
+     -5.515,
+     10.0,
+     -0.275
+    ],
+    "size": [
+     1.201,
+     20.001,
+     1.201
+    ]
+   },
+   {
+    "center": [
+     -5.515,
+     10.0,
+     5.325
+    ],
+    "size": [
+     1.201,
+     20.001,
+     1.201
+    ]
+   },
+   {
+    "center": [
+     -5.515,
+     10.0,
+     10.925
+    ],
+    "size": [
+     1.2,
+     20.0,
+     1.2
+    ]
+   },
+   {
+    "center": [
+     -0.115,
+     19.4,
+     12.025
+    ],
+    "size": [
+     11.601,
+     2.601,
+     0.501
+    ]
+   },
+   {
+    "center": [
+     4.435,
+     21.1,
+     -0.325
+    ],
+    "size": [
+     0.561,
+     0.401,
+     13.501
+    ]
+   },
+   {
+    "center": [
+     4.955,
+     21.4,
+     -0.325
+    ],
+    "size": [
+     0.561,
+     0.401,
+     13.501
+    ]
+   },
+   {
+    "center": [
+     5.475,
+     21.7,
+     -0.325
+    ],
+    "size": [
+     0.56,
+     0.4,
+     13.5
+    ]
+   }
+  ],
+  "found": 12
+ },
+ "tags": [
+  "District",
+  "Walkable",
+  "Tutorial"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/praca4.py",
+  "function": "piso_praca",
+  "filmObjects": [
+   "Praca4_piso",
+   "Praca4_guarda",
+   "Banco",
+   "Jardim",
+   "Lixeira",
+   "Poste_praca0..2"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04B",
+  "REF-001-Q2"
+ ],
+ "use": "Praça de treino: caminhos de chapa onde a bota gruda e argolas no piso.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.8,
+   -1,
+   0.7
+  ],
+  [
+   0.8,
+   0.8,
+   0.6
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "LowerPlaza.glb",
+ "glbBytes": 660856
+}

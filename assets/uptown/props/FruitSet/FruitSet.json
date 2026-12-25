@@ -1,0 +1,239 @@
+{
+ "id": "UPT-PRP-013",
+ "name": "FruitSet",
+ "title": "Frutas soltas e caixa cheia de laranjas",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da fila",
+ "boundsStuds": {
+  "min": [
+   -0.9153,
+   -0.2621,
+   -0.1671
+  ],
+  "max": [
+   0.9167,
+   0.4247,
+   1.7764
+  ],
+  "size": [
+   1.8321,
+   0.6868,
+   1.9435
+  ]
+ },
+ "triangles": 2796,
+ "filmTriangles": 2796,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.636,
+  "texelsPerStud": 125.3
+ },
+ "components": [
+  {
+   "name": "FullCrate",
+   "component": "FullCrate",
+   "kind": "atlas",
+   "triangles": 2028,
+   "sizeStuds": [
+    1.1221,
+    0.6868,
+    1.1521
+   ],
+   "centerFromAssetOrigin": [
+    0.0003,
+    0.0813,
+    1.2004
+   ],
+   "pivotFromAssetOrigin": [
+    -0.0,
+    0.0,
+    1.2
+   ],
+   "pivotFromMeshCenter": [
+    -0.0003,
+    -0.0813,
+    -0.0004
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Orange",
+   "component": "Orange",
+   "kind": "atlas",
+   "triangles": 192,
+   "sizeStuds": [
+    0.3335,
+    0.3335,
+    0.3335
+   ],
+   "centerFromAssetOrigin": [
+    0.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Apple",
+   "component": "Apple",
+   "kind": "atlas",
+   "triangles": 192,
+   "sizeStuds": [
+    0.3342,
+    0.3342,
+    0.3342
+   ],
+   "centerFromAssetOrigin": [
+    0.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Lemon",
+   "component": "Lemon",
+   "kind": "atlas",
+   "triangles": 192,
+   "sizeStuds": [
+    0.33,
+    0.33,
+    0.33
+   ],
+   "centerFromAssetOrigin": [
+    -0.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Lime",
+   "component": "Lime",
+   "kind": "atlas",
+   "triangles": 192,
+   "sizeStuds": [
+    0.3307,
+    0.3307,
+    0.3307
+   ],
+   "centerFromAssetOrigin": [
+    -0.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0007,
+     0.0813,
+     0.8047
+    ],
+    "size": [
+     1.8321,
+     0.6868,
+     1.9435
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup",
+  "GravityProp"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/chegada/montar.py",
+  "function": "lojas; bloco Laranja",
+  "filmObjects": [
+   "Laranja",
+   "Caixa_fruta"
+  ],
+  "tapes": [
+   1,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "VHS-04B"
+ ],
+ "use": "Quitanda e frutas que boiam na virada.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "FruitSet.glb",
+ "glbBytes": 544924
+}

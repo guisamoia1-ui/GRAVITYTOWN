@@ -1,0 +1,329 @@
+{
+ "id": "UPT-CHR-016",
+ "name": "CorgiCourier",
+ "title": "Cachorro corgi com colete de segurança",
+ "category": "characters",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -0.3114,
+   -0.0012,
+   -0.9906
+  ],
+  "max": [
+   0.3114,
+   1.3765,
+   0.9904
+  ],
+  "size": [
+   0.6228,
+   1.3778,
+   1.9809
+  ]
+ },
+ "triangles": 1160,
+ "filmTriangles": 1160,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.726,
+  "texelsPerStud": 139.8
+ },
+ "components": [
+  {
+   "name": "Body",
+   "component": "Body",
+   "kind": "atlas",
+   "triangles": 720,
+   "sizeStuds": [
+    0.6228,
+    1.1469,
+    1.8006
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.8031,
+    -0.0903
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.8031,
+    0.0903
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FrontLeftLeg",
+   "component": "FrontLeftLeg",
+   "kind": "atlas",
+   "triangles": 88,
+   "sizeStuds": [
+    0.2007,
+    0.3803,
+    0.2703
+   ],
+   "centerFromAssetOrigin": [
+    -0.19,
+    0.1898,
+    -0.2252
+   ],
+   "pivotFromAssetOrigin": [
+    -0.19,
+    0.35,
+    -0.2
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.1602,
+    0.0252
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FrontRightLeg",
+   "component": "FrontRightLeg",
+   "kind": "atlas",
+   "triangles": 88,
+   "sizeStuds": [
+    0.2021,
+    0.3817,
+    0.2717
+   ],
+   "centerFromAssetOrigin": [
+    0.19,
+    0.1898,
+    -0.2252
+   ],
+   "pivotFromAssetOrigin": [
+    0.19,
+    0.35,
+    -0.2
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.1602,
+    0.0252
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "BackLeftLeg",
+   "component": "BackLeftLeg",
+   "kind": "atlas",
+   "triangles": 88,
+   "sizeStuds": [
+    0.2035,
+    0.3826,
+    0.2731
+   ],
+   "centerFromAssetOrigin": [
+    -0.19,
+    0.1901,
+    0.5948
+   ],
+   "pivotFromAssetOrigin": [
+    -0.19,
+    0.35,
+    0.62
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.1599,
+    0.0252
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "BackRightLeg",
+   "component": "BackRightLeg",
+   "kind": "atlas",
+   "triangles": 88,
+   "sizeStuds": [
+    0.2,
+    0.3821,
+    0.2721
+   ],
+   "centerFromAssetOrigin": [
+    0.19,
+    0.191,
+    0.5961
+   ],
+   "pivotFromAssetOrigin": [
+    0.19,
+    0.35,
+    0.62
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.159,
+    0.0239
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Tail",
+   "component": "Tail",
+   "kind": "atlas",
+   "triangles": 88,
+   "sizeStuds": [
+    0.1807,
+    0.3811,
+    0.2207
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.8102,
+    0.88
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.65,
+    0.78
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.1602,
+    -0.1
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "FrontLeftLeg": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "min": -35,
+   "max": 35,
+   "unit": "graus"
+  },
+  "FrontRightLeg": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "min": -35,
+   "max": 35,
+   "unit": "graus"
+  },
+  "BackLeftLeg": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "min": -35,
+   "max": 35,
+   "unit": "graus"
+  },
+  "BackRightLeg": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "min": -35,
+   "max": 35,
+   "unit": "graus"
+  },
+  "Tail": {
+   "type": "rotate",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "min": -30,
+   "max": 30,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "HarnessRing": [
+   0.0,
+   0.91,
+   0.18
+  ]
+ },
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.6877,
+     -0.0001
+    ],
+    "size": [
+     0.6228,
+     1.3778,
+     1.9809
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "NPC",
+  "Animatable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "cachorro",
+  "filmObjects": [
+   "Cao",
+   "Cao_pata0..3",
+   "Cao_rabo"
+  ],
+  "tapes": [
+   1
+  ]
+ },
+ "refs": [
+  "VHS-01C"
+ ],
+ "use": "Mascote de rua que nada no ar preso pela alça.",
+ "previewFront": false,
+ "previewStates": [
+  {},
+  {
+   "pose": {
+    "FrontLeftLeg": 35,
+    "BackRightLeg": 35,
+    "FrontRightLeg": -35,
+    "BackLeftLeg": -35
+   }
+  }
+ ],
+ "glb": "CorgiCourier.glb",
+ "glbBytes": 550896
+}
