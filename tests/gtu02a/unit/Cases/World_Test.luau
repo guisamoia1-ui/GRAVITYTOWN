@@ -102,12 +102,13 @@ return function(t: any)
 						if step == nil then
 							error(`{phase}: no way from {startId} to {targetId} at {at}`)
 						end
-						local goal = ((step :: any).entry or (step :: any).point) + Vector3.new(0, 3, 0)
+						local goal = (step :: any).ahead + Vector3.new(0, 3, 0)
 						local gap = goal - at
-						if (step :: any).wait and gap.Magnitude < 4 then -- under cover, until gravity turns
+						local there = ((step :: any).point + Vector3.new(0, 3, 0) - at).Magnitude < 4
+						if (step :: any).wait and there then -- under cover, until gravity turns
 							current = (step :: any).wait
 							way = Wayfinder.to(Atlas.map, target, current)
-						elseif (step :: any).leap and gap.Magnitude < 4 then -- gravity does the rest: go on where the quick way ends
+						elseif (step :: any).leap and there then -- gravity does the rest: go on where the quick way ends
 							local edge = nil :: any
 							for _, chart in Atlas.map.charts do
 								for _, shortcut in chart.shortcuts do
@@ -119,7 +120,7 @@ return function(t: any)
 							at = edge.b + Vector3.new(0, 3, 0)
 						elseif gap.Magnitude < 4 then
 							at = goal
-							arrived = (step :: any).final
+							arrived = (step :: any).final and (goal - target).Magnitude < 3.1
 						else
 							at += gap.Unit * 4
 						end
