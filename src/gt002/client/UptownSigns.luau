@@ -19,6 +19,7 @@ local function decorate(sign: Instance)
 	gui.Name = "SignGui"
 	gui.Face = Enum.NormalId.Front
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.MaxDistance = 160 -- nobody reads it from farther away, and every sign costs a draw call or two
 	gui.PixelsPerStud = 60
 	gui.LightInfluence = 0.35 -- readable in the shade of the shelter
 

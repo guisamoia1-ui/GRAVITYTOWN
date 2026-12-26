@@ -93,6 +93,7 @@ local function addLabel(origin: BasePart, text: string, offset: CFrame)
 	local gui = Instance.new("SurfaceGui")
 	gui.Face = Enum.NormalId.Front
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.MaxDistance = 60
 	gui.PixelsPerStud = 120
 	gui.LightInfluence = 0.5
 	local label = Instance.new("TextLabel")
