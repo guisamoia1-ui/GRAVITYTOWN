@@ -136,3 +136,12 @@ Criador reafirmou: construir os mundos e sistemas minimamente completos funciona
 
 ## D-AUTO-01 — produção local autônoma de Uptown (26/12/2026, nova direção do criador)
 O criador pediu máximo avanço enquanto ausente, por etapas encadeadas e sem necessidade de revisão entre candidatos locais. Quando receber o prompt diretamente dele, Claude pode executar os candidatos locais E–J na ordem de dependências, corrigir problemas, checkpointar PRs/commits e guardar filmagens, sem aguardar gate estético. Isso substitui apenas a pausa humana entre candidatos locais; os gates técnicos reais, U-GATE, aprovação de lançamento, publicação/visibilidade, API/meshes, dados reais e custos continuam separados. Publicação D só se especificamente autorizada; E+ permanece local. Se P0/P1 bloqueia dependentes, corrigir ou isolar e avançar somente em trabalho independente. Nomes/altitudes/topologia e licenças de planejamento são hipóteses reversíveis conforme prompt, não canon final. Não começar Downtown antes do U-GATE. Fonte: [fila e critérios](prompts/GT-UPTOWN-AUTONOMOUS-FUNCTIONAL-ALPHA.md) e [auditoria](development/GT-005-REVIEW-AUTONOMOUS-HANDOFF.md). Não substituir status de execução posterior.
+
+### Decisões de execução da build E (26/12/2026, reversíveis)
+| ID | Tipo | Decisão | Motivo | Consequência |
+|---|---|---|---|---|
+| D-067 | EXPERIMENTO | Um bairro é uma planta em JSON mais um módulo de conteúdo; nenhum sistema conhece bairros pelo nome. | Quinze bairros com código próprio seriam quinze lugares para o mesmo defeito. | A suíte `WARD` e o verificador valem para todos. |
+| D-068 | EXPERIMENTO | As ruas do guia são calculadas no build, a partir dos pisos cobertos que o verificador percorreu. | Pontos à mão se perdem a cada mudança de planta. | Se uma rua fecha, o build falha. |
+| D-069 | EXPERIMENTO | O bairro detalhado aparece a 72 studs e sai a 90; mais longe, uma silhueta leve. | Com todos os bairros abertos, desenhar tudo não caberia no orçamento. | Custo depende dos vizinhos, e não do tamanho da cidade. |
+| D-070 | EXPERIMENTO | A licença tranca o trabalho, e não a rua: qualquer um passeia pela Roofline. | Portão fechado sem motivo visível frustra; o trabalho pago já dá a razão de voltar. | O quadro diz qual licença falta. |
+| D-071 | EXPERIMENTO | O ganho por minuto de um bairro novo fica na faixa dos contratos antigos. | Se cada bairro pagasse mais, os anteriores morreriam. | Um teste unitário compara os ganhos. |
