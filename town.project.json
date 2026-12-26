@@ -1,5 +1,5 @@
 {
-  "name": "GravityTown-GT002",
+  "name": "GravityTown-GTU01",
   "tree": {
     "$className": "DataModel",
     "Workspace": {
@@ -15,7 +15,8 @@
         "FallenPartsDestroyHeight": -500
       },
       "GravityLab": { "$path": "build/art/lab.model.json" },
-      "GT002Art": { "$path": "build/art/world.model.json" }
+      "GT002Art": { "$path": "build/art/world.model.json" },
+      "UptownPlay": { "$path": "build/art/play.model.json" }
     },
     "Lighting": {
       "$className": "Lighting",
@@ -71,7 +72,8 @@
       "GravityTownServer": { "$path": "src/gt002/server" },
       "GravityLabTestServer": { "$path": "tests/integration/TestServer.server.luau" },
       "GravityTownArtTestServer": { "$path": "tests/gt002/integration/ArtServer.server.luau" },
-      "GravityTownLoopTestServer": { "$path": "tests/gt002/integration/LoopServer.server.luau" }
+      "GravityTownLoopTestServer": { "$path": "tests/gt002/integration/LoopServer.server.luau" },
+      "UptownBlockTestServer": { "$path": "tests/gtu01/integration/TownServer.server.luau" }
     },
     "ServerStorage": {
       "$className": "ServerStorage",
@@ -80,7 +82,8 @@
         "$attributes": { "Enabled": false, "DownSeconds": 12, "UpSeconds": 12 }
       },
       "UnitTest": { "$path": "tests/unit" },
-      "UnitTestGT002": { "$path": "tests/gt002/unit" }
+      "UnitTestGT002": { "$path": "tests/gt002/unit" },
+      "UnitTestGTU01": { "$path": "tests/gtu01/unit" }
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",
@@ -90,7 +93,8 @@
         "GravityTownClient": { "$path": "src/gt002/client" },
         "GravityLabTestClient": { "$path": "tests/integration/TestClient.client.luau" },
         "GravityTownArtTestClient": { "$path": "tests/gt002/integration/ArtClient.client.luau" },
-        "GravityTownLoopTestClient": { "$path": "tests/gt002/integration/LoopClient.client.luau" }
+        "GravityTownLoopTestClient": { "$path": "tests/gt002/integration/LoopClient.client.luau" },
+        "UptownBlockTestClient": { "$path": "tests/gtu01/integration/TownClient.client.luau" }
       }
     }
   }

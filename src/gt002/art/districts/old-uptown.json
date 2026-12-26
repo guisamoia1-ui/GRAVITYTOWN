@@ -7,11 +7,10 @@
   ],
   "placements": [
     { "name": "StreetNorth", "asset": "StreetNorth", "position": [0, 0, 0], "yaw": 0, "colliders": [
-      [-44, 14.3, -19, 12, 28.6, 10], [-32, 16.5, -19, 12, 33.1, 10], [-19.5, 11.2, -19, 13, 22.5, 10], [0.5, 12.2, -18.4, 27, 24.5, 11.4] ] },
+      [-44, 14.3, -19, 12, 28.6, 10], [-32, 16.5, -19, 12, 33.1, 10], [-19.5, 11.2, -19, 13, 22.5, 10], [-5.7, 12.2, -18.4, 14.6, 24.5, 11.4], [3.4, 12.2, -16.9, 3.6, 24.5, 8.4], [12.7, 12.2, -16.9, 2.6, 24.5, 8.4], [13.6, 12.2, -22.6, 0.8, 24.5, 3], [8.3, 18.35, -18.4, 6.2, 12.3, 11.4], [7.4, 18.5, -22.6, 11.6, 12, 3] ] },
     { "name": "StreetSouth", "asset": "StreetSouth", "position": [0, 0, 0], "yaw": 0, "colliders": [
-      [-44, 14.3, 20.25, 12, 28.6, 12.5], [-32, 11.2, 20.25, 12, 22.5, 12.5], [-19.5, 14.3, 20.25, 13, 28.6, 12.5], [0.5, 12.2, 19.6, 27, 24.5, 13.8] ] },
-    { "name": "StreetFloor", "asset": "StreetFloor", "position": [0, 0, 0], "yaw": 0, "colliders": [
-      [-49.3, 1.7, 0, 1.0, 3.4, 28] ] },
+      [-44, 14.3, 20.25, 12, 28.6, 12.5], [-32, 11.2, 20.25, 12, 22.5, 12.5], [-19.5, 14.3, 20.25, 13, 28.6, 12.5], [-5.7, 12.2, 19.6, 14.6, 24.5, 13.8], [3.4, 12.2, 18.1, 3.6, 24.5, 10.8], [12.7, 12.2, 18.1, 2.6, 24.5, 10.8], [13.6, 12.2, 25, 0.8, 24.5, 3], [8.3, 18.35, 19.6, 6.2, 12.3, 13.8], [7.4, 18.5, 25, 11.6, 12, 3] ] },
+    { "name": "StreetFloor", "asset": "StreetFloor", "position": [0, 0, 0], "yaw": 0, "colliders": [] },
     { "name": "Ironwork", "asset": "Ironwork", "position": [0, 0, 0], "yaw": 0, "colliders": [
       [34.2, 1.6, -10.7, 21.2, 3.2, 0.5], [34.2, 1.6, 10.7, 21.2, 3.2, 0.5], [44.7, 1.6, 0, 0.5, 3.2, 21.6],
       [-11, 0.95, -11, 2.2, 1.9, 2.2], [11, 0.95, -11, 2.2, 1.9, 2.2], [-11, 0.95, 11, 2.2, 1.9, 2.2], [11, 0.95, 11, 2.2, 1.9, 2.2] ] },
@@ -20,9 +19,9 @@
       [-44, 54.4, 20.25, 12, 7.2, 12.5], [-32, 51.8, 20.25, 12, 12.4, 12.5], [-19.5, 54.4, 20.25, 13, 7.2, 12.5] ] },
     { "name": "UpperStreet", "asset": "UpperStreet", "position": [0, 0, 0], "yaw": 0, "colliders": [
       [-34, 61.5, -10.9, 20, 3, 0.4], [-34, 61.5, 10.9, 20, 3, 0.4], [-44.8, 61.5, 0, 0.4, 3, 21.6],
-      [-49.7, 61.6, 0, 0.5, 3.2, 59.4], [-31, 61.6, -29.7, 37.4, 3.2, 0.5], [-31, 61.6, 29.7, 37.4, 3.2, 0.5], [9.7, 61.6, -2.9, 0.4, 3.2, 23.4],
+      [-49.7, 61.6, -24.5, 0.5, 3.2, 10.4], [-49.7, 61.6, 8.5, 0.5, 3.2, 42.4], [-31, 61.6, -29.7, 37.4, 3.2, 0.5], [-31, 61.6, 29.7, 37.4, 3.2, 0.5], [9.7, 61.6, -2.9, 0.4, 3.2, 23.4],
       [-1, 67, 22.4, 22, 14, 14], [-1.3, 65, -22, 21.4, 10, 11.4],
-      [-47, 61.1, 14, 2.4, 2.2, 2.4], [-47, 61.1, -14, 2.4, 2.2, 2.4], [-26, 61.1, 15, 2.4, 2.2, 2.4], [-26, 61.1, -14, 2.4, 2.2, 2.4],
+      [-47, 61.1, 14, 2.4, 2.2, 2.4], [-47, 61.1, -23, 2.4, 2.2, 2.4], [-26, 61.1, 15, 2.4, 2.2, 2.4], [-26, 61.1, -14, 2.4, 2.2, 2.4],
       [-14.5, 61.1, -14, 2.4, 2.2, 2.4], [-14.5, 61.1, 14.4, 2.4, 2.2, 2.4], [-44, 61.1, 27, 2.4, 2.2, 2.4], [-35, 61.1, -26, 2.4, 2.2, 2.4],
       [-39, 61.4, 21, 2.6, 2.8, 2.6], [-30.5, 61.4, 24, 2.6, 2.8, 2.6], [-21.5, 61.4, 20.5, 2.6, 2.8, 2.6] ] },
     { "name": "BackAlleys", "asset": "BackAlleys", "position": [0, 0, 0], "yaw": 0, "colliders": [] },
@@ -49,7 +48,7 @@
     { "name": "AnchorRail", "asset": "SafetyRailStreet4", "groups": ["Rail"], "position": [-26, 0, 6], "yaw": 0, "colliders": [] },
     { "name": "AnchorRailEast", "asset": "SafetyRailStreet4", "position": [-22, 0, 6], "yaw": 0, "colliders": [] },
     { "name": "AnchorClipInSign", "asset": "StationSignsA", "groups": ["ClipIn"], "position": [-20, 2.35, 5.85], "yaw": 0, "colliders": [] },
-    { "name": "GroundBoard", "asset": "GravityFlipBoard", "position": [-46, 14.7, 0], "yaw": -90, "colliders": [], "display": [0, 0, -0.27, 8.55, 2.36, 0.06] },
+    { "name": "GroundBoard", "asset": "GravityFlipBoard", "position": [-46, 18.6, 0], "yaw": -90, "colliders": [], "display": [0, 0, -0.27, 8.55, 2.36, 0.06] },
     { "name": "Roof7Front", "asset": "Roof7Front", "position": [-1, 60, 11.65], "yaw": 180, "colliders": [
       [-0.04, 4.3, -0.15, 9.0, 8.6, 4.9], [0.06, 1.7, 2.72, 7.0, 3.4, 0.86], [-0.04, 9.0, -0.2, 10.2, 1.2, 5.8] ] },
     { "name": "ReturnBoard", "asset": "GravityReturnBoard", "position": [-20.5, 66.9, -9], "yaw": -65, "colliders": [], "display": [0, 0, -0.22, 4.46, 1.79, 0.05] }
@@ -61,14 +60,22 @@
     [-11, 6.5, -11, 2.6, 13, 2.6], [11, 6.5, -11, 2.6, 13, 2.6], [-11, 6.5, 11, 2.6, 13, 2.6], [11, 6.5, 11, 2.6, 13, 2.6]
   ],
   "blocks": [
-    { "name": "CoreBakery", "position": [-44, 14.2, -20.35], "size": [12, 28.4, 7.3], "color": "#8c4a34", "material": "Brick", "collide": false },
+    { "name": "CoreBakery", "position": [-42.8, 14.2, -20.35], "size": [9.6, 28.4, 7.3], "color": "#8c4a34", "material": "Brick", "collide": false },
     { "name": "CoreOutfitter", "position": [-32, 16.4, -20.35], "size": [12, 32.8, 7.3], "color": "#cdb894", "material": "Concrete", "collide": false },
     { "name": "CoreClockmaker", "position": [-19.5, 11.1, -20.35], "size": [13, 22.2, 7.3], "color": "#b59a74", "material": "Brick", "collide": false },
-    { "name": "CoreDispatchHall", "position": [0.5, 12.1, -19.6], "size": [27, 24.2, 8.8], "color": "#8c4a34", "material": "Brick", "collide": false },
-    { "name": "CoreGrocer", "position": [-44, 14.2, 21.6], "size": [12, 28.4, 9.8], "color": "#b59a74", "material": "Brick", "collide": false },
+    { "name": "CoreDispatchHall", "position": [-5.8, 12.1, -19.6], "size": [14.4, 24.2, 8.8], "color": "#8c4a34", "material": "Brick", "collide": false },
+    { "name": "CoreDispatchHallWest", "position": [3.2, 12.1, -18.05], "size": [3.6, 24.2, 5.7], "color": "#8c4a34", "material": "Brick", "collide": false },
+    { "name": "CoreDispatchHallEast", "position": [12.8, 12.1, -18.05], "size": [2.4, 24.2, 5.7], "color": "#8c4a34", "material": "Brick", "collide": false },
+    { "name": "CoreDispatchHallPorch", "position": [7.4, 18.6, -22.45], "size": [12, 11.2, 3.0], "color": "#8c4a34", "material": "Brick", "collide": false },
+    { "name": "CoreDispatchHallTop", "position": [8.3, 18.6, -19.6], "size": [6.6, 11.2, 8.8], "color": "#8c4a34", "material": "Brick", "collide": false },
+    { "name": "CoreGrocer", "position": [-42.8, 14.2, 21.6], "size": [9.6, 28.4, 9.8], "color": "#b59a74", "material": "Brick", "collide": false },
     { "name": "CoreFruit", "position": [-32, 11.1, 21.6], "size": [12, 22.2, 9.8], "color": "#3f7f78", "material": "Concrete", "collide": false },
     { "name": "CoreFlowers", "position": [-19.5, 14.2, 21.6], "size": [13, 28.4, 9.8], "color": "#8c4a34", "material": "Brick", "collide": false },
-    { "name": "CoreMaraHall", "position": [0.5, 12.1, 20.8], "size": [27, 24.2, 11.4], "color": "#cdb894", "material": "Concrete", "collide": false },
+    { "name": "CoreMaraHall", "position": [-5.8, 12.1, 20.8], "size": [14.4, 24.2, 11.4], "color": "#cdb894", "material": "Concrete", "collide": false },
+    { "name": "CoreMaraHallWest", "position": [3.2, 12.1, 19.2], "size": [3.6, 24.2, 8.2], "color": "#cdb894", "material": "Concrete", "collide": false },
+    { "name": "CoreMaraHallEast", "position": [12.8, 12.1, 19.2], "size": [2.4, 24.2, 8.2], "color": "#cdb894", "material": "Concrete", "collide": false },
+    { "name": "CoreMaraHallPorch", "position": [7.4, 18.6, 24.95], "size": [12, 11.2, 3.0], "color": "#cdb894", "material": "Concrete", "collide": false },
+    { "name": "CoreMaraHallTop", "position": [8.3, 18.6, 20.8], "size": [6.6, 11.2, 11.4], "color": "#cdb894", "material": "Concrete", "collide": false },
     { "name": "CoreHangingA", "position": [-44, 51.9, -19.4], "size": [12, 12.2, 9.2], "color": "#c08c48", "material": "Concrete", "collide": false },
     { "name": "CoreHangingB", "position": [-32, 54.5, -19.4], "size": [12, 7, 9.2], "color": "#b59a74", "material": "Brick", "collide": false },
     { "name": "CoreHangingC", "position": [-19.5, 51.9, -19.4], "size": [13, 12.2, 9.2], "color": "#cdb894", "material": "Concrete", "collide": false },
@@ -87,8 +94,9 @@
     { "name": "DispatchCounterEdge", "position": [2.8, 1.7, -9.4], "size": [4.55, 0.14, 1.95], "color": "#b5673a", "material": "Metal", "collide": false },
     { "name": "MaraSignPostWest", "position": [-2.0, 2.9, 11.45], "size": [0.22, 5.8, 0.22], "color": "#1f5f63", "material": "Metal", "collide": true },
     { "name": "MaraSignPostEast", "position": [2.0, 2.9, 11.45], "size": [0.22, 5.8, 0.22], "color": "#1f5f63", "material": "Metal", "collide": true },
-    { "name": "GroundBoardPostNorth", "position": [-46.75, 8.2, -4.4], "size": [0.4, 16.4, 0.4], "color": "#1f5f63", "material": "Metal", "collide": true },
-    { "name": "GroundBoardPostSouth", "position": [-46.75, 8.2, 4.4], "size": [0.4, 16.4, 0.4], "color": "#1f5f63", "material": "Metal", "collide": true },
+    { "name": "GroundBoardBeam", "position": [-46.2, 21.3, 0], "size": [0.6, 0.7, 24.6], "color": "#1f5f63", "material": "Metal", "collide": false },
+    { "name": "GroundBoardHangerNorth", "position": [-46.2, 20.4, -3.4], "size": [0.22, 1.4, 0.22], "color": "#b5673a", "material": "Metal", "collide": false },
+    { "name": "GroundBoardHangerSouth", "position": [-46.2, 20.4, 3.4], "size": [0.22, 1.4, 0.22], "color": "#b5673a", "material": "Metal", "collide": false },
     { "name": "ReturnBoardPostNorth", "position": [-21.6, 63.9, -10.85], "size": [0.3, 7.8, 0.3], "color": "#1f5f63", "material": "Metal", "collide": true },
     { "name": "ReturnBoardPostSouth", "position": [-20.0, 63.9, -7.4], "size": [0.3, 7.8, 0.3], "color": "#1f5f63", "material": "Metal", "collide": true }
   ],

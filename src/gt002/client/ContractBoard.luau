@@ -14,7 +14,8 @@ local Courier = require(script.Parent.Courier)
 local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
-local WIDTH, OFFSET_Y = 460, 20
+local WIDTH, OFFSET_Y = 460, 33 -- the clock above stays in view
+local ROW, GAP, FRAME = 74, 8, 66
 local SURE_SECONDS = 3
 
 type Row = {
@@ -24,7 +25,13 @@ type Row = {
 	refresh: (view: Courier.View) -> (),
 }
 
-local ContractBoard = { WIDTH = WIDTH }
+-- The height of the longest board there is, before it is scaled to the screen.
+local mostRows = 1
+for _, terminal in DeliveryConfig.Terminals do
+	mostRows = math.max(mostRows, #terminal.offers + #terminal.shop)
+end
+
+local ContractBoard = { WIDTH = WIDTH, TALLEST = FRAME + mostRows * ROW + (mostRows - 1) * GAP }
 
 local panel: Frame
 local title: TextLabel
@@ -45,7 +52,7 @@ local function newRow(order: number, name: string, about: string, value: string)
 	local frame = Instance.new("Frame")
 	frame.Name = name
 	frame.LayoutOrder = order
-	frame.Size = UDim2.new(1, 0, 0, 74)
+	frame.Size = UDim2.new(1, 0, 0, ROW)
 	frame.BackgroundColor3 = C.plateLight
 	frame.BackgroundTransparency = 0.45
 	frame.BorderSizePixel = 0
@@ -65,7 +72,7 @@ local function newRow(order: number, name: string, about: string, value: string)
 	local button = UiKit.button(frame, "Button", 14)
 	button.AnchorPoint = Vector2.new(1, 0.5)
 	button.Position = UDim2.new(1, -10, 0.5, 0)
-	button.Size = UDim2.fromOffset(134, 60) -- 42 px on the smallest phone, where the board is scaled to 0.7
+	button.Size = UDim2.fromOffset(134, 60) -- 44 px on a phone 360 px high
 	frame.Parent = list
 	return frame, button
 end
@@ -241,7 +248,7 @@ function ContractBoard.create(gui: ScreenGui)
 	list.Size = UDim2.new(1, 0, 0, 0)
 	list.AutomaticSize = Enum.AutomaticSize.Y
 	list.Parent = panel
-	UiKit.stack(list, 8)
+	UiKit.stack(list, GAP)
 end
 
 return ContractBoard
