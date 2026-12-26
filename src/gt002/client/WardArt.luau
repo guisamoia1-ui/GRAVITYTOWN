@@ -11,6 +11,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Atlas = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Atlas"))
+local LookControl = require(script.Parent.LookControl)
 local PlainTown = require(script.Parent.PlainTown)
 local Quality = require(script.Parent.Quality)
 local UptownArt = require(script.Parent.UptownArt)
@@ -136,7 +137,7 @@ local function put(name: string, frame: CFrame, size: Vector3, parent: Instance,
 			part.CastShadow = false
 		end
 		part.Parent = parent
-		UptownArt.announce(part, groups[part.Name])
+		UptownArt.announce(part, groups[part.Name], small)
 		table.insert(parts, part)
 	end
 	return parts
@@ -218,8 +219,11 @@ local function release(state: State)
 	end
 end
 
-local function updateSmall(state: State, eye: Vector3)
+local function updateSmall(state: State, eye: Vector3, abroad: boolean)
 	local reach = SMALL_STUDS[Quality.getLevel()]
+	if abroad then
+		reach = math.min(reach, LookControl.ABROAD_STUDS)
+	end
 	for _, entry in state.small do
 		local shown = (entry.position - eye).Magnitude < reach + (if entry.shown then HYSTERESIS_STUDS else 0)
 		if shown ~= entry.shown then
@@ -228,7 +232,7 @@ local function updateSmall(state: State, eye: Vector3)
 				part.Parent = if shown then state.folder else nil
 				if shown and entry.groups[part.Name].near then -- who hides goods seen from afar forgot it meanwhile
 					part.LocalTransparencyModifier = 0
-					UptownArt.announce(part, entry.groups[part.Name])
+					UptownArt.announce(part, entry.groups[part.Name], true)
 				end
 			end
 		end
@@ -236,6 +240,7 @@ local function updateSmall(state: State, eye: Vector3)
 end
 
 local function update(eye: Vector3, avatar: Vector3)
+	local here = Atlas.wardAt(avatar)
 	for _, state in states do
 		local distance = math.min(distanceTo(state, eye), distanceTo(state, avatar))
 		if state.stage == "FAR" and distance < PREPARE_STUDS then
@@ -248,7 +253,7 @@ local function update(eye: Vector3, avatar: Vector3)
 			if distance > HIDE_STUDS then
 				remove(state)
 			else
-				updateSmall(state, eye)
+				updateSmall(state, eye, here ~= state.id)
 			end
 		end
 	end

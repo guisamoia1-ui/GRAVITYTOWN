@@ -66,6 +66,7 @@ local function addBoard(part: Instance)
 	gui.Name = "BoardGui"
 	gui.Face = Enum.NormalId.Front
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.MaxDistance = 220
 	gui.PixelsPerStud = PIXELS_PER_STUD
 	gui.LightInfluence = 0
 	boards[part] = { top = addRow(gui, "Top", 0), bottom = addRow(gui, "Bottom", 0.5) }
