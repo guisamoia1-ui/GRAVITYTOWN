@@ -69,6 +69,7 @@ public class WardCheck
         foreach (WardPoint p in plan.Points) if (p.Kind == "CHECKPOINT" || p.Kind == "ANCHOR" || p.Kind == "TERMINAL")
             {
                 int c = Cell(new double[] { p.P[0], p.P[1] + (p.Kind == "ANCHOR" ? 0 : 3), p.P[2] });
+                if (grid[c] == 1 && p.Kind == "ANCHOR") c += nx * nz; // its own post ends right below it
                 if (grid[c] == 1) { Problems.Add(p.Kind + " " + p.Id + " is inside something solid"); continue; }
                 if (grid[c] == 0) { grid[c] = 2; queue.Add(c); parent.Add(-1); }
             }

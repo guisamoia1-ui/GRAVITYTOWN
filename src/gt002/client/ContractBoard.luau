@@ -170,12 +170,20 @@ local function fill(view: Courier.View, terminalId: string)
 	if contract then
 		addActive(1, contract.id, contract.templateId)
 	else
-		for index, templateId in terminal.offers do
-			addContract(index, templateId)
+		-- The work of the block, the shop, and then the work that needs a licence, however many wards add to it.
+		for _, templateId in terminal.offers do
+			if DeliveryConfig.Templates[templateId].license == nil then
+				addContract(#rows + 1, templateId)
+			end
 		end
 	end
 	for _, upgradeId in terminal.shop do
 		addUpgrade(#rows + 1, upgradeId)
+	end
+	for _, templateId in if contract then {} else terminal.offers do
+		if DeliveryConfig.Templates[templateId].license then
+			addContract(#rows + 1, templateId)
+		end
 	end
 	local shown = math.min(#rows, VISIBLE_ROWS)
 	list.Size = UDim2.new(1, 0, 0, shown * ROW + (shown - 1) * GAP + 4)

@@ -56,6 +56,7 @@ public class WardPlan
 
     // The house types of ward-kit.json: name -> { Wide, Height } for the plan; OldUptown draws them.
     public static Dictionary<string, double[]> Houses = new Dictionary<string, double[]>();
+    public static Dictionary<string, object[]> Props = new Dictionary<string, object[]>(); // the solid boxes of the street things
 
     public static WardPlan Load(string path)
     {
@@ -63,20 +64,37 @@ public class WardPlan
         WardPlan plan = new WardPlan();
         plan.Raw = (Dictionary<string, object>)json.DeserializeObject(File.ReadAllText(path, Encoding.UTF8));
         plan.Id = (string)plan.Raw["id"]; plan.District = (string)plan.Raw["district"];
-        foreach (object item in (object[])plan.Raw["sections"])
+        foreach (bool halls in new bool[] { false, true }) foreach (object item in (object[])plan.Raw["sections"]) // halls last: they join the portals of all sections
         {
             Dictionary<string, object> section = (Dictionary<string, object>)item;
             object[] at = (object[])section["frame"];
             plan.yaw = D(at[3]); plan.frame = KitFrame.Facing(D(at[0]), D(at[1]), D(at[2]), plan.yaw, false);
             foreach (object line in (object[])section["do"])
             {
-                object[] a = (object[])line;
+                object[] a = (object[])line; if ((string)a[0] == "hall" != halls) continue;
                 try { plan.Run(a); }
                 catch (Exception e) { throw new InvalidDataException(Path.GetFileName(path) + ": " + json.Serialize(a) + ": " + e.Message, e); }
             }
         }
         plan.Clean();
         return plan;
+    }
+
+    // The solid boxes of a model file of the build: what already stands next to a ward.
+    public static List<WardPiece> SolidsOf(string path)
+    {
+        JavaScriptSerializer json = new JavaScriptSerializer(); json.MaxJsonLength = int.MaxValue; json.RecursionLimit = 200; List<WardPiece> list = new List<WardPiece>();
+        Collect(json.DeserializeObject(File.ReadAllText(path, Encoding.UTF8)) as Dictionary<string, object>, list); return list;
+    }
+    static void Collect(Dictionary<string, object> node, List<WardPiece> list)
+    {
+        if (node == null) return; object v, size, frame; Dictionary<string, object> p = node.TryGetValue("properties", out v) ? v as Dictionary<string, object> : null;
+        if (p != null && p.TryGetValue("Size", out size) && p.TryGetValue("CFrame", out frame) && !(p.TryGetValue("CanCollide", out v) && v is bool && !(bool)v))
+        {
+            double[] c = Row(frame), s = Row(size); KitFrame f = new KitFrame(c[0], c[1], c[2], new double[] { c[4], c[7], c[10] }, new double[] { c[5], c[8], c[11] });
+            list.Add(new WardPiece { Kind = "BOX", Name = Str(node, "name", "Part"), F = f, X = s[0] / 2, Y = s[1] / 2, Z = s[2] / 2 });
+        }
+        if (node.TryGetValue("children", out v) && v is object[]) foreach (object child in (object[])v) Collect(child as Dictionary<string, object>, list);
     }
 
     // --- reading --------------------------------------------------------------------------------------------------
@@ -169,15 +187,13 @@ public class WardPlan
         {
             if (o.TryGetValue("scale", out v)) m.S = v is object[] ? Row(v) : new double[] { D(v), D(v), D(v) };
             m.Swap = Str(o, "swap", "");
-            if (o.TryGetValue("solid", out v))
-            {
-                KitFrame f = At(x, y, z, turn);
-                foreach (object item in (object[])v)
-                {
-                    double[] b = Row(item); double[] c = f.Point(new double[] { b[0], b[1], b[2] });
-                    Pieces.Add(new WardPiece { Kind = "BOX", Name = name, F = KitFrame.Facing(c[0], c[1], c[2], yaw + turn, false), X = b[3] / 2, Y = b[4] / 2, Z = b[5] / 2 });
-                }
-            }
+        }
+        object[] boxes = o != null && o.TryGetValue("solid", out v) ? (object[])v : null; if (boxes == null && !Props.TryGetValue(name, out boxes)) boxes = new object[0];
+        KitFrame f = At(x, y, z, turn);
+        foreach (object item in boxes)
+        {
+            double[] b = Row(item); for (int i = 0; i < 6; i++) b[i] *= m.S[i % 3]; double[] c = f.Point(new double[] { b[0], b[1], b[2] });
+            Pieces.Add(new WardPiece { Kind = "BOX", Name = name, F = KitFrame.Facing(c[0], c[1], c[2], yaw + turn, false), X = b[3] / 2, Y = b[4] / 2, Z = b[5] / 2 });
         }
         Modules.Add(m);
     }
@@ -219,15 +235,17 @@ public class WardPlan
     // --- decks ------------------------------------------------------------------------------------------------------
 
     // A level of streets and squares. Rectangles are [kind, x0, x1, z0, z1, options]: "open" ends in the net at y + high,
-    // "cover" is under a roof, "solid" is taken by houses that a row puts there, "void" is a hole. Later ones win. Every
-    // edge towards nothing gets a rail and a net up to the ceiling, except at the portals.
+    // "cover" is under a roof, "solid" is taken by houses that a row puts there, "void" is a hole. "row" puts its houses
+    // there itself (options dir and types) and "room" a room one can enter (options dir, door, and those of Room). Later
+    // ones win. Every edge towards nothing gets a rail and a net up to the ceiling, except at the portals. Options of an
+    // open rectangle: lamps and rings, the studs from one to the next; of the deck: piers, the height at which they end.
     void Deck(string name, double y, double high, object[] rects, Dictionary<string, object> o)
     {
         List<double> xs = new List<double>(), zs = new List<double>();
         List<double[]> r = new List<double[]>(); List<string> kinds = new List<string>(); List<Dictionary<string, object>> opts = new List<Dictionary<string, object>>();
         foreach (object item in rects)
         {
-            object[] a = (object[])item; double[] b = { D(a[1]), D(a[2]), D(a[3]), D(a[4]) }; r.Add(b); kinds.Add((string)a[0]); opts.Add(Opts(a));
+            object[] a = (object[])item; double[] b = { D(a[1]), D(a[2]), D(a[3]), D(a[4]) }; r.Add(b); kinds.Add((string)a[0]); opts.Add(Opts(a)); Furnish((string)a[0], b, y, Opts(a), name + r.Count, null);
             foreach (double v in new double[] { b[0], b[1] }) if (!xs.Contains(v)) xs.Add(v); foreach (double v in new double[] { b[2], b[3] }) if (!zs.Contains(v)) zs.Add(v);
         }
         xs.Sort(); zs.Sort(); int nx = xs.Count - 1, nz = zs.Count - 1;
@@ -239,8 +257,12 @@ public class WardPlan
             }
         Func<int, int, string> kind = delegate(int i, int j) { return i < 0 || j < 0 || i >= nx || j >= nz || cell[i, j] < 0 ? "void" : kinds[cell[i, j]]; };
         Func<string, bool> walk = delegate(string k) { return k == "open" || k == "cover"; };
+        for (int n = 0; n < r.Count; n++) if (kinds[n] == "open") Furnish("street", r[n], y, opts[n], name, delegate(double x, double z)
+            {
+                for (int i = 0; i < nx; i++) for (int j = 0; j < nz; j++) if (x > xs[i] && x < xs[i + 1] && z > zs[j] && z < zs[j + 1]) return cell[i, j] >= 0 && kinds[cell[i, j]] == "open"; return false;
+            });
         // floors by material, ceilings over everything one can walk on
-        Merge(nx, nz, delegate(int i, int j) { string k = kind(i, j); return k == "void" ? null : Str(opts[cell[i, j]], "mat", Str(o, "mat", "")) + "|"; }, delegate(string key, int i0, int i1, int j0, int j1)
+        Merge(nx, nz, delegate(int i, int j) { string k = kind(i, j); return k == "void" || k == "room" ? null : Str(opts[cell[i, j]], "mat", Str(o, "mat", "")) + "|"; }, delegate(string key, int i0, int i1, int j0, int j1)
         {
             Dictionary<string, object> f = new Dictionary<string, object>(); string mat = key.TrimEnd('|'); if (mat != "") f["mat"] = mat;
             Floor(name, xs[i0], xs[i1], y, zs[j0], zs[j1], f);
@@ -251,6 +273,9 @@ public class WardPlan
                 double tall = Num(opts[n], "high", 10); Cover(name + "Cover" + n, r[n][0], r[n][1], y, tall, r[n][2], r[n][3], opts[n]);
                 if (Str(opts[n], "posts", "True") == "True") Posts(name, r[n][0], r[n][1], y, y + tall, r[n][2], r[n][3], 12);
             }
+        for (int n = 0; n < r.Count; n++) if (kinds[n] == "room" && Num(opts[n], "high", 12) + 1 < high) Box("BOX", name + "Over" + n, r[n][0], r[n][1], y + Num(opts[n], "high", 12) + 1, y + high + 0.5, r[n][2], r[n][3], Plain("look", "storey")); // the floors above it, up to the net
+        if (o.ContainsKey("piers")) for (int n = 0; n < r.Count; n++) if (kinds[n] != "void" && r[n][1] - r[n][0] > 24 && r[n][3] - r[n][2] > 9)
+                for (double px = r[n][0] + 8; px <= r[n][1] - 8; px += Math.Max(16, (r[n][1] - r[n][0] - 16) / Math.Max(1, Math.Round((r[n][1] - r[n][0] - 16) / 40)))) { double pz = (r[n][2] + r[n][3]) / 2, h = Math.Min(5, (r[n][3] - r[n][2]) / 2 - 1); Box("PIER", name + "Pier", px - 5, px + 5, Num(o, "piers", -140), y - Slab, pz - h, pz + h, null); }
         // portals: [name, x, z, direction out, width, height]
         List<object[]> doors = new List<object[]>(); object v2;
         if (o.TryGetValue("portals", out v2)) foreach (object item in (object[])v2)
@@ -261,6 +286,24 @@ public class WardPlan
         // edges, joined into long runs
         for (int line = 0; line <= nx; line++) for (int side = -1; side <= 1; side += 2) Edge(name, true, xs[line], side, zs, nz, delegate(int j) { return walk(kind(side < 0 ? line : line - 1, j)) && kind(side < 0 ? line - 1 : line, j) == "void"; }, y, high, doors, o);
         for (int line = 0; line <= nz; line++) for (int side = -1; side <= 1; side += 2) Edge(name, false, zs[line], side, xs, nx, delegate(int i) { return walk(kind(i, side < 0 ? line : line - 1)) && kind(i, side < 0 ? line - 1 : line) == "void"; }, y, high, doors, o);
+    }
+
+    void Furnish(string kind, double[] b, double y, Dictionary<string, object> o, string name, Func<double, double, bool> free)
+    {
+        if (kind == "row")
+        {
+            string dir = Str(o, "dir", "-z"); double at = dir == "+z" ? b[3] : dir == "-z" ? b[2] : dir == "+x" ? b[1] : b[0]; bool alongX = dir[1] == 'z'; double room = alongX ? b[1] - b[0] : b[3] - b[2], used = 0;
+            foreach (object type in (object[])o["types"]) used += type is string ? Houses[(string)type][0] : D(type);
+            if (Math.Abs(room - used) > 0.01) throw new InvalidDataException(string.Format(CultureInfo.InvariantCulture, "the row {0} has {1} studs of houses for {2} studs of street", name, used, room));
+            Row(name + "Row", dir, at, alongX ? b[0] : b[2], y, alongX ? b[3] - b[2] : b[1] - b[0], (object[])o["types"], o);
+        }
+        else if (kind == "room") { Dictionary<string, object> r = new Dictionary<string, object>(o); r["door"] = Num(o, "wide", 6); Room(name + "Room", b[0], b[1], y, b[2], b[3], Str(o, "dir", "-z"), Num(o, "door", 0), r); }
+        else if (kind == "street")
+        {
+            bool alongX = b[1] - b[0] >= b[3] - b[2]; double from = alongX ? b[0] : b[2], to = alongX ? b[1] : b[3], mid = alongX ? (b[2] + b[3]) / 2 : (b[0] + b[1]) / 2, side = (alongX ? b[3] - b[2] : b[1] - b[0]) / 2 - 1.8, lamps = Num(o, "lamps", 0), rings = Num(o, "rings", 0);
+            if (lamps > 0) for (double a = from + lamps / 2; a < to - 3; a += lamps) { double x = alongX ? a : mid, z = alongX ? mid : a; if (free(x, z)) Run(new object[] { "lamp", x, y, z }); }
+            if (rings > 0) { int n = 0; for (double a = from + rings * 0.6; a < to - 3; a += rings, n++) { double s = mid + (n % 2 == 0 ? side : -side), x = alongX ? a : s, z = alongX ? s : a; if (free(x, z)) Ring(x, y, z); } }
+        }
     }
 
     void Edge(string name, bool alongZ, double at, int side, List<double> cuts, int count, Func<int, bool> open, double y, double high, List<object[]> doors, Dictionary<string, object> o)

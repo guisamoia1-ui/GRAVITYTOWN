@@ -120,12 +120,17 @@ function LookControl.start()
 			part.CastShadow = Quality.getLook().shadows
 		end
 	end)
-	for _, town in { "GT002Art", "UptownWards" } do
-		for _, light in workspace:WaitForChild(town):GetDescendants() do
-			if light:IsA("PointLight") then
-				light.Enabled = false
-				table.insert(lamps, light)
-			end
+	local function addLamp(light: Instance)
+		if light:IsA("PointLight") then
+			light.Enabled = false
+			table.insert(lamps, light)
+		end
+	end
+	for _, name in { "GT002Art", "UptownWards" } do
+		local town = workspace:WaitForChild(name)
+		town.DescendantAdded:Connect(addLamp) -- it may still be arriving
+		for _, light in town:GetDescendants() do
+			addLamp(light)
 		end
 	end
 	Quality.onChanged(applyShadows)

@@ -1,0 +1,63 @@
+{
+  "id": "CHIMNEY_ROW",
+  "district": "UPPER_DISTRICT",
+  "about": "Bakers and smiths between Tanner's Steps and the Roofline: the second way into the Upper District. x and z are those of the Roofline (x along Ridge Street, z north); y is measured from the deck of Windlass Dock.",
+  "sections": [
+    { "frame": [7.6, 0, -54.2, 180], "do": [
+      ["portal", "FROM_TANNERS", 78, 44, 103.5, "+x", 6, 9],
+      ["gate", "CHIMNEY_STAIR", "TANNERS_STEPS", "CHIMNEY_ROW", [74.5, 44, 103.5], [81, 44, 103.5], [77.4, 78.6, 43.4, 53.4, 100.3, 106.7]]
+    ] },
+    { "frame": [-146, 90, -24, 162], "do": [
+      ["portal", "FROM_COOPERS", 170, 6, 62, "+z", 7, 9],
+      ["gate", "COOPERS_STAIR", "ROOFLINE", "CHIMNEY_ROW", [170, 6, 58], [170, 6, 65], [166.4, 173.6, 5.4, 15.4, 61.4, 62.6]],
+      ["hall", "ChimneyStair", "FROM_TANNERS", "CHIMNEY_IN", {}],
+      ["hall", "CoopersStair", "FROM_COOPERS", "COOPERS_IN", {}],
+      ["deck", "Row", -20, 22, [
+        ["open", 30, 200, 137, 153, { "lamps": 28, "rings": 30 }],
+        ["cover", 30, 200, 130, 137, {}],
+        ["cover", 30, 200, 153, 160, {}],
+        ["cover", 30, 38, 137, 153, {}],
+        ["cover", 100, 107, 137, 153, { "look": "glass" }],
+        ["cover", 166, 174, 137, 153, { "look": "glass" }],
+        ["row", 30, 80, 160, 176, { "types": ["UB", "UA", "UD", "TA"] }],
+        ["room", 80, 100, 160, 176, { "door": 90, "high": 12 }],
+        ["cover", 100, 108, 160, 176, {}],
+        ["row", 108, 134, 160, 176, { "types": ["UE", "UA"] }],
+        ["cover", 134, 148, 160, 176, {}],
+        ["row", 148, 200, 160, 176, { "types": ["UC", "HC", "TC"] }]
+      ], { "piers": -230, "portals": [["CHIMNEY_IN", 30, 141, "-x", 7, 9], ["COOPERS_IN", 170, 130, "-z", 7, 9], ["STACK_STEPS", 104, 176, "+z", 7, 9], ["FLUE_FOOT", 141, 176, "+z", 12, 10]] }],
+      ["box", "Counter", 85, 95, -20, -17, 165.6, 167.4, { "look": "counter" }], ["terminal", "BAKERY", 90, -20, 163.2],
+      ["prop", "Oven", 86, -20, 170.6, 180, {}], ["prop", "Oven", 94, -20, 170.6, 180, {}], ["prop", "BreadRack", 82.6, -20, 165, 90, {}], ["prop", "BreadRack", 97.4, -20, 165, -90, {}], ["lantern", 86, -8, 164], ["lantern", 94, -8, 164],
+      ["person", "Ignace", "Greengrocer", 90, -20, 168.8, 0, {}], ["sign", "sign.bakery", 90, -9.6, 159.7, 0, 12, 1.4],
+      ["prop", "GreatChimney", 58, -20, 145, 0, {}], ["prop", "GreatChimney", 114, -20, 145, 0, {}], ["prop", "GreatChimney", 142, -20, 145, 0, {}], ["vent", 58, 29, 145, 1.3], ["vent", 114, 29, 145, 1.3], ["vent", 142, 29, 145, 1.3],
+      ["prop", "Sacks", 84, -20, 151.5, 0, {}], ["prop", "Sacks", 88.4, -20, 151.2, 20, {}], ["prop", "Cart", 92, -20, 142, 10, {}], ["prop", "Bench", 122, -20, 139, 180, {}], ["prop", "CrateStack", 160, -20, 142, 10, {}], ["prop", "StallGoods", 186, -20, 141, 180, {}],
+      ["prop", "Bunting", 84, 0, 145, 90, {}], ["prop", "Bunting", 128, 0, 145, 90, {}],
+      ["checkpoint", "CP_CHIMNEY_ROW", 45, -19.9, 133.5, 8, 6], ["person", "Sweep", "TownsfolkSimple", 124, -20, 156.4, 20, { "groups": ["Person3"] }], ["person", "RowWalker", "TownsfolkSimple", 182, -20, 156, -20, { "groups": ["Person0"] }],
+      ["sign", "sign.chimney", 30.4, -11.8, 141, 90, 7, 1.2], ["sign", "sign.chimney", 170, -11.6, 130.4, 0, 7, 1.2], ["sign", "sign.stack", 104, -11.6, 160.4, 0, 7, 1.2],
+
+      ["floor", "FlueFoot", 135, 147, -20, 176, 190, {}],
+      ["drop", "Flue", 135, 147, -20, 16, 176, 190, [["-z", 135, 147, -21, -10], ["+z", 135, 147, 3, 15]], { "ground": true }],
+      ["ring", 136.6, -20, 174], ["ring", 145.4, -20, 174], ["ring", 136.6, 4, 192], ["ring", 145.4, 4, 192],
+      ["shortcut", "UP", [141, -20, 180], [141, 4, 194]], ["shortcut", "DOWN", [141, 4, 194], [141, -20, 180]],
+      ["sign", "sign.flue.up", 141, -11.4, 175.6, 0, 10, 1.2], ["sign", "sign.flue.down", 141, 12.6, 190.6, 180, 10, 1.2],
+
+      ["hall", "StackSteps", "STACK_STEPS", "STACK_IN", {}],
+      ["deck", "Stack", 4, 20, [
+        ["open", 62, 148, 216, 236, { "lamps": 22, "rings": 26 }],
+        ["cover", 134, 148, 190, 216, {}],
+        ["cover", 62, 148, 216, 223, {}],
+        ["cover", 62, 148, 236, 243, {}],
+        ["cover", 100, 107, 223, 236, { "look": "glass" }],
+        ["room", 62, 84, 243, 259, { "door": 73, "high": 12 }],
+        ["row", 84, 148, 243, 259, { "types": ["UD", "TA", "UF", "TD", "UE"] }]
+      ], { "piers": -230, "portals": [["STACK_IN", 104, 216, "-z", 7, 9], ["FLUE_TOP", 141, 190, "-z", 12, 10]] }],
+      ["box", "Counter", 69, 77, 4, 7, 248.6, 250.4, { "look": "counter" }], ["terminal", "SMITHY", 73, 4, 246.2],
+      ["prop", "Oven", 80, 4, 253.6, 180, {}], ["prop", "Anvil", 66.4, 4, 252, 30, {}], ["prop", "GoodsShelf", 64.5, 4, 247, 90, {}], ["lantern", 69, 16, 247], ["lantern", 77, 16, 252],
+      ["person", "Petra", "CafeRegular", 73, 4, 252.4, 0, {}], ["sign", "sign.smithy", 73, 14.4, 242.7, 0, 11, 1.4],
+      ["prop", "GreatChimney", 90, 4, 229.5, 0, { "scale": 0.8 }], ["vent", 90, 43, 229.5, 1.1], ["prop", "Barrels", 72, 4, 229, 0, {}], ["prop", "CrateStack", 124, 4, 233, 0, {}], ["prop", "Bench", 118, 4, 225, 180, {}],
+      ["checkpoint", "CP_STACK_WALK", 120, 4.1, 219.5, 8, 6], ["sign", "sign.stack", 104, 12.4, 216.4, 0, 7, 1.2],
+
+      ["bounds", -44, 66, -60, 20, 124, 172], ["bounds", 22, 208, -34, 40, 122, 184], ["bounds", 54, 156, -34, 60, 170, 268], ["bounds", 158, 182, -34, 30, 58, 134]
+    ] }
+  ]
+}
