@@ -4,14 +4,14 @@
 |---|---|---|---|---|
 | GT-001 | P0 | IN_PROGRESS | Gravity Lab: clock, selective forces, anchor, recovery, HUD/actions, 2 clients | Fundação |
 | GT-002 | P0 | IN_PROGRESS (preflight e arte isolada; entregas condicionadas ao gate) | Delivery Loop: local + UP + retorno DOWN, carga/tether, payout idempotente, primeiro upgrade | GT-001 gate |
-| GT-003 | P0 | PROPOSED | Dual Factions: seleção, dois hubs, rotas por lado, reputação e fronteira | GT-002 gate |
-| GT-004 | P0 | PROPOSED | Vertical Slice: onboarding, multiplayer, sistemas integrados, mobile/perf, QA | GT-003 gate |
+| GT-003 | P0 | PROPOSED (adiado) | Dual Factions: seleção e Downtown, cidade inferior com identidade própria | GT-U06 (U-GATE) |
+| GT-004 | P0 | PROPOSED | GT-004-U: vertical slice UPtown: onboarding, multiplayer, sistemas integrados, mobile/perf, QA | GT-002 gate + GT-U01 |
 | GT-005 | P0 | PROPOSED | Persistência versionada/segura, migrações e transações de progressão | Loop validado |
-| GT-006 | P1 | PROPOSED | Polimento visual dos hubs e audio/VFX original/feedback | GT-004 |
+| GT-006 | P1 | PROPOSED | Passes de produção visual por distrito (UPtown primeiro) + áudio/VFX original | GT004 para expansão; base em GT002.B/GT-U01 |
 | GT-007 | P1 | PROPOSED | Contratos expressos, frágeis/pesados, diversidade e balanceamento | GT-004/005 |
-| GT-008 | P1 | PROPOSED | Mapa expandido Upper/Rust, streaming e rotas de retorno | GT-004/006 |
+| GT-008 | P1 | PROPOSED | Mapa Upper primeiro, streaming e retorno; Rust só após U-GATE | GT-004/005/006 |
 | GT-009 | P1 | PROPOSED | Coop cargo/rescue, objective permissions | GT-004/005 |
-| GT-010 | P1 | PROPOSED | Zonas PvE/opt-in PvP e combate gravitacional; anti-grief | GT-004/005 |
+| GT-010 | P1 | PROPOSED | Cross-faction/combate gravitacional e zonas opt-in; anti-grief | GT-003/004/005 |
 | GT-011 | P2 | PROPOSED | Gravity Wars e ranking normalizado | GT-009/010 |
 | GT-012 | P2 | PROPOSED | Campanha por capítulo e fita VHS colecionável | GT-006/008 |
 | GT-013 | P1 | PROPOSED | Tuning economia, segurança, release QA, accessibility | GT-005–010 |
@@ -51,14 +51,28 @@ Pendências abertas pelo GT-001:
 - [ ] 002.F QA D01–D12 + A01–A09, G regressão, 2 clientes, mobile, gravação de comparação e relatório/PR.
 
 ## Pranchetas e tarefas de criação (biblioteca v1)
-GT-001 aprovado visualmente, gate final pendente. GT-002 tem prompt revisado com preflight e referências; GT-003 permanece bloqueado pelo gate GT-002; GT-006 tem visual pass definido. Ver [biblioteca](../references/README.md), [GT-002](../prompts/GT-002-DELIVERY.md), [GT-003](../prompts/GT-003-DUAL-FACTIONS.md) e [GT-006](../prompts/GT-006-VISUAL-PASS.md). 
+GT-001 aprovado visualmente, gate final pendente. GT-002 tem prompt revisado com preflight e referências; GT-003 permanece bloqueado pelo U-GATE (GT-U06); GT-006 tem visual pass definido. Ver [biblioteca](../references/README.md), [GT-002](../prompts/GT-002-DELIVERY.md), [GT-003](../prompts/GT-003-DUAL-FACTIONS.md) e [GT-006](../prompts/GT-006-VISUAL-PASS.md). 
 Os demais detalhes/novos prompts devem indicar imagens específicas do MANIFEST. REF-006 (máquinas) é para GT-008/009 e expansão; REF-009 A–C combate e defesa para GT-007/009/010; sem implementar antecipadamente.
 
 
 ## Aplicação futura do canon VHS (não antecipar gates)
 - GT-002: visual de caixa Roof 7 e LOCKED, balcão, placa física sincronizada e cabo/anel dentro dos props já previstos. Audit de fontes originais e qualidade de captura.
-- GT-003/006: rua hero compacta, café/mercado, relógio/landmark, redes e cultura de moradores; referências VHS-01B, VHS-03C, VHS-04A/B.
+- GT-002.B/GT-U01/006: rua hero compacta, café/mercado, relógio/landmark, redes e cultura de moradores; referências VHS-01B, VHS-03C, VHS-04A/B.
 - GT-007/009: contrato opcional de recuperar caixa capturada pela rede (VHS-02B); posse/recuperação/co-op, sem drop livre até gate.
 - GT-008: lifts, guinchos e rotas verticais (VHS-04B); GT-012: NPC de visitante/chapters e colecionáveis VHS. Escopo e tuning a detalhar pelos gates.
 
 GT-002 v0.2.3: biblioteca PR #5 consolidada com PR #2/#3 em `feature/gt-002-execution-ready`. Escolher lote finito na [matriz](GT-002-ASSET-INTEGRATION.md), seguir [handoff](GT-002-EXECUTION_HANDOFF.md); design READY, todos checkboxes GT002 continuam abertos. Não confundir READY do catálogo com integração e QA.
+
+## Sequência de produção UPtown First (D-034)
+Não iniciar Downtown antes da validação da cidade superior conforme [masterplan](../world/UPTOWN_MASTERPLAN.md) e [roadmap](../PROJECT_ROADMAP.md). Nenhum novo item foi implementado. GT002.B é próxima ação, preflight gate/mobile pendente de decisão explícita; todos U itens PROPOSED.
+
+| ID | Escopo | Depende |
+|---|---|---|
+| GT-U01 | Old UPtown quarteirão fundador interligado e first shift | GT002 gate |
+| GT-U02 | Upper District: ruas/terraços/rotas/novos clientes | GT-U01 + GT004-U + GT005 + sistemas necessários |
+| GT-U03 | Hanging Gardens: bairro verde, contratos especializados | GT-U02 + GT007 quando necessário |
+| GT-U04 | Cloud Harbor: cais, peso, infraestrutura/coop quando aprovado | GT-U03 + GT008/009 quando necessários |
+| GT-U05 | Sky Capital: capital, licenças e capítulo | GT-U04 |
+| GT-U06 | Gate UPtown: 5 distritos, loop, save, mobile, rede e aprovação MISTERS | GT-U05 + QA dos sistemas usados |
+
+GT012 narrativa local superior pode ser faseada sem produzir Downtown; restante futuro. Arte, design e performance avaliados por distrito, não só no fim. A visão final de duas facções permanece. O próximo prompt é [GT-002.B UPtown First](../prompts/GT-002B-UPTOWN-FIRST.md).

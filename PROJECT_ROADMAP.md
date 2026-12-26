@@ -1,15 +1,19 @@
-# Roadmap por gates — não calendário prometido
+# Roadmap por gates — UPtown First (2026-12-26)
+A decisão de produção é UPtown antes de Downtown (D-034). Visão final de duas grandes cidades permanece. Consulte [UPtown masterplan](world/UPTOWN_MASTERPLAN.md) para definição de cada distrito, arte, sequência, U-GATE e referências. Não é calendário nem promessa de implementação.
 
-| Fase | Entrega | Gate |
+| Ordem | Entrega | Gate |
 |---|---|---|
-| 0: Foundation | documentação, decisões, backlog, prompt inicial | baseline disponível; sem build declarada |
-| 1: Gravity Lab | GT-001 graybox da física, clock, ancoragem, controls e recovery | matriz G passa em Studio com 2 clientes; problemas críticos resolvidos |
-| 2: Core delivery loop | GT-002 contratos, caixa, gancho/controle, recompensa, upgrade de sessão | testes D, primeira entrega e upgrade compreensíveis |
-| 3: Two sides | GT-003 escolha, dois hubs pequenos, rotas, reputação, fronteira | teste F, ambos lados equivalentes/legíveis |
-| 4: Vertical slice | GT-004 integração, onboarding, retorno seguro, ajustes mobile/perf, save seguro quando necessário | end-to-end 10–15 min, M e P pertinentes, sem P0/P1 impeditivo |
-| 5: Art pass | direção dos filmes, NPCs, sons originais, iluminação, sinais, zonas finalizadas do slice | legibilidade e desempenho preservados, revisão audiovisual |
-| 6: Expansion | distritos, contratos variados, coop, PvE/opt-in PvP, histórias | pilotos por sistema, economia balanceada |
-| 7: Release prep | persistência/transações robustas, segurança, UI, regras, acessibilidade, telemetry/privacy | playtest externo autorizado, qualidade/políticas verificadas |
-| 8: Live ops | conteúdo, eventos, guildas, monetização aprovada, capítulos | indicadores reais, atualizações reversíveis, sem vantagem PvP vendida |
+| 0–1: Foundation / Gravity Lab | GT001 existente | regressões e decisão dos criadores sobre mobile, sem PASS fictício |
+| 2: First playable | GT002.B três rotas + melhoria + hero strip | D/G/A, entrega jogável local/UP/return |
+| 3: Old UPtown | GT-U01 quarteirão fundador (mercado / relógio / Dispatch / rotas) | composição, navegação, retorno, playtest |
+| 4: Slice superior | GT004-U (escopo GT004) onboarding/multiplayer/mobile/UX | end-to-end superior; GT003 não é dependência |
+| 5: Persistência | GT005 progressão, licenças, save seguro | P e rejoin |
+| 6: Upper District | GT-U02 rotas de terraços/telhados e clientes, GT007 especiais / GT008 mapa superior conforme necessidade | rota e progressão completas |
+| 7: Hanging Gardens | GT-U03 estufas e contratos frágeis | jogo e arte específicos |
+| 8: Cloud Harbor | GT-U04 porto/coop conforme GT009, transporte validado quando aprovado | conectividade/perf, cargas seguras |
+| 9: Sky Capital | GT-U05 capital e capítulo inicial final UPtown | jornada completa e licenças/contratos |
+| 10: UPTOWN GATE | GT-U06 projeto superior integrado, aprov. criadores | 5 bairros, narrativa/economia, mobile/rede real, qualidade/segurança |
+| 11: Two sides | GT003 seleção, expansão Downtown com identidade igual em ambição, interconexão | só produzir após U-GATE |
+| 12+: Full world / release | GT010 conflitos, GT011 wars, GT012 capítulos expandidos, GT013 QA, GT014/015 pós-gates | aceitação e regras; publicação/monetização autorizadas separadamente |
 
-Não construir todos os mundos, personagens, cutscenes, cosméticos e monetização antes dos gates 1–4. Gate é evidência, não estimativa de prazo. Em caso de regressão retornar ao gate anterior e registrar causa. Se ambiente Studio indisponível, concluir código verificável e solicitar teste ao criador (não fingir que passou). Updates em status/changelog/decisions com commit.
+GT006 (arte/VFX/áudio) integra passes em cada distrito, não esperar até todos prontos. GT007/008/009 e GT012 local são sistemas faseados dentro da produção superior após dependências. Não iniciar todos de uma vez. The Zenith é potencial expansão futura. GT003 original, Downtown e guerras ficam bloqueados pelo U-GATE. QA e riscos reais prevalecem, rollback se regressão. 

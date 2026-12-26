@@ -1,6 +1,6 @@
 # Estado do projeto
 
-**Baseline documental:** 2026-12-26 — v0.2.4-gt002-art-preparation
+**Baseline documental:** 2026-12-26 — v0.2.5-uptown-first (decisão criativa; sem mudança de jogo)
 **Situação do GT-002 (2026-12-26):** preflight do GT-001 refeito (33/33 e 46/46) e arte integrada isoladamente em `build/GravityTown-GT002.rbxlx`, sem uploads. Contratos, economia e melhoria **não começaram**: aguardam a decisão dos criadores sobre o celular físico. [Relatório](development/qa/GT-002-PREFLIGHT-QA.md).
 **Fase:** GT-001 implementado e testado no Studio segundo QA do Claude; teste manual do criador positivo; vídeo v01 analisado, núcleo gravitacional aprovado visualmente. Gate técnico final pendente.
 **Build Roblox:** `build/GravityLab.rbxlx` (commit declarado `ce93fd0` no PR #2), graybox, não publicado. Revisão baseada no PR #2, não integrada à main.
@@ -14,10 +14,14 @@
 | GT-001: sandbox de gravidade/ancoragem | IN_PROGRESS — aprovado visualmente, gate final pendente | [QA](development/qa/GT-001-QA.md), [runbook](development/GT-001-RUNBOOK.md), [revisão](development/GT-001-VIDEO-REVIEW.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | Biblioteca original UPtown (assets) | 12 modelos obrigatórios desenhados no jogo; o restante só como biblioteca | [catálogo](assets/uptown/ASSET_CATALOG.md), [extração](assets/uptown/EXTRACTION_REPORT.md) — 136 GLBs, 82 READY/54 ADAPT, 38 materiais |
 | GT-002: entrega básica e evolução | IN_PROGRESS — preflight e preparação da arte feitos; entregas condicionadas ao gate GT-001 ([QA](development/qa/GT-002-PREFLIGHT-QA.md)) | [prompt](prompts/GT-002-DELIVERY.md), [handoff](development/GT-002-EXECUTION_HANDOFF.md), [integração](development/GT-002-ASSET-INTEGRATION.md) |
-| GT-003: facções e distritos | PROPOSED | prompts/GT-003-DUAL-FACTIONS.md; depende de GT-002 |
-| GT-004: integração multiplayer vertical slice | PROPOSED | Depende de GT-003 |
+| UPtown grande (GT-U01–U06) | PROPOSED | [masterplan](world/UPTOWN_MASTERPLAN.md), [roadmap](PROJECT_ROADMAP.md) |
+| GT-003: facções e Downtown | PROPOSED — adiado até U-GATE | prompts/GT-003-DUAL-FACTIONS.md |
+| GT-004: integração multiplayer vertical slice superior | PROPOSED | Depende de GT002 e GT-U01 |
 | Monetização comercial | PROPOSED | Fora do protótipo |
 | Qualidade visual final | PROPOSED | prompts/GT-006-VISUAL-PASS.md, após prova do core loop |
+
+## Decisão criativa UPtown First
+Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e torná-la jogável primeiro; então descer para Downtown. Sem mudança de escopo do GT002.B: três contratos, primeira melhoria e hero strip; consulte [novo prompt](prompts/GT-002B-UPTOWN-FIRST.md) e [visão de metrópole](world/UPTOWN_MASTERPLAN.md). GT003 fica após U-GATE. Nenhuma autorização implícita para adiamento do mobile, publicação, upload ou merge; decisão específica necessária.
 
 ## Próxima tarefa
 Fechar o gate de [GT-001, Issue #1](https://github.com/guisamoia1-ui/GRAVITYTOWN/issues/1) e [PR #2](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/2): núcleo aprovado no vídeo, QA 33/33 unitários e 46/46 suíte multi-cliente reportados pelo executor; validar celular físico, gravação de dois clientes/recuperação, revisar/autorizar integração. Não declarar teste não executado. Depois executar GT-002 conforme o prompt revisado (primeira entrega real terrestre, subida com carga, retorno, recompensa/upgrade de sessão). Se celular físico indisponível, registrar NOT RUN e solicitar decisão explícita dos criadores sobre gate; não iniciar expansão que depende da aprovação. Sem ciclo de polimento de graybox.

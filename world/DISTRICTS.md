@@ -1,5 +1,7 @@
 # Mundo vertical e distritos
 
+**Ordem de produção (2026-12-26):** [UPtown First](UPTOWN_MASTERPLAN.md). Os cinco distritos da cidade superior serão produzidos primeiro, com expansão de cima concluída no escopo U-GATE antes de implementar Downtown. A tabela é visão final do universo, não mapa pronto.
+
 Mapa proposto, nomes e alturas experimentais. Altitudes em metros fictícios para ambientação, não equivalência direta a studs. A geometria real será definida por distância de voo, visibilidade, streaming e escala do avatar.
 
 | Região | Altitude de referência | Atividade |
@@ -26,4 +28,4 @@ Mapa proposto, nomes e alturas experimentais. Altitudes em metros fictícios par
 - Um único servidor/mapa compacto no protótipo; streaming/segmentação posterior com validação. Não usar teleportos arbitrários no core loop em vez da gravidade. Não renderizar milhares de detalhes antes de medir.
 
 ## Slice graybox
-Arena GT-001 isolada: piso seguro, telhado/rede, plataforma acima, plataforma abaixo acessível, corredores, zona de queda e limite superior, pontos de ancoragem e objetos de teste. Escalas escolhidas por teste, não canonizadas. Para GT-003: duas pequenas áreas com silhuetas distintas, uma região central, 3 rotas por lado (uma curta, uma vertical, uma retorno/qualidade). Evitar produzir todos os distritos da tabela.
+Arena GT-001 isolada: piso seguro, telhado/rede, plataforma acima, plataforma abaixo acessível, corredores, zona de queda e limite superior, pontos de ancoragem e objetos de teste. Escalas escolhidas por teste, não canonizadas. GT-002.B: 3 terminais e hero strip no lab existente. GT-U01 a GT-U06: cinco bairros superiores conforme masterplan, escala horizontal e vertical, circulação e gates. GT-003/dual factions fica para depois do U-GATE; a divisão e os bairros de baixo não são metas da próxima implementação.

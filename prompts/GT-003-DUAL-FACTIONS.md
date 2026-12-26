@@ -1,5 +1,7 @@
 # GT-003 — Dual Factions: Old Uptown, Scrapmarket e The Divide
 
+**ADIADO — atualização D-034 (26/12/2026):** não executar GT003 após GT002. O gate obrigatório é GT-U06, cidade superior aprovada no escopo [UPtown First](../world/UPTOWN_MASTERPLAN.md). Este prompt é histórico de intenção da visão final; reauditar sistemas, save, facções, arquitetura de grande cidade e referências quando autorizado. Não construir Downtown agora, nem opção vazia de facção no dev superior.
+
 **PROPOSED, bloqueado até GT-002.** A proposta visual deve guiar a construção desde o início sem transformar o slice em mapa inteiro. Valide rotas antes do art pass final.
 
 ## Referências visuais obrigatórias (abrir PNG)

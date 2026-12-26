@@ -1,5 +1,7 @@
 # GT-006 — Visual Production Pass (slice)
 
+**Atualização D-034 (26/12/2026):** UPtown First, [masterplan](../world/UPTOWN_MASTERPLAN.md) e REF-U01. Arte joga junto com os milestones GT002.B e GT-U01–U06. GT006 detalha passes superiores e qualidade, não aguarda construção simultânea de Downtown; lado inferior somente pós-U-GATE. Não executar todo este prompt no GT002.B.
+
 **PROPOSED — após GT-004 e gate funcional;** este prompt orienta arte de produção em alta qualidade sem virar refino aleatório. Escopo exato depende da build aprovada. Não reescrever gameplay para copiar uma imagem.
 
 ## Referências mandatórias por pacote

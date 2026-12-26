@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.5-uptown-first — 2026-12-26 (direção de mundo e conceito)
+- Criadores definem UPtown primeiro; GT003/Downtown adiado até GT-U06. Masterplan de cinco distritos grandes conectados, roadmap, gate U, prompt GT002.B, status/backlog/decisões e referências atualizados.
+- REF-U01: conceito panorâmico original gerado para direção de escala/arquitetura/atmosfera (não screenshot, GLB ou gameplay).
+- Zero mudanças em código/build/assets originais, testes, aprovação de mobile ou publicação. Zenith expansão futura; ordem e parâmetros documentados.
+
 ## v0.2.4-gt002-art-preparation — 2026-12-26 (GT-002, preparação; sem entregas ainda)
 **Added**
 - `build/GravityTown-GT002.rbxlx`: o Gravity Lab com Dispatch, quiosque da Mara e Roof 7, feitos com os 12 modelos originais obrigatórios.
