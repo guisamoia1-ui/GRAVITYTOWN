@@ -296,7 +296,7 @@ function CourierHud.start()
 			card.Size = UDim2.fromOffset(math.clamp(size.X / 2 - CLOCK_HALF_WIDTH - 24 - ScreenFit.MENU, 180, CARD_WIDTH), 0)
 			wallet.TextSize, objective.TextSize, hint.TextSize, cargo.TextSize, shift.TextSize = 15, 17, 13, 13, 12
 		end
-		placeMenu(card.Position.X.Offset + card.Size.X.Offset + ScreenFit.GAP, card.Position.Y.Offset, if fit.compact or touch then ScreenFit.MENU else 36)
+		placeMenu(card.Position.X.Offset + card.Size.X.Offset + ScreenFit.GAP, card.Position.Y.Offset, if fit.compact or touch then ScreenFit.MENU else 36, fit.compact)
 
 		local covered: { Rect } = {}
 		local corner: Rect? = nil
@@ -340,9 +340,10 @@ function CourierHud.start()
 		local save = Courier.getSave()
 		local loading = Courier.getSnapshot() == nil and os.clock() - startedAt > LOADING_NOTICE_SECONDS and SyncGate.isOpen()
 		local looking, boardOpen = Vista.isPlaying(), ContractBoard.isOpen()
-		-- On a phone the board takes the place of the card and of the messages.
-		card.Visible = (view ~= nil or loading) and not looking and not (fit.compact and boardOpen)
-		menuButton.Visible = card.Visible and view ~= nil
+		-- On a phone the board takes the place of the card and of the messages, and the menu that of the card.
+		local roomForCard = not looking and not (fit.compact and boardOpen)
+		card.Visible = (view ~= nil or loading) and roomForCard and not (fit.compact and TownMenu.isOpen())
+		menuButton.Visible = view ~= nil and roomForCard
 		if not menuButton.Visible then
 			TownMenu.close()
 		end

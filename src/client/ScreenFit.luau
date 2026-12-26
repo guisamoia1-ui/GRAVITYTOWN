@@ -80,6 +80,17 @@ function ScreenFit.board(size: Vector2, compact: boolean, board: Vector2, offset
 	return scale, Vector2.new(0, math.min(0, bottom - board.Y * scale / 2 - centre))
 end
 
+-- Where the menu opens, and how wide. On a compact screen it takes the place of the card, which it hides: anywhere else it
+-- would lie on the thumb's buttons. On a large one it hangs from its button, below the clock if it reaches that far. Pure.
+function ScreenFit.menu(size: Vector2, compact: boolean, width: number, button: Vector2, side: number, clock: Vector2): (Vector2, number)
+	if compact then
+		return Vector2.new(ScreenFit.CARD.X, ScreenFit.CARD.Y), ScreenFit.CARD.WIDTH
+	end
+	local left = math.max(12, math.min(button.X, size.X - width - 12))
+	local reachesClock = left + width > size.X / 2 - clock.X
+	return Vector2.new(left, math.max(button.Y + side, if reachesClock then clock.Y else 0) + 6), width
+end
+
 -- The nearest place above or to the left of these areas for something with this half size. Pure.
 function ScreenFit.clearOf(at: Vector2, half: Vector2, areas: { Rect }): Vector2
 	for _ = 1, #areas do

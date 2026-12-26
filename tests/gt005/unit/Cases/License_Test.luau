@@ -132,6 +132,34 @@ return function(t: any)
 		end
 	end)
 
+	test("the open menu leaves the buttons, its own button and the clock free on every screen", function()
+		local TALLEST = 200
+		for _, phone in PHONES do
+			local size = phone.size
+			local hold, safe = buttons(size)
+			local compact = ScreenFit.isCompact(size)
+			local card = if compact then ScreenFit.CARD.WIDTH else math.clamp(size.X / 2 - 150 - 24 - ScreenFit.MENU, 180, 292)
+			local own = Vector2.new(ScreenFit.CARD.X + card + ScreenFit.GAP, if compact then ScreenFit.CARD.Y else 8)
+			local at, width = ScreenFit.menu(size, compact, 250, own, ScreenFit.MENU, Vector2.new(150, 72))
+			local to = at + Vector2.new(width, TALLEST)
+			local areas = {
+				hold = hold,
+				safe = safe,
+				interact = Rect.new(math.min(hold.Min.X, safe.Min.X - 140), hold.Min.Y - 94, hold.Max.X, hold.Min.Y - 34),
+				button = Rect.new(own, own + Vector2.one * ScreenFit.MENU),
+				clock = if compact then nil else Rect.new(size.X / 2 - 150, 8, size.X / 2 + 150, 72),
+			}
+			for name, area in areas do
+				if to.X > area.Min.X and at.X < area.Max.X and to.Y > area.Min.Y and at.Y < area.Max.Y then
+					error(`the menu covers {name} on {size}`)
+				end
+			end
+			if at.X < 0 or to.X > size.X or to.Y > size.Y then
+				error(`the menu leaves the screen on {size}`)
+			end
+		end
+	end)
+
 	test("without touch the board stays in the middle, as before", function()
 		local scale, shift = ScreenFit.board(Vector2.new(1466, 760), false, BOARD, 33, nil)
 		expect.equal(shift, Vector2.zero)

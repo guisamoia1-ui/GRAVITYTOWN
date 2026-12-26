@@ -13,11 +13,13 @@ local Licenses = require(GravityTown:WaitForChild("Licenses"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Courier = require(script.Parent.Courier)
 local Quality = require(script.Parent.Quality)
+local ScreenFit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("ScreenFit"))
 local ShiftGuide = require(script.Parent.ShiftGuide)
 local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
 local WIDTH, ROW = 250, 44
+local CLOCK = Vector2.new(150, 72) -- half the width of the clock plate at the top centre, and its lower edge
 local SURE_SECONDS = 3
 
 local TownMenu = {}
@@ -91,7 +93,7 @@ function TownMenu.close()
 end
 
 -- Returns the button and the function that keeps it beside the card.
-function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: number, side: number) -> ())
+function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: number, side: number, compact: boolean) -> ())
 	local button = UiKit.button(gui, "MenuButton", 20)
 	button.Text = "≡"
 	button.BackgroundColor3 = C.plate
@@ -128,13 +130,15 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	shift.Activated:Connect(toggleShift)
 	visuals.Activated:Connect(Quality.nextChoice)
 
-	return button, function(left, top, side)
+	return button, function(left, top, side, compact)
 		button.Position = UDim2.fromOffset(left, top)
 		button.Size = UDim2.fromOffset(side, side)
 		if not panel.Visible then
 			return
 		end
-		panel.Position = UDim2.fromOffset(math.max(12, math.min(left, gui.AbsoluteSize.X - WIDTH - 12)), top + side + 6)
+		local at, width = ScreenFit.menu(gui.AbsoluteSize, compact, WIDTH, Vector2.new(left, top), side, CLOCK)
+		panel.Position = UDim2.fromOffset(at.X, at.Y)
+		panel.Size = UDim2.fromOffset(width, 0)
 		license.Text, nextLicense.Text = licenseLines()
 		nextLicense.Visible = nextLicense.Text ~= ""
 		saving.Text = saveLine()

@@ -3,6 +3,7 @@
 -- and never covers another message: while a receipt or a board is on the screen, the line waits.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
@@ -127,7 +128,8 @@ function Dialogue.create(gui: ScreenGui): (deltaTime: number, fit: ScreenFit.Fit
 			name.TextSize, text.TextSize = 11, 13
 		else
 			plate.AnchorPoint = Vector2.new(0.5, 1)
-			plate.Position = UDim2.new(0.5, 0, 1, -172) -- above the anchor button and its message
+			-- Above the anchor button and its message, and on a tablet above the jump button too.
+			plate.Position = UDim2.new(0.5, 0, 1, if UserInputService.PreferredInput == Enum.PreferredInput.Touch then -222 else -172)
 			plate.Size = UDim2.fromOffset(math.min(WIDTH, fit.size.X - 24), 0)
 			name.TextSize, text.TextSize = 13, 17
 		end
