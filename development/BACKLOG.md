@@ -109,3 +109,7 @@ O criador encaminhou [o prompt do GT-004-U](../prompts/GT-004U-FIRST-SHIFT-MOBIL
 
 ## Continuação após build C — D-056 (26/12/2026)
 GT-005 IN_REVIEW desde 26/12: [prompt](../prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md), [QA](qa/GT-005-QA.md). P1 celular físico, rede real, Data Store real e novo jogador continuam NOT RUN. GT001-Q1 e GT004U-V1/V2 foram corrigidos e retestados na build D. A publicação privada da build C está confirmada na [auditoria](qa/GT-ROBLOX-PUBLISH-AUDIT.md). GT-U02.A PROPOSED, com [plano](GT-U02A-CROSSING-PLAN.md) e blockout medido, dependente do gate C/GT005 e da revisão dos criadores: [travessia real + primeiro ward Roofline](../prompts/GT-U02A-ROOFLINE-TRAVERSAL.md), depois Upper completo. Mapear silhueta/IDs e escoamento por setores no preflight; não expandir skyline falso como produto final. [Diretriz permanente](../world/UPTOWN_PLAYABLE_WORLD.md). Nenhum gate aprovado automaticamente.
+
+
+## Fila D-AUTO-01 (proposta de execução local; status inicial, não DONE)
+Dependências e aceites: [prompt/fila](../prompts/GT-UPTOWN-AUTONOMOUS-FUNCTIONAL-ALPHA.md). E Roofline / F Tanner+Chimney+Kite / G Tramshed+Millrace / H Gardens / I Harbor / J Capital e preflight U06: PROPOSED até o executor iniciar, sem reclassificar marcos já existentes. Preflight D: risco de crash/save e rede degradada, UX de primeiro turno, fallback mesh, T1/T2 e aparelho físico pendentes conforme QA; não bloquear trabalho independente, não liberar U-GATE. P2/P3 em passes planejados. Vídeos e checkpoints obrigatórios por entrega, sem inventar ou sobrescrever.

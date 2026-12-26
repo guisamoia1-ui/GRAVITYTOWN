@@ -63,3 +63,7 @@ Se uma feature não fortalece pelo menos um pilar e não se integra ao mundo, n�
 
 ## 14. Direção permanente de mapa (D-056)
 Grande RPG significa destinos visíveis que se tornam bairros reais exploráveis, conectados tanto na horizontal como na vertical. A cidade inicial é Clockgate Ward, apenas uma quadra de Old Uptown; cada um dos cinco distritos terá bairros próprios, ruas, casas/lojas, interiores selecionados, clientes e caminhos de exploração e retorno. O horizonte de protótipo é temporário e honesto, não o jogo final; usar proxies por ID/topologia, qualidade/streaming medidos. Não é necessário abrir toda residência privada. Consulte [diretriz](world/UPTOWN_PLAYABLE_WORLD.md) antes de qualquer expansão. Downtown mantém ambição equivalente e ordem UPtown First.
+
+
+## Diretriz de produção D-SCALE-01
+Uptown funcional completo antes de Downtown, ambos como metrópoles exploráveis de verdade. Progressão, sistemas e interfaces extensíveis por dados, gameplay, dados/segurança e acessibilidade desde fundação; acabamento final de arte e balanceamento em passes planejados. [Padrão](development/SCALABLE_PRODUCTION_STANDARD.md). [D-AUTO-01](prompts/GT-UPTOWN-AUTONOMOUS-FUNCTIONAL-ALPHA.md) é plano de produção local, não expansão de escopo de lore, monetização ou gate de release.
