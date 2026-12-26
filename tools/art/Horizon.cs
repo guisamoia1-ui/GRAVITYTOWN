@@ -15,8 +15,11 @@ public static partial class OldUptown
 
     class Shelf
     {
-        public double D, B, Turn, Wide = 100, Top, Low = -130; public int Arches = 4, Rows = 2, Seed = 1; public string Stone = "#a08e80"; public double Size = 1.2; public bool Dome, Mill;
+        public double D, B, Turn, Wide = 100, Top, Low = -130; public int Arches = 4, Rows = 2, Seed = 1; public string Stone = "#a08e80", Until; public double Size = 1.2; public bool Dome, Mill;
     }
+
+    // The wards that are real places by now. A silhouette stands for its ward only until that one is built (Shelf.Until).
+    public static readonly HashSet<string> Built = new HashSet<string>();
 
     static void Tint(CityKit k, string hex, double distance) { k.Mix(hex, "#c6b9c0", Math.Min(0.5, distance / 1150)); k.Dim(0.9); }
 
@@ -30,6 +33,7 @@ public static partial class OldUptown
 
     static void Draw(CityKit k, Shelf s)
     {
+        if (s.Until != null && Built.Contains(s.Until)) return;
         k.Seed(s.Seed); Look(k, s.D, s.B, 0, s.Turn, false);
         double h = s.Wide / 2, bay = s.Wide / s.Arches, deep = 30;
         // the wall and its arches; one sees the sky through them
@@ -158,12 +162,12 @@ public static partial class OldUptown
     static void SkylineTown(CityKit k)
     {
         k.Coarse = true;
-        // west, what one sees from the garden, the lookout and Roof 7: shelves at many heights, with the valley between. The two that stood where the Roofline is now are gone
-        Draw(k, new Shelf { D = 215, B = -34, Turn = 14, Wide = 86, Top = -34, Arches = 3, Seed = 11, Stone = "#8f7f74", Size = 1.05, Mill = true });
-        Draw(k, new Shelf { D = 300, B = -15, Turn = 5, Wide = 92, Top = -2, Arches = 3, Seed = 13, Stone = "#97867a", Size = 1.2 });
-        Draw(k, new Shelf { D = 330, B = -44, Turn = 22, Wide = 118, Top = 26, Arches = 5, Seed = 14, Stone = "#9b8a7d", Size = 1.25, Rows = 3, Dome = true });
-        Draw(k, new Shelf { D = 345, B = 46, Turn = -20, Wide = 124, Top = 38, Arches = 4, Seed = 15, Stone = "#9b8a7d", Size = 1.3, Rows = 3 });
-        foreach (double[] t in new double[][] { V(222, -9, 34), V(262, 41, 58), V(318, -29, 92), V(372, 25, 112) }) Lift(k, t[0], t[1], t[2]);
+        // west, what one sees from the garden, the lookout and Roof 7: shelves at many heights, with the valley between. The two that stood where the Roofline is now are gone, and others go as their wards are built
+        Draw(k, new Shelf { D = 215, B = -34, Turn = 14, Wide = 86, Top = -34, Arches = 3, Seed = 11, Until = "MILLRACE", Stone = "#8f7f74", Size = 1.05, Mill = true });
+        Draw(k, new Shelf { D = 300, B = -15, Turn = 5, Wide = 92, Top = -2, Arches = 3, Seed = 13, Until = "KITE_GREEN", Stone = "#97867a", Size = 1.2 });
+        Draw(k, new Shelf { D = 330, B = -44, Turn = 22, Wide = 118, Top = 26, Arches = 5, Seed = 14, Until = "LONG_PIER", Stone = "#9b8a7d", Size = 1.25, Rows = 3, Dome = true });
+        Draw(k, new Shelf { D = 345, B = 46, Turn = -20, Wide = 124, Top = 38, Arches = 4, Seed = 15, Until = "CHIMNEY_ROW", Stone = "#9b8a7d", Size = 1.3, Rows = 3 });
+        Lift(k, 222, -9, 34); if (!Built.Contains("CHIMNEY_ROW")) Lift(k, 262, 41, 58); if (!Built.Contains("LONG_PIER")) Lift(k, 318, -29, 92); if (!Built.Contains("GLASSHOUSE_TERRACES")) Lift(k, 372, 25, 112);
         Viaduct(k, 285, 33, 68, 24, 34);
         DoubleDeck(k, 292, -62, 66, 150, 30, 21);
         // north, south and east: fewer and simpler, so that no direction ends in nothing
@@ -178,16 +182,16 @@ public static partial class OldUptown
     {
         k.Coarse = true;
         // the last shelves under the capital, already pale
-        Draw(k, new Shelf { D = 450, B = -30, Turn = 10, Wide = 150, Top = 62, Arches = 4, Seed = 41, Stone = "#ab9888", Size = 1.6, Dome = true });
-        Draw(k, new Shelf { D = 470, B = 34, Turn = -12, Wide = 160, Top = 74, Arches = 4, Seed = 42, Stone = "#ab9888", Size = 1.6 });
-        Draw(k, new Shelf { D = 500, B = 2, Wide = 150, Top = 70, Arches = 3, Seed = 43, Stone = "#ae9c8b", Size = 1.7 });
+        Draw(k, new Shelf { D = 450, B = -30, Turn = 10, Wide = 150, Top = 62, Arches = 4, Seed = 41, Until = "LONG_PIER", Stone = "#ab9888", Size = 1.6, Dome = true });
+        Draw(k, new Shelf { D = 470, B = 34, Turn = -12, Wide = 160, Top = 74, Arches = 4, Seed = 42, Until = "GLASSHOUSE_TERRACES", Stone = "#ab9888", Size = 1.6 });
+        Draw(k, new Shelf { D = 500, B = 2, Wide = 150, Top = 70, Arches = 3, Seed = 43, Until = "KITE_GREEN", Stone = "#ae9c8b", Size = 1.7 });
         Draw(k, new Shelf { D = 480, B = 78, Turn = -8, Wide = 170, Top = 52, Arches = 4, Seed = 44, Stone = "#a99788", Size = 1.7, Dome = true });
         Draw(k, new Shelf { D = 490, B = -76, Turn = 8, Wide = 170, Top = 44, Arches = 4, Seed = 45, Stone = "#a99788", Size = 1.7 });
         Draw(k, new Shelf { D = 520, B = 158, Turn = 6, Wide = 190, Top = 14, Arches = 4, Seed = 46, Stone = "#a99788", Size = 1.8, Dome = true });
         Draw(k, new Shelf { D = 510, B = -166, Turn = -6, Wide = 180, Top = 4, Arches = 4, Seed = 47, Stone = "#a99788", Size = 1.8 });
         DoubleDeck(k, 470, 58, 128, 190, -18, 48); DoubleDeck(k, 480, 112, 92, 170, 0, 49);
-        foreach (double[] t in new double[][] { V(430, -14, 150), V(440, 19, 164) }) Lift(k, t[0], t[1], t[2]);
-        Capital(k, 640, 150);
+        if (!Built.Contains("LONG_PIER")) Lift(k, 430, -14, 150); if (!Built.Contains("GLASSHOUSE_TERRACES")) Lift(k, 440, 19, 164);
+        if (!Built.Contains("WHITE_STAIRS")) Capital(k, 640, 150);
         Airship(k, 520, 15, 262, 1.3); Airship(k, 340, -50, 165, 0.8);
         MeshPacker.Haze(k.Meshes[CityKit.Paint], Haze, 40, -100, 0.94);
         // banks of mist in the valley, long and flat, between the shelves

@@ -187,14 +187,14 @@ public static partial class OldUptown
     static void Belvedere(CityKit k)
     {
         k.F = KitFrame.Facing(West + 0.6, 0, 0, 90, false); // u runs along -z
-        double[] piers = { -43.4, -31, -21, -11.1, -0.9, 7, 14.9, 23.1, 33, 43.4 }; // open at 3 and 6: the way up to the Roofline, by its shaft and by its tower
+        double[] piers = { -43.4, -31, -21, -11.1, -0.9, 7, 14.9, 23.1, 33, 43.4 }; // open at 3 and 6, the way up to the Roofline by its shaft and by its tower, and at 0, the stair to Millrace
         k.Seed(401);
         for (int i = 0; i < piers.Length; i++)
         {
             double u = piers[i];
             k.Box(CityKit.Stone, u - 0.9, 0, -0.6, u + 0.9, 3.1, 0.7, "d"); k.Box(CityKit.Stone, u - 1.1, 3.1, -0.8, u + 1.1, 3.5, 0.9); k.Box(CityKit.Stone, u - 1.05, 0, -0.75, u + 1.05, 0.6, 0.85, "d");
             k.Ring(CityKit.Brass, u, 1.75, 0.34, 0.5, 0.72, 0.86, 0, 360, 14, 1); k.Box(CityKit.Brass, u - 0.22, 2.1, 0.7, u + 0.22, 2.6, 0.9, "b");
-            if (i + 1 < piers.Length && i != 3 && i != 6) { k.Railing(u + 0.95, piers[i + 1] - 0.95, 0.3, 0, 2.9, 2.1); k.Box(CityKit.Stone, u + 0.9, 0, -0.35, piers[i + 1] - 0.9, 0.35, 0.35, "dlr"); }
+            if (i + 1 < piers.Length && i != 0 && i != 3 && i != 6) { k.Railing(u + 0.95, piers[i + 1] - 0.95, 0.3, 0, 2.9, 2.1); k.Box(CityKit.Stone, u + 0.9, 0, -0.35, piers[i + 1] - 0.9, 0.35, 0.35, "dlr"); }
         }
         // the pergola: x -87..-81.2, z -23..27
         World(k); k.Seed(403);
@@ -514,9 +514,9 @@ public static partial class OldUptown
         At(k, 40, 0, 24, 180, false); Rear(k, 14, 21.4, "PlasterOchre", 3, 8.6, 577, true); k.Mansard(0, 14, 21.4, 0.35, 4.2, 1.4, 14, 2); k.Chimney(3, 24.4, -5, 3);
         At(k, 26, 0, -44, -90, false); Rear(k, 20, 21.4, "BrickCream", 4, 8.6, 579, false); At(k, 26, 0, 24, -90, false); Rear(k, 20, 21.4, "PlasterOchre", 4, 8.6, 581, false);
         // the edge of the platform
-        k.F = KitFrame.Facing(53.5, 0, 24, 90, false); k.Railing(0, 48, 0, 0, 3.1, 2.4);
-        World(k); k.Seed(583); foreach (double[] at in new double[][] { V(28, 0, -20.5), V(41, 0, -20.5), V(51, 0, -14), V(51, 0, 14) }) Planter(k, at[0], at[2]);
-        LampPost(k, 34, 0, -15.5); Bench(k, 47.5, -21, 0); Bench(k, 47.6, 13.2, 180);
+        k.F = KitFrame.Facing(53.5, 0, 24, 90, false); k.Railing(0, 42, 0, 0, 3.1, 2.4); // the rest is the door of the Tramshed
+        World(k); k.Seed(583); foreach (double[] at in new double[][] { V(28, 0, -13.6), V(41, 0, -13.6), V(51, 0, -14), V(51, 0, 14) }) Planter(k, at[0], at[2]);
+        LampPost(k, 34, 0, -15.5); Bench(k, 46, -14, 0); Bench(k, 47.6, 13.2, 180);
         SquareTree(k, 20, -36, 0.95); SquareTree(k, 20, 36, 0.95);
         GateFront(k);
     }

@@ -189,6 +189,8 @@ function Add-Drawing([string]$name, $kit, [bool]$far) {
     $assets[$name] = [ordered]@{ groups = $groups; attachments = [ordered]@{} }
     [void]$report.Add("  ${name}: $($groups.Count) meshes, $triangles triangles")
 }
+$planFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/wards') -Filter '*.json' | Sort-Object Name)
+foreach ($file in $planFiles) { [void][OldUptown]::Built.Add([string]([IO.File]::ReadAllText($file.FullName, $utf8) | ConvertFrom-Json).id) } # their silhouettes leave the horizon
 foreach ($name in $catalog.kit.compositions) { Add-Drawing $name ([OldUptown]::Build($name)) ($name -like 'Skyline*') }
 
 # --- the wards: one plan each (src/gt002/art/wards), checked before anything is drawn from it
@@ -196,7 +198,7 @@ foreach ($name in $catalog.kit.compositions) { Add-Drawing $name ([OldUptown]::B
 $wardWorld = Join-Path $target 'wards'; $wardRules = Join-Path $target 'ward-rules'
 foreach ($folder in $wardWorld, $wardRules) { if (Test-Path -LiteralPath $folder) { Remove-Item -LiteralPath $folder -Recurse -Force }; New-Item -ItemType Directory -Force $folder | Out-Null }
 $atlas = New-Object Text.StringBuilder; $routes = New-Object Text.StringBuilder; $library = New-Object Collections.Generic.SortedSet[string]; $wards = [ordered]@{}
-foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/wards') -Filter '*.json' | Sort-Object Name)) {
+foreach ($file in $planFiles) {
     $plan = [WardPlan]::Load($file.FullName)
     $check = New-Object WardCheck $plan, $null
     $check.Closed(); $check.Residents(); $check.Reachable()
