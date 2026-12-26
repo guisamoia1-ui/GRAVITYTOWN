@@ -391,8 +391,8 @@ local function holder()
 end
 
 local function late()
-	local deadline = time() + 10
-	while GravityState.read() == nil and time() < deadline do
+	local deadline = os.clock() + 10 -- real seconds: this client's time() is about to jump
+	while GravityState.read() == nil and os.clock() < deadline do
 		task.wait()
 	end
 	-- The time this player is shown. The engine's own time() is still near zero here and jumps to the server's a moment
@@ -400,7 +400,7 @@ local function late()
 	local clock = GravityState.resolve(DisplayClock.now())
 	local sent = time()
 	local truth = ask:InvokeServer("truth")
-	while truth == nil and time() < deadline do
+	while truth == nil and os.clock() < deadline do
 		task.wait(0.1)
 		sent = time()
 		truth = ask:InvokeServer("truth")

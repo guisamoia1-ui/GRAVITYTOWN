@@ -131,9 +131,11 @@ local function waitUntil(moment: number)
 	end
 end
 
+-- The time() of a client that has just joined jumps to the server's when it synchronizes. A wait on it alone would be over at
+-- once, so it is over only when both clocks say so.
 local function drive(seconds: number, step: () -> boolean?): boolean
-	local deadline = time() + seconds
-	while time() < deadline do
+	local deadline, realDeadline = time() + seconds, os.clock() + seconds
+	while time() < deadline or os.clock() < realDeadline do
 		if step() then
 			stop()
 			return true

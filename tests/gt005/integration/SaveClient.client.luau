@@ -103,13 +103,13 @@ local function steer(target: Vector3, near: number): boolean
 	return false
 end
 
--- Real seconds: the time() of a client that has just joined jumps to the server's when it synchronizes, and a deadline on it
--- would pass at once. `lastDrive` keeps both clocks for the report.
+-- The time() of a client that has just joined jumps to the server's when it synchronizes. A wait on it alone would be over at
+-- once, so it is over only when both clocks say so. `lastDrive` keeps them for the report.
 local lastDrive = ""
 local function drive(seconds: number, step: () -> boolean?): boolean
 	local from, gameFrom = os.clock(), time()
 	local done = false
-	while not done and os.clock() - from < seconds do
+	while not done and (os.clock() - from < seconds or time() - gameFrom < seconds) do
 		done = step() == true
 		if not done then
 			task.wait()
