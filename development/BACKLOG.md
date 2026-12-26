@@ -6,7 +6,7 @@
 | GT-002 | P0 | IN_REVIEW (GT-002.B entregue em 2026-12-26; falta a revisão dos criadores) | Delivery Loop: local + UP + retorno DOWN, carga/tether, payout idempotente, primeiro upgrade | GT-001 gate |
 | GT-003 | P0 | PROPOSED (adiado) | Dual Factions: seleção e Downtown, cidade inferior com identidade própria | GT-U06 (U-GATE) |
 | GT-004 | P0 | IN_REVIEW (candidato entregue em 2026-12-26, [QA](qa/GT-004U-QA.md); falta a revisão dos criadores e o celular físico) | GT-004-U: vertical slice UPtown: onboarding, multiplayer, sistemas integrados, mobile/perf, QA | GT-002 gate + GT-U01 |
-| GT-005 | P0 | PROPOSED | Persistência versionada/segura, migrações e transações de progressão | Loop validado |
+| GT-005 | P0 | IN_REVIEW (candidato) | Persistência versionada/segura, migrações e transações de progressão. Implementado e testado no Studio; Data Store real NOT RUN. [QA](qa/GT-005-QA.md) | Loop validado |
 | GT-006 | P1 | PROPOSED | Passes de produção visual por distrito (UPtown primeiro) + áudio/VFX original | GT004 para expansão; base em GT002.B/GT-U01 |
 | GT-007 | P1 | PROPOSED | Contratos expressos, frágeis/pesados, diversidade e balanceamento | GT-004/005 |
 | GT-008 | P1 | PROPOSED | Mapa Upper primeiro, streaming e retorno; Rust só após U-GATE | GT-004/005/006 |
@@ -35,12 +35,12 @@ Situação em 2026-12-25: 001.A–E reportadas pelo executor no [QA](qa/GT-001-Q
 Pendências abertas pelo GT-001:
 | ID | Severidade | Pendência |
 |---|---|---|
-| GT-001-B1 | P2 | Um toque curto pode se perder quando o servidor ou o cliente trava naquele instante (repro no relatório de QA). |
+| GT-001-B1 | P3 | **Reduzido** no GT-005: o cliente segura cada toque até o servidor confirmar que o viu (`PressLatch`). Em condição normal nenhum toque se perdeu. Com o servidor travando 80 a 140 ms sem parar, ainda se perdem poucos. [Medidas](qa/GT-005-QA.md#5-toque-curto-que-se-perdia-gt-001-b1). |
 | GT-001-B2 | P2 | **Corrigido** no commit `7168662`. Regressão 46/46 em cinco rodadas; entrada tardia em 3,3 s. |
 | GT-001-T1 | P1 | Celular físico: conforto, alcance do polegar e FPS. **NOT RUN**, adiado pelos criadores para o primeiro playtest privado completo (D-035). [Roteiro](qa/GT-002-PREFLIGHT-QA.md) pronto. |
 | GT-001-T2 | P2 | Teste com gamepad físico. |
 | GT-001-V1 | P2 | Verificar legibilidade da câmera perto da rede/tela no topo (00:57–01:19); hipótese, não clipping confirmado. |
-| GT-001-Q1 | P3 | Duas verificações da suíte `GT001` oscilam entre rodadas: `G02` LATE lê o relógio do cliente antes da sincronização, `G04` mede às vezes um salto de 4,38 (limite 4). Fazer a primeira esperar e provar a causa da segunda. [Detalhe](qa/GT-004U-QA.md#1-testes-automáticos-na-build-entregue). |
+| GT-001-Q1 | P3 | **Corrigido** no GT-005: `G02` espera o relógio do Roblox sincronizar e `G04` mede por passo de simulação. A física não mudou. [Prova](qa/GT-005-QA.md#4-gt001-q1-as-duas-verificações-que-oscilavam). |
 | GT-002-UX1 | P2 | Espera de até 45 s em Roof 7 para quem sobe logo na virada. Validar com jogadores antes de mudar o 60/60. |
 | GT-002-T1 | P1 | Experiência publicada em modo privado, com internet real: NOT RUN. O place privado está no ar desde 26/12; falta entrar por ele. |
 | GT-002-V1 | P3 | O relógio do HUD cobre parte do letreiro LAUNCH; o marcador de destino às vezes passa sobre a placa física. |
@@ -54,8 +54,16 @@ Pendências abertas pelo GT-001:
 | GT-U01-S1 | P3 | A cidade não tem som. [Lista pronta](GT-004U-RUNBOOK.md#som); produzir e enviar exige autorização. |
 | GT-004U-P1 | P1 | Em uma experiência publicada, o Roblox bloqueia malhas geradas até o dono ativar "Enable Mesh / Image APIs". Sem isso aparece a versão simples, o que foi **confirmado** no place privado em 26/12. Decisão dos criadores; a alternativa definitiva é enviar os modelos como assets. |
 | GT-004U-T1 | P1 | Jogador novo de verdade, sem instrução: NOT RUN. O turno só foi percorrido por script. |
-| GT-004U-V1 | P3 | No celular deitado, o quadro de contratos aberto cobre metade do botão `HOLD ON`. Todo balcão é zona segura. |
-| GT-004U-V2 | P3 | No celular deitado, a etiqueta do destino pode passar por cima de `BACK TO SAFETY`. |
+| GT-004U-V1 | P3 | **Corrigido** no GT-005: o quadro de contratos mede os botões reais da tela e não cobre `HOLD ON`. |
+| GT-004U-V2 | P3 | **Corrigido** no GT-005: a etiqueta do destino desvia dos botões. |
+| GT-004U-V3 | P3 | **Corrigido** no GT-005: a cena de chegada podia tomar a câmera de quem já tinha andado e parado perto do ponto de chegada, e o primeiro toque só servia para fechá-la. |
+| GT-004U-Q1 | P3 | **Em observação:** uma rodada da suíte `GT004U` (31/37) em que o jogador que pula o turno não obteve o primeiro contrato. Causa não provada; 4 rodadas seguidas limpas depois. O relatório da suíte agora diz o passo. |
+| GT-005-T1 | P1 | Data Store real: NOT RUN. Precisa da build D publicada no place privado, com autorização. [Roteiro](GT-005-RUNBOOK.md#antes-do-primeiro-teste-com-dados-reais). |
+| GT-005-T2 | P1 | A mesma conta em dois aparelhos ao mesmo tempo: só simulado. |
+| GT-005-Q1 | P3 | Com rede ruim simulada, as suítes `GT001` (`G13`) e `GT005` esperam menos do que os 59 s que o servidor leva para notar uma conexão caída. Ajustar os prazos das suítes. [Medida](qa/GT-005-QA.md#3-persistência). |
+| GT-005-L1 | P3 | No registro do servidor, o aviso de perfil ilegível pode repetir o texto de um erro anterior. Não muda o que o jogador vê. |
+| GT-005-D1 | P2 | Decisão dos criadores: o progresso do teste é descartado no lançamento (previsto) ou migra? |
+| GT-U02A-R1 | P2 | O dirigível do horizonte passa a menos de 30 studs dos telhados de Roofline. Mudar a rota no GT-U02.A. |
 
 ## Subtarefas GT-002
 - [x] 002.A Preflight G, gate e integração autorizada da baseline GT-001; branch dedicada.
@@ -100,4 +108,4 @@ O criador encaminhou [o prompt do GT-004-U](../prompts/GT-004U-FIRST-SHIFT-MOBIL
 
 
 ## Continuação após build C — D-056 (26/12/2026)
-GT-005 PROPOSED/READY para execução local quando criador enviar prompt: [playtest C, persistência e preflight](../prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md). P1 mobile/rede/publicação real e novo jogador ainda NOT RUN no QA C; GT001-Q1 G02/G04 instáveis, GT004U-V1/V2 conflitos HUD a corrigir e retestar. Tela posterior do criador mostra executor preparando publicação privada C, não comprova conclusão; reconciliar auditoria e manter atividade isolada. GT-U02.A PROPOSED, dependente de gate C/GT005: [travessia real + primeiro ward Roofline](../prompts/GT-U02A-ROOFLINE-TRAVERSAL.md), depois Upper completo. Mapear silhueta/IDs e escoamento por setores no preflight; não expandir skyline falso como produto final. [Diretriz permanente](../world/UPTOWN_PLAYABLE_WORLD.md). Nenhum gate aprovado automaticamente.
+GT-005 IN_REVIEW desde 26/12: [prompt](../prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md), [QA](qa/GT-005-QA.md). P1 celular físico, rede real, Data Store real e novo jogador continuam NOT RUN. GT001-Q1 e GT004U-V1/V2 foram corrigidos e retestados na build D. A publicação privada da build C está confirmada na [auditoria](qa/GT-ROBLOX-PUBLISH-AUDIT.md). GT-U02.A PROPOSED, com [plano](GT-U02A-CROSSING-PLAN.md) e blockout medido, dependente do gate C/GT005 e da revisão dos criadores: [travessia real + primeiro ward Roofline](../prompts/GT-U02A-ROOFLINE-TRAVERSAL.md), depois Upper completo. Mapear silhueta/IDs e escoamento por setores no preflight; não expandir skyline falso como produto final. [Diretriz permanente](../world/UPTOWN_PLAYABLE_WORLD.md). Nenhum gate aprovado automaticamente.

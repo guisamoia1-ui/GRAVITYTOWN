@@ -41,5 +41,13 @@ Ao fim da sessão noturna, o executor perguntou se podia publicar o GT-U01 em mo
 
 Os IDs e o link não ficam neste repositório, que é público. Foram entregues aos criadores. Mudar a visibilidade, convidar alguém ou publicar outra build exige autorização nova.
 
+### Conferência de 26/12, na abertura do GT-005
+- **No ar:** a versão 2 do place, gravada às 12h47 BRT, que é a build C. Ninguém publicou por cima.
+- **Privada:** sim. Sem sessão da conta dona, o Roblox responde que não é jogável.
+- **Aparelhos habilitados:** computador, telefone e tablet.
+- **A cidade completa não aparece.** Aberta no Studio do executor e colocada em Play, a versão publicada mostra a cidade simples, porque a opção de malhas continua desligada. Contratos, relógio e rotas funcionam nela.
+- **Celular físico:** NOT RUN. Nenhum acesso foi relatado.
+- A build D (GT-005) **não** foi publicada. A autorização cobre só a C.
+
 ## Condições para publicar
 É preciso uma autorização nova e específica. Antes de executar, o executor apresenta: conta ou grupo dono, place de teste isolado, visibilidade privada e a build exata com o SHA-256.

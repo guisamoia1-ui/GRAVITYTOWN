@@ -1,17 +1,19 @@
 # Estado do projeto
 
-**Baseline:** 2026-12-26 — v0.5.0-first-shift (branch `feature/gt004u-first-shift`)
-**Situação:** três etapas prontas para a revisão dos criadores, nenhuma aprovada ainda.
+**Baseline:** 2026-12-26 — v0.6.0-courier-file (branch `feature/gt005-persistence`)
+**Situação:** quatro etapas prontas para a revisão dos criadores, nenhuma aprovada ainda.
+- **GT-005, candidato:** progresso salvo, primeira licença, testes estáveis e o plano medido do próximo bairro. [QA](development/qa/GT-005-QA.md) · [como testar](development/GT-005-RUNBOOK.md) · [mapa dos distritos](world/UPTOWN_TOPOLOGY.md) · [primeira travessia](development/GT-U02A-CROSSING-PLAN.md)
 - **GT-004-U, candidato:** o primeiro turno guiado em Old UPtown, a cidade revista e os níveis gráficos para celular. [QA](development/qa/GT-004U-QA.md) · [como jogar](development/GT-004U-RUNBOOK.md)
 - **GT-U01, candidato:** o quarteirão fundador, com praça do relógio, mercado, galeria, mirante e cinco contratos. [QA](development/qa/GT-U01-QA.md) · [como jogar](development/GT-U01-RUNBOOK.md)
 - **GT-002.B:** o loop de entregas e a primeira rua. [QA](development/qa/GT-002B-QA.md) · [como jogar](development/GT-002-RUNBOOK.md)
 
-**Build atual (C):** `build/GravityTown-GT004U-preview.rbxlx`, SHA-256 `04995e45…`, código do commit `054eac8`.
+**Build atual (D):** `build/GravityTown-GT005-preview.rbxlx`, SHA-256 `6c6a7dba…`, código do commit `aa7bd86`. Não publicada.
+**Build publicada em privado (C):** `build/GravityTown-GT004U-preview.rbxlx`, SHA-256 `04995e45…`, código do commit `054eac8`. Preservada sem alteração.
 **Checkpoint B:** `build/GravityTown-GTU01-preview.rbxlx` (GT-U01), SHA-256 `621f3602…`. Preservada sem alteração.
 **Checkpoint A:** `build/GravityTown-GT002.rbxlx`, SHA-256 `9cd8954a…`, tag `gt-002b-checkpoint-a`. Preservada sem alteração.
 **Build histórica:** `build/GravityLab.rbxlx` (GT-001), SHA-256 `742e16f2…`, preservada sem alteração.
 **Publicação no Roblox:** a build C está em uma experiência **nova e privada**, só para o teste no celular, com autorização dos criadores em 26/12 ([registro](development/qa/GT-ROBLOX-PUBLISH-AUDIT.md#publicação-privada-autorizada)). Nada é público. Outras contas e aparelhos: UNKNOWN.
-**Não testado:** celular físico, gamepad, a experiência publicada fora do Studio e jogador novo sem instrução. Nada disso está aprovado.
+**Não testado:** Data Store real, celular físico, gamepad, a experiência publicada fora do Studio e jogador novo sem instrução. Nada disso está aprovado.
 **Fonte de verdade para execução GT-002:** `feature/gt-002-execution-ready`, consolidada com PRs #2, #3 e #5. Main permanece sem alterações; revisão e integração definitivas exigem autorização.
 
 | Entregável | Estado | Evidência |
@@ -26,6 +28,8 @@
 | UPtown grande (GT-U02–U06) | PROPOSED | [masterplan](world/UPTOWN_MASTERPLAN.md), [roadmap](PROJECT_ROADMAP.md) |
 | GT-003: facções e Downtown | PROPOSED — adiado até U-GATE | prompts/GT-003-DUAL-FACTIONS.md |
 | GT-004-U: primeiro turno e preparo para celular | IN_REVIEW, candidato — implementado e testado no Studio; faltam a revisão dos criadores e o celular físico | [PR 8](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/8), [QA](development/qa/GT-004U-QA.md), [runbook](development/GT-004U-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-004U-FIRST-SHIFT-MOBILE.md) |
+| GT-005: progresso salvo e preflight de mundo | IN_REVIEW, candidato — implementado e testado no Studio, com armazenamento em memória; faltam o Data Store real e a revisão dos criadores | [QA](development/qa/GT-005-QA.md), [runbook](development/GT-005-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md) |
+| GT-U02.A: travessia e Roofline | PROPOSED — planejado e medido em blockout separado; a implementação espera os gates | [plano](development/GT-U02A-CROSSING-PLAN.md), [topologia](world/UPTOWN_TOPOLOGY.md) |
 | Monetização comercial | PROPOSED | Fora do protótipo |
 | Qualidade visual final | PROPOSED | prompts/GT-006-VISUAL-PASS.md, após prova do core loop |
 
@@ -33,16 +37,20 @@
 Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e torná-la jogável primeiro; então descer para Downtown. Sem mudança de escopo do GT002.B: três contratos, primeira melhoria e hero strip; consulte [novo prompt](prompts/GT-002B-UPTOWN-FIRST.md) e [visão de metrópole](world/UPTOWN_MASTERPLAN.md). GT003 fica após U-GATE. O adiamento do celular físico foi autorizado depois (D-035). Publicação, upload e merge continuam exigindo decisão específica.
 
 ## Próxima tarefa
-**Dos criadores:** ver o vídeo, jogar a build C pelo [playtest de 8 minutos](development/GT-004U-RUNBOOK.md#playtest-de-8-minutos) e aprovar ou pedir mudanças. Nenhum bairro ou sistema novo começa antes disso.
-**Depois:** [próximo passo recomendado](development/qa/GT-004U-QA.md#9-próximo-passo), ainda não iniciado.
+**Dos criadores:**
+1. Ligar "Enable Mesh / Image APIs" no place privado e entrar pelo celular na build C ([roteiro](development/GT-004U-RUNBOOK.md#teste-no-celular)).
+2. Dizer se a build D pode ser publicada no mesmo place privado: é o único jeito de testar o salvamento real.
+3. Responder às quatro perguntas da [topologia](world/UPTOWN_TOPOLOGY.md#8-o-que-os-criadores-precisam-decidir).
+
+**Depois:** GT-U02.A, Roofline. Nada dele começa antes disso.
 
 ## Bloqueios e questões abertas
 - **Decisões para a revisão:** ativar "Enable Mesh / Image APIs" no place privado, que já existe? Só o dono pode, e sem isso a cidade publicada aparece na versão simples (GT-004U-P1).
 - P1 GT-001-T1: celular físico **NOT RUN**, adiado para o primeiro playtest privado completo (D-035). O GT-004-U cortou de 36% a 41% dos desenhos nas vistas mais pesadas, mas só um aparelho real confirma os 30 FPS.
 - P1 GT-002-T1: experiência publicada e internet real NOT RUN. O place privado está no ar desde 26/12; falta alguém entrar por ele.
-- P2 GT-001-T2: gamepad físico NOT RUN. P2 GT-001-B1: toque curto pode se perder em travamentos.
+- P2 GT-001-T2: gamepad físico NOT RUN. P3 GT-001-B1: reduzido no GT-005; um toque curto só se perde se o servidor travar muito e sem parar.
 - P2 GT-002-UX1: espera de até 45 s em Roof 7 para quem sobe logo na virada.
-- Credits, Reputação e Mk II acabam quando o jogador sai: salvar é do GT-005.
+- P1 GT-005-T1: o salvamento só foi testado com a memória do Studio. O Data Store real depende de publicar a build D em privado.
 - Ritmo 60/60 e diversão/ganhos/min ainda hipóteses. Evitar espera passiva: rota local acessível em ambas fases, planejamento e objetivos de retorno. Medir no GT-002.
 - Fluxo confirmado no PR #2: código versionado em src/, place gerado com tools/build-place.ps1; Rojo não validado. Não alterar apenas o gerado.
 - Nomes provisórios, repositório público, proteger dados e segredos. Não publicar experiência ou monetização sem autorização.
