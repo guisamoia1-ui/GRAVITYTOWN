@@ -69,4 +69,16 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **Comparison with GT-004-U v01:** same route in the first visit. New are the licence, the order of the messages and everything after 2:10.
 - **Originals:** both full-quality recordings (534 MB) and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-26 — GT-U02.A v01 roofline-crossing
+- **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, quality on Auto. One continuous take of 2 min 17 s, 1372×772, 60 fps, no audio, no cuts, nothing sped up. Only the idle start and end were trimmed.
+- **Controls:** a script walked the streets the city's own guide shows, through the same actions as a player, and turned the camera. It cannot touch contracts or physics, and it exists only in the recording copy of the place. This is not a manual playtest. The player list was hidden, so the account name is not public.
+- **Prepared for the take:** the recording copy gave the courier the `CERTIFIED` licence and skipped the first shift, both of which the GT-005 video earns on the screen. Everything paid here was earned in the take.
+- **Timeline:** 0:02 the Dispatch board, scrolled to the licensed work · 0:04 takes Rope for the Loft · 0:14 the Windlass Tower and its covered stair · 0:33 the dock and Chandlers' Bridge · 0:46 delivered at the Net Loft, +180 · 0:55 gravity turns UP on the way back · 1:07 takes Number Three at Halyard's · 1:19 delivered in Cooper's Cut, +130 · 1:32 takes Empty Spools at Rooflight Station · 1:55 gravity turns DOWN · 1:58 steps off the dock into The Drop · 2:00 in the garden · 2:07 delivered at Dispatch, +180, 490 Credits and 5 Rep.
+- **Not shown:** the way up by gravity, a second client, touch, gamepad, a physical phone, a published experience.
+- **Seen in the footage:** in the narrow stair and in one doorway the camera is pushed against the avatar's hat for a moment, because the script turns towards a wall.
+- **Build:** the code of commit `d635b66`, the one of the delivered build E.
+- **Comparison:** the same start as GT-004-U and GT-005. The view from Roof 7 and from the air, before and after: [Roof 7](qa/gtu02a/roof7-before-after.jpg), [aerial](qa/gtu02a/aerial-before-after.jpg).
+- **File:** `2026-12-26_GT-U02A_d635b66_v01_roofline-crossing.mp4`, SHA-256 `436e99916c2b621908aa2a72fbcdb1d6698e286a1b918973c10f5a3604f35680`.
+- **Original:** the full-quality recording (567 MB) and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.
