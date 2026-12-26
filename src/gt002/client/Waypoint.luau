@@ -1,6 +1,7 @@
 --!strict
 -- Waypoint: a marker on the screen over the terminal to go to. It stays at the edge of the screen, with an arrow, while
--- the terminal is out of view, and says the height difference, because the way there may be up or down.
+-- the terminal is out of view, and says the height difference, because the way there may be up or down. It never covers a
+-- button of the thumb.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -19,7 +20,9 @@ local TALL_MARGIN = { side = 66, top = 200, bottom = 190 } -- portrait phone
 
 local Waypoint = {}
 
-function Waypoint.create(gui: ScreenGui): (view: Courier.View?) -> ()
+local HALF = Vector2.new(74, 40) -- of the marker with its arrow
+
+function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect }) -> ()
 	local marker = UiKit.plate(gui, "Waypoint")
 	marker.AnchorPoint = Vector2.new(0.5, 0.5)
 	marker.Size = UDim2.fromOffset(112, 40)
@@ -37,7 +40,7 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?) -> ()
 	arrow.TextWrapped = false
 	arrow.Text = "▼"
 
-	return function(view)
+	return function(view, buttons)
 		local place = if view then view.point else nil
 		local camera = workspace.CurrentCamera
 		if view == nil or place == nil or camera == nil then
@@ -78,6 +81,7 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?) -> ()
 			)
 			at = middle + direction * scale
 		end
+		at = ScreenFit.clearOf(at, HALF, buttons)
 		marker.Position = UDim2.fromOffset(math.round(at.X), math.round(at.Y))
 		local reach = Vector2.new(68, 32)
 		arrow.Position = UDim2.new(0.5, direction.X * reach.X, 0.5, direction.Y * reach.Y)

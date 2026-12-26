@@ -184,6 +184,9 @@ local function rider()
 	end)
 	check("G04", "UP carries a loose avatar to the upper dock", docked, string.format("after %.1f s at y=%.1f", time() - starts, root().Position.Y))
 	check("G04", "rise is capped on the client too", maxRise <= MOTION.RiseSpeedCap + 1, string.format("max rise %.1f", maxRise))
+	if folder:GetAttribute("Quick") then
+		return
+	end
 
 	-- DOWN: back through the opening to the ground
 	starts, ends = phaseWindow(3)
@@ -256,6 +259,9 @@ local function holder()
 	goTo(Vector3.new(-28, 0, 3), ends - 2)
 	press()
 	check("G03", "holds on before the flip", stateOf() == "ANCHORED", tostring(root():GetAttribute("GT_AnchorId")))
+	if folder:GetAttribute("Quick") then
+		return
+	end
 	task.wait(0.7) -- the avatar has settled on its hold point, with its feet close to the floor
 	local rest, hop = root():GetAttribute("GT_HoldPoint") :: Vector3, 0
 	jumpBinding:Fire(true)
@@ -385,14 +391,16 @@ local function holder()
 end
 
 local function late()
-	local deadline = time() + 10
-	while GravityState.read() == nil and time() < deadline do
+	local deadline = os.clock() + 10 -- real seconds: this client's time() is about to jump
+	while GravityState.read() == nil and os.clock() < deadline do
 		task.wait()
 	end
-	local clock = GravityState.resolve(time())
+	-- The time this player is shown. The engine's own time() is still near zero here and jumps to the server's a moment
+	-- later: read raw, it names a phase of the past (GT-001-Q1).
+	local clock = GravityState.resolve(DisplayClock.now())
 	local sent = time()
 	local truth = ask:InvokeServer("truth")
-	while truth == nil and time() < deadline do
+	while truth == nil and os.clock() < deadline do
 		task.wait(0.1)
 		sent = time()
 		truth = ask:InvokeServer("truth")

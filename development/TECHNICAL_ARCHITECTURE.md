@@ -48,6 +48,7 @@ Correspondência entre esta proposta e o código. A árvore completa está no [r
 | CharacterTraversalService, AnchorService | `src/shared/Simulation/`, `src/shared/AnchorRules.luau` | Mesmo código no servidor e no cliente. O resultado do servidor vale |
 | GravityController, InputController | `src/client/HudController.luau`, `src/shared/Simulation/PlayerInput.luau` | A interface só lê estado |
 | Sincronização de entrada | `src/client/SyncGate.luau` | Abre os controles quando o relógio alinha |
+| Toque curto (GT-005) | `src/client/PressLatch.luau` | Mantém o sinal `…Latch` do botão até o servidor confirmar que viu o toque, no máximo 0,6 s. A simulação soma os dois sinais; o cliente continua mandando só estado de botão |
 | World por tags e IDs | `src/shared/WorldRegistry.luau` | Tags e atributo `Id`, nunca nomes decorativos |
 
 ### Camada de arte do GT-002
@@ -66,8 +67,8 @@ Correspondência entre esta proposta e o código. A árvore completa está no [r
 |---|---|---|
 | ContractCatalog, ItemCatalog | `src/gt002/shared/DeliveryConfig.luau` | Única fonte de contratos, balcões, preços e limites |
 | ContractService | `src/gt002/server/CourierService.luau`, `shared/ContractRules.luau` | Um contrato por jogador. Regras puras, testadas à parte |
-| EconomyService | `src/gt002/server/Ledger.luau` | Só sessão. Cada contrato paga uma vez |
-| ProfileService | Não existe | Fica para o GT-005: nada é salvo |
+| EconomyService | `src/gt002/server/Ledger.luau` | Salvo desde o GT-005. Cada contrato paga uma vez |
+| ProfileService | `src/gt002/server/Profile/` | Desde o GT-005; ver abaixo |
 | ContractController | `src/gt002/client/Courier.luau`, `CourierHud.luau`, `ContractBoard.luau`, `Waypoint.luau` | Mostra o que o servidor publicou |
 
 **Pedido do cliente:** uma ação (`ACCEPT`, `PICK_UP`, `DELIVER`, `CANCEL`, `BUY`) e um ID. O servidor lê sozinho posição, posse, saldo e pagamento, e responde a no máximo 10 pedidos seguidos e 5 por segundo.
@@ -77,3 +78,19 @@ Correspondência entre esta proposta e o código. A árvore completa está no [r
 **Novo distrito:** um JSON em `districts/`, com seus balcões, e as entradas em `DeliveryConfig`. Nenhum serviço conhece bairro pelo nome.
 
 Contrato de rede: a linha *anchor/release* da tabela acima previa um `targetId` enviado pelo cliente. Na implementação o cliente envia só o estado do botão, e o servidor escolhe a âncora válida mais próxima.
+
+### Progresso salvo do GT-005
+| Parte | Código | O que decide |
+|---|---|---|
+| Forma e versão do perfil | `src/gt002/server/Profile/ProfileSchema.luau` | O que é válido, limites, migração. Ler nunca conserta: perfil quebrado ou de versão futura é recusado como está |
+| Abrir, gravar, fechar | `Profile/ProfileStore.luau` | Trava por servidor dentro do mesmo `UpdateAsync` que lê e grava; tentativas com espera crescente |
+| Gavetas | `Profile/DataStoreBackend.luau`, `Profile/MemoryBackend.luau` | Data Store em servidor publicado; memória no Studio, e o jogo diz isso |
+| Quando gravar | `Profile/ProfileService.luau` | Na hora da mudança, com pelo menos 6 s entre duas gravações; a cada 60 s; ao sair; ao fechar o servidor |
+| Dinheiro, licenças | `src/gt002/server/Ledger.luau`, `shared/Licenses.luau` | Regras puras. A licença sai da contagem de entregas do servidor |
+| Bairros | `src/gt002/shared/CityMap.luau` | 16 IDs estáveis, com estado e licença. Nenhum serviço cria geometria a partir dele |
+
+**Uma chave por conta**, `User_<id>`, com `schema`, `revision`, `savedAt`, `session` (a trava) e `data`. O perfil tem Credits, Reputação por facção, Mk II, licenças, contagem de entregas, os últimos recibos e o ponto do primeiro turno. Não tem posição, fase, caixa em mãos, nome nem conversa.
+
+**Falhas:** sem leitura não há gravação. Quem entra sem perfil joga como convidado e nada dele toca a chave. Se outro servidor assumiu a trava, este para de pagar e avisa. Um resultado incerto é resolvido lendo de novo a marca da própria gravação.
+
+**Limite conhecido:** pagamento e gravação não são uma operação só. Se o servidor cair nos segundos entre um pagamento e a gravação, esse pagamento se perde. Nunca paga duas vezes.

@@ -32,6 +32,9 @@ export type View = {
 	guidance: FirstShift.Guidance?, -- set while the first shift leads
 }
 
+-- How safe the progress is, from the server. `saved` is only true when the store confirmed the last change.
+export type Save = { status: "LOADING" | "WAITING" | "READY" | "RETRYING" | "GUEST" | "LOST", saved: boolean, durable: boolean }
+
 -- Something that may lead the courier instead of the ordinary objective. All displays then follow it together.
 export type Guide = {
 	guide: (Objective.Snapshot, FirstShift.Situation) -> FirstShift.Guidance?,
@@ -45,11 +48,16 @@ local Courier = {}
 local net = GravityTown:WaitForChild("Net")
 local requestEvent = net:WaitForChild("Request") :: RemoteEvent
 local snapshot: Objective.Snapshot? = nil
+local save: Save = { status = "LOADING", saved = false, durable = false }
 local noticeHandlers: { (kind: string, data: any) -> () } = {}
 local guide: Guide? = nil
 
 function Courier.getSnapshot(): Objective.Snapshot?
 	return snapshot
+end
+
+function Courier.getSave(): Save
+	return save
 end
 
 function Courier.request(action: string, id: string)
@@ -135,8 +143,9 @@ function Courier.view(): View?
 end
 
 function Courier.start()
-	(net:WaitForChild("State") :: RemoteEvent).OnClientEvent:Connect(function(state)
-		snapshot = state
+	(net:WaitForChild("State") :: RemoteEvent).OnClientEvent:Connect(function(state, saveState)
+		snapshot = state or snapshot -- nil while the profile is on its way
+		save = saveState or save
 	end);
 	(net:WaitForChild("Notice") :: RemoteEvent).OnClientEvent:Connect(function(kind, data)
 		for _, handler in noticeHandlers do

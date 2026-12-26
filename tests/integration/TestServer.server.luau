@@ -3,6 +3,7 @@
 --   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "GT001" })
 -- Two clients play different roles at the same time over five short cycles; a third joins in the middle of UP.
 -- Returns { checks = { { id, name, pass, detail } }, ... } through EndTest.
+-- With quick = true it plays one cycle and the late join only: the two checks that need many rounds (GT-001-Q1).
 
 local RunService = game:GetService("RunService")
 if not RunService:IsStudio() then
@@ -31,7 +32,8 @@ local snapshot = GravityLab.ClockSnapshot
 local dev = ServerStorage.GravityLabDev
 local arena = workspace.GravityLab
 
-local DOWN_SECONDS, UP_SECONDS, PHASES = 6, 6, 10
+local QUICK = args.quick == true
+local DOWN_SECONDS, UP_SECONDS, PHASES = 6, 6, if QUICK then 2 else 10
 local VALID_STATES = { GROUNDED = true, FREE = true, ANCHORED = true, RECOVERING = true }
 
 Players.RespawnTime = 1.5
@@ -60,6 +62,7 @@ report.Parent = folder
 local ask = Instance.new("RemoteFunction")
 ask.Name = "Ask"
 ask.Parent = folder
+folder:SetAttribute("Quick", QUICK)
 folder.Parent = ReplicatedStorage
 
 local clientFlips: { [string]: { any } } = {}
@@ -133,9 +136,12 @@ local lastState: { [Player]: string } = {}
 
 -- Air steering, measured where it is decided, while the RIDER flies free between the ground and the upper
 -- platform: the largest horizontal speed change in one step, and the acceleration kept up over 0.3 s.
+-- A busy server runs two simulation steps between two samples. Simulated time tells: the second step may add what the
+-- configured acceleration gives in that time and no more, so the limit of a single step stays what it was (GT-001-Q1).
 local STEER_WINDOW = 18
 local STEER_STEP_LIMIT = 4 -- studs/s; an avatar without the limit goes from 0 to 20 within a few steps
-local steering = { max = 0, step = 0, samples = {} :: { { velocity: Vector3, at: number } } }
+local SIMULATION_STEP = 1 / 60
+local steering = { max = 0, step = 0, raw = 0, rawSeconds = 0, samples = {} :: { { velocity: Vector3, at: number } } }
 
 local function sampleSteering(root: BasePart, state: string)
 	local y = root.Position.Y
@@ -146,7 +152,12 @@ local function sampleSteering(root: BasePart, state: string)
 	table.insert(steering.samples, { velocity = root.AssemblyLinearVelocity * Vector3.new(1, 0, 1), at = time() })
 	if #steering.samples > 1 then
 		local before = steering.samples[#steering.samples - 1]
-		steering.step = math.max(steering.step, (steering.samples[#steering.samples].velocity - before.velocity).Magnitude)
+		local latest = steering.samples[#steering.samples]
+		local change, seconds = (latest.velocity - before.velocity).Magnitude, latest.at - before.at
+		steering.step = math.max(steering.step, change - GravityConfig.Motion.AirAcceleration * math.max(0, seconds - SIMULATION_STEP))
+		if change > steering.raw then
+			steering.raw, steering.rawSeconds = change, seconds
+		end
 	end
 	if #steering.samples > STEER_WINDOW + 1 then
 		table.remove(steering.samples, 1)
@@ -289,7 +300,7 @@ local function run()
 	check("G04", "rise and fall speeds stay within the caps", extremes.rise <= 52 and extremes.fall >= -motion.FallSpeedCap - 5,
 		string.format("max up %.1f (a normal jump starts at 50), max down %.1f (%s), %d samples", extremes.rise, extremes.fall, extremes.fallAt, extremes.samples))
 	check("G04", "air steering is gradual", steering.max > motion.AirAcceleration * 0.5 and steering.max <= motion.AirAcceleration * 1.2 and steering.step <= STEER_STEP_LIMIT,
-		string.format("%.1f studs/s2 over 0.3 s (configured %.0f), largest single step %.2f studs/s", steering.max, motion.AirAcceleration, steering.step))
+		string.format("%.1f studs/s2 over 0.3 s (configured %.0f), largest single step %.2f studs/s; largest between two samples %.2f in %.1f steps", steering.max, motion.AirAcceleration, steering.step, steering.raw, steering.rawSeconds / SIMULATION_STEP))
 	check("G06", "no impossible state on the server", extremes.badStates == 0, `{extremes.badStates} bad samples`)
 	check("G08", "nobody stays outside the limits", extremes.outsideSeconds < 0.2, string.format("longest %.3f s", extremes.outsideSeconds))
 
@@ -301,7 +312,7 @@ local function run()
 		end
 	end
 	check("G09", "architecture never moves", moved == 0, `{moved} of the anchored parts moved`)
-	check("G09", "loose crate travels, tied crate stops at its rope", crates.looseMax > 80 and crates.looseMin < 3 and crates.tiedMax < 14,
+	check("G09", if QUICK then "tied crate stops at its rope" else "loose crate travels, tied crate stops at its rope", (QUICK or (crates.looseMax > 80 and crates.looseMin < 3)) and crates.tiedMax < 14,
 		string.format("loose %.1f..%.1f, tied max %.1f", crates.looseMin, crates.looseMax, crates.tiedMax))
 
 	-- G14

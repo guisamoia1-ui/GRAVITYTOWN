@@ -11,6 +11,10 @@ export type Snapshot = {
 	deliveries: number,
 	upgrades: { [string]: boolean },
 	deliveredInPhase: { [string]: number },
+	delivered: { [string]: number }?, -- times each contract was ever paid
+	lessons: { [string]: boolean }?,
+	licenses: { [string]: number }?,
+	shiftSkipped: boolean?,
 	contract: { id: string, templateId: string, status: ContractRules.Status }?,
 }
 

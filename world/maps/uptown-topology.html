@@ -1,0 +1,77 @@
+<!doctype html><meta charset="utf-8"><title>Uptown topology</title>
+<style>body{margin:0;background:#f4eee3;font-family:"Segoe UI",Arial,sans-serif;color:#23302f}svg{display:block}
+.t{font-weight:700}.s{font-size:15px}.m{fill:#5d5a52}.w{font-size:16px;font-weight:700}.d{font-size:30px;font-weight:800;letter-spacing:3px;opacity:.5}</style>
+<svg id="map" width="2400" height="2190" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// World studs. West is the way out of the square, so the map is drawn with west to the left and north up.
+const S=1.42, X=x=>300+(x+1210)*S, Z=z=>1010+z*S, svg=document.getElementById('map'), out=[];
+const FILL={PLAYABLE_OPEN:'#3f8f6f',PLANNED:'#e0a92e',HORIZON_ONLY:'#cfc6b6'}, INK={PLAYABLE_OPEN:'#1d5a44',PLANNED:'#8a5f06',HORIZON_ONLY:'#8d8473'};
+const rect=(x0,x1,z0,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
+const W=(u,v)=>{const a=18*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[-146-c*u+s*v,-24-s*u-c*v]};
+const wards=[
+['OLD_UPTOWN','CLOCKGATE','Clockgate','PLAYABLE_OPEN',rect(-90,60,-55,55),'0 a 70'],
+['OLD_UPTOWN','TRAMSHED','Tramshed','HORIZON_ONLY',rect(72,232,-70,75),'0'],
+['OLD_UPTOWN','TANNERS_STEPS',"Tanner's Steps",'HORIZON_ONLY',rect(-60,130,-225,-85),'10 a 60'],
+['OLD_UPTOWN','MILLRACE','Millrace','HORIZON_ONLY',rect(-250,-100,75,200),'-35 a 0'],
+['UPPER_DISTRICT','ROOFLINE','Roofline','PLANNED',[W(0,-14),W(0,14),W(138,28),W(138,62),W(240,62),W(278,28),W(278,-28),W(240,-62),W(138,-62),W(138,-28)],'90 a 148'],
+['UPPER_DISTRICT','CHIMNEY_ROW','Chimney Row','HORIZON_ONLY',rect(-300,-130,-345,-215),'70 a 110'],
+['UPPER_DISTRICT','KITE_GREEN','Kite Green','HORIZON_ONLY',rect(-660,-480,-120,60),'110 a 150'],
+['HANGING_GARDENS','GLASSHOUSE_TERRACES','Glasshouse Terraces','HORIZON_ONLY',rect(-530,-335,-455,-265),'200 a 260'],
+['HANGING_GARDENS','APOTHECARY_WALK','Apothecary Walk','HORIZON_ONLY',rect(-750,-575,-450,-300),'240'],
+['HANGING_GARDENS','WATERSTAIR','Waterstair','HORIZON_ONLY',rect(-560,-390,-600,-480),'270 a 330'],
+['CLOUD_HARBOR','LONG_PIER','Long Pier','HORIZON_ONLY',rect(-560,-270,225,320),'190'],
+['CLOUD_HARBOR','RIGGERS_REST',"Riggers' Rest",'HORIZON_ONLY',rect(-770,-600,225,370),'230'],
+['CLOUD_HARBOR','BONDED_STORES','Bonded Stores','HORIZON_ONLY',rect(-480,-260,355,480),'180'],
+['SKY_CAPITAL','WHITE_STAIRS','White Stairs','HORIZON_ONLY',rect(-1000,-850,-130,130),'340 a 430'],
+['SKY_CAPITAL','ARCHIVE_HILL','Archive Hill','HORIZON_ONLY',rect(-1200,-1035,-235,-25),'450'],
+['SKY_CAPITAL','OBSERVATORY_QUAY','Observatory Quay','HORIZON_ONLY',rect(-1200,-1035,10,215),'480']];
+const mid=id=>{const p=wards.find(w=>w[1]==id)[4];return[p.reduce((a,q)=>a+q[0],0)/p.length,p.reduce((a,q)=>a+q[1],0)/p.length]};
+const text=(x,y,s,c='s',a='middle',f='')=>out.push(`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" ${f?`fill="${f}"`:''}>${s}</text>`);
+// links: [from point, to point, label, kind]. MEASURED was walked and flown in the grey-box; the rest is a plan.
+const links=[
+[[-88,-18],[-124,-24],'M'],[[-100,6],[-124,6],'V'],
+[[60,0],[72,0],'P'],[[10,-55],[10,-85],'P'],[[-85,50],[-105,85],'P'],[[-60,-200],[-130,-255],'P'],[[-285,-215],W(170,62),'P'],
+[W(278,0),[-480,-70],'P'],[W(262,28),[-420,-265],'P','V'],[W(262,-28),[-440,225],'P','V'],[[-235,200],[-264,355],'P'],
+[[-530,-370],[-575,-370],'P'],[[-470,-455],[-470,-480],'P'],[[-560,275],[-600,290],'P'],[[-370,320],[-370,355],'P'],[[-575,-120],[-640,-300],'P'],
+[[-690,-300],[-690,225],'H'],[[-750,-330],[-880,-130],'P','V'],[[-770,270],[-880,130],'P','V'],[[-1000,-80],[-1035,-110],'P'],[[-1000,80],[-1035,100],'P'],[[-1118,-25],[-1118,10],'P']];
+// the skyline of build C, from tools/art/Horizon.cs: position and height of each silhouette
+const shelves=[[-178,120],[-209,-106],[-289,77],[-237,229],[-239,-248],[-376,-80],[-389,224],[-389,-262],[-499,-17],[-137,257],[-249,-398],[-99,-469],[-118,475]], lifts=[[-219,34],[-197,-171],[-278,154],[-337,-157],[-417,104],[-416,-143]];
+out.push('<rect width="2400" height="2190" fill="#f4eee3"/>');
+for(let x=-1200;x<=200;x+=200){out.push(`<line x1="${X(x)}" x2="${X(x)}" y1="${Z(-620)}" y2="${Z(500)}" stroke="#ddd3c1"/>`)}
+for(let z=-600;z<=400;z+=200){out.push(`<line x1="${X(-1210)}" x2="${X(240)}" y1="${Z(z)}" y2="${Z(z)}" stroke="#ddd3c1"/>`)}
+for(const[x,z]of shelves)out.push(`<rect x="${X(x)-34}" y="${Z(z)-9}" width="68" height="18" fill="none" stroke="#b56a4a" stroke-width="2" stroke-dasharray="5 4" transform="rotate(${-Math.atan2(z,-x)*180/Math.PI+90} ${X(x)} ${Z(z)})"/>`);
+for(const[x,z]of lifts)out.push(`<path d="M${X(x)-8} ${Z(z)+7}h16l-8-15z" fill="none" stroke="#b56a4a" stroke-width="2"/>`);
+for(const[a,b,k,v]of links){const c=k=='M'||k=='V'?'#1d5a44':'#8a6a2c',dash=k=='M'||k=='V'?'':'stroke-dasharray="10 7"';
+ if(k!='V')out.push(`<line x1="${X(a[0])}" y1="${Z(a[1])}" x2="${X(b[0])}" y2="${Z(b[1])}" stroke="${c}" stroke-width="7" ${dash}/>`);
+ if(v=='V'||k=='V'){const x=(X(a[0])+X(b[0]))/2,y=(Z(a[1])+Z(b[1]))/2;out.push(`<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M${x-5} ${y-1}l5-8 5 8z M${x-5} ${y+2}l5 8 5-8z" fill="${c}"/>`)}}
+for(const[d,id,name,st,p,y]of wards){out.push(`<polygon points="${p.map(q=>X(q[0])+','+Z(q[1])).join(' ')}" fill="${FILL[st]}" fill-opacity="${st=='HORIZON_ONLY'?.55:.85}" stroke="${INK[st]}" stroke-width="3" ${st=='HORIZON_ONLY'?'stroke-dasharray="12 7"':''}/>`)}
+for(const[d,id,name,st,p,y]of wards){let[x,z]=mid(id);if(id=='ROOFLINE'){[x,z]=W(192,0)}text(X(x),Z(z)-2,name,'w');text(X(x),Z(z)+18,'altura '+y,'s')}
+text(X(60),Z(-245),'OLD UPTOWN','d');text(X(-215),Z(-372),'UPPER DISTRICT','d');text(X(-740),Z(-545),'HANGING GARDENS','d');text(X(-640),Z(430),'CLOUD HARBOR','d');text(X(-1025),Z(-262),'SKY CAPITAL','d');
+text(X(-125),Z(48),'The Drop','t s','middle','#1d5a44');text(X(-92),Z(-62),'Windlass Tower','t s','middle','#1d5a44');
+text(X(-478),Z(-190),'Vine Lift','t s','middle','#8a6a2c');text(X(-355),Z(150),'Harbor Line','t s','middle','#8a6a2c');text(X(-735),Z(-10),'High Line','t s','middle','#8a6a2c');
+out.push(`<text x="60" y="64" style="font-size:38px;font-weight:800">Uptown: cinco distritos, uma cidade só</text>`);
+text(60,98,'Planta em escala (studs do mundo, praça do relógio em 0,0). Posições e nomes são proposta de produção até cada bairro abrir.','s','start','#5d5a52');
+// scale and north
+out.push(`<line x1="${X(-1200)}" x2="${X(-1000)}" y1="${Z(385)}" y2="${Z(385)}" stroke="#23302f" stroke-width="4"/>`);text(X(-1100),Z(385)-10,'200 studs = 12,5 s a pé','s');
+out.push(`<path d="M${X(-1200)} ${Z(330)}l12 34h-24z" fill="#23302f"/>`);text(X(-1200)+34,Z(330)+28,'N','w');
+// side view
+const by=2150,AY=y=>by-50-y*0.5;out.push(`<rect x="0" y="1740" width="2400" height="450" fill="#e9e1d2"/>`);
+text(60,1776,'Corte lateral: altura de cada bairro, em studs','t','start');
+for(let y=0;y<=500;y+=100){out.push(`<line x1="${X(-1210)}" x2="${X(240)}" y1="${AY(y)}" y2="${AY(y)}" stroke="#d2c7b2"/>`);text(X(-1210)-12,AY(y)+5,y,'s','end','#5d5a52')}
+const alt={CLOCKGATE:[0,70],TRAMSHED:[0,30],TANNERS_STEPS:[10,60],MILLRACE:[-35,0],ROOFLINE:[90,148],CHIMNEY_ROW:[70,110],KITE_GREEN:[110,150],GLASSHOUSE_TERRACES:[200,260],APOTHECARY_WALK:[240,275],WATERSTAIR:[270,330],LONG_PIER:[190,225],RIGGERS_REST:[230,270],BONDED_STORES:[180,212],WHITE_STAIRS:[340,430],ARCHIVE_HILL:[450,505],OBSERVATORY_QUAY:[480,540]};
+for(const[d,id,name,st,p]of wards){const xs=p.map(q=>q[0]),a=alt[id],x0=X(Math.min(...xs)),x1=X(Math.max(...xs));out.push(`<rect x="${x0}" y="${AY(a[1])}" width="${x1-x0}" height="${Math.max(9,(a[1]-a[0])*0.5)}" fill="${FILL[st]}" fill-opacity="${st=='HORIZON_ONLY'?.5:.9}" stroke="${INK[st]}" stroke-width="2" ${st=='HORIZON_ONLY'?'stroke-dasharray="9 6"':''}/>`)}
+const lab={CLOCKGATE:0,TANNERS_STEPS:-16,ROOFLINE:0,KITE_GREEN:0,GLASSHOUSE_TERRACES:0,WATERSTAIR:0,RIGGERS_REST:0,WHITE_STAIRS:0,ARCHIVE_HILL:0,OBSERVATORY_QUAY:0};
+for(const id of ['CLOCKGATE','ROOFLINE','KITE_GREEN','WATERSTAIR','RIGGERS_REST','WHITE_STAIRS','ARCHIVE_HILL']){const w=wards.find(w=>w[1]==id),xs=w[4].map(q=>q[0]);text(X((Math.min(...xs)+Math.max(...xs))/2),AY(alt[id][1])-7,w[2]+(id=='ARCHIVE_HILL'?' e Observatory Quay':id=='WATERSTAIR'?' e os jardins':id=='RIGGERS_REST'?' e o porto':''),'s t')}
+// legend
+let lx=60,ly=190;out.push(`<rect x="${lx-24}" y="${ly-40}" width="400" height="372" rx="10" fill="#fffaf0" stroke="#d2c7b2"/>`);
+const key=(k,s)=>{out.push(k);text(lx+52,ly+6,s,'s','start');ly+=42};
+key(`<rect x="${lx}" y="${ly-12}" width="38" height="24" fill="${FILL.PLAYABLE_OPEN}"/>`,'Jogável hoje (build C e D)');
+key(`<rect x="${lx}" y="${ly-12}" width="38" height="24" fill="${FILL.PLANNED}"/>`,'Próximo bairro: planejado e medido');
+key(`<rect x="${lx}" y="${ly-12}" width="38" height="24" fill="${FILL.HORIZON_ONLY}" stroke="${INK.HORIZON_ONLY}" stroke-dasharray="6 4"/>`,'Futuro: hoje só no horizonte');
+key(`<line x1="${lx}" x2="${lx+38}" y1="${ly}" y2="${ly}" stroke="#1d5a44" stroke-width="7"/>`,'Caminho coberto, andado no blockout');
+key(`<line x1="${lx}" x2="${lx+38}" y1="${ly}" y2="${ly}" stroke="#8a6a2c" stroke-width="7" stroke-dasharray="10 7"/>`,'Caminho coberto, plano');
+key(`<circle cx="${lx+19}" cy="${ly}" r="14" fill="#fff" stroke="#1d5a44" stroke-width="3"/><path d="M${lx+14} ${ly-1}l5-8 5 8z M${lx+14} ${ly+2}l5 8 5-8z" fill="#1d5a44"/>`,'Subida em UP, volta em DOWN');
+key(`<rect x="${lx}" y="${ly-8}" width="38" height="16" fill="none" stroke="#b56a4a" stroke-width="2" stroke-dasharray="5 4"/>`,'Silhueta do horizonte de hoje');
+key(`<path d="M${lx+11} ${ly+7}h16l-8-15z" fill="none" stroke="#b56a4a" stroke-width="2"/>`,'Torre de elevador do horizonte');
+svg.innerHTML=out.join('');
+</script>

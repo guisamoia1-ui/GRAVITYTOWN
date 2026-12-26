@@ -162,6 +162,12 @@ function PlayerTraversal.step(
 	local recoverPressed = recoverHeld and not state.RecoverHeld
 	state.AnchorHeld = anchorHeld
 	state.RecoverHeld = recoverHeld
+	if anchorPressed then
+		PlayerInput.confirm(player, PlayerInput.ANCHOR_ACTION)
+	end
+	if recoverPressed then
+		PlayerInput.confirm(player, PlayerInput.RECOVER_ACTION)
+	end
 
 	-- 1. Recovery comes first: no other state may keep an avatar outside the world.
 	if state.State ~= "RECOVERING" then

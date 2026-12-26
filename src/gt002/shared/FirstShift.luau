@@ -11,7 +11,8 @@ local Objective = require(script.Parent.Objective)
 
 export type StepId = "LOCAL" | "TOWER" | "CLOCK" | "CLIP" | "PRODUCE" | "UPPER" | "RETURN" | "DONE"
 
--- What this player has seen in this session. Lives on the client and is never saved.
+-- What this player has seen in this session. Lives on the client and is never saved. Whoever comes back is recognised by
+-- what the server saved: deliveries it paid and the lesson it saw.
 export type Memory = {
 	skipped: boolean,
 	read: boolean, -- looked up at the clock with the keeper
@@ -53,10 +54,13 @@ function FirstShift.newMemory(): Memory
 end
 
 local function delivered(snapshot: Objective.Snapshot, templateId: string): boolean
-	return snapshot.deliveredInPhase[templateId] ~= nil
+	return snapshot.deliveredInPhase[templateId] ~= nil or (snapshot.delivered ~= nil and (snapshot.delivered[templateId] or 0) > 0)
 end
 
 function FirstShift.isDone(step: StepId, snapshot: Objective.Snapshot, memory: Memory): boolean
+	if (step == "CLOCK" or step == "CLIP") and snapshot.lessons and snapshot.lessons.CLIP then
+		return true -- nobody needs either lesson twice
+	end
 	if step == "CLOCK" then
 		return memory.read or memory.gripped or memory.hung
 	elseif step == "CLIP" then

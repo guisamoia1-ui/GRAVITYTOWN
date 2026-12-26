@@ -1,5 +1,34 @@
 # Changelog
 
+## v0.6.0-courier-file — 2026-12-26 (GT-005, candidato; aguardando revisão dos criadores)
+**Added**
+- Progresso salvo: Credits, Reputação, Mk II, licenças, entregas e o ponto do primeiro turno voltam com o jogador. O jogo só diz que salvou depois da confirmação.
+- Primeira licença, Certified Courier: 7 de Reputação com Local, Upper e Return entregues. É a que vai abrir Roofline; hoje a atendente diz que a rua ainda está em obras.
+- Estados honestos na tela: carregando, tentando de novo, visita sem gravação, perfil aberto em outro servidor.
+- `CityMap`: 16 bairros com ID estável. Só dados; nenhuma construção nova.
+- [Topologia de Uptown](world/UPTOWN_TOPOLOGY.md) com mapa em escala, e [plano da primeira travessia](development/GT-U02A-CROSSING-PLAN.md) com blockout medido, fora da build.
+- Suítes `GT005` e `TAPS` (toques curtos) e 41 testes unitários.
+
+**Changed**
+- Avisos entram em fila: recibo, licença e fim de turno aparecem um de cada vez.
+- `tools/build-town.ps1` gera a build D e recusa também o nome da build C.
+
+**Fixed**
+- GT-004U-V1: o quadro de contratos não cobre mais o botão de segurar.
+- GT-004U-V2: a etiqueta do destino não cobre mais `BACK TO SAFETY`.
+- GT-001-Q1: as verificações `G02` e `G04` da suíte `GT001` pararam de oscilar, com causa conhecida. A física não mudou.
+- GT-001-B1: um toque curto em `HOLD ON` ou `BACK TO SAFETY` não se perde mais em condição normal. O cliente segura o toque até o servidor confirmar que o viu. As regras de movimento não mudaram.
+- A cena de chegada não toma mais a câmera de quem já andou (defeito da build C).
+- As suítes não confundem mais o acerto de relógio de quem entra tarde com fim de prazo.
+- As falas não cobrem mais o botão de pular no tablet em pé.
+
+**Known issues**
+- O Data Store real do Roblox não foi testado: no Studio, o progresso fica em memória e some ao parar o Play.
+- Celular físico, gamepad e jogador novo de verdade: não testados.
+- Na experiência publicada, a cidade completa continua bloqueada até o dono ligar a permissão (GT-004U-P1).
+
+**Tests:** [relatório](development/qa/GT-005-QA.md). As quatro builds anteriores não mudaram, e a publicação privada continua com a C.
+
 ## v0.5.0-first-shift — 2026-12-26 (GT-004-U, candidato; aguardando revisão dos criadores)
 **Added**
 - Primeiro turno guiado em sete passos, da chegada no bonde ao retorno de Roof 7. Pode ser pulado e retomado, e cada jogador tem o seu.

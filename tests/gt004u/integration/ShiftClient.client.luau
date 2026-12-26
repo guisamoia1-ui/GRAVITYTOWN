@@ -131,9 +131,11 @@ local function waitUntil(moment: number)
 	end
 end
 
+-- The time() of a client that has just joined jumps to the server's when it synchronizes. A wait on it alone would be over at
+-- once, so it is over only when both clocks say so.
 local function drive(seconds: number, step: () -> boolean?): boolean
-	local deadline = time() + seconds
-	while time() < deadline do
+	local deadline, realDeadline = time() + seconds, os.clock() + seconds
+	while time() < deadline or os.clock() < realDeadline do
 		if step() then
 			stop()
 			return true
@@ -187,11 +189,14 @@ local function send(action: any, id: any): string
 	return refusals[since + 1] or ""
 end
 
+local lastTake = "" -- which step of taking a contract was reached, for the report
 local function takeContract(row: number, templateId: string): boolean
+	local before = `at {root().Position}, {stateOf()}, scene {Vista.isPlaying()}`
 	press(interactBinding)
-	drive(1, function()
+	local opened = drive(1, function()
 		return ContractBoard.isOpen()
 	end)
+	lastTake = `{before}, board opened {opened}, refused {refusals[#refusals]}`
 	task.wait(0.1)
 	press(rowBindings[row])
 	if not waitStatus("ACCEPTED") or contractOf().templateId ~= templateId then
@@ -259,7 +264,7 @@ local function rookie()
 	check("S01", "the shift starts at Dispatch with nothing done", progress() == "ACTIVE 0/7" and says("shift.take.LOCAL"), `{progress()}; {hud("Objective")}`)
 	goTo(0.5, -5)
 	check("S01", "the first step gives the controls back from the arrival scene", not Vista.isPlaying() and workspace.CurrentCamera.CameraType == Enum.CameraType.Custom, tostring(root().Position))
-	check("S02", "takes the recommended contract, Local Dispatch", guidance().recommend == "LOCAL" and takeContract(1, "LOCAL"), `{contractOf() and contractOf().templateId}`)
+	check("S02", "takes the recommended contract, Local Dispatch", guidance().recommend == "LOCAL" and takeContract(1, "LOCAL"), `{contractOf() and contractOf().templateId}; {lastTake}`)
 	local id = contractOf() and contractOf().id
 	goTo(0, 5)
 	check("S02", "delivered: one step done and the tower is next", deliver() and credits() == 100 and progress() == "ACTIVE 1/7" and says("shift.take.TOWER"), `{progress()}; {hud("Objective")}`)
@@ -309,7 +314,7 @@ local function veteran()
 	goTo(0.5, -5)
 	takeContract(1, "LOCAL")
 	goTo(0, 5)
-	check("S08", "contracts work as always without the shift", deliver() and credits() == 100, `{credits()} Credits`)
+	check("S08", "contracts work as always without the shift", deliver() and credits() == 100, `{credits()} Credits; {lastTake}`)
 	ShiftGuide.setSkipped(false)
 	check("S08", "resumed, it knows what was done in between", progress() == "ACTIVE 1/7" and says("shift.take.TOWER"), `{progress()}; {hud("Objective")}`)
 
