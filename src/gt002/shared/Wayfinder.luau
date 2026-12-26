@@ -6,7 +6,7 @@
 -- Nothing here names a ward: a new plan is on the map as soon as it is built.
 
 export type Volume = { cframe: CFrame, size: Vector3 }
-export type Gate = { id: string, from: string, to: string, a: Vector3, b: Vector3, license: string? }
+export type Gate = { id: string, from: string, to: string, a: Vector3, b: Vector3, license: string?, leap: boolean? }
 export type Shortcut = { phase: string, a: Vector3, b: Vector3 }
 export type Chart = { limits: { Volume }, gates: { Gate }, shortcuts: { Shortcut }, nodes: { Vector3 }, edges: { number }, phases: { string }? }
 
@@ -129,6 +129,9 @@ function Wayfinder.new(charts: { [string]: Chart }): Map
 			end
 			seen[gate.id] = true
 			table.insert(map.gates, gate)
+			if gate.leap then
+				continue -- a shaft: its quick ways join the two wards, nobody walks through
+			end
 			local inside, outside = nearest(map, { gate.from }, gate.a), nearest(map, { gate.to }, gate.b)
 			local a, b = add(gate.from, gate.a), add(gate.to, gate.b)
 			both(a, inside)
