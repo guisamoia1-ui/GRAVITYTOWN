@@ -171,7 +171,7 @@ function CourierHud.start()
 		objective.TextSize = if small then 14 else 17
 		wallet.TextSize = if small then 13 else 15
 		hint.Visible = not small
-		boardScale.Scale = math.clamp((size.Y - 90) / 360, 0.7, 1)
+		boardScale.Scale = math.clamp((size.Y - 72) / ContractBoard.TALLEST, 0.64, 1) -- between the clock and the lower edge
 		local boardShift = 0
 		if touch then
 			-- Above the thumb's HOLD ON button, which is always on the screen on a phone.

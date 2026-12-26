@@ -261,17 +261,17 @@ public static partial class OldUptown
         k.Lantern(0, 11.2, 0, 1.2, 1.2);
         Flat(k, "BrickCream", -half, -half, half, half, 0.07);
         // the lookout: slab, chamber with four arches, the bell and the roof
-        const double g0 = 7.5, room = 4.5;
+        const double g0 = 7.5, room = 4.5, pier = 1.1, open = room - pier; // slim piers: the camera follows the player through the arches
         k.Box(CityKit.Stone, -g0, 58.6, -g0, g0, 60, g0); k.Box(CityKit.Stone, -g0 + 0.8, 57.0, -g0 + 0.8, g0 - 0.8, 58.6, g0 - 0.8, "t"); Flat(k, "BrickCream", -g0 + 0.3, -g0 + 0.3, g0 - 0.3, g0 - 0.3, 60.05);
         for (int side = 0; side < 4; side++)
         {
             double yaw = side * 90, a = yaw * Math.PI / 180, fx = Math.Sin(a), fz = Math.Cos(a);
             k.F = KitFrame.Facing(TowerX + fx * room, 60, TowerZ + fz * room, yaw, false);
-            Opening arch = new Opening(-2.7, 2.7, 0, 8.4, 2.7); List<Opening> one = new List<Opening>(); one.Add(arch);
-            k.Wall(CityKit.Stone, -room, 0, room, 10.4, 0, one); k.Reveal(CityKit.Stone, arch, 0, 1.8, false);
-            k.F = KitFrame.Facing(TowerX + fx * (room - 1.8), 60, TowerZ + fz * (room - 1.8), yaw + 180, false); k.Wall(CityKit.Stone, -2.7, 0, 2.7, 10.4, 0, one);
+            Opening arch = new Opening(-open, open, 0, 9.0, open); List<Opening> one = new List<Opening>(); one.Add(arch);
+            k.Wall(CityKit.Stone, -room, 0, room, 10.4, 0, one); k.Reveal(CityKit.Stone, arch, 0, pier, false);
+            k.F = KitFrame.Facing(TowerX + fx * open, 60, TowerZ + fz * open, yaw + 180, false); k.Wall(CityKit.Stone, -open, 0, open, 10.4, 0, one);
             k.F = KitFrame.Facing(TowerX + fx * room, 60, TowerZ + fz * room, yaw, false);
-            k.Ring(CityKit.Copper, 0, arch.Spring, 2.7, 3.0, 0, 0.16, 0, 180, 12, 1); k.Cornice(-room - 0.2, room + 0.2, 9.2, 0, 1.0, false);
+            k.Ring(CityKit.Copper, 0, arch.Spring, open, open + 0.3, 0, 0.16, 0, 180, 12, 1); k.Cornice(-room - 0.2, room + 0.2, 9.2, 0, 1.0, false);
             // eaves over the walk, then the green copper roof with a small dial
             double e = g0 + 0.5;
             k.F = KitFrame.Facing(TowerX, 60, TowerZ, yaw, false);
@@ -285,7 +285,7 @@ public static partial class OldUptown
         }
         k.F = KitFrame.Facing(TowerX, 60, TowerZ, 0, false);
         k.Tube(CityKit.Copper, V(0, 24.4, 0), V(0, 26.4, 0), 0.7, 0.35, 10, false); k.Ball(CityKit.Brass, 0, 27, 0, 0.7, 0.7, 0.7, 10, 6); k.Tube(CityKit.Brass, V(0, 27.5, 0), V(0, 31.5, 0), 0.14, 0.03, 6, false);
-        k.Face("WoodLight", V(-2.7, 10.3, -2.7), V(2.7, 10.3, -2.7), V(2.7, 10.3, 2.7), V(-2.7, 10.3, 2.7)); k.Box(CityKit.Wood, -2.7, 9.5, -0.25, 2.7, 10.0, 0.25);
+        k.Face("WoodLight", V(-open, 10.3, -open), V(open, 10.3, -open), V(open, 10.3, open), V(-open, 10.3, open)); k.Box(CityKit.Wood, -open, 9.5, -0.25, open, 10.0, 0.25);
         // the keeper's counter closes the south arch, with the gears of the tapes behind it
         k.F = KitFrame.Facing(TowerX, 0, TowerZ + half, 0, false);
         k.Box(CityKit.Petrol, -inner, 0, -2.4, inner, 2.75, -1.0, "d"); for (double u = -3.3; u < 3; u += 1.65) foreach (double w in new double[] { -1.0 }) k.Box(CityKit.Petrol, u, 0.35, w, u + 1.4, 2.35, w + 0.08, "b"); k.Box(CityKit.Copper, -inner, 2.75, -2.6, inner, 2.95, -0.8);

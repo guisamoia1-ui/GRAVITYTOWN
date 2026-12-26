@@ -9,6 +9,7 @@ return function(t: any)
 	local Strings = require(game.ReplicatedStorage.GravityTown.UptownStrings)
 	local DeliveryConfig = require(game.ReplicatedStorage.GravityTown.DeliveryConfig)
 	local Terminals = require(game.ReplicatedStorage.GravityTown.Terminals)
+	local CameraWalls = require(game.StarterPlayer.StarterPlayerScripts.GravityTownClient.CameraWalls)
 	local test, expect = t.test, t.expect
 	local play = workspace.UptownPlay
 
@@ -191,6 +192,21 @@ return function(t: any)
 			end
 		end
 		expect.truthy(count >= 10)
+	end)
+
+	test("the camera stays under the roof of the lookout", function()
+		local boxes = CameraWalls.boxes()
+		for _, direction in { Vector3.new(-0.5, 0.62, -0.62), Vector3.new(0.4, 0.8, -0.3), Vector3.new(0, 0.7, -1) } do
+			local focus, offset = Vector3.new(-74, 64.6, -9.6), direction.Unit * 17
+			local place = focus + offset.Unit * CameraWalls.distance(focus, offset, boxes)
+			expect.truthy(place.Y < 70.5)
+		end
+		-- the piers never pull it into the player's hat: level with the eyes it goes right through the arches
+		local level = Vector3.new(-0.6, 0.15, -1).Unit * 17
+		expect.near(CameraWalls.distance(Vector3.new(-74, 64.6, -9.6), level, boxes), 17, 1e-4)
+		-- and is free where there is nothing above
+		local free = Vector3.new(-3, 5, 14)
+		expect.near(CameraWalls.distance(Vector3.new(-74, 64.6, -9.6), free, boxes), free.Magnitude, 1e-4)
 	end)
 
 	test("every sign of the block has its text", function()
