@@ -149,8 +149,10 @@ local function travel(target: Vector3, limit: number): (number?, string)
 	local lastMoved, lastPosition = os.clock(), root().Position
 	local way: any, planned = nil, ""
 	local guideWorst, guideLast = 0, nil :: number?
+	local slowest, frames = 0, 0 -- the longest frame, and the frames since the avatar last moved
 	while os.clock() - startedAt < limit do
-		task.wait()
+		local slept = task.wait()
+		slowest, frames = math.max(slowest, slept), frames + 1
 		local at, now = root().Position, clock()
 		if now == nil then
 			continue
@@ -212,15 +214,17 @@ local function travel(target: Vector3, limit: number): (number?, string)
 		end
 		push(goal - at)
 		if (at - lastPosition).Magnitude > 2 then
-			lastMoved, lastPosition = os.clock(), at
-		elseif os.clock() - lastMoved > 5 and stateOf() == "GROUNDED" then
+			lastMoved, lastPosition, frames = os.clock(), at, 0
+		elseif os.clock() - lastMoved > 5 and frames > 60 and stateOf() == "GROUNDED" then
+			local humanoid = (player.Character :: Model):FindFirstChildOfClass("Humanoid") :: Humanoid
+			local told = string.format("%d frames, slowest %.1f s, told to go (%.1f, %.1f), speed %.1f, gate %s, truth %s", frames, slowest, humanoid.MoveDirection.X, humanoid.MoveDirection.Z, root().AssemblyLinearVelocity.Magnitude, tostring(SyncGate.isOpen()), tostring(ask:InvokeServer("truth").position))
 			stop()
 			local params = RaycastParams.new()
 			params.FilterDescendantsInstances = { player.Character :: any }
 			local toward = (goal - at) * Vector3.new(1, 0, 1)
 			local wall = workspace:Blockcast(CFrame.new(at), Vector3.new(2, 3, 1), if toward.Magnitude > 0.1 then toward.Unit * 4 else Vector3.zAxis, params)
 			local corner = step.point
-			return nil, string.format("stuck at (%.1f, %.1f, %.1f), next (%.1f, %.1f, %.1f) of the corner (%.0f, %.0f, %.0f), %s, before %s", at.X, at.Y - 3, at.Z, goal.X, goal.Y, goal.Z, corner.X, corner.Y, corner.Z, phase, if wall then wall.Instance:GetFullName() else "nothing")
+			return nil, string.format("stuck at (%.1f, %.1f, %.1f), next (%.1f, %.1f, %.1f) of the corner (%.0f, %.0f, %.0f), %s, before %s; %s", at.X, at.Y - 3, at.Z, goal.X, goal.Y, goal.Z, corner.X, corner.Y, corner.Z, phase, if wall then wall.Instance:GetFullName() else "nothing", told)
 		end
 	end
 	stop()
