@@ -217,6 +217,7 @@
       "WindowLit_C": { "texture": "WindowLit_C", "material": "Neon" },
       "GlassDark": { "color": "#33464a", "material": "Glass" },
       "Glass": { "color": "#dff0e4", "material": "SmoothPlastic", "transparency": 0.82 },
+      "GlassBelow": { "color": "#7fcdbb", "material": "SmoothPlastic", "transparency": 0.62 },
       "Glow": { "color": "#d6702c", "material": "Neon" },
       "SkyGlow": { "color": "#b8743a", "material": "Neon" },
       "Paint": { "material": "SmoothPlastic" },

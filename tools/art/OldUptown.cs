@@ -310,7 +310,7 @@ public static partial class OldUptown
         // glazed ridge
         for (double x = -9; x <= 9.1; x += 3) { k.Bar(CityKit.Petrol, V(x, 17.2, -5), V(x, 20.4, 0), 0.2); k.Bar(CityKit.Petrol, V(x, 17.2, 5), V(x, 20.4, 0), 0.2); }
         k.Bar(CityKit.Copper, V(-9.4, 20.5, 0), V(9.4, 20.5, 0), 0.35);
-        k.Face("Glass", V(-9, 17.25, 5), V(9, 17.25, 5), V(9, 20.4, 0), V(-9, 20.4, 0)); k.Face("Glass", V(9, 17.25, -5), V(-9, 17.25, -5), V(-9, 20.4, 0), V(9, 20.4, 0));
+        GlassRoof(k, V(-9, 17.25, 5), V(9, 17.25, 5), V(9, 20.4, 0), V(-9, 20.4, 0)); GlassRoof(k, V(9, 17.25, -5), V(-9, 17.25, -5), V(-9, 20.4, 0), V(9, 20.4, 0));
         for (int sx = -1; sx <= 1; sx += 2)
             for (int sz = -1; sz <= 1; sz += 2)
             {
