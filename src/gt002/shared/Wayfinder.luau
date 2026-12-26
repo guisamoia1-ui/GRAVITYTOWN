@@ -44,6 +44,7 @@ local RISE = 4 -- studs: a street that starts or ends on a slope runs this much 
 local STRAY_COST = 12 -- of a stud away from the street, against one along it: the next street may be behind the houses
 local FEET = Vector3.new(0, 3, 0) -- from the floor to the centre of an avatar
 local SAME_POINT = 0.5
+local TIE = 0.01 -- studs
 
 local Wayfinder = {}
 
@@ -209,7 +210,7 @@ end
 -- the least to go: back to the street, along it, and on. Every step towards the corner makes that less by as much as any
 -- other choice could gain, so the marker does not swing to and fro.
 local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector3): (number?, Vector3)
-	local best: number?, least = nil, math.huge
+	local best: number?, least, rest = nil, math.huge, 0
 	local place = feet
 	local function look(streets: { Stretch })
 		for _, stretch in streets do
@@ -223,9 +224,11 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 				local gap = (off * LEVEL).Magnitude + STOREY * math.max(0, math.abs(off.Y) - RISE)
 				local stray = STRAY_COST * math.max(0, gap - ON_STREET)
 				for _, index in { stretch.a, stretch.b } do
-					local total = stray + (map.points[index] - back).Magnitude + way.left[index]
-					if total < least or (total == least and best and index < best) then
-						best, least = index, total
+					local on = (map.points[index] - back).Magnitude
+					local total = stray + on + way.left[index]
+					-- Where a street ends at a door, its end and what lies behind the door cost the same: the end comes first.
+					if total < least - TIE or (total < least + TIE and on < rest) then
+						best, least, rest = index, total, on
 						place = back
 					end
 				end
@@ -243,9 +246,9 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 	return best, place
 end
 
-local function towards(from: Vector3, to: Vector3): Vector3
+local function towards(from: Vector3, to: Vector3, lead: number): Vector3
 	local gap = to - from
-	return if gap.Magnitude > AHEAD then from + gap.Unit * AHEAD else to
+	return if gap.Magnitude > lead then from + gap.Unit * lead else to
 end
 
 -- What to walk to now, for an avatar whose centre is at `position`. nil when no way is known from here.
@@ -257,11 +260,12 @@ function Wayfinder.step(map: Map, way: Way, position: Vector3): Step?
 	end
 	local corner = map.points[current]
 	local here, edge = (corner - feet).Magnitude, way.by[current]
-	local step: Step = { point = corner, left = here + way.left[current], final = false, ahead = towards(place, corner) }
+	local off = ((place - feet) * LEVEL).Magnitude -- back to the street first: what lies ahead of there may be behind a wall
+	local step: Step = { point = corner, left = here + way.left[current], final = false, ahead = towards(place, corner, math.max(0, AHEAD - off)) }
 	if edge == nil then
 		if here < ON_STREET or (way.target - feet).Magnitude < (way.target - corner).Magnitude then
 			step.point, step.left, step.final = way.target, (way.target - feet).Magnitude, true
-			step.ahead = towards(feet, way.target)
+			step.ahead = towards(feet, way.target, AHEAD)
 		end
 	elseif edge.phase and edge.phase ~= way.phase then
 		step.left -= WAIT_COST
@@ -271,7 +275,7 @@ function Wayfinder.step(map: Map, way: Way, position: Vector3): Step?
 	elseif here < ON_STREET then
 		step.point = map.points[edge.to]
 		step.left = (step.point - feet).Magnitude + way.left[edge.to]
-		step.ahead = towards(corner, step.point)
+		step.ahead = towards(corner, step.point, AHEAD)
 	end
 	return step
 end
