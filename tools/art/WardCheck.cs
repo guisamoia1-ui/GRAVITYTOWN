@@ -143,7 +143,8 @@ public class WardCheck
         for (int first = 0; first < targets.Count; first++)
         {
             int start = Foot(targets[first].Value); if (start < 0) { if (first < must) Problems.Add(targets[first].Key + " is not on a covered floor " + Text(targets[first].Value)); if (first == 0) return; continue; }
-            Dictionary<int, int> from = Spread(start); if (first == 0) reached = from;
+            Dictionary<int, int> from = Spread(start);
+            if (first == 0) { reached = from; for (int n = must; n < targets.Count; n++) if (Foot(targets[n].Value) < 0) { double[] step = Doorstep(targets[n].Value); if (step != null) targets[n] = new KeyValuePair<string, double[]>(targets[n].Key, step); } }
             for (int n = first == 0 ? 0 : first + 1; n < targets.Count; n++)
             {
                 int end = Foot(targets[n].Value); if (end < 0) continue;
@@ -220,6 +221,18 @@ public class WardCheck
     }
     double[] Floor(int c) { double[] p = Middle(c); p[1] -= 0.9 + Step / 2; return p; }
     string Nearest(Dictionary<int, int> from, double[] p) { double best = 1e9; double[] at = null; foreach (int c in from.Keys) { double[] q = Floor(c); double d = Math.Pow(q[0] - p[0], 2) + Math.Pow(q[1] - p[1], 2) + Math.Pow(q[2] - p[2], 2); if (d < best) { best = d; at = q; } } return at == null ? "" : ", nearest " + Text(at); }
+
+    // Where one steps from the covered street into the open shaft around `p`, in a straight line and past nothing solid.
+    double[] Doorstep(double[] p)
+    {
+        const double reach = 14; double best = 1e9; double[] at = null;
+        foreach (int c in reached.Keys)
+        {
+            double[] q = Floor(c); double d = Math.Sqrt(Math.Pow(q[0] - p[0], 2) + Math.Pow(q[2] - p[2], 2)); if (Math.Abs(q[1] - p[1]) > 1.6 || d > reach) continue;
+            if ((grid[c] & Tight) != 0) d += 3; if (d < best && Passes(q, p)) { best = d; at = q; }
+        }
+        return at;
+    }
 
     int Foot(double[] p)
     {
