@@ -43,7 +43,14 @@ Pendências abertas pelo GT-001:
 | GT-002-UX1 | P2 | Espera de até 45 s em Roof 7 para quem sobe logo na virada. Validar com jogadores antes de mudar o 60/60. |
 | GT-002-T1 | P1 | Experiência publicada em modo privado, com internet real: NOT RUN. Exige autorização. |
 | GT-002-V1 | P3 | O relógio do HUD cobre parte do letreiro LAUNCH; o marcador de destino às vezes passa sobre a placa física. |
-| GT-002-V2 | P3 | Materiais sem relevo (exigem upload) e rua ainda sem moradores. |
+| GT-002-V2 | P3 | Materiais sem relevo (exigem upload). Os moradores chegaram no GT-U01. |
+| GT-U01-T1 | P1 | Celular físico com o quarteirão completo: NOT RUN. Exige aparelho e, de preferência, place privado autorizado. |
+| GT-U01-B1 | P2 | Mk II comprado em 51 s no melhor caso. Decisão de economia dos criadores. |
+| GT-U01-V1 | P3 | Os painéis de vidro na entrada norte da galeria duplicam a imagem vistos quase de lado. |
+| GT-U01-V2 | P3 | Do spawn só se vê a base da torre; o mostrador aparece depois de 12 a 24 studs. |
+| GT-U01-V3 | P3 | O relógio do HUD cobre parte dos letreiros altos. |
+| GT-U01-V4 | P3 | Caixotes do laboratório no pátio ainda simples. |
+| GT-U01-S1 | P3 | A cidade não tem som; o sino da torre só balança. |
 
 ## Subtarefas GT-002
 - [x] 002.A Preflight G, gate e integração autorizada da baseline GT-001; branch dedicada.
@@ -69,11 +76,11 @@ Os demais detalhes/novos prompts devem indicar imagens específicas do MANIFEST.
 GT-002 v0.2.3: biblioteca PR #5 consolidada com PR #2/#3 em `feature/gt-002-execution-ready`. Escolher lote finito na [matriz](GT-002-ASSET-INTEGRATION.md), seguir [handoff](GT-002-EXECUTION_HANDOFF.md); design READY, todos checkboxes GT002 continuam abertos. Não confundir READY do catálogo com integração e QA.
 
 ## Sequência de produção UPtown First (D-034)
-Não iniciar Downtown antes da validação da cidade superior conforme [masterplan](../world/UPTOWN_MASTERPLAN.md) e [roadmap](../PROJECT_ROADMAP.md). Nenhum novo item foi implementado. GT002.B foi entregue para revisão em 2026-12-26; todos os itens U seguem PROPOSED.
+Não iniciar Downtown antes da validação da cidade superior conforme [masterplan](../world/UPTOWN_MASTERPLAN.md) e [roadmap](../PROJECT_ROADMAP.md). GT002.B e o candidato GT-U01 foram entregues para revisão em 2026-12-26; GT-U02 a GT-U06 seguem PROPOSED.
 
 | ID | Escopo | Depende |
 |---|---|---|
-| GT-U01 | Old UPtown quarteirão fundador interligado e first shift | GT002 gate |
+| GT-U01 | Old UPtown quarteirão fundador interligado e first shift. **IN_REVIEW:** candidato entregue em 2026-12-26 ([QA](qa/GT-U01-QA.md)); o primeiro turno guiado segue PROPOSED ([proposta](GT-NEXT-UPTOWN-BRIEF.md)) | GT002 gate |
 | GT-U02 | Upper District: ruas/terraços/rotas/novos clientes | GT-U01 + GT004-U + GT005 + sistemas necessários |
 | GT-U03 | Hanging Gardens: bairro verde, contratos especializados | GT-U02 + GT007 quando necessário |
 | GT-U04 | Cloud Harbor: cais, peso, infraestrutura/coop quando aprovado | GT-U03 + GT008/009 quando necessários |

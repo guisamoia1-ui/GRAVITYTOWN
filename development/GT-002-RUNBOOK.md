@@ -1,5 +1,7 @@
 # GT-002 — Runbook de Old UPtown
 
+> **Nesta branch o código já é o do GT-U01.** Para jogar o quarteirão novo, use o [runbook do GT-U01](GT-U01-RUNBOOK.md). Esta página descreve a build do GT-002.B, congelada na tag `gt-002b-checkpoint-a`; reconstrua-a a partir dessa tag.
+
 Como abrir, jogar, testar e ajustar a primeira entrega jogável. Resultados: [relatório de QA](qa/GT-002B-QA.md). O protótipo anterior continua no [runbook do GT-001](GT-001-RUNBOOK.md).
 
 ## Abrir e jogar

@@ -1,8 +1,12 @@
 # Estado do projeto
 
-**Baseline:** 2026-12-26 — v0.3.0-old-uptown
-**Situação:** o GT-002.B está implementado e testado no Studio, e **aguarda a revisão da experiência pelos criadores**. O jogo tem três contratos, carga com trava, Credits e Reputação de sessão, a primeira melhoria e o primeiro trecho de Old UPtown. [QA](development/qa/GT-002B-QA.md) · [como jogar](development/GT-002-RUNBOOK.md) · [vídeos](development/PROGRESS_VIDEO_LOG.md)
-**Build atual:** `build/GravityTown-GT002.rbxlx`, SHA-256 `9cd8954a…`, código do commit `80eed8f`. Não publicada no Roblox.
+**Baseline:** 2026-12-26 — v0.4.0-clockgate-square (branch `feature/gt-u01-old-uptown`)
+**Situação:** duas etapas prontas para a revisão dos criadores, nenhuma aprovada ainda. **Comece pelo [relatório da noite](development/qa/GT-OVERNIGHT-HANDOFF.md).**
+- **GT-U01, candidato:** o quarteirão fundador de Old UPtown, com praça do relógio, mercado, galeria, mirante e cinco contratos. [QA](development/qa/GT-U01-QA.md) · [como jogar](development/GT-U01-RUNBOOK.md)
+- **GT-002.B:** o loop de entregas e a primeira rua. [QA](development/qa/GT-002B-QA.md) · [como jogar](development/GT-002-RUNBOOK.md)
+
+**Build atual:** `build/GravityTown-GTU01-preview.rbxlx`, SHA-256 `621f3602…`, código do commit `89699bc`. Não publicada no Roblox.
+**Checkpoint A:** `build/GravityTown-GT002.rbxlx`, SHA-256 `9cd8954a…`, tag `gt-002b-checkpoint-a`. Preservada sem alteração.
 **Build histórica:** `build/GravityLab.rbxlx` (GT-001), SHA-256 `742e16f2…`, preservada sem alteração.
 **Não testado:** celular físico, gamepad e experiência publicada. Nada disso está aprovado.
 **Fonte de verdade para execução GT-002:** `feature/gt-002-execution-ready`, consolidada com PRs #2, #3 e #5. Main permanece sem alterações; revisão e integração definitivas exigem autorização.
@@ -15,7 +19,8 @@
 | GT-001: sandbox de gravidade/ancoragem | Aprovado visualmente; regressão 46/46. Celular físico adiado (D-035), ainda NOT RUN | [QA](development/qa/GT-001-QA.md), [runbook](development/GT-001-RUNBOOK.md), [revisão](development/GT-001-VIDEO-REVIEW.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | Biblioteca original UPtown (assets) | 12 modelos obrigatórios e recortes opcionais em jogo; o restante só como biblioteca | [catálogo](assets/uptown/ASSET_CATALOG.md), [extração](assets/uptown/EXTRACTION_REPORT.md) — 136 GLBs, 82 READY/54 ADAPT, 38 materiais |
 | GT-002: entrega básica e evolução | IN_REVIEW — implementado e testado no Studio; falta a revisão dos criadores | [QA](development/qa/GT-002B-QA.md), [runbook](development/GT-002-RUNBOOK.md), [prompt](prompts/GT-002B-UPTOWN-FIRST.md) |
-| UPtown grande (GT-U01–U06) | PROPOSED | [masterplan](world/UPTOWN_MASTERPLAN.md), [roadmap](PROJECT_ROADMAP.md) |
+| GT-U01: quarteirão fundador de Old UPtown | IN_REVIEW, candidato — implementado e testado no Studio; falta a revisão dos criadores | [QA](development/qa/GT-U01-QA.md), [runbook](development/GT-U01-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
+| UPtown grande (GT-U02–U06) | PROPOSED | [masterplan](world/UPTOWN_MASTERPLAN.md), [roadmap](PROJECT_ROADMAP.md) |
 | GT-003: facções e Downtown | PROPOSED — adiado até U-GATE | prompts/GT-003-DUAL-FACTIONS.md |
 | GT-004: integração multiplayer vertical slice superior | PROPOSED | Depende de GT002 e GT-U01 |
 | Monetização comercial | PROPOSED | Fora do protótipo |
@@ -25,11 +30,12 @@
 Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e torná-la jogável primeiro; então descer para Downtown. Sem mudança de escopo do GT002.B: três contratos, primeira melhoria e hero strip; consulte [novo prompt](prompts/GT-002B-UPTOWN-FIRST.md) e [visão de metrópole](world/UPTOWN_MASTERPLAN.md). GT003 fica após U-GATE. O adiamento do celular físico foi autorizado depois (D-035). Publicação, upload e merge continuam exigindo decisão específica.
 
 ## Próxima tarefa
-**Dos criadores:** jogar a build pelo [playtest de 6 minutos](development/GT-002-RUNBOOK.md#playtest-de-6-minutos), ver os vídeos e aprovar ou pedir mudanças. O GT-U01 não começa antes disso.
+**Dos criadores:** jogar a build do GT-U01 pelo [playtest de 5 minutos](development/GT-U01-RUNBOOK.md#playtest-de-5-minutos), ver o vídeo e aprovar ou pedir mudanças. Nenhum bairro ou sistema novo começa antes disso.
+**Depois:** há uma [proposta para a etapa seguinte](development/GT-NEXT-UPTOWN-BRIEF.md), ainda não iniciada.
 
 ## Bloqueios e questões abertas
-- **Decisões para a revisão:** manter o Local limitado a um por virada (D-037)? O Mk II em cerca de 2 min no melhor caso está cedo demais?
-- P1 GT-001-T1: celular físico **NOT RUN**, adiado para o primeiro playtest privado completo (D-035). A cidade tem cerca de 4 vezes mais triângulos que a cena anterior, então o celular é o maior risco técnico.
+- **Decisões para a revisão:** autorizar um place privado para testar no celular? Manter o Mk II a 300 Credits, que hoje saem em 51 s no melhor caso?
+- P1 GT-001-T1: celular físico **NOT RUN**, adiado para o primeiro playtest privado completo (D-035). O GT-U01 tem cerca do dobro da geometria do GT-002.B, então o celular é o maior risco técnico.
 - P1 GT-002-T1: experiência publicada e internet real NOT RUN. Exige autorização para publicar em modo privado.
 - P2 GT-001-T2: gamepad físico NOT RUN. P2 GT-001-B1: toque curto pode se perder em travamentos.
 - P2 GT-002-UX1: espera de até 45 s em Roof 7 para quem sobe logo na virada.
