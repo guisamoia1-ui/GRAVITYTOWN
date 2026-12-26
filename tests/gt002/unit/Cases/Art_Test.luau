@@ -1,0 +1,146 @@
+--!strict
+-- The art data, the carried rigs and the lock pose. What the clients draw is checked by the integration suite, and what
+-- it looks like by screenshots.
+
+local CollectionService = game:GetService("CollectionService")
+local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+local StarterPlayer = game:GetService("StarterPlayer")
+
+local GravityConfig = require(ReplicatedStorage.GravityLab.GravityConfig)
+local UptownStrings = require(ReplicatedStorage.GravityTown.UptownStrings)
+local ArtClient = StarterPlayer.StarterPlayerScripts.GravityTownClient
+local ArtDecoder = require(ArtClient.ArtDecoder)
+local UptownArt = require(ArtClient.UptownArt)
+local CargoArt = require(ServerScriptService.GravityTownServer.CargoArt)
+
+local TORSO = Vector3.new(2, 1.6, 1)
+
+return function(t: any)
+	local test, expect = t.test, t.expect
+	local data = ReplicatedStorage.GT002ArtData
+	local index = HttpService:JSONDecode(data.Index.Value)
+	local art = workspace.GT002Art
+
+	test("decodes a BC1 block, rows top to bottom", function()
+		local block = buffer.create(16)
+		buffer.writestring(block, 0, "GTT1")
+		buffer.writeu16(block, 4, 4)
+		buffer.writeu16(block, 6, 4)
+		buffer.writeu16(block, 8, 0xF800) -- red
+		buffer.writeu16(block, 10, 0x001F) -- blue
+		buffer.writeu32(block, 12, 0b01) -- first pixel takes the second colour
+		local pixels, size = ArtDecoder.texture(block)
+		expect.equal(size, Vector2.new(4, 4))
+		expect.equal(buffer.readu32(pixels, 0), 0xFFFF0000) -- A B G R: blue
+		expect.equal(buffer.readu32(pixels, 4), 0xFF0000FF) -- red
+	end)
+
+	test("refuses a blob of another kind", function()
+		expect.throws(function()
+			ArtDecoder.mesh(buffer.fromstring("GTT1" .. string.rep("\0", 60)))
+		end)
+	end)
+
+	test("every piece named in the index is in the place", function()
+		local function whole(name: string, pieces: number)
+			for i = 1, pieces do
+				expect.truthy(data:FindFirstChild(`{name}.{i}`))
+			end
+			expect.equal(data:FindFirstChild(`{name}.{pieces + 1}`), nil)
+		end
+		for assetName, asset in index.assets do
+			for groupName, group in asset.groups do
+				whole(`m.{assetName}.{groupName}`, group.pieces)
+				expect.truthy(group.texture == nil or index.textures[group.texture] ~= nil)
+			end
+		end
+		for name, pieces in index.textures do
+			whole(`t.{name}`, pieces)
+		end
+	end)
+
+	test("every origin in the world names a known model and known groups", function()
+		local count = 0
+		for _, origin in CollectionService:GetTagged("UptownArtOrigin") do
+			if origin:IsDescendantOf(art) then
+				count += 1
+				local asset = index.assets[origin:GetAttribute("Asset")]
+				expect.truthy(asset)
+				local groups = origin:GetAttribute("Groups")
+				for _, group in if groups then string.split(groups, ",") else {} do
+					expect.truthy(asset.groups[group])
+				end
+			end
+		end
+		expect.truthy(count > 0)
+	end)
+
+	test("the server replicates no mesh, and no art part registers as gameplay", function()
+		for _, instance in art:GetDescendants() do
+			expect.equal(instance:IsA("MeshPart"), false)
+			for _, tag in GravityConfig.Tags do
+				expect.equal(CollectionService:HasTag(instance, tag), false)
+			end
+		end
+	end)
+
+	test("a carried cargo has no weight, no collision and one lock state", function()
+		for _, kind in { "CargoBoxRoof7", "CrateMedium" } do
+			local cargo = CargoArt.newCarry(kind, TORSO, if kind == "CrateMedium" then "MARA'S" else nil)
+			for _, part in cargo:GetDescendants() do
+				if part:IsA("BasePart") then
+					expect.truthy(part.Massless and not part.Anchored)
+					expect.truthy(not part.CanCollide and not part.CanQuery and not part.CanTouch)
+				end
+			end
+			expect.equal(cargo:GetAttribute("LockState"), "OPEN")
+			cargo:Destroy()
+		end
+	end)
+
+	test("the lock pose does not drift when it is set many times", function()
+		local meshes = {}
+		for _, mesh in UptownArt.getMeshes("CargoLock") do
+			local copy = mesh:Clone()
+			local weld = Instance.new("Weld")
+			weld.Name = "ArtWeld"
+			weld.Parent = copy
+			meshes[copy.Name] = copy
+		end
+		local list = {}
+		for _, mesh in meshes do
+			table.insert(list, mesh)
+		end
+		UptownArt.poseLock(list, "OPEN")
+		local open = meshes.Drum.ArtWeld.C1
+		expect.near(open.LookVector:Dot(Vector3.new(0, 0, -1)), 1, 1e-5)
+		expect.equal(meshes.LampRedGlow.Transparency, 0)
+		expect.equal(meshes.LampGreenGlow.Transparency, 1)
+		for _ = 1, 50 do
+			UptownArt.poseLock(list, "LOCKED")
+			UptownArt.poseLock(list, "OPEN")
+		end
+		expect.near((meshes.Drum.ArtWeld.C1.Position - open.Position).Magnitude, 0, 1e-5)
+		UptownArt.poseLock(list, "LOCKED")
+		expect.near(meshes.Drum.ArtWeld.C1.LookVector:Dot(open.LookVector), -1, 1e-4)
+		expect.equal(meshes.LampRedGlow.Transparency, 1)
+		expect.equal(meshes.LampGreenGlow.Transparency, 0)
+	end)
+
+	test("an unknown asset is an error, not an empty model", function()
+		expect.equal(UptownArt.has("Nope"), false)
+		expect.throws(function()
+			UptownArt.getMeshes("Nope")
+		end)
+	end)
+
+	test("board and sign texts exist", function()
+		for _, sign in art.Signs:GetChildren() do
+			local key = sign:GetAttribute("TextKey")
+			expect.truthy(UptownStrings.get(key) ~= key)
+		end
+		expect.equal(UptownStrings.get("board.seconds", { seconds = "08" }), "08 SECONDS")
+	end)
+end

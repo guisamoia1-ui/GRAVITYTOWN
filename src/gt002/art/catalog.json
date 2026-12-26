@@ -1,0 +1,112 @@
+{
+  "assets": {
+    "CargoBoxRoof7": {
+      "glb": "assets/uptown/equipment/CargoBoxRoof7/CargoBoxRoof7.glb", "atlasSize": 512,
+      "groups": { "Box": { "nodes": ["Box"], "texture": "atlas", "material": "WoodPlanks" } },
+      "attachments": { "TopRing": [0, 0.645, 0], "BaseCenter": [0, -0.49, 0] }
+    },
+    "CrateMedium": {
+      "glb": "assets/uptown/props/WoodCrateKit/WoodCrateKit.glb", "atlasSize": 512, "origin": [1.2, 0, 0],
+      "groups": { "Crate": { "nodes": ["CrateMedium"], "texture": "atlas", "material": "WoodPlanks" } }
+    },
+    "CargoLock": {
+      "glb": "assets/uptown/equipment/CargoLock/CargoLock.glb", "atlasSize": 512,
+      "groups": {
+        "Case": { "nodes": ["Case"], "texture": "atlas", "material": "Metal" },
+        "Drum": { "nodes": ["Drum"], "texture": "atlas", "material": "Metal", "pivot": [0, 0.02, -0.14] },
+        "LampOff": { "nodes": ["LampOff"], "texture": "atlas", "material": "Metal" },
+        "LampRed": { "nodes": ["LampRed"], "texture": "atlas", "material": "Metal" },
+        "LampGreen": { "nodes": ["LampGreen"], "texture": "atlas", "material": "Metal" },
+        "LampRedGlow": { "nodes": ["LampRed_Glow"], "color": "#ff1408", "material": "Neon" },
+        "LampGreenGlow": { "nodes": ["LampGreen_Glow"], "color": "#18d850", "material": "Neon" }
+      },
+      "attachments": { "CableOut": [-0.7, 0.02, -0.13], "Mount": [0, 0, 0.19] }
+    },
+    "CarabinerSmall": {
+      "glb": "assets/uptown/equipment/CarabinerSmall/CarabinerSmall.glb", "atlasSize": 128,
+      "groups": { "Carabiner": { "nodes": ["Carabiner"], "texture": "atlas", "material": "Metal" } },
+      "attachments": { "Top": [0, 0.25, 0], "Bottom": [0, -0.24, 0] }
+    },
+    "DispatchConveyor": {
+      "glb": "assets/uptown/infrastructure/DispatchConveyor/DispatchConveyor.glb", "atlasSize": 512,
+      "groups": {
+        "Frame": { "nodes": ["Frame"], "texture": "atlas", "material": "Metal" },
+        "Rollers": { "nodes": ["Roller01", "Roller02", "Roller03", "Roller04", "Roller05", "Roller06", "Roller07", "Roller08", "Roller09", "Roller10", "Roller11", "Roller12"], "texture": "atlas", "material": "Metal" }
+      },
+      "attachments": { "BoxSeat": [0, 2.57, -0.78] }
+    },
+    "DispatchTray": {
+      "glb": "assets/uptown/infrastructure/DispatchTray/DispatchTray.glb", "atlasSize": 512,
+      "groups": { "Tray": { "nodes": ["Tray"], "texture": "atlas", "material": "Metal" } },
+      "attachments": { "BoxSeat": [0, 0.515, 0], "LockMount": [1.02, 1.315, 0], "CarabinerEye": [0.32, 1.315, 0] }
+    },
+    "SafetyRailStreet4": {
+      "glb": "assets/uptown/infrastructure/SafetyRailStreet4/SafetyRailStreet4.glb", "atlasSize": 256,
+      "groups": { "Rail": { "nodes": ["Post", "Rail"], "texture": "atlas", "material": "Metal" }, "EndCap": { "nodes": ["EndCap"], "texture": "atlas", "material": "Metal" } },
+      "attachments": { "GripPoint": [2, 3, 0] }
+    },
+    "GravityFlipBoard": {
+      "glb": "assets/uptown/infrastructure/GravityFlipBoard/GravityFlipBoard.glb", "atlasSize": 512,
+      "groups": {
+        "Board": { "nodes": ["Board"], "texture": "atlas", "material": "Metal" },
+        "Bulbs": { "nodes": ["Board_Glow"], "color": "#f0a040", "material": "Neon" }
+      },
+      "left out": "FlapWelcome, FlapUptown, FlapGravityUp, FlapSeconds: printed words and numbers that would lie about the time"
+    },
+    "GravityReturnBoard": {
+      "glb": "assets/uptown/infrastructure/GravityReturnBoard/GravityReturnBoard.glb", "atlasSize": 512,
+      "groups": {
+        "Board": { "nodes": ["Board"], "texture": "atlas", "material": "Metal" },
+        "Bulbs": { "nodes": ["Board_Glow"], "color": "#f0a040", "material": "Neon" }
+      },
+      "left out": "FlapReturns, FlapSeconds, FlapDown, FlapWatch: printed words and numbers that would lie about the time"
+    },
+    "MarasKiosk": {
+      "glb": "assets/uptown/architecture/MarasKiosk/MarasKiosk.glb",
+      "groups": {
+        "CheckerPlate": { "nodes": ["Kiosk__CheckerPlate"], "texture": "CheckerPlate", "material": "Metal" },
+        "HazardStripe": { "nodes": ["Kiosk__HazardStripe"], "texture": "HazardStripe", "material": "SmoothPlastic" },
+        "SteelMetal": { "nodes": ["Kiosk__SteelMetal"], "texture": "SteelMetal", "material": "Metal" },
+        "WoodLight": { "nodes": ["Kiosk__WoodLight"], "texture": "WoodLight", "material": "Wood" },
+        "CopperMetal": { "nodes": ["Kiosk__CopperMetal"], "texture": "CopperMetal", "material": "Metal" },
+        "EnamelTeal": { "nodes": ["Kiosk__EnamelTeal"], "texture": "EnamelTeal", "material": "SmoothPlastic" },
+        "IronDark": { "nodes": ["Kiosk__IronDark"], "texture": "IronDark", "material": "Metal" },
+        "BrassMetal": { "nodes": ["Kiosk__BrassMetal"], "texture": "BrassMetal", "material": "Metal" },
+        "Painted": { "nodes": ["Kiosk__EnamelCream", "Kiosk__EnamelRed", "Kiosk__CopoPapel", "Kiosk__Text"], "nodeColors": ["#e9d9b6", "#c4261d", "#efe3c8", "#2a2723"], "material": "SmoothPlastic" }
+      }
+    },
+    "Roof7Front": {
+      "glb": "assets/uptown/architecture/Roof7Shop/Roof7Shop.glb",
+      "keep": [-6, -1, -2.75, 6, 14, 5.2],
+      "groups": {
+        "BrickCream": { "nodes": ["Shop__BrickCream"], "texture": "BrickCream", "material": "Brick" },
+        "Canvas": { "nodes": ["Shop__CanvasStripeCopper", "Awning__CanvasStripeCopper"], "texture": "CanvasStripeCopper", "material": "Fabric" },
+        "CopperMetal": { "nodes": ["Shop__CopperMetal"], "texture": "CopperMetal", "material": "Metal" },
+        "EnamelTeal": { "nodes": ["Shop__EnamelTeal"], "texture": "EnamelTeal", "material": "SmoothPlastic" },
+        "RoofMetal": { "nodes": ["Shop__RoofMetal"], "texture": "RoofMetal", "material": "Metal" },
+        "IronDark": { "nodes": ["Shop__IronDark", "Signs__IronDark"], "texture": "IronDark", "material": "Metal" },
+        "WoodDark": { "nodes": ["Shop__WoodDark", "Signs__WoodDark"], "texture": "WoodDark", "material": "Wood" },
+        "WoodLight": { "nodes": ["Shop__WoodLight"], "texture": "WoodLight", "material": "Wood" },
+        "Blackboard": { "nodes": ["Signs__Blackboard"], "texture": "Blackboard", "material": "Slate" },
+        "BrassMetal": { "nodes": ["Signs__BrassMetal"], "drop": [[2.2, 1.7, 2.9, 4.4, 3.1, 3.5]], "texture": "BrassMetal", "material": "Metal" },
+        "Painted": {
+          "drop": [[2.2, 1.7, 2.9, 4.4, 3.1, 3.5]],
+          "nodes": ["Signs__EsmalteVerm", "Signs__EsmaltePetro", "Signs__EsmaltePlaca", "Signs__Text", "Signs__TextLit", "Signs__Text_2", "Signs__Text_3"],
+          "nodeColors": ["#b4281c", "#1f6468", "#efe2c0", "#f3ecd8", "#ffdf9e", "#2a2723", "#e9d9b6"], "material": "SmoothPlastic"
+        },
+        "Jars": { "nodes": ["Shop__EnamelCream", "Shop__EnamelRed", "Shop__WebbingOrange"], "nodeColors": ["#e9d9b6", "#c4261d", "#d9822b"], "material": "SmoothPlastic" },
+        "Bulbs": { "nodes": ["Signs__Glow", "Shop__Glow"], "color": "#f0a040", "material": "Neon" }
+      },
+      "left out": "glass bottles, jar glass, steel fittings, shelf rods, the floor behind the back wall and the RING FOR NICO plate (no Nico in GT-002)"
+    },
+    "StationSignsA": {
+      "glb": "assets/uptown/infrastructure/StationSignsA/StationSignsA.glb", "atlasSize": 1024,
+      "groups": {
+        "Roof7Deliveries": { "nodes": ["SignRoof7Deliveries"], "texture": "atlas", "material": "SmoothPlastic", "centered": true },
+        "ClipIn": { "nodes": ["SignClipInBefore"], "texture": "atlas", "material": "SmoothPlastic", "centered": true }
+      },
+      "left out": "CLIP FIRST THEN CARGO, LISTEN FOR THE CLICK, LOCK BEFORE..., PREPARE and RECOVERY HOOK: extra steps or features GT-002 does not have"
+    }
+  },
+  "tileSize": { "default": 256, "BrickCream": 512, "CheckerPlate": 512, "Blackboard": 128 }
+}

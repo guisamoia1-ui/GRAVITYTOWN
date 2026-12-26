@@ -1,0 +1,73 @@
+{
+  "name": "GravityTown-GT002",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "AuthorityMode": "Server",
+        "NextGenerationReplication": "Enabled",
+        "PlayerScriptsUseInputActionSystem": "Enabled",
+        "SignalBehavior": "Deferred",
+        "UseFixedSimulation": "Enabled",
+        "StreamingEnabled": true,
+        "Gravity": 196.2,
+        "FallenPartsDestroyHeight": -500
+      },
+      "GravityLab": { "$path": "src/world/GravityLab.model.json" },
+      "GT002Art": { "$path": "build/art/world.model.json" }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [0.41, 0.37, 0.33],
+        "OutdoorAmbient": [0.55, 0.49, 0.44],
+        "Brightness": 2.5,
+        "ColorShift_Top": [1, 0.78, 0.53],
+        "EnvironmentDiffuseScale": 0,
+        "EnvironmentSpecularScale": 0.25,
+        "ClockTime": 16.4,
+        "GlobalShadows": true
+      },
+      "Atmosphere": {
+        "$className": "Atmosphere",
+        "$properties": { "Color": [1, 0.81, 0.57], "Decay": [0.84, 0.66, 0.55], "Density": 0.28, "Haze": 1.8, "Glare": 0.25, "Offset": 0 }
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "GravityLab": {
+        "$path": "src/shared",
+        "ClockSnapshot": { "$className": "Configuration" }
+      },
+      "GravityTown": { "$path": "src/gt002/shared" },
+      "GT002ArtData": { "$path": "build/art/data" }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "GravityLabServer": { "$path": "src/server" },
+      "GravityTownServer": { "$path": "src/gt002/server" },
+      "GravityLabTestServer": { "$path": "tests/integration/TestServer.server.luau" },
+      "GravityTownArtTestServer": { "$path": "tests/gt002/integration/ArtServer.server.luau" }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "GravityLabDev": {
+        "$className": "Configuration",
+        "$attributes": { "Enabled": false, "DownSeconds": 12, "UpSeconds": 12 }
+      },
+      "UnitTest": { "$path": "tests/unit" },
+      "UnitTestGT002": { "$path": "tests/gt002/unit" }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "GravityLabClient": { "$path": "src/client" },
+        "GravityTownClient": { "$path": "src/gt002/client" },
+        "GravityLabTestClient": { "$path": "tests/integration/TestClient.client.luau" },
+        "GravityTownArtTestClient": { "$path": "tests/gt002/integration/ArtClient.client.luau" }
+      }
+    }
+  }
+}

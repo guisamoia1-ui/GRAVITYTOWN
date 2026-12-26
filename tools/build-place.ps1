@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     Reads the subset of the Rojo project format this repository uses: $className, $path, $properties,
-    $attributes, *.luau / *.server.luau / *.client.luau, init scripts and *.model.json.
+    $attributes, *.luau / *.server.luau / *.client.luau, init scripts, *.txt (a StringValue) and *.model.json.
     It stops with an error on anything it does not know, so a build never drops something silently.
 
 .EXAMPLE
@@ -31,11 +31,17 @@ $propertyTypes = @{
     Transparency = 'float'; Gravity = 'float'; FallenPartsDestroyHeight = 'float'; Brightness = 'float'
     ClockTime = 'time'
     CFrame = 'cframe'; Size = 'size'; Color = 'color3uint8'; Ambient = 'color3'; OutdoorAmbient = 'color3'
+    ColorShift_Top = 'color3'; EnvironmentDiffuseScale = 'float'; EnvironmentSpecularScale = 'float'
+    Decay = 'color3'; Density = 'float'; Haze = 'float'; Glare = 'float'; Offset = 'float'
     Tags = 'tags'
+    Value = 'string' # StringValue
     TopSurface = 'enum'; BottomSurface = 'enum'
     Material = 'enum'; Shape = 'enum'; ModelStreamingMode = 'enum'; AuthorityMode = 'enum'; SignalBehavior = 'enum'
     NextGenerationReplication = 'enum'; PlayerScriptsUseInputActionSystem = 'enum'; UseFixedSimulation = 'enum'
 }
+
+# The same name can have another type in another class.
+$classPropertyTypes = @{ 'Atmosphere.Color' = 'color3' }
 
 $rollout = @{ Default = 0; Disabled = 1; Enabled = 2 }
 $enums = @{
@@ -70,10 +76,12 @@ function Get-Field($object, [string]$name) {
 
 function Add-Line([string]$text) { [void]$xml.Append($text).Append("`n") }
 
-function Add-Property([string]$name, $value) {
+function Add-Property([string]$className, [string]$name, $value) {
     if (-not $propertyTypes.ContainsKey($name)) { throw "Unknown property '$name': add its type to tools/build-place.ps1" }
-    switch ($propertyTypes[$name]) {
+    $type = if ($classPropertyTypes.ContainsKey("$className.$name")) { $classPropertyTypes["$className.$name"] } else { $propertyTypes[$name] }
+    switch ($type) {
         'bool' { Add-Line "<bool name=`"$name`">$(([bool]$value).ToString().ToLowerInvariant())</bool>" }
+        'string' { Add-Line "<string name=`"$name`">$([System.Security.SecurityElement]::Escape([string]$value))</string>" }
         'int' { Add-Line "<int name=`"$name`">$([int]$value)</int>" }
         'float' { Add-Line "<float name=`"$name`">$(Format-Number $value)</float>" }
         'time' {
@@ -145,7 +153,7 @@ function Open-Item([string]$className, [string]$name, $properties, $attributes, 
     Add-Line "<Item class=`"$className`" referent=`"RBX$($script:referent)`">"
     Add-Line '<Properties>'
     Add-Line "<string name=`"Name`">$([System.Security.SecurityElement]::Escape($name))</string>"
-    if ($null -ne $properties) { foreach ($entry in $properties.PSObject.Properties) { Add-Property $entry.Name $entry.Value } }
+    if ($null -ne $properties) { foreach ($entry in $properties.PSObject.Properties) { Add-Property $className $entry.Name $entry.Value } }
     if ($null -ne $attributes) { Add-Attributes $attributes }
     if ($source) {
         $safe = $source.Replace(']]>', ']]]]><![CDATA[>')
@@ -191,6 +199,7 @@ function Add-Path([string]$path, [string]$name, [scriptblock]$children) {
             $kind = Get-ScriptKind $entry.Name
             if ($null -ne $kind) { Add-Path $entry.FullName $kind.Name $null }
             elseif ($entry.Name -match '^(.+)\.model\.json$') { Add-Path $entry.FullName $Matches[1] $null }
+            elseif ($entry.Extension -eq '.txt') { Add-Path $entry.FullName $entry.BaseName $null }
             elseif ($entry.Extension -ne '.md') { throw "Do not know how to build '$($entry.FullName)'" }
         }
         if ($null -ne $children) { & $children }
@@ -199,6 +208,11 @@ function Add-Path([string]$path, [string]$name, [scriptblock]$children) {
     }
     if ($item.Name -match '\.model\.json$') {
         Add-ModelNode ([System.IO.File]::ReadAllText($item.FullName, $utf8) | ConvertFrom-Json) $name
+        return
+    }
+    if ($item.Extension -eq '.txt') {
+        Open-Item 'StringValue' $name ([pscustomobject]@{ Value = [System.IO.File]::ReadAllText($item.FullName, $utf8) }) $null ''
+        Close-Item
         return
     }
     $kind = Get-ScriptKind $item.Name
