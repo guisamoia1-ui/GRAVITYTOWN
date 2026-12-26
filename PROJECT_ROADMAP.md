@@ -17,3 +17,7 @@ A decisão de produção é UPtown antes de Downtown (D-034). Visão final de du
 | 12+: Full world / release | GT010 conflitos, GT011 wars, GT012 capítulos expandidos, GT013 QA, GT014/015 pós-gates | aceitação e regras; publicação/monetização autorizadas separadamente |
 
 GT006 (arte/VFX/áudio) integra passes em cada distrito, não esperar até todos prontos. GT007/008/009 e GT012 local são sistemas faseados dentro da produção superior após dependências. Não iniciar todos de uma vez. The Zenith é potencial expansão futura. GT003 original, Downtown e guerras ficam bloqueados pelo U-GATE. QA e riscos reais prevalecem, rollback se regressão. 
+
+
+## Regra de continuidade D-056
+[A metrópole jogável](world/UPTOWN_PLAYABLE_WORLD.md) estabelece que Uptown não pode terminar como pequeno hub rodeado de cenário. Build C é o quarteirão fundador/primeiro turno. GT-005: [validação C + save + preflight de mundo](prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md). GT-U02 fica subdividido: [GT-U02.A primeiro ward e travessia real](prompts/GT-U02A-ROOFLINE-TRAVERSAL.md), depois demais wards/rotas de Upper (escopo definido por revisão). Preservar U-GATE e Downtown depois dele.

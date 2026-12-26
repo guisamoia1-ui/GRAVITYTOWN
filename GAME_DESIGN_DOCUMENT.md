@@ -59,3 +59,7 @@ Vertical slice (não jogo final): sandbox e depois dois minidistritos, uma plata
 
 ## 13. Critério de identidade
 Se uma feature não fortalece pelo menos um pilar e não se integra ao mundo, não merece prioridade. Cada melhoria deve registrar qual problema resolve e como será medida.
+
+
+## 14. Direção permanente de mapa (D-056)
+Grande RPG significa destinos visíveis que se tornam bairros reais exploráveis, conectados tanto na horizontal como na vertical. A cidade inicial é Clockgate Ward, apenas uma quadra de Old Uptown; cada um dos cinco distritos terá bairros próprios, ruas, casas/lojas, interiores selecionados, clientes e caminhos de exploração e retorno. O horizonte de protótipo é temporário e honesto, não o jogo final; usar proxies por ID/topologia, qualidade/streaming medidos. Não é necessário abrir toda residência privada. Consulte [diretriz](world/UPTOWN_PLAYABLE_WORLD.md) antes de qualquer expansão. Downtown mantém ambição equivalente e ordem UPtown First.
