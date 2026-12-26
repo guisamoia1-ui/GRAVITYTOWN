@@ -3,6 +3,7 @@
 -- so a client has no way to name an anchor, a position or a phase.
 
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 
 local PlayerInput = {}
 
@@ -14,6 +15,10 @@ local ACTIONS = {
 	{ name = PlayerInput.ANCHOR_ACTION, keys = { Enum.KeyCode.E, Enum.KeyCode.ButtonX } },
 	{ name = PlayerInput.RECOVER_ACTION, keys = { Enum.KeyCode.R, Enum.KeyCode.DPadDown } },
 }
+
+function PlayerInput.latchName(name: string): string
+	return name .. "Latch"
+end
 
 local function ensureContext(player: Player)
 	if player:FindFirstChild(PlayerInput.CONTEXT_NAME) then
@@ -32,6 +37,10 @@ local function ensureContext(player: Player)
 			binding.Parent = action
 		end
 		action.Parent = context
+		local latch = Instance.new("InputAction") -- raised by the client's PressLatch; it has no key of its own
+		latch.Name = PlayerInput.latchName(spec.name)
+		latch.Type = Enum.InputActionType.Bool
+		latch.Parent = context
 	end
 	context.Parent = player -- destroyed together with the player
 end
@@ -49,9 +58,27 @@ function PlayerInput.getAction(player: Player, name: string): InputAction?
 	return if action and action:IsA("InputAction") then action else nil
 end
 
-function PlayerInput.isHeld(player: Player, name: string): boolean
+local function isDown(player: Player, name: string): boolean
 	local action = PlayerInput.getAction(player, name)
 	return action ~= nil and action:GetState() == true
+end
+
+-- Down, or tapped a moment ago: a short tap stays readable long enough for the server to see it.
+function PlayerInput.isHeld(player: Player, name: string): boolean
+	return isDown(player, name) or isDown(player, PlayerInput.latchName(name))
+end
+
+-- How many presses the server has acted on. Only the server counts, and the Player is not predicted, so on a client a
+-- change here means the press really arrived.
+function PlayerInput.getSeen(player: Player, name: string): number
+	local seen = player:GetAttribute(`GT_{name}Seen`)
+	return if type(seen) == "number" then seen else 0
+end
+
+function PlayerInput.confirm(player: Player, name: string)
+	if RunService:IsServer() then
+		player:SetAttribute(`GT_{name}Seen`, PlayerInput.getSeen(player, name) + 1)
+	end
 end
 
 return PlayerInput
