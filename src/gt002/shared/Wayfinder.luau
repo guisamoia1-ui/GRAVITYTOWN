@@ -29,7 +29,7 @@ export type Step = {
 	leap: string?, -- the phase that carries the courier from `point` on
 	wait: string?, -- the way goes on from `point` only in this phase: wait there, under cover
 	final: boolean, -- `point` is the target
-	entry: Vector3?, -- where the street is, for a courier who is not on it
+	ahead: Vector3, -- a few studs on along the middle of the street: for one who follows it step by step
 }
 
 local STOREY = 3 -- one stud up or down counts as much as this many along the floor, when looking for the nearest point
@@ -37,7 +37,8 @@ local LEAP_COST = 0.45 -- of a quick way, against walking the same distance
 local WAIT_COST = 400 -- of a stretch that only the other phase makes: walk round it if that is shorter than half a minute
 local HINT_REACH = 14 -- studs from a quick way where the courier is told to wait for it
 local FLATTEN = Vector3.new(1, STOREY, 1)
-local ON_STREET = 2.5 -- studs from the middle of a street: closer than this one is on it, and past its corner
+local AHEAD = 4 -- studs
+local ON_STREET = 1.5 -- studs from the middle of a street: closer than this one is on it, and past its corner
 local STRAY_COST = 3 -- of a stud away from the street, against one along it: the next street may be behind a wall
 local FEET = Vector3.new(0, 3, 0) -- from the floor to the centre of an avatar
 local SAME_POINT = 0.5
@@ -199,13 +200,13 @@ function Wayfinder.to(map: Map, target: Vector3, phase: string): Way?
 	return { target = target, phase = phase, last = last, left = left, by = by }
 end
 
--- The corner to walk to first, and where its street is if the courier is not on it. Of all the streets around, the one with
+-- The corner to walk to first, and the place on its street that is closest to `feet`. Of all the streets around, the one with
 -- the least to go: back to the street, along it, and on. Every step towards the corner makes that less by as much as any
 -- other choice could gain, so the marker does not swing to and fro.
-local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector3): (number?, Vector3?)
+local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector3): (number?, Vector3)
 	local at = feet * FLATTEN
 	local best: number?, least = nil, math.huge
-	local entry: Vector3? = nil
+	local place = feet
 	local function look(streets: { Stretch })
 		for _, stretch in streets do
 			if stretch.phase == nil or stretch.phase == way.phase then
@@ -220,7 +221,7 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 					local total = stray + (map.points[index] - back).Magnitude + way.left[index]
 					if total < least or (total == least and best and index < best) then
 						best, least = index, total
-						entry = if gap > ON_STREET then back else nil
+						place = back
 					end
 				end
 			end
@@ -234,22 +235,28 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 			look(streets)
 		end
 	end
-	return best, entry
+	return best, place
+end
+
+local function towards(from: Vector3, to: Vector3): Vector3
+	local gap = to - from
+	return if gap.Magnitude > AHEAD then from + gap.Unit * AHEAD else to
 end
 
 -- What to walk to now, for an avatar whose centre is at `position`. nil when no way is known from here.
 function Wayfinder.step(map: Map, way: Way, position: Vector3): Step?
 	local feet = position - FEET
-	local current, entry = firstCorner(map, way, wardsAt(map, position), feet)
+	local current, place = firstCorner(map, way, wardsAt(map, position), feet)
 	if current == nil then
 		return nil
 	end
 	local corner = map.points[current]
 	local here, edge = (corner - feet).Magnitude, way.by[current]
-	local step: Step = { point = corner, left = here + way.left[current], final = false, entry = entry }
+	local step: Step = { point = corner, left = here + way.left[current], final = false, ahead = towards(place, corner) }
 	if edge == nil then
-		if here < ON_STREET then
+		if here < ON_STREET or (way.target - feet).Magnitude < (way.target - corner).Magnitude then
 			step.point, step.left, step.final = way.target, (way.target - feet).Magnitude, true
+			step.ahead = towards(feet, way.target)
 		end
 	elseif edge.phase and edge.phase ~= way.phase then
 		step.left -= WAIT_COST
@@ -259,6 +266,7 @@ function Wayfinder.step(map: Map, way: Way, position: Vector3): Step?
 	elseif here < ON_STREET then
 		step.point = map.points[edge.to]
 		step.left = (step.point - feet).Magnitude + way.left[edge.to]
+		step.ahead = towards(corner, step.point)
 	end
 	return step
 end

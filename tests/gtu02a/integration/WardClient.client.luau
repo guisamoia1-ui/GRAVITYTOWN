@@ -142,6 +142,7 @@ end
 -- Goes to a point of the city as a courier would: along the streets, by the quick ways of the running phase, waiting under
 -- cover where the way on belongs to the other phase. Returns the seconds it took, or nil and where it got stuck.
 local TURN_SECONDS = 6
+local FLIGHT_SECONDS = 45 -- a quick way may end under a net, until gravity turns again
 local function travel(target: Vector3, limit: number): (number?, string)
 	local map = Atlas.map
 	local startedAt = os.clock()
@@ -174,20 +175,20 @@ local function travel(target: Vector3, limit: number): (number?, string)
 			guideWorst = math.max(guideWorst, step.left - guideLast)
 		end
 		guideLast = math.min(guideLast or math.huge, step.left)
-		local goal = step.entry or step.point
-		if step.wait and ((goal - at) * Vector3.new(1, 0, 1)).Magnitude < 2 then
+		local goal = step.ahead
+		if step.wait and ((step.point - at) * Vector3.new(1, 0, 1)).Magnitude < 2 then
 			stop() -- the way on opens when gravity turns
 			lastMoved = os.clock()
 			continue
 		end
-		if step.leap and now.phase == step.leap and ((goal - at) * Vector3.new(1, 0, 1)).Magnitude < 2.5 then
+		if step.leap and now.phase == step.leap and ((step.point - at) * Vector3.new(1, 0, 1)).Magnitude < 2.5 then
 			-- Into the open, and towards where this quick way ends.
 			for _, chart in Atlas.map.charts :: any do
 				for _, shortcut in chart.shortcuts do
 					if shortcut.phase == step.leap and (shortcut.a - step.point).Magnitude < 1 then
 						goal = shortcut.b
 						local flownAt = os.clock()
-						while os.clock() - flownAt < 14 do
+						while os.clock() - flownAt < FLIGHT_SECONDS do
 							local here = root().Position
 							local offset = goal + HIP - here
 							if math.abs(offset.Y) < 2.5 and stateOf() == "GROUNDED" and os.clock() - flownAt > 0.8 then
@@ -203,7 +204,7 @@ local function travel(target: Vector3, limit: number): (number?, string)
 			lastMoved = os.clock()
 			continue
 		elseif step.leap then
-			if ((goal - at) * Vector3.new(1, 0, 1)).Magnitude < 2 then
+			if ((step.point - at) * Vector3.new(1, 0, 1)).Magnitude < 2 then
 				stop()
 				lastMoved = os.clock()
 				continue
@@ -214,7 +215,12 @@ local function travel(target: Vector3, limit: number): (number?, string)
 			lastMoved, lastPosition = os.clock(), at
 		elseif os.clock() - lastMoved > 5 and stateOf() == "GROUNDED" then
 			stop()
-			return nil, string.format("stuck at (%.0f, %.0f, %.0f) on the way to (%.0f, %.0f, %.0f), %s", at.X, at.Y - 3, at.Z, goal.X, goal.Y, goal.Z, phase)
+			local params = RaycastParams.new()
+			params.FilterDescendantsInstances = { player.Character :: any }
+			local toward = (goal - at) * Vector3.new(1, 0, 1)
+			local wall = workspace:Blockcast(CFrame.new(at), Vector3.new(2, 3, 1), if toward.Magnitude > 0.1 then toward.Unit * 4 else Vector3.zAxis, params)
+			local corner = step.point
+			return nil, string.format("stuck at (%.1f, %.1f, %.1f), next (%.1f, %.1f, %.1f) of the corner (%.0f, %.0f, %.0f), %s, before %s", at.X, at.Y - 3, at.Z, goal.X, goal.Y, goal.Z, corner.X, corner.Y, corner.Z, phase, if wall then wall.Instance:GetFullName() else "nothing")
 		end
 	end
 	stop()
