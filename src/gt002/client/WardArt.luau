@@ -17,10 +17,10 @@ local UptownArt = require(script.Parent.UptownArt)
 
 local CHECK_SECONDS = 0.25
 local PREPARE_STUDS = 260 -- from here on its models are built: more than four seconds of the quickest way in
-local SHOW_STUDS, HIDE_STUDS = 72, 110
+local SHOW_STUDS, HIDE_STUDS = 72, 90
 local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forgotten
 local SLICE_SECONDS = 0.003 -- placing may use this much of a frame
-local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 230 } -- how far street furniture is drawn; houses always are
+local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street furniture is drawn; houses always are
 local HYSTERESIS_STUDS = 10
 local HOUSE = "^House"
 local NO_SHADOW = { Lights = true, Metals = true, Glazing = true, Foliage = true, DetailStreet = true }
