@@ -143,9 +143,9 @@ return function(t: any)
 		end
 		params.FilterDescendantsInstances = avatars
 		local blocked = {}
-		for id, chart in Atlas.map.charts do
-			for index = 1, #chart.edges, 2 do
-				local a, b = chart.nodes[chart.edges[index]], chart.nodes[chart.edges[index + 1]]
+		for id, streets in Atlas.map.streets do -- with what joins them to gates and quick ways
+			for index, street in streets do
+				local a, b = Atlas.map.points[street.a], Atlas.map.points[street.b]
 				local flat = (b - a) * Vector3.new(1, 0, 1)
 				local steps = math.ceil(flat.Magnitude / 1.5)
 				for step = 0, if flat.Magnitude > 0.5 then steps else -1 do
@@ -157,13 +157,46 @@ return function(t: any)
 						end
 					end
 				end
-				if index % 41 == 0 then
+				if index % 20 == 0 then
 					task.wait()
 				end
 			end
 		end
 		if #blocked > 0 then
 			error(`{#blocked} places: {table.concat(blocked, "; ", 1, math.min(24, #blocked))}`)
+		end
+	end)
+
+	test("whoever is on a street is led along it, not through the houses to the next one", function()
+		local strayed, asked = {}, 0
+		for address in DeliveryConfig.Terminals do
+			local target = (Terminals.getPart(address) :: BasePart).Position
+			for _, phase in { "UP", "DOWN" } do
+				local way = Wayfinder.to(Atlas.map, target, phase) :: any
+				for id, streets in Atlas.map.streets do
+					for _, street in streets do
+						local a, b = Atlas.map.points[street.a], Atlas.map.points[street.b]
+						local flat = (b - a) * Vector3.new(1, 0, 1)
+						if (street.phase and street.phase ~= phase) or flat.Magnitude < 4 then
+							continue
+						end
+						local aside = flat.Unit:Cross(Vector3.yAxis) * 2
+						for step = 1, math.ceil(flat.Magnitude / 12) do
+							local feet = a:Lerp(b, (step - 0.5) / math.ceil(flat.Magnitude / 12)) + (if step % 2 == 0 then aside else -aside)
+							local next = Wayfinder.step(Atlas.map, way, feet + Vector3.new(0, 3, 0)) :: any
+							asked += 1
+							if ((next.ahead - feet) * Vector3.new(1, 0, 1)).Magnitude > 8 then
+								table.insert(strayed, `{id} {phase} at {feet} to {address}: {next.ahead}`)
+							end
+						end
+					end
+				end
+				task.wait()
+			end
+		end
+		expect.truthy(asked > 1000)
+		if #strayed > 0 then
+			error(`{#strayed} of {asked}: {table.concat(strayed, "; ", 1, math.min(8, #strayed))}`)
 		end
 	end)
 

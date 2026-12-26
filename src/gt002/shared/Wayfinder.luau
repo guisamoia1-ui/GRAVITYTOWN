@@ -39,7 +39,7 @@ local HINT_REACH = 14 -- studs from a quick way where the courier is told to wai
 local FLATTEN = Vector3.new(1, STOREY, 1)
 local AHEAD = 4 -- studs
 local ON_STREET = 1.5 -- studs from the middle of a street: closer than this one is on it, and past its corner
-local STRAY_COST = 3 -- of a stud away from the street, against one along it: the next street may be behind a wall
+local STRAY_COST = 12 -- of a stud away from the street, against one along it: the next street may be behind the houses
 local FEET = Vector3.new(0, 3, 0) -- from the floor to the centre of an avatar
 local SAME_POINT = 0.5
 
@@ -139,7 +139,7 @@ function Wayfinder.new(charts: { [string]: Chart }): Map
 	for _, id in ids do
 		for _, shortcut in charts[id].shortcuts do
 			local wardA, wardB = Wayfinder.wardAt(map, shortcut.a) or id, Wayfinder.wardAt(map, shortcut.b) or id
-			local from, to = nearest(map, { wardA }, shortcut.a), nearest(map, { wardB }, shortcut.b)
+			local from, to = nearest(map, {}, shortcut.a), nearest(map, {}, shortcut.b) -- one steps in from any ward: a shaft may open into its neighbour
 			local a, b = add(wardA, shortcut.a), add(wardB, shortcut.b)
 			both(a, from)
 			both(b, to)
