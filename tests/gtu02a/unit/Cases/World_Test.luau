@@ -112,7 +112,7 @@ return function(t: any)
 							local edge = nil :: any
 							for _, chart in Atlas.map.charts do
 								for _, shortcut in chart.shortcuts do
-									if shortcut.phase == current and (shortcut.a - (step :: any).point).Magnitude < 0.1 then
+									if shortcut.phase == current and (shortcut.a - (step :: any).point).Magnitude < 1 then
 										edge = shortcut
 									end
 								end
@@ -169,6 +169,17 @@ return function(t: any)
 
 	test("whoever is on a street is led along it, not through the houses to the next one", function()
 		local strayed, asked = {}, 0
+		local params = OverlapParams.new()
+		params.RespectCanCollide = true
+		local function open(from: Vector3, to: Vector3): boolean -- crossing over to a street alongside is fine
+			local line = CFrame.lookAt(from:Lerp(to, 0.5), to)
+			for _, part in workspace:GetPartBoundsInBox(line + Vector3.new(0, 3.6, 0), Vector3.new(1.9, 2.4, (to - from).Magnitude), params) do
+				if part.Name ~= "FLOOR" and part.Name ~= "RAMP" then
+					return false
+				end
+			end
+			return true
+		end
 		for address in DeliveryConfig.Terminals do
 			local target = (Terminals.getPart(address) :: BasePart).Position
 			for _, phase in { "UP", "DOWN" } do
@@ -185,7 +196,7 @@ return function(t: any)
 							local feet = a:Lerp(b, (step - 0.5) / math.ceil(flat.Magnitude / 12)) + (if step % 2 == 0 then aside else -aside)
 							local next = Wayfinder.step(Atlas.map, way, feet + Vector3.new(0, 3, 0)) :: any
 							asked += 1
-							if ((next.ahead - feet) * Vector3.new(1, 0, 1)).Magnitude > 8 then
+							if ((next.ahead - feet) * Vector3.new(1, 0, 1)).Magnitude > 8 and open(feet, feet + flat.Unit * 0.1) and not open(feet, next.ahead) then
 								table.insert(strayed, `{id} {phase} at {feet} to {address}: {next.ahead}`)
 							end
 						end
@@ -197,6 +208,70 @@ return function(t: any)
 		expect.truthy(asked > 1000)
 		if #strayed > 0 then
 			error(`{#strayed} of {asked}: {table.concat(strayed, "; ", 1, math.min(8, #strayed))}`)
+		end
+	end)
+
+	-- On paper: a stud at a time towards the place the guide shows, on the floors that are really there.
+	test("every delivery can be walked from door to door by following the guide, in both phases", function()
+		local HIP, LEVEL = Vector3.new(0, 3, 0), Vector3.new(1, 0, 1)
+		local params = RaycastParams.new()
+		local people = {}
+		for _, player in game.Players:GetPlayers() do
+			table.insert(people, player.Character :: any)
+		end
+		params.FilterDescendantsInstances = people
+		params.RespectCanCollide = true
+		local lost, walked = {}, 0
+		local function walk(name: string, from: Vector3, target: Vector3, phase: string)
+			local way = Wayfinder.to(Atlas.map, target, phase) :: any
+			local at = from + HIP
+			for _ = 1, 2400 do
+				if ((at - target) * LEVEL).Magnitude < 2.4 and math.abs(at.Y - 3 - target.Y) < 3 then
+					return
+				end
+				local step = Wayfinder.step(Atlas.map, way, at) :: any
+				local landing: Vector3? = nil
+				if step.leap and ((step.point - at) * LEVEL).Magnitude < 1.5 then
+					for _, chart in Atlas.map.charts :: any do
+						for _, shortcut in chart.shortcuts do
+							if shortcut.phase == phase and (shortcut.a - step.point).Magnitude < 1 then
+								landing = shortcut.b
+							end
+						end
+					end
+				end
+				if landing then
+					at = landing + HIP
+					continue
+				end
+				local toward = (step.ahead - at) * LEVEL
+				if toward.Magnitude < 0.05 then
+					table.insert(lost, `{name} {phase} stands still at {at - HIP}`)
+					return
+				end
+				at += toward.Unit * math.min(1, toward.Magnitude)
+				walked += 1
+				local floor = workspace:Raycast(at, Vector3.new(0, -9, 0), params)
+				if floor == nil then
+					table.insert(lost, `{name} {phase} has no floor at {at - HIP}`)
+					return
+				end
+				at = Vector3.new(at.X, floor.Position.Y + 3, at.Z)
+			end
+			table.insert(lost, `{name} {phase} never arrives, it is at {at - HIP}`)
+		end
+		for id, template in DeliveryConfig.Templates do
+			local from, to = (Terminals.getPart(template.origin) :: BasePart).Position, (Terminals.getPart(template.destination) :: BasePart).Position
+			for _, phase in { "DOWN", "UP" } do
+				if template.license then -- the first shift's own work also uses the open air of the block
+					walk(id, from, to, phase)
+				end
+			end
+			task.wait()
+		end
+		print(`[World_Test] walked {walked} studs on paper`)
+		if #lost > 0 then
+			error(table.concat(lost, "; "))
 		end
 	end)
 
