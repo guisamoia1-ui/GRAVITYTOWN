@@ -21,3 +21,7 @@ GT006 (arte/VFX/áudio) integra passes em cada distrito, não esperar até todos
 
 ## Regra de continuidade D-056
 [A metrópole jogável](world/UPTOWN_PLAYABLE_WORLD.md) estabelece que Uptown não pode terminar como pequeno hub rodeado de cenário. Build C é o quarteirão fundador/primeiro turno. GT-005: [validação C + save + preflight de mundo](prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md). GT-U02 fica subdividido: [GT-U02.A primeiro ward e travessia real](prompts/GT-U02A-ROOFLINE-TRAVERSAL.md), depois demais wards/rotas de Upper (escopo definido por revisão). Preservar U-GATE e Downtown depois dele.
+
+
+## Cadência de produção D-SCALE-01
+O [padrão Functional Complete First](development/SCALABLE_PRODUCTION_STANDARD.md) complementa as entregas já listadas; não altera numeração/gates. Fundamentos compartilhados → Uptown Functional Alpha (U-GATE) → Downtown Functional Alpha → integração/progressão geral → passes Beta de acabamento/lançamento. Cada etapa precisa de loop real e extensão demonstrável, QA/segurança/dados/desempenho pertinentes e arte coerente; agrupar cosmética P2/P3 para passes planejados em vez de bloquear a progressão. [Política do repositório](development/REPOSITORY_ASSET_POLICY.md) mede binários e preserva histórico/evidências.
