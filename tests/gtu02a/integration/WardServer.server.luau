@@ -155,6 +155,8 @@ local function waitFor(key: string, seconds: number)
 	end
 end
 
+local delivered: { string } = {} -- contracts and quests, in the order they were paid
+
 local function run()
 	waitFor("COURIER/ready", 60)
 	waitFor("WANDERER/ready", 30)
@@ -168,7 +170,7 @@ local function run()
 	waitFor("WANDERER/route", 200)
 	local expected = { "0" }
 	local sum = 0
-	for _, id in string.split(folder:GetAttribute("Done") or "", ",") do
+	for _, id in delivered do
 		local template = DeliveryConfig.Templates[id]
 		if template then
 			sum += template.credits
@@ -186,8 +188,7 @@ end
 
 report.OnServerEvent:Connect(function(player, kind, id)
 	if kind == "delivered" and player:GetAttribute("TestRole") == "COURIER" then
-		local list = folder:GetAttribute("Done") or ""
-		folder:SetAttribute("Done", if list == "" then id else `{list},{id}`)
+		table.insert(delivered, id)
 	end
 end)
 
