@@ -6,7 +6,7 @@
 -- Nothing here names a ward: a new plan is on the map as soon as it is built.
 
 export type Volume = { cframe: CFrame, size: Vector3 }
-export type Gate = { id: string, from: string, to: string, a: Vector3, b: Vector3, license: string? }
+export type Gate = { id: string, from: string, to: string, a: Vector3, b: Vector3, license: string?, leap: boolean? }
 export type Shortcut = { phase: string, a: Vector3, b: Vector3 }
 export type Chart = { limits: { Volume }, gates: { Gate }, shortcuts: { Shortcut }, nodes: { Vector3 }, edges: { number }, phases: { string }? }
 
@@ -37,8 +37,10 @@ local LEAP_COST = 0.45 -- of a quick way, against walking the same distance
 local WAIT_COST = 400 -- of a stretch that only the other phase makes: walk round it if that is shorter than half a minute
 local HINT_REACH = 14 -- studs from a quick way where the courier is told to wait for it
 local FLATTEN = Vector3.new(1, STOREY, 1)
+local LEVEL = Vector3.new(1, 0, 1)
 local AHEAD = 4 -- studs
 local ON_STREET = 1.5 -- studs from the middle of a street: closer than this one is on it, and past its corner
+local RISE = 4 -- studs: a street that starts or ends on a slope runs this much above or below the floor
 local STRAY_COST = 12 -- of a stud away from the street, against one along it: the next street may be behind the houses
 local FEET = Vector3.new(0, 3, 0) -- from the floor to the centre of an avatar
 local SAME_POINT = 0.5
@@ -129,6 +131,9 @@ function Wayfinder.new(charts: { [string]: Chart }): Map
 			end
 			seen[gate.id] = true
 			table.insert(map.gates, gate)
+			if gate.leap then
+				continue -- a shaft: its quick ways join the two wards, nobody walks through
+			end
 			local inside, outside = nearest(map, { gate.from }, gate.a), nearest(map, { gate.to }, gate.b)
 			local a, b = add(gate.from, gate.a), add(gate.to, gate.b)
 			both(a, inside)
@@ -204,18 +209,18 @@ end
 -- the least to go: back to the street, along it, and on. Every step towards the corner makes that less by as much as any
 -- other choice could gain, so the marker does not swing to and fro.
 local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector3): (number?, Vector3)
-	local at = feet * FLATTEN
 	local best: number?, least = nil, math.huge
 	local place = feet
 	local function look(streets: { Stretch })
 		for _, stretch in streets do
 			if stretch.phase == nil or stretch.phase == way.phase then
 				local from, to = map.points[stretch.a], map.points[stretch.b]
-				local a = from * FLATTEN
-				local along = to * FLATTEN - a
-				local share = math.clamp((at - a):Dot(along) / math.max(along:Dot(along), 1e-6), 0, 1)
-				local gap = (a + along * share - at).Magnitude
+				-- Measured on the ground plan: on a stair, whoever is above the line is not further along it.
+				local along = (to - from) * LEVEL
+				local share = math.clamp((feet - from):Dot(along) / math.max(along:Dot(along), 1e-6), 0, 1)
 				local back = from:Lerp(to, share)
+				local off = back - feet
+				local gap = (off * LEVEL).Magnitude + STOREY * math.max(0, math.abs(off.Y) - RISE)
 				local stray = STRAY_COST * math.max(0, gap - ON_STREET)
 				for _, index in { stretch.a, stretch.b } do
 					local total = stray + (map.points[index] - back).Magnitude + way.left[index]

@@ -37,7 +37,7 @@ public class WardPiece
 
 public class WardPoint { public string Kind, Id, Look; public double[] P; public double Yaw; public double[] S; public Dictionary<string, object> More = new Dictionary<string, object>(); }
 public class WardModule { public string Name; public double[] P; public double Yaw; public double[] S = { 1, 1, 1 }; public string Swap = ""; }
-public class WardGate { public string Id, From, To, License; public double[] A, B; public WardPiece Box; }
+public class WardGate { public bool Leap; /* only gravity carries through it: a shaft */ public string Id, From, To, License; public double[] A, B; public WardPiece Box; }
 public class WardPortal { public string Name; public double[] P; public double Yaw, Wide, High; } // yaw: looking out of the deck
 
 public class WardPlan
@@ -554,7 +554,7 @@ public class WardPlan
             case "gate":
                 {
                     double[] b = Row(a[6]); WardPiece box = Box("GATE", (string)a[1], b[0], b[1], b[2], b[3], b[4], b[5], null); Pieces.Remove(box);
-                    Gates.Add(new WardGate { Id = (string)a[1], From = (string)a[2], To = (string)a[3], A = frame.Point(Row(a[4])), B = frame.Point(Row(a[5])), Box = box, License = Str(o, "license", null) }); break;
+                    Gates.Add(new WardGate { Id = (string)a[1], From = (string)a[2], To = (string)a[3], A = frame.Point(Row(a[4])), B = frame.Point(Row(a[5])), Box = box, License = Str(o, "license", null), Leap = Yes(o, "leap") }); break;
                 }
             default: throw new InvalidDataException("unknown command " + c);
         }
@@ -637,7 +637,7 @@ public class WardPlan
     public string AtlasLuau(string streets)
     {
         StringBuilder s = new StringBuilder(); s.Append("\t").Append(Id).Append(" = {\n\t\tlimits = {\n"); foreach (WardPiece b in Bounds) s.Append("\t\t\t").Append(Zone(b)).Append(",\n"); s.Append("\t\t},\n\t\tgates = {\n");
-        foreach (WardGate g in Gates) s.Append("\t\t\t{ id = ").Append(Q(g.Id)).Append(", from = ").Append(Q(g.From)).Append(", to = ").Append(Q(g.To)).Append(", a = ").Append(Vec(g.A)).Append(", b = ").Append(Vec(g.B)).Append(", way = ").Append(Zone(g.Box)).Append(g.License != null ? ", license = " + Q(g.License) : "").Append(" },\n");
+        foreach (WardGate g in Gates) s.Append("\t\t\t{ id = ").Append(Q(g.Id)).Append(", from = ").Append(Q(g.From)).Append(", to = ").Append(Q(g.To)).Append(", a = ").Append(Vec(g.A)).Append(", b = ").Append(Vec(g.B)).Append(", way = ").Append(Zone(g.Box)).Append(g.License != null ? ", license = " + Q(g.License) : "").Append(g.Leap ? ", leap = true" : "").Append(" },\n");
         s.Append("\t\t},\n\t\tshortcuts = {\n"); foreach (WardPoint p in Points) if (p.Kind == "SHORTCUT") s.Append("\t\t\t{ phase = ").Append(Q(p.Look)).Append(", a = ").Append(Vec(p.P)).Append(", b = ").Append(Vec(p.S)).Append(" },\n");
         return s.Append("\t\t},\n").Append(streets).Append("\t},\n").ToString();
     }
