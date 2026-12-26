@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.2.4-gt002-art-preparation — 2026-12-26 (GT-002, preparação; sem entregas ainda)
+**Added**
+- `build/GravityTown-GT002.rbxlx`: o Gravity Lab com Dispatch, quiosque da Mara e Roof 7, feitos com os 12 modelos originais obrigatórios.
+- Pipeline reproduzível sem upload: `tools/build-art.ps1` e `tools/build-gt002.ps1`.
+- Duas placas físicas que leem o mesmo relógio do HUD.
+- Caixa Roof 7, caixote com etiqueta, trava OPEN/LOCKED, arnês e dial Mk II, prontos mas ainda sem jogo.
+- 9 testes unitários de arte e suíte multicliente com entrada tardia.
+
+**Changed**
+- Luz de fim de tarde, só no place do GT-002.
+
+**Fixed** (durante a preparação)
+- A arte enviada pelo servidor fazia o recém-chegado perder a primeira ancoragem. Agora cada cliente monta as próprias peças.
+
+**Known issues**
+- GT-001-B2: a entrada pode levar até 8 s depois de um engasgo do servidor.
+- Materiais com menos relevo que as fitas; as peças surgem de 3 a 5 s depois de entrar.
+- Celular físico, gamepad e internet real não testados.
+
+**Tests:** [relatório](development/qa/GT-002-PREFLIGHT-QA.md). A build e o código do GT-001 não mudaram.
+
 ## v0.2.3-gt002-handoff — 2026-12-25 (design e assets consolidados)
 - Baseline de execução reúne GT001, canon VHS e biblioteca de 136 GLBs (PR #2/#3/#5), sem modificar fontes/arte original, build ou main.
 - Handoff com layout, regras de interação/loop, batch de arte, paths e IDs, importação e A01–A09; atualizado prompt GT002, status/backlog/decisões/QA. Gate anterior preservado, nenhum teste Roblox executado nesta revisão.

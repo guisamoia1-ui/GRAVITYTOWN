@@ -3,7 +3,7 @@
 | ID | Prioridade | Estado inicial | Tarefa | Depende |
 |---|---|---|---|---|
 | GT-001 | P0 | IN_PROGRESS | Gravity Lab: clock, selective forces, anchor, recovery, HUD/actions, 2 clients | Fundação |
-| GT-002 | P0 | READY (preflight; execução condicionada) | Delivery Loop: local + UP + retorno DOWN, carga/tether, payout idempotente, primeiro upgrade | GT-001 gate |
+| GT-002 | P0 | IN_PROGRESS (preflight e arte isolada; entregas condicionadas ao gate) | Delivery Loop: local + UP + retorno DOWN, carga/tether, payout idempotente, primeiro upgrade | GT-001 gate |
 | GT-003 | P0 | PROPOSED | Dual Factions: seleção, dois hubs, rotas por lado, reputação e fronteira | GT-002 gate |
 | GT-004 | P0 | PROPOSED | Vertical Slice: onboarding, multiplayer, sistemas integrados, mobile/perf, QA | GT-003 gate |
 | GT-005 | P0 | PROPOSED | Persistência versionada/segura, migrações e transações de progressão | Loop validado |
@@ -35,7 +35,8 @@ Pendências abertas pelo GT-001:
 | ID | Severidade | Pendência |
 |---|---|---|
 | GT-001-B1 | P2 | Um toque curto pode se perder quando o servidor ou o cliente trava naquele instante (repro no relatório de QA). |
-| GT-001-T1 | P1 | Playtest em celular físico: conforto, alcance do polegar e FPS. |
+| GT-001-B2 | P2 | Ao entrar, os controles podem demorar até 8 s: um engasgo do servidor deixa o relógio publicado até 0,1 s velho. Causa e correção proposta no [relatório](qa/GT-002-PREFLIGHT-QA.md). |
+| GT-001-T1 | P1 | Playtest em celular físico: conforto, alcance do polegar e FPS. [Roteiro](qa/GT-002-PREFLIGHT-QA.md) pronto. |
 | GT-001-T2 | P2 | Teste com gamepad físico. |
 | GT-001-V1 | P2 | Verificar legibilidade da câmera perto da rede/tela no topo (00:57–01:19); hipótese, não clipping confirmado. |
 | GT-002-UX1 | P2 | Validar ritmo de entrega em ambas as fases para evitar espera passiva, sem alterar o 60/60 antes de medir. |
@@ -46,6 +47,7 @@ Pendências abertas pelo GT-001:
 - [ ] 002.C Máquina de estados/posse de uma carga e representação visual, falha/reset/rejoin.
 - [ ] 002.D Payout/reputação de sessão e upgrade de controle, validação e idempotência.
 - [ ] 002.E Integrar batch original de assets exatos (ver GT-002-ASSET-INTEGRATION e bindings), layer decorativa, relógios sincronizados, caixa/clip sem massa, HUD/câmera; evitar expansão.
+  - Parcial em 2026-12-26: 12 modelos desenhados sem upload e placas sincronizadas; caixa, trava e Mk II prontos, sem ligação com o jogo.
 - [ ] 002.F QA D01–D12 + A01–A09, G regressão, 2 clientes, mobile, gravação de comparação e relatório/PR.
 
 ## Pranchetas e tarefas de criação (biblioteca v1)

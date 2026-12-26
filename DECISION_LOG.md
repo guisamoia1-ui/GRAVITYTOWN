@@ -59,3 +59,9 @@ PR #5 entrega 136 GLBs/38 materiais/manifestos e geradores. Reusar lote exato no
 
 ## D-031 — EXPERIMENTO: layout mínimo + cargo por rota e Mk II único (2026-12-25)
 Dispatch e Mara dentro de SZ_GROUND, Roof 7 na SZ_UPPER (frente/awning adaptada), acesso via Launch e abertura existente. Caixa Roof7 exclusiva UPPER; CrateMedium genérica reetiquetada LOCAL/RETURN. Arnês mínimo e dial de pulso originais só onde asset falta. Clock único, lock visual, proxies existentes. Preserva economia D-027 e 60/60, validar em playtest. Nenhum novo mapa/rig/lançador.
+
+## D-032 — EXPERIMENTO: arte montada em cada cliente, sem upload (2026-12-26, Claude, a validar pelos criadores)
+Contexto: não há autorização para upload permanente, e o conteúdo criado em tempo de execução não fica salvo no `.rbxlx`. Decisão: o place leva malhas e texturas de cor como dados compactos, cada cliente monta as peças uma vez e o servidor replica só marcadores. Alternativas: upload (exige autorização específica); montagem no servidor (testada e rejeitada, porque fazia o recém-chegado perder a primeira ancoragem); blocos simples (perdem a identidade das fitas). Impacto: `src/gt002/client/UptownArt.luau` é o único ponto que muda se os uploads forem autorizados. Limites: sem relevo de material e com 3 a 5 s de montagem ao entrar. Não testado em experiência publicada nem em celular.
+
+## D-033 — EXPERIMENTO: GT-002 em place próprio, sobre o código do GT-001 (2026-12-26, Claude, a validar pelos criadores)
+`gt002.project.json` reutiliza `src/` do GT-001 sem alterá-lo e acrescenta `src/gt002/` e a luz de fim de tarde das fitas. O build do GT-001 continua reproduzível com o hash aprovado. Alternativa: evoluir o mesmo place, o que apagaria a base de comparação.

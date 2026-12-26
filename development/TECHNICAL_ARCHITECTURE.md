@@ -50,4 +50,13 @@ Correspondência entre esta proposta e o código. A árvore completa está no [r
 | Sincronização de entrada | `src/client/SyncGate.luau` | Abre os controles quando o relógio alinha |
 | World por tags e IDs | `src/shared/WorldRegistry.luau` | Tags e atributo `Id`, nunca nomes decorativos |
 
+### Camada de arte do GT-002
+| Parte | Código | Observação |
+|---|---|---|
+| Conversão dos GLBs | `tools/build-art.ps1`, `tools/art/GltfArt.cs` | Lê os originais e gera `build/art/`, que não é versionado |
+| Escolha e posição | `src/gt002/art/catalog.json`, `layout.json` | Recortes, materiais, colisores simples e placas |
+| Montagem no cliente | `src/gt002/client/UptownArt.luau` | Marcadores `UptownArtOrigin`; só decoração, sem colisão nem raycast |
+| Placas | `src/gt002/client/GravityBoards.luau` | Mesmo snapshot e mesmo arredondamento do HUD |
+| Peças no avatar | `src/gt002/server/CargoArt.luau` | Sem massa; mostra o estado, não decide |
+
 Contrato de rede: a linha *anchor/release* da tabela acima previa um `targetId` enviado pelo cliente. Na implementação o cliente envia só o estado do botão, e o servidor escolhe a âncora válida mais próxima.
