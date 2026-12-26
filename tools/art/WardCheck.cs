@@ -139,6 +139,8 @@ public class WardCheck
         foreach (WardGate g in plan.Gates) if (g.Leap) targets.Add(new KeyValuePair<string, double[]>(g.Id, g.From == plan.Id ? g.A : g.B));
         foreach (WardPoint q in plan.Points) if (q.Kind == "SHORTCUT") foreach (double[] end in new double[][] { q.P, q.S })
                 if (end[0] > low[0] + 4 && end[0] < high[0] - 4 && end[1] > low[1] + 4 && end[1] < high[1] - 8 && end[2] > low[2] + 4 && end[2] < high[2] - 4) targets.Add(new KeyValuePair<string, double[]>("quick way", end));
+        foreach (WardPoint p in plan.Points) if (p.Kind == "PERSON" && !Host(p))
+            { double[] spot = Talking(p); if (spot != null) targets.Add(new KeyValuePair<string, double[]>(p.Id, spot)); }
         if (must == 0) { Problems.Add("no gate, terminal or checkpoint"); return; }
         for (int first = 0; first < targets.Count; first++)
         {
@@ -157,6 +159,25 @@ public class WardCheck
                 for (int i = 0; i < route.Points.Count; i++) { int node = Node(route.Points[i], before, i + 1 < route.Points.Count ? route.Points[i + 1] : null); if (before >= 0 && node != before) { long key = (long)Math.Min(before, node) * 100000 + Math.Max(before, node); if (!edges.Contains(key)) { edges.Add(key); } } before = node; }
             }
         }
+    }
+
+    // Somebody who looks at a counter from close by stands behind it, and is met on its other side.
+    bool Host(WardPoint person)
+    {
+        double yaw = person.Yaw * Math.PI / 180;
+        foreach (WardPoint t in plan.Points)
+        {
+            double x = t.P[0] - person.P[0], z = t.P[2] - person.P[2], far = Math.Sqrt(x * x + z * z);
+            if (t.Kind == "TERMINAL" && Math.Abs(t.P[1] - person.P[1]) < 3 && far < 10 && -x * Math.Sin(yaw) - z * Math.Cos(yaw) > 0.8 * far) return true;
+        }
+        return false;
+    }
+    // Where one stands to talk to somebody: in front, or else beside or behind them, wherever there is a covered floor.
+    double[] Talking(WardPoint person)
+    {
+        KitFrame f = KitFrame.Facing(person.P[0], person.P[1], person.P[2], person.Yaw, false);
+        foreach (double[] at in new double[][] { new double[] { 0, 0, -4 }, new double[] { 3, 0, -3 }, new double[] { -3, 0, -3 }, new double[] { 4, 0, 0 }, new double[] { -4, 0, 0 }, new double[] { 0, 0, 4 } }) { double[] p = f.Point(at); if (Foot(p) >= 0) return p; }
+        return null;
     }
 
     // The streets of the ward as a graph, for the guide in the game: the shortest covered ways between all its addresses.
