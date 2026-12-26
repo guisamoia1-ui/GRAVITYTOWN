@@ -1,0 +1,557 @@
+{
+ "id": "UPT-ARC-003",
+ "name": "CafeCounter",
+ "title": "Balcão de rua do café: máquina de cobre, argolas, cintos",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -2.1741,
+   -0.0,
+   -1.1811
+  ],
+  "max": [
+   2.1747,
+   8.6011,
+   1.1813
+  ],
+  "size": [
+   4.3488,
+   8.6011,
+   2.3625
+  ]
+ },
+ "triangles": 4563,
+ "filmTriangles": 7118,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelRed",
+   "UPT_EnamelTeal",
+   "UPT_IronDark",
+   "UPT_Letreiro",
+   "UPT_SteelMetal",
+   "UPT_Tinta",
+   "UPT_WebbingOrange",
+   "UPT_WoodDark",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "Main__WoodLight",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 44,
+   "sizeStuds": [
+    3.61,
+    0.14,
+    1.04
+   ],
+   "centerFromAssetOrigin": [
+    -0.3287,
+    2.67,
+    0.3537
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.3287,
+    -2.67,
+    -0.3537
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "Main__CopperMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 1084,
+   "sizeStuds": [
+    4.3488,
+    6.0273,
+    2.3625
+   ],
+   "centerFromAssetOrigin": [
+    0.0003,
+    3.3616,
+    0.0001
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0003,
+    -3.3616,
+    -0.0001
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Main__EnamelTeal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 44,
+   "sizeStuds": [
+    3.35,
+    2.4,
+    0.68
+   ],
+   "centerFromAssetOrigin": [
+    -0.3287,
+    1.4,
+    0.3037
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.3287,
+    -1.4,
+    -0.3037
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Main__IronDark",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 136,
+   "sizeStuds": [
+    3.45,
+    8.6011,
+    0.9
+   ],
+   "centerFromAssetOrigin": [
+    -0.3287,
+    4.3005,
+    0.3537
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.3287,
+    -4.3005,
+    -0.3537
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Main__BrassMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 328,
+   "sizeStuds": [
+    3.1229,
+    2.5659,
+    0.8693
+   ],
+   "centerFromAssetOrigin": [
+    -0.1644,
+    3.2681,
+    0.5739
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.1644,
+    -3.2681,
+    -0.5739
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Main__SteelMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 1398,
+   "sizeStuds": [
+    2.544,
+    0.9287,
+    0.4688
+   ],
+   "centerFromAssetOrigin": [
+    0.0963,
+    3.2062,
+    0.5111
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0963,
+    -3.2062,
+    -0.5111
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Main__WoodDark",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 64,
+   "sizeStuds": [
+    0.7304,
+    0.1297,
+    0.2744
+   ],
+   "centerFromAssetOrigin": [
+    0.4465,
+    3.42,
+    0.7937
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4465,
+    -3.42,
+    -0.7937
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "Main__EnamelCream",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 152,
+   "sizeStuds": [
+    2.5454,
+    1.6682,
+    0.3703
+   ],
+   "centerFromAssetOrigin": [
+    -0.6864,
+    2.9638,
+    0.7089
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.6864,
+    -2.9638,
+    -0.7089
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Main__EnamelRed",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_EnamelRed",
+   "triangles": 44,
+   "sizeStuds": [
+    0.02,
+    0.1,
+    0.02
+   ],
+   "centerFromAssetOrigin": [
+    0.4463,
+    3.69,
+    0.5637
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4463,
+    -3.69,
+    -0.5637
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c4261d",
+   "transparency": 0
+  },
+  {
+   "name": "Main__WebbingOrange",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_WebbingOrange",
+   "triangles": 432,
+   "sizeStuds": [
+    0.9502,
+    0.936,
+    0.1107
+   ],
+   "centerFromAssetOrigin": [
+    -1.4335,
+    1.62,
+    0.9537
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.4335,
+    -1.62,
+    -0.9537
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9822b",
+   "transparency": 0
+  },
+  {
+   "name": "Main__Text",
+   "component": "Main",
+   "kind": "text",
+   "material": "UPT_Tinta",
+   "triangles": 290,
+   "sizeStuds": [
+    0.7996,
+    0.1118,
+    0.0
+   ],
+   "centerFromAssetOrigin": [
+    -1.4364,
+    2.2943,
+    0.9017
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.4364,
+    -2.2943,
+    -0.9017
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#2a2723",
+   "transparency": 0
+  },
+  {
+   "name": "Main__TextLit",
+   "component": "Main",
+   "kind": "textLit",
+   "material": "UPT_Letreiro",
+   "triangles": 547,
+   "sizeStuds": [
+    1.7151,
+    0.2942,
+    0.0
+   ],
+   "centerFromAssetOrigin": [
+    0.0484,
+    1.549,
+    0.8537
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0484,
+    -1.549,
+    -0.8537
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffdf9e",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  7.3037,
+  -0.0,
+  0.9463
+ ],
+ "lights": [
+  {
+   "at": [
+    -0.4037,
+    6.9,
+    -1.1463
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 130.0,
+   "name": "Balcao_luz"
+  }
+ ],
+ "previewSpot": null,
+ "placements": null,
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.3287,
+     1.4,
+     0.3037
+    ],
+    "size": [
+     3.35,
+     2.4,
+     0.68
+    ]
+   },
+   {
+    "center": [
+     -0.3287,
+     0.12,
+     0.3537
+    ],
+    "size": [
+     3.45,
+     0.24,
+     0.9
+    ]
+   },
+   {
+    "center": [
+     -0.3287,
+     2.67,
+     0.3537
+    ],
+    "size": [
+     3.61,
+     0.14,
+     1.04
+    ]
+   },
+   {
+    "center": [
+     0.4463,
+     2.84,
+     0.3037
+    ],
+    "size": [
+     1.251,
+     0.201,
+     0.741
+    ]
+   }
+  ],
+  "found": 4
+ },
+ "tags": [
+  "Shop",
+  "NpcStation"
+ ],
+ "labels": [
+  {
+   "texto": "VISITORS"
+  },
+  {
+   "texto": "COFFEE"
+  }
+ ],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/chegada.py",
+  "function": "balcao",
+  "filmObjects": [
+   "Balcao",
+   "txt_COFFEE",
+   "txt_VISITORS"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A",
+  "VHS-04A",
+  "REF-002"
+ ],
+ "use": "Posto de trabalho de Mara e entrega de cintos de visitante.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.6,
+   -1,
+   0.45
+  ],
+  [
+   0.5,
+   1,
+   0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "CafeCounter.glb",
+ "glbBytes": 239964
+}

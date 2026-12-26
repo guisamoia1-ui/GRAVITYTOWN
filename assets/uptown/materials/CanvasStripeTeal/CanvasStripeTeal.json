@@ -1,0 +1,18 @@
+{
+ "name": "UPT_CanvasStripeTeal",
+ "kind": "tile",
+ "generatorMaterial": "lona_listra",
+ "studsPerTile": 6.8,
+ "resolution": 512,
+ "baseMaterial": "Fabric",
+ "averageColorSrgb": "#b1b19b",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.85,
+ "seamError": 0.40964,
+ "innerStep": 0.0012,
+ "maps": [
+  "CanvasStripeTeal_Color.jpg",
+  "CanvasStripeTeal_Normal.jpg",
+  "CanvasStripeTeal_Roughness.jpg"
+ ]
+}

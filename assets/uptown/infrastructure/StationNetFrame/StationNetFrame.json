@@ -1,0 +1,293 @@
+{
+ "id": "UPT-INF-041",
+ "name": "StationNetFrame",
+ "title": "Moldura da rede de segurança da estação",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -4.5203,
+   -0.0003,
+   -3.5604
+  ],
+  "max": [
+   4.5221,
+   14.5022,
+   3.56
+  ],
+  "size": [
+   9.0424,
+   14.5024,
+   7.1203
+  ]
+ },
+ "triangles": 3616,
+ "filmTriangles": 3616,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_CopperMetal",
+   "UPT_EnamelTeal",
+   "UPT_HazardStripe",
+   "UPT_IronDark",
+   "UPT_SteelMetal"
+  ]
+ },
+ "components": [
+  {
+   "name": "Main__EnamelTeal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 576,
+   "sizeStuds": [
+    8.3017,
+    7.8014,
+    6.8404
+   ],
+   "centerFromAssetOrigin": [
+    -0.2295,
+    3.9004,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2295,
+    -3.9004,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Main__IronDark",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 1376,
+   "sizeStuds": [
+    9.0424,
+    14.4525,
+    7.1203
+   ],
+   "centerFromAssetOrigin": [
+    0.0009,
+    7.2759,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0009,
+    -7.2759,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Main__HazardStripe",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_HazardStripe",
+   "triangles": 88,
+   "sizeStuds": [
+    0.3807,
+    0.9007,
+    6.8804
+   ],
+   "centerFromAssetOrigin": [
+    -4.21,
+    1.35,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    4.21,
+    -1.35,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e0a02c",
+   "transparency": 0
+  },
+  {
+   "name": "Main__CopperMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 1072,
+   "sizeStuds": [
+    8.5231,
+    4.3326,
+    7.0303
+   ],
+   "centerFromAssetOrigin": [
+    -0.2195,
+    5.4643,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2195,
+    -5.4643,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Main__BrassMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 448,
+   "sizeStuds": [
+    8.5814,
+    0.3621,
+    7.0867
+   ],
+   "centerFromAssetOrigin": [
+    -0.2197,
+    7.98,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2197,
+    -7.98,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Main__SteelMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 56,
+   "sizeStuds": [
+    8.7494,
+    6.3954,
+    6.6144
+   ],
+   "centerFromAssetOrigin": [
+    0.13,
+    11.05,
+    -0.0031
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.13,
+    -11.05,
+    0.0031
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  9.13,
+  0.0,
+  -13.57
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": null,
+ "collision": {
+  "mode": "manual",
+  "boxes": [],
+  "found": 0
+ },
+ "tags": [
+  "SafetyNet"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "moldura_rede",
+  "filmObjects": [
+   "Rede_moldura"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02B",
+  "REF-004-Q2"
+ ],
+ "use": "Estrutura que segura StationNet a 7 studs do chão, por cima da área de entrega.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.8,
+   -1,
+   0.5
+  ],
+  [
+   0.7,
+   1,
+   -0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "StationNetFrame.glb",
+ "glbBytes": 205288
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.2.3-gt002-handoff — 2026-12-25 (design e assets consolidados)
+- Baseline de execução reúne GT001, canon VHS e biblioteca de 136 GLBs (PR #2/#3/#5), sem modificar fontes/arte original, build ou main.
+- Handoff com layout, regras de interação/loop, batch de arte, paths e IDs, importação e A01–A09; atualizado prompt GT002, status/backlog/decisões/QA. Gate anterior preservado, nenhum teste Roblox executado nesta revisão.
+
 ## v0.2.2-vhs-canon — 2026-12-25 (documentação e referências)
 - Quatro fitas UPtown analisadas e 12 stills autênticos catalogados em references/vhs-stills/ e VHS_UPTOWN_CANON.md; matriz de aplicação à mecânica/arte futura.
 - GT-002 agora referencia Roof 7, clip LOCKED, sinalização diegética, cabo/âncora e source-asset audit, sem ampliar o gate de contratos/upgrade. GT-003/006 usam frames para mercado e landmarks; resgate/lifts ficam em GT-007/008/009.

@@ -1,0 +1,18 @@
+{
+ "name": "UPT_Rope",
+ "kind": "tile",
+ "generatorMaterial": "corda",
+ "studsPerTile": 1.0,
+ "resolution": 256,
+ "baseMaterial": "Fabric",
+ "averageColorSrgb": "#ceb78b",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.948,
+ "seamError": 0.00072,
+ "innerStep": 0.0008,
+ "maps": [
+  "Rope_Color.jpg",
+  "Rope_Normal.jpg",
+  "Rope_Roughness.jpg"
+ ]
+}

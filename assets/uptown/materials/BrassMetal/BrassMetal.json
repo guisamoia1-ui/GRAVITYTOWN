@@ -1,0 +1,19 @@
+{
+ "name": "UPT_BrassMetal",
+ "kind": "tile",
+ "generatorMaterial": "latao",
+ "studsPerTile": 4.0,
+ "resolution": 512,
+ "baseMaterial": "Metal",
+ "averageColorSrgb": "#c6994b",
+ "metalnessMean": 1.0,
+ "roughnessMean": 0.302,
+ "seamError": 0.00085,
+ "innerStep": 0.00091,
+ "maps": [
+  "BrassMetal_Color.jpg",
+  "BrassMetal_Metalness.jpg",
+  "BrassMetal_Normal.jpg",
+  "BrassMetal_Roughness.jpg"
+ ]
+}

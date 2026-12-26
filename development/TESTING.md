@@ -66,3 +66,6 @@ Use GT-ID, build/commit, data, ambiente, preparação, passos numerados, esperad
 
 ## Arquivo audiovisual de evolução
 Para cada milestone, registrar captura real curta conforme [política](PROGRESS_VIDEO_ARCHIVE.md) e [log](PROGRESS_VIDEO_LOG.md), enviar ao criador em primeiro lugar, guardar cópia em progress-videos/ e preservar a versão antiga. Não confundir vídeo ou relato de usuário de algumas ações com aprovação de toda a matriz. Captura pode documentar ações observáveis, mas não substituir testes técnicos/G regressão.
+
+## Gate visual e importação GT-002
+A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.

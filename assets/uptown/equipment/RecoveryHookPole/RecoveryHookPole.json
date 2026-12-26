@@ -1,0 +1,197 @@
+{
+ "id": "UPT-EQP-006",
+ "name": "RecoveryHookPole",
+ "title": "Gancho gravitacional: vara de resgate com gancho retrátil",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "ponta da vara",
+ "boundsStuds": {
+  "min": [
+   -0.0907,
+   -4.3704,
+   -0.3569
+  ],
+  "max": [
+   0.0907,
+   0.3674,
+   0.0864
+  ],
+  "size": [
+   0.1814,
+   4.7378,
+   0.4432
+  ]
+ },
+ "triangles": 854,
+ "filmTriangles": 854,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.228,
+  "texelsPerStud": 252.2
+ },
+ "components": [
+  {
+   "name": "Pole",
+   "component": "Pole",
+   "kind": "atlas",
+   "triangles": 584,
+   "sizeStuds": [
+    0.1814,
+    4.2104,
+    0.2767
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -2.2652,
+    -0.052
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    2.2652,
+    0.052
+   ],
+   "openEdges": 96,
+   "doubleSided": false
+  },
+  {
+   "name": "Hook",
+   "component": "Hook",
+   "kind": "atlas",
+   "triangles": 270,
+   "sizeStuds": [
+    0.1088,
+    0.8684,
+    0.4043
+   ],
+   "centerFromAssetOrigin": [
+    -0.0017,
+    -0.0668,
+    -0.1547
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0017,
+    0.0668,
+    0.1547
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "Hook": {
+   "type": "slide",
+   "axis": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 0.34,
+   "unit": "studs"
+  }
+ },
+ "attachments": {
+  "HookSeat": [
+   0.0,
+   0.2,
+   -0.155
+  ],
+  "GripFront": [
+   0.0,
+   -1.95,
+   -0.0
+  ],
+  "GripRear": [
+   0.0,
+   -3.6,
+   -0.0
+  ],
+  "Trigger": [
+   0.0,
+   -2.95,
+   -0.12
+  ],
+  "TetherTail": [
+   0.0,
+   -4.38,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     -2.15,
+     -0.0
+    ],
+    "size": [
+     0.17,
+     4.3,
+     0.17
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Tool",
+  "CargoRecovery"
+ ],
+ "labels": [],
+ "notes": [
+  "Hook sai 0,34 stud quando o gatilho é puxado; o modelo está com o gancho para fora.",
+  "Os filmes não têm um lançador de gancho estilo grapple. Se GT-006 pedir um, precisa ser modelado do zero."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "vara",
+  "filmObjects": [
+   "Vara",
+   "Vara_gancho"
+  ],
+  "tapes": [
+   2
+  ]
+ },
+ "refs": [
+  "VHS-02B",
+  "REF-009-Q1"
+ ],
+ "use": "Recupera a carga que subiu para a rede. É o gancho que existe nos filmes; não dispara nem puxa o jogador.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "Hook": 0
+   }
+  },
+  {
+   "pose": {
+    "Hook": 0.34
+   }
+  }
+ ],
+ "glb": "RecoveryHookPole.glb",
+ "glbBytes": 206180
+}

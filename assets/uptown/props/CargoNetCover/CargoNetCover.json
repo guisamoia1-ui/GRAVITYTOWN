@@ -1,0 +1,155 @@
+{
+ "id": "UPT-PRP-016",
+ "name": "CargoNetCover",
+ "title": "Rede de carga: dobrada e cobrindo a pilha",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "chão, entre os dois estados",
+ "boundsStuds": {
+  "min": [
+   -4.2536,
+   0.1014,
+   -1.7532
+  ],
+  "max": [
+   3.1429,
+   2.7757,
+   1.7536
+  ],
+  "size": [
+   7.3966,
+   2.6743,
+   3.5068
+  ]
+ },
+ "triangles": 11216,
+ "filmTriangles": 11216,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.114,
+  "texelsPerStud": 32.3
+ },
+ "components": [
+  {
+   "name": "NetFolded",
+   "component": "NetFolded",
+   "kind": "atlas",
+   "triangles": 5608,
+   "sizeStuds": [
+    1.2863,
+    0.9358,
+    0.2806
+   ],
+   "centerFromAssetOrigin": [
+    2.4998,
+    2.3078,
+    1.2999
+   ],
+   "pivotFromAssetOrigin": [
+    2.5,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -2.3078,
+    -1.2999
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "NetOverCrates",
+   "component": "NetOverCrates",
+   "kind": "atlas",
+   "triangles": 5608,
+   "sizeStuds": [
+    3.5072,
+    2.2728,
+    3.5068
+   ],
+   "centerFromAssetOrigin": [
+    -2.5,
+    1.2378,
+    0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    -2.5,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -1.2378,
+    -0.0002
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.5553,
+     1.4385,
+     0.0002
+    ],
+    "size": [
+     7.3966,
+     2.6743,
+     3.5068
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Cargo",
+  "Net"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar.",
+  "No filme é uma malha só que se deforma (dobrada, no ar, cobrindo). Aqui são dois estados prontos: animar trocando a visibilidade, ou refazer com ossos.",
+  "Cobre uma pilha de 3,4 x 3,4 studs com 2,2 de altura."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "rede_carga",
+  "filmObjects": [
+   "Rede_carga"
+  ],
+  "tapes": [
+   1
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-004-Q2"
+ ],
+ "use": "Cobrir a pilha de caixotes antes da virada.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "CargoNetCover.glb",
+ "glbBytes": 894864
+}

@@ -53,3 +53,9 @@ Criador pediu aproveitar beleza e mecânicas dos vídeos originais. Foram analis
 
 ## D-029 — EXPERIMENTO: elementos das fitas na primeira entrega (2026-12-25)
 Roof 7 como nome provisório de Upper Dock, etiqueta de destino na caixa, clip LOCKED como feedback do pickup validado, placa diegética ligada ao relógio de fase existente e cabo de ancoragem. Fazem o mesmo loop GT-002 com identidade e feedback, não exigem um novo sistema de carga solta. Recuperação de caixas em rede e lift físico são planejamentos GT-007/009 e GT-008 respectivamente; sem aprovação de escopo adicional. Testar legibilidade e preservar caps, segurança e desempenho.
+
+## D-030 — BASELINE: reuso da biblioteca autoral UPtown (2026-12-25)
+PR #5 entrega 136 GLBs/38 materiais/manifestos e geradores. Reusar lote exato no slice e manter os originais, não recriar nem importar tudo; READY não é PASS de runtime. Primeira arte: Dispatch, Mara, Roof7 compacta e itens das fitas. Priorizar layout/colisões, pipeline reproduzível, sem upload permanente/publicação sem autorização. Ver GT-002-ASSET-INTEGRATION e A01–A09. Fallback registrado se importação bloquear; aprovação de arte exige evidência.
+
+## D-031 — EXPERIMENTO: layout mínimo + cargo por rota e Mk II único (2026-12-25)
+Dispatch e Mara dentro de SZ_GROUND, Roof 7 na SZ_UPPER (frente/awning adaptada), acesso via Launch e abertura existente. Caixa Roof7 exclusiva UPPER; CrateMedium genérica reetiquetada LOCAL/RETURN. Arnês mínimo e dial de pulso originais só onde asset falta. Clock único, lock visual, proxies existentes. Preserva economia D-027 e 60/60, validar em playtest. Nenhum novo mapa/rig/lançador.

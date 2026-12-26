@@ -1,0 +1,19 @@
+{
+ "name": "UptownGoldenHour",
+ "status": "ADAPT",
+ "note": "Valores lidos do código de luz dos filmes (source-generators/film/mapa.py e base.py). As cores valem direto no Roblox; intensidades do Blender não: a coluna robloxStart é ponto de partida a calibrar no Studio e NÃO foi testada.",
+ "film": {
+  "sun": {"colorSrgb": "#ffd6a6", "energy": 6.5, "angularDiameterDeg": 1.2, "directionTowardGroundRoblox": [0.80, -0.36, -0.47]},
+  "skyBeforeSix": {"horizonAwayFromSun": "#d99a6c", "horizonNearSun": "#ffcf85", "midAwayFromSun": "#d3a592", "midNearSun": "#f4c08c", "top": "#8f8d9b", "cloudsAwayFromSun": "#e8a58a", "cloudsNearSun": "#ffe0ae"},
+  "skySunset": {"horizonAwayFromSun": "#e08a58", "horizonNearSun": "#ffab4e", "midAwayFromSun": "#c98a86", "midNearSun": "#f0a06c", "top": "#74769a", "cloudsAwayFromSun": "#e98f78", "cloudsNearSun": "#ffd08a", "sunGlow": "#ffc46a"},
+  "haze": {"startStuds": 14, "exponentialDistanceStuds": 430, "maxAmount": 0.9, "colors": ["#e3ab80", "#ffcf92", "#d6a98c"]},
+  "lampColorSrgb": "#ffb25e",
+  "view": {"transform": "AgX", "look": "Medium High Contrast", "exposure": 0.55}
+ },
+ "palette": {"copper": "#b5673a", "copperDark": "#7d4327", "cream": "#e9d9b6", "petrol": "#1f5f63", "petrolDark": "#153f44", "graphite": "#34383f", "graphiteDark": "#1d2025", "amber": "#ffb347", "brick": "#8c4a34", "brickDark": "#5f3228", "wood": "#7b5232", "brass": "#c79a4b", "steel": "#7b838a", "red": "#c4261d"},
+ "robloxStart": {
+  "Lighting": {"ClockTime": 17.4, "Brightness": 3, "ColorShift_Top": "#ffd6a6", "OutdoorAmbient": "#8f8d9b", "EnvironmentDiffuseScale": 1, "EnvironmentSpecularScale": 1},
+  "Atmosphere": {"Color": "#ffcf92", "Decay": "#d6a98c", "Density": 0.3, "Haze": 1.5, "Glare": 0.3},
+  "PointLightLamp": {"Color": "#ffb25e", "Range": 16, "Brightness": 1.5}
+ }
+}

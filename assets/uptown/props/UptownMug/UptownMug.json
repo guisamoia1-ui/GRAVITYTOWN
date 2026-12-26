@@ -1,0 +1,135 @@
+{
+ "id": "UPT-PRP-003",
+ "name": "UptownMug",
+ "title": "Caneca UPTOWN com argola de segurança",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da caneca",
+ "boundsStuds": {
+  "min": [
+   -0.5664,
+   -0.3114,
+   -0.3168
+  ],
+  "max": [
+   0.3087,
+   0.3242,
+   0.3172
+  ],
+  "size": [
+   0.8751,
+   0.6356,
+   0.634
+  ]
+ },
+ "triangles": 3108,
+ "filmTriangles": 3108,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.716,
+  "texelsPerStud": 221.5
+ },
+ "components": [
+  {
+   "name": "Mug",
+   "component": "Mug",
+   "kind": "atlas",
+   "triangles": 3108,
+   "sizeStuds": [
+    0.8751,
+    0.6356,
+    0.634
+   ],
+   "centerFromAssetOrigin": [
+    -0.1288,
+    0.0064,
+    0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.1288,
+    -0.0064,
+    -0.0002
+   ],
+   "openEdges": 256,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "SafetyRing": [
+   -0.47,
+   -0.215,
+   -0.0
+  ],
+  "Handle": [
+   -0.5,
+   0.02,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "size": [
+     0.62,
+     0.64,
+     0.62
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup",
+  "GravityProp",
+  "Reward"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/elenco4.py",
+  "function": "caneca_uptown",
+  "filmObjects": [
+   "Caneca_uptown"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04A",
+  "VHS-04C"
+ ],
+ "use": "Item de recompensa ou lembrança: é a caneca que o visitante ganha no fim da história.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "UptownMug.glb",
+ "glbBytes": 553768
+}

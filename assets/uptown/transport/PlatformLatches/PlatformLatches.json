@@ -1,0 +1,227 @@
+{
+ "id": "UPT-TRN-003",
+ "name": "PlatformLatches",
+ "title": "Travas de plataforma: garra de chão, alavanca e trinco de carga",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "eixo da garra de chão",
+ "boundsStuds": {
+  "min": [
+   -3.3903,
+   -0.1581,
+   -0.2611
+  ],
+  "max": [
+   0.1611,
+   1.6417,
+   0.2611
+  ],
+  "size": [
+   3.5514,
+   1.7998,
+   0.5221
+  ]
+ },
+ "triangles": 512,
+ "filmTriangles": 512,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.771,
+  "texelsPerStud": 198.0
+ },
+ "components": [
+  {
+   "name": "FloorClaw",
+   "component": "FloorClaw",
+   "kind": "atlas",
+   "triangles": 188,
+   "sizeStuds": [
+    0.7517,
+    1.1774,
+    0.5221
+   ],
+   "centerFromAssetOrigin": [
+    -0.2148,
+    0.4317,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2148,
+    -0.4317,
+    0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LatchLever",
+   "component": "LatchLever",
+   "kind": "atlas",
+   "triangles": 144,
+   "sizeStuds": [
+    0.3242,
+    1.7998,
+    0.4235
+   ],
+   "centerFromAssetOrigin": [
+    -1.6,
+    0.7418,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -1.6,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.7418,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "CargoLatch",
+   "component": "CargoLatch",
+   "kind": "atlas",
+   "triangles": 180,
+   "sizeStuds": [
+    0.5511,
+    0.8164,
+    0.3621
+   ],
+   "centerFromAssetOrigin": [
+    -3.1148,
+    0.3172,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -3.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.1148,
+    -0.3172,
+    0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "FloorClaw": {
+   "type": "rotate",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "min": 0,
+   "max": 58,
+   "unit": "graus"
+  },
+  "LatchLever": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 60,
+   "unit": "graus"
+  },
+  "CargoLatch": {
+   "type": "rotate",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "min": 0,
+   "max": 60,
+   "unit": "graus"
+  }
+ },
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -1.6146,
+     0.7418,
+     0.0
+    ],
+    "size": [
+     3.5514,
+     1.7998,
+     0.5221
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Lock",
+  "Animatable"
+ ],
+ "labels": [],
+ "notes": [
+  "Três peças independentes espaçadas: separar depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2/adereco.py",
+  "function": "garra, trava_plataforma, trinco_suporte",
+  "filmObjects": [
+   "Garra0",
+   "Garra1",
+   "Trava_plataforma",
+   "Trinco"
+  ],
+  "tapes": [
+   1,
+   2
+  ]
+ },
+ "refs": [
+  "VHS-02C",
+  "REF-008-Q3"
+ ],
+ "use": "Seguram a plataforma e a carga antes da subida.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "FloorClaw": 0,
+    "LatchLever": 0,
+    "CargoLatch": 0
+   }
+  },
+  {
+   "pose": {
+    "FloorClaw": 58,
+    "LatchLever": 60,
+    "CargoLatch": 60
+   }
+  }
+ ],
+ "glb": "PlatformLatches.glb",
+ "glbBytes": 360428
+}

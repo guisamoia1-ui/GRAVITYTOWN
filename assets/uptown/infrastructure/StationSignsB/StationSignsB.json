@@ -1,0 +1,363 @@
+{
+ "id": "UPT-INF-033",
+ "name": "StationSignsB",
+ "title": "Placas grandes de orientação (6 peças)",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "canto inferior esquerdo da folha",
+ "boundsStuds": {
+  "min": [
+   -8.8521,
+   -0.0021,
+   -0.0604
+  ],
+  "max": [
+   0.0017,
+   4.8011,
+   0.0305
+  ],
+  "size": [
+   8.8538,
+   4.8032,
+   0.0909
+  ]
+ },
+ "triangles": 1296,
+ "filmTriangles": 15948,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness",
+   "Emissive"
+  ],
+  "atlasUse": 0.882,
+  "texelsPerStud": 106.1
+ },
+ "components": [
+  {
+   "name": "SignVerticalDeliveries",
+   "component": "SignVerticalDeliveries",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    3.1,
+    2.5,
+    0.0903
+   ],
+   "centerFromAssetOrigin": [
+    -1.55,
+    1.25,
+    -0.0152
+   ],
+   "pivotFromAssetOrigin": [
+    -1.55,
+    1.25,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.0151
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignCargoLift2",
+   "component": "SignCargoLift2",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    5.4042,
+    1.0042,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    -6.15,
+    0.5,
+    -0.0149
+   ],
+   "pivotFromAssetOrigin": [
+    -6.15,
+    0.5,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignLift2Roof7",
+   "component": "SignLift2Roof7",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    3.6035,
+    0.6235,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    -1.8,
+    3.16,
+    -0.0149
+   ],
+   "pivotFromAssetOrigin": [
+    -1.8,
+    3.16,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignNetZone",
+   "component": "SignNetZone",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    2.4028,
+    0.8028,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    -5.15,
+    3.25,
+    -0.0149
+   ],
+   "pivotFromAssetOrigin": [
+    -5.15,
+    3.25,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignMarketStairs",
+   "component": "SignMarketStairs",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    3.2021,
+    0.8021,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    -1.6,
+    4.4,
+    -0.0149
+   ],
+   "pivotFromAssetOrigin": [
+    -1.6,
+    4.4,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "SignLookout",
+   "component": "SignLookout",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    2.2014,
+    0.6614,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    -4.65,
+    4.33,
+    -0.0149
+   ],
+   "pivotFromAssetOrigin": [
+    -4.65,
+    4.33,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -4.4252,
+     2.3995,
+     -0.0149
+    ],
+    "size": [
+     8.8538,
+     4.8032,
+     0.0909
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Sign"
+ ],
+ "labels": [
+  {
+   "texto": "VERTICAL DELIVERIES",
+   "altura_studs": 0.16,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "SignVerticalDeliveries",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "ROOF 3   17:20",
+   "altura_studs": 0.144,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "SignVerticalDeliveries",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "ROOF 5   17:40",
+   "altura_studs": 0.144,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "SignVerticalDeliveries",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "ROOF 7   18:00",
+   "altura_studs": 0.144,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "SignVerticalDeliveries",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "RINGS CLOSED BY 17:59",
+   "altura_studs": 0.107,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "SignVerticalDeliveries",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "CARGO LIFT 2",
+   "altura_studs": 0.32,
+   "fonte": "Arial Black",
+   "cor_srgb": "#ffdf9e",
+   "componente": "SignCargoLift2",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "LIFT 2   ROOF 7",
+   "altura_studs": 0.17,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignLift2Roof7",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "NET ZONE",
+   "altura_studs": 0.181,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignNetZone",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "MARKET  STAIRS",
+   "altura_studs": 0.149,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignMarketStairs",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "LOOKOUT",
+   "altura_studs": 0.181,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "SignLookout",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Seis placas independentes numa folha só (uma textura para todas): separar depois de importar.",
+  "CARGO LIFT 2 acende no filme: a textura traz o mapa Emissive."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2/alto3.py",
+  "function": "placa_esm",
+  "filmObjects": [
+   "Avisos",
+   "Placa_carga",
+   "Placas_norte",
+   "Placa_varanda"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02C",
+  "VHS-04B",
+  "REF-005"
+ ],
+ "use": "Horários e direções da estação e do bairro alto.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "StationSignsB.glb",
+ "glbBytes": 477412
+}

@@ -1,0 +1,123 @@
+{
+ "id": "UPT-PRP-034",
+ "name": "CounterCloth",
+ "title": "Pano de balcão",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do pano",
+ "boundsStuds": {
+  "min": [
+   -0.3704,
+   -0.0342,
+   -0.2604
+  ],
+  "max": [
+   0.3704,
+   0.0338,
+   0.2604
+  ],
+  "size": [
+   0.7407,
+   0.0681,
+   0.5207
+  ]
+ },
+ "triangles": 320,
+ "filmTriangles": 320,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.688,
+  "texelsPerStud": 239.0
+ },
+ "components": [
+  {
+   "name": "Cloth",
+   "component": "Cloth",
+   "kind": "atlas",
+   "triangles": 320,
+   "sizeStuds": [
+    0.7407,
+    0.0681,
+    0.5207
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.0002,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0002,
+    -0.0
+   ],
+   "openEdges": 72,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     -0.0002,
+     0.0
+    ],
+    "size": [
+     0.7407,
+     0.0681,
+     0.5207
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup",
+  "GravityProp"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/montar das cenas 1 e 4.py",
+  "function": "bloco Pano",
+  "filmObjects": [
+   "Pano"
+  ],
+  "tapes": [
+   1,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04A"
+ ],
+ "use": "Pano que a dona do café usa no balcão.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "CounterCloth.glb",
+ "glbBytes": 148056
+}

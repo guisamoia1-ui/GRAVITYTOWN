@@ -1,0 +1,412 @@
+{
+ "id": "UPT-ARC-011",
+ "name": "LiftTower",
+ "title": "Torre do elevador com roldanas e mastro da hélice",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -4.5504,
+   -0.001,
+   -12.5217
+  ],
+  "max": [
+   4.551,
+   32.7015,
+   12.5223
+  ],
+  "size": [
+   9.1014,
+   32.7025,
+   25.044
+  ]
+ },
+ "triangles": 6360,
+ "filmTriangles": 6360,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_Bulbo",
+   "UPT_CopperMetal",
+   "UPT_EnamelTeal",
+   "UPT_IronDark",
+   "UPT_SteelMetal"
+  ]
+ },
+ "components": [
+  {
+   "name": "Tower__EnamelTeal",
+   "component": "Tower",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 1044,
+   "sizeStuds": [
+    8.7021,
+    32.7025,
+    10.6014
+   ],
+   "centerFromAssetOrigin": [
+    -0.0004,
+    16.3502,
+    7.022
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0004,
+    -16.3502,
+    -7.022
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Tower__CopperMetal",
+   "component": "Tower",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 2028,
+   "sizeStuds": [
+    8.9042,
+    27.9239,
+    10.7841
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    14.5998,
+    7.0216
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -14.5998,
+    -7.0216
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Tower__IronDark",
+   "component": "Tower",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 396,
+   "sizeStuds": [
+    9.1014,
+    32.2522,
+    11.0017
+   ],
+   "centerFromAssetOrigin": [
+    0.0003,
+    16.325,
+    7.0215
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0003,
+    -16.325,
+    -7.0215
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Tower__BrassMetal",
+   "component": "Tower",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 192,
+   "sizeStuds": [
+    3.4403,
+    1.2407,
+    0.9007
+   ],
+   "centerFromAssetOrigin": [
+    0.0002,
+    29.0,
+    4.7393
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -29.0,
+    -4.7393
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Tower__SteelMetal",
+   "component": "Tower",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 808,
+   "sizeStuds": [
+    5.6557,
+    28.7532,
+    3.7077
+   ],
+   "centerFromAssetOrigin": [
+    1.5678,
+    14.7759,
+    3.4358
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.5678,
+    -14.7759,
+    -3.4358
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Tower__Glow",
+   "component": "Tower",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 420,
+   "sizeStuds": [
+    6.8322,
+    0.3414,
+    9.7163
+   ],
+   "centerFromAssetOrigin": [
+    0.0503,
+    22.2,
+    7.1218
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0503,
+    -22.2,
+    -7.1218
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "FanMast__EnamelTeal",
+   "component": "FanMast",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 128,
+   "sizeStuds": [
+    1.8614,
+    23.6076,
+    1.8617
+   ],
+   "centerFromAssetOrigin": [
+    3.4303,
+    12.2,
+    -11.4385
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.4303,
+    -12.2,
+    11.4385
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "FanMast__IronDark",
+   "component": "FanMast",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 1200,
+   "sizeStuds": [
+    1.6018,
+    24.0671,
+    1.6018
+   ],
+   "centerFromAssetOrigin": [
+    3.43,
+    12.9,
+    -11.4384
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.43,
+    -12.9,
+    11.4384
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "FanMast__CopperMetal",
+   "component": "FanMast",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 144,
+   "sizeStuds": [
+    2.2,
+    1.2,
+    2.1666
+   ],
+   "centerFromAssetOrigin": [
+    3.43,
+    24.0,
+    -11.4384
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.43,
+    -24.0,
+    11.4384
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  8.6,
+  45.6,
+  -43.1216
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": null,
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     30.0,
+     4.7393
+    ],
+    "size": [
+     8.601,
+     0.601,
+     0.501
+    ]
+   },
+   {
+    "center": [
+     3.75,
+     16.8,
+     4.9216
+    ],
+    "size": [
+     0.502,
+     1.502,
+     1.102
+    ]
+   }
+  ],
+  "found": 2
+ },
+ "tags": [
+  "Station",
+  "Landmark"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "torre",
+  "filmObjects": [
+   "Torre",
+   "Mastro_helice"
+  ],
+  "tapes": [
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "REF-004-Q1"
+ ],
+ "use": "Topo do percurso do elevador; GiantFan gira no alto do mastro e DockBell pende na doca.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.8,
+   -1,
+   0.3
+  ],
+  [
+   0.8,
+   -0.7,
+   0.4
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "LiftTower.glb",
+ "glbBytes": 311896
+}

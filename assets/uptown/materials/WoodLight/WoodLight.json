@@ -1,0 +1,18 @@
+{
+ "name": "UPT_WoodLight",
+ "kind": "tile",
+ "generatorMaterial": "mad_clara",
+ "studsPerTile": 5.0,
+ "resolution": 512,
+ "baseMaterial": "Wood",
+ "averageColorSrgb": "#a57848",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.6,
+ "seamError": 0.01788,
+ "innerStep": 0.01464,
+ "maps": [
+  "WoodLight_Color.jpg",
+  "WoodLight_Normal.jpg",
+  "WoodLight_Roughness.jpg"
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "id": "UPT-CHR-015",
+ "name": "TownsfolkSimple",
+ "title": "Moradores simples de longe (5)",
+ "category": "characters",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "chão, meio da fila",
+ "boundsStuds": {
+  "min": [
+   -8.1007,
+   -0.0021,
+   -1.1521
+  ],
+  "max": [
+   8.1014,
+   5.5017,
+   0.9517
+  ],
+  "size": [
+   16.2021,
+   5.5039,
+   2.1038
+  ]
+ },
+ "triangles": 4432,
+ "filmTriangles": 4432,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.764,
+  "texelsPerStud": 56.4
+ },
+ "components": [
+  {
+   "name": "Person0",
+   "component": "Person0",
+   "kind": "atlas",
+   "triangles": 836,
+   "sizeStuds": [
+    2.6025,
+    5.1778,
+    1.2528
+   ],
+   "centerFromAssetOrigin": [
+    -6.7995,
+    2.5875,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    -6.8,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0005,
+    -2.5875,
+    0.05
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Person1",
+   "component": "Person1",
+   "kind": "atlas",
+   "triangles": 888,
+   "sizeStuds": [
+    2.6011,
+    5.5028,
+    2.1017
+   ],
+   "centerFromAssetOrigin": [
+    -3.3995,
+    2.7493,
+    -0.1002
+   ],
+   "pivotFromAssetOrigin": [
+    -3.4,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0005,
+    -2.7493,
+    0.1002
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Person2",
+   "component": "Person2",
+   "kind": "atlas",
+   "triangles": 984,
+   "sizeStuds": [
+    2.6021,
+    5.3141,
+    1.3614
+   ],
+   "centerFromAssetOrigin": [
+    -0.0007,
+    2.6549,
+    0.0793
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0007,
+    -2.6549,
+    -0.0793
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Person3",
+   "component": "Person3",
+   "kind": "atlas",
+   "triangles": 888,
+   "sizeStuds": [
+    2.6031,
+    5.5035,
+    2.1038
+   ],
+   "centerFromAssetOrigin": [
+    3.4005,
+    2.75,
+    -0.1002
+   ],
+   "pivotFromAssetOrigin": [
+    3.4,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0005,
+    -2.75,
+    0.1002
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Person4",
+   "component": "Person4",
+   "kind": "atlas",
+   "triangles": 836,
+   "sizeStuds": [
+    2.6018,
+    5.1782,
+    1.2521
+   ],
+   "centerFromAssetOrigin": [
+    6.8005,
+    2.587,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    6.8,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0005,
+    -2.587,
+    0.05
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0003,
+     2.7498,
+     -0.1002
+    ],
+    "size": [
+     16.2021,
+     5.5039,
+     2.1038
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Background",
+  "Kit"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "gente",
+  "filmObjects": [
+   "Gente0..4",
+   "gente",
+   "gente_v",
+   "Gente_pass0",
+   "Gente_pass1"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "REF-007"
+ ],
+ "use": "Gente parada ao longe; os bairros os posicionam por lista de encaixes.",
+ "previewFront": true,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "TownsfolkSimple.glb",
+ "glbBytes": 970140
+}

@@ -1,0 +1,19 @@
+{
+ "name": "UPT_GlassDark",
+ "kind": "tile",
+ "generatorMaterial": "vidro_escuro",
+ "studsPerTile": 6.0,
+ "resolution": 256,
+ "baseMaterial": "Glass",
+ "averageColorSrgb": "#27343a",
+ "metalnessMean": 0.2,
+ "roughnessMean": 0.08,
+ "seamError": 8e-05,
+ "innerStep": 9e-05,
+ "maps": [
+  "GlassDark_Color.jpg",
+  "GlassDark_Metalness.jpg",
+  "GlassDark_Normal.jpg",
+  "GlassDark_Roughness.jpg"
+ ]
+}

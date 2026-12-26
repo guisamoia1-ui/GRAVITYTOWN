@@ -1,0 +1,279 @@
+{
+ "id": "UPT-ARC-025",
+ "name": "WestCity",
+ "title": "Cidade do vale a oeste, vista da praça",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   4.9148,
+   10.8146,
+   -29.9751
+  ],
+  "max": [
+   32.8859,
+   45.8153,
+   7.4253
+  ],
+  "size": [
+   27.9711,
+   35.0007,
+   37.4004
+  ]
+ },
+ "triangles": 984,
+ "filmTriangles": 984,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrickRed",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_IronDark",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "Landmarks__BrickRed",
+   "component": "Landmarks",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 256,
+   "sizeStuds": [
+    17.4004,
+    35.0007,
+    37.4004
+   ],
+   "centerFromAssetOrigin": [
+    13.615,
+    28.3149,
+    -11.2749
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -13.615,
+    -28.3149,
+    11.2749
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "Landmarks__EnamelCream",
+   "component": "Landmarks",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 128,
+   "sizeStuds": [
+    16.6804,
+    3.2004,
+    36.6804
+   ],
+   "centerFromAssetOrigin": [
+    13.615,
+    36.9151,
+    -11.2749
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -13.615,
+    -36.9151,
+    11.2749
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Landmarks__EnamelTeal",
+   "component": "Landmarks",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 96,
+   "sizeStuds": [
+    4.3873,
+    16.0235,
+    4.3877
+   ],
+   "centerFromAssetOrigin": [
+    30.6156,
+    26.8149,
+    -11.2749
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -30.6156,
+    -26.8149,
+    11.2749
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Landmarks__WoodLight",
+   "component": "Landmarks",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 180,
+   "sizeStuds": [
+    4.4,
+    5.4,
+    4.3332
+   ],
+   "centerFromAssetOrigin": [
+    30.6152,
+    37.5149,
+    -11.2747
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -30.6152,
+    -37.5149,
+    11.2747
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "Landmarks__IronDark",
+   "component": "Landmarks",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 324,
+   "sizeStuds": [
+    4.5414,
+    2.3207,
+    4.4724
+   ],
+   "centerFromAssetOrigin": [
+    30.6152,
+    36.7153,
+    -11.2747
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -30.6152,
+    -36.7153,
+    11.2747
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  -64.6152,
+  -32.8149,
+  2.2747
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": {
+  "file": "WestCity.placements.json",
+  "total": 42,
+  "byAsset": {
+   "HouseKit/House11": 4,
+   "HouseKit/House10": 6,
+   "HouseKit/House09": 6,
+   "HouseKit/House08": 5,
+   "HouseKit/House02": 2,
+   "HouseKit/House00": 4,
+   "HouseKit/House05": 4,
+   "HouseKit/House01": 1,
+   "HouseKit/House04": 3,
+   "HouseKit/House06": 4,
+   "HouseKit/House03": 3
+  }
+ },
+ "collision": {
+  "mode": "manual",
+  "boxes": [],
+  "found": 0
+ },
+ "tags": [
+  "District",
+  "Background"
+ ],
+ "labels": [],
+ "notes": [
+  "Fumaça e brilho de janela do filme (Baforada) não foram exportados: refazer com ParticleEmitter e luz."
+ ],
+ "source": {
+  "generator": "source-generators/film/praca4.py",
+  "function": "cidade_oeste",
+  "filmObjects": [
+   "Marcos_oeste",
+   "casa_oeste"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04B",
+  "REF-007"
+ ],
+ "use": "Fundo da praça baixa: 42 casas e marcos altos.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   1,
+   -0.35,
+   0.5
+  ],
+  [
+   0.8,
+   0.8,
+   0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "WestCity.glb",
+ "glbBytes": 41012
+}

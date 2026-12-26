@@ -45,8 +45,8 @@ Pendências abertas pelo GT-001:
 - [ ] 002.B Dispatch e terminais, rota local, UP e retorno DOWN; waypoint legível.
 - [ ] 002.C Máquina de estados/posse de uma carga e representação visual, falha/reset/rejoin.
 - [ ] 002.D Payout/reputação de sessão e upgrade de controle, validação e idempotência.
-- [ ] 002.E Arte focada em props (refs 001/004/005/008/009), HUD/controles e câmera; evitar expansão.
-- [ ] 002.F QA D01–D12, G regressão, 2 clientes, mobile, gravação de comparação e relatório/PR.
+- [ ] 002.E Integrar batch original de assets exatos (ver GT-002-ASSET-INTEGRATION e bindings), layer decorativa, relógios sincronizados, caixa/clip sem massa, HUD/câmera; evitar expansão.
+- [ ] 002.F QA D01–D12 + A01–A09, G regressão, 2 clientes, mobile, gravação de comparação e relatório/PR.
 
 ## Pranchetas e tarefas de criação (biblioteca v1)
 GT-001 aprovado visualmente, gate final pendente. GT-002 tem prompt revisado com preflight e referências; GT-003 permanece bloqueado pelo gate GT-002; GT-006 tem visual pass definido. Ver [biblioteca](../references/README.md), [GT-002](../prompts/GT-002-DELIVERY.md), [GT-003](../prompts/GT-003-DUAL-FACTIONS.md) e [GT-006](../prompts/GT-006-VISUAL-PASS.md). 
@@ -58,3 +58,5 @@ Os demais detalhes/novos prompts devem indicar imagens específicas do MANIFEST.
 - GT-003/006: rua hero compacta, café/mercado, relógio/landmark, redes e cultura de moradores; referências VHS-01B, VHS-03C, VHS-04A/B.
 - GT-007/009: contrato opcional de recuperar caixa capturada pela rede (VHS-02B); posse/recuperação/co-op, sem drop livre até gate.
 - GT-008: lifts, guinchos e rotas verticais (VHS-04B); GT-012: NPC de visitante/chapters e colecionáveis VHS. Escopo e tuning a detalhar pelos gates.
+
+GT-002 v0.2.3: biblioteca PR #5 consolidada com PR #2/#3 em `feature/gt-002-execution-ready`. Escolher lote finito na [matriz](GT-002-ASSET-INTEGRATION.md), seguir [handoff](GT-002-EXECUTION_HANDOFF.md); design READY, todos checkboxes GT002 continuam abertos. Não confundir READY do catálogo com integração e QA.

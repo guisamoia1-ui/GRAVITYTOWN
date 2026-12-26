@@ -1,0 +1,121 @@
+{
+ "id": "UPT-PRP-010",
+ "name": "WickerBasket",
+ "title": "Cesto de vime com pano",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -0.5345,
+   0.0,
+   -0.5211
+  ],
+  "max": [
+   0.5345,
+   1.0348,
+   0.5211
+  ],
+  "size": [
+   1.0691,
+   1.0348,
+   1.0421
+  ]
+ },
+ "triangles": 1078,
+ "filmTriangles": 1078,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.705,
+  "texelsPerStud": 179.4
+ },
+ "components": [
+  {
+   "name": "Basket",
+   "component": "Basket",
+   "kind": "atlas",
+   "triangles": 1078,
+   "sizeStuds": [
+    1.0691,
+    1.0348,
+    1.0421
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.5174,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.5174,
+    -0.0
+   ],
+   "openEdges": 128,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.5174,
+     0.0
+    ],
+    "size": [
+     1.0691,
+     1.0348,
+     1.0421
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/elenco3.py",
+  "function": "cesto",
+  "filmObjects": [
+   "Cesto"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A"
+ ],
+ "use": "Cesto que a moradora carrega.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "WickerBasket.glb",
+ "glbBytes": 671092
+}

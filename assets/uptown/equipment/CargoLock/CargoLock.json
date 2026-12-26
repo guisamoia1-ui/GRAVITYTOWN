@@ -1,0 +1,362 @@
+{
+ "id": "UPT-EQP-003",
+ "name": "CargoLock",
+ "title": "Mecanismo LOCKED: caixa, tambor OPEN/LOCKED e lâmpadas",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da caixa da trava",
+ "boundsStuds": {
+  "min": [
+   -0.7154,
+   -0.33,
+   -0.221
+  ],
+  "max": [
+   0.37,
+   0.516,
+   0.19
+  ],
+  "size": [
+   1.0854,
+   0.846,
+   0.411
+  ]
+ },
+ "triangles": 1160,
+ "filmTriangles": 2320,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.865,
+  "texelsPerStud": 417.9
+ },
+ "components": [
+  {
+   "name": "Case",
+   "component": "Case",
+   "kind": "atlas",
+   "triangles": 308,
+   "sizeStuds": [
+    1.0854,
+    0.66,
+    0.411
+   ],
+   "centerFromAssetOrigin": [
+    -0.1727,
+    0.0,
+    -0.0155
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.1727,
+    0.0,
+    0.0155
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Drum",
+   "component": "Drum",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    0.6007,
+    0.3807,
+    0.1404
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.02,
+    -0.1398
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.02,
+    -0.14
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0002
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LampOff",
+   "component": "LampOff",
+   "kind": "atlas",
+   "triangles": 240,
+   "sizeStuds": [
+    0.2028,
+    0.1966,
+    0.2028
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.4177,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.38,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0377,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LampRed",
+   "component": "LampRed",
+   "kind": "atlas",
+   "triangles": 48,
+   "sizeStuds": [
+    0.2035,
+    0.0612,
+    0.2035
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.35,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.38,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.03,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LampGreen",
+   "component": "LampGreen",
+   "kind": "atlas",
+   "triangles": 48,
+   "sizeStuds": [
+    0.204,
+    0.0612,
+    0.204
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.35,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.38,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.03,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LampRed_Glow",
+   "component": "LampRed",
+   "kind": "neon",
+   "triangles": 192,
+   "sizeStuds": [
+    0.17,
+    0.17,
+    0.17
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.43,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.38,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.05,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ff1408",
+   "transparency": 0
+  },
+  {
+   "name": "LampGreen_Glow",
+   "component": "LampGreen",
+   "kind": "neon",
+   "triangles": 192,
+   "sizeStuds": [
+    0.17,
+    0.17,
+    0.17
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.43,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.38,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.05,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#18d850",
+   "transparency": 0
+  }
+ ],
+ "motion": {
+  "Drum": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 180,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "Lamp": [
+   0.0,
+   0.43,
+   -0.0
+  ],
+  "CableOut": [
+   -0.7,
+   0.02,
+   -0.13
+  ],
+  "Mount": [
+   -0.0,
+   0.0,
+   0.19
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.0,
+     0.0,
+     0.04
+    ],
+    "size": [
+     0.76,
+     0.68,
+     0.34
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Lock",
+  "StateDisplay"
+ ],
+ "labels": [
+  {
+   "texto": "LOCKED",
+   "altura_studs": 0.128,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "Drum",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "OPEN",
+   "altura_studs": 0.128,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "Drum",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Em repouso o modelo mostra OPEN (vermelho). Girar Drum 180 graus mostra LOCKED (verde).",
+  "LampOff, LampRed e LampGreen ocupam o mesmo lugar: deixar visível só uma."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "trava",
+  "filmObjects": [
+   "Trava_caixa",
+   "Trava_tambor",
+   "txt_OPEN",
+   "txt_LOCKED",
+   "Trava_luz_off",
+   "Trava_luz_verm",
+   "Trava_luz_verde"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02C",
+  "REF-008-Q3"
+ ],
+ "use": "Mostrador físico do estado da carga. Precisa ser lido em três tempos: OPEN, mudança, LOCKED.",
+ "previewFront": true,
+ "previewStates": [
+  {
+   "hide": [
+    "LampOff",
+    "LampGreen"
+   ]
+  },
+  {
+   "hide": [
+    "LampOff",
+    "LampRed"
+   ],
+   "pose": {
+    "Drum": 180
+   }
+  }
+ ],
+ "glb": "CargoLock.glb",
+ "glbBytes": 407028
+}

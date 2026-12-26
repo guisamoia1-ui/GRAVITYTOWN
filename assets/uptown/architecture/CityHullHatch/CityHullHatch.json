@@ -1,0 +1,1289 @@
+{
+ "id": "UPT-ARC-010",
+ "name": "CityHullHatch",
+ "title": "Casco da cidade alta com a escotilha do elevador",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -61.0007,
+   -0.0007,
+   -17.3268
+  ],
+  "max": [
+   60.9999,
+   51.2193,
+   17.3271
+  ],
+  "size": [
+   122.0007,
+   51.22,
+   34.6539
+  ]
+ },
+ "triangles": 8620,
+ "filmTriangles": 8620,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_BulboLonge",
+   "UPT_Casco",
+   "UPT_CopperMetal",
+   "UPT_EnamelTeal",
+   "UPT_HazardStripe",
+   "UPT_IronDark",
+   "UPT_LuzAlta",
+   "UPT_SteelMetal"
+  ]
+ },
+ "components": [
+  {
+   "name": "Hull__Casco",
+   "component": "Hull",
+   "kind": "plain",
+   "material": "UPT_Casco",
+   "triangles": 576,
+   "sizeStuds": [
+    121.0032,
+    7.0539,
+    34.1539
+   ],
+   "centerFromAssetOrigin": [
+    0.0002,
+    32.3941,
+    0.2502
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -32.3941,
+    -0.2502
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3b3f42",
+   "transparency": 0
+  },
+  {
+   "name": "Hull__IronDark",
+   "component": "Hull",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 660,
+   "sizeStuds": [
+    117.2028,
+    6.3542,
+    32.9042
+   ],
+   "centerFromAssetOrigin": [
+    -0.7,
+    31.3943,
+    0.025
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.7,
+    -31.3943,
+    -0.025
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Hull__CopperMetal",
+   "component": "Hull",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 416,
+   "sizeStuds": [
+    122.0007,
+    36.2221,
+    34.5025
+   ],
+   "centerFromAssetOrigin": [
+    -0.0004,
+    18.1104,
+    -0.0755
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0004,
+    -18.1104,
+    0.0755
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Hull__HazardStripe",
+   "component": "Hull",
+   "kind": "tile",
+   "material": "UPT_HazardStripe",
+   "triangles": 48,
+   "sizeStuds": [
+    10.3021,
+    0.102,
+    11.9014
+   ],
+   "centerFromAssetOrigin": [
+    -1.5,
+    28.7993,
+    4.175
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.5,
+    -28.7993,
+    -4.175
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e0a02c",
+   "transparency": 0
+  },
+  {
+   "name": "Hull__BrassMetal",
+   "component": "Hull",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 2348,
+   "sizeStuds": [
+    25.2575,
+    0.7035,
+    16.9109
+   ],
+   "centerFromAssetOrigin": [
+    -2.0066,
+    28.3693,
+    3.9951
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.0066,
+    -28.3693,
+    -3.9951
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Hull__Glow",
+   "component": "Hull",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 1296,
+   "sizeStuds": [
+    35.7833,
+    0.6042,
+    0.5951
+   ],
+   "centerFromAssetOrigin": [
+    -0.8903,
+    27.9193,
+    16.375
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.8903,
+    -27.9193,
+    -16.375
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "Hull__SteelMetal",
+   "component": "Hull",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 2520,
+   "sizeStuds": [
+    13.8774,
+    7.7615,
+    1.4038
+   ],
+   "centerFromAssetOrigin": [
+    -1.35,
+    25.7031,
+    11.3752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.35,
+    -25.7031,
+    -11.3752
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Hull__EnamelTeal",
+   "component": "Hull",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 672,
+   "sizeStuds": [
+    72.3428,
+    2.0042,
+    3.1237
+   ],
+   "centerFromAssetOrigin": [
+    -1.0,
+    33.7193,
+    1.175
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.0,
+    -33.7193,
+    -1.175
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "UpperBeams__Casco",
+   "component": "UpperBeams",
+   "kind": "plain",
+   "material": "UPT_Casco",
+   "triangles": 72,
+   "sizeStuds": [
+    15.4035,
+    3.7025,
+    17.0014
+   ],
+   "centerFromAssetOrigin": [
+    -1.5,
+    40.5698,
+    4.175
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.5,
+    -40.5698,
+    -4.175
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3b3f42",
+   "transparency": 0
+  },
+  {
+   "name": "SkyGlow__Glow",
+   "component": "SkyGlow",
+   "kind": "neon",
+   "material": "UPT_LuzAlta",
+   "triangles": 12,
+   "sizeStuds": [
+    25.4,
+    0.2,
+    31.0
+   ],
+   "centerFromAssetOrigin": [
+    -1.5,
+    51.1193,
+    1.175
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.5,
+    -51.1193,
+    -1.175
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#bfeaf2",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  10.5,
+  13.8807,
+  -40.175
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": null,
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     48.5,
+     35.1193,
+     -1.825
+    ],
+    "size": [
+     24.004,
+     1.604,
+     30.004
+    ]
+   },
+   {
+    "center": [
+     -49.5,
+     33.1193,
+     2.175
+    ],
+    "size": [
+     22.003,
+     1.603,
+     26.003
+    ]
+   },
+   {
+    "center": [
+     10.85,
+     31.1193,
+     1.925
+    ],
+    "size": [
+     15.301,
+     1.601,
+     29.501
+    ]
+   },
+   {
+    "center": [
+     -13.35,
+     31.1193,
+     1.925
+    ],
+    "size": [
+     14.3,
+     1.6,
+     29.5
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     31.1193,
+     -7.075
+    ],
+    "size": [
+     9.402,
+     1.602,
+     11.502
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     30.6193,
+     -12.825
+    ],
+    "size": [
+     39.602,
+     2.902,
+     1.002
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     30.6193,
+     16.675
+    ],
+    "size": [
+     39.601,
+     2.901,
+     1.001
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     31.1193,
+     13.175
+    ],
+    "size": [
+     9.401,
+     1.601,
+     7.001
+    ]
+   },
+   {
+    "center": [
+     18.5,
+     30.6193,
+     1.925
+    ],
+    "size": [
+     1.001,
+     2.901,
+     29.901
+    ]
+   },
+   {
+    "center": [
+     -20.5,
+     30.6193,
+     1.925
+    ],
+    "size": [
+     1.0,
+     2.9,
+     29.9
+    ]
+   },
+   {
+    "center": [
+     36.5,
+     34.9193,
+     -1.825
+    ],
+    "size": [
+     1.004,
+     2.604,
+     30.404
+    ]
+   },
+   {
+    "center": [
+     60.5,
+     34.9193,
+     -1.825
+    ],
+    "size": [
+     1.0,
+     2.6,
+     30.4
+    ]
+   },
+   {
+    "center": [
+     -38.5,
+     32.9193,
+     2.175
+    ],
+    "size": [
+     1.002,
+     2.602,
+     26.402
+    ]
+   },
+   {
+    "center": [
+     -60.5,
+     32.9193,
+     2.175
+    ],
+    "size": [
+     1.001,
+     2.601,
+     26.401
+    ]
+   },
+   {
+    "center": [
+     48.5,
+     34.9193,
+     -16.825
+    ],
+    "size": [
+     24.604,
+     2.604,
+     1.004
+    ]
+   },
+   {
+    "center": [
+     48.5,
+     34.9193,
+     13.175
+    ],
+    "size": [
+     24.603,
+     2.603,
+     1.003
+    ]
+   },
+   {
+    "center": [
+     -49.5,
+     32.9193,
+     -10.825
+    ],
+    "size": [
+     22.601,
+     2.601,
+     1.001
+    ]
+   },
+   {
+    "center": [
+     -49.5,
+     32.9193,
+     15.175
+    ],
+    "size": [
+     22.6,
+     2.6,
+     1.0
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     29.2693,
+     -2.225
+    ],
+    "size": [
+     38.004,
+     0.804,
+     0.804
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     29.2693,
+     10.575
+    ],
+    "size": [
+     38.004,
+     0.804,
+     0.803
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     29.2693,
+     12.675
+    ],
+    "size": [
+     38.003,
+     0.803,
+     0.803
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     29.2693,
+     -8.825
+    ],
+    "size": [
+     38.0,
+     0.8,
+     0.8
+    ]
+   },
+   {
+    "center": [
+     27.5,
+     32.7193,
+     1.175
+    ],
+    "size": [
+     18.002,
+     0.402,
+     3.002
+    ]
+   },
+   {
+    "center": [
+     -29.5,
+     32.7193,
+     1.175
+    ],
+    "size": [
+     18.001,
+     0.401,
+     3.001
+    ]
+   },
+   {
+    "center": [
+     43.6,
+     34.0193,
+     -1.825
+    ],
+    "size": [
+     0.604,
+     1.104,
+     29.204
+    ]
+   },
+   {
+    "center": [
+     40.8,
+     34.0193,
+     -1.825
+    ],
+    "size": [
+     0.604,
+     1.104,
+     29.203
+    ]
+   },
+   {
+    "center": [
+     6.1,
+     30.0193,
+     1.925
+    ],
+    "size": [
+     0.554,
+     1.204,
+     29.104
+    ]
+   },
+   {
+    "center": [
+     57.6,
+     34.0193,
+     -1.825
+    ],
+    "size": [
+     0.603,
+     1.103,
+     29.203
+    ]
+   },
+   {
+    "center": [
+     38.0,
+     34.0193,
+     -1.825
+    ],
+    "size": [
+     0.603,
+     1.103,
+     29.203
+    ]
+   },
+   {
+    "center": [
+     54.8,
+     34.0193,
+     -1.825
+    ],
+    "size": [
+     0.602,
+     1.102,
+     29.202
+    ]
+   },
+   {
+    "center": [
+     -7.9,
+     30.0193,
+     1.925
+    ],
+    "size": [
+     0.553,
+     1.203,
+     29.103
+    ]
+   },
+   {
+    "center": [
+     52.0,
+     34.0193,
+     -1.825
+    ],
+    "size": [
+     0.601,
+     1.101,
+     29.201
+    ]
+   },
+   {
+    "center": [
+     17.3,
+     30.0193,
+     1.925
+    ],
+    "size": [
+     0.552,
+     1.202,
+     29.102
+    ]
+   },
+   {
+    "center": [
+     -10.7,
+     30.0193,
+     1.925
+    ],
+    "size": [
+     0.552,
+     1.202,
+     29.102
+    ]
+   },
+   {
+    "center": [
+     49.2,
+     34.0193,
+     -1.825
+    ],
+    "size": [
+     0.601,
+     1.101,
+     29.201
+    ]
+   },
+   {
+    "center": [
+     -13.5,
+     30.0193,
+     1.925
+    ],
+    "size": [
+     0.551,
+     1.201,
+     29.101
+    ]
+   },
+   {
+    "center": [
+     14.5,
+     30.0193,
+     1.925
+    ],
+    "size": [
+     0.551,
+     1.201,
+     29.101
+    ]
+   },
+   {
+    "center": [
+     46.4,
+     34.0193,
+     -1.825
+    ],
+    "size": [
+     0.6,
+     1.1,
+     29.2
+    ]
+   },
+   {
+    "center": [
+     -16.3,
+     30.0193,
+     1.925
+    ],
+    "size": [
+     0.551,
+     1.201,
+     29.101
+    ]
+   },
+   {
+    "center": [
+     11.7,
+     30.0193,
+     1.925
+    ],
+    "size": [
+     0.551,
+     1.201,
+     29.101
+    ]
+   },
+   {
+    "center": [
+     -19.1,
+     30.0193,
+     1.925
+    ],
+    "size": [
+     0.55,
+     1.2,
+     29.1
+    ]
+   },
+   {
+    "center": [
+     8.9,
+     30.0193,
+     1.925
+    ],
+    "size": [
+     0.55,
+     1.2,
+     29.1
+    ]
+   },
+   {
+    "center": [
+     -53.4,
+     32.0193,
+     2.175
+    ],
+    "size": [
+     0.604,
+     1.104,
+     25.204
+    ]
+   },
+   {
+    "center": [
+     -56.2,
+     32.0193,
+     2.175
+    ],
+    "size": [
+     0.604,
+     1.104,
+     25.203
+    ]
+   },
+   {
+    "center": [
+     -59.0,
+     32.0193,
+     2.175
+    ],
+    "size": [
+     0.603,
+     1.103,
+     25.203
+    ]
+   },
+   {
+    "center": [
+     -42.2,
+     32.0193,
+     2.175
+    ],
+    "size": [
+     0.602,
+     1.102,
+     25.202
+    ]
+   },
+   {
+    "center": [
+     -45.0,
+     32.0193,
+     2.175
+    ],
+    "size": [
+     0.601,
+     1.101,
+     25.201
+    ]
+   },
+   {
+    "center": [
+     -47.8,
+     32.0193,
+     2.175
+    ],
+    "size": [
+     0.601,
+     1.101,
+     25.201
+    ]
+   },
+   {
+    "center": [
+     -50.6,
+     32.0193,
+     2.175
+    ],
+    "size": [
+     0.6,
+     1.1,
+     25.2
+    ]
+   },
+   {
+    "center": [
+     3.22,
+     29.76,
+     4.175
+    ],
+    "size": [
+     0.561,
+     2.023,
+     12.004
+    ]
+   },
+   {
+    "center": [
+     -6.22,
+     29.76,
+     4.175
+    ],
+    "size": [
+     0.56,
+     2.021,
+     12.003
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     29.7588,
+     -1.345
+    ],
+    "size": [
+     10.4,
+     2.021,
+     0.562
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     29.76,
+     9.695
+    ],
+    "size": [
+     10.403,
+     2.022,
+     0.561
+    ]
+   },
+   {
+    "center": [
+     -5.1,
+     30.0193,
+     -7.075
+    ],
+    "size": [
+     0.554,
+     1.204,
+     11.104
+    ]
+   },
+   {
+    "center": [
+     3.3,
+     30.0193,
+     -7.075
+    ],
+    "size": [
+     0.553,
+     1.203,
+     11.103
+    ]
+   },
+   {
+    "center": [
+     0.5,
+     30.0193,
+     -7.075
+    ],
+    "size": [
+     0.552,
+     1.202,
+     11.102
+    ]
+   },
+   {
+    "center": [
+     -2.3,
+     30.0193,
+     -7.075
+    ],
+    "size": [
+     0.551,
+     1.201,
+     11.101
+    ]
+   },
+   {
+    "center": [
+     1.7,
+     39.1193,
+     4.175
+    ],
+    "size": [
+     0.351,
+     0.801,
+     17.001
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     39.1193,
+     4.175
+    ],
+    "size": [
+     0.351,
+     0.801,
+     17.001
+    ]
+   },
+   {
+    "center": [
+     -4.7,
+     39.1193,
+     4.175
+    ],
+    "size": [
+     0.35,
+     0.8,
+     17.0
+    ]
+   },
+   {
+    "center": [
+     -5.1,
+     30.0193,
+     13.175
+    ],
+    "size": [
+     0.554,
+     1.203,
+     6.603
+    ]
+   },
+   {
+    "center": [
+     3.3,
+     30.0193,
+     13.175
+    ],
+    "size": [
+     0.553,
+     1.203,
+     6.603
+    ]
+   },
+   {
+    "center": [
+     0.5,
+     30.0193,
+     13.175
+    ],
+    "size": [
+     0.551,
+     1.201,
+     6.601
+    ]
+   },
+   {
+    "center": [
+     -2.3,
+     30.0193,
+     13.175
+    ],
+    "size": [
+     0.55,
+     1.2,
+     6.6
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     42.1193,
+     0.175
+    ],
+    "size": [
+     15.404,
+     0.604,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     42.1193,
+     4.175
+    ],
+    "size": [
+     15.403,
+     0.603,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     -1.5,
+     42.1193,
+     8.175
+    ],
+    "size": [
+     15.402,
+     0.602,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     -4.8,
+     30.6193,
+     -12.825
+    ],
+    "size": [
+     0.304,
+     3.004,
+     1.304
+    ]
+   },
+   {
+    "center": [
+     -19.5,
+     30.6193,
+     -12.825
+    ],
+    "size": [
+     0.304,
+     3.004,
+     1.304
+    ]
+   },
+   {
+    "center": [
+     9.9,
+     30.6193,
+     -12.825
+    ],
+    "size": [
+     0.304,
+     3.004,
+     1.304
+    ]
+   },
+   {
+    "center": [
+     -9.0,
+     30.6193,
+     16.675
+    ],
+    "size": [
+     0.304,
+     3.004,
+     1.304
+    ]
+   },
+   {
+    "center": [
+     5.7,
+     30.6193,
+     16.675
+    ],
+    "size": [
+     0.304,
+     3.004,
+     1.304
+    ]
+   }
+  ],
+  "found": 88
+ },
+ "tags": [
+  "Landmark",
+  "District"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "casco",
+  "filmObjects": [
+   "Casco",
+   "Alto_vigas",
+   "Luz_alta"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02C",
+  "VHS-03A",
+  "REF-007"
+ ],
+ "use": "Teto da cidade baixa: a plataforma entra por uma abertura de 9,4 x 11 studs.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.5,
+   -1,
+   -0.45
+  ],
+  [
+   0.6,
+   -0.8,
+   0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "CityHullHatch.glb",
+ "glbBytes": 454804
+}

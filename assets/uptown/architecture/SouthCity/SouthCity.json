@@ -1,0 +1,1233 @@
+{
+ "id": "UPT-ARC-024",
+ "name": "SouthCity",
+ "title": "Cidade baixa ao sul, vista do mirante",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -940.2367,
+   -0.0003,
+   -528.9887
+  ],
+  "max": [
+   940.2367,
+   161.1373,
+   528.9886
+  ],
+  "size": [
+   1880.4734,
+   161.1377,
+   1057.9772
+  ]
+ },
+ "triangles": 20606,
+ "filmTriangles": 20606,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrickCream",
+   "UPT_BrickRed",
+   "UPT_CliffRock",
+   "UPT_CorrugatedTeal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_IronDark",
+   "UPT_RoofMetal",
+   "UPT_WindowLit_A",
+   "UPT_WindowLit_B",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "Ground__CliffRock",
+   "component": "Ground",
+   "kind": "tile",
+   "material": "UPT_CliffRock",
+   "triangles": 10400,
+   "sizeStuds": [
+    330.4003,
+    28.2363,
+    518.0003
+   ],
+   "centerFromAssetOrigin": [
+    138.375,
+    64.1531,
+    -269.9885
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -138.375,
+    -64.1531,
+    269.9885
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#7a6a5c",
+   "transparency": 0
+  },
+  {
+   "name": "Streets__BrickRed",
+   "component": "Streets",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 896,
+   "sizeStuds": [
+    138.4024,
+    65.8893,
+    164.4035
+   ],
+   "centerFromAssetOrigin": [
+    45.5754,
+    100.4925,
+    -320.9887
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -45.5754,
+    -100.4925,
+    320.9887
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "Streets__EnamelCream",
+   "component": "Streets",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 448,
+   "sizeStuds": [
+    137.4825,
+    18.033,
+    163.4835
+   ],
+   "centerFromAssetOrigin": [
+    45.5754,
+    111.8206,
+    -320.9887
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -45.5754,
+    -111.8206,
+    320.9887
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Streets__BrickCream",
+   "component": "Streets",
+   "kind": "tile",
+   "material": "UPT_BrickCream",
+   "triangles": 36,
+   "sizeStuds": [
+    85.0004,
+    29.5799,
+    169.001
+   ],
+   "centerFromAssetOrigin": [
+    60.075,
+    85.2549,
+    -372.4885
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -60.075,
+    -85.2549,
+    372.4885
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb48d",
+   "transparency": 0
+  },
+  {
+   "name": "Streets__IronDark",
+   "component": "Streets",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 66,
+   "sizeStuds": [
+    131.0038,
+    17.5469,
+    162.3358
+   ],
+   "centerFromAssetOrigin": [
+    37.0747,
+    94.6717,
+    -369.1548
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -37.0747,
+    -94.6717,
+    369.1548
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Streets__RoofMetal",
+   "component": "Streets",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 48,
+   "sizeStuds": [
+    131.0025,
+    17.5472,
+    162.5007
+   ],
+   "centerFromAssetOrigin": [
+    37.0747,
+    94.6726,
+    -375.738
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -37.0747,
+    -94.6726,
+    375.738
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "Streets__WindowLit",
+   "component": "Streets",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 420,
+   "sizeStuds": [
+    129.4956,
+    15.8743,
+    129.204
+   ],
+   "centerFromAssetOrigin": [
+    36.7902,
+    84.3091,
+    -352.3883
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -36.7902,
+    -84.3091,
+    352.3883
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "Streets__WindowLit_2",
+   "component": "Streets",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 240,
+   "sizeStuds": [
+    91.2034,
+    15.874,
+    165.4664
+   ],
+   "centerFromAssetOrigin": [
+    16.9746,
+    84.3089,
+    -372.114
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -16.9746,
+    -84.3089,
+    372.114
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "Streets__CorrugatedTeal",
+   "component": "Streets",
+   "kind": "tile",
+   "material": "UPT_CorrugatedTeal",
+   "triangles": 24,
+   "sizeStuds": [
+    39.0004,
+    15.0,
+    50.0003
+   ],
+   "centerFromAssetOrigin": [
+    -8.9253,
+    78.999,
+    -327.9885
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    8.9253,
+    -78.999,
+    327.9885
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#2b6d70",
+   "transparency": 0
+  },
+  {
+   "name": "Streets__EnamelTeal",
+   "component": "Streets",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 288,
+   "sizeStuds": [
+    108.5434,
+    44.818,
+    118.5426
+   ],
+   "centerFromAssetOrigin": [
+    41.5756,
+    91.7565,
+    -316.9883
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -41.5756,
+    -91.7565,
+    316.9883
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Streets__WoodLight",
+   "component": "Streets",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 540,
+   "sizeStuds": [
+    108.401,
+    16.7938,
+    118.3035
+   ],
+   "centerFromAssetOrigin": [
+    41.5747,
+    113.7566,
+    -316.988
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -41.5747,
+    -113.7566,
+    316.988
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "Ridges__CliffRock",
+   "component": "Ridges",
+   "kind": "tile",
+   "material": "UPT_CliffRock",
+   "triangles": 7200,
+   "sizeStuds": [
+    1880.4734,
+    161.1377,
+    930.6792
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    80.5685,
+    63.649
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -80.5685,
+    -63.649
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#7a6a5c",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  17.4251,
+  -90.0,
+  430.9883
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": {
+  "file": "SouthCity.placements.json",
+  "total": 346,
+  "byAsset": {
+   "HouseKit/House11": 29,
+   "HouseKit/House07": 28,
+   "HouseKit/House10": 31,
+   "HouseKit/House03": 26,
+   "HouseKit/House08": 24,
+   "HouseKit/House02": 25,
+   "HouseKit/House09": 37,
+   "HouseKit/House05": 21,
+   "HouseKit/House04": 39,
+   "HouseKit/House01": 22,
+   "HouseKit/House00": 26,
+   "HouseKit/House06": 22,
+   "TownsfolkSimple/Person0": 4,
+   "TownsfolkSimple/Person1": 3,
+   "TownsfolkSimple/Person2": 3,
+   "TownsfolkSimple/Person3": 3,
+   "TownsfolkSimple/Person4": 3
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     52.5749,
+     88.0441,
+     -436.9883
+    ],
+    "size": [
+     26.001,
+     24.001,
+     40.001
+    ]
+   },
+   {
+    "center": [
+     82.5749,
+     80.4653,
+     -300.9883
+    ],
+    "size": [
+     40.001,
+     20.001,
+     26.001
+    ]
+   },
+   {
+    "center": [
+     34.5749,
+     81.654,
+     -346.9883
+    ],
+    "size": [
+     34.0,
+     16.0,
+     22.0
+    ]
+   },
+   {
+    "center": [
+     -3.4251,
+     78.999,
+     -312.9883
+    ],
+    "size": [
+     28.0,
+     15.0,
+     20.0
+    ]
+   },
+   {
+    "center": [
+     -19.4251,
+     79.4004,
+     -342.9883
+    ],
+    "size": [
+     18.001,
+     13.001,
+     20.001
+    ]
+   },
+   {
+    "center": [
+     39.4749,
+     88.0441,
+     -451.9883
+    ],
+    "size": [
+     0.203,
+     8.403,
+     5.718
+    ]
+   },
+   {
+    "center": [
+     39.4749,
+     88.0441,
+     -441.9883
+    ],
+    "size": [
+     0.203,
+     8.403,
+     5.717
+    ]
+   },
+   {
+    "center": [
+     39.4749,
+     88.0441,
+     -431.9883
+    ],
+    "size": [
+     0.202,
+     8.402,
+     5.716
+    ]
+   },
+   {
+    "center": [
+     39.4749,
+     88.0441,
+     -421.9883
+    ],
+    "size": [
+     0.201,
+     8.401,
+     5.716
+    ]
+   },
+   {
+    "center": [
+     62.4749,
+     80.4653,
+     -310.7383
+    ],
+    "size": [
+     0.203,
+     7.003,
+     3.717
+    ]
+   },
+   {
+    "center": [
+     62.4749,
+     80.4653,
+     -304.2383
+    ],
+    "size": [
+     0.202,
+     7.002,
+     3.716
+    ]
+   },
+   {
+    "center": [
+     62.4749,
+     80.4653,
+     -297.7383
+    ],
+    "size": [
+     0.201,
+     7.001,
+     3.716
+    ]
+   },
+   {
+    "center": [
+     62.4749,
+     80.4653,
+     -291.2383
+    ],
+    "size": [
+     0.201,
+     7.001,
+     3.715
+    ]
+   },
+   {
+    "center": [
+     99.7177,
+     80.4653,
+     -287.8883
+    ],
+    "size": [
+     3.641,
+     7.004,
+     0.204
+    ]
+   },
+   {
+    "center": [
+     94.0034,
+     80.4653,
+     -287.8883
+    ],
+    "size": [
+     3.64,
+     7.003,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     88.2891,
+     80.4653,
+     -287.8883
+    ],
+    "size": [
+     3.639,
+     7.003,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     82.5749,
+     80.4653,
+     -287.8883
+    ],
+    "size": [
+     3.638,
+     7.002,
+     0.202
+    ]
+   },
+   {
+    "center": [
+     76.8606,
+     80.4653,
+     -287.8883
+    ],
+    "size": [
+     3.638,
+     7.001,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     71.1463,
+     80.4653,
+     -287.8883
+    ],
+    "size": [
+     3.637,
+     7.001,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     65.432,
+     80.4653,
+     -287.8883
+    ],
+    "size": [
+     3.636,
+     7.0,
+     0.2
+    ]
+   },
+   {
+    "center": [
+     63.7177,
+     88.0441,
+     -416.8883
+    ],
+    "size": [
+     2.368,
+     8.404,
+     0.204
+    ]
+   },
+   {
+    "center": [
+     60.0034,
+     88.0441,
+     -416.8883
+    ],
+    "size": [
+     2.367,
+     8.403,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     56.2891,
+     88.0441,
+     -416.8883
+    ],
+    "size": [
+     2.366,
+     8.403,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     52.5749,
+     88.0441,
+     -416.8883
+    ],
+    "size": [
+     2.366,
+     8.402,
+     0.202
+    ]
+   },
+   {
+    "center": [
+     48.8606,
+     88.0441,
+     -416.8883
+    ],
+    "size": [
+     2.365,
+     8.401,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     45.1463,
+     88.0441,
+     -416.8883
+    ],
+    "size": [
+     2.364,
+     8.401,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     41.432,
+     88.0441,
+     -416.8883
+    ],
+    "size": [
+     2.364,
+     8.4,
+     0.2
+    ]
+   },
+   {
+    "center": [
+     17.4749,
+     81.654,
+     -355.2383
+    ],
+    "size": [
+     0.202,
+     5.602,
+     3.145
+    ]
+   },
+   {
+    "center": [
+     17.4749,
+     81.654,
+     -349.7383
+    ],
+    "size": [
+     0.201,
+     5.601,
+     3.144
+    ]
+   },
+   {
+    "center": [
+     49.1463,
+     81.654,
+     -335.8883
+    ],
+    "size": [
+     3.095,
+     5.604,
+     0.204
+    ]
+   },
+   {
+    "center": [
+     17.4749,
+     81.654,
+     -344.2383
+    ],
+    "size": [
+     0.201,
+     5.601,
+     3.144
+    ]
+   },
+   {
+    "center": [
+     44.2891,
+     81.654,
+     -335.8883
+    ],
+    "size": [
+     3.094,
+     5.604,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     17.4749,
+     81.654,
+     -338.7383
+    ],
+    "size": [
+     0.2,
+     5.6,
+     3.143
+    ]
+   },
+   {
+    "center": [
+     39.432,
+     81.654,
+     -335.8883
+    ],
+    "size": [
+     3.094,
+     5.603,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     34.5749,
+     81.654,
+     -335.8883
+    ],
+    "size": [
+     3.093,
+     5.602,
+     0.202
+    ]
+   },
+   {
+    "center": [
+     29.7177,
+     81.654,
+     -335.8883
+    ],
+    "size": [
+     3.092,
+     5.601,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     24.8606,
+     81.654,
+     -335.8883
+    ],
+    "size": [
+     3.092,
+     5.601,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     20.0034,
+     81.654,
+     -335.8883
+    ],
+    "size": [
+     3.091,
+     5.6,
+     0.2
+    ]
+   },
+   {
+    "center": [
+     -17.5251,
+     78.999,
+     -315.4883
+    ],
+    "size": [
+     0.204,
+     5.254,
+     2.861
+    ]
+   },
+   {
+    "center": [
+     -17.5251,
+     78.999,
+     -310.4883
+    ],
+    "size": [
+     0.204,
+     5.253,
+     2.861
+    ]
+   },
+   {
+    "center": [
+     -17.5251,
+     78.999,
+     -305.4883
+    ],
+    "size": [
+     0.203,
+     5.253,
+     2.86
+    ]
+   },
+   {
+    "center": [
+     -17.5251,
+     78.999,
+     -320.4883
+    ],
+    "size": [
+     0.2,
+     5.25,
+     2.857
+    ]
+   },
+   {
+    "center": [
+     8.5749,
+     78.999,
+     -302.8883
+    ],
+    "size": [
+     2.55,
+     5.254,
+     0.204
+    ]
+   },
+   {
+    "center": [
+     4.5749,
+     78.999,
+     -302.8883
+    ],
+    "size": [
+     2.549,
+     5.253,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     0.5749,
+     78.999,
+     -302.8883
+    ],
+    "size": [
+     2.548,
+     5.253,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     -3.4251,
+     78.999,
+     -302.8883
+    ],
+    "size": [
+     2.548,
+     5.252,
+     0.202
+    ]
+   },
+   {
+    "center": [
+     -7.4251,
+     78.999,
+     -302.8883
+    ],
+    "size": [
+     2.547,
+     5.251,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     -11.4251,
+     78.999,
+     -302.8883
+    ],
+    "size": [
+     2.546,
+     5.251,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     -15.4251,
+     78.999,
+     -302.8883
+    ],
+    "size": [
+     2.545,
+     5.25,
+     0.2
+    ]
+   },
+   {
+    "center": [
+     -28.5251,
+     79.4004,
+     -340.4883
+    ],
+    "size": [
+     0.204,
+     4.554,
+     2.861
+    ]
+   },
+   {
+    "center": [
+     -28.5251,
+     79.4004,
+     -335.4883
+    ],
+    "size": [
+     0.204,
+     4.553,
+     2.861
+    ]
+   },
+   {
+    "center": [
+     -28.5251,
+     79.4004,
+     -350.4883
+    ],
+    "size": [
+     0.201,
+     4.551,
+     2.858
+    ]
+   },
+   {
+    "center": [
+     -28.5251,
+     79.4004,
+     -345.4883
+    ],
+    "size": [
+     0.2,
+     4.55,
+     2.857
+    ]
+   },
+   {
+    "center": [
+     -11.7109,
+     79.4004,
+     -332.8883
+    ],
+    "size": [
+     1.641,
+     4.554,
+     0.204
+    ]
+   },
+   {
+    "center": [
+     -14.2823,
+     79.4004,
+     -332.8883
+    ],
+    "size": [
+     1.64,
+     4.553,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     -16.8537,
+     79.4004,
+     -332.8883
+    ],
+    "size": [
+     1.639,
+     4.553,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     -19.4251,
+     79.4004,
+     -332.8883
+    ],
+    "size": [
+     1.638,
+     4.552,
+     0.202
+    ]
+   },
+   {
+    "center": [
+     -21.9966,
+     79.4004,
+     -332.8883
+    ],
+    "size": [
+     1.638,
+     4.551,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     -24.568,
+     79.4004,
+     -332.8883
+    ],
+    "size": [
+     1.637,
+     4.551,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     -27.1394,
+     79.4004,
+     -332.8883
+    ],
+    "size": [
+     1.636,
+     4.55,
+     0.2
+    ]
+   }
+  ],
+  "found": 60
+ },
+ "tags": [
+  "District",
+  "Background"
+ ],
+ "labels": [],
+ "notes": [
+  "Serras têm quase 2 mil studs de largura: usar como cenário distante ou trocar por Terrain.",
+  "Fumaça e brilho de janela do filme (Acende, Baforada) não foram exportados: refazer com ParticleEmitter e luz."
+ ],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "cidade_baixa",
+  "filmObjects": [
+   "Solo_sul",
+   "Cidade_sul",
+   "Serras_sul",
+   "casa_sul",
+   "gente_v"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03C",
+  "REF-007"
+ ],
+ "use": "Cidade de fundo com 330 casas do kit em lista de encaixes.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.2,
+   1,
+   0.55
+  ],
+  [
+   0.6,
+   1,
+   0.35
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "SouthCity.glb",
+ "glbBytes": 552236
+}

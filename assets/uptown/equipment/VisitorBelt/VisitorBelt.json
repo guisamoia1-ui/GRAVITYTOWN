@@ -1,0 +1,169 @@
+{
+ "id": "UPT-EQP-010",
+ "name": "VisitorBelt",
+ "title": "Cinto de visitante (fechado e aberto)",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da cintura",
+ "boundsStuds": {
+  "min": [
+   -1.0055,
+   -1.4321,
+   -1.4047
+  ],
+  "max": [
+   1.2709,
+   0.2013,
+   1.4051
+  ],
+  "size": [
+   2.2763,
+   1.6334,
+   2.8099
+  ]
+ },
+ "triangles": 4192,
+ "filmTriangles": 4192,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.531,
+  "texelsPerStud": 98.4
+ },
+ "components": [
+  {
+   "name": "BeltClosed",
+   "component": "BeltClosed",
+   "kind": "atlas",
+   "triangles": 2096,
+   "sizeStuds": [
+    1.9576,
+    0.4317,
+    1.3881
+   ],
+   "centerFromAssetOrigin": [
+    -0.0267,
+    -0.0145,
+    -0.0666
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0267,
+    0.0145,
+    0.0666
+   ],
+   "openEdges": 32,
+   "doubleSided": false
+  },
+  {
+   "name": "BeltOpen",
+   "component": "BeltOpen",
+   "kind": "atlas",
+   "triangles": 2096,
+   "sizeStuds": [
+    2.2763,
+    0.4328,
+    2.8099
+   ],
+   "centerFromAssetOrigin": [
+    0.1327,
+    -1.2157,
+    0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -1.2,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1327,
+    0.0157,
+    -0.0002
+   ],
+   "openEdges": 32,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "FrontRing": [
+   0.0,
+   -0.02,
+   -0.74
+  ],
+  "BackHandle": [
+   -0.92,
+   0.02,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "size": [
+     1.9,
+     0.42,
+     1.5
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Wearable",
+  "Anchor"
+ ],
+ "labels": [],
+ "notes": [
+  "No filme o cinto abre por chave de forma. Aqui são dois estados em malhas separadas: trocar a visibilidade ou recriar com ossos.",
+  "Largura interna para tronco R15 de 1,66 x 1,12 stud: ajustar por acessório."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "cinto_visitante",
+  "filmObjects": [
+   "Cinto_visitante"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01C",
+  "VHS-04C",
+  "REF-008-Q3"
+ ],
+ "use": "Equipamento inicial de ancoragem do jogador.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "VisitorBelt.glb",
+ "glbBytes": 765204
+}

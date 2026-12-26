@@ -1,0 +1,154 @@
+{
+ "id": "UPT-PRP-008",
+ "name": "TinBuckets",
+ "title": "Baldes de lata com alça (2 cores)",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "argola da alça (o balde pende para baixo)",
+ "boundsStuds": {
+  "min": [
+   -1.1218,
+   -1.2417,
+   -0.4718
+  ],
+  "max": [
+   1.1203,
+   0.0561,
+   0.4718
+  ],
+  "size": [
+   2.2421,
+   1.2978,
+   0.9435
+  ]
+ },
+ "triangles": 1344,
+ "filmTriangles": 1344,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.561,
+  "texelsPerStud": 127.5
+ },
+ "components": [
+  {
+   "name": "BucketTeal",
+   "component": "BucketTeal",
+   "kind": "atlas",
+   "triangles": 672,
+   "sizeStuds": [
+    0.9407,
+    1.295,
+    0.9407
+   ],
+   "centerFromAssetOrigin": [
+    0.65,
+    -0.5928,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.65,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.5928,
+    -0.0
+   ],
+   "openEdges": 80,
+   "doubleSided": false
+  },
+  {
+   "name": "BucketRed",
+   "component": "BucketRed",
+   "kind": "atlas",
+   "triangles": 672,
+   "sizeStuds": [
+    0.9435,
+    1.2978,
+    0.9435
+   ],
+   "centerFromAssetOrigin": [
+    -0.65,
+    -0.5928,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.65,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.5928,
+    -0.0
+   ],
+   "openEdges": 80,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.0007,
+     -0.5928,
+     0.0
+    ],
+    "size": [
+     2.2421,
+     1.2978,
+     0.9435
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Cargo",
+  "Hangable"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar."
+ ],
+ "source": {
+  "generator": "source-generators/film/elenco3.py",
+  "function": "balde",
+  "filmObjects": [
+   "Carga_doca2",
+   "Carga_praca0",
+   "Carga_praca2"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A"
+ ],
+ "use": "Carga leve pendurada.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "TinBuckets.glb",
+ "glbBytes": 607444
+}

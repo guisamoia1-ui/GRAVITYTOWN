@@ -1,0 +1,1438 @@
+{
+ "id": "UPT-ARC-021",
+ "name": "IndustrialBlocks",
+ "title": "Blocos industriais altos",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -44.427,
+   -0.0022,
+   -28.4252
+  ],
+  "max": [
+   44.4252,
+   84.7,
+   28.4273
+  ],
+  "size": [
+   88.8522,
+   84.7022,
+   56.8524
+  ]
+ },
+ "triangles": 15070,
+ "filmTriangles": 15070,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_BrickCream",
+   "UPT_BrickRed",
+   "UPT_CopperMetal",
+   "UPT_CorrugatedTeal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_IronDark",
+   "UPT_SteelMetal",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "EastBlocks__BrickRed",
+   "component": "EastBlocks",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 12,
+   "sizeStuds": [
+    12.8,
+    11.5,
+    15.0
+   ],
+   "centerFromAssetOrigin": [
+    26.6752,
+    51.65,
+    -5.5752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -26.6752,
+    -51.65,
+    5.5752
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "EastBlocks__EnamelCream",
+   "component": "EastBlocks",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 96,
+   "sizeStuds": [
+    23.5,
+    25.4521,
+    22.7
+   ],
+   "centerFromAssetOrigin": [
+    31.6752,
+    58.6239,
+    -9.0752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -31.6752,
+    -58.6239,
+    9.0752
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "EastBlocks__CopperMetal",
+   "component": "EastBlocks",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 252,
+   "sizeStuds": [
+    13.476,
+    31.8042,
+    15.7532
+   ],
+   "centerFromAssetOrigin": [
+    26.5122,
+    55.9,
+    -5.7007
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -26.5122,
+    -55.9,
+    5.7007
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "EastBlocks__IronDark",
+   "component": "EastBlocks",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 484,
+   "sizeStuds": [
+    15.301,
+    31.8,
+    15.8035
+   ],
+   "centerFromAssetOrigin": [
+    27.4253,
+    55.9,
+    -5.5748
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -27.4253,
+    -55.9,
+    5.5748
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "EastBlocks__BrassMetal",
+   "component": "EastBlocks",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 136,
+   "sizeStuds": [
+    3.0518,
+    31.8007,
+    15.0001
+   ],
+   "centerFromAssetOrigin": [
+    30.6004,
+    55.9,
+    -5.0749
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -30.6004,
+    -55.9,
+    5.0749
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "EastBlocks__CorrugatedTeal",
+   "component": "EastBlocks",
+   "kind": "tile",
+   "material": "UPT_CorrugatedTeal",
+   "triangles": 12,
+   "sizeStuds": [
+    13.5,
+    31.0,
+    14.0
+   ],
+   "centerFromAssetOrigin": [
+    36.3252,
+    55.5,
+    -13.0752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -36.3252,
+    -55.5,
+    13.0752
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#2b6d70",
+   "transparency": 0
+  },
+  {
+   "name": "EastBlocks__EnamelTeal",
+   "component": "EastBlocks",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 132,
+   "sizeStuds": [
+    13.9468,
+    31.0035,
+    14.446
+   ],
+   "centerFromAssetOrigin": [
+    36.2768,
+    55.5,
+    -13.0272
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -36.2768,
+    -55.5,
+    13.0272
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "WestBlocks__CorrugatedTeal",
+   "component": "WestBlocks",
+   "kind": "tile",
+   "material": "UPT_CorrugatedTeal",
+   "triangles": 12,
+   "sizeStuds": [
+    13.0,
+    51.0,
+    10.0
+   ],
+   "centerFromAssetOrigin": [
+    -21.4248,
+    37.5,
+    -23.0752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    21.4248,
+    -37.5,
+    23.0752
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#2b6d70",
+   "transparency": 0
+  },
+  {
+   "name": "WestBlocks__EnamelCream",
+   "component": "WestBlocks",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 204,
+   "sizeStuds": [
+    29.7007,
+    51.3503,
+    16.7007
+   ],
+   "centerFromAssetOrigin": [
+    -29.4252,
+    37.6748,
+    -20.0748
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    29.4252,
+    -37.6748,
+    20.0748
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "WestBlocks__CopperMetal",
+   "component": "WestBlocks",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 468,
+   "sizeStuds": [
+    29.7714,
+    63.801,
+    15.85
+   ],
+   "centerFromAssetOrigin": [
+    -29.3102,
+    31.8995,
+    -19.4988
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    29.3102,
+    -31.8995,
+    19.4988
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "WestBlocks__IronDark",
+   "component": "WestBlocks",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 828,
+   "sizeStuds": [
+    29.9035,
+    52.8035,
+    15.1445
+   ],
+   "centerFromAssetOrigin": [
+    -29.4752,
+    26.4,
+    -19.2453
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    29.4752,
+    -26.4,
+    19.2453
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "WestBlocks__BrassMetal",
+   "component": "WestBlocks",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 68,
+   "sizeStuds": [
+    1.0151,
+    51.8,
+    0.3104
+   ],
+   "centerFromAssetOrigin": [
+    -19.2504,
+    37.9,
+    -17.73
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    19.2504,
+    -37.9,
+    17.73
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "WestBlocks__BrickCream",
+   "component": "WestBlocks",
+   "kind": "tile",
+   "material": "UPT_BrickCream",
+   "triangles": 12,
+   "sizeStuds": [
+    13.0,
+    52.0,
+    14.0
+   ],
+   "centerFromAssetOrigin": [
+    -37.4248,
+    26.0,
+    -19.0752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    37.4248,
+    -26.0,
+    19.0752
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb48d",
+   "transparency": 0
+  },
+  {
+   "name": "SouthEastBlock__BrickRed",
+   "component": "SouthEastBlock",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 12,
+   "sizeStuds": [
+    15.0,
+    46.0,
+    25.0
+   ],
+   "centerFromAssetOrigin": [
+    36.5752,
+    23.0,
+    15.4248
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -36.5752,
+    -23.0,
+    -15.4248
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "SouthEastBlock__EnamelCream",
+   "component": "SouthEastBlock",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 84,
+   "sizeStuds": [
+    15.7,
+    46.3521,
+    25.7
+   ],
+   "centerFromAssetOrigin": [
+    36.5752,
+    23.1739,
+    15.4248
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -36.5752,
+    -23.1739,
+    -15.4248
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "SouthEastBlock__CopperMetal",
+   "component": "SouthEastBlock",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 292,
+   "sizeStuds": [
+    15.6771,
+    46.8035,
+    25.7525
+   ],
+   "centerFromAssetOrigin": [
+    36.4116,
+    23.4,
+    15.3007
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -36.4116,
+    -23.4,
+    -15.3007
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "SouthEastBlock__BrassMetal",
+   "component": "SouthEastBlock",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 136,
+   "sizeStuds": [
+    12.5786,
+    46.8007,
+    12.2531
+   ],
+   "centerFromAssetOrigin": [
+    34.8641,
+    23.4,
+    22.299
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -34.8641,
+    -23.4,
+    -22.299
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "SouthEastBlock__IronDark",
+   "component": "SouthEastBlock",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 888,
+   "sizeStuds": [
+    11.9749,
+    46.8042,
+    26.0039
+   ],
+   "centerFromAssetOrigin": [
+    34.5602,
+    23.4,
+    15.4253
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -34.5602,
+    -23.4,
+    -15.4253
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "RoofGear__WoodLight",
+   "component": "RoofGear",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 720,
+   "sizeStuds": [
+    61.4911,
+    30.4018,
+    45.724
+   ],
+   "centerFromAssetOrigin": [
+    10.4304,
+    63.0998,
+    -1.0748
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -10.4304,
+    -63.0998,
+    1.0748
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "RoofGear__IronDark",
+   "component": "RoofGear",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 1608,
+   "sizeStuds": [
+    61.6459,
+    27.1211,
+    45.8675
+   ],
+   "centerFromAssetOrigin": [
+    10.4344,
+    61.9998,
+    -1.0754
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -10.4344,
+    -61.9998,
+    1.0754
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "RoofGear__EnamelTeal",
+   "component": "RoofGear",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 1240,
+   "sizeStuds": [
+    65.8025,
+    26.7035,
+    44.6967
+   ],
+   "centerFromAssetOrigin": [
+    7.6754,
+    59.6497,
+    -1.0752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -7.6754,
+    -59.6497,
+    1.0752
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "RoofGear__BrickRed",
+   "component": "RoofGear",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 640,
+   "sizeStuds": [
+    77.0014,
+    38.701,
+    35.5017
+   ],
+   "centerFromAssetOrigin": [
+    -1.4255,
+    65.3495,
+    -8.825
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.4255,
+    -65.3495,
+    8.825
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "RoofGear__EnamelCream",
+   "component": "RoofGear",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 320,
+   "sizeStuds": [
+    76.7214,
+    26.4011,
+    35.2218
+   ],
+   "centerFromAssetOrigin": [
+    -1.4255,
+    68.4995,
+    -8.825
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.4255,
+    -68.4995,
+    8.825
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "RoofGear__CopperMetal",
+   "component": "RoofGear",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 486,
+   "sizeStuds": [
+    58.1524,
+    25.701,
+    28.5757
+   ],
+   "centerFromAssetOrigin": [
+    4.001,
+    52.8498,
+    -12.088
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.001,
+    -52.8498,
+    12.088
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "RoofGear__SteelMetal",
+   "component": "RoofGear",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 3432,
+   "sizeStuds": [
+    57.2219,
+    6.1384,
+    23.7062
+   ],
+   "centerFromAssetOrigin": [
+    3.8091,
+    62.5071,
+    -9.6977
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.8091,
+    -62.5071,
+    9.6977
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "RoofGear__BrassMetal",
+   "component": "RoofGear",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 2496,
+   "sizeStuds": [
+    13.1731,
+    0.1734,
+    15.5734
+   ],
+   "centerFromAssetOrigin": [
+    26.575,
+    59.84,
+    -5.5752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -26.575,
+    -59.84,
+    5.5752
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  -2.0752,
+  0.0,
+  -31.9248
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": {
+  "file": "IndustrialBlocks.placements.json",
+  "total": 438,
+  "byAsset": {
+   "WindowKit/WindowB": 115,
+   "WindowKit/WindowC": 107,
+   "WindowKit/WindowE": 118,
+   "WindowKit/WindowA": 98
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     36.5752,
+     23.0,
+     15.4248
+    ],
+    "size": [
+     15.0,
+     46.0,
+     25.0
+    ]
+   },
+   {
+    "center": [
+     -37.4248,
+     26.0,
+     -19.0752
+    ],
+    "size": [
+     13.0,
+     52.0,
+     14.0
+    ]
+   },
+   {
+    "center": [
+     -21.4248,
+     37.5,
+     -23.0752
+    ],
+    "size": [
+     13.0,
+     51.0,
+     10.0
+    ]
+   },
+   {
+    "center": [
+     36.3252,
+     55.5,
+     -13.0752
+    ],
+    "size": [
+     13.5,
+     31.0,
+     14.0
+    ]
+   },
+   {
+    "center": [
+     26.6752,
+     51.65,
+     -5.5752
+    ],
+    "size": [
+     12.8,
+     11.5,
+     15.0
+    ]
+   },
+   {
+    "center": [
+     36.5752,
+     46.1,
+     15.4248
+    ],
+    "size": [
+     15.7,
+     0.5,
+     25.7
+    ]
+   },
+   {
+    "center": [
+     26.6752,
+     57.5,
+     -5.5752
+    ],
+    "size": [
+     13.5,
+     0.5,
+     15.7
+    ]
+   },
+   {
+    "center": [
+     36.3252,
+     71.1,
+     -13.0752
+    ],
+    "size": [
+     14.2,
+     0.5,
+     14.7
+    ]
+   },
+   {
+    "center": [
+     -37.4248,
+     52.1,
+     -19.0752
+    ],
+    "size": [
+     13.701,
+     0.501,
+     14.701
+    ]
+   },
+   {
+    "center": [
+     36.5752,
+     45.5,
+     15.4248
+    ],
+    "size": [
+     15.35,
+     0.22,
+     25.35
+    ]
+   },
+   {
+    "center": [
+     -21.4248,
+     63.1,
+     -23.0752
+    ],
+    "size": [
+     13.7,
+     0.5,
+     10.7
+    ]
+   },
+   {
+    "center": [
+     26.6752,
+     56.9,
+     -5.5752
+    ],
+    "size": [
+     13.15,
+     0.22,
+     15.35
+    ]
+   },
+   {
+    "center": [
+     36.3252,
+     70.5,
+     -13.0752
+    ],
+    "size": [
+     13.85,
+     0.22,
+     14.35
+    ]
+   },
+   {
+    "center": [
+     -37.4248,
+     51.5,
+     -19.0752
+    ],
+    "size": [
+     13.351,
+     0.221,
+     14.351
+    ]
+   },
+   {
+    "center": [
+     -21.4248,
+     62.5,
+     -23.0752
+    ],
+    "size": [
+     13.351,
+     0.221,
+     10.351
+    ]
+   },
+   {
+    "center": [
+     -23.9248,
+     64.3,
+     -20.5752
+    ],
+    "size": [
+     2.602,
+     1.802,
+     2.402
+    ]
+   },
+   {
+    "center": [
+     26.6752,
+     58.6,
+     -10.5752
+    ],
+    "size": [
+     2.601,
+     1.801,
+     2.401
+    ]
+   },
+   {
+    "center": [
+     -44.0448,
+     26.0,
+     -12.3252
+    ],
+    "size": [
+     0.302,
+     52.002,
+     0.552
+    ]
+   },
+   {
+    "center": [
+     -44.0448,
+     26.0,
+     -25.8252
+    ],
+    "size": [
+     0.301,
+     52.001,
+     0.551
+    ]
+   },
+   {
+    "center": [
+     -31.1748,
+     26.0,
+     -11.9552
+    ],
+    "size": [
+     0.551,
+     52.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     -30.8048,
+     26.0,
+     -25.8252
+    ],
+    "size": [
+     0.301,
+     52.001,
+     0.551
+    ]
+   },
+   {
+    "center": [
+     -43.6748,
+     26.0,
+     -11.9552
+    ],
+    "size": [
+     0.551,
+     52.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     -30.8048,
+     26.0,
+     -12.3252
+    ],
+    "size": [
+     0.3,
+     52.0,
+     0.55
+    ]
+   },
+   {
+    "center": [
+     -15.1748,
+     37.5,
+     -17.9552
+    ],
+    "size": [
+     0.551,
+     51.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     -14.8048,
+     37.5,
+     -27.8252
+    ],
+    "size": [
+     0.301,
+     51.001,
+     0.551
+    ]
+   },
+   {
+    "center": [
+     -27.6748,
+     37.5,
+     -17.9552
+    ],
+    "size": [
+     0.55,
+     51.0,
+     0.3
+    ]
+   },
+   {
+    "center": [
+     -14.8048,
+     37.5,
+     -18.3252
+    ],
+    "size": [
+     0.3,
+     51.0,
+     0.55
+    ]
+   },
+   {
+    "center": [
+     29.3252,
+     23.0,
+     2.8048
+    ],
+    "size": [
+     0.554,
+     46.004,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     43.8252,
+     23.0,
+     2.8048
+    ],
+    "size": [
+     0.554,
+     46.004,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     43.8252,
+     23.0,
+     28.0448
+    ],
+    "size": [
+     0.553,
+     46.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     29.3252,
+     23.0,
+     28.0448
+    ],
+    "size": [
+     0.552,
+     46.002,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     28.9552,
+     23.0,
+     27.6748
+    ],
+    "size": [
+     0.301,
+     46.001,
+     0.551
+    ]
+   },
+   {
+    "center": [
+     28.9552,
+     23.0,
+     3.1748
+    ],
+    "size": [
+     0.301,
+     46.001,
+     0.551
+    ]
+   },
+   {
+    "center": [
+     29.4552,
+     55.5,
+     -6.3252
+    ],
+    "size": [
+     0.304,
+     31.003,
+     0.554
+    ]
+   },
+   {
+    "center": [
+     29.4552,
+     55.5,
+     -19.8252
+    ],
+    "size": [
+     0.303,
+     31.003,
+     0.553
+    ]
+   },
+   {
+    "center": [
+     42.8252,
+     55.5,
+     -5.9552
+    ],
+    "size": [
+     0.552,
+     31.002,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     29.8252,
+     55.5,
+     -5.9552
+    ],
+    "size": [
+     0.551,
+     31.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     20.5252,
+     51.65,
+     -13.1952
+    ],
+    "size": [
+     0.554,
+     11.504,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     32.8252,
+     51.65,
+     2.0448
+    ],
+    "size": [
+     0.553,
+     11.503,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     20.5252,
+     51.65,
+     2.0448
+    ],
+    "size": [
+     0.552,
+     11.502,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     20.1552,
+     51.65,
+     1.6748
+    ],
+    "size": [
+     0.301,
+     11.501,
+     0.551
+    ]
+   },
+   {
+    "center": [
+     20.1552,
+     51.65,
+     -12.8252
+    ],
+    "size": [
+     0.301,
+     11.501,
+     0.551
+    ]
+   }
+  ],
+  "found": 42
+ },
+ "tags": [
+  "Building",
+  "Background"
+ ],
+ "labels": [],
+ "notes": [
+  "Fumaça e brilho de janela do filme (Baforada) não foram exportados: refazer com ParticleEmitter e luz."
+ ],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "blocos, predio",
+  "filmObjects": [
+   "Bloco_leste",
+   "Bloco_leste2",
+   "Bloco_oeste",
+   "Bloco_oeste2",
+   "Bloco_sudeste",
+   "Telhados_ind",
+   "jan"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "REF-007"
+ ],
+ "use": "Prédios altos que enquadram a subida.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.6,
+   -1,
+   0.5
+  ],
+  [
+   0.7,
+   0.9,
+   0.45
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "IndustrialBlocks.glb",
+ "glbBytes": 737040
+}

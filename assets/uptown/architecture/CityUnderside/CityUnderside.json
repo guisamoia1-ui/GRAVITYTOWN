@@ -1,0 +1,1085 @@
+{
+ "id": "UPT-ARC-023",
+ "name": "CityUnderside",
+ "title": "Base monumental que sustenta a cidade",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -25.177,
+   -0.0015,
+   -20.5011
+  ],
+  "max": [
+   25.1761,
+   20.6039,
+   20.5007
+  ],
+  "size": [
+   50.3531,
+   20.6053,
+   41.0018
+  ]
+ },
+ "triangles": 24788,
+ "filmTriangles": 24788,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_BulboLonge",
+   "UPT_Casco",
+   "UPT_CopperMetal",
+   "UPT_EnamelTeal",
+   "UPT_IronDark",
+   "UPT_SteelMetal"
+  ]
+ },
+ "components": [
+  {
+   "name": "Main__Casco",
+   "component": "Main",
+   "kind": "plain",
+   "material": "UPT_Casco",
+   "triangles": 808,
+   "sizeStuds": [
+    50.3531,
+    13.3025,
+    40.0
+   ],
+   "centerFromAssetOrigin": [
+    -0.0005,
+    13.9526,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0005,
+    -13.9526,
+    -0.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3b3f42",
+   "transparency": 0
+  },
+  {
+   "name": "Main__IronDark",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 484,
+   "sizeStuds": [
+    47.7414,
+    2.2542,
+    39.2042
+   ],
+   "centerFromAssetOrigin": [
+    0.5457,
+    8.3278,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.5457,
+    -8.3278,
+    -0.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Main__BrassMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 16752,
+   "sizeStuds": [
+    45.4042,
+    1.7829,
+    36.212
+   ],
+   "centerFromAssetOrigin": [
+    -0.625,
+    7.2925,
+    0.5
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.625,
+    -7.2925,
+    -0.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Main__CopperMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 104,
+   "sizeStuds": [
+    49.4918,
+    5.7503,
+    41.0018
+   ],
+   "centerFromAssetOrigin": [
+    -0.2791,
+    10.7269,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2791,
+    -10.7269,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Main__SteelMetal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 3504,
+   "sizeStuds": [
+    37.2405,
+    8.3691,
+    27.5042
+   ],
+   "centerFromAssetOrigin": [
+    5.6435,
+    4.1831,
+    1.75
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -5.6435,
+    -4.1831,
+    -1.75
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Main__EnamelTeal",
+   "component": "Main",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 1176,
+   "sizeStuds": [
+    0.8042,
+    6.6542,
+    37.1633
+   ],
+   "centerFromAssetOrigin": [
+    24.375,
+    10.1778,
+    -0.0009
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -24.375,
+    -10.1778,
+    0.0009
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Main__Glow",
+   "component": "Main",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 1960,
+   "sizeStuds": [
+    0.6672,
+    0.6842,
+    37.0326
+   ],
+   "centerFromAssetOrigin": [
+    24.375,
+    6.6528,
+    -0.001
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -24.375,
+    -6.6528,
+    0.001
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  0.525,
+  -8.9028,
+  -0.0
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": null,
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.525,
+     9.9028,
+     -0.0
+    ],
+    "size": [
+     48.0,
+     1.4,
+     40.0
+    ]
+   },
+   {
+    "center": [
+     -0.525,
+     9.3028,
+     -20.0
+    ],
+    "size": [
+     48.602,
+     2.902,
+     1.002
+    ]
+   },
+   {
+    "center": [
+     -0.525,
+     9.3028,
+     20.0
+    ],
+    "size": [
+     48.601,
+     2.901,
+     1.001
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     -0.0
+    ],
+    "size": [
+     1.001,
+     2.901,
+     40.401
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     -0.0
+    ],
+    "size": [
+     1.0,
+     2.9,
+     40.4
+    ]
+   },
+   {
+    "center": [
+     -0.525,
+     7.7528,
+     -13.0
+    ],
+    "size": [
+     47.003,
+     0.903,
+     0.903
+    ]
+   },
+   {
+    "center": [
+     -0.525,
+     7.7528,
+     -4.5
+    ],
+    "size": [
+     47.002,
+     0.902,
+     0.902
+    ]
+   },
+   {
+    "center": [
+     -0.525,
+     7.7528,
+     4.5
+    ],
+    "size": [
+     47.001,
+     0.901,
+     0.901
+    ]
+   },
+   {
+    "center": [
+     -0.525,
+     7.7528,
+     13.0
+    ],
+    "size": [
+     47.001,
+     0.901,
+     0.901
+    ]
+   },
+   {
+    "center": [
+     -6.225,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.604,
+     1.304,
+     39.204
+    ]
+   },
+   {
+    "center": [
+     13.375,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.604,
+     1.304,
+     39.204
+    ]
+   },
+   {
+    "center": [
+     -9.025,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.604,
+     1.304,
+     39.204
+    ]
+   },
+   {
+    "center": [
+     10.575,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.604,
+     1.304,
+     39.204
+    ]
+   },
+   {
+    "center": [
+     -11.825,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.603,
+     1.303,
+     39.203
+    ]
+   },
+   {
+    "center": [
+     7.775,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.603,
+     1.303,
+     39.203
+    ]
+   },
+   {
+    "center": [
+     -14.625,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.602,
+     1.302,
+     39.202
+    ]
+   },
+   {
+    "center": [
+     4.975,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.602,
+     1.302,
+     39.202
+    ]
+   },
+   {
+    "center": [
+     2.175,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.601,
+     1.301,
+     39.201
+    ]
+   },
+   {
+    "center": [
+     -17.425,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.601,
+     1.301,
+     39.201
+    ]
+   },
+   {
+    "center": [
+     21.775,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.601,
+     1.301,
+     39.201
+    ]
+   },
+   {
+    "center": [
+     -20.225,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.601,
+     1.301,
+     39.201
+    ]
+   },
+   {
+    "center": [
+     18.975,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.601,
+     1.301,
+     39.201
+    ]
+   },
+   {
+    "center": [
+     -0.625,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.601,
+     1.301,
+     39.201
+    ]
+   },
+   {
+    "center": [
+     -3.425,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.6,
+     1.3,
+     39.2
+    ]
+   },
+   {
+    "center": [
+     -23.025,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.6,
+     1.3,
+     39.2
+    ]
+   },
+   {
+    "center": [
+     16.175,
+     8.8028,
+     -0.0
+    ],
+    "size": [
+     0.6,
+     1.3,
+     39.2
+    ]
+   },
+   {
+    "center": [
+     24.675,
+     13.5028,
+     1.0
+    ],
+    "size": [
+     1.001,
+     7.001,
+     1.001
+    ]
+   },
+   {
+    "center": [
+     24.675,
+     13.5028,
+     8.0
+    ],
+    "size": [
+     1.001,
+     7.001,
+     1.001
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     2.2
+    ],
+    "size": [
+     1.304,
+     3.004,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     -2.0
+    ],
+    "size": [
+     1.304,
+     3.004,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     16.9
+    ],
+    "size": [
+     1.304,
+     3.004,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     -12.5
+    ],
+    "size": [
+     1.304,
+     3.004,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     12.7
+    ],
+    "size": [
+     1.304,
+     3.004,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     -16.7
+    ],
+    "size": [
+     1.304,
+     3.004,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     19.0
+    ],
+    "size": [
+     1.304,
+     3.003,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     4.3
+    ],
+    "size": [
+     1.304,
+     3.003,
+     0.304
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     0.1
+    ],
+    "size": [
+     1.304,
+     3.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     -10.4
+    ],
+    "size": [
+     1.304,
+     3.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     14.8
+    ],
+    "size": [
+     1.304,
+     3.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     -14.6
+    ],
+    "size": [
+     1.304,
+     3.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     6.4
+    ],
+    "size": [
+     1.303,
+     3.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     2.2
+    ],
+    "size": [
+     1.303,
+     3.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     -8.3
+    ],
+    "size": [
+     1.303,
+     3.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     16.9
+    ],
+    "size": [
+     1.303,
+     3.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     -12.5
+    ],
+    "size": [
+     1.303,
+     3.003,
+     0.303
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     19.0
+    ],
+    "size": [
+     1.302,
+     3.002,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     -6.2
+    ],
+    "size": [
+     1.302,
+     3.002,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     4.3
+    ],
+    "size": [
+     1.302,
+     3.002,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     8.5
+    ],
+    "size": [
+     1.302,
+     3.002,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     -10.4
+    ],
+    "size": [
+     1.302,
+     3.002,
+     0.302
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     -4.1
+    ],
+    "size": [
+     1.301,
+     3.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     6.4
+    ],
+    "size": [
+     1.301,
+     3.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     10.6
+    ],
+    "size": [
+     1.301,
+     3.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     -18.8
+    ],
+    "size": [
+     1.301,
+     3.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     -8.3
+    ],
+    "size": [
+     1.301,
+     3.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     -16.7
+    ],
+    "size": [
+     1.301,
+     3.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     -6.2
+    ],
+    "size": [
+     1.301,
+     3.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     -2.0
+    ],
+    "size": [
+     1.301,
+     3.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     12.7
+    ],
+    "size": [
+     1.301,
+     3.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     23.475,
+     9.3028,
+     8.5
+    ],
+    "size": [
+     1.301,
+     3.001,
+     0.301
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     0.1
+    ],
+    "size": [
+     1.3,
+     3.0,
+     0.3
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     14.8
+    ],
+    "size": [
+     1.3,
+     3.0,
+     0.3
+    ]
+   },
+   {
+    "center": [
+     -24.525,
+     9.3028,
+     -14.6
+    ],
+    "size": [
+     1.3,
+     3.0,
+     0.3
+    ]
+   }
+  ],
+  "found": 63
+ },
+ "tags": [
+  "Landmark",
+  "Background"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/chegada.py",
+  "function": "base_enorme",
+  "filmObjects": [
+   "Base_enorme"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A",
+  "REF-001-Q1",
+  "REF-007"
+ ],
+ "use": "Estrutura vista na chegada, por baixo da rua.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -1,
+   -0.6,
+   -0.35
+  ],
+  [
+   -0.6,
+   -1,
+   0.4
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "CityUnderside.glb",
+ "glbBytes": 1318092
+}

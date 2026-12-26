@@ -1,0 +1,180 @@
+{
+ "id": "UPT-PRP-033",
+ "name": "HangingPans",
+ "title": "Panelas penduradas da ROOF 7",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "gancho da primeira panela",
+ "boundsStuds": {
+  "min": [
+   -2.9934,
+   -0.6416,
+   -0.187
+  ],
+  "max": [
+   0.1886,
+   0.0014,
+   0.187
+  ],
+  "size": [
+   3.1821,
+   0.643,
+   0.374
+  ]
+ },
+ "triangles": 396,
+ "filmTriangles": 396,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.667,
+  "texelsPerStud": 392.1
+ },
+ "components": [
+  {
+   "name": "PanSmall",
+   "component": "PanSmall",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    0.3807,
+    0.6403,
+    0.3712
+   ],
+   "centerFromAssetOrigin": [
+    -0.0017,
+    -0.3202,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0017,
+    0.3202,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "PanCopper",
+   "component": "PanCopper",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    0.3821,
+    0.6417,
+    0.3726
+   ],
+   "centerFromAssetOrigin": [
+    -1.4017,
+    -0.3202,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -1.4,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0017,
+    0.3202,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "PanLarge",
+   "component": "PanLarge",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    0.3835,
+    0.643,
+    0.374
+   ],
+   "centerFromAssetOrigin": [
+    -2.8017,
+    -0.3201,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -2.8,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0017,
+    0.3201,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -1.4024,
+     -0.3201,
+     0.0
+    ],
+    "size": [
+     3.1821,
+     0.643,
+     0.374
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "GravityProp",
+  "Hangable"
+ ],
+ "labels": [],
+ "notes": [
+  "Pivô de cada panela no gancho: é em volta dele que ela balança."
+ ],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "roof7",
+  "filmObjects": [
+   "Panelas"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03B"
+ ],
+ "use": "Panelas que batem quando a gravidade vira.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "HangingPans.glb",
+ "glbBytes": 265748
+}

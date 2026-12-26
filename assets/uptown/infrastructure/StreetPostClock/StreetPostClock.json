@@ -1,0 +1,275 @@
+{
+ "id": "UPT-INF-021",
+ "name": "StreetPostClock",
+ "title": "Relógio público de poste",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -1.1221,
+   0.0,
+   -0.4892
+  ],
+  "max": [
+   1.1221,
+   8.5318,
+   0.4892
+  ],
+  "size": [
+   2.2442,
+   8.5317,
+   0.9784
+  ]
+ },
+ "triangles": 1700,
+ "filmTriangles": 1700,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.603,
+  "texelsPerStud": 165.9
+ },
+ "components": [
+  {
+   "name": "Clock",
+   "component": "Clock",
+   "kind": "atlas",
+   "triangles": 1568,
+   "sizeStuds": [
+    2.2442,
+    8.5317,
+    0.9784
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    4.2659,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -4.2659,
+    -0.0
+   ],
+   "openEdges": 368,
+   "doubleSided": false
+  },
+  {
+   "name": "HandHour",
+   "component": "HandHour",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.102,
+    0.6442,
+    0.0204
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    6.88,
+    -0.29
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    6.7,
+    -0.29
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.18,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "HandMinute",
+   "component": "HandMinute",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.065,
+    0.92,
+    0.02
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    7.02,
+    -0.315
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    6.7,
+    -0.315
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.32,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "HandSecond",
+   "component": "HandSecond",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.0306,
+    1.0007,
+    0.0204
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    7.06,
+    -0.34
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    6.7,
+    -0.34
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.36,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "HandHour": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "HandMinute": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "HandSecond": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "Hub": [
+   -0.0,
+   6.7,
+   0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.0,
+     2.75,
+     0.0
+    ],
+    "size": [
+     0.5,
+     5.5,
+     0.5
+    ]
+   },
+   {
+    "center": [
+     -0.0,
+     6.7,
+     0.0
+    ],
+    "size": [
+     2.3,
+     2.3,
+     0.7
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Clock",
+  "Animatable"
+ ],
+ "labels": [],
+ "notes": [
+  "O mostrador existe dos dois lados; os ponteiros só do lado da frente. Duplicar os três para o verso."
+ ],
+ "source": {
+  "generator": "source-generators/film/chegada.py",
+  "function": "relogio_rua",
+  "filmObjects": [
+   "Relogio_rua",
+   "RuaP_h",
+   "RuaP_m",
+   "RuaP_s"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-002-Q4"
+ ],
+ "use": "Relógio de rua lido por quem anda na avenida.",
+ "previewFront": true,
+ "previewStates": [
+  {
+   "pose": {
+    "HandHour": 172.5,
+    "HandMinute": 270,
+    "HandSecond": 60
+   }
+  },
+  {
+   "pose": {
+    "HandHour": 180,
+    "HandMinute": 0,
+    "HandSecond": 0
+   }
+  }
+ ],
+ "glb": "StreetPostClock.glb",
+ "glbBytes": 502460
+}

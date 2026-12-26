@@ -1,0 +1,240 @@
+{
+ "id": "UPT-INF-054",
+ "name": "RailSignaler",
+ "title": "Aviso mecânico do corrimão: bandeira e martelo",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da caixa",
+ "boundsStuds": {
+  "min": [
+   -0.3,
+   -0.26,
+   -0.6513
+  ],
+  "max": [
+   0.2752,
+   0.5861,
+   0.1804
+  ],
+  "size": [
+   0.5753,
+   0.8461,
+   0.8317
+  ]
+ },
+ "triangles": 660,
+ "filmTriangles": 660,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.695,
+  "texelsPerStud": 315.7
+ },
+ "components": [
+  {
+   "name": "Box",
+   "component": "Box",
+   "kind": "atlas",
+   "triangles": 248,
+   "sizeStuds": [
+    0.4007,
+    0.8207,
+    0.3607
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.1504,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.1504,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Flag",
+   "component": "Flag",
+   "kind": "atlas",
+   "triangles": 88,
+   "sizeStuds": [
+    0.051,
+    0.5724,
+    0.4969
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.1852,
+    -0.4029
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -0.1,
+    -0.18
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.2852,
+    0.2229
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Hammer",
+   "component": "Hammer",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    0.1105,
+    0.3879,
+    0.1088
+   ],
+   "centerFromAssetOrigin": [
+    0.22,
+    0.3922,
+    0.0217
+   ],
+   "pivotFromAssetOrigin": [
+    0.22,
+    0.2,
+    0.02
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.1922,
+    -0.0017
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Box_Glow",
+   "component": "Box",
+   "kind": "neon",
+   "triangles": 192,
+   "sizeStuds": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "centerFromAssetOrigin": [
+    -0.2,
+    0.08,
+    -0.02
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2,
+    -0.08,
+    0.02
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a1f",
+   "transparency": 0
+  }
+ ],
+ "motion": {
+  "Flag": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 80,
+   "unit": "graus"
+  },
+  "Hammer": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 35,
+   "unit": "graus"
+  }
+ },
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.0124,
+     0.1631,
+     -0.2355
+    ],
+    "size": [
+     0.5753,
+     0.8461,
+     0.8317
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Alert",
+  "Animatable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "sinaleiro",
+  "filmObjects": [
+   "Sinaleiro",
+   "Sinal_bandeira",
+   "Sinal_martelo"
+  ],
+  "tapes": [
+   1
+  ]
+ },
+ "refs": [
+  "VHS-01C",
+  "REF-008-Q3"
+ ],
+ "use": "Toca e levanta a bandeira pouco antes das 18h.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "Flag": 0,
+    "Hammer": 0
+   }
+  },
+  {
+   "pose": {
+    "Flag": 80,
+    "Hammer": 35
+   }
+  }
+ ],
+ "glb": "RailSignaler.glb",
+ "glbBytes": 336112
+}

@@ -1,9 +1,9 @@
 # Estado do projeto
 
-**Baseline documental:** 2026-12-25 — v0.2.2-vhs-canon (revisão, sem alterar a build)
+**Baseline documental:** 2026-12-25 — v0.2.3-gt002-handoff (baseline consolidada; sem alterar build ou executar Studio)
 **Fase:** GT-001 implementado e testado no Studio segundo QA do Claude; teste manual do criador positivo; vídeo v01 analisado, núcleo gravitacional aprovado visualmente. Gate técnico final pendente.
 **Build Roblox:** `build/GravityLab.rbxlx` (commit declarado `ce93fd0` no PR #2), graybox, não publicado. Revisão baseada no PR #2, não integrada à main.
-**Fonte de verdade:** branch main após integração autorizada; enquanto PR #2 aberto, consultar sua branch e este PR de revisão documental.
+**Fonte de verdade para execução GT-002:** `feature/gt-002-execution-ready`, consolidada com PRs #2, #3 e #5. Main permanece sem alterações; revisão e integração definitivas exigem autorização.
 
 | Entregável | Estado | Evidência |
 |---|---|---|
@@ -11,7 +11,8 @@
 | Especificações e roadmap | READY | docs e backlog |
 | Biblioteca visual de produção v1 | READY | references/README.md / 9 pranchas + 12 stills VHS |
 | GT-001: sandbox de gravidade/ancoragem | IN_PROGRESS — aprovado visualmente, gate final pendente | [QA](development/qa/GT-001-QA.md), [runbook](development/GT-001-RUNBOOK.md), [revisão](development/GT-001-VIDEO-REVIEW.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
-| GT-002: entrega básica e evolução | READY para preflight; implementação condicionada ao gate GT-001 | [prompt revisado](prompts/GT-002-DELIVERY.md) |
+| Biblioteca original UPtown (assets) | READY como biblioteca; integração runtime não testada | [catálogo](assets/uptown/ASSET_CATALOG.md), [extração](assets/uptown/EXTRACTION_REPORT.md) — 136 GLBs, 82 READY/54 ADAPT, 38 materiais |
+| GT-002: entrega básica e evolução | READY para preflight; implementação condicionada ao gate GT-001 | [prompt](prompts/GT-002-DELIVERY.md), [handoff](development/GT-002-EXECUTION_HANDOFF.md), [integração](development/GT-002-ASSET-INTEGRATION.md) |
 | GT-003: facções e distritos | PROPOSED | prompts/GT-003-DUAL-FACTIONS.md; depende de GT-002 |
 | GT-004: integração multiplayer vertical slice | PROPOSED | Depende de GT-003 |
 | Monetização comercial | PROPOSED | Fora do protótipo |
@@ -34,7 +35,10 @@ Registrar commit/PR, build, método, resultados, evidências autorizadas, erros,
 [references/README.md](references/README.md): 9 PNG originais, 36 quadrantes. GT-002 utiliza referências 001/004/005/008/009 por quadrante; graybox permanece para testar rotas, poucos props de produção preparados desde conceitos. Não confundir conceito com asset já validado.
 
 ## Canon visual UPtown (novo)
-[Catálogo VHS primário](references/VHS_UPTOWN_CANON.md): 12 fotogramas das quatro fitas, mapeamento de design e mecânicas por gate. GT-002 revisado antes de ser enviado ao executor: Roof 7, clip LOCKED, âncora e sinalização diegética dentro do mesmo pequeno escopo. Nenhuma build/QA alterada; cidade, resgate de caixas e máquinas permanecem no roadmap. Fonte 3D das fitas não verificada; Claude deve auditar reuso autorizado.
+[Catálogo VHS primário](references/VHS_UPTOWN_CANON.md): 12 fotogramas das quatro fitas, mapeamento de design e mecânicas por gate. GT-002 revisado antes de ser enviado ao executor: Roof 7, clip LOCKED, âncora e sinalização diegética dentro do mesmo pequeno escopo. Nenhuma build/QA alterada; cidade, resgate de caixas e máquinas permanecem no roadmap. Fonte original extraída pelo produtor (PR #5); GLBs, manifestos e geradores agora versionados, .blend não está no GitHub. Ver matriz de integração e distinguir READY de teste runtime. Nada de importar biblioteca inteira.
 
 ## Arquivo de evolução
 [Política](development/PROGRESS_VIDEO_ARCHIVE.md), [log](development/PROGRESS_VIDEO_LOG.md). Primeiro MP4 está arquivado na branch GT-001 do PR #2. Preserve o original; GT-002 repete abrigo → launch → upper dock → retorno para comparação e envia o vídeo real primeiro ao criador.
+
+## Handoff GT-002
+A entrega agora usa 12 assets-alvo obrigatórios, lote opcional condicionado e 3 terminais na topologia existente; rota local, subida e retorno, 1 upgrade. Leia [Execution Handoff](development/GT-002-EXECUTION_HANDOFF.md) e [Asset Integration](development/GT-002-ASSET-INTEGRATION.md). Todos A01–A09 e D01–D12 ainda NOT RUN para GT002; 16 assets tiveram teste em place vazio relatado pelo produtor, não build integrada. Nada foi publicado; não fechar gate GT001 sem decisão/evidência. Não mesclar PRs #2/#3/#5 em duplicidade após integrar baseline consolidada.

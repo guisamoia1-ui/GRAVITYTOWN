@@ -1,0 +1,214 @@
+{
+ "id": "UPT-INF-034",
+ "name": "DeliverySchedulePost",
+ "title": "Poste com o quadro VERTICAL DELIVERIES",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -0.42,
+   0.0,
+   -0.4094
+  ],
+  "max": [
+   1.5014,
+   5.85,
+   0.4094
+  ],
+  "size": [
+   1.9214,
+   5.85,
+   0.8189
+  ]
+ },
+ "triangles": 672,
+ "filmTriangles": 7232,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.738,
+  "texelsPerStud": 213.9
+ },
+ "components": [
+  {
+   "name": "Post",
+   "component": "Post",
+   "kind": "atlas",
+   "triangles": 456,
+   "sizeStuds": [
+    0.84,
+    5.85,
+    0.8189
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    2.925,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -2.925,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Sign",
+   "component": "Sign",
+   "kind": "atlas",
+   "triangles": 216,
+   "sizeStuds": [
+    1.9028,
+    1.5028,
+    0.0909
+   ],
+   "centerFromAssetOrigin": [
+    0.55,
+    5.0,
+    -0.1748
+   ],
+   "pivotFromAssetOrigin": [
+    0.55,
+    5.0,
+    -0.16
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.0148
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.0,
+     2.9,
+     -0.0
+    ],
+    "size": [
+     0.3,
+     5.8,
+     0.3
+    ]
+   },
+   {
+    "center": [
+     0.55,
+     5.0,
+     -0.16
+    ],
+    "size": [
+     1.9,
+     1.5,
+     0.12
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Sign",
+  "Station"
+ ],
+ "labels": [
+  {
+   "texto": "VERTICAL",
+   "altura_studs": 0.139,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "Sign",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "DELIVERIES",
+   "altura_studs": 0.138,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "Sign",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "ROOF 3   17:20",
+   "altura_studs": 0.085,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "Sign",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "ROOF 5   17:40",
+   "altura_studs": 0.085,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "Sign",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "ROOF 7   18:00",
+   "altura_studs": 0.085,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "Sign",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "O braço que segurava a filmadora foi retirado."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "suporte_filmadora",
+  "filmObjects": [
+   "Poste_horarios",
+   "Placa_horarios"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04B",
+  "REF-005"
+ ],
+ "use": "Quadro de entregas do dia, na boca da estação.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "DeliverySchedulePost.glb",
+ "glbBytes": 346716
+}

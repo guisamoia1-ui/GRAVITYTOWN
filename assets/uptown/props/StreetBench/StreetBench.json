@@ -1,0 +1,126 @@
+{
+ "id": "UPT-PRP-018",
+ "name": "StreetBench",
+ "title": "Banco de rua com ponto de ancoragem",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -2.1021,
+   -0.0039,
+   -0.6918
+  ],
+  "max": [
+   2.1021,
+   2.7625,
+   0.8559
+  ],
+  "size": [
+   4.2042,
+   2.7663,
+   1.5477
+  ]
+ },
+ "triangles": 1688,
+ "filmTriangles": 1688,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.71,
+  "texelsPerStud": 148.5
+ },
+ "components": [
+  {
+   "name": "Bench",
+   "component": "Bench",
+   "kind": "atlas",
+   "triangles": 1688,
+   "sizeStuds": [
+    4.2042,
+    2.7663,
+    1.5477
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    1.3793,
+    0.0821
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -1.3793,
+    -0.0821
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     1.3793,
+     0.0821
+    ],
+    "size": [
+     4.2042,
+     2.7663,
+     1.5477
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Seat",
+  "Furniture"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "banco_malha",
+  "filmObjects": [
+   "Banco"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-001-Q3"
+ ],
+ "use": "Mobiliário de rua. Os cenários o posicionam pela lista de encaixes.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "StreetBench.glb",
+ "glbBytes": 711728
+}

@@ -1,0 +1,125 @@
+{
+ "id": "UPT-PRP-019",
+ "name": "TrashBin",
+ "title": "Lixeira com tampa",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -0.6804,
+   -0.0014,
+   -0.851
+  ],
+  "max": [
+   0.6804,
+   2.6956,
+   0.7816
+  ],
+  "size": [
+   1.3607,
+   2.697,
+   1.6326
+  ]
+ },
+ "triangles": 920,
+ "filmTriangles": 920,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.58,
+  "texelsPerStud": 100.9
+ },
+ "components": [
+  {
+   "name": "Bin",
+   "component": "Bin",
+   "kind": "atlas",
+   "triangles": 920,
+   "sizeStuds": [
+    1.3607,
+    2.697,
+    1.6326
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    1.3471,
+    -0.0347
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -1.3471,
+    0.0347
+   ],
+   "openEdges": 120,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     1.3471,
+     -0.0347
+    ],
+    "size": [
+     1.3607,
+     2.697,
+     1.6326
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Furniture"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "lixeira_malha",
+  "filmObjects": [
+   "Lixeira"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-001-Q3"
+ ],
+ "use": "Mobiliário de rua.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "TrashBin.glb",
+ "glbBytes": 378040
+}
