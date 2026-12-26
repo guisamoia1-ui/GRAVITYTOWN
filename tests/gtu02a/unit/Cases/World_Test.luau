@@ -134,6 +134,39 @@ return function(t: any)
 		end
 	end)
 
+	test("nothing stands on the streets the guide leads along", function()
+		local params = OverlapParams.new()
+		params.RespectCanCollide = true
+		local avatars = {}
+		for _, player in game:GetService("Players"):GetPlayers() do
+			table.insert(avatars, player.Character :: any)
+		end
+		params.FilterDescendantsInstances = avatars
+		local blocked = {}
+		for id, chart in Atlas.map.charts do
+			for index = 1, #chart.edges, 2 do
+				local a, b = chart.nodes[chart.edges[index]], chart.nodes[chart.edges[index + 1]]
+				local flat = (b - a) * Vector3.new(1, 0, 1)
+				local steps = math.ceil(flat.Magnitude / 1.5)
+				for step = 0, if flat.Magnitude > 0.5 then steps else -1 do
+					local at = a:Lerp(b, step / steps) + Vector3.new(0, 3.6, 0)
+					for _, part in workspace:GetPartBoundsInBox(CFrame.lookAt(at, at + flat), Vector3.new(1.9, 2.4, 0.9), params) do
+						if part.Name ~= "FLOOR" and part.Name ~= "RAMP" then
+							table.insert(blocked, `{id} at {at}: {part.Parent and part.Parent.Name}.{part.Name}`)
+							break
+						end
+					end
+				end
+				if index % 41 == 0 then
+					task.wait()
+				end
+			end
+		end
+		if #blocked > 0 then
+			error(`{#blocked} places: {table.concat(blocked, "; ", 1, math.min(24, #blocked))}`)
+		end
+	end)
+
 	test("the marker offers gravity's quick way only in the phase that carries", function()
 		local garden, dock = Vector3.new(-90.5, 3, 6), Vector3.new(-128, 93, 6)
 		local function first(from: Vector3, to: Vector3, phase: string): any
