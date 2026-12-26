@@ -41,7 +41,10 @@ public class CityKit
 
     public SortedDictionary<string, GltfMesh> Meshes = new SortedDictionary<string, GltfMesh>(StringComparer.Ordinal);
     public KitFrame F = KitFrame.Facing(0, 0, 0, 0, false);
-    byte[] paint = { 255, 255, 255, 255 };
+    byte[] paint = { 255, 255, 255, 255 }, tint = { 255, 255, 255, 255 };
+    public static Dictionary<string, byte[]> Colours = new Dictionary<string, byte[]>(); // the middle colour of every material
+    // True while small things are drawn that nobody sees from afar: they go into one painted mesh, "Detail".
+    public bool Small;
     uint seed = 7;
 
     public const string Stone = "Stone", Petrol = "EnamelTeal", Iron = "IronDark", Copper = "CopperMetal", Brass = "BrassMetal", Wood = "WoodDark", Paint = "Paint", Glow = "Glow", Leaf = "Foliage";
@@ -66,8 +69,9 @@ public class CityKit
 
     GltfMesh Mesh(string material)
     {
-        GltfMesh mesh;
-        if (!Meshes.TryGetValue(material, out mesh)) { mesh = new GltfMesh(); mesh.HasColor = material == Paint || material == "Cloud"; Meshes[material] = mesh; }
+        GltfMesh mesh; tint = paint;
+        if (Small) { if (material != Paint && !Colours.TryGetValue(material, out tint)) throw new KeyNotFoundException("no colour known for " + material); material = "Detail"; }
+        if (!Meshes.TryGetValue(material, out mesh)) { mesh = new GltfMesh(); mesh.HasColor = material == Paint || material == "Mist" || material == "Detail"; Meshes[material] = mesh; }
         return mesh;
     }
 
@@ -85,7 +89,7 @@ public class CityKit
         mesh.Positions.Add(new float[] { (float)p[0], (float)p[1], (float)p[2] });
         mesh.Normals.Add(new float[] { (float)n[0], (float)n[1], (float)n[2] });
         mesh.Uvs.Add(new float[] { (float)s, (float)t });
-        mesh.Colors.Add((byte[])paint.Clone());
+        mesh.Colors.Add((byte[])tint.Clone());
         return mesh.Positions.Count - 1;
     }
 
@@ -409,7 +413,10 @@ public class CityKit
         double v = top - cord;
         Box(Iron, u - 0.04, v, w - 0.04, u + 0.04, top, w + 0.04, "dt");
         Tube(Iron, V(u, v - 0.45 * size, w), V(u, v, w), 0.62 * size, 0.1 * size, 6, false);
-        Tube(Glow, V(u, v - 1.35 * size, w), V(u, v - 0.45 * size, w), 0.3 * size, 0.46 * size, 6, false);
+        // By day only the foot of the glass glows; above it the light fades into milk glass.
+        Tube(Glow, V(u, v - 1.35 * size, w), V(u, v - 1.13 * size, w), 0.3 * size, 0.339 * size, 6, false);
+        Colour("#f0b568"); Tube(Paint, V(u, v - 1.13 * size, w), V(u, v - 0.91 * size, w), 0.339 * size, 0.378 * size, 6, false);
+        Colour("#f3d6a0"); Tube(Paint, V(u, v - 0.91 * size, w), V(u, v - 0.45 * size, w), 0.378 * size, 0.46 * size, 6, false);
         for (int i = 0; i < 6; i++) { double g = i * Math.PI / 3, x = Math.Cos(g), y = Math.Sin(g); Bar(Iron, V(u + x * 0.32 * size, v - 1.35 * size, w + y * 0.32 * size), V(u + x * 0.48 * size, v - 0.45 * size, w + y * 0.48 * size), 0.06 * size); }
         Tube(Iron, V(u, v - 1.5 * size, w), V(u, v - 1.35 * size, w), 0.2 * size, 0.36 * size, 6, true);
         Ball(Brass, u, v - 1.58 * size, w, 0.1 * size, 0.12 * size, 0.1 * size, 6, 4);
@@ -462,8 +469,8 @@ public class CityKit
         for (int row = 0; row < 3; row++)
         {
             double v = 1.45 + row * 1.35, deep = row == 0 ? 1.5 : 0.65;
-            if (row > 0) Box("WoodLight", s0, v - 0.1, back, s1, v, back + deep, "b");
-            Goods(goods, s0 + 0.15, s1 - 0.15, v, back + 0.1, back + deep, row);
+            Small = true; if (row > 0) Box("WoodLight", s0, v - 0.1, back, s1, v, back + deep, "b");
+            Goods(goods, s0 + 0.15, s1 - 0.15, v, back + 0.1, back + deep, row); Small = false;
         }
         Lantern((s0 + s1) / 2, head, w - 0.9, 0.25, 0.55);
         // the door

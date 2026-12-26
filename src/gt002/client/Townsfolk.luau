@@ -1,6 +1,7 @@
 --!strict
 -- Townsfolk: the people of the block breathe, look at the courier who comes close and raise a hand once. Decoration
--- only: no collision of their own, no dialogue, no state. They stand in covered places, where gravity never lifts them.
+-- only: no collision of their own and no state; what they say is in ShiftGuide and Dialogue. They stand in covered
+-- places, where gravity never lifts them.
 --
 -- The meshes come from UptownArt, beside an origin part tagged UptownFolk. A character has a Head, Eyes and an Arm with
 -- their own pivots; a simple townsperson is one piece and turns a little instead.
@@ -8,14 +9,21 @@
 local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
 
-local LocalAvatar = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("LocalAvatar"))
+local GravityState = require(game:GetService("ReplicatedStorage"):WaitForChild("GravityLab"):WaitForChild("GravityState"))
+local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
+local DisplayClock = require(lab:WaitForChild("DisplayClock"))
+local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
 
 local TAG = "UptownFolk"
+local HELD_TAG = "UptownHeld" -- a model in somebody's hand; the attribute Holder of its origin names the person
+local HELD_OFFSET = CFrame.new(1.25, 1.42, -0.1) * CFrame.Angles(0, math.rad(90), 0)
 local ANIMATE_RANGE = 120 -- studs from the camera; beyond it they stand still
 local LOOK_RANGE = 16
 local GREET_RANGE = 11
 local GREET_SECONDS = 2.2
 local GREET_PAUSE_SECONDS = 25
+local NOD_SECONDS, NOD_ANGLE = 1.1, math.rad(9)
+local LOOK_UP_SECONDS, LOOK_UP_PITCH = 3, math.rad(20) -- before the turn, everybody looks at the sky for a moment
 local HEAD_YAW, HEAD_PITCH = math.rad(62), math.rad(22)
 local BODY_YAW = math.rad(28)
 local LOOK_SPEED = 5 -- higher turns faster
@@ -29,6 +37,7 @@ type Person = {
 	yaw: number,
 	pitch: number,
 	greetedAt: number,
+	noddedAt: number,
 	whole: boolean, -- one piece: the body turns, because there is no head to turn
 }
 
@@ -48,6 +57,7 @@ local function adopt(origin: Instance)
 		yaw = 0,
 		pitch = 0,
 		greetedAt = -GREET_PAUSE_SECONDS,
+		noddedAt = -NOD_SECONDS,
 		whole = true,
 	}
 	people[origin] = person
@@ -64,6 +74,34 @@ local function adopt(origin: Instance)
 	end
 end
 
+-- What somebody holds moves with the body.
+local function hold(held: Instance)
+	for origin, person in people do
+		if origin.Parent and held.Parent and origin.Parent.Name == held:GetAttribute("Holder") then
+			local function add(part: Instance)
+				if part:IsA("MeshPart") then
+					local rest = HELD_OFFSET * (held :: BasePart).CFrame:ToObjectSpace(part.CFrame)
+					table.insert(person.limbs, { part = part, rest = rest, pivot = rest })
+				end
+			end
+			held.Parent.ChildAdded:Connect(add)
+			for _, part in held.Parent:GetChildren() do
+				add(part)
+			end
+		end
+	end
+end
+
+-- A person of the town moves because something was said or handed over. `name` is the name of the placement.
+function Townsfolk.gesture(name: string)
+	for origin, person in people do
+		if origin.Parent and origin.Parent.Name == name then
+			person.greetedAt = os.clock()
+			person.noddedAt = os.clock()
+		end
+	end
+end
+
 -- 0 with the arm down, 1 with the hand up.
 local function lift(since: number): number
 	if since < 0 or since > GREET_SECONDS then
@@ -73,7 +111,7 @@ local function lift(since: number): number
 	return up * up * (3 - 2 * up)
 end
 
-local function pose(person: Person, now: number, delta: number, avatar: Vector3?, parts: { BasePart }, frames: { CFrame })
+local function pose(person: Person, now: number, delta: number, avatar: Vector3?, alert: boolean, parts: { BasePart }, frames: { CFrame })
 	local origin = person.origin.CFrame
 	local wantedYaw, wantedPitch = 0, 0
 	if avatar then
@@ -91,18 +129,24 @@ local function pose(person: Person, now: number, delta: number, avatar: Vector3?
 			end
 		end
 	end
+	if alert then
+		wantedPitch = LOOK_UP_PITCH
+	end
 	local ease = 1 - math.exp(-LOOK_SPEED * delta)
 	person.yaw += (wantedYaw - person.yaw) * ease
 	person.pitch += (wantedPitch - person.pitch) * ease
 
 	local t = now + person.seed
 	local breath = CFrame.new(0, 0.02 * math.sin(t * 1.9), 0) * CFrame.Angles(0, 0, 0.012 * math.sin(t * 1.1))
-	local body = origin * breath * (if person.whole then CFrame.Angles(0, person.yaw, 0) else CFrame.identity)
+	local sinceNod = now - person.noddedAt
+	local nod = if sinceNod < NOD_SECONDS then math.sin(sinceNod / NOD_SECONDS * 2 * math.pi) ^ 2 * NOD_ANGLE else 0
+	local body = origin * breath
+		* (if person.whole then CFrame.Angles(0, person.yaw, 0) * CFrame.Angles(person.pitch * 0.35 - nod, 0, 0) else CFrame.identity)
 	for _, limb in person.limbs do
 		local turn = CFrame.identity
 		local name = limb.part.Name
 		if name == "Head" or name == "Eyes" then
-			turn = CFrame.Angles(0, person.yaw, 0) * CFrame.Angles(person.pitch, 0, 0.02 * math.sin(t * 0.7))
+			turn = CFrame.Angles(0, person.yaw, 0) * CFrame.Angles(person.pitch - nod, 0, 0.02 * math.sin(t * 0.7))
 		elseif name == "Arm" then
 			local up = lift(now - person.greetedAt)
 			turn = CFrame.Angles(0, 0, up * math.rad(150 + 14 * math.sin(now * 11)) + 0.02 * math.sin(t * 1.9))
@@ -123,6 +167,9 @@ function Townsfolk.start()
 	for _, origin in CollectionService:GetTagged(TAG) do
 		adopt(origin)
 	end
+	for _, held in CollectionService:GetTagged(HELD_TAG) do
+		hold(held)
+	end
 	RunService.RenderStepped:Connect(function(delta)
 		local camera = workspace.CurrentCamera
 		if camera == nil then
@@ -131,10 +178,12 @@ function Townsfolk.start()
 		local root = LocalAvatar.getRoot()
 		local avatar = if root then root.Position else nil
 		local eye, now = camera.CFrame.Position, os.clock()
+		local clock = GravityState.resolve(DisplayClock.now())
+		local alert = clock ~= nil and clock.remaining < LOOK_UP_SECONDS
 		local parts: { BasePart }, frames: { CFrame } = {}, {}
 		for _, person in people do
 			if (person.origin.Position - eye).Magnitude < ANIMATE_RANGE then
-				pose(person, now, delta, avatar, parts, frames)
+				pose(person, now, delta, avatar, alert, parts, frames)
 			end
 		end
 		if #parts > 0 then

@@ -37,6 +37,7 @@ local panel: Frame
 local title: TextLabel
 local list: Frame
 local rows: { Row } = {}
+local edges: { [string]: UIStroke } = {} -- of the contracts on offer, by template
 local openTerminal: string? = nil
 
 local function setButton(button: TextButton, text: string, enabled: boolean, color: Color3?)
@@ -90,6 +91,12 @@ local function addContract(index: number, templateId: string)
 	local template = DeliveryConfig.Templates[templateId]
 	local reward = UptownStrings.get("reward", { credits = tostring(template.credits), reputation = tostring(template.reputation) })
 	local frame, button = newRow(index, UptownStrings.get(`contract.{templateId}`), UptownStrings.get(`contract.{templateId}.about`), reward)
+	local edge = Instance.new("UIStroke")
+	edge.Color = C.gold
+	edge.Thickness = 2
+	edge.Enabled = false
+	edge.Parent = frame
+	edges[templateId] = edge
 	addRow(frame, button, function()
 		if button.Active then
 			Courier.request("ACCEPT", templateId)
@@ -155,6 +162,7 @@ local function fill(view: Courier.View, terminalId: string)
 		row.frame:Destroy()
 	end
 	table.clear(rows)
+	table.clear(edges)
 	local terminal = DeliveryConfig.Terminals[terminalId]
 	if contract then
 		addActive(1, contract.id, contract.templateId)
@@ -206,6 +214,9 @@ function ContractBoard.update(view: Courier.View?)
 	for _, row in rows do
 		row.refresh(view)
 	end
+	for templateId, edge in edges do
+		edge.Enabled = templateId == view.recommend -- the next step of the first shift
+	end
 	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and GuiService.SelectedObject == nil then
 		for _, row in rows do
 			if row.button.Selectable then
@@ -216,9 +227,9 @@ function ContractBoard.update(view: Courier.View?)
 	end
 end
 
--- Moves the board sideways from the centre, in pixels.
-function ContractBoard.setShift(x: number)
-	panel.Position = UDim2.new(0.5, x, 0.5, OFFSET_Y)
+-- Moves the board sideways from the centre, in pixels. On a phone the clock is not above it, so it stands in the middle.
+function ContractBoard.setShift(x: number, compact: boolean?)
+	panel.Position = UDim2.new(0.5, x, 0.5, if compact then 0 else OFFSET_Y)
 end
 
 function ContractBoard.create(gui: ScreenGui)

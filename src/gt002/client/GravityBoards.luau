@@ -27,6 +27,7 @@ local GravityBoards = {}
 
 local boards: { [Instance]: Board } = {}
 
+-- The flaps have square corners on purpose: plain frames are drawn together, but every rounded one costs a draw call.
 local function addRow(gui: SurfaceGui, name: string, y: number): TextLabel
 	local row = Instance.new("Frame")
 	row.Name = name
@@ -40,9 +41,6 @@ local function addRow(gui: SurfaceGui, name: string, y: number): TextLabel
 			flap.Position = UDim2.new(column / COLUMNS, 2, half / 2, 2)
 			flap.BackgroundColor3 = FLAP_COLOR
 			flap.BorderSizePixel = 0
-			local corner = Instance.new("UICorner")
-			corner.CornerRadius = UDim.new(0, 5)
-			corner.Parent = flap
 			flap.Parent = row
 		end
 	end

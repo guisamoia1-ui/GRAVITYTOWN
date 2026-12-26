@@ -32,6 +32,11 @@ public static partial class OldUptown
             case "SquareLife": SquareLife(k); break;
             case "YardLife": YardLife(k); break;
             case "SkylineAirship": World(k); Airship(k, 230, 1.0); break; // it flies: the client moves it round the town
+            case "Arrival": Arrival(k); break;
+            case "StreetClock": StreetClock(k); break;
+            case "CrateLoose": TrialCrate(k, 0); break;
+            case "CrateTied": TrialCrate(k, 1); break;
+            case "CrateFixed": TrialCrate(k, 2); break;
             default: return false;
         }
         return true;
@@ -62,14 +67,21 @@ public static partial class OldUptown
         k.F = before;
     }
 
-    // A timber crate with battens; s is half its width.
+    // A strapped timber crate with brass corners (REF-005, REF-U01); s is half its width.
     static void Crate(CityKit k, double x, double y, double z, double s, double yaw)
     {
         KitFrame before = k.F; At(k, x, y, z, yaw, false);
-        double h = s * 1.8, t = 0.1;
+        double h = s * 1.8, t = 0.07, b = s * 0.24, m = s * 0.42;
         k.Box("WoodLight", -s, 0, -s, s, h, s, "d");
-        foreach (double a in new double[] { -s, s - 0.22 }) { k.Box(CityKit.Wood, a, 0, s, a + 0.22, h, s + t, "bd"); k.Box(CityKit.Wood, a, 0, -s - t, a + 0.22, h, -s, "fd"); k.Box(CityKit.Wood, s, 0, a, s + t, h, a + 0.22, "ld"); k.Box(CityKit.Wood, -s - t, 0, a, -s, h, a + 0.22, "rd"); }
-        k.Box(CityKit.Wood, -s, h, -0.12, s, h + 0.08, 0.12, "d");
+        for (int side = 0; side < 4; side++)
+        {
+            k.F = KitFrame.Facing(x, y, z, yaw + side * 90, false);
+            k.Box(CityKit.Wood, -s, 0, s, s, b, s + t, "bd"); k.Box(CityKit.Wood, -s, h - b, s, s, h, s + t, "b"); foreach (double a in new double[] { -s, s - b }) k.Box(CityKit.Wood, a, b, s, a + b, h - b, s + t, "bdt");
+            k.Face(CityKit.Wood, V(-s + b, b, s + 0.03), V(-s + b * 1.9, b, s + 0.03), V(s - b, h - b * 1.9, s + 0.03), V(s - b, h - b, s + 0.03), V(s - b * 1.9, h - b, s + 0.03), V(-s + b, b * 1.9, s + 0.03));
+            foreach (double a in new double[] { -1, 1 }) { k.Face(CityKit.Brass, a < 0 ? V(-s, h, s + t + 0.01) : V(s, h, s + t + 0.01), a < 0 ? V(-s, h - m, s + t + 0.01) : V(s - m, h, s + t + 0.01), a < 0 ? V(-s + m, h, s + t + 0.01) : V(s, h - m, s + t + 0.01)); }
+            if (side % 2 == 0) { k.Colour("#7a4526"); k.Box(CityKit.Paint, -s * 0.16, 0, s + t, s * 0.16, h + 0.04, s + t + 0.05, "bdt"); k.Box(CityKit.Brass, -s * 0.22, h * 0.56, s + t + 0.03, s * 0.22, h * 0.74, s + t + 0.09, "b"); }
+        }
+        k.F = KitFrame.Facing(x, y, z, yaw, false); k.Colour("#7a4526"); k.Box(CityKit.Paint, -s * 0.16, h, -s - t - 0.05, s * 0.16, h + 0.05, s + t + 0.05, "bdf");
         k.F = before;
     }
 
@@ -85,16 +97,20 @@ public static partial class OldUptown
 
     static void Heap(CityKit k, double x, double y, double z, double r)
     {
+        bool before = k.Small; k.Small = true;
         string colour = Produce[k.Pick(5)];
         for (int i = 0; i < 6; i++) { k.Colour(colour); if (k.Next() < 0.3) k.Dim(0.85); double g = i * 1.05, d = i == 5 ? 0 : r * 0.62; k.Ball(CityKit.Paint, x + Math.Cos(g) * d, y + (i == 5 ? r * 0.5 : r * 0.22), z + Math.Sin(g) * d, r * 0.42, r * 0.42, r * 0.42, 6, 4); }
+        k.Small = before;
     }
 
     // An open box of produce on a slope, as on a market table.
     static void Tray(CityKit k, double u, double v, double w)
     {
+        bool before = k.Small; k.Small = true;
         k.Box("WoodLight", u - 0.62, v, w - 0.5, u + 0.62, v + 0.42, w + 0.5, "dt"); k.Face(CityKit.Wood, V(u - 0.6, v + 0.3, w + 0.48), V(u + 0.6, v + 0.3, w + 0.48), V(u + 0.6, v + 0.3, w - 0.48), V(u - 0.6, v + 0.3, w - 0.48));
         string colour = Produce[k.Pick(5)];
         for (int i = 0; i < 6; i++) { k.Colour(colour); if (k.Next() < 0.35) k.Dim(0.84); k.Ball(CityKit.Paint, u - 0.38 + (i % 3) * 0.38, v + 0.46 + k.Next() * 0.08, w - 0.22 + (i / 3) * 0.42, 0.2, 0.2, 0.2, 6, 4); }
+        k.Small = before;
     }
 
     // A tree in a ring of stone, with a round bench of its edge.
@@ -286,18 +302,18 @@ public static partial class OldUptown
         k.F = KitFrame.Facing(TowerX, 60, TowerZ, 0, false);
         k.Tube(CityKit.Copper, V(0, 24.4, 0), V(0, 26.4, 0), 0.7, 0.35, 10, false); k.Ball(CityKit.Brass, 0, 27, 0, 0.7, 0.7, 0.7, 10, 6); k.Tube(CityKit.Brass, V(0, 27.5, 0), V(0, 31.5, 0), 0.14, 0.03, 6, false);
         k.Face("WoodLight", V(-open, 10.3, -open), V(open, 10.3, -open), V(open, 10.3, open), V(-open, 10.3, open)); k.Box(CityKit.Wood, -open, 9.5, -0.25, open, 10.0, 0.25);
-        // the keeper's counter closes the south arch, with the gears of the tapes behind it
+        // the keeper's counter in the south arch, with the gears of the tapes behind it; the way in beside it joins the counter to the covered walks
         k.F = KitFrame.Facing(TowerX, 0, TowerZ + half, 0, false);
-        k.Box(CityKit.Petrol, -inner, 0, -2.4, inner, 2.75, -1.0, "d"); for (double u = -3.3; u < 3; u += 1.65) foreach (double w in new double[] { -1.0 }) k.Box(CityKit.Petrol, u, 0.35, w, u + 1.4, 2.35, w + 0.08, "b"); k.Box(CityKit.Copper, -inner, 2.75, -2.6, inner, 2.95, -0.8);
+        k.Box(CityKit.Petrol, -inner, 0, -2.4, 0.8, 2.75, -1.0, "d"); for (double u = -3.45; u < 0; u += 1.42) foreach (double w in new double[] { -1.0 }) k.Box(CityKit.Petrol, u, 0.35, w, u + 1.2, 2.35, w + 0.08, "b"); k.Box(CityKit.Copper, -inner, 2.75, -2.6, 1.0, 2.95, -0.8); k.Tube(CityKit.Brass, V(0.8, 0, -1.0), V(0.8, 3.5, -1.0), 0.13, 0.13, 6, false); k.Ball(CityKit.Brass, 0.8, 3.6, -1.0, 0.24, 0.24, 0.24, 8, 6);
         k.Awning("CanvasStripeTeal", -inner - 0.4, inner + 0.4, 9.4, 0.32, 2.4, 1.2);
         foreach (int face in new int[] { 1, -1 }) // seen from the square and from the room
         {
             k.F = KitFrame.Facing(TowerX, 0, TowerZ + half - 2.6, face > 0 ? 0 : 180, false);
-            Gear(k, face * -2.1, 6.3, 0, 1.25, 12, CityKit.Brass); Gear(k, face * 0.15, 7.3, -0.02, 0.85, 9, CityKit.Copper); Gear(k, face * 1.95, 6.0, 0, 1.35, 13, CityKit.Brass); Gear(k, face * -0.2, 5.0, -0.03, 0.7, 8, CityKit.Iron);
+            Gear(k, face * -2.1, 6.3, 0, 1.25, 12, CityKit.Brass); Gear(k, face * 0.1, 7.5, -0.02, 0.85, 9, CityKit.Copper); Gear(k, face * 1.95, 7.6, 0, 1.0, 11, CityKit.Brass); Gear(k, face * -0.35, 5.3, -0.03, 0.7, 8, CityKit.Iron);
         }
         k.F = KitFrame.Facing(TowerX, 0, TowerZ + half, 0, false);
-        k.Box(CityKit.Iron, -3.5, 8.75, -2.75, 3.5, 8.95, -2.45); foreach (double u in new double[] { -2.1, 0.15, 1.95 }) k.Bar(CityKit.Iron, V(u, 8.8, -2.6), V(u, u == 0.15 ? 7.3 : 6.2, -2.6), 0.12);
-        k.Clock(-2.6, 3.5, -1.7, 0.5, 10.15, 0.2); k.Tube(CityKit.Copper, V(2.4, 2.95, -1.7), V(2.4, 3.7, -1.7), 0.3, 0.24, 8, true);
+        k.Box(CityKit.Iron, -3.5, 8.75, -2.75, 3.5, 8.95, -2.45); foreach (double u in new double[] { -2.1, 0.1, 1.95 }) k.Bar(CityKit.Iron, V(u, 8.8, -2.6), V(u, u < 0 ? 6.3 : 7.5, -2.6), 0.12);
+        k.Clock(-2.6, 3.5, -1.7, 0.5, 10.15, 0.2); k.Tube(CityKit.Copper, V(0.1, 2.95, -1.7), V(0.1, 3.7, -1.7), 0.3, 0.24, 8, true);
     }
 
     static void Gear(CityKit k, double u, double v, double w, double r, int teeth, string metal)
@@ -401,9 +417,11 @@ public static partial class OldUptown
         foreach (double u in new double[] { -h, h }) foreach (double w in new double[] { -1.35, 0.85 }) k.Box(CityKit.Petrol, u - 0.12, 0, w - 0.12, u + 0.12, 7.2, w + 0.12, "dt");
         k.Box(CityKit.Petrol, -h, 7.05, -1.45, h, 7.25, -1.25); k.Box(CityKit.Copper, -h - 0.2, 7.2, -0.35, h + 0.2, 7.95, -0.2);
         k.Awning(canvas, -h - 0.3, h + 0.3, 7.9, -0.3, 2.6, 1.15); At(k, x, 0, z, yaw + 180, false); k.Awning(canvas, -h - 0.3, h + 0.3, 7.9, 0.3, 1.7, 0.9); At(k, x, 0, z, yaw, false);
+        k.Small = true;
         if (goods == "fruit") { for (double u = -h + 0.75; u < h - 1.9; u += 1.32) { Tray(k, u, 2.68, 0.3); Tray(k, u, 3.05, -0.72); k.Box("WoodLight", u - 0.62, 2.68, -1.2, u + 0.62, 3.05, -0.24, "d"); } k.Box(CityKit.Brass, h - 1.6, 2.68, -0.5, h - 0.6, 2.95, 0.3); k.Tube(CityKit.Brass, V(h - 1.1, 2.95, -0.1), V(h - 1.1, 4.3, -0.1), 0.07, 0.07, 6, false); k.Disc(CityKit.Brass, h - 1.1, 4.4, 0.0, 0.42, 14); }
         else if (goods == "flowers") for (double u = -h + 0.6; u < h - 0.3; u += 0.95) { k.Bush(u, 2.6, 0.25, 0.62, Flowers[k.Pick(4)]); k.Bush(u + 0.3, 2.9, -0.75, 0.75, Flowers[k.Pick(4)]); }
         else for (double u = -h + 0.6; u < h - 0.4; u += 1.05) { double s = k.Between(0.3, 0.45); k.Colour(k.Pick(2) == 0 ? "#b5673a" : "#1f5f63"); k.Tube(CityKit.Paint, V(u, 2.68, -0.6), V(u, 2.68 + s * 3, -0.6), s, s * 0.8, 8, true); k.Colour("#e9d9b6"); k.Box(CityKit.Paint, u - s, 2.68, 0.0, u + s, 2.68 + s * 1.5, s * 1.4, "d"); }
+        k.Small = false;
         k.Lantern(0, 7.0, 0.2, 0.3, 0.7);
         k.F = before;
     }
@@ -486,8 +504,8 @@ public static partial class OldUptown
         At(k, 26, 0, -44, -90, false); Rear(k, 20, 21.4, "BrickCream", 4, 8.6, 579, false); At(k, 26, 0, 24, -90, false); Rear(k, 20, 21.4, "PlasterOchre", 4, 8.6, 581, false);
         // the edge of the platform
         k.F = KitFrame.Facing(53.5, 0, 24, 90, false); k.Railing(0, 48, 0, 0, 3.1, 2.4);
-        World(k); k.Seed(583); foreach (double[] at in new double[][] { V(28, 0, -20.5), V(41, 0, -20.5), V(28, 0, 20.5), V(41, 0, 20.5), V(51, 0, -14), V(51, 0, 14) }) Planter(k, at[0], at[2]);
-        LampPost(k, 34, 0, -15.5); LampPost(k, 34, 0, 15.5); Bench(k, 47.5, -21, 0); Bench(k, 47.5, 21, 180);
+        World(k); k.Seed(583); foreach (double[] at in new double[][] { V(28, 0, -20.5), V(41, 0, -20.5), V(51, 0, -14), V(51, 0, 14) }) Planter(k, at[0], at[2]);
+        LampPost(k, 34, 0, -15.5); Bench(k, 47.5, -21, 0); Bench(k, 47.6, 13.2, 180);
         SquareTree(k, 20, -36, 0.95); SquareTree(k, 20, 36, 0.95);
         GateFront(k);
     }
@@ -516,7 +534,7 @@ public static partial class OldUptown
     {
         double up = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]);
         if (up < 0) { GlassRoof(k, d, c, b, a); return; }
-        k.Face("Glass", a, b, c, d);
+        k.Face("Glass", a, b, c, d); // both sides are one mesh in the end: MeshPacker
         k.Face("GlassBelow", V(d[0], d[1] - 0.06, d[2]), V(c[0], c[1] - 0.06, c[2]), V(b[0], b[1] - 0.06, b[2]), V(a[0], a[1] - 0.06, a[2]));
     }
 
@@ -558,6 +576,9 @@ public static partial class OldUptown
         const double high = 92.4;
         for (double z = -44; z < 43.9; z += 3) { k.Bar(CityKit.Brass, V(-56, high, z), V(-50, high, z + 3 > 44 ? 44 : z + 3), 0.1); k.Bar(CityKit.Brass, V(-50, high, z), V(-56, high, z + 3 > 44 ? 44 : z + 3), 0.1); }
         foreach (double x in new double[] { -56, -50 }) k.Bar(CityKit.Brass, V(x, high, -44), V(x, high, 44), 0.4); foreach (double z in new double[] { -44, 44 }) k.Bar(CityKit.Brass, V(-56, high, z), V(-50, high, z), 0.4);
+        // every fourth rope is thicker, and cables from mast to house carry the weight (GT-004-U)
+        foreach (double z in new double[] { -43.4, -6.2, 18.6, 43.4 }) Carrier(k, V(-87.5, NetHeight + 1, z), V(-50.2, NetHeight + 6.5, z), 3.6, NetHeight - 0.1, 9);
+        for (double z = -36; z < 43; z += 7.2) if (Math.Abs(z - TowerZ) > 6.2) k.Bar(CityKit.Brass, at(x0, z), at(x1, z), 0.2); else { k.Bar(CityKit.Brass, at(x0, z), at(TowerX - 5.7, z), 0.2); k.Bar(CityKit.Brass, at(TowerX + 5.7, z), at(x1, z), 0.2); }
         // masts: four on the parapet, stays to the houses on the other side
         foreach (double z in new double[] { -43.4, -6.2, 18.6, 43.4 })
         {

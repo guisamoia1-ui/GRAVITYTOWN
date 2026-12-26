@@ -29,7 +29,7 @@ public static partial class OldUptown
             case "SkylineCapital": SkylineCapital(k); break;
             default: if (!BuildWard(k, name)) throw new ArgumentException("no composition named " + name); break;
         }
-        return k;
+        return Finish(k);
     }
 
     static double[] V(double a, double b, double c) { return new double[] { a, b, c }; }
@@ -370,6 +370,10 @@ public static partial class OldUptown
         k.F = KitFrame.Facing(0, 0, 0, 0, false);
         for (double x = -50; x <= 54.1; x += 5.2) k.Bar(CityKit.Brass, V(x, 91.9, -44), V(x, 91.9, 44), x == -50 || x > 53 ? 0.5 : 0.14);
         for (double z = -44; z <= 44.1; z += 5.5) k.Bar(CityKit.Brass, V(-50, 91.9, z), V(54, 91.9, z), Math.Abs(z) > 43 ? 0.5 : 0.14);
+        // masts on the roofs behind the lanes, and the cables that carry the net between them
+        foreach (double x in new double[] { -50, 2, 54 }) foreach (double z in new double[] { -46.5, 46.5 }) Mast(k, x, z, -8, 97, 1.6);
+        foreach (double z in new double[] { -46.5, 46.5 }) { Carrier(k, V(-50, 97.5, z), V(2, 97.5, z), 4.2, 92.1, 8); Carrier(k, V(2, 97.5, z), V(54, 97.5, z), 4.2, 92.1, 8); }
+        foreach (double x in new double[] { -50, 2, 54 }) Carrier(k, V(x, 97.5, -46.5), V(x, 97.5, 46.5), 4.8, 92.1, 12);
     }
 
     // Quarter arch between a post and the beam over it, to the right (side 1) or the left.
@@ -589,156 +593,4 @@ public static partial class OldUptown
         k.F = KitFrame.Facing(-12, Upper, -16.4, 0, false); k.Ivy(2, 4.4, 0.1, 3.6, 2); k.Ivy(12, 4.4, 0.1, 4.2, 2.4); k.Ivy(18, 4.4, 0.1, 3, 2);
     }
 
-    // --- the metropolis beyond: only a picture, in few triangles. Colours fade into the evening haze with distance. ---
-
-    // Two compositions, so that every mesh stays under the limit of 20,000 triangles.
-    static void SkylineTown(CityKit k)
-    {
-        k.Seed(101); k.Coarse = true;
-        // terraces, from the lowest and nearest to the capital's
-        Terrace(k, 190, -78, -34, -70, 74, 22, "#8f7f74");
-        Terrace(k, 270, -40, 8, -62, 66, 26, "#97867a");
-        Terrace(k, 370, -10, 52, -56, 60, 32, "#a08e80");
-        foreach (double[] t in new double[][] { V(230, -44, 26), V(255, 30, 74), V(330, -22, 84), V(420, 24, 138), V(410, -38, 120) }) Lift(k, t[0], t[1], t[2]);
-        Bridge(k, 300, 34, 66, 30);
-    }
-
-    static void SkylineCapital(CityKit k)
-    {
-        k.Seed(107); k.Coarse = true;
-        Terrace(k, 480, 30, 104, -48, 52, 38, "#ab9888");
-        Capital(k, 620, 150);
-        // quieter ground to the other sides, so that no direction ends in nothing
-        Terrace(k, 330, -90, -30, 84, 156, 40, "#93837a"); Terrace(k, 470, -60, 10, 90, 165, 46, "#a08e80");
-        Terrace(k, 330, -90, -30, -156, -84, 40, "#93837a"); Terrace(k, 470, -60, 10, -165, -90, 46, "#a08e80");
-        Airship(k, 520, 15, 250, 1.3); Airship(k, 340, -50, 150, 0.8);
-        // sea of clouds under and between the terraces
-        for (int i = 0; i < 40; i++)
-        {
-            double az = i * 137.5 % 360 - 180, d = k.Between(150, 640), y = k.Between(-112, -58) + (d > 400 ? 34 : 0), s = k.Between(18, 42) * (d > 400 ? 1.5 : 1);
-            Cloud(k, d, az, y, s, "#ffe9d2");
-        }
-        for (int i = 0; i < 12; i++) Cloud(k, k.Between(520, 760), -62 + i * 11.5, k.Between(120, 330), k.Between(26, 60), "#fff0de");
-    }
-
-    static void Tint(CityKit k, string hex, double distance) { k.Mix(hex, "#c4b5bb", Math.Min(0.42, distance / 1250)); k.Dim(0.88); }
-
-    // A frame at a distance and a bearing from the street, looking back at it. Bearing 0 is the overlook, positive is north.
-    static void Look(CityKit k, double distance, double bearing, double y)
-    {
-        double a = bearing * Math.PI / 180, x = -Math.Cos(a), z = -Math.Sin(a);
-        k.F = KitFrame.Facing(x * distance, y, z * distance, Math.Atan2(-x, -z) * 180 / Math.PI, false);
-    }
-
-    static void Terrace(CityKit k, double distance, double low, double high, double from, double to, double wide, string stone)
-    {
-        double step = wide / distance * 180 / Math.PI;
-        for (double b = from; b < to; b += step)
-        {
-            Look(k, distance, b, 0);
-            double h = wide / 2 + 0.3, r = wide * 0.33, top = high - 5;
-            Tint(k, stone, distance);
-            List<Opening> arch = new List<Opening>(); arch.Add(new Opening(-r, r, low, top - 1, r));
-            k.Wall(CityKit.Paint, -h, low, h, high, 0, arch);
-            k.Reveal(CityKit.Paint, arch[0], 0, 5, false);
-            Tint(k, "#5b5a60", distance); k.Face(CityKit.Paint, V(-h, low, -5), V(h, low, -5), V(h, high, -5), V(-h, high, -5));
-            Tint(k, "#cdb595", distance); k.Box(CityKit.Paint, -h, high - 1.2, -0.5, h, high + 0.6, 1.2, "blrd");
-            k.Face(CityKit.Paint, V(-h, high + 0.4, 0), V(h, high + 0.4, 0), V(h, high + 0.4, -46), V(-h, high + 0.4, -46));
-            int houses = 2 + k.Pick(2);
-            for (int i = 0; i < houses; i++) Cottage(k, distance, -h + wide * (i + 0.5) / houses + k.Between(-2, 2), high, -k.Between(7, 13), k.Between(1.0, 1.45) * (distance > 400 ? 1.75 : distance > 300 ? 1.45 : 1.1));
-            if (k.Next() < 0.7) Tree(k, distance, k.Between(-h, h), high, -3.5, k.Between(2.6, 4.2));
-            if (k.Next() < 0.5) Cottage(k, distance, k.Between(-h, h), high, -k.Between(24, 34), 1.5);
-        }
-    }
-
-    static readonly string[] Walls = { "#e8d8ba", "#dcc3a0", "#c9886a", "#efe0c4", "#b9785c" };
-    static readonly string[] Roofs = { "#a85a3f", "#8f4a38", "#b5673a", "#5f7f7c" };
-
-    static void Cottage(CityKit k, double distance, double u, double v, double w, double s)
-    {
-        double a = k.Between(3.4, 5) * s, h = k.Between(6, 11) * s, d = 4 * s, roof = k.Between(3, 4.6) * s;
-        Tint(k, Walls[k.Pick(5)], distance); k.Box(CityKit.Paint, u - a, v, w - d, u + a, v + h, w + d, "bd");
-        Tint(k, Roofs[k.Pick(4)], distance);
-        double e = 0.7 * s, t = v + h;
-        k.Face(CityKit.Paint, V(u - a - e, t, w + d + e), V(u + a + e, t, w + d + e), V(u + a * 0.5, t + roof, w), V(u - a * 0.5, t + roof, w));
-        k.Face(CityKit.Paint, V(u + a + e, t, w + d + e), V(u + a + e, t, w - d - e), V(u + a * 0.5, t + roof, w)); k.Face(CityKit.Paint, V(u - a - e, t, w - d - e), V(u - a - e, t, w + d + e), V(u - a * 0.5, t + roof, w));
-        for (int i = 0; i < 3; i++)
-            for (double y = v + 1.6 * s; y < t - 2.4 * s; y += 3.4 * s)
-                if (k.Next() < 0.72) { double c = u + (i - 1) * a * 0.58; k.Face("SkyGlow", V(c - 0.55 * s, y, w + d + 0.15), V(c + 0.55 * s, y, w + d + 0.15), V(c + 0.55 * s, y + 1.7 * s, w + d + 0.15), V(c - 0.55 * s, y + 1.7 * s, w + d + 0.15)); }
-    }
-
-    static void Tree(CityKit k, double distance, double u, double v, double w, double r) { Tint(k, "#5f8146", distance); k.Ball(CityKit.Paint, u, v + r * 1.1, w, r, r * 1.05, r, 7, 5); k.Ball(CityKit.Paint, u + r * 0.7, v + r * 0.8, w + 0.5, r * 0.7, r * 0.7, r * 0.7, 6, 4); }
-
-    static void Lift(CityKit k, double distance, double bearing, double top)
-    {
-        Look(k, distance, bearing, 0); double r = distance / 70, low = -100;
-        Tint(k, "#1f5558", distance);
-        for (int i = 0; i < 4; i++) { double a = (i % 2 * 2 - 1) * r, b = (i / 2 * 2 - 1) * r; k.Box(CityKit.Paint, a - r * 0.18, low, b - r * 0.18, a + r * 0.18, top, b + r * 0.18, "db"); }
-        for (double y = low; y < top; y += r * 3) { k.Box(CityKit.Paint, -r, y, r - 0.2, r, y + r * 0.22, r + 0.2, "blr"); k.Bar(CityKit.Paint, V(-r, y, r), V(r, y + r * 3, r), r * 0.14); k.Bar(CityKit.Paint, V(r, y, r), V(-r, y + r * 3, r), r * 0.14); }
-        k.Box(CityKit.Paint, -r * 1.5, top, -r * 1.5, r * 1.5, top + r * 0.5, r * 1.5); k.Tube(CityKit.Paint, V(0, top + r * 0.5, 0), V(0, top + r * 2.4, 0), r * 1.3, r * 0.1, 8, false);
-        foreach (double y in new double[] { top - r * 4, (top + low) / 2 + r * 7 }) { k.Box("SkyGlow", -r * 0.7, y, -r * 0.7, r * 0.7, y + r * 1.6, r * 0.8, "b"); Tint(k, "#1f5558", distance); k.Box(CityKit.Paint, -r * 0.85, y + r * 1.6, -r * 0.85, r * 0.85, y + r * 1.9, r * 0.95); }
-    }
-
-    static void Bridge(CityKit k, double distance, double from, double to, double y)
-    {
-        const int n = 7;
-        for (int i = 0; i < n; i++)
-        {
-            Look(k, distance, from + (to - from) * (i + 0.5) / n, y); double h = distance * (to - from) / n * Math.PI / 360 + 0.4;
-            Tint(k, "#24595b", distance); k.Box(CityKit.Paint, -h, 0, -5, h, 3, 5, "lr"); k.Ring(CityKit.Paint, 0, -h * 0.62, h * 0.9, h, -1, 1, 0, 180, 8, 0.62);
-            k.Box(CityKit.Paint, -h, -h * 1.1, -1, -h + 1.4, 0, 1, "dt"); for (int s = 0; s < 4; s++) { double u = -h + h * 2 * (s + 0.5) / 4; k.Box(CityKit.Paint, u - 0.25, 3, 4.6, u + 0.25, 6, 5, "db"); } k.Box(CityKit.Paint, -h, 5.6, 4.6, h, 6.2, 5.1, "lrb");
-            if (i % 2 == 0) { k.Ball("SkyGlow", 0, 8, 4.8, 0.9, 1.1, 0.9, 6, 4); k.Box(CityKit.Paint, -0.2, 6, 4.6, 0.2, 7.2, 5, "dt"); }
-        }
-    }
-
-    static void Capital(CityKit k, double d, double ground)
-    {
-        // the long aqueduct wall under the palace
-        Terrace(k, d - 20, ground - 95, ground, -34, 34, 44, "#bba890");
-        Look(k, d, 0, ground); k.Seed(131);
-        for (int i = -6; i <= 6; i++)
-        {
-            if (i == 0) continue;
-            double u = i * 38, h = 40 - Math.Abs(i) * 2.2 + k.Between(-3, 5);
-            Tint(k, "#f1dfbf", d); k.Box(CityKit.Paint, u - 19.5, 0, -24, u + 19.5, h, 0, "bd"); Tint(k, "#d9c09a", d); k.Box(CityKit.Paint, u - 20, h, -24, u + 20, h + 2.4, 1.2, "bd");
-            for (int c = -2; c <= 2; c++) for (double y = 7; y < h - 7; y += 11) k.Face("SkyGlow", V(u + c * 7 - 1.5, y, 0.3), V(u + c * 7 + 1.5, y, 0.3), V(u + c * 7 + 1.5, y + 5.5, 0.3), V(u + c * 7 - 1.5, y + 5.5, 0.3));
-            if (i % 2 != 0) { Tint(k, "#b5673a", d); k.Ball(CityKit.Paint, u, h + 6, -10, 9, 10, 9, 10, 6); Tint(k, "#c79a4b", d); k.Tube(CityKit.Paint, V(u, h + 15, -10), V(u, h + 25, -10), 0.9, 0.1, 5, false); }
-            else { Tint(k, "#ecd7b2", d); k.Box(CityKit.Paint, u - 5, h, -14, u + 5, h + 26, -4, "bd"); Tint(k, "#8f6f55", d); k.Tube(CityKit.Paint, V(u, h + 26, -9), V(u, h + 48, -9), 6.4, 0.2, 6, false); }
-        }
-        // the clock tower
-        double[][] body = { V(24, 62, 0), V(19, 104, 0), V(14.5, 134, 0), V(10, 150, 0) }; double low = 0;
-        foreach (double[] s in body)
-        {
-            Tint(k, "#f6e6c8", d); k.Box(CityKit.Paint, -s[0], low, -s[0] - 12, s[0], s[1], s[0] - 12, "bd"); Tint(k, "#d9c09a", d); k.Box(CityKit.Paint, -s[0] - 1.4, s[1] - 3, -s[0] - 13, s[0] + 1.4, s[1], s[0] - 10.6, "bd");
-            for (int i = -1; i <= 1; i += 2) { Tint(k, "#e4cda6", d); k.Box(CityKit.Paint, i * s[0] - 2.2, low, s[0] - 14, i * s[0] + 2.2, s[1] + 7, s[0] - 10, "bd"); k.Tube(CityKit.Paint, V(i * s[0], s[1] + 7, s[0] - 12), V(i * s[0], s[1] + 16, s[0] - 12), 2.4, 0.1, 6, false); }
-            for (int c = -1; c <= 1; c++) k.Face("SkyGlow", V(c * s[0] * 0.5 - 1.3, low + 9, s[0] - 11.7), V(c * s[0] * 0.5 + 1.3, low + 9, s[0] - 11.7), V(c * s[0] * 0.5 + 1.3, low + (s[1] - low) * 0.42, s[0] - 11.7), V(c * s[0] * 0.5 - 1.3, low + (s[1] - low) * 0.42, s[0] - 11.7));
-            low = s[1];
-        }
-        Tint(k, "#b5673a", d); k.Ball(CityKit.Paint, 0, 150, -12, 9.5, 14, 9.5, 12, 8); Tint(k, "#c79a4b", d); k.Tube(CityKit.Paint, V(0, 162, -12), V(0, 190, -12), 1.6, 0.1, 6, false);
-        double f = 7.6; k.Colour("#fff0cf"); k.Disc(CityKit.Paint, 0, 88, f, 11.5, 24); Tint(k, "#8a5a34", d); k.Ring(CityKit.Paint, 0, 88, 11.5, 13.6, f - 1, f + 0.8, 0, 360, 24, 1);
-        k.Colour("#5a4433"); k.Bar(CityKit.Paint, V(0, 88, f + 0.5), V(-4.6, 91.2, f + 0.5), 1.2); k.Bar(CityKit.Paint, V(0, 88, f + 0.5), V(7.0, 92.6, f + 0.5), 0.9);
-    }
-
-    static void Airship(CityKit k, double distance, double bearing, double y, double s)
-    {
-        Look(k, distance, bearing, y); Airship(k, distance, s);
-    }
-    static void Airship(CityKit k, double distance, double s)
-    {
-        Tint(k, "#efe0c2", distance); k.Ball(CityKit.Paint, 0, 0, 0, 24 * s, 8 * s, 8 * s, 12, 9);
-        Tint(k, "#1f5f63", distance); k.Ball(CityKit.Paint, 0, 0, 0, 24.2 * s, 2 * s, 8.2 * s, 12, 5); k.Box(CityKit.Paint, 17 * s, -1, -0.4, 26 * s, 9 * s, 0.4); k.Box(CityKit.Paint, 17 * s, -0.4, -8 * s, 26 * s, 0.4, 8 * s);
-        Tint(k, "#7b5232", distance); k.Box(CityKit.Paint, -7 * s, -11.5 * s, -2 * s, 7 * s, -8.4 * s, 2 * s); for (int i = -2; i <= 2; i++) k.Box("SkyGlow", i * 2.5 * s - 0.7 * s, -10.6 * s, 2 * s, i * 2.5 * s + 0.7 * s, -9.2 * s, 2.1 * s, "b");
-    }
-
-    static void Cloud(CityKit k, double distance, double bearing, double y, double s, string hex)
-    {
-        Look(k, distance, bearing, y);
-        int n = 5 + k.Pick(2);
-        for (int i = 0; i < n; i++)
-        {
-            double at = n < 2 ? 0 : 2.0 * i / (n - 1) - 1, r = s * (0.78 - 0.42 * at * at) * k.Between(0.82, 1.12);
-            k.Mix(hex, "#eeb091", k.Between(0.1, 0.6));
-            k.Ball("Cloud", at * s * 1.35, r * 0.34, k.Between(-0.25, 0.25) * s, r, r * k.Between(0.6, 0.85), r * 0.85, 8, 5);
-        }
-    }
 }

@@ -9,6 +9,8 @@ local en: { [string]: string } = {
 	["hud.next.down"] = "Gravity DOWN in {time}",
 	["hud.warning.up"] = "Gravity is about to flip UP. Hold on to an anchor!",
 	["hud.warning.down"] = "Gravity is about to come back DOWN. Pick your landing!",
+	["hud.short.up"] = "HOLD ON TO A RING!",
+	["hud.short.down"] = "PICK YOUR LANDING!",
 
 	["action.hold"] = "HOLD ON",
 	["action.release"] = "LET GO",

@@ -5,8 +5,8 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
-local Terminals = require(GravityTown:WaitForChild("Terminals"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
+local ScreenFit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("ScreenFit"))
 local Courier = require(script.Parent.Courier)
 local UiKit = require(script.Parent.UiKit)
 
@@ -14,6 +14,8 @@ local LIFT = Vector3.new(0, 6.5, 0) -- above the counter
 local HIDE_WITHIN = 7
 local LEVEL_DIFFERENCE = 10
 local MARGIN = { side = 80, top = 150, bottom = 170 } -- clear of the clock and of the thumbs
+local SMALL_MARGIN = { side = 66, top = 116, bottom = 92 } -- landscape phone
+local TALL_MARGIN = { side = 66, top = 200, bottom = 190 } -- portrait phone
 
 local Waypoint = {}
 
@@ -36,29 +38,30 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?) -> ()
 	arrow.Text = "▼"
 
 	return function(view)
-		local part = if view then Terminals.getPart(view.target) else nil
+		local place = if view then view.point else nil
 		local camera = workspace.CurrentCamera
-		if view == nil or part == nil or camera == nil then
+		if view == nil or place == nil or camera == nil then
 			marker.Visible = false
 			return
 		end
-		local offset = part.Position - view.position
+		local offset = place - view.position
 		if offset.Magnitude < HIDE_WITHIN then
 			marker.Visible = false
 			return
 		end
 		marker.Visible = true
-		name.Text = UptownStrings.get(`terminal.{view.target}`)
+		name.Text = UptownStrings.get(view.pointKey)
 		local vertical = if offset.Y > LEVEL_DIFFERENCE then "  ▲" elseif offset.Y < -LEVEL_DIFFERENCE then "  ▼" else ""
 		distance.Text = `{math.round(offset.Magnitude)} studs{vertical}`
 
 		local size = gui.AbsoluteSize
+		local margin = if not ScreenFit.isCompact(size) then MARGIN elseif size.Y > size.X then TALL_MARGIN else SMALL_MARGIN
 		local centre = size / 2
-		local point, visible = camera:WorldToViewportPoint(part.Position + LIFT)
+		local point, visible = camera:WorldToViewportPoint(place + LIFT)
 		local inset = gui.AbsolutePosition
 		local at = Vector2.new(point.X, point.Y) - inset
-		local low = Vector2.new(MARGIN.side, MARGIN.top)
-		local high = size - Vector2.new(MARGIN.side, MARGIN.bottom)
+		local low = Vector2.new(margin.side, margin.top)
+		local high = size - Vector2.new(margin.side, margin.bottom)
 		local inside = visible and at.X >= low.X and at.X <= high.X and at.Y >= low.Y and at.Y <= high.Y
 		local direction = Vector2.new(0, 1)
 		if not inside then

@@ -24,7 +24,7 @@ export type Situation = {
 	anchored: boolean,
 }
 
-export type Action = "DELIVER" | "PICK_UP" | "OPEN_BOARD"
+export type Action = "DELIVER" | "PICK_UP" | "OPEN_BOARD" | "LOOK" | "TALK" -- the last two only show something; the server never hears of them
 
 local LANDING_MARGIN = 2
 local DROP_HEIGHT = 12

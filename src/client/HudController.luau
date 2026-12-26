@@ -17,6 +17,7 @@ local Strings = require(GravityLab.Strings)
 local AnchorHighlight = require(script.Parent.AnchorHighlight)
 local DisplayClock = require(script.Parent.DisplayClock)
 local LocalAvatar = require(script.Parent.LocalAvatar)
+local ScreenFit = require(script.Parent.ScreenFit)
 local SyncGate = require(script.Parent.SyncGate)
 
 local COLORS = {
@@ -171,6 +172,35 @@ function HudController.start()
 	local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 	local jumpButton: GuiObject? = nil
 
+	local compact = false
+
+	-- On a phone the clock lives in the free part of the top bar and says the warning itself.
+	local function layoutClock()
+		local fit = ScreenFit.of(gui)
+		compact = fit.compact
+		if compact then
+			local bar = fit.bar
+			local height = if bar then math.min(bar.Height - 4, 44) else 40
+			local width = if bar then math.min(bar.Width - 8, 214) else 214
+			panel.AnchorPoint = Vector2.new(0.5, 0.5)
+			panel.Size = UDim2.fromOffset(width, height)
+			panel.Position = if bar
+				then UDim2.fromOffset((bar.Min.X + bar.Max.X) / 2, (bar.Min.Y + bar.Max.Y) / 2)
+				else UDim2.new(1, -width / 2 - 12, 0, 4 + height / 2)
+			local text = ScreenFit.CLOCK_ICON
+			arrow.TextSize, arrow.Size = 54, UDim2.new(0, text, 1, 0)
+			phaseText.TextSize, phaseText.Position, phaseText.Size = 11, UDim2.new(0, text, 0.5, -17), UDim2.new(1, -text - 4, 0, 13)
+			nextText.TextSize, nextText.Position, nextText.Size = ScreenFit.clockText(width), UDim2.new(0, text, 0.5, -3), UDim2.new(1, -text - 4, 0, 18)
+		else
+			panel.AnchorPoint = Vector2.new(0.5, 0)
+			panel.Size = UDim2.fromOffset(300, 64)
+			panel.Position = UDim2.new(0.5, 0, 0, 8)
+			arrow.TextSize, arrow.Size = 90, UDim2.new(0, 56, 1, 0)
+			phaseText.TextSize, phaseText.Position, phaseText.Size = 14, UDim2.fromOffset(60, 9), UDim2.new(1, -68, 0, 18)
+			nextText.TextSize, nextText.Position, nextText.Size = 20, UDim2.fromOffset(60, 29), UDim2.new(1, -68, 0, 26)
+		end
+	end
+
 	local function layout()
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		if touch then
@@ -204,12 +234,15 @@ function HudController.start()
 		anchorHint = keyHint(PlayerInput.ANCHOR_ACTION)
 		recoverHint = keyHint(PlayerInput.RECOVER_ACTION)
 		recoverButton.Text = recoverHint .. Strings.get("action.recover")
+		layoutClock()
 	end
 
 	gui.Parent = playerGui
 	bindButton(PlayerInput.ANCHOR_ACTION, anchorButton)
 	bindButton(PlayerInput.RECOVER_ACTION, recoverButton)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(layout)
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+	GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(layout)
 
 	local function followJumpButton(instance: Instance)
 		if instance.Name ~= "JumpButton" or not instance:IsA("GuiObject") then
@@ -254,7 +287,11 @@ function HudController.start()
 		nextText.TextColor3 = if level == "URGENT" then COLORS.urgent else COLORS.text
 		stroke.Color = if level == "URGENT" then COLORS.urgent else color
 
-		warning.Visible = level ~= "NONE"
+		if compact and level ~= "NONE" then
+			phaseText.Text = Strings.get(if isDown then "hud.short.up" else "hud.short.down")
+			phaseText.TextColor3 = COLORS.urgent
+		end
+		warning.Visible = level ~= "NONE" and not compact
 		if warning.Visible then
 			warning.Text = Strings.get(if isDown then "hud.warning.up" else "hud.warning.down")
 			warning.TextColor3 = if level == "URGENT" then COLORS.urgent else COLORS.text
