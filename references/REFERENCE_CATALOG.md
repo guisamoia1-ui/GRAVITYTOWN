@@ -2,6 +2,9 @@
 
 Abra a imagem em tamanho completo antes de gerar. A = superior esquerda; B = superior direita; C = inferior esquerda; D = inferior direita. Todas as pranchas são imagens originais para GRAVITYTOWN, geradas com IA para guiar arte, não imagens copiadas de jogos existentes. **Estado: direção visual inicial, não asset final validado.**
 
+## Referência primária adicional: fitas UPtown
+[Catálogo VHS](VHS_UPTOWN_CANON.md) — 12 stills autênticos das quatro fitas, com timestamps e mapeamento asset/gameplay. Combine com as pranchas abaixo, preservando a assinatura visual das fitas.
+
 ## REF-001-uptown-city — UPtown — cidade, ruas, telhados e central
 Tarefas previstas: GT-003, GT-006, GT-008.
 
@@ -127,3 +130,6 @@ Tarefas previstas: GT-007, GT-009, GT-010 após gates.
 | D | Progressão de Gravity Controller básico, intermediário e avançado, mesma função/silhueta evolutiva. |
 
 **Uso:** reproduza coerência de materiais, forma, escala relativa e função visual, adaptando a geometria/LOD ao jogo. Não presuma que cada decoração, texto, símbolo ou componente em imagem é requisito. Em caso de conflito com GDD ou testes, gameplay tem prioridade.
+
+## REF-U01 — UPtown Metropolis / masterplan
+[Imagem panorâmica original](boards/REF-U01-uptown-metropolis.png), 26/12/2026, IA para MISTERS Studio. Conceito de visão artística, NÃO screenshot, resultado de Roblox, topologia literal ou autorização de features. Primeiro plano: avatar/mercado/arcada, corrimão e pedra; meio: estação, quiosques, caminhos; fundo: skyline vertical em camadas (jardins, porto, capital), haze e torre-relógio. Use [masterplan](../world/UPTOWN_MASTERPLAN.md) para orçamento e aplicação por etapa. GT002.B somente hero strip de Old UPtown, Roof 7 e vista futura leve; demais regiões depois, Downtown bloqueado até U-GATE. Fitas originais permanecem referência primária.

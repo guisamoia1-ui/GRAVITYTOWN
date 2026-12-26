@@ -1,0 +1,529 @@
+{
+ "id": "UPT-ARC-018",
+ "name": "MarasKiosk",
+ "title": "Quiosque MARA'S sobre rodas",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -1.4753,
+   -0.0004,
+   -2.0604
+  ],
+  "max": [
+   1.4753,
+   3.0189,
+   2.06
+  ],
+  "size": [
+   2.9507,
+   3.0192,
+   4.1203
+  ]
+ },
+ "triangles": 4646,
+ "filmTriangles": 7616,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_CheckerPlate",
+   "UPT_CopoPapel",
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelRed",
+   "UPT_EnamelTeal",
+   "UPT_HazardStripe",
+   "UPT_IronDark",
+   "UPT_SteelMetal",
+   "UPT_Tinta",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "Kiosk__CheckerPlate",
+   "component": "Kiosk",
+   "kind": "tile",
+   "material": "UPT_CheckerPlate",
+   "triangles": 44,
+   "sizeStuds": [
+    2.95,
+    0.07,
+    4.1
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0355,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0355,
+    -0.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5d646a",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__HazardStripe",
+   "component": "Kiosk",
+   "kind": "tile",
+   "material": "UPT_HazardStripe",
+   "triangles": 88,
+   "sizeStuds": [
+    2.9507,
+    0.0757,
+    4.1203
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0375,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0375,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e0a02c",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__SteelMetal",
+   "component": "Kiosk",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 1096,
+   "sizeStuds": [
+    2.7814,
+    2.901,
+    3.6417
+   ],
+   "centerFromAssetOrigin": [
+    0.0004,
+    1.5177,
+    -0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0004,
+    -1.5177,
+    0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__WoodLight",
+   "component": "Kiosk",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 44,
+   "sizeStuds": [
+    1.0,
+    0.14,
+    2.3
+   ],
+   "centerFromAssetOrigin": [
+    -0.52,
+    2.5675,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.52,
+    -2.5675,
+    0.05
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__CopperMetal",
+   "component": "Kiosk",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 728,
+   "sizeStuds": [
+    1.0621,
+    2.2121,
+    2.525
+   ],
+   "centerFromAssetOrigin": [
+    -0.52,
+    1.7714,
+    0.0322
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.52,
+    -1.7714,
+    -0.0322
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__EnamelTeal",
+   "component": "Kiosk",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 44,
+   "sizeStuds": [
+    0.8,
+    1.95,
+    2.1
+   ],
+   "centerFromAssetOrigin": [
+    -0.52,
+    1.4975,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.52,
+    -1.4975,
+    0.05
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__IronDark",
+   "component": "Kiosk",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 956,
+   "sizeStuds": [
+    0.962,
+    2.9226,
+    2.4563
+   ],
+   "centerFromAssetOrigin": [
+    -0.52,
+    1.4974,
+    0.0881
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.52,
+    -1.4974,
+    -0.0881
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__EnamelCream",
+   "component": "Kiosk",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 88,
+   "sizeStuds": [
+    0.7007,
+    0.5207,
+    2.1903
+   ],
+   "centerFromAssetOrigin": [
+    -0.52,
+    1.6375,
+    -0.0502
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.52,
+    -1.6375,
+    0.0502
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__EnamelRed",
+   "component": "Kiosk",
+   "kind": "tile",
+   "material": "UPT_EnamelRed",
+   "triangles": 216,
+   "sizeStuds": [
+    1.0217,
+    2.7499,
+    2.4218
+   ],
+   "centerFromAssetOrigin": [
+    -0.5198,
+    1.4314,
+    0.0799
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.5198,
+    -1.4314,
+    -0.0799
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c4261d",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__BrassMetal",
+   "component": "Kiosk",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 316,
+   "sizeStuds": [
+    0.9014,
+    0.3842,
+    1.9581
+   ],
+   "centerFromAssetOrigin": [
+    -0.5203,
+    2.8268,
+    -0.1517
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.5203,
+    -2.8268,
+    0.1517
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__CopoPapel",
+   "component": "Kiosk",
+   "kind": "plain",
+   "material": "UPT_CopoPapel",
+   "triangles": 44,
+   "sizeStuds": [
+    0.15,
+    0.12,
+    0.1
+   ],
+   "centerFromAssetOrigin": [
+    -0.4,
+    2.9075,
+    -0.93
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.4,
+    -2.9075,
+    0.93
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#efe3c8",
+   "transparency": 0
+  },
+  {
+   "name": "Kiosk__Text",
+   "component": "Kiosk",
+   "kind": "text",
+   "material": "UPT_Tinta",
+   "triangles": 982,
+   "sizeStuds": [
+    0.623,
+    0.154,
+    2.198
+   ],
+   "centerFromAssetOrigin": [
+    -0.52,
+    1.5805,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.52,
+    -1.5805,
+    0.05
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#2a2723",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  0.52,
+  -0.0175,
+  -0.25
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": null,
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.52,
+     1.435,
+     -0.05
+    ],
+    "size": [
+     0.88,
+     2.075,
+     2.18
+    ]
+   },
+   {
+    "center": [
+     0.0,
+     0.0355,
+     -0.0
+    ],
+    "size": [
+     2.95,
+     0.07,
+     4.1
+    ]
+   },
+   {
+    "center": [
+     -0.52,
+     2.5675,
+     -0.05
+    ],
+    "size": [
+     1.0,
+     0.14,
+     2.3
+    ]
+   }
+  ],
+  "found": 3
+ },
+ "tags": [
+  "Shop",
+  "NpcStation"
+ ],
+ "labels": [
+  {
+   "texto": "MARA'S"
+  },
+  {
+   "texto": "MARA'S"
+  }
+ ],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/praca4.py",
+  "function": "quiosque",
+  "filmObjects": [
+   "Quiosque",
+   "txt_MARA'S"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04A",
+  "REF-002"
+ ],
+ "use": "Carrinho de café com argolas de copo: posto móvel de Mara.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -1,
+   -0.8,
+   0.4
+  ],
+  [
+   1,
+   0.8,
+   0.45
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "MarasKiosk.glb",
+ "glbBytes": 269496
+}

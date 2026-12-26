@@ -1,0 +1,200 @@
+{
+ "id": "UPT-EQP-007",
+ "name": "RecoveryRack",
+ "title": "Suporte do gancho com carretel de catraca",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -0.5764,
+   0.0,
+   -0.492
+  ],
+  "max": [
+   0.5764,
+   5.9114,
+   0.4157
+  ],
+  "size": [
+   1.1528,
+   5.9114,
+   0.9077
+  ]
+ },
+ "triangles": 1748,
+ "filmTriangles": 3332,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.528,
+  "texelsPerStud": 184.8
+ },
+ "components": [
+  {
+   "name": "Frame",
+   "component": "Frame",
+   "kind": "atlas",
+   "triangles": 824,
+   "sizeStuds": [
+    1.1528,
+    5.9114,
+    0.8531
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    2.9557,
+    -0.0655
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -2.9557,
+    0.0655
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Reel",
+   "component": "Reel",
+   "kind": "atlas",
+   "triangles": 924,
+   "sizeStuds": [
+    0.0809,
+    0.8677,
+    0.8714
+   ],
+   "centerFromAssetOrigin": [
+    0.3299,
+    0.75,
+    -0.02
+   ],
+   "pivotFromAssetOrigin": [
+    0.32,
+    0.75,
+    -0.02
+   ],
+   "pivotFromMeshCenter": [
+    -0.0099,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "PoleCradleTop": [
+   -0.0,
+   4.35,
+   -0.4
+  ],
+  "PoleCradleBottom": [
+   -0.0,
+   1.6,
+   -0.4
+  ],
+  "TetherOut": [
+   0.32,
+   1.0,
+   -0.02
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.0,
+     2.95,
+     -0.0
+    ],
+    "size": [
+     0.7,
+     5.9,
+     0.6
+    ]
+   },
+   {
+    "center": [
+     -0.0,
+     0.75,
+     -0.02
+    ],
+    "size": [
+     0.6,
+     0.78,
+     0.78
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Station",
+  "Animatable"
+ ],
+ "labels": [
+  {
+   "texto": "RECOVERY",
+   "altura_studs": 0.101,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "Frame",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "HOOK",
+   "altura_studs": 0.128,
+   "fonte": "Arial Black",
+   "cor_srgb": "#e9d9b6",
+   "componente": "Frame",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "rack + carretel",
+  "filmObjects": [
+   "Rack",
+   "Carretel",
+   "Placas_rack"
+  ],
+  "tapes": [
+   2
+  ]
+ },
+ "refs": [
+  "VHS-02B",
+  "REF-005"
+ ],
+ "use": "Lugar fixo da vara na central. O carretel gira enquanto o cabo sai.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "RecoveryRack.glb",
+ "glbBytes": 429748
+}

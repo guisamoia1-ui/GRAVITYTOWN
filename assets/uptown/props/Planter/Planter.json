@@ -1,0 +1,128 @@
+{
+ "id": "UPT-PRP-022",
+ "name": "Planter",
+ "title": "Canteiro com plantas presas",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -1.8003,
+   0.0001,
+   -0.9504
+  ],
+  "max": [
+   1.8003,
+   2.6734,
+   0.9504
+  ],
+  "size": [
+   3.6007,
+   2.6733,
+   1.9007
+  ]
+ },
+ "triangles": 5216,
+ "filmTriangles": 5216,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.6,
+  "texelsPerStud": 86.8
+ },
+ "components": [
+  {
+   "name": "Planter",
+   "component": "Planter",
+   "kind": "atlas",
+   "triangles": 5216,
+   "sizeStuds": [
+    3.6007,
+    2.6733,
+    1.9007
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    1.3367,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -1.3367,
+    -0.0
+   ],
+   "openEdges": 6,
+   "doubleSided": true
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     1.3367,
+     0.0
+    ],
+    "size": [
+     3.6007,
+     2.6733,
+     1.9007
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Furniture",
+  "Vegetation"
+ ],
+ "labels": [],
+ "notes": [
+  "Folhagem feita de esferas (cerca de 5 mil triângulos): para celular, criar um LOD com menos folhas."
+ ],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "rua",
+  "filmObjects": [
+   "Jardim"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "REF-001-Q3"
+ ],
+ "use": "Verde de rua.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "Planter.glb",
+ "glbBytes": 935328
+}

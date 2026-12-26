@@ -1,0 +1,128 @@
+{
+ "id": "UPT-PRP-025",
+ "name": "Clothesline",
+ "title": "Varal com roupas, 8 studs",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "altura da corda, no meio do vão",
+ "boundsStuds": {
+  "min": [
+   -4.0053,
+   -2.0198,
+   -0.1071
+  ],
+  "max": [
+   4.0053,
+   0.0232,
+   0.1091
+  ],
+  "size": [
+   8.0106,
+   2.043,
+   0.2162
+  ]
+ },
+ "triangles": 926,
+ "filmTriangles": 926,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.299,
+  "texelsPerStud": 58.6
+ },
+ "components": [
+  {
+   "name": "Clothesline",
+   "component": "Clothesline",
+   "kind": "atlas",
+   "triangles": 926,
+   "sizeStuds": [
+    8.0106,
+    2.043,
+    0.2162
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.9983,
+    0.001
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.9983,
+    -0.001
+   ],
+   "openEdges": 320,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     -0.9983,
+     0.001
+    ],
+    "size": [
+     8.0106,
+     2.043,
+     0.2162
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "GravityProp"
+ ],
+ "labels": [],
+ "notes": [
+  "Panos de folha dupla. O filme vira os panos para cima na inversão espelhando a altura em volta da corda."
+ ],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "varal",
+  "filmObjects": [
+   "Varal_ci",
+   "Varal_praca"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04B",
+  "REF-003"
+ ],
+ "use": "Pano que cai para cima: mostra a gravidade sem texto.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "Clothesline.glb",
+ "glbBytes": 356860
+}

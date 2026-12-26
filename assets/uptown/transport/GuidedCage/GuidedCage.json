@@ -1,0 +1,164 @@
+{
+ "id": "UPT-TRN-006",
+ "name": "GuidedCage",
+ "title": "Gaiola de carga dos trilhos inclinados",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "piso da gaiola",
+ "boundsStuds": {
+  "min": [
+   -1.1214,
+   -0.0699,
+   -0.8655
+  ],
+  "max": [
+   1.1208,
+   2.7704,
+   0.8649
+  ],
+  "size": [
+   2.2421,
+   2.8403,
+   1.7305
+  ]
+ },
+ "triangles": 776,
+ "filmTriangles": 776,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.802,
+  "texelsPerStud": 140.4
+ },
+ "components": [
+  {
+   "name": "Cage",
+   "component": "Cage",
+   "kind": "atlas",
+   "triangles": 668,
+   "sizeStuds": [
+    2.2421,
+    2.8403,
+    1.7305
+   ],
+   "centerFromAssetOrigin": [
+    -0.0003,
+    1.3502,
+    -0.0003
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0003,
+    -1.3502,
+    0.0003
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Cage_Glow",
+   "component": "Cage",
+   "kind": "neon",
+   "triangles": 108,
+   "sizeStuds": [
+    0.2522,
+    0.26,
+    0.256
+   ],
+   "centerFromAssetOrigin": [
+    -0.0039,
+    2.52,
+    -0.7
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0039,
+    -2.52,
+    0.7
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "GuideWest": [
+   1.02,
+   1.3,
+   0.35
+  ],
+  "GuideEast": [
+   -1.02,
+   1.3,
+   0.35
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     1.35,
+     -0.0
+    ],
+    "size": [
+     2.1,
+     2.8,
+     1.75
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Transport",
+  "Animatable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/praca4.py",
+  "function": "elevadores",
+  "filmObjects": [
+   "Gaiola"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04B",
+  "REF-004-Q1"
+ ],
+ "use": "Sobe pelos trilhos de GuidedLifts levando carga presa.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "GuidedCage.glb",
+ "glbBytes": 600400
+}

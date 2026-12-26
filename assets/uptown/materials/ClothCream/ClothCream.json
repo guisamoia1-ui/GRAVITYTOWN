@@ -1,0 +1,18 @@
+{
+ "name": "UPT_ClothCream",
+ "kind": "tile",
+ "generatorMaterial": "pano_creme",
+ "studsPerTile": 1.197,
+ "resolution": 512,
+ "baseMaterial": "Fabric",
+ "averageColorSrgb": "#e8dbbf",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.902,
+ "seamError": 0.00149,
+ "innerStep": 0.00121,
+ "maps": [
+  "ClothCream_Color.jpg",
+  "ClothCream_Normal.jpg",
+  "ClothCream_Roughness.jpg"
+ ]
+}

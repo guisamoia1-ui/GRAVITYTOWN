@@ -15,6 +15,9 @@ Questão maior: foi acidente, fenômeno natural ou uma tecnologia esquecida? Nã
 - The Divide: fronteira neutra e comércio essencial (algumas rotas legais, outros territórios controlados). Espaço de tensão e cooperação.
 - Deliveries control resources; reputação e contratos são status social. Roupas, ferramentas e arquitetura expressam profissão e cultura.
 
+## Produção UPtown First (26/12/2026)
+A narrativa final de duas perspectivas permanece cânone. Primeiro produzir a experiência superior em Old UPtown, Upper District, Hanging Gardens, Cloud Harbor e Sky Capital. O capítulo inicial superior pode insinuar o mundo abaixo por notícias/cargas/mistérios originais sem revelar tudo nem oferecer mapa/facção indisponíveis. Aro de The Zenith/Abyss fica para expansão a planejar. O [masterplan](world/UPTOWN_MASTERPLAN.md) determina gate antes de produzir a civilização inferior. O texto abaixo descreve arcos finais paralelos, não próxima tarefa.
+
 ## Narrativa por capítulos
 1. The First Shift: aprender a inversão e executar primeiro contrato. Introdução pelos dois lados com mesmo evento compartilhado. Sem longas cinemáticas obrigatórias.
 2. Roof 7 / Below the Rail: subir ao Upper District ou descer ao Rust District. Descobrir que uma encomenda de origem desconhecida conecta ambos.

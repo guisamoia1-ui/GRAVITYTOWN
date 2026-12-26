@@ -1,0 +1,18 @@
+{
+ "name": "UPT_StonePaving",
+ "kind": "tile",
+ "generatorMaterial": "piso_pedra",
+ "studsPerTile": 9.0,
+ "resolution": 1024,
+ "baseMaterial": "Pavement",
+ "averageColorSrgb": "#918370",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.616,
+ "seamError": 0.00084,
+ "innerStep": 0.00349,
+ "maps": [
+  "StonePaving_Color.jpg",
+  "StonePaving_Normal.jpg",
+  "StonePaving_Roughness.jpg"
+ ]
+}

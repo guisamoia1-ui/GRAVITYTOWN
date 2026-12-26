@@ -1,0 +1,4222 @@
+<roblox version="4">
+<Item class="Workspace" referent="RBX1">
+<Properties>
+<string name="Name">Workspace</string>
+<token name="AuthorityMode">0</token>
+<token name="NextGenerationReplication">2</token>
+<token name="PlayerScriptsUseInputActionSystem">2</token>
+<token name="SignalBehavior">2</token>
+<token name="UseFixedSimulation">2</token>
+<bool name="StreamingEnabled">true</bool>
+<float name="Gravity">196.2</float>
+<float name="FallenPartsDestroyHeight">-500</float>
+</Properties>
+<Item class="Model" referent="RBX2">
+<Properties>
+<string name="Name">GravityLab</string>
+<token name="ModelStreamingMode">2</token>
+</Properties>
+<Item class="Folder" referent="RBX3">
+<Properties>
+<string name="Name">Ground</string>
+</Properties>
+<Item class="Part" referent="RBX4">
+<Properties>
+<string name="Name">GroundWest</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-13</X><Y>-2</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>74</X><Y>4</Y><Z>88</Z></Vector3>
+<Color3uint8 name="Color3uint8">4290358938</Color3uint8>
+<token name="Material">816</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX5">
+<Properties>
+<string name="Name">GroundEast</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>49</X><Y>-2</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>10</X><Y>4</Y><Z>88</Z></Vector3>
+<Color3uint8 name="Color3uint8">4290358938</Color3uint8>
+<token name="Material">816</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX6">
+<Properties>
+<string name="Name">GroundNorth</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>34</X><Y>-2</Y><Z>-27</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>20</X><Y>4</Y><Z>34</Z></Vector3>
+<Color3uint8 name="Color3uint8">4290358938</Color3uint8>
+<token name="Material">816</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX7">
+<Properties>
+<string name="Name">GroundSouth</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>34</X><Y>-2</Y><Z>27</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>20</X><Y>4</Y><Z>34</Z></Vector3>
+<Color3uint8 name="Color3uint8">4290358938</Color3uint8>
+<token name="Material">816</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX8">
+<Properties>
+<string name="Name">CurbNorth</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>2</X><Y>1.5</Y><Z>-43.5</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>104</X><Y>3</Y><Z>1</Z></Vector3>
+<Color3uint8 name="Color3uint8">4289226572</Color3uint8>
+<token name="Material">848</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX9">
+<Properties>
+<string name="Name">CurbSouth</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>2</X><Y>1.5</Y><Z>43.5</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>104</X><Y>3</Y><Z>1</Z></Vector3>
+<Color3uint8 name="Color3uint8">4289226572</Color3uint8>
+<token name="Material">848</token>
+</Properties>
+</Item>
+<Item class="SpawnLocation" referent="RBX10">
+<Properties>
+<string name="Name">SpawnPad</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.5</Y><Z>0</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<Vector3 name="size"><X>8</X><Y>1</Y><Z>8</Z></Vector3>
+<Color3uint8 name="Color3uint8">4293120948</Color3uint8>
+<token name="Material">528</token>
+<bool name="Neutral">true</bool>
+<int name="Duration">0</int>
+<BinaryString name="Tags">R3Jhdml0eUNoZWNrcG9pbnQ=</BinaryString>
+<BinaryString name="AttributesSerialize">AgAAAAIAAABJZAIJAAAAQ1BfR1JPVU5EBwAAAERlZmF1bHQDAQ==</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX11">
+<Properties>
+<string name="Name">ShelterRoof</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>16.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>24</X><Y>1</Y><Z>24</Z></Vector3>
+<Color3uint8 name="Color3uint8">4289226572</Color3uint8>
+<token name="Material">528</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX12">
+<Properties>
+<string name="Name">ShelterPostNW</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-11</X><Y>8</Y><Z>-11</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>1.5</X><Y>16</Y><Z>1.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4288378451</Color3uint8>
+<token name="Material">512</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX13">
+<Properties>
+<string name="Name">ShelterPostNE</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>11</X><Y>8</Y><Z>-11</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>1.5</X><Y>16</Y><Z>1.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4288378451</Color3uint8>
+<token name="Material">512</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX14">
+<Properties>
+<string name="Name">ShelterPostSW</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-11</X><Y>8</Y><Z>11</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>1.5</X><Y>16</Y><Z>1.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4288378451</Color3uint8>
+<token name="Material">512</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX15">
+<Properties>
+<string name="Name">ShelterPostSE</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>11</X><Y>8</Y><Z>11</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>1.5</X><Y>16</Y><Z>1.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4288378451</Color3uint8>
+<token name="Material">512</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX16">
+<Properties>
+<string name="Name">LaunchPad</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-34</X><Y>0.1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>18</X><Y>0.2</Y><Z>18</Z></Vector3>
+<Color3uint8 name="Color3uint8">4286560470</Color3uint8>
+<token name="Material">272</token>
+</Properties>
+</Item>
+</Item>
+<Item class="Folder" referent="RBX17">
+<Properties>
+<string name="Name">Upper</string>
+</Properties>
+<Item class="Part" referent="RBX18">
+<Properties>
+<string name="Name">UpperEast</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-7</X><Y>59</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>34</X><Y>2</Y><Z>60</Z></Vector3>
+<Color3uint8 name="Color3uint8">4293120948</Color3uint8>
+<token name="Material">528</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX19">
+<Properties>
+<string name="Name">UpperWest</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-47</X><Y>59</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>6</X><Y>2</Y><Z>60</Z></Vector3>
+<Color3uint8 name="Color3uint8">4293120948</Color3uint8>
+<token name="Material">528</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX20">
+<Properties>
+<string name="Name">UpperNorth</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-34</X><Y>59</Y><Z>-20</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>20</X><Y>2</Y><Z>20</Z></Vector3>
+<Color3uint8 name="Color3uint8">4293120948</Color3uint8>
+<token name="Material">528</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX21">
+<Properties>
+<string name="Name">UpperSouth</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-34</X><Y>59</Y><Z>20</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>20</X><Y>2</Y><Z>20</Z></Vector3>
+<Color3uint8 name="Color3uint8">4293120948</Color3uint8>
+<token name="Material">528</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX22">
+<Properties>
+<string name="Name">UpperColumnNW</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-48</X><Y>29</Y><Z>-28</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>58</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4289226572</Color3uint8>
+<token name="Material">848</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX23">
+<Properties>
+<string name="Name">UpperColumnSW</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-48</X><Y>29</Y><Z>28</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>58</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4289226572</Color3uint8>
+<token name="Material">848</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX24">
+<Properties>
+<string name="Name">UpperColumnNE</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>8</X><Y>29</Y><Z>-28</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>58</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4289226572</Color3uint8>
+<token name="Material">848</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX25">
+<Properties>
+<string name="Name">UpperColumnSE</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>8</X><Y>29</Y><Z>28</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>58</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4289226572</Color3uint8>
+<token name="Material">848</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX26">
+<Properties>
+<string name="Name">UpperDockPad</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-1</X><Y>60.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>10</X><Y>1</Y><Z>10</Z></Vector3>
+<Color3uint8 name="Color3uint8">4285514658</Color3uint8>
+<token name="Material">272</token>
+<BinaryString name="Tags">R3Jhdml0eUNoZWNrcG9pbnQ=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAIIAAAAQ1BfVVBQRVI=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX27">
+<Properties>
+<string name="Name">SafetyNet</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>2</X><Y>92.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>104</X><Y>1</Y><Z>88</Z></Vector3>
+<Color3uint8 name="Color3uint8">4292911168</Color3uint8>
+<token name="Material">1056</token>
+<float name="Transparency">0.6</float>
+</Properties>
+</Item>
+</Item>
+<Item class="Folder" referent="RBX28">
+<Properties>
+<string name="Name">Lower</string>
+</Properties>
+<Item class="Part" referent="RBX29">
+<Properties>
+<string name="Name">LowerFloor</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>20</X><Y>-71</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>68</X><Y>2</Y><Z>60</Z></Vector3>
+<Color3uint8 name="Color3uint8">4283059799</Color3uint8>
+<token name="Material">1088</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX30">
+<Properties>
+<string name="Name">LowerColumnNW</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-13</X><Y>-37</Y><Z>-29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>66</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4287255094</Color3uint8>
+<token name="Material">1040</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX31">
+<Properties>
+<string name="Name">LowerColumnSW</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-13</X><Y>-37</Y><Z>29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>66</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4287255094</Color3uint8>
+<token name="Material">1040</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX32">
+<Properties>
+<string name="Name">LowerColumnNE</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>53</X><Y>-37</Y><Z>-29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>66</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4287255094</Color3uint8>
+<token name="Material">1040</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX33">
+<Properties>
+<string name="Name">LowerColumnSE</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>53</X><Y>-37</Y><Z>29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>66</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4287255094</Color3uint8>
+<token name="Material">1040</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX34">
+<Properties>
+<string name="Name">LowerDockPad</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-1</X><Y>-69.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>10</X><Y>1</Y><Z>10</Z></Vector3>
+<Color3uint8 name="Color3uint8">4285514658</Color3uint8>
+<token name="Material">272</token>
+<BinaryString name="Tags">R3Jhdml0eUNoZWNrcG9pbnQ=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAIIAAAAQ1BfTE9XRVI=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX35">
+<Properties>
+<string name="Name">LowerDockRoof</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-1</X><Y>-49.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>22</X><Y>1</Y><Z>24</Z></Vector3>
+<Color3uint8 name="Color3uint8">4287255094</Color3uint8>
+<token name="Material">1040</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX36">
+<Properties>
+<string name="Name">LowerDockPostN</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>9</X><Y>-60</Y><Z>-11</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>1.5</X><Y>20</Y><Z>1.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4287255094</Color3uint8>
+<token name="Material">1040</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX37">
+<Properties>
+<string name="Name">LowerDockPostS</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>9</X><Y>-60</Y><Z>11</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>1.5</X><Y>20</Y><Z>1.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4287255094</Color3uint8>
+<token name="Material">1040</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX38">
+<Properties>
+<string name="Name">LowerLampA</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>34</X><Y>-69.9</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>4</X><Y>0.2</Y><Z>4</Z></Vector3>
+<Color3uint8 name="Color3uint8">4294947930</Color3uint8>
+<token name="Material">288</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX39">
+<Properties>
+<string name="Name">LowerLampB</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>34</X><Y>-69.9</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>4</X><Y>0.2</Y><Z>4</Z></Vector3>
+<Color3uint8 name="Color3uint8">4294947930</Color3uint8>
+<token name="Material">288</token>
+</Properties>
+</Item>
+</Item>
+<Item class="Folder" referent="RBX40">
+<Properties>
+<string name="Name">Zones</string>
+</Properties>
+<Item class="Part" referent="RBX41">
+<Properties>
+<string name="Name">StableGround</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>8</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>24</X><Y>16</Y><Z>24</Z></Vector3>
+<Color3uint8 name="Color3uint8">4285514658</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0.9</float>
+<bool name="CanCollide">false</bool>
+<bool name="CanQuery">false</bool>
+<bool name="CanTouch">false</bool>
+<bool name="CastShadow">false</bool>
+<BinaryString name="Tags">U3RhYmxlWm9uZQ==</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAIJAAAAU1pfR1JPVU5E</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX42">
+<Properties>
+<string name="Name">StableUpper</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-1</X><Y>75.75</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>22</X><Y>31.5</Y><Z>24</Z></Vector3>
+<Color3uint8 name="Color3uint8">4285514658</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0.9</float>
+<bool name="CanCollide">false</bool>
+<bool name="CanQuery">false</bool>
+<bool name="CanTouch">false</bool>
+<bool name="CastShadow">false</bool>
+<BinaryString name="Tags">U3RhYmxlWm9uZQ==</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAIIAAAAU1pfVVBQRVI=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX43">
+<Properties>
+<string name="Name">StableLower</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-1</X><Y>-60</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>22</X><Y>20</Y><Z>24</Z></Vector3>
+<Color3uint8 name="Color3uint8">4285514658</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0.9</float>
+<bool name="CanCollide">false</bool>
+<bool name="CanQuery">false</bool>
+<bool name="CanTouch">false</bool>
+<bool name="CastShadow">false</bool>
+<BinaryString name="Tags">U3RhYmxlWm9uZQ==</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAIIAAAAU1pfTE9XRVI=</BinaryString>
+</Properties>
+</Item>
+</Item>
+<Item class="Folder" referent="RBX44">
+<Properties>
+<string name="Name">Anchors</string>
+</Properties>
+<Item class="Part" referent="RBX45">
+<Properties>
+<string name="Name">StartPost</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>1.75</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>0.6</X><Y>3.5</Y><Z>0.6</Z></Vector3>
+<Color3uint8 name="Color3uint8">4284109128</Color3uint8>
+<token name="Material">1088</token>
+<bool name="CanQuery">false</bool>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX46">
+<Properties>
+<string name="Name">StartHandle</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>4.5</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>2</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4291856965</Color3uint8>
+<token name="Material">1088</token>
+<token name="shape">0</token>
+<BinaryString name="Tags">R3Jhdml0eUFuY2hvcg==</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAIMAAAAQU5DSE9SX1NUQVJU</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX47">
+<Properties>
+<string name="Name">ShaftPost</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>23</X><Y>1.75</Y><Z>4</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>0.6</X><Y>3.5</Y><Z>0.6</Z></Vector3>
+<Color3uint8 name="Color3uint8">4284109128</Color3uint8>
+<token name="Material">1088</token>
+<bool name="CanQuery">false</bool>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX48">
+<Properties>
+<string name="Name">ShaftHandle</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>23</X><Y>4.5</Y><Z>4</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>2</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4291856965</Color3uint8>
+<token name="Material">1088</token>
+<token name="shape">0</token>
+<BinaryString name="Tags">R3Jhdml0eUFuY2hvcg==</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAIMAAAAQU5DSE9SX1NIQUZU</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX49">
+<Properties>
+<string name="Name">HighPost</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-23</X><Y>61.75</Y><Z>4</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>0.6</X><Y>3.5</Y><Z>0.6</Z></Vector3>
+<Color3uint8 name="Color3uint8">4284109128</Color3uint8>
+<token name="Material">1088</token>
+<bool name="CanQuery">false</bool>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX50">
+<Properties>
+<string name="Name">HighHandle</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-23</X><Y>64.5</Y><Z>4</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>2</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4291856965</Color3uint8>
+<token name="Material">1088</token>
+<token name="shape">0</token>
+<BinaryString name="Tags">R3Jhdml0eUFuY2hvcg==</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAILAAAAQU5DSE9SX0hJR0g=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX51">
+<Properties>
+<string name="Name">LowPost</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>20</X><Y>-68.25</Y><Z>5</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>0.6</X><Y>3.5</Y><Z>0.6</Z></Vector3>
+<Color3uint8 name="Color3uint8">4284109128</Color3uint8>
+<token name="Material">1088</token>
+<bool name="CanQuery">false</bool>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX52">
+<Properties>
+<string name="Name">LowHandle</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>20</X><Y>-65.5</Y><Z>5</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>2</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4291856965</Color3uint8>
+<token name="Material">1088</token>
+<token name="shape">0</token>
+<BinaryString name="Tags">R3Jhdml0eUFuY2hvcg==</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAIKAAAAQU5DSE9SX0xPVw==</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX53">
+<Properties>
+<string name="Name">BlockedPost</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>1.75</Y><Z>-36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>0.6</X><Y>3.5</Y><Z>0.6</Z></Vector3>
+<Color3uint8 name="Color3uint8">4284109128</Color3uint8>
+<token name="Material">1088</token>
+<bool name="CanQuery">false</bool>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX54">
+<Properties>
+<string name="Name">BlockedHandle</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>4.5</Y><Z>-36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>2</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4291856965</Color3uint8>
+<token name="Material">1088</token>
+<token name="shape">0</token>
+<BinaryString name="Tags">R3Jhdml0eUFuY2hvcg==</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAIOAAAAQU5DSE9SX0JMT0NLRUQ=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX55">
+<Properties>
+<string name="Name">GlassFront</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>4</Y><Z>-32</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>8</X><Y>8</Y><Z>0.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4291815666</Color3uint8>
+<token name="Material">1568</token>
+<float name="Transparency">0.6</float>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX56">
+<Properties>
+<string name="Name">GlassBack</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>4</Y><Z>-40</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>8</X><Y>8</Y><Z>0.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4291815666</Color3uint8>
+<token name="Material">1568</token>
+<float name="Transparency">0.6</float>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX57">
+<Properties>
+<string name="Name">GlassLeft</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-4</X><Y>4</Y><Z>-36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>0.5</X><Y>8</Y><Z>8</Z></Vector3>
+<Color3uint8 name="Color3uint8">4291815666</Color3uint8>
+<token name="Material">1568</token>
+<float name="Transparency">0.6</float>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX58">
+<Properties>
+<string name="Name">GlassRight</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>4</X><Y>4</Y><Z>-36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>0.5</X><Y>8</Y><Z>8</Z></Vector3>
+<Color3uint8 name="Color3uint8">4291815666</Color3uint8>
+<token name="Material">1568</token>
+<float name="Transparency">0.6</float>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX59">
+<Properties>
+<string name="Name">GlassTop</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>8.25</Y><Z>-36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>8.5</X><Y>0.5</Y><Z>8.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4291815666</Color3uint8>
+<token name="Material">1568</token>
+<float name="Transparency">0.6</float>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX60">
+<Properties>
+<string name="Name">DecorPost</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-14</X><Y>1.75</Y><Z>-36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>0.6</X><Y>3.5</Y><Z>0.6</Z></Vector3>
+<Color3uint8 name="Color3uint8">4287401100</Color3uint8>
+<token name="Material">1088</token>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX61">
+<Properties>
+<string name="Name">DecorHandle</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-14</X><Y>4.5</Y><Z>-36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>2</X><Y>2</Y><Z>2</Z></Vector3>
+<Color3uint8 name="Color3uint8">4287401100</Color3uint8>
+<token name="Material">1088</token>
+<token name="shape">0</token>
+</Properties>
+</Item>
+</Item>
+<Item class="Folder" referent="RBX62">
+<Properties>
+<string name="Name">Props</string>
+</Properties>
+<Item class="Part" referent="RBX63">
+<Properties>
+<string name="Name">CrateLoose</string>
+<bool name="Anchored">false</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-8</X><Y>2</Y><Z>36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>4</X><Y>4</Y><Z>4</Z></Vector3>
+<Color3uint8 name="Color3uint8">4290808400</Color3uint8>
+<token name="Material">528</token>
+<BinaryString name="Tags">R3Jhdml0eUJvZHk=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAILAAAAQ1JBVEVfTE9PU0U=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX64">
+<Properties>
+<string name="Name">CrateTied</string>
+<bool name="Anchored">false</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>2</Y><Z>36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>4</X><Y>4</Y><Z>4</Z></Vector3>
+<Color3uint8 name="Color3uint8">4286555754</Color3uint8>
+<token name="Material">528</token>
+<BinaryString name="Tags">R3Jhdml0eUJvZHk=</BinaryString>
+<BinaryString name="AttributesSerialize">AgAAAAIAAABJZAIKAAAAQ1JBVEVfVElFRAwAAABUZXRoZXJMZW5ndGgGAAAAAAAAJEA=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX65">
+<Properties>
+<string name="Name">CrateFixed</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>8</X><Y>2</Y><Z>36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>4</X><Y>4</Y><Z>4</Z></Vector3>
+<Color3uint8 name="Color3uint8">4286349192</Color3uint8>
+<token name="Material">1088</token>
+<BinaryString name="Tags">R3Jhdml0eUJvZHk=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAIAAABJZAILAAAAQ1JBVEVfRklYRUQ=</BinaryString>
+</Properties>
+</Item>
+</Item>
+<Item class="Folder" referent="RBX66">
+<Properties>
+<string name="Name">Signs</string>
+</Properties>
+<Item class="Part" referent="RBX67">
+<Properties>
+<string name="Name">SignSpawn</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>10</Y><Z>-11.5</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame>
+<Vector3 name="size"><X>14</X><Y>4</Y><Z>0.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4282004012</Color3uint8>
+<token name="Material">512</token>
+<bool name="CanCollide">false</bool>
+<BinaryString name="Tags">TGFiTGFiZWw=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAgAAABMYWJlbEtleQILAAAAbGFiZWwuc3Bhd24=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX68">
+<Properties>
+<string name="Name">SignLaunch</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-46</X><Y>10</Y><Z>0</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<Vector3 name="size"><X>18</X><Y>5</Y><Z>0.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4282004012</Color3uint8>
+<token name="Material">512</token>
+<bool name="CanCollide">false</bool>
+<BinaryString name="Tags">TGFiTGFiZWw=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAgAAABMYWJlbEtleQIMAAAAbGFiZWwubGF1bmNo</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX69">
+<Properties>
+<string name="Name">SignShaft</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>50</X><Y>10</Y><Z>0</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<Vector3 name="size"><X>18</X><Y>5</Y><Z>0.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4282004012</Color3uint8>
+<token name="Material">512</token>
+<bool name="CanCollide">false</bool>
+<BinaryString name="Tags">TGFiTGFiZWw=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAgAAABMYWJlbEtleQILAAAAbGFiZWwuc2hhZnQ=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX70">
+<Properties>
+<string name="Name">SignUpper</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>9.5</X><Y>70</Y><Z>0</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<Vector3 name="size"><X>14</X><Y>4</Y><Z>0.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4282004012</Color3uint8>
+<token name="Material">512</token>
+<bool name="CanCollide">false</bool>
+<BinaryString name="Tags">TGFiTGFiZWw=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAgAAABMYWJlbEtleQILAAAAbGFiZWwudXBwZXI=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX71">
+<Properties>
+<string name="Name">SignLower</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>-11.5</X><Y>-58</Y><Z>0</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<Vector3 name="size"><X>14</X><Y>4</Y><Z>0.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4282004012</Color3uint8>
+<token name="Material">512</token>
+<bool name="CanCollide">false</bool>
+<BinaryString name="Tags">TGFiTGFiZWw=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAgAAABMYWJlbEtleQILAAAAbGFiZWwubG93ZXI=</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX72">
+<Properties>
+<string name="Name">SignCrates</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>8</Y><Z>42.5</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Vector3 name="size"><X>22</X><Y>3</Y><Z>0.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4282004012</Color3uint8>
+<token name="Material">512</token>
+<bool name="CanCollide">false</bool>
+<BinaryString name="Tags">TGFiTGFiZWw=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAgAAABMYWJlbEtleQIMAAAAbGFiZWwuY3JhdGVz</BinaryString>
+</Properties>
+</Item>
+<Item class="Part" referent="RBX73">
+<Properties>
+<string name="Name">SignBlocked</string>
+<bool name="Anchored">true</bool>
+<token name="TopSurface">0</token>
+<token name="BottomSurface">0</token>
+<CoordinateFrame name="CFrame"><X>0</X><Y>11</Y><Z>-36</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame>
+<Vector3 name="size"><X>12</X><Y>2.5</Y><Z>0.5</Z></Vector3>
+<Color3uint8 name="Color3uint8">4282004012</Color3uint8>
+<token name="Material">512</token>
+<bool name="CanCollide">false</bool>
+<BinaryString name="Tags">TGFiTGFiZWw=</BinaryString>
+<BinaryString name="AttributesSerialize">AQAAAAgAAABMYWJlbEtleQINAAAAbGFiZWwuYmxvY2tlZA==</BinaryString>
+</Properties>
+</Item>
+</Item>
+</Item>
+</Item>
+<Item class="Lighting" referent="RBX74">
+<Properties>
+<string name="Name">Lighting</string>
+<Color3 name="Ambient"><R>0.36</R><G>0.34</G><B>0.32</B></Color3>
+<Color3 name="OutdoorAmbient"><R>0.5</R><G>0.48</G><B>0.45</B></Color3>
+<float name="Brightness">2</float>
+<string name="TimeOfDay">15:30:00</string>
+<bool name="GlobalShadows">true</bool>
+</Properties>
+</Item>
+<Item class="ReplicatedStorage" referent="RBX75">
+<Properties>
+<string name="Name">ReplicatedStorage</string>
+</Properties>
+<Item class="Folder" referent="RBX76">
+<Properties>
+<string name="Name">GravityLab</string>
+</Properties>
+<Item class="ModuleScript" referent="RBX77">
+<Properties>
+<string name="Name">AnchorRules</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- AnchorRules: which anchor a press grabs, and where the avatar is held. Pure: line of sight is injected.
+-- The client never names an anchor. Server and client run this same choice from the avatar's position.
+
+export type Candidate = {
+	id: string,
+	position: Vector3,
+	part: BasePart?,
+}
+
+export type RejectReason = "NO_TARGET" | "BLOCKED"
+
+local AnchorRules = {}
+
+-- The nearest candidate in range with a clear line of sight. Otherwise nil and the reason.
+function AnchorRules.select(
+	origin: Vector3,
+	candidates: { Candidate },
+	range: number,
+	hasLineOfSight: (origin: Vector3, candidate: Candidate) -> boolean
+): (Candidate?, RejectReason?)
+	local best: Candidate? = nil
+	local bestDistance = math.huge
+	local blocked = false
+	for _, candidate in candidates do
+		local distance = (candidate.position - origin).Magnitude
+		if distance <= range and distance < bestDistance then
+			if hasLineOfSight(origin, candidate) then
+				best = candidate
+				bestDistance = distance
+			else
+				blocked = true
+			end
+		end
+	end
+	if best then
+		return best, nil
+	end
+	return nil, if blocked then "BLOCKED" else "NO_TARGET"
+end
+
+-- On the straight line from the anchor to the avatar, which is known to be clear. An avatar that is already
+-- closer than the hold distance stays where it is.
+function AnchorRules.holdPoint(origin: Vector3, anchorPosition: Vector3, holdDistance: number): Vector3
+	local offset = origin - anchorPosition
+	if offset.Magnitude <= holdDistance then
+		return origin
+	end
+	return anchorPosition + offset.Unit * holdDistance
+end
+
+return AnchorRules
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX78">
+<Properties>
+<string name="Name">GravityClock</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GravityClock: pure phase arithmetic. No services and no state.
+--
+-- The server publishes one snapshot (phase id, start, end, durations). Everyone resolves the phase for
+-- any moment `now` of the synchronized clock from it, so server and clients flip on the same simulation
+-- step and nobody runs a timer of their own. Odd phase ids are DOWN and even ids are UP.
+
+export type Phase = "DOWN" | "UP"
+export type Warning = "NONE" | "WARNING" | "URGENT"
+
+export type Snapshot = {
+	phaseId: number,
+	startedAt: number,
+	endsAt: number,
+	downSeconds: number,
+	upSeconds: number,
+}
+
+export type Resolved = {
+	phaseId: number,
+	cycleId: number,
+	phase: Phase,
+	startedAt: number,
+	endsAt: number,
+	elapsed: number,
+	remaining: number,
+}
+
+local GravityClock = {}
+
+function GravityClock.phaseOf(phaseId: number): Phase
+	return if phaseId % 2 == 1 then "DOWN" else "UP"
+end
+
+function GravityClock.cycleOf(phaseId: number): number
+	return math.ceil(phaseId / 2)
+end
+
+local function durationOf(phaseId: number, snapshot: Snapshot): number
+	return if phaseId % 2 == 1 then snapshot.downSeconds else snapshot.upSeconds
+end
+
+-- First snapshot of a server: phase 1 (DOWN) starting at `now`.
+function GravityClock.create(now: number, downSeconds: number, upSeconds: number): Snapshot
+	assert(downSeconds > 0 and upSeconds > 0, "phase durations must be positive")
+	return {
+		phaseId = 1,
+		startedAt = now,
+		endsAt = now + downSeconds,
+		downSeconds = downSeconds,
+		upSeconds = upSeconds,
+	}
+end
+
+-- Restarts the current phase with new durations. The phase id is kept, so ids never repeat or go back.
+function GravityClock.reschedule(snapshot: Snapshot, now: number, downSeconds: number, upSeconds: number): Snapshot
+	assert(downSeconds > 0 and upSeconds > 0, "phase durations must be positive")
+	local current = GravityClock.resolve(snapshot, now)
+	return {
+		phaseId = current.phaseId,
+		startedAt = now,
+		endsAt = now + (if current.phase == "DOWN" then downSeconds else upSeconds),
+		downSeconds = downSeconds,
+		upSeconds = upSeconds,
+	}
+end
+
+-- The phase at `now`, rolling the snapshot forwards or backwards as needed. A boundary belongs to the
+-- phase that starts there.
+function GravityClock.resolve(snapshot: Snapshot, now: number): Resolved
+	local phaseId, startedAt, endsAt = snapshot.phaseId, snapshot.startedAt, snapshot.endsAt
+
+	if now >= endsAt then
+		-- Skip whole cycles at once, so a long pause costs the same as a short one.
+		local cycleSeconds = snapshot.downSeconds + snapshot.upSeconds
+		local skipped = math.floor((now - endsAt) / cycleSeconds)
+		phaseId += skipped * 2
+		startedAt += skipped * cycleSeconds
+		endsAt += skipped * cycleSeconds
+		while now >= endsAt do
+			phaseId += 1
+			startedAt = endsAt
+			endsAt = startedAt + durationOf(phaseId, snapshot)
+		end
+	end
+
+	-- A client that rolls back can briefly ask for a moment before the snapshot it already received.
+	while now < startedAt and phaseId > 1 do
+		phaseId -= 1
+		endsAt = startedAt
+		startedAt = endsAt - durationOf(phaseId, snapshot)
+	end
+
+	return {
+		phaseId = phaseId,
+		cycleId = GravityClock.cycleOf(phaseId),
+		phase = GravityClock.phaseOf(phaseId),
+		startedAt = startedAt,
+		endsAt = endsAt,
+		elapsed = math.max(0, now - startedAt),
+		remaining = math.max(0, endsAt - now),
+	}
+end
+
+function GravityClock.warningFor(remaining: number, warningSeconds: number, urgentSeconds: number): Warning
+	if remaining <= urgentSeconds then
+		return "URGENT"
+	elseif remaining <= warningSeconds then
+		return "WARNING"
+	end
+	return "NONE"
+end
+
+-- "01:00", "00:09". Rounds up, so the display reaches 00:00 only at the flip and is never negative.
+function GravityClock.formatCountdown(remaining: number): string
+	local seconds = math.max(0, math.ceil(remaining))
+	return string.format("%02d:%02d", seconds // 60, seconds % 60)
+end
+
+return GravityClock
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX79">
+<Properties>
+<string name="Name">GravityConfig</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GravityConfig: the single source of tuning values for the Gravity Lab (GT-001).
+-- Every number here is a starting hypothesis, not final balance (see DECISION_LOG D-005 and D-015).
+-- Units: studs, seconds, studs/s, studs/s^2.
+
+export type MotionConfig = {
+	RiseAcceleration: number,
+	RiseSpeedCap: number,
+	FallSpeedCap: number,
+	BrakeAcceleration: number,
+	TransitionRampSeconds: number,
+	LiftOffSpeed: number,
+	WalkSpeed: number,
+	JumpPower: number,
+	AirSpeed: number,
+	AirAcceleration: number,
+}
+
+export type AnchorConfig = {
+	Range: number,
+	HoldDistance: number,
+	BreakDistance: number,
+	CooldownSeconds: number,
+	SeekSeconds: number,
+	PullGain: number,
+	PullSpeedCap: number,
+}
+
+export type BoundsConfig = {
+	MinY: number,
+	MaxY: number,
+	HalfX: number,
+	HalfZ: number,
+}
+
+local GravityConfig = {}
+
+GravityConfig.Cycle = {
+	DownSeconds = 60,
+	UpSeconds = 60,
+	WarningSeconds = 10, -- visual sub-state only: it never changes forces
+	UrgentSeconds = 5,
+}
+
+GravityConfig.Motion = {
+	RiseAcceleration = 45,
+	RiseSpeedCap = 26,
+	FallSpeedCap = 60,
+	BrakeAcceleration = 160, -- how fast a speed above a cap is brought back to it
+	TransitionRampSeconds = 0.75, -- the new pull fades in after a flip, so there is no burst
+	LiftOffSpeed = 6, -- minimum upward speed when leaving the floor in UP
+	WalkSpeed = 16,
+	JumpPower = 50,
+	AirSpeed = 20,
+	AirAcceleration = 60, -- also the braking when the stick is released
+} :: MotionConfig
+
+GravityConfig.Anchor = {
+	Range = 12,
+	HoldDistance = 3.5,
+	BreakDistance = 18, -- an anchored avatar further than this from its anchor is released
+	CooldownSeconds = 0.35,
+	SeekSeconds = 0.35, -- a press keeps looking for an anchor this long (forgiving at speed and on touch)
+	PullGain = 10,
+	PullSpeedCap = 32,
+} :: AnchorConfig
+
+GravityConfig.Bounds = {
+	MinY = -100,
+	MaxY = 120,
+	HalfX = 90,
+	HalfZ = 90,
+} :: BoundsConfig
+
+GravityConfig.Recovery = {
+	HoldSeconds = 1.25,
+	CooldownSeconds = 3, -- voluntary recovery only; leaving the bounds always recovers
+}
+
+GravityConfig.Tags = {
+	Anchor = "GravityAnchor",
+	StableZone = "StableZone",
+	Checkpoint = "GravityCheckpoint",
+	Body = "GravityBody",
+	Label = "LabLabel",
+}
+
+return GravityConfig
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX80">
+<Properties>
+<string name="Name">GravityMotion</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GravityMotion: pure motion arithmetic shared by avatars and loose bodies.
+--
+-- Workspace.Gravity is never changed. Each affected assembly gets ONE impulse per simulation step, computed
+-- from its current speed. No force object is left behind, so nothing can accumulate or need cleanup.
+
+local GravityConfig = require(script.Parent.GravityConfig)
+
+export type Pull = "DOWN" | "UP"
+
+local GravityMotion = {}
+
+-- 0 at the flip, 1 once the new pull is at full strength.
+function GravityMotion.ramp(elapsed: number, rampSeconds: number): number
+	if rampSeconds <= 0 then
+		return 1
+	end
+	return math.clamp(elapsed / rampSeconds, 0, 1)
+end
+
+-- The vertical speed the assembly should have after this step.
+function GravityMotion.nextVerticalSpeed(
+	current: number,
+	pull: Pull,
+	ramp: number,
+	deltaTime: number,
+	engineGravity: number,
+	config: GravityConfig.MotionConfig
+): number
+	if pull == "UP" then
+		if current > config.RiseSpeedCap then
+			return math.max(config.RiseSpeedCap, current - config.BrakeAcceleration * deltaTime)
+		end
+		return math.min(config.RiseSpeedCap, current + config.RiseAcceleration * ramp * deltaTime)
+	end
+	if current < -config.FallSpeedCap then
+		return math.min(-config.FallSpeedCap, current + config.BrakeAcceleration * deltaTime)
+	end
+	return math.max(-config.FallSpeedCap, current - engineGravity * ramp * deltaTime)
+end
+
+-- Moves a horizontal velocity towards `wanted` by at most `maxChange`.
+function GravityMotion.approach(current: Vector3, wanted: Vector3, maxChange: number): Vector3
+	local difference = wanted - current
+	if difference.Magnitude <= maxChange then
+		return wanted
+	end
+	return current + difference.Unit * maxChange
+end
+
+-- The upward impulse that turns `current` into `target` while the engine applies its own gravity.
+function GravityMotion.verticalImpulse(
+	mass: number,
+	current: number,
+	target: number,
+	deltaTime: number,
+	engineGravity: number
+): number
+	return mass * (target - current + engineGravity * deltaTime)
+end
+
+-- The velocity that moves an anchored avatar to its hold point and keeps it there. Speed is capped, so
+-- grabbing an anchor is a pull and never a teleport.
+function GravityMotion.holdVelocity(
+	position: Vector3,
+	holdPoint: Vector3,
+	deltaTime: number,
+	engineGravity: number,
+	config: GravityConfig.AnchorConfig
+): Vector3
+	local velocity = (holdPoint - position) * config.PullGain
+	if velocity.Magnitude > config.PullSpeedCap then
+		velocity = velocity.Unit * config.PullSpeedCap
+	end
+	-- Gravity acts during the step: half of it is compensated up front, so the average drift is zero.
+	return velocity + Vector3.new(0, engineGravity * deltaTime * 0.5, 0)
+end
+
+return GravityMotion
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX81">
+<Properties>
+<string name="Name">GravityState</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GravityState: reads and writes the replicated clock snapshot. Only the server's GravityService writes it.
+
+local GravityClock = require(script.Parent.GravityClock)
+
+local INSTANCE_NAME = "ClockSnapshot"
+
+local GravityState = {}
+
+local function getInstance(): Instance?
+	return script.Parent:FindFirstChild(INSTANCE_NAME)
+end
+
+-- nil until the server has published the first snapshot.
+function GravityState.read(): GravityClock.Snapshot?
+	local instance = getInstance()
+	if instance == nil then
+		return nil
+	end
+	local phaseId = instance:GetAttribute("PhaseId")
+	local startedAt = instance:GetAttribute("PhaseStartedAt")
+	local endsAt = instance:GetAttribute("PhaseEndsAt")
+	local downSeconds = instance:GetAttribute("DownSeconds")
+	local upSeconds = instance:GetAttribute("UpSeconds")
+	if
+		type(phaseId) ~= "number"
+		or type(startedAt) ~= "number"
+		or type(endsAt) ~= "number"
+		or type(downSeconds) ~= "number"
+		or type(upSeconds) ~= "number"
+		or phaseId < 1
+		or downSeconds <= 0
+		or upSeconds <= 0
+	then
+		return nil
+	end
+	return {
+		phaseId = phaseId,
+		startedAt = startedAt,
+		endsAt = endsAt,
+		downSeconds = downSeconds,
+		upSeconds = upSeconds,
+	}
+end
+
+-- The phase at `now`, or nil before the first snapshot arrives.
+function GravityState.resolve(now: number): GravityClock.Resolved?
+	local snapshot = GravityState.read()
+	return if snapshot then GravityClock.resolve(snapshot, now) else nil
+end
+
+-- Server only. `epoch` is the server's wall-clock time at simulation time zero.
+function GravityState.publishEpoch(epoch: number)
+	local instance = getInstance()
+	if instance then
+		instance:SetAttribute("ServerEpoch", epoch)
+	end
+end
+
+-- How far this machine's simulation time is ahead of the server's. A client in sync runs slightly ahead, so
+-- that its input arrives in time. Negative means the server gets its input late. nil until it is known.
+function GravityState.getLead(): number?
+	local instance = getInstance()
+	local epoch = instance and instance:GetAttribute("ServerEpoch")
+	return if type(epoch) == "number" then time() - (workspace:GetServerTimeNow() - epoch) else nil
+end
+
+function GravityState.publish(snapshot: GravityClock.Snapshot)
+	local instance = getInstance()
+	assert(instance, "ClockSnapshot is missing from ReplicatedStorage.GravityLab")
+	instance:SetAttribute("PhaseId", snapshot.phaseId)
+	instance:SetAttribute("CycleId", GravityClock.cycleOf(snapshot.phaseId))
+	instance:SetAttribute("Phase", GravityClock.phaseOf(snapshot.phaseId))
+	instance:SetAttribute("PhaseStartedAt", snapshot.startedAt)
+	instance:SetAttribute("PhaseEndsAt", snapshot.endsAt)
+	instance:SetAttribute("DownSeconds", snapshot.downSeconds)
+	instance:SetAttribute("UpSeconds", snapshot.upSeconds)
+end
+
+return GravityState
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX82">
+<Properties>
+<string name="Name">Simulation</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- Simulation: the ONE entry point for predicted gameplay (Server Authority). Server and client both call
+-- start(). The server's result is final; the client predicts, and the engine rolls it back when it differs.
+--
+-- Rules for everything reachable from step(): state lives in attributes on predicted parts, time comes from
+-- time(), input comes from InputActions under the Player, and nothing yields, destroys or fires remotes.
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local GravityState = require(script.Parent.GravityState)
+local WorldRegistry = require(script.Parent.WorldRegistry)
+local GravityBodies = require(script.GravityBodies)
+local PlayerInput = require(script.PlayerInput)
+local PlayerTraversal = require(script.PlayerTraversal)
+
+local Simulation = {}
+
+local started = false
+
+local function step(deltaTime: number)
+	local now = time()
+	local clock = GravityState.resolve(now)
+	if clock == nil then
+		return -- the server has not published the clock yet
+	end
+
+	for _, player in Players:GetPlayers() do
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if not (root and root:IsA("BasePart") and humanoid) then
+			continue
+		end
+		if RunService:GetPredictionStatus(root) == Enum.PredictionStatus.None then
+			continue -- on a client, other players are shown from the server's state
+		end
+		PlayerTraversal.step(player, humanoid, root, clock, now, deltaTime)
+	end
+
+	GravityBodies.step(clock, deltaTime)
+end
+
+function Simulation.start()
+	if started then
+		return
+	end
+	started = true
+	WorldRegistry.start()
+	if RunService:IsServer() then
+		PlayerInput.startServer()
+	end
+	RunService:BindToSimulation(step, Enum.StepFrequency.Hz60)
+end
+
+return Simulation
+]]></ProtectedString>
+</Properties>
+<Item class="ModuleScript" referent="RBX83">
+<Properties>
+<string name="Name">GravityBodies</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GravityBodies: loose props that follow the gravity phase. Only parts tagged GravityBody and not anchored are
+-- touched; buildings are anchored and never tagged. One loop handles every body.
+
+local RunService = game:GetService("RunService")
+
+local GravityClock = require(script.Parent.Parent.GravityClock)
+local GravityConfig = require(script.Parent.Parent.GravityConfig)
+local GravityMotion = require(script.Parent.Parent.GravityMotion)
+local WorldRegistry = require(script.Parent.Parent.WorldRegistry)
+local ZoneRules = require(script.Parent.Parent.ZoneRules)
+
+local MOTION = GravityConfig.Motion
+
+local GravityBodies = {}
+
+GravityBodies.HOME_ATTRIBUTE = "GT_Home"
+
+function GravityBodies.step(clock: GravityClock.Resolved, deltaTime: number)
+	local ramp = GravityMotion.ramp(clock.elapsed, MOTION.TransitionRampSeconds)
+	local zones = WorldRegistry.getStableZones()
+
+	for _, body in WorldRegistry.getBodies() do
+		if body.Anchored or RunService:GetPredictionStatus(body) == Enum.PredictionStatus.None then
+			continue
+		end
+
+		local home = body:GetAttribute(GravityBodies.HOME_ATTRIBUTE)
+		if typeof(home) == "CFrame" and ZoneRules.outOfBounds(body.Position, GravityConfig.Bounds) then
+			body.CFrame = home
+			body.AssemblyLinearVelocity = Vector3.zero
+			body.AssemblyAngularVelocity = Vector3.zero
+			continue
+		end
+
+		local speed = body.AssemblyLinearVelocity.Y
+		local pulledUp = clock.phase == "UP" and not ZoneRules.containsAny(zones, body.Position)
+		-- In DOWN the engine's gravity is already right: correct only the fade-in and the speed cap. This also
+		-- lets resting bodies sleep.
+		if not pulledUp and ramp >= 1 and speed > -MOTION.FallSpeedCap then
+			continue
+		end
+		local target = GravityMotion.nextVerticalSpeed(
+			speed,
+			if pulledUp then "UP" else "DOWN",
+			ramp,
+			deltaTime,
+			workspace.Gravity,
+			MOTION
+		)
+		local impulse =
+			GravityMotion.verticalImpulse(body.AssemblyMass, speed, target, deltaTime, workspace.Gravity)
+		body:ApplyImpulse(Vector3.new(0, impulse, 0))
+	end
+end
+
+return GravityBodies
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX84">
+<Properties>
+<string name="Name">PlayerInput</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- PlayerInput: the InputContext each player owns. The engine sends only these button states to the server,
+-- so a client has no way to name an anchor, a position or a phase.
+
+local Players = game:GetService("Players")
+
+local PlayerInput = {}
+
+PlayerInput.CONTEXT_NAME = "GravityLabContext"
+PlayerInput.ANCHOR_ACTION = "AnchorAction"
+PlayerInput.RECOVER_ACTION = "RecoverAction"
+
+local ACTIONS = {
+	{ name = PlayerInput.ANCHOR_ACTION, keys = { Enum.KeyCode.E, Enum.KeyCode.ButtonX } },
+	{ name = PlayerInput.RECOVER_ACTION, keys = { Enum.KeyCode.R, Enum.KeyCode.DPadDown } },
+}
+
+local function ensureContext(player: Player)
+	if player:FindFirstChild(PlayerInput.CONTEXT_NAME) then
+		return
+	end
+	local context = Instance.new("InputContext")
+	context.Name = PlayerInput.CONTEXT_NAME
+	for _, spec in ACTIONS do
+		local action = Instance.new("InputAction")
+		action.Name = spec.name
+		action.Type = Enum.InputActionType.Bool
+		for _, key in spec.keys do
+			local binding = Instance.new("InputBinding")
+			binding.Name = key.Name
+			binding.KeyCode = key
+			binding.Parent = action
+		end
+		action.Parent = context
+	end
+	context.Parent = player -- destroyed together with the player
+end
+
+function PlayerInput.startServer()
+	Players.PlayerAdded:Connect(ensureContext)
+	for _, player in Players:GetPlayers() do
+		ensureContext(player)
+	end
+end
+
+function PlayerInput.getAction(player: Player, name: string): InputAction?
+	local context = player:FindFirstChild(PlayerInput.CONTEXT_NAME)
+	local action = context and context:FindFirstChild(name)
+	return if action and action:IsA("InputAction") then action else nil
+end
+
+function PlayerInput.isHeld(player: Player, name: string): boolean
+	local action = PlayerInput.getAction(player, name)
+	return action ~= nil and action:GetState() == true
+end
+
+return PlayerInput
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX85">
+<Properties>
+<string name="Name">PlayerTraversal</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- PlayerTraversal: one avatar, one step. Reads state and input, decides the movement state, then applies at
+-- most one vertical correction. The Humanoid keeps doing walking, jumping and balance.
+--
+--   GROUNDED    on a floor with gravity DOWN (a stable zone is always DOWN)
+--   FREE        in the air, or pulled UP
+--   ANCHORED    held at an anchor until the player lets go
+--   RECOVERING  just returned to a checkpoint: held still for a moment, then control comes back
+
+local Players = game:GetService("Players")
+
+local AnchorRules = require(script.Parent.Parent.AnchorRules)
+local GravityClock = require(script.Parent.Parent.GravityClock)
+local GravityConfig = require(script.Parent.Parent.GravityConfig)
+local GravityMotion = require(script.Parent.Parent.GravityMotion)
+local WorldRegistry = require(script.Parent.Parent.WorldRegistry)
+local ZoneRules = require(script.Parent.Parent.ZoneRules)
+local PlayerInput = require(script.Parent.PlayerInput)
+local TraversalState = require(script.Parent.TraversalState)
+
+type State = TraversalState.State
+
+local ANCHOR = GravityConfig.Anchor
+local MOTION = GravityConfig.Motion
+local RECOVERY = GravityConfig.Recovery
+local AIR_RESYNC_SPEED = 6
+
+local PlayerTraversal = {}
+
+-- Clear when the ray reaches the anchor or hits nothing. Avatars never block each other's anchors.
+function PlayerTraversal.hasLineOfSight(origin: Vector3, candidate: AnchorRules.Candidate): boolean
+	local characters: { Instance } = {}
+	for _, player in Players:GetPlayers() do
+		if player.Character then
+			table.insert(characters, player.Character)
+		end
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = characters
+	local hit = workspace:Raycast(origin, candidate.position - origin, params)
+	return hit == nil or hit.Instance == candidate.part
+end
+
+function PlayerTraversal.findAnchor(origin: Vector3): (AnchorRules.Candidate?, AnchorRules.RejectReason?)
+	return AnchorRules.select(origin, WorldRegistry.getAnchors(), ANCHOR.Range, PlayerTraversal.hasLineOfSight)
+end
+
+local function release(state: State, now: number)
+	state.State = "FREE"
+	state.AnchorId = ""
+	state.HoldPoint = Vector3.zero
+	state.AirVelocity = Vector3.zero
+	state.SeekUntil = 0
+	state.AnchorReadyAt = now + ANCHOR.CooldownSeconds
+end
+
+local function startRecovery(state: State, root: BasePart, now: number)
+	local checkpoint = WorldRegistry.resolveCheckpoint(state.CheckpointId)
+	if checkpoint == nil then
+		return -- no checkpoint in the world: the engine's fall limit and respawn are the last resort
+	end
+	release(state, now)
+	state.State = "RECOVERING"
+	state.RecoverUntil = now + RECOVERY.HoldSeconds
+	state.RecoverReadyAt = now + RECOVERY.CooldownSeconds
+	state.RecoverCount += 1
+	-- Keep the facing direction, so the camera and the controls still agree after the move.
+	local _, yaw = root.CFrame:ToOrientation()
+	local pad = checkpoint.part
+	root.CFrame = CFrame.new(pad.Position + Vector3.new(0, pad.Size.Y / 2 + 3.5, 0)) * CFrame.Angles(0, yaw, 0)
+	root.AssemblyLinearVelocity = Vector3.zero
+	root.AssemblyAngularVelocity = Vector3.zero
+end
+
+local function updateCheckpoint(state: State, position: Vector3)
+	for _, checkpoint in WorldRegistry.getCheckpoints() do
+		if ZoneRules.contains(checkpoint.zone, position) then
+			state.CheckpointId = checkpoint.id
+			return
+		end
+	end
+end
+
+local function updateAnchoring(state: State, position: Vector3, pressed: boolean, now: number)
+	if state.State == "ANCHORED" then
+		local anchor = WorldRegistry.getAnchor(state.AnchorId)
+		local lost = anchor == nil or (anchor.position - position).Magnitude > ANCHOR.BreakDistance
+		if pressed or lost then
+			release(state, now)
+		end
+		return
+	end
+
+	if pressed and now >= state.AnchorReadyAt then
+		state.SeekUntil = now + ANCHOR.SeekSeconds
+	end
+	if state.SeekUntil == 0 then
+		return
+	end
+
+	local anchor, reason = PlayerTraversal.findAnchor(position)
+	if anchor then
+		state.State = "ANCHORED"
+		state.AnchorId = anchor.id
+		state.HoldPoint = AnchorRules.holdPoint(position, anchor.position, ANCHOR.HoldDistance)
+		state.SeekUntil = 0
+	elseif now >= state.SeekUntil then
+		state.SeekUntil = 0
+		state.AnchorReadyAt = now + ANCHOR.CooldownSeconds
+		state.RejectReason = reason or "NO_TARGET"
+		state.RejectAt = now
+	end
+end
+
+-- Air steering with limited acceleration. The Humanoid alone would jump to full speed almost at once. It still
+-- pulls towards the stick inside each step (measured: up to 3.4 studs/s right after a reversal). That does not
+-- build up, because the next step continues from AirVelocity and not from the pulled speed.
+local function steerInAir(state: State, humanoid: Humanoid, root: BasePart, deltaTime: number)
+	local velocity = root.AssemblyLinearVelocity
+	local actual = Vector3.new(velocity.X, 0, velocity.Z)
+	-- After a take-off or a collision, continue from the real speed.
+	local current = if (actual - state.AirVelocity).Magnitude > AIR_RESYNC_SPEED then actual else state.AirVelocity
+	local direction = humanoid.MoveDirection
+	local wanted = Vector3.new(direction.X, 0, direction.Z) * MOTION.AirSpeed
+	local steered = GravityMotion.approach(current, wanted, MOTION.AirAcceleration * deltaTime)
+	state.AirVelocity = steered
+	humanoid.WalkSpeed = steered.Magnitude
+	root.AssemblyLinearVelocity = Vector3.new(steered.X, velocity.Y, steered.Z)
+end
+
+local function applyVertical(root: BasePart, target: number, deltaTime: number)
+	local impulse = GravityMotion.verticalImpulse(
+		root.AssemblyMass,
+		root.AssemblyLinearVelocity.Y,
+		target,
+		deltaTime,
+		workspace.Gravity
+	)
+	root:ApplyImpulse(Vector3.new(0, impulse, 0))
+end
+
+function PlayerTraversal.step(
+	player: Player,
+	humanoid: Humanoid,
+	root: BasePart,
+	clock: GravityClock.Resolved,
+	now: number,
+	deltaTime: number
+)
+	if humanoid.Health <= 0 then
+		return -- a dead avatar gets no forces; its replacement starts with fresh state
+	end
+
+	local state = TraversalState.read(root)
+
+	local anchorHeld = PlayerInput.isHeld(player, PlayerInput.ANCHOR_ACTION)
+	local recoverHeld = PlayerInput.isHeld(player, PlayerInput.RECOVER_ACTION)
+	local anchorPressed = anchorHeld and not state.AnchorHeld
+	local recoverPressed = recoverHeld and not state.RecoverHeld
+	state.AnchorHeld = anchorHeld
+	state.RecoverHeld = recoverHeld
+
+	-- 1. Recovery comes first: no other state may keep an avatar outside the world.
+	if state.State ~= "RECOVERING" then
+		local outside = ZoneRules.outOfBounds(root.Position, GravityConfig.Bounds) ~= nil
+		if outside or (recoverPressed and now >= state.RecoverReadyAt) then
+			startRecovery(state, root, now)
+		end
+	end
+	if state.State == "RECOVERING" then
+		if now < state.RecoverUntil then
+			humanoid.WalkSpeed, humanoid.JumpPower = 0, 0
+			TraversalState.write(root, state)
+			return -- the checkpoint is inside a stable zone, so normal gravity settles the avatar
+		end
+		state.State = "FREE"
+	end
+
+	-- 2. Anchoring.
+	updateAnchoring(state, root.Position, anchorPressed, now)
+	if state.State == "ANCHORED" then
+		humanoid.WalkSpeed, humanoid.JumpPower = 0, 0 -- a jump would tug at the hold for a step
+		root.AssemblyLinearVelocity =
+			GravityMotion.holdVelocity(root.Position, state.HoldPoint, deltaTime, workspace.Gravity, ANCHOR)
+		TraversalState.write(root, state)
+		return
+	end
+
+	-- 3. Loose or walking.
+	humanoid.JumpPower = MOTION.JumpPower
+	local ramp = GravityMotion.ramp(clock.elapsed, MOTION.TransitionRampSeconds)
+	local speed = root.AssemblyLinearVelocity.Y
+	local airborne = humanoid.FloorMaterial == Enum.Material.Air
+	local stable = ZoneRules.containsAny(WorldRegistry.getStableZones(), root.Position)
+	local pulledUp = clock.phase == "UP" and not stable
+
+	if pulledUp then
+		state.State = "FREE"
+		steerInAir(state, humanoid, root, deltaTime)
+		local target = GravityMotion.nextVerticalSpeed(speed, "UP", ramp, deltaTime, workspace.Gravity, MOTION)
+		if not airborne then
+			target = math.max(target, MOTION.LiftOffSpeed)
+		end
+		applyVertical(root, target, deltaTime)
+	elseif airborne then
+		state.State = "FREE"
+		steerInAir(state, humanoid, root, deltaTime)
+		-- Where the pull did not change at the flip (stable zone, first phase) there is nothing to fade in.
+		local fallRamp = if stable or clock.phaseId == 1 then 1 else ramp
+		applyVertical(
+			root,
+			GravityMotion.nextVerticalSpeed(speed, "DOWN", fallRamp, deltaTime, workspace.Gravity, MOTION),
+			deltaTime
+		)
+	else
+		state.State = "GROUNDED"
+		state.AirVelocity = Vector3.zero
+		humanoid.WalkSpeed = MOTION.WalkSpeed
+		updateCheckpoint(state, root.Position)
+	end
+
+	TraversalState.write(root, state)
+end
+
+return PlayerTraversal
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX86">
+<Properties>
+<string name="Name">TraversalState</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- TraversalState: one avatar's movement state, stored in attributes on its HumanoidRootPart so that it
+-- replicates and rolls back. A new character starts with none, so death and respawn leave nothing behind.
+
+export type MovementState = "GROUNDED" | "FREE" | "ANCHORED" | "RECOVERING"
+
+export type State = {
+	State: string,
+	AnchorId: string, -- "" when not anchored
+	HoldPoint: Vector3,
+	AnchorReadyAt: number,
+	SeekUntil: number, -- 0 when no press is waiting for an anchor
+	AnchorHeld: boolean, -- button state on the previous step
+	RecoverHeld: boolean,
+	RecoverUntil: number,
+	RecoverReadyAt: number,
+	RecoverCount: number,
+	CheckpointId: string,
+	RejectReason: string,
+	RejectAt: number,
+	AirVelocity: Vector3, -- horizontal velocity the air steering is at; zero on a floor
+}
+
+local PREFIX = "GT_"
+
+local DEFAULTS: State = {
+	State = "GROUNDED",
+	AnchorId = "",
+	HoldPoint = Vector3.zero,
+	AnchorReadyAt = 0,
+	SeekUntil = 0,
+	AnchorHeld = false,
+	RecoverHeld = false,
+	RecoverUntil = 0,
+	RecoverReadyAt = 0,
+	RecoverCount = 0,
+	CheckpointId = "",
+	RejectReason = "",
+	RejectAt = 0,
+	AirVelocity = Vector3.zero,
+}
+
+local TraversalState = {}
+
+function TraversalState.read(root: Instance): State
+	local state: any = {}
+	for name, default in DEFAULTS :: any do
+		local value = root:GetAttribute(PREFIX .. name)
+		state[name] = if typeof(value) == typeof(default) then value else default
+	end
+	return state
+end
+
+-- Writes only what changed (plus anything never written), to keep replication small.
+function TraversalState.write(root: Instance, state: State)
+	for name in DEFAULTS :: any do
+		local value = (state :: any)[name]
+		if root:GetAttribute(PREFIX .. name) ~= value then
+			root:SetAttribute(PREFIX .. name, value)
+		end
+	end
+end
+
+return TraversalState
+]]></ProtectedString>
+</Properties>
+</Item>
+</Item>
+<Item class="ModuleScript" referent="RBX87">
+<Properties>
+<string name="Name">Strings</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- Strings: every player-facing text, by key. English first; other locales add a table.
+-- Gameplay and UI code must use keys and never hardcode text.
+
+local en: { [string]: string } = {
+	["hud.phase.down"] = "GRAVITY DOWN",
+	["hud.phase.up"] = "GRAVITY UP",
+	["hud.next.up"] = "Gravity UP in {time}",
+	["hud.next.down"] = "Gravity DOWN in {time}",
+	["hud.warning.up"] = "Gravity is about to flip UP. Hold on to an anchor!",
+	["hud.warning.down"] = "Gravity is about to come back DOWN. Pick your landing!",
+
+	["action.hold"] = "HOLD ON",
+	["action.release"] = "LET GO",
+	["action.recover"] = "BACK TO SAFETY",
+
+	["state.anchored"] = "Holding on",
+	["state.free"] = "Loose",
+	["state.grounded"] = "Grounded",
+	["state.recovering"] = "Back to safety...",
+	["state.syncing"] = "Getting ready...",
+
+	["reject.NO_TARGET"] = "No anchor in reach",
+	["reject.BLOCKED"] = "Something is in the way",
+
+	["label.spawn"] = "SAFE ZONE\nGravity stays DOWN in here",
+	["label.launch"] = "LAUNCH\nLet go here when gravity flips UP",
+	["label.shaft"] = "SHAFT\nDrop here while gravity is DOWN",
+	["label.upper"] = "UPPER DOCK\nSafe landing",
+	["label.lower"] = "LOWER DOCK\nSafe landing",
+	["label.crates"] = "LOOSE   /   TIED   /   FIXED",
+	["label.blocked"] = "TEST: anchor behind glass",
+}
+
+local Strings = {}
+
+function Strings.get(key: string, args: { [string]: string }?): string
+	local text = en[key]
+	if text == nil then
+		return key -- a missing key shows itself instead of failing silently
+	end
+	if args then
+		for name, value in args do
+			text = string.gsub(text, "{" .. name .. "}", (string.gsub(value, "%%", "%%%%")))
+		end
+	end
+	return text
+end
+
+function Strings.has(key: string): boolean
+	return en[key] ~= nil
+end
+
+return Strings
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX88">
+<Properties>
+<string name="Name">WorldRegistry</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- WorldRegistry: the tagged, fixed parts of the lab (anchors, stable zones, checkpoints) and loose bodies.
+-- Gameplay finds them by tag and by the "Id" attribute, never by the name of a decorative object.
+
+local CollectionService = game:GetService("CollectionService")
+
+local AnchorRules = require(script.Parent.AnchorRules)
+local GravityConfig = require(script.Parent.GravityConfig)
+local ZoneRules = require(script.Parent.ZoneRules)
+
+export type Checkpoint = {
+	id: string,
+	part: BasePart,
+	zone: ZoneRules.Zone,
+	isDefault: boolean,
+}
+
+local WorldRegistry = {}
+
+local anchors: { AnchorRules.Candidate } = {}
+local anchorsById: { [string]: AnchorRules.Candidate } = {}
+local zones: { ZoneRules.Zone } = {}
+local checkpoints: { Checkpoint } = {}
+local bodies: { BasePart } = {}
+local started = false
+
+local function idOf(part: Instance): string
+	local id = part:GetAttribute("Id")
+	return if type(id) == "string" and id ~= "" then id else part.Name
+end
+
+local function rebuildAnchors()
+	table.clear(anchors)
+	table.clear(anchorsById)
+	for _, part in CollectionService:GetTagged(GravityConfig.Tags.Anchor) do
+		if part:IsA("BasePart") and part:IsDescendantOf(workspace) then
+			local candidate = { id = idOf(part), position = part.Position, part = part }
+			if anchorsById[candidate.id] then
+				warn(`[GravityLab] duplicate anchor id "{candidate.id}" ignored`)
+				continue
+			end
+			table.insert(anchors, candidate)
+			anchorsById[candidate.id] = candidate
+		end
+	end
+	-- Replication order differs between machines. Sorting makes ties resolve the same way everywhere.
+	table.sort(anchors, function(a, b)
+		return a.id < b.id
+	end)
+end
+
+local function rebuildZones()
+	table.clear(zones)
+	for _, part in CollectionService:GetTagged(GravityConfig.Tags.StableZone) do
+		if part:IsA("BasePart") and part:IsDescendantOf(workspace) then
+			table.insert(zones, { cframe = part.CFrame, size = part.Size })
+		end
+	end
+end
+
+local function rebuildCheckpoints()
+	table.clear(checkpoints)
+	for _, part in CollectionService:GetTagged(GravityConfig.Tags.Checkpoint) do
+		if part:IsA("BasePart") and part:IsDescendantOf(workspace) then
+			table.insert(checkpoints, {
+				id = idOf(part),
+				part = part,
+				-- Standing anywhere over the pad, up to 10 studs above it, activates the checkpoint.
+				zone = {
+					cframe = part.CFrame * CFrame.new(0, 5, 0),
+					size = Vector3.new(part.Size.X, part.Size.Y + 10, part.Size.Z),
+				},
+				isDefault = part:GetAttribute("Default") == true,
+			})
+		end
+	end
+	table.sort(checkpoints, function(a, b)
+		return a.id < b.id
+	end)
+end
+
+local function rebuildBodies()
+	table.clear(bodies)
+	for _, part in CollectionService:GetTagged(GravityConfig.Tags.Body) do
+		if part:IsA("BasePart") and part:IsDescendantOf(workspace) then
+			table.insert(bodies, part)
+		end
+	end
+end
+
+local function track(tag: string, rebuild: () -> ())
+	CollectionService:GetInstanceAddedSignal(tag):Connect(rebuild)
+	CollectionService:GetInstanceRemovedSignal(tag):Connect(rebuild)
+	rebuild()
+end
+
+function WorldRegistry.start()
+	if started then
+		return
+	end
+	started = true
+	track(GravityConfig.Tags.Anchor, rebuildAnchors)
+	track(GravityConfig.Tags.StableZone, rebuildZones)
+	track(GravityConfig.Tags.Checkpoint, rebuildCheckpoints)
+	track(GravityConfig.Tags.Body, rebuildBodies)
+end
+
+function WorldRegistry.getAnchors(): { AnchorRules.Candidate }
+	return anchors
+end
+
+function WorldRegistry.getAnchor(id: string): AnchorRules.Candidate?
+	return anchorsById[id]
+end
+
+function WorldRegistry.getStableZones(): { ZoneRules.Zone }
+	return zones
+end
+
+function WorldRegistry.getCheckpoints(): { Checkpoint }
+	return checkpoints
+end
+
+function WorldRegistry.getBodies(): { BasePart }
+	return bodies
+end
+
+-- The checkpoint with this id, else the default one, else any.
+function WorldRegistry.resolveCheckpoint(id: string): Checkpoint?
+	local fallback: Checkpoint? = checkpoints[1]
+	for _, checkpoint in checkpoints do
+		if checkpoint.id == id then
+			return checkpoint
+		elseif checkpoint.isDefault then
+			fallback = checkpoint
+		end
+	end
+	return fallback
+end
+
+return WorldRegistry
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX89">
+<Properties>
+<string name="Name">ZoneRules</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- ZoneRules: pure geometry for stable zones and world limits.
+
+local GravityConfig = require(script.Parent.GravityConfig)
+
+export type Zone = {
+	cframe: CFrame,
+	size: Vector3,
+}
+
+export type BoundsReason = "TOO_LOW" | "TOO_HIGH" | "TOO_FAR"
+
+local ZoneRules = {}
+
+function ZoneRules.contains(zone: Zone, point: Vector3): boolean
+	local localPoint = zone.cframe:PointToObjectSpace(point)
+	local half = zone.size / 2
+	return math.abs(localPoint.X) <= half.X and math.abs(localPoint.Y) <= half.Y and math.abs(localPoint.Z) <= half.Z
+end
+
+function ZoneRules.containsAny(zones: { Zone }, point: Vector3): boolean
+	for _, zone in zones do
+		if ZoneRules.contains(zone, point) then
+			return true
+		end
+	end
+	return false
+end
+
+-- nil while inside the limits. A position that is not a number also counts as outside.
+function ZoneRules.outOfBounds(point: Vector3, bounds: GravityConfig.BoundsConfig): BoundsReason?
+	if not (point.Y >= bounds.MinY) then
+		return "TOO_LOW"
+	elseif not (point.Y <= bounds.MaxY) then
+		return "TOO_HIGH"
+	elseif not (math.abs(point.X) <= bounds.HalfX and math.abs(point.Z) <= bounds.HalfZ) then
+		return "TOO_FAR"
+	end
+	return nil
+end
+
+return ZoneRules
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="Configuration" referent="RBX90">
+<Properties>
+<string name="Name">ClockSnapshot</string>
+</Properties>
+</Item>
+</Item>
+</Item>
+<Item class="ServerScriptService" referent="RBX91">
+<Properties>
+<string name="Name">ServerScriptService</string>
+</Properties>
+<Item class="Script" referent="RBX92">
+<Properties>
+<string name="Name">GravityLabServer</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GravityLabServer: starts the server side in a fixed order. Clock first, then props, then the simulation.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+
+local GravityService = require(script.GravityService)
+local PropService = require(script.PropService)
+local Simulation = require(GravityLab.Simulation)
+
+GravityService.start()
+PropService.start()
+Simulation.start()
+]]></ProtectedString>
+</Properties>
+<Item class="ModuleScript" referent="RBX93">
+<Properties>
+<string name="Name">GravityService</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GravityService: owner of the global clock. The only writer of the replicated snapshot.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GravityClock = require(GravityLab.GravityClock)
+local GravityConfig = require(GravityLab.GravityConfig)
+local GravityState = require(GravityLab.GravityState)
+
+local GravityService = {}
+
+local EPOCH_TOLERANCE = 0.1 -- seconds; simulation time falls behind wall-clock time when the server stalls
+
+local snapshot: GravityClock.Snapshot? = nil
+local publishedEpoch = 0
+
+local function publish(nextSnapshot: GravityClock.Snapshot, reason: string)
+	snapshot = nextSnapshot
+	GravityState.publish(nextSnapshot)
+	if RunService:IsStudio() then
+		print(
+			string.format(
+				"[GravityLab] %s: phase %d %s, cycle %d, t=%.3f, ends=%.3f",
+				reason,
+				nextSnapshot.phaseId,
+				GravityClock.phaseOf(nextSnapshot.phaseId),
+				GravityClock.cycleOf(nextSnapshot.phaseId),
+				time(),
+				nextSnapshot.endsAt
+			)
+		)
+	end
+end
+
+-- Publishes at most once per phase id, even if the server stalls across several boundaries.
+local function advance()
+	local current = snapshot
+	if current == nil then
+		return
+	end
+	local resolved = GravityClock.resolve(current, time())
+	if resolved.phaseId == current.phaseId then
+		return
+	end
+	publish({
+		phaseId = resolved.phaseId,
+		startedAt = resolved.startedAt,
+		endsAt = resolved.endsAt,
+		downSeconds = current.downSeconds,
+		upSeconds = current.upSeconds,
+	}, "flip")
+end
+
+-- Lets clients measure how far their clock is from this one. Written only when it really changed.
+local function trackEpoch()
+	local epoch = workspace:GetServerTimeNow() - time()
+	if math.abs(epoch - publishedEpoch) > EPOCH_TOLERANCE then
+		publishedEpoch = epoch
+		GravityState.publishEpoch(epoch)
+	end
+end
+
+-- Studio-only: shorter phases for testing. The controls live in ServerStorage, which clients never receive,
+-- and are ignored outside Studio.
+local function connectDevControls()
+	local controls = ServerStorage:FindFirstChild("GravityLabDev")
+	if controls == nil or not RunService:IsStudio() then
+		return
+	end
+	local function apply()
+		local current = snapshot
+		if current == nil then
+			return
+		end
+		local down, up = GravityConfig.Cycle.DownSeconds, GravityConfig.Cycle.UpSeconds
+		if controls:GetAttribute("Enabled") == true then
+			local devDown, devUp = controls:GetAttribute("DownSeconds"), controls:GetAttribute("UpSeconds")
+			down = if type(devDown) == "number" and devDown >= 1 then devDown else down
+			up = if type(devUp) == "number" and devUp >= 1 then devUp else up
+		end
+		if down ~= current.downSeconds or up ~= current.upSeconds then
+			publish(GravityClock.reschedule(current, time(), down, up), "dev reschedule")
+		end
+	end
+	controls.AttributeChanged:Connect(apply)
+	apply()
+end
+
+function GravityService.start()
+	assert(snapshot == nil, "GravityService already started")
+	publish(GravityClock.create(time(), GravityConfig.Cycle.DownSeconds, GravityConfig.Cycle.UpSeconds), "start")
+	connectDevControls()
+	RunService.PostSimulation:Connect(function()
+		advance()
+		trackEpoch()
+	end)
+end
+
+return GravityService
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX94">
+<Properties>
+<string name="Name">PropService</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- PropService: one-time setup of the loose test props. Records where each one returns to after leaving the
+-- world, and ties the ones that have a TetherLength.
+
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GravityConfig = require(GravityLab.GravityConfig)
+
+local PropService = {}
+
+local function tether(body: BasePart, length: number)
+	local floor = workspace:Raycast(body.Position, Vector3.new(0, -20, 0), RaycastParams.new())
+	if floor == nil or not floor.Instance.Anchored then
+		warn(`[GravityLab] {body.Name} has a TetherLength but no fixed floor under it`)
+		return
+	end
+	local base = Instance.new("Attachment")
+	base.Name = "TetherBase"
+	base.Parent = floor.Instance
+	base.WorldPosition = floor.Position
+
+	local top = Instance.new("Attachment")
+	top.Name = "TetherTop"
+	top.Position = Vector3.new(0, -body.Size.Y / 2, 0)
+	top.Parent = body
+
+	local rope = Instance.new("RopeConstraint")
+	rope.Name = "Tether"
+	rope.Attachment0 = base
+	rope.Attachment1 = top
+	rope.Length = length
+	rope.Visible = true
+	rope.Thickness = 0.2
+	rope.Parent = body
+end
+
+local function setUp(instance: Instance)
+	if not instance:IsA("BasePart") or instance.Anchored or instance:GetAttribute("GT_Home") ~= nil then
+		return
+	end
+	instance:SetAttribute("GT_Home", instance.CFrame)
+	local length = instance:GetAttribute("TetherLength")
+	if type(length) == "number" and length > 0 then
+		tether(instance, length)
+	end
+end
+
+function PropService.start()
+	CollectionService:GetInstanceAddedSignal(GravityConfig.Tags.Body):Connect(setUp)
+	for _, body in CollectionService:GetTagged(GravityConfig.Tags.Body) do
+		setUp(body)
+	end
+end
+
+return PropService
+]]></ProtectedString>
+</Properties>
+</Item>
+</Item>
+<Item class="Script" referent="RBX95">
+<Properties>
+<string name="Name">GravityLabTestServer</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GT-001 integration suite, server half. It does nothing unless Studio started the session with
+--   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "GT001" })
+-- Two clients play different roles at the same time over five short cycles; a third joins in the middle of UP.
+-- Returns { checks = { { id, name, pass, detail } }, ... } through EndTest.
+
+local RunService = game:GetService("RunService")
+if not RunService:IsStudio() then
+	return
+end
+
+local StudioTestService = game:GetService("StudioTestService")
+local okArgs, args = pcall(function()
+	return StudioTestService:GetTestArgs()
+end)
+if not okArgs or type(args) ~= "table" or args.suite ~= "GT001" then
+	return
+end
+
+local HttpService = game:GetService("HttpService")
+local LogService = game:GetService("LogService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GravityConfig = require(GravityLab.GravityConfig)
+local GravityState = require(GravityLab.GravityState)
+local ZoneRules = require(GravityLab.ZoneRules)
+local snapshot = GravityLab.ClockSnapshot
+local dev = ServerStorage.GravityLabDev
+local arena = workspace.GravityLab
+
+local DOWN_SECONDS, UP_SECONDS, PHASES = 6, 6, 10
+local VALID_STATES = { GROUNDED = true, FREE = true, ANCHORED = true, RECOVERING = true }
+
+Players.RespawnTime = 1.5
+
+type Check = { id: string, name: string, pass: boolean, detail: string }
+local checks: { Check } = {}
+local problems: { string } = {}
+local timeline: { string } = {} -- every state change, as the server and as each client saw it
+
+local function check(id: string, name: string, pass: boolean, detail: string?)
+	table.insert(checks, { id = id, name = name, pass = pass, detail = detail or "" })
+end
+
+LogService.MessageOut:Connect(function(message, kind)
+	if kind == Enum.MessageType.MessageError or kind == Enum.MessageType.MessageWarning then
+		table.insert(problems, `server: {message}`)
+	end
+end)
+
+-- Test-only channel. It exists only inside this session.
+local folder = Instance.new("Folder")
+folder.Name = "GT001Test"
+local report = Instance.new("RemoteEvent")
+report.Name = "Report"
+report.Parent = folder
+local ask = Instance.new("RemoteFunction")
+ask.Name = "Ask"
+ask.Parent = folder
+folder.Parent = ReplicatedStorage
+
+local clientFlips: { [string]: { any } } = {}
+local ready: { [Player]: boolean } = {}
+
+report.OnServerEvent:Connect(function(player, kind, a, b, c, d)
+	if kind == "check" then
+		check(a, `{player:GetAttribute("TestRole")}: {b}`, c == true, tostring(d))
+	elseif kind == "ready" then
+		ready[player] = true
+	elseif kind == "flips" then
+		clientFlips[player:GetAttribute("TestRole") :: string] = a
+	elseif kind == "state" then
+		table.insert(timeline, `client {player:GetAttribute("TestRole")} {a}`)
+	elseif kind == "problem" then
+		table.insert(problems, `{player:GetAttribute("TestRole")}: {a}`)
+	end
+end)
+
+local function rootOf(player: Player): BasePart?
+	return if player.Character then player.Character:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+end
+
+ask.OnServerInvoke = function(player: Player, request: string, value: any): any
+	local root = rootOf(player)
+	if request == "kill" then
+		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			humanoid.Health = 0
+		end
+	elseif request == "place" and root then
+		root.CFrame = CFrame.new(value)
+		root.AssemblyLinearVelocity = Vector3.zero
+	elseif request == "truth" and root then
+		return {
+			state = root:GetAttribute("GT_State"),
+			recoverCount = root:GetAttribute("GT_RecoverCount"),
+			position = root.Position,
+			phaseId = snapshot:GetAttribute("PhaseId"),
+			endsAt = snapshot:GetAttribute("PhaseEndsAt"),
+			now = time(),
+		}
+	end
+	return nil
+end
+
+-- Observers ------------------------------------------------------------------------------------------------
+
+local phaseLog: { { id: number, at: number, startedAt: number } } = {}
+snapshot:GetAttributeChangedSignal("PhaseId"):Connect(function()
+	table.insert(phaseLog, {
+		id = snapshot:GetAttribute("PhaseId") :: number,
+		at = time(),
+		startedAt = snapshot:GetAttribute("PhaseStartedAt") :: number,
+	})
+end)
+
+local fixed: { [BasePart]: CFrame } = {}
+for _, part in arena:GetDescendants() do
+	if part:IsA("BasePart") and part.Anchored then
+		fixed[part] = part.CFrame
+	end
+end
+
+local extremes = { rise = 0, fall = 0, fallAt = "", outsideSeconds = 0, badStates = 0, samples = 0 }
+local outsideSince: { [Player]: number } = {}
+local crates = { looseMax = -math.huge, looseMin = math.huge, tiedMax = -math.huge }
+local looseCrate, tiedCrate = arena.Props.CrateLoose, arena.Props.CrateTied
+local observing = false
+local lastState: { [Player]: string } = {}
+
+-- Air steering, measured where it is decided, while the RIDER flies free between the ground and the upper
+-- platform: the largest horizontal speed change in one step, and the acceleration kept up over 0.3 s.
+local STEER_WINDOW = 18
+local STEER_STEP_LIMIT = 4 -- studs/s; an avatar without the limit goes from 0 to 20 within a few steps
+local steering = { max = 0, step = 0, samples = {} :: { { velocity: Vector3, at: number } } }
+
+local function sampleSteering(root: BasePart, state: string)
+	local y = root.Position.Y
+	if state ~= "FREE" or y < 8 or y > 55 then
+		table.clear(steering.samples)
+		return
+	end
+	table.insert(steering.samples, { velocity = root.AssemblyLinearVelocity * Vector3.new(1, 0, 1), at = time() })
+	if #steering.samples > 1 then
+		local before = steering.samples[#steering.samples - 1]
+		steering.step = math.max(steering.step, (steering.samples[#steering.samples].velocity - before.velocity).Magnitude)
+	end
+	if #steering.samples > STEER_WINDOW + 1 then
+		table.remove(steering.samples, 1)
+	end
+	if #steering.samples == STEER_WINDOW + 1 then
+		local first, last = steering.samples[1], steering.samples[STEER_WINDOW + 1]
+		steering.max = math.max(steering.max, (last.velocity - first.velocity).Magnitude / (last.at - first.at))
+	end
+end
+
+RunService.PostSimulation:Connect(function()
+	if not observing then
+		return
+	end
+	crates.looseMax = math.max(crates.looseMax, looseCrate.Position.Y)
+	crates.looseMin = math.min(crates.looseMin, looseCrate.Position.Y)
+	crates.tiedMax = math.max(crates.tiedMax, tiedCrate.Position.Y)
+	for _, player in Players:GetPlayers() do
+		local root = rootOf(player)
+		local state = root and root:GetAttribute("GT_State")
+		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+		if root == nil or state == nil or humanoid == nil or humanoid.Health <= 0 then
+			continue -- a dead avatar is a ragdoll without gravity forces until it is replaced
+		end
+		local label = `{state} {root:GetAttribute("GT_AnchorId")}`
+		if lastState[player] ~= label then
+			lastState[player] = label
+			local at = root.Position
+			table.insert(timeline, string.format("server %s %.3f %s at (%.1f, %.1f, %.1f) held=%s",
+				tostring(player:GetAttribute("TestRole")), time(), label, at.X, at.Y, at.Z, tostring(root:GetAttribute("GT_AnchorHeld"))))
+		end
+		if player:GetAttribute("TestRole") == "RIDER" then
+			sampleSteering(root, state :: string)
+		end
+		extremes.samples += 1
+		extremes.rise = math.max(extremes.rise, root.AssemblyLinearVelocity.Y)
+		if root.AssemblyLinearVelocity.Y < extremes.fall then
+			extremes.fall = root.AssemblyLinearVelocity.Y
+			extremes.fallAt = string.format("%s %s at y=%.1f, t=%.2f", tostring(player:GetAttribute("TestRole")), tostring(state), root.Position.Y, time())
+		end
+		if not VALID_STATES[state :: string] or (state == "ANCHORED") ~= (root:GetAttribute("GT_AnchorId") ~= "") then
+			extremes.badStates += 1
+		end
+		if ZoneRules.outOfBounds(root.Position, GravityConfig.Bounds) then
+			outsideSince[player] = outsideSince[player] or time()
+			extremes.outsideSeconds = math.max(extremes.outsideSeconds, time() - outsideSince[player])
+		else
+			outsideSince[player] = nil
+		end
+	end
+end)
+
+-- Everything that could pile up: forces, constraints and the total number of world instances.
+local function census(): { forces: number, instances: number }
+	local forces, instances = 0, 0
+	for _, item in workspace:GetDescendants() do
+		if item:IsA("BodyMover") or item:IsA("VectorForce") or item:IsA("LinearVelocity") or item:IsA("AlignPosition") then
+			forces += 1
+		end
+		if item:IsDescendantOf(arena) then
+			instances += 1
+		end
+	end
+	return { forces = forces, instances = instances }
+end
+
+local function waitForPlayers(count: number, timeout: number): boolean
+	local deadline = os.clock() + timeout
+	while #Players:GetPlayers() < count do
+		if os.clock() > deadline then
+			return false
+		end
+		task.wait(0.1)
+	end
+	return true
+end
+
+local function waitUntil(moment: number)
+	while time() < moment do
+		task.wait()
+	end
+end
+
+-- Run ------------------------------------------------------------------------------------------------------
+
+local ROLES = { "RIDER", "HOLDER", "LATE" }
+local joined = 0
+local function assignRole(player: Player)
+	joined += 1
+	player:SetAttribute("TestRole", ROLES[joined])
+end
+Players.PlayerAdded:Connect(assignRole)
+for _, player in Players:GetPlayers() do
+	assignRole(player)
+end
+
+local function run()
+	check("SETUP", "two clients connected", waitForPlayers(2, 60), "")
+	for _, player in Players:GetPlayers() do
+		local deadline = os.clock() + 20
+		while not ready[player] and os.clock() < deadline do
+			task.wait(0.1)
+		end
+	end
+	task.wait(2)
+
+	-- Five cycles
+	dev:SetAttribute("DownSeconds", DOWN_SECONDS)
+	dev:SetAttribute("UpSeconds", UP_SECONDS)
+	dev:SetAttribute("Enabled", true)
+	task.wait()
+	table.clear(phaseLog) -- the signal is deferred, so the first publish of phase 1 may be in the log
+	observing = true
+	local firstEnd = snapshot:GetAttribute("PhaseEndsAt") :: number
+	local start = firstEnd - DOWN_SECONDS
+	folder:SetAttribute("StartedAt", start)
+
+	local censuses = {}
+	for cycle = 1, PHASES / 2 do
+		waitUntil(start + (cycle - 1) * (DOWN_SECONDS + UP_SECONDS) + DOWN_SECONDS - 0.3)
+		table.insert(censuses, census())
+	end
+	-- Phase 10 (UP) becomes the long one the third client joins. Phase 11 never starts in this session.
+	waitUntil(start + (PHASES - 1) * 6 + 5)
+	folder:SetAttribute("CyclesDone", true)
+
+	-- G01
+	local inOrder, onTime, worst = true, true, 0
+	for index, entry in phaseLog do
+		inOrder = inOrder and entry.id == index + 1
+		local late = entry.at - entry.startedAt
+		worst = math.max(worst, late)
+		onTime = onTime and late >= 0 and late < 0.1 and math.abs(entry.startedAt - (firstEnd + (index - 1) * 6)) < 1e-3
+	end
+	check("G01", "one published flip per phase id, in order", inOrder and #phaseLog == PHASES - 1, `{#phaseLog} flips`)
+	check("G01", "flips land on schedule with no drift", onTime, string.format("latest publish %.3f s after the boundary", worst))
+
+	-- G04, G06, G08 as the server saw them
+	local motion = GravityConfig.Motion
+	check("G04", "rise and fall speeds stay within the caps", extremes.rise <= 52 and extremes.fall >= -motion.FallSpeedCap - 5,
+		string.format("max up %.1f (a normal jump starts at 50), max down %.1f (%s), %d samples", extremes.rise, extremes.fall, extremes.fallAt, extremes.samples))
+	check("G04", "air steering is gradual", steering.max > motion.AirAcceleration * 0.5 and steering.max <= motion.AirAcceleration * 1.2 and steering.step <= STEER_STEP_LIMIT,
+		string.format("%.1f studs/s2 over 0.3 s (configured %.0f), largest single step %.2f studs/s", steering.max, motion.AirAcceleration, steering.step))
+	check("G06", "no impossible state on the server", extremes.badStates == 0, `{extremes.badStates} bad samples`)
+	check("G08", "nobody stays outside the limits", extremes.outsideSeconds < 0.2, string.format("longest %.3f s", extremes.outsideSeconds))
+
+	-- G09
+	local moved = 0
+	for part, cframe in fixed do
+		if part.CFrame ~= cframe then
+			moved += 1
+		end
+	end
+	check("G09", "architecture never moves", moved == 0, `{moved} of the anchored parts moved`)
+	check("G09", "loose crate travels, tied crate stops at its rope", crates.looseMax > 80 and crates.looseMin < 3 and crates.tiedMax < 14,
+		string.format("loose %.1f..%.1f, tied max %.1f", crates.looseMin, crates.looseMax, crates.tiedMax))
+
+	-- G14
+	local steady = true
+	local counts = {}
+	for _, entry in censuses do
+		steady = steady and entry.forces == censuses[1].forces and entry.instances == censuses[1].instances
+		table.insert(counts, `{entry.forces}/{entry.instances}`)
+	end
+	check("G14", "no forces or instances pile up over five cycles", steady, `forces/instances per cycle: {table.concat(counts, " ")}`)
+
+	-- G02 and G13: stretch the UP phase now running, so the join is certain to land inside it.
+	local before = #Players:GetPlayers()
+	dev:SetAttribute("UpSeconds", 45)
+	StudioTestService:AddPlayers(1)
+	local arrived = waitForPlayers(before + 1, 35)
+	check("G02", "third client joined during UP", arrived and GravityState.resolve(time()).phase == "UP", "")
+	local lateDone = false
+	if arrived then
+		local late: Player? = nil
+		for _, player in Players:GetPlayers() do
+			if player:GetAttribute("TestRole") == "LATE" then
+				late = player
+			end
+		end
+		local anchoredBeforeLeaving = false
+		local deadline = os.clock() + 20
+		while os.clock() < deadline and late and late.Parent do
+			local root = rootOf(late)
+			if root and root:GetAttribute("GT_State") == "ANCHORED" then
+				anchoredBeforeLeaving = true
+			end
+			task.wait()
+		end
+		lateDone = late ~= nil and late.Parent == nil
+		check("G13", "client left while holding an anchor", lateDone and anchoredBeforeLeaving, `left={lateDone} anchored={anchoredBeforeLeaving}`)
+	end
+	task.wait(0.5)
+	local others = 0
+	for _, player in Players:GetPlayers() do
+		local root = rootOf(player)
+		if root and VALID_STATES[root:GetAttribute("GT_State") :: string] then
+			others += 1
+		end
+	end
+	check("G13", "the other clients keep playing", others == before, `{others} of {before}`)
+
+	-- G12
+	for _, role in { "RIDER", "HOLDER" } do
+		local flips = clientFlips[role]
+		local same, latest = flips ~= nil and #flips == #phaseLog, 0
+		if flips then
+			for index, flip in flips do
+				local mine = phaseLog[index]
+				same = same and mine ~= nil and mine.id == flip.id and math.abs(mine.startedAt - flip.startedAt) < 1e-3
+				latest = math.max(latest, flip.at - flip.startedAt)
+			end
+		end
+		check("G12", `{role} saw the same flips as the server`, same,
+			string.format("%d flips, shown at most %.3f s after the boundary", if flips then #flips else 0, latest))
+	end
+end
+
+task.spawn(function()
+	local ok, message = xpcall(run, debug.traceback)
+	if not ok then
+		check("SETUP", "suite ran to the end", false, message)
+	end
+	local failed = 0
+	for _, entry in checks do
+		failed += if entry.pass then 0 else 1
+	end
+	local result = { total = #checks, failed = failed, checks = checks, problems = problems, timeline = timeline }
+	print("[GT001] " .. HttpService:JSONEncode(result))
+	StudioTestService:EndTest(result)
+end)
+]]></ProtectedString>
+</Properties>
+</Item>
+</Item>
+<Item class="ServerStorage" referent="RBX96">
+<Properties>
+<string name="Name">ServerStorage</string>
+</Properties>
+<Item class="Configuration" referent="RBX97">
+<Properties>
+<string name="Name">GravityLabDev</string>
+<BinaryString name="AttributesSerialize">AwAAAAcAAABFbmFibGVkAwALAAAARG93blNlY29uZHMGAAAAAAAAKEAJAAAAVXBTZWNvbmRzBgAAAAAAAChA</BinaryString>
+</Properties>
+</Item>
+<Item class="Folder" referent="RBX98">
+<Properties>
+<string name="Name">UnitTest</string>
+</Properties>
+<Item class="Folder" referent="RBX99">
+<Properties>
+<string name="Name">Cases</string>
+</Properties>
+<Item class="ModuleScript" referent="RBX100">
+<Properties>
+<string name="Name">AnchorRules_Test</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- Contract: range, line of sight and explicit rejection (GT-001 step 4, TESTING.md G05).
+return function(t: any)
+	local AnchorRules = require(game.ReplicatedStorage.GravityLab.AnchorRules)
+	local test, expect = t.test, t.expect
+
+	local near = { id = "NEAR", position = Vector3.new(5, 0, 0) }
+	local far = { id = "FAR", position = Vector3.new(9, 0, 0) }
+	local function clear()
+		return true
+	end
+
+	test("picks the nearest anchor in range, in any list order", function()
+		expect.equal((AnchorRules.select(Vector3.zero, { far, near }, 12, clear) :: any).id, "NEAR")
+		expect.equal((AnchorRules.select(Vector3.zero, { near, far }, 12, clear) :: any).id, "NEAR")
+	end)
+
+	test("range is inclusive, and just beyond it is refused", function()
+		expect.equal((AnchorRules.select(Vector3.zero, { near }, 5, clear) :: any).id, "NEAR")
+		local anchor, reason = AnchorRules.select(Vector3.zero, { near }, 4.99, clear)
+		expect.equal(anchor, nil)
+		expect.equal(reason, "NO_TARGET")
+	end)
+
+	test("a blocked anchor is refused with its own reason", function()
+		local anchor, reason = AnchorRules.select(Vector3.zero, { near }, 12, function()
+			return false
+		end)
+		expect.equal(anchor, nil)
+		expect.equal(reason, "BLOCKED")
+	end)
+
+	test("a visible anchor wins over a nearer blocked one", function()
+		local anchor = AnchorRules.select(Vector3.zero, { near, far }, 12, function(_, candidate)
+			return candidate.id == "FAR"
+		end)
+		expect.equal((anchor :: any).id, "FAR")
+	end)
+
+	test("no anchors, or a broken position, is a refusal and not an error", function()
+		expect.equal(select(2, AnchorRules.select(Vector3.zero, {}, 12, clear)), "NO_TARGET")
+		local nan = Vector3.new(0 / 0, 0, 0)
+		expect.equal(select(2, AnchorRules.select(nan, { near }, 12, clear)), "NO_TARGET")
+	end)
+
+	test("the hold point is on the line to the anchor and never pushes away", function()
+		local hold = AnchorRules.holdPoint(Vector3.new(10, 0, 0), Vector3.zero, 3.5)
+		expect.near((hold - Vector3.new(3.5, 0, 0)).Magnitude, 0, 1e-4)
+		local close = Vector3.new(1, 0, 0)
+		expect.equal(AnchorRules.holdPoint(close, Vector3.zero, 3.5), close)
+		expect.equal(AnchorRules.holdPoint(Vector3.zero, Vector3.zero, 3.5), Vector3.zero)
+	end)
+end
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX101">
+<Properties>
+<string name="Name">GravityClock_Test</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- Contract: systems/GRAVITY.md "Estado autoritativo" and TESTING.md G01, G02, G10, G15.
+return function(t: any)
+	local GravityClock = require(game.ReplicatedStorage.GravityLab.GravityClock)
+	local test, expect = t.test, t.expect
+
+	test("a new server starts in phase 1, cycle 1, DOWN", function()
+		local clock = GravityClock.resolve(GravityClock.create(5, 60, 60), 5)
+		expect.equal(clock.phaseId, 1)
+		expect.equal(clock.cycleId, 1)
+		expect.equal(clock.phase, "DOWN")
+		expect.near(clock.remaining, 60)
+	end)
+
+	test("the boundary instant belongs to the phase that starts there", function()
+		local snapshot = GravityClock.create(0, 60, 60)
+		expect.equal(GravityClock.resolve(snapshot, 59.999).phase, "DOWN")
+		expect.equal(GravityClock.resolve(snapshot, 60).phase, "UP")
+		expect.equal(GravityClock.resolve(snapshot, 60).phaseId, 2)
+		expect.near(GravityClock.resolve(snapshot, 60).remaining, 60)
+	end)
+
+	test("every phase id appears once, in order, over five cycles", function()
+		local snapshot = GravityClock.create(0, 60, 60)
+		local previous, changes = 1, 0
+		for tick = 0, 600 * 60 - 1 do
+			local id = GravityClock.resolve(snapshot, tick / 60).phaseId
+			if id ~= previous then
+				expect.equal(id, previous + 1)
+				previous = id
+				changes += 1
+			end
+		end
+		expect.equal(changes, 9)
+	end)
+
+	test("phases of different lengths keep their own length", function()
+		local clock = GravityClock.resolve(GravityClock.create(0, 40, 20), 45)
+		expect.equal(clock.phase, "UP")
+		expect.near(clock.startedAt, 40)
+		expect.near(clock.endsAt, 60)
+	end)
+
+	test("a long stall lands on the right phase with no drift", function()
+		local clock = GravityClock.resolve(GravityClock.create(0, 60, 60), 120 * 1000 + 61)
+		expect.equal(clock.phaseId, 2002)
+		expect.equal(clock.phase, "UP")
+		expect.near(clock.remaining, 59)
+	end)
+
+	test("a snapshot from the next phase still gives the earlier moment its own phase", function()
+		local later = { phaseId = 4, startedAt = 180, endsAt = 240, downSeconds = 60, upSeconds = 60 }
+		local clock = GravityClock.resolve(later, 179.9)
+		expect.equal(clock.phaseId, 3)
+		expect.equal(clock.phase, "DOWN")
+		expect.near(clock.remaining, 0.1, 1e-6)
+	end)
+
+	test("rescheduling restarts the current phase and keeps its id", function()
+		local snapshot = GravityClock.reschedule(GravityClock.create(0, 60, 60), 70, 10, 15)
+		expect.equal(snapshot.phaseId, 2)
+		expect.near(snapshot.startedAt, 70)
+		expect.near(snapshot.endsAt, 85)
+	end)
+
+	test("durations must be positive", function()
+		expect.throws(function()
+			GravityClock.create(0, 0, 60)
+		end)
+	end)
+
+	test("the countdown rounds up and is never negative", function()
+		expect.equal(GravityClock.formatCountdown(60), "01:00")
+		expect.equal(GravityClock.formatCountdown(59.2), "01:00")
+		expect.equal(GravityClock.formatCountdown(0.01), "00:01")
+		expect.equal(GravityClock.formatCountdown(0), "00:00")
+		expect.equal(GravityClock.formatCountdown(-3), "00:00")
+	end)
+
+	test("warnings start at 10 and 5 seconds", function()
+		expect.equal(GravityClock.warningFor(10.01, 10, 5), "NONE")
+		expect.equal(GravityClock.warningFor(10, 10, 5), "WARNING")
+		expect.equal(GravityClock.warningFor(5, 10, 5), "URGENT")
+	end)
+end
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX102">
+<Properties>
+<string name="Name">GravityMotion_Test</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- Contract: speed caps, smooth transition and no accumulation (GT-001 step 3, TESTING.md G04).
+return function(t: any)
+	local GravityLab = game.ReplicatedStorage.GravityLab
+	local GravityMotion = require(GravityLab.GravityMotion)
+	local config = require(GravityLab.GravityConfig)
+	local test, expect = t.test, t.expect
+	local G, DT, motion = 196.2, 1 / 60, config.Motion
+
+	local function settle(start: number, pull: any, seconds: number): number
+		local speed = start
+		for _ = 1, seconds * 60 do
+			speed = GravityMotion.nextVerticalSpeed(speed, pull, 1, DT, G, motion)
+		end
+		return speed
+	end
+
+	test("UP settles exactly at the rise cap, from rest or from a fall", function()
+		expect.near(settle(0, "UP", 10), motion.RiseSpeedCap)
+		expect.near(settle(-motion.FallSpeedCap, "UP", 10), motion.RiseSpeedCap)
+	end)
+
+	test("DOWN settles exactly at the fall cap, from rest or from a rise", function()
+		expect.near(settle(0, "DOWN", 10), -motion.FallSpeedCap)
+		expect.near(settle(motion.RiseSpeedCap, "DOWN", 10), -motion.FallSpeedCap)
+	end)
+
+	test("a speed far above a cap is braked back, never kept", function()
+		expect.near(settle(500, "UP", 10), motion.RiseSpeedCap)
+		expect.near(settle(-500, "DOWN", 10), -motion.FallSpeedCap)
+	end)
+
+	test("the pull is zero at the flip and full after the ramp", function()
+		expect.near(GravityMotion.ramp(0, 0.75), 0)
+		expect.near(GravityMotion.ramp(0.375, 0.75), 0.5)
+		expect.near(GravityMotion.ramp(9, 0.75), 1)
+		expect.near(GravityMotion.ramp(0, 0), 1)
+		expect.near(GravityMotion.nextVerticalSpeed(3, "DOWN", 0, DT, G, motion), 3)
+		expect.near(GravityMotion.nextVerticalSpeed(3, "UP", 0, DT, G, motion), 3)
+	end)
+
+	test("one step never changes speed by more than the strongest configured acceleration", function()
+		local limit = math.max(G, motion.BrakeAcceleration, motion.RiseAcceleration) * DT + 1e-6
+		for speed = -200, 200 do
+			for _, pull in { "UP", "DOWN" } do
+				local after = GravityMotion.nextVerticalSpeed(speed, pull, 1, DT, G, motion)
+				expect.truthy(math.abs(after - speed) <= limit)
+			end
+		end
+	end)
+
+	test("air steering never changes speed faster than its limit, and reaches the target", function()
+		local velocity, wanted = Vector3.zero, Vector3.new(20, 0, 0)
+		local after = GravityMotion.approach(velocity, wanted, 1)
+		expect.near(after.Magnitude, 1, 1e-4)
+		for _ = 1, 25 do
+			velocity = GravityMotion.approach(velocity, wanted, 1)
+		end
+		expect.equal(velocity, wanted)
+	end)
+
+	test("no impulse is needed for a normal engine fall", function()
+		local target = GravityMotion.nextVerticalSpeed(-10, "DOWN", 1, DT, G, motion)
+		expect.near(GravityMotion.verticalImpulse(12, -10, target, DT, G), 0, 1e-6)
+	end)
+
+	test("the impulse scales with mass, so light and heavy bodies move alike", function()
+		local light = GravityMotion.verticalImpulse(1, 0, 5, DT, G)
+		expect.near(GravityMotion.verticalImpulse(40, 0, 5, DT, G), light * 40, 1e-6)
+	end)
+
+	test("the pull towards an anchor is capped, so grabbing is never a teleport", function()
+		local anchor = config.Anchor
+		local velocity = GravityMotion.holdVelocity(Vector3.zero, Vector3.new(1000, 0, 0), DT, 0, anchor)
+		expect.near(velocity.Magnitude, anchor.PullSpeedCap, 1e-3)
+		expect.truthy(anchor.PullGain * DT < 1) -- otherwise the hold would overshoot
+	end)
+end
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX103">
+<Properties>
+<string name="Name">World_Test</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- Contract: limits, stable zones and the arena itself (GT-001 step 1, TESTING.md G08 and G09).
+return function(t: any)
+	local CollectionService = game:GetService("CollectionService")
+	local GravityLab = game.ReplicatedStorage.GravityLab
+	local ZoneRules = require(GravityLab.ZoneRules)
+	local Strings = require(GravityLab.Strings)
+	local config = require(GravityLab.GravityConfig)
+	local test, expect = t.test, t.expect
+
+	test("limits report each side, and a broken position counts as outside", function()
+		local bounds = { MinY = -10, MaxY = 10, HalfX = 5, HalfZ = 5 }
+		expect.equal(ZoneRules.outOfBounds(Vector3.zero, bounds), nil)
+		expect.equal(ZoneRules.outOfBounds(Vector3.new(0, -11, 0), bounds), "TOO_LOW")
+		expect.equal(ZoneRules.outOfBounds(Vector3.new(0, 11, 0), bounds), "TOO_HIGH")
+		expect.equal(ZoneRules.outOfBounds(Vector3.new(-6, 0, 0), bounds), "TOO_FAR")
+		expect.truthy(ZoneRules.outOfBounds(Vector3.new(0 / 0, 0 / 0, 0 / 0), bounds))
+	end)
+
+	test("a rotated zone contains by its own axes", function()
+		local zone = { cframe = CFrame.Angles(0, math.rad(90), 0), size = Vector3.new(20, 4, 2) }
+		expect.truthy(ZoneRules.contains(zone, Vector3.new(0, 0, 9)))
+		expect.truthy(not ZoneRules.contains(zone, Vector3.new(9, 0, 0)))
+	end)
+
+	test("the arena has at least three usable anchors, all inside the limits, with unique ids", function()
+		local seen = {}
+		for _, anchor in CollectionService:GetTagged(config.Tags.Anchor) do
+			local id = anchor:GetAttribute("Id")
+			expect.equal(seen[id], nil)
+			seen[id] = true
+			expect.equal(ZoneRules.outOfBounds(anchor.Position, config.Bounds), nil)
+		end
+		for _, id in { "ANCHOR_START", "ANCHOR_HIGH", "ANCHOR_LOW" } do
+			expect.truthy(seen[id])
+		end
+	end)
+
+	test("every checkpoint recovers into a stable zone, and exactly one is the default", function()
+		local zones = {}
+		for _, zone in CollectionService:GetTagged(config.Tags.StableZone) do
+			table.insert(zones, { cframe = zone.CFrame, size = zone.Size })
+		end
+		local defaults = 0
+		for _, pad in CollectionService:GetTagged(config.Tags.Checkpoint) do
+			expect.truthy(ZoneRules.containsAny(zones, pad.Position + Vector3.new(0, pad.Size.Y / 2 + 3.5, 0)))
+			defaults += if pad:GetAttribute("Default") == true then 1 else 0
+		end
+		expect.equal(defaults, 1)
+	end)
+
+	test("the straight routes between docks and openings are clear, and their anchors are in reach", function()
+		local avatar = Vector3.new(4, 5, 4)
+		local routes = {
+			{ from = Vector3.new(0, 4, 0), to = Vector3.new(22, 4, 0) }, -- shelter to the shaft
+			{ from = Vector3.new(0, 4, 0), to = Vector3.new(-34, 4, 0) }, -- shelter to the launch pad
+			{ from = Vector3.new(-1, 64, 0), to = Vector3.new(-26, 64, 0) }, -- upper dock to its opening
+			{ from = Vector3.new(34, -66, 0), to = Vector3.new(-1, -66, 0) }, -- shaft landing to the lower dock
+		}
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Include
+		params.FilterDescendantsInstances = { workspace.GravityLab }
+		for _, route in routes do
+			local hit = workspace:Blockcast(CFrame.new(route.from), avatar, route.to - route.from, params)
+			expect.equal(hit and hit.Instance.Name, nil)
+		end
+		for id, centre in { ANCHOR_HIGH = Vector3.new(-34, 64.5, 0), ANCHOR_SHAFT = Vector3.new(34, 4.5, 0) } do
+			for _, anchor in CollectionService:GetTagged(config.Tags.Anchor) do
+				if anchor:GetAttribute("Id") == id then
+					expect.truthy((anchor.Position - centre).Magnitude < config.Anchor.Range)
+				end
+			end
+		end
+	end)
+
+	test("only the two test crates are free to move", function()
+		local loose = {}
+		for _, part in workspace.GravityLab:GetDescendants() do
+			if part:IsA("BasePart") and not part.Anchored then
+				table.insert(loose, part:GetAttribute("Id"))
+			end
+		end
+		table.sort(loose)
+		expect.equal(table.concat(loose, ","), "CRATE_LOOSE,CRATE_TIED")
+	end)
+
+	test("no joint ties a test crate to the arena, or arena parts to each other", function()
+		for _, item in workspace.GravityLab:GetDescendants() do
+			expect.truthy(not item:IsA("JointInstance"))
+			if item:IsA("BasePart") and not item.Anchored then
+				expect.equal(item.AssemblyRootPart, item)
+				expect.truthy(not item:IsGrounded())
+			end
+		end
+	end)
+
+	test("every sign has its text", function()
+		for _, sign in CollectionService:GetTagged(config.Tags.Label) do
+			expect.truthy(Strings.has(sign:GetAttribute("LabelKey")))
+		end
+	end)
+end
+]]></ProtectedString>
+</Properties>
+</Item>
+</Item>
+<Item class="ModuleScript" referent="RBX104">
+<Properties>
+<string name="Name">RunUnitTest</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- RunUnitTest: runs every case module in Cases and returns the totals. Run it on the server during Play:
+--   require(game.ServerStorage.UnitTest.RunUnitTest)()        all cases
+--   require(game.ServerStorage.UnitTest.RunUnitTest)("Clock") only modules whose name contains "Clock"
+
+local Cases = script.Parent.Cases
+
+local expect = {}
+
+function expect.equal(actual: any, expected: any)
+	if actual ~= expected then
+		error(`expected {expected}, got {actual}`, 2)
+	end
+end
+
+function expect.near(actual: number, expected: number, tolerance: number?)
+	if type(actual) ~= "number" or not (math.abs(actual - expected) <= (tolerance or 1e-6)) then
+		error(`expected about {expected}, got {actual}`, 2)
+	end
+end
+
+function expect.truthy(value: any)
+	if not value then
+		error(`expected a truthy value, got {value}`, 2)
+	end
+end
+
+function expect.throws(callback: () -> ())
+	if pcall(callback) then
+		error("expected an error", 2)
+	end
+end
+
+return function(filter: string?): { run: number, passed: number, failed: number, failures: { string } }
+	local totals = { run = 0, passed = 0, failed = 0, failures = {} :: { string } }
+	for _, module in Cases:GetChildren() do
+		if not module:IsA("ModuleScript") or (filter and not string.find(module.Name, filter, 1, true)) then
+			continue
+		end
+		local function test(name: string, callback: () -> ())
+			totals.run += 1
+			local ok, message = pcall(callback)
+			if ok then
+				totals.passed += 1
+				print(`[PASS] {module.Name} > {name}`)
+			else
+				totals.failed += 1
+				table.insert(totals.failures, `{module.Name} > {name}: {message}`)
+				warn(`[FAIL] {module.Name} > {name}: {message}`)
+			end
+		end
+		local ok, message = pcall(function()
+			(require(module) :: any)({ test = test, expect = expect })
+		end)
+		if not ok then
+			totals.run += 1
+			totals.failed += 1
+			table.insert(totals.failures, `{module.Name}: {message}`)
+			warn(`[FAIL] {module.Name}: {message}`)
+		end
+	end
+	print(`[SUMMARY] {totals.run} run, {totals.passed} passed, {totals.failed} failed`)
+	return totals
+end
+]]></ProtectedString>
+</Properties>
+</Item>
+</Item>
+</Item>
+<Item class="StarterPlayer" referent="RBX105">
+<Properties>
+<string name="Name">StarterPlayer</string>
+</Properties>
+<Item class="StarterPlayerScripts" referent="RBX106">
+<Properties>
+<string name="Name">StarterPlayerScripts</string>
+</Properties>
+<Item class="LocalScript" referent="RBX107">
+<Properties>
+<string name="Name">GravityLabClient</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GravityLabClient: starts prediction, then the displays. Displays only READ state; they never change it.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+
+local AnchorHighlight = require(script.AnchorHighlight)
+local HudController = require(script.HudController)
+local SyncGate = require(script.SyncGate)
+local WorldLabels = require(script.WorldLabels)
+local Simulation = require(GravityLab:WaitForChild("Simulation"))
+
+SyncGate.start()
+Simulation.start()
+WorldLabels.start()
+AnchorHighlight.start()
+HudController.start()
+]]></ProtectedString>
+</Properties>
+<Item class="ModuleScript" referent="RBX108">
+<Properties>
+<string name="Name">AnchorHighlight</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- AnchorHighlight: shows which anchor a press would grab. It asks the same rule the simulation uses, so the
+-- outline never promises an anchor that the server would refuse.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local PlayerTraversal = require(GravityLab.Simulation.PlayerTraversal)
+local WorldRegistry = require(GravityLab.WorldRegistry)
+local LocalAvatar = require(script.Parent.LocalAvatar)
+
+local INTERVAL = 0.1
+
+local AnchorHighlight = {}
+
+local currentId: string? = nil
+
+function AnchorHighlight.getTargetId(): string?
+	return currentId
+end
+
+function AnchorHighlight.start()
+	local highlight = Instance.new("Highlight")
+	highlight.Name = "AnchorHighlight"
+	highlight.FillTransparency = 0.6
+	highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+	highlight.Enabled = false
+	highlight.Parent = script
+
+	local elapsed = 0
+	RunService.PreRender:Connect(function(deltaTime)
+		elapsed += deltaTime
+		if elapsed < INTERVAL then
+			return
+		end
+		elapsed = 0
+
+		local root = LocalAvatar.getRoot()
+		local state = LocalAvatar.getState()
+		local part: BasePart? = nil
+		currentId = nil
+		if root and state then
+			if state.State == "ANCHORED" then
+				local anchor = WorldRegistry.getAnchor(state.AnchorId)
+				part = if anchor then anchor.part else nil
+				highlight.FillColor = Color3.fromRGB(120, 230, 140)
+			elseif state.State ~= "RECOVERING" then
+				local anchor = PlayerTraversal.findAnchor(root.Position)
+				if anchor then
+					part = anchor.part
+					currentId = anchor.id
+				end
+				highlight.FillColor = Color3.fromRGB(255, 200, 90)
+			end
+		end
+		highlight.Adornee = part
+		highlight.Enabled = part ~= nil
+	end)
+end
+
+return AnchorHighlight
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX109">
+<Properties>
+<string name="Name">DisplayClock</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- DisplayClock: the time to use for anything shown to the player. After a hitch the predicted clock can step back
+-- a few frames; right at a flip that would show the old phase again for an instant. This one never goes back.
+
+local MAX_HOLD_SECONDS = 2 -- a larger step back is a real change of clock, so follow it
+
+local DisplayClock = {}
+
+local shown = 0
+
+function DisplayClock.now(): number
+	local now = time()
+	if now > shown or shown - now > MAX_HOLD_SECONDS then
+		shown = now
+	end
+	return shown
+end
+
+return DisplayClock
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX110">
+<Properties>
+<string name="Name">HudController</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- HudController: phase and countdown at the top, contextual anchor button at the bottom. Reads the replicated
+-- clock and the avatar's state every frame, so it is right from the first frame after joining or respawning.
+
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GravityClock = require(GravityLab.GravityClock)
+local GravityConfig = require(GravityLab.GravityConfig)
+local GravityState = require(GravityLab.GravityState)
+local PlayerInput = require(GravityLab.Simulation.PlayerInput)
+local Strings = require(GravityLab.Strings)
+local AnchorHighlight = require(script.Parent.AnchorHighlight)
+local DisplayClock = require(script.Parent.DisplayClock)
+local LocalAvatar = require(script.Parent.LocalAvatar)
+local SyncGate = require(script.Parent.SyncGate)
+
+local COLORS = {
+	panel = Color3.fromRGB(38, 33, 30),
+	text = Color3.fromRGB(250, 240, 220),
+	muted = Color3.fromRGB(205, 190, 168),
+	down = Color3.fromRGB(226, 150, 70),
+	up = Color3.fromRGB(110, 190, 225),
+	urgent = Color3.fromRGB(240, 100, 80),
+	hold = Color3.fromRGB(190, 120, 55),
+	release = Color3.fromRGB(70, 135, 90),
+}
+
+local REJECT_SECONDS = 1.5
+
+local HudController = {}
+
+local function round(parent: Instance, radius: number)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, radius)
+	corner.Parent = parent
+end
+
+local function label(parent: Instance, name: string, size: number, bold: boolean): TextLabel
+	local text = Instance.new("TextLabel")
+	text.Name = name
+	text.BackgroundTransparency = 1
+	text.FontFace = Font.fromEnum(if bold then Enum.Font.GothamBold else Enum.Font.GothamMedium)
+	text.TextSize = size
+	text.TextColor3 = COLORS.text
+	text.Text = ""
+	text.Parent = parent
+	return text
+end
+
+local function button(parent: Instance, name: string): TextButton
+	local instance = Instance.new("TextButton")
+	instance.Name = name
+	instance.AutoButtonColor = true
+	instance.FontFace = Font.fromEnum(Enum.Font.GothamBold)
+	instance.TextColor3 = COLORS.text
+	instance.Text = ""
+	instance.BorderSizePixel = 0
+	instance.Parent = parent
+	round(instance, 12)
+	return instance
+end
+
+-- Presses on the button go through the same InputAction as the key, so the server treats them the same way.
+local function bindButton(actionName: string, target: GuiButton)
+	local player = Players.LocalPlayer
+	local context = player:WaitForChild(PlayerInput.CONTEXT_NAME)
+	local action = context:WaitForChild(actionName)
+	local binding = Instance.new("InputBinding")
+	binding.Name = "ScreenButton"
+	binding.UIButton = target
+	binding.Parent = action
+end
+
+local function keyHint(actionName: string): string
+	if UserInputService.PreferredInput == Enum.PreferredInput.Touch then
+		return ""
+	end
+	local action = PlayerInput.getAction(Players.LocalPlayer, actionName)
+	local wanted = if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then 2 else 1
+	if action then
+		local keys = {}
+		for _, binding in action:GetChildren() do
+			if binding:IsA("InputBinding") and binding.KeyCode ~= Enum.KeyCode.None then
+				local isGamepad = string.find(binding.KeyCode.Name, "^Button") ~= nil
+					or string.find(binding.KeyCode.Name, "^DPad") ~= nil
+				keys[if isGamepad then 2 else 1] = binding.KeyCode
+			end
+		end
+		local key = keys[wanted]
+		if key then
+			local text = UserInputService:GetStringForKeyCode(key)
+			return if text ~= "" then `[{text}]  ` else `[{key.Name}]  `
+		end
+	end
+	return ""
+end
+
+function HudController.start()
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "GravityHud"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = false
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+	-- Clock panel
+	local panel = Instance.new("Frame")
+	panel.Name = "ClockPanel"
+	panel.AnchorPoint = Vector2.new(0.5, 0)
+	panel.Position = UDim2.new(0.5, 0, 0, 8)
+	panel.Size = UDim2.fromOffset(300, 64)
+	panel.BackgroundColor3 = COLORS.panel
+	panel.BackgroundTransparency = 0.15
+	panel.BorderSizePixel = 0
+	panel.Parent = gui
+	round(panel, 12)
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 2
+	stroke.Parent = panel
+
+	local arrow = label(panel, "Arrow", 90, true) -- this glyph fills under half of its line
+	arrow.Size = UDim2.new(0, 56, 1, 0)
+
+	local phaseText = label(panel, "Phase", 14, true)
+	phaseText.Position = UDim2.fromOffset(60, 9)
+	phaseText.Size = UDim2.new(1, -68, 0, 18)
+	phaseText.TextXAlignment = Enum.TextXAlignment.Left
+
+	local nextText = label(panel, "Next", 20, true)
+	nextText.Position = UDim2.fromOffset(60, 29)
+	nextText.Size = UDim2.new(1, -68, 0, 26)
+	nextText.TextXAlignment = Enum.TextXAlignment.Left
+
+	-- Warning banner
+	local warning = label(gui, "Warning", 18, true)
+	warning.AnchorPoint = Vector2.new(0.5, 0)
+	warning.Position = UDim2.new(0.5, 0, 0, 78)
+	warning.Size = UDim2.new(0.9, 0, 0, 40)
+	warning.AutomaticSize = Enum.AutomaticSize.Y
+	warning.TextWrapped = true
+	warning.BackgroundColor3 = COLORS.panel
+	warning.BackgroundTransparency = 0.15 -- readable over signs and sky alike
+	round(warning, 10)
+	local warningPadding = Instance.new("UIPadding")
+	warningPadding.PaddingLeft, warningPadding.PaddingRight = UDim.new(0, 14), UDim.new(0, 14)
+	warningPadding.PaddingTop, warningPadding.PaddingBottom = UDim.new(0, 6), UDim.new(0, 6)
+	warningPadding.Parent = warning
+	warning.Visible = false
+	local warningLimit = Instance.new("UISizeConstraint")
+	warningLimit.MaxSize = Vector2.new(560, 80)
+	warningLimit.Parent = warning
+
+	-- Anchor button and the short message above it
+	local anchorButton = button(gui, "AnchorButton")
+	local message = label(gui, "Message", 16, false)
+	message.TextStrokeTransparency = 0.4
+	message.Size = UDim2.fromOffset(260, 22)
+
+	local recoverButton = button(gui, "RecoverButton")
+	recoverButton.BackgroundColor3 = COLORS.panel
+	recoverButton.BackgroundTransparency = 0.25
+	recoverButton.TextColor3 = COLORS.muted
+	recoverButton.TextSize = 13
+
+	local anchorHint, recoverHint = "", ""
+
+	local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+	local jumpButton: GuiObject? = nil
+
+	local function layout()
+		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		if touch then
+			-- Around the jump button, inside the right thumb's reach. The engine places that button by screen size,
+			-- so follow the real one. The numbers are a phone's, for the moment before it exists.
+			local fromRight, fromBottom, height = 95, 20, 70
+			if jumpButton then
+				local corner = gui.AbsoluteSize - jumpButton.AbsolutePosition
+				fromRight, height = corner.X, jumpButton.AbsoluteSize.Y
+				fromBottom = corner.Y - height
+			end
+			anchorButton.AnchorPoint = Vector2.new(1, 1)
+			anchorButton.Position = UDim2.new(1, -fromRight - 35, 1, -fromBottom)
+			anchorButton.Size = UDim2.fromOffset(132, 72)
+			anchorButton.TextSize = 20
+			message.AnchorPoint = Vector2.new(0.5, 1)
+			message.Position = UDim2.new(1, -fromRight - 101, 1, -fromBottom - 78)
+			recoverButton.Position = UDim2.new(1, -12, 1, -fromBottom - height - 38)
+		else
+			anchorButton.AnchorPoint = Vector2.new(0.5, 1)
+			anchorButton.Position = UDim2.new(0.5, 0, 1, -84)
+			anchorButton.Size = UDim2.fromOffset(200, 48)
+			anchorButton.TextSize = 18
+			message.AnchorPoint = Vector2.new(0.5, 1)
+			message.Position = UDim2.new(0.5, 0, 1, -138)
+			recoverButton.Position = UDim2.new(1, -12, 1, -24)
+		end
+		-- Never in the top right corner: the engine's player list is there and takes the clicks.
+		recoverButton.AnchorPoint = Vector2.new(1, 1)
+		recoverButton.Size = UDim2.fromOffset(if touch then 140 else 170, if touch then 44 else 32)
+		anchorHint = keyHint(PlayerInput.ANCHOR_ACTION)
+		recoverHint = keyHint(PlayerInput.RECOVER_ACTION)
+		recoverButton.Text = recoverHint .. Strings.get("action.recover")
+	end
+
+	gui.Parent = playerGui
+	bindButton(PlayerInput.ANCHOR_ACTION, anchorButton)
+	bindButton(PlayerInput.RECOVER_ACTION, recoverButton)
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(layout)
+
+	local function followJumpButton(instance: Instance)
+		if instance.Name ~= "JumpButton" or not instance:IsA("GuiObject") then
+			return
+		end
+		jumpButton = instance
+		instance:GetPropertyChangedSignal("AbsolutePosition"):Connect(layout)
+		instance:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+		instance.Destroying:Connect(function()
+			if jumpButton == instance then
+				jumpButton = nil
+			end
+		end)
+		layout()
+	end
+	playerGui.DescendantAdded:Connect(followJumpButton)
+	for _, instance in playerGui:GetDescendants() do
+		followJumpButton(instance)
+	end
+	layout()
+
+	local function renderClock()
+		local clock = GravityState.resolve(DisplayClock.now())
+		panel.Visible = clock ~= nil
+		if clock == nil then
+			warning.Visible = false
+			return
+		end
+		local isDown = clock.phase == "DOWN"
+		local countdown = GravityClock.formatCountdown(clock.remaining)
+		local level = GravityClock.warningFor(
+			clock.remaining,
+			GravityConfig.Cycle.WarningSeconds,
+			GravityConfig.Cycle.UrgentSeconds
+		)
+		local color = if isDown then COLORS.down else COLORS.up
+		arrow.Text = if isDown then "▼" else "▲"
+		arrow.TextColor3 = color
+		phaseText.Text = Strings.get(if isDown then "hud.phase.down" else "hud.phase.up")
+		phaseText.TextColor3 = color
+		nextText.Text = Strings.get(if isDown then "hud.next.up" else "hud.next.down", { time = countdown })
+		nextText.TextColor3 = if level == "URGENT" then COLORS.urgent else COLORS.text
+		stroke.Color = if level == "URGENT" then COLORS.urgent else color
+
+		warning.Visible = level ~= "NONE"
+		if warning.Visible then
+			warning.Text = Strings.get(if isDown then "hud.warning.up" else "hud.warning.down")
+			warning.TextColor3 = if level == "URGENT" then COLORS.urgent else COLORS.text
+		end
+		-- A gentle size pulse in the last seconds only, and none at all with reduced motion.
+		local pulse = level == "URGENT" and not GuiService.ReducedMotionEnabled
+		stroke.Thickness = if pulse then 3 + math.sin(clock.remaining * math.pi * 2) else 2
+	end
+
+	local function renderAction()
+		local state = LocalAvatar.getState()
+		if not SyncGate.isOpen() then
+			anchorButton.Visible = false
+			message.Text = Strings.get("state.syncing")
+			message.TextColor3 = COLORS.muted
+			return
+		end
+		if state == nil then
+			anchorButton.Visible = false
+			message.Text = ""
+			return
+		end
+		local anchored = state.State == "ANCHORED"
+		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		-- Touch players keep the button on screen (dimmed), so it can be pressed early and never jumps around.
+		local hasTarget = AnchorHighlight.getTargetId() ~= nil
+		anchorButton.Visible = anchored or hasTarget or touch
+		anchorButton.BackgroundTransparency = if anchored or hasTarget then 0 else 0.55
+		anchorButton.BackgroundColor3 = if anchored then COLORS.release else COLORS.hold
+		anchorButton.Text = anchorHint .. Strings.get(if anchored then "action.release" else "action.hold")
+
+		local sinceReject = time() - state.RejectAt
+		if state.RejectReason ~= "" and sinceReject >= 0 and sinceReject < REJECT_SECONDS then
+			message.Text = Strings.get("reject." .. state.RejectReason)
+			message.TextColor3 = COLORS.urgent
+		else
+			message.Text = Strings.get("state." .. string.lower(state.State))
+			message.TextColor3 = COLORS.muted
+		end
+	end
+
+	RunService.PreRender:Connect(function()
+		renderClock()
+		renderAction()
+	end)
+end
+
+return HudController
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX111">
+<Properties>
+<string name="Name">LocalAvatar</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- LocalAvatar: read-only view of the local avatar for the displays. Looked up fresh every time, so a respawn
+-- can never leave a display attached to the old character.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local TraversalState = require(GravityLab.Simulation.TraversalState)
+
+local LocalAvatar = {}
+
+function LocalAvatar.getRoot(): BasePart?
+	local character = Players.LocalPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	return if root and root:IsA("BasePart") then root else nil
+end
+
+function LocalAvatar.getState(): TraversalState.State?
+	local root = LocalAvatar.getRoot()
+	return if root then TraversalState.read(root) else nil
+end
+
+return LocalAvatar
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX112">
+<Properties>
+<string name="Name">SyncGate</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- SyncGate: keeps the player's controls off for the first moments after joining, until this client's clock has
+-- caught up with the server's (measured: up to 1.4 s behind, for about 2.5 s; longer on a busy machine). Until then the
+-- server applies every press late, so the avatar ends up somewhere else and a grab can be shown and then undone.
+-- The avatar waits in the shelter, a stable zone. The server's rules do not depend on this gate.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GravityState = require(GravityLab.GravityState)
+local PlayerInput = require(GravityLab.Simulation.PlayerInput)
+
+local STEADY_SECONDS = 0.5 -- the clock must stay in sync this long
+local TIMEOUT_SECONDS = 8 -- never keep a player waiting longer: corrected controls are better than none
+
+local SyncGate = {}
+
+local open = false
+local waited = 0
+
+function SyncGate.isOpen(): boolean
+	return open
+end
+
+-- Seconds the player waited. TIMEOUT_SECONDS or more means the clock never settled.
+function SyncGate.getWait(): number
+	return waited
+end
+
+function SyncGate.start()
+	local player = Players.LocalPlayer
+	local contexts: { InputContext } = {}
+	local function hold(context: Instance?)
+		if context and context:IsA("InputContext") and not open then
+			context.Enabled = false
+			table.insert(contexts, context)
+		end
+	end
+	task.spawn(function()
+		hold(player:WaitForChild(PlayerInput.CONTEXT_NAME, TIMEOUT_SECONDS))
+	end)
+	task.spawn(function()
+		local standard = player:WaitForChild("InputContexts", TIMEOUT_SECONDS)
+		hold(standard and standard:WaitForChild("CharacterContext", TIMEOUT_SECONDS))
+	end)
+
+	local startedAt = os.clock()
+	local steadySince: number? = nil
+	local connection: RBXScriptConnection
+	connection = RunService.PreRender:Connect(function()
+		local now = os.clock()
+		waited = now - startedAt
+		local lead = GravityState.getLead()
+		steadySince = if lead == nil or lead < 0 then nil else steadySince or now
+		if (steadySince and now - steadySince >= STEADY_SECONDS) or waited >= TIMEOUT_SECONDS then
+			connection:Disconnect()
+			open = true
+			for _, context in contexts do
+				context.Enabled = true
+			end
+		end
+	end)
+end
+
+return SyncGate
+]]></ProtectedString>
+</Properties>
+</Item>
+<Item class="ModuleScript" referent="RBX113">
+<Properties>
+<string name="Name">WorldLabels</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- WorldLabels: writes the localized text on tagged sign parts. The world stores a string key, not the text.
+
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GravityConfig = require(GravityLab.GravityConfig)
+local Strings = require(GravityLab.Strings)
+
+local WorldLabels = {}
+
+local function decorate(sign: Instance)
+	local key = sign:GetAttribute("LabelKey")
+	if not sign:IsA("BasePart") or type(key) ~= "string" or sign:FindFirstChild("LabelGui") then
+		return
+	end
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "LabelGui"
+	gui.Face = Enum.NormalId.Front
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 40
+	gui.LightInfluence = 0
+
+	local text = Instance.new("TextLabel")
+	text.Size = UDim2.fromScale(1, 1)
+	text.BackgroundTransparency = 1
+	text.FontFace = Font.fromEnum(Enum.Font.GothamBold)
+	text.TextColor3 = Color3.fromRGB(250, 240, 220)
+	text.TextScaled = true
+	text.Text = Strings.get(key)
+
+	local padding = Instance.new("UIPadding")
+	padding.PaddingLeft = UDim.new(0.05, 0)
+	padding.PaddingRight = UDim.new(0.05, 0)
+	padding.PaddingTop = UDim.new(0.1, 0)
+	padding.PaddingBottom = UDim.new(0.1, 0)
+	padding.Parent = text
+
+	text.Parent = gui
+	gui.Parent = sign
+end
+
+function WorldLabels.start()
+	CollectionService:GetInstanceAddedSignal(GravityConfig.Tags.Label):Connect(decorate)
+	for _, sign in CollectionService:GetTagged(GravityConfig.Tags.Label) do
+		decorate(sign)
+	end
+end
+
+return WorldLabels
+]]></ProtectedString>
+</Properties>
+</Item>
+</Item>
+<Item class="LocalScript" referent="RBX114">
+<Properties>
+<string name="Name">GravityLabTestClient</string>
+<ProtectedString name="Source"><![CDATA[--!strict
+-- GT-001 integration suite, client half. Waits for the folder that only the server half creates, so it does
+-- nothing in a normal session. It plays through the same InputActions as a person, using scripted bindings.
+
+local RunService = game:GetService("RunService")
+if not RunService:IsStudio() then
+	return
+end
+
+local LogService = game:GetService("LogService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StudioTestService = game:GetService("StudioTestService")
+
+local folder = ReplicatedStorage:WaitForChild("GT001Test", 5)
+if folder == nil then
+	return
+end
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GravityConfig = require(GravityLab.GravityConfig)
+local GravityState = require(GravityLab.GravityState)
+local report = folder:WaitForChild("Report") :: RemoteEvent
+local ask = folder:WaitForChild("Ask") :: RemoteFunction
+local player = Players.LocalPlayer
+local clientScript = player:WaitForChild("PlayerScripts"):WaitForChild("GravityLabClient")
+local DisplayClock = require(clientScript:WaitForChild("DisplayClock")) :: any
+local SyncGate = require(clientScript:WaitForChild("SyncGate")) :: any
+
+local MOTION, ANCHOR = GravityConfig.Motion, GravityConfig.Anchor
+
+local function check(id: string, name: string, pass: boolean, detail: string?)
+	report:FireServer("check", id, name, pass, detail or "")
+end
+
+LogService.MessageOut:Connect(function(message, kind)
+	if kind == Enum.MessageType.MessageError then
+		report:FireServer("problem", message)
+	end
+end)
+
+-- What this client saw, frame by frame
+local flips: { any } = {}
+local lastPhase = 0
+local tampering = false
+local lastLabel = ""
+RunService.PreRender:Connect(function()
+	local body = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if body and folder:GetAttribute("StartedAt") and not tampering then
+		local label = `{body:GetAttribute("GT_State")} {body:GetAttribute("GT_AnchorId")}`
+		if label ~= lastLabel then
+			lastLabel = label
+			report:FireServer("state", string.format("%.3f %s y=%.1f", time(), label, body.Position.Y))
+		end
+	end
+	local clock = GravityState.resolve(DisplayClock.now()) -- the phase the HUD is showing
+	if clock and clock.phaseId ~= lastPhase and not tampering then
+		if lastPhase ~= 0 then
+			table.insert(flips, { id = clock.phaseId, at = time(), startedAt = clock.startedAt })
+		end
+		lastPhase = clock.phaseId
+	end
+end)
+
+-- Pilot ----------------------------------------------------------------------------------------------------
+
+local function scripted(action: Instance): any
+	local binding = Instance.new("InputBinding")
+	binding.Name = "TestBinding"
+	binding.Type = Enum.InputBindingType.Scriptable
+	binding.Parent = action
+	return binding
+end
+
+local moveBinding = scripted(player:WaitForChild("InputContexts"):WaitForChild("CharacterContext"):WaitForChild("MoveAction"))
+local jumpBinding = scripted(player:WaitForChild("InputContexts"):WaitForChild("CharacterContext"):WaitForChild("JumpAction"))
+local anchorBinding = scripted(player:WaitForChild("GravityLabContext"):WaitForChild("AnchorAction"))
+
+local function root(): BasePart
+	local character = player.Character or player.CharacterAdded:Wait()
+	return character:WaitForChild("HumanoidRootPart") :: BasePart
+end
+
+local function stateOf(): string
+	local value = root():GetAttribute("GT_State")
+	return if type(value) == "string" then value else "NONE"
+end
+
+local function press()
+	anchorBinding:Fire(true)
+	task.wait(0.05)
+	anchorBinding:Fire(false)
+	task.wait(0.05)
+end
+
+local function stop()
+	moveBinding:Fire(Vector2.zero)
+end
+
+-- One steering update. True once within `near` studs, measured horizontally.
+local function steer(target: Vector3, near: number): boolean
+	local offset = (target - root().Position) * Vector3.new(1, 0, 1)
+	if offset.Magnitude < near then
+		stop()
+		return true
+	end
+	local camera = workspace.CurrentCamera.CFrame
+	local forward = (camera.LookVector * Vector3.new(1, 0, 1)).Unit
+	local right = (camera.RightVector * Vector3.new(1, 0, 1)).Unit
+	moveBinding:Fire(Vector2.new(offset.Unit:Dot(right), offset.Unit:Dot(forward)))
+	return false
+end
+
+local function phaseWindow(phaseId: number): (number, number)
+	local start = folder:GetAttribute("StartedAt") :: number
+	return start + (phaseId - 1) * 6, start + phaseId * 6
+end
+
+local function waitUntil(moment: number)
+	while time() < moment do
+		task.wait()
+	end
+end
+
+-- Runs `step` every frame until it returns true or `deadline` passes.
+local function drive(deadline: number, step: () -> boolean?): boolean
+	while time() < deadline do
+		if step() then
+			stop()
+			return true
+		end
+		task.wait()
+	end
+	stop()
+	return false
+end
+
+local function goTo(target: Vector3, deadline: number): boolean
+	return drive(deadline, function()
+		return steer(target, 1.5)
+	end)
+end
+
+-- Kills the avatar on the server and checks the replacement.
+local function resetCheck(id: string, name: string)
+	local old = player.Character
+	ask:InvokeServer("kill")
+	local deadline = time() + 4
+	while (player.Character == old or player.Character == nil) and time() < deadline do
+		task.wait()
+	end
+	local fresh = root()
+	task.wait(0.6)
+	local y0 = fresh.Position
+	local moved = goTo(y0 + Vector3.new(5, 0, 0), time() + 1)
+	local anchorId = fresh:GetAttribute("GT_AnchorId")
+	check(id, name, player.Character ~= old and moved and stateOf() == "GROUNDED" and anchorId == "" and fresh.Position.Y < 6,
+		string.format("state=%s y=%.1f moved=%s", stateOf(), fresh.Position.Y, tostring(moved)))
+end
+
+-- Roles ----------------------------------------------------------------------------------------------------
+
+local function rider()
+	local pad = Vector3.new(-34, 0, 0)
+
+	local _, ends = phaseWindow(1)
+	check("G04", "walks to the launch pad", goTo(pad, ends), "")
+
+	-- UP: ride, steer, land on the upper dock
+	local starts
+	starts, ends = phaseWindow(2)
+	waitUntil(starts)
+	local maxRise = 0
+	local docked = drive(ends, function()
+		maxRise = math.max(maxRise, root().AssemblyLinearVelocity.Y)
+		local y = root().Position.Y
+		if y > 63 then
+			steer(Vector3.new(-1, 0, 0), 1.5)
+		elseif y > 12 and y < 50 then
+			-- Full stick one way, then the other: the hardest case for the steering limit.
+			steer(Vector3.new(-34, 0, if y < 31 then 60 else -60), 1)
+		end
+		return stateOf() == "GROUNDED" and root().Position.Y > 55
+	end)
+	check("G04", "UP carries a loose avatar to the upper dock", docked, string.format("after %.1f s at y=%.1f", time() - starts, root().Position.Y))
+	check("G04", "rise is capped on the client too", maxRise <= MOTION.RiseSpeedCap + 1, string.format("max rise %.1f", maxRise))
+
+	-- DOWN: back through the opening to the ground
+	starts, ends = phaseWindow(3)
+	waitUntil(starts)
+	local landed = drive(ends, function()
+		steer(pad, 1)
+		return stateOf() == "GROUNDED" and root().Position.Y < 6
+	end)
+	check("G04", "DOWN brings the avatar back to the ground", landed, string.format("after %.1f s", time() - starts))
+
+	-- Resets in both phases
+	starts = phaseWindow(4)
+	waitUntil(starts + 1.5)
+	check("G07", "is flying when reset", stateOf() == "FREE" and root().Position.Y > 10, string.format("y=%.1f", root().Position.Y))
+	resetCheck("G07", "reset during UP gives a clean, walkable avatar")
+	starts = phaseWindow(5)
+	waitUntil(starts + 1)
+	resetCheck("G07", "reset during DOWN gives a clean, walkable avatar")
+
+	-- Upper limit during UP
+	starts, ends = phaseWindow(6)
+	waitUntil(starts + 0.5)
+	check("G08", "a stable zone keeps gravity DOWN during UP", stateOf() == "GROUNDED", stateOf())
+	ask:InvokeServer("place", Vector3.new(0, 118, 60))
+	local recovering = drive(time() + 2, function()
+		return stateOf() == "RECOVERING"
+	end)
+	local back = drive(ends, function()
+		return stateOf() == "GROUNDED"
+	end)
+	local from = root().Position
+	check("G08", "leaving the top recovers, and control comes back in UP", recovering and back and goTo(from + Vector3.new(4, 0, 0), time() + 1),
+		string.format("recovering=%s y=%.1f", tostring(recovering), root().Position.Y))
+
+	-- DOWN the shaft to the lower platform
+	starts, ends = phaseWindow(7)
+	waitUntil(starts)
+	local low = drive(ends, function()
+		steer(Vector3.new(34, 0, 0), 1)
+		return stateOf() == "GROUNDED" and root().Position.Y < -60
+	end)
+	check("G04", "the shaft leads to the lower platform", low, string.format("after %.1f s at y=%.1f", time() - starts, root().Position.Y))
+	goTo(Vector3.new(48, 0, 0), ends)
+
+	-- UP under the ground slab: pressed against a ceiling, still steerable, never through it
+	starts, ends = phaseWindow(8)
+	waitUntil(starts + 3.4)
+	local under = root().Position
+	local slid = goTo(under + Vector3.new(0, 0, 10), starts + 5)
+	check("G08", "pressed against a ceiling the avatar can still steer", slid and under.Y > -14 and root().Position.Y < -4,
+		string.format("y=%.1f, slid %.1f studs", root().Position.Y, (root().Position - under).Magnitude))
+
+	-- DOWN: walk off the lower platform and fall out of the world
+	starts, ends = phaseWindow(9)
+	waitUntil(starts)
+	local count = root():GetAttribute("GT_RecoverCount") :: number
+	drive(ends, function()
+		steer(root().Position + Vector3.new(20, 0, 0), 1)
+		return root():GetAttribute("GT_RecoverCount") ~= count
+	end)
+	local safe = drive(ends + 2, function()
+		return stateOf() == "GROUNDED"
+	end)
+	check("G08", "a natural fall off the world recovers by itself", root():GetAttribute("GT_RecoverCount") == count + 1 and safe,
+		string.format("state=%s y=%.1f checkpoint=%s", stateOf(), root().Position.Y, tostring(root():GetAttribute("GT_CheckpointId"))))
+end
+
+local function holder()
+	local _, ends = phaseWindow(1)
+	goTo(Vector3.new(-28, 0, 3), ends - 2)
+	press()
+	check("G03", "holds on before the flip", stateOf() == "ANCHORED", tostring(root():GetAttribute("GT_AnchorId")))
+	task.wait(0.7) -- the avatar has settled on its hold point, with its feet close to the floor
+	local rest, hop = root():GetAttribute("GT_HoldPoint") :: Vector3, 0
+	jumpBinding:Fire(true)
+	local slipped = drive(time() + 0.4, function()
+		hop = math.max(hop, (root().Position - rest).Magnitude)
+		return stateOf() ~= "ANCHORED"
+	end)
+	jumpBinding:Fire(false)
+	check("G03", "a jump near the floor does not tug at the hold", not slipped and hop < 0.6, string.format("%s, moved %.2f studs", stateOf(), hop))
+
+	local starts
+	starts, ends = phaseWindow(2)
+	waitUntil(starts)
+	local hold = root():GetAttribute("GT_HoldPoint") :: Vector3
+	local drift, lostAt, jumped = 0, 0, false
+	drive(ends - 1.8, function()
+		if stateOf() == "ANCHORED" then
+			drift = math.max(drift, (root().Position - hold).Magnitude)
+		elseif lostAt == 0 then
+			lostAt = time() - starts
+		end
+		if not jumped and time() > starts + 2 then
+			jumped = true
+			jumpBinding:Fire(true)
+			task.wait(0.1)
+			jumpBinding:Fire(false)
+		end
+		return false
+	end)
+	check("G03", "stays put while gravity is UP, even when jumping", lostAt == 0 and jumped and drift < 0.75,
+		string.format("hold lost %s, max drift while held %.2f studs, hold point %s", if lostAt == 0 then "never" else string.format("%.2f s after the flip", lostAt), drift, tostring(hold)))
+	press()
+	task.wait(1)
+	check("G03", "letting go in UP lifts off", stateOf() == "FREE" and root().AssemblyLinearVelocity.Y > 10,
+		string.format("state=%s vy=%.1f", stateOf(), root().AssemblyLinearVelocity.Y))
+
+	-- Spam next to the anchor
+	starts, ends = phaseWindow(3)
+	drive(ends - 3.2, function()
+		return stateOf() == "GROUNDED" and steer(Vector3.new(-28, 0, 3), 1.5)
+	end)
+	local changes, impossible, previous = 0, 0, stateOf()
+	local spamEnds = time() + 2.5
+	local down = false
+	local jump, at = 0, root().Position
+	while time() < spamEnds do
+		down = not down
+		anchorBinding:Fire(down)
+		task.wait()
+		local now = stateOf()
+		changes += if now ~= previous then 1 else 0
+		previous = now
+		impossible += if (now == "ANCHORED") ~= (root():GetAttribute("GT_AnchorId") ~= "") then 1 else 0
+		jump = math.max(jump, (root().Position - at).Magnitude)
+		at = root().Position
+	end
+	anchorBinding:Fire(false)
+	task.wait(0.1)
+	if stateOf() == "ANCHORED" then
+		press()
+	end
+	local limit = 2 * math.ceil(2.5 / ANCHOR.CooldownSeconds) + 4
+	check("G06", "spam cannot beat the cooldown or break the state", impossible == 0 and changes <= limit and changes > 2,
+		`{changes} state changes (limit {limit}), {impossible} impossible`)
+	check("G06", "spam never teleports", jump < 4, string.format("largest move in one frame %.2f studs", jump))
+
+	-- Grab the high anchor in flight
+	starts, ends = phaseWindow(4)
+	waitUntil(starts)
+	local grabbed = drive(ends - 0.5, function()
+		steer(Vector3.new(-29, 0, 0), 1)
+		if root().Position.Y > 56 and root().Position.Y < 72 then
+			press()
+		end
+		return stateOf() == "ANCHORED"
+	end)
+	check("G04", "an anchor can be caught in flight", grabbed and root():GetAttribute("GT_AnchorId") == "ANCHOR_HIGH",
+		string.format("%s y=%.1f", tostring(root():GetAttribute("GT_AnchorId")), root().Position.Y))
+
+	-- Refused anchors
+	starts, ends = phaseWindow(5)
+	waitUntil(starts + 0.5)
+	check("G03", "still holding after the flip back DOWN", not grabbed or stateOf() == "ANCHORED", stateOf())
+	if stateOf() == "ANCHORED" then
+		press()
+	end
+	ask:InvokeServer("place", Vector3.new(0, 4, -27))
+	task.wait(0.4)
+	local function refused(expected: string): (boolean, string)
+		local before = root().Position
+		press()
+		task.wait(0.5)
+		local reason = root():GetAttribute("GT_RejectReason")
+		return stateOf() ~= "ANCHORED" and reason == expected and (root().Position - before).Magnitude < 1,
+			`{reason}, state={stateOf()}`
+	end
+	local ok, detail = refused("BLOCKED")
+	check("G05", "an anchor behind glass is refused", ok, detail)
+	goTo(Vector3.new(-16, 0, -32), ends - 0.9)
+	ok, detail = refused("NO_TARGET")
+	check("G05", "a look-alike without the tag, and a distant anchor, are refused", ok, detail)
+
+	-- A tampered client: everything it writes must stay on its own machine
+	starts, ends = phaseWindow(6)
+	waitUntil(starts + 1)
+	local body = root()
+	local clockInstance = GravityLab:FindFirstChild("ClockSnapshot") :: Instance
+	local realEnd = clockInstance:GetAttribute("PhaseEndsAt")
+	tampering = true
+	body:SetAttribute("GT_State", "ANCHORED")
+	body:SetAttribute("GT_RecoverCount", 99)
+	body.CFrame = CFrame.new(60, 60, 60)
+	clockInstance:SetAttribute("PhaseId", 99)
+	clockInstance:SetAttribute("PhaseEndsAt", 9e9)
+	task.wait(0.4)
+	local truth = ask:InvokeServer("truth")
+	check("G05", "client-side tampering never reaches the server",
+		truth.recoverCount ~= 99 and truth.phaseId == 6 and truth.endsAt == realEnd and (truth.position - Vector3.new(60, 60, 60)).Magnitude > 20,
+		string.format("server: phase %d, state %s, at (%.0f, %.0f, %.0f)", truth.phaseId, tostring(truth.state), truth.position.X, truth.position.Y, truth.position.Z))
+	clockInstance:SetAttribute("PhaseId", 6)
+	clockInstance:SetAttribute("PhaseEndsAt", realEnd)
+	task.wait(0.5)
+	tampering = false
+	truth = ask:InvokeServer("truth")
+	check("G15", "the client is corrected back to the server's position", (truth.position - root().Position).Magnitude < 12,
+		string.format("apart by %.1f studs", (truth.position - root().Position).Magnitude))
+end
+
+local function late()
+	local deadline = time() + 10
+	while GravityState.read() == nil and time() < deadline do
+		task.wait()
+	end
+	local clock = GravityState.resolve(time())
+	local sent = time()
+	local truth = ask:InvokeServer("truth")
+	while truth == nil and time() < deadline do
+		task.wait(0.1)
+		sent = time()
+		truth = ask:InvokeServer("truth")
+	end
+	check("G02", "a late join gets the running phase and the same end time",
+		clock ~= nil and truth ~= nil and clock.phase == "UP" and clock.phaseId == truth.phaseId and math.abs(clock.endsAt - truth.endsAt) < 1e-3,
+		if clock and truth then `phase {clock.phaseId} {clock.phase}, ends {clock.endsAt} vs {truth.endsAt}` else "no clock")
+	while not SyncGate.isOpen() do
+		task.wait()
+	end
+	check("G02", "its controls open once its clock is in sync", SyncGate.getWait() < 8, string.format("after %.1f s", SyncGate.getWait()))
+	sent = time()
+	truth = ask:InvokeServer("truth")
+	check("G02", "its countdown matches the server's clock", truth ~= nil and truth.now > sent - 0.25 and truth.now < time() + 0.25,
+		if truth then string.format("server %.3f, asked at %.3f, answered at %.3f", truth.now, sent, time()) else "")
+
+	-- Step out of the shelter in UP, catch the first anchor, then disconnect while holding it
+	local caught = drive(time() + 8, function()
+		steer(Vector3.new(-24, 0, 4), 1)
+		if root().Position.X < -12 then
+			press()
+		end
+		return stateOf() == "ANCHORED"
+	end)
+	check("G02", "the late client can play at once", caught, stateOf())
+	-- Right after joining, the client's clock is still settling. Leave only once the server has the grab too.
+	local confirmed = drive(time() + 4, function()
+		truth = ask:InvokeServer("truth")
+		return truth ~= nil and truth.state == "ANCHORED"
+	end)
+	check("G02", "the server confirms the late client's anchor", confirmed, if truth then tostring(truth.state) else "no answer")
+	local dropped = drive(time() + 3, function()
+		return stateOf() ~= "ANCHORED"
+	end)
+	check("G03", "a grab made right after joining is not lost", caught and confirmed and not dropped, stateOf())
+	sent = time()
+	truth = ask:InvokeServer("truth")
+	check("G02", "its clock settles on the server's", truth ~= nil and truth.now > sent - 0.25 and truth.now < time() + 0.25,
+		if truth then string.format("server %.3f, asked at %.3f, answered at %.3f", truth.now, sent, time()) else "")
+	StudioTestService:LeaveTest()
+end
+
+-- Run ------------------------------------------------------------------------------------------------------
+
+root()
+if player:GetAttribute("TestRole") ~= "LATE" then
+	while not SyncGate.isOpen() do
+		task.wait()
+	end
+	report:FireServer("ready")
+end
+while player:GetAttribute("TestRole") == nil do
+	task.wait()
+end
+local role = player:GetAttribute("TestRole")
+
+if role ~= "LATE" then
+	while folder:GetAttribute("StartedAt") == nil do
+		task.wait()
+	end
+	table.clear(flips)
+	lastPhase = 1
+end
+
+local ok, message = xpcall(if role == "RIDER" then rider elseif role == "HOLDER" then holder else late, debug.traceback)
+if not ok then
+	check("SETUP", "client script ran to the end", false, message)
+end
+stop()
+
+if role ~= "LATE" then
+	while folder:GetAttribute("CyclesDone") ~= true do
+		task.wait()
+	end
+	local seen = {}
+	for _, flip in flips do
+		if flip.id <= 10 then
+			table.insert(seen, flip)
+		end
+	end
+	report:FireServer("flips", seen)
+end
+]]></ProtectedString>
+</Properties>
+</Item>
+</Item>
+</Item>
+</roblox>

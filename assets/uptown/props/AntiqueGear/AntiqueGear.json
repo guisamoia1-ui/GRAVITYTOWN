@@ -1,0 +1,122 @@
+{
+ "id": "UPT-PRP-027",
+ "name": "AntiqueGear",
+ "title": "Roda dentada antiga em pedestal, enfeite de praça",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -1.922,
+   0.0,
+   -0.5
+  ],
+  "max": [
+   1.9233,
+   4.6864,
+   0.5
+  ],
+  "size": [
+   3.8453,
+   4.6864,
+   1.0
+  ]
+ },
+ "triangles": 1412,
+ "filmTriangles": 1412,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.707,
+  "texelsPerStud": 134.1
+ },
+ "components": [
+  {
+   "name": "Monument",
+   "component": "Monument",
+   "kind": "atlas",
+   "triangles": 1412,
+   "sizeStuds": [
+    3.8453,
+    4.6864,
+    1.0
+   ],
+   "centerFromAssetOrigin": [
+    0.0007,
+    2.3432,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0007,
+    -2.3432,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0007,
+     2.3432,
+     0.0
+    ],
+    "size": [
+     3.8453,
+     4.6864,
+     1.0
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Landmark"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/praca4.py",
+  "function": "piso_praca",
+  "filmObjects": [
+   "Roda_antiga"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04B",
+  "REF-007"
+ ],
+ "use": "Marco visual da praça baixa.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "AntiqueGear.glb",
+ "glbBytes": 549440
+}

@@ -1,0 +1,18 @@
+{
+ "name": "UPT_BrickRed",
+ "kind": "tile",
+ "generatorMaterial": "par_tijolo",
+ "studsPerTile": 7.14,
+ "resolution": 1024,
+ "baseMaterial": "Brick",
+ "averageColorSrgb": "#8f5c49",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.851,
+ "seamError": 0.00024,
+ "innerStep": 0.00718,
+ "maps": [
+  "BrickRed_Color.jpg",
+  "BrickRed_Normal.jpg",
+  "BrickRed_Roughness.jpg"
+ ]
+}

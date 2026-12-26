@@ -1,0 +1,19 @@
+{
+ "name": "UPT_CorrugatedTeal",
+ "kind": "tile",
+ "generatorMaterial": "metal_ond",
+ "studsPerTile": 4.08,
+ "resolution": 512,
+ "baseMaterial": "CorrodedMetal",
+ "averageColorSrgb": "#296568",
+ "metalnessMean": 0.35,
+ "roughnessMean": 0.498,
+ "seamError": 0.00028,
+ "innerStep": 0.00033,
+ "maps": [
+  "CorrugatedTeal_Color.jpg",
+  "CorrugatedTeal_Metalness.jpg",
+  "CorrugatedTeal_Normal.jpg",
+  "CorrugatedTeal_Roughness.jpg"
+ ]
+}

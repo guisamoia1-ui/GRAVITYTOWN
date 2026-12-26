@@ -1,0 +1,19 @@
+{
+ "name": "UPT_EnamelCream",
+ "kind": "tile",
+ "generatorMaterial": "creme_metal",
+ "studsPerTile": 4.0,
+ "resolution": 512,
+ "baseMaterial": "Metal",
+ "averageColorSrgb": "#e8d8b5",
+ "metalnessMean": 0.1,
+ "roughnessMean": 0.502,
+ "seamError": 0.00175,
+ "innerStep": 0.00187,
+ "maps": [
+  "EnamelCream_Color.jpg",
+  "EnamelCream_Metalness.jpg",
+  "EnamelCream_Normal.jpg",
+  "EnamelCream_Roughness.jpg"
+ ]
+}

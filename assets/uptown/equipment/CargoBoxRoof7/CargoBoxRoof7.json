@@ -1,0 +1,201 @@
+{
+ "id": "UPT-EQP-001",
+ "name": "CargoBoxRoof7",
+ "title": "Caixa ROOF 7 (fechada)",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro geométrico da caixa",
+ "boundsStuds": {
+  "min": [
+   -0.8302,
+   -0.5021,
+   -0.6472
+  ],
+  "max": [
+   0.8288,
+   0.8091,
+   0.6472
+  ],
+  "size": [
+   1.659,
+   1.3113,
+   1.2944
+  ]
+ },
+ "triangles": 1340,
+ "filmTriangles": 6436,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.878,
+  "texelsPerStud": 219.4
+ },
+ "components": [
+  {
+   "name": "Box",
+   "component": "Box",
+   "kind": "atlas",
+   "triangles": 1340,
+   "sizeStuds": [
+    1.659,
+    1.3113,
+    1.2944
+   ],
+   "centerFromAssetOrigin": [
+    -0.0007,
+    0.1535,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0007,
+    -0.1535,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "TopRing": [
+   0.0,
+   0.645,
+   -0.0
+  ],
+  "HandleSouth": [
+   -0.775,
+   -0.21,
+   -0.0
+  ],
+  "HandleNorth": [
+   0.775,
+   -0.21,
+   0.0
+  ],
+  "BaseCenter": [
+   0.0,
+   -0.49,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "size": [
+     1.08,
+     0.98,
+     1.28
+    ]
+   },
+   {
+    "center": [
+     0.0,
+     0.63,
+     -0.0
+    ],
+    "size": [
+     0.1,
+     0.3,
+     0.3
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Cargo",
+  "Lockable"
+ ],
+ "labels": [
+  {
+   "texto": "ROOF 7",
+   "altura_studs": 0.16,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f4ead2",
+   "componente": "Box",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "ROOF 7",
+   "altura_studs": 0.16,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f4ead2",
+   "componente": "Box",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "UPPER DISTRICT",
+   "altura_studs": 0.069,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "Box",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "UPPER DISTRICT",
+   "altura_studs": 0.069,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "Box",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "A argola do topo é o ponto que o mosquetão de trava segura.",
+  "Uma caixa física por entrega; a colisão tem dois volumes simples."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "pacote2",
+  "filmObjects": [
+   "Pacote",
+   "Pacote_txt",
+   "Pacote_txt2"
+  ],
+  "tapes": [
+   2,
+   3
+  ]
+ },
+ "refs": [
+  "VHS-02A",
+  "VHS-02B",
+  "VHS-02C",
+  "REF-005"
+ ],
+ "use": "Encomenda do primeiro circuito. Peso, estado e dono pertencem ao servidor; o modelo é só a casca visual.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "CargoBoxRoof7.glb",
+ "glbBytes": 596800
+}

@@ -1,0 +1,138 @@
+{
+ "id": "UPT-TRN-011",
+ "name": "BoardingPlank",
+ "title": "Prancha de embarque articulada",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "dobradiça",
+ "boundsStuds": {
+  "min": [
+   -1.161,
+   -0.0914,
+   -0.9753
+  ],
+  "max": [
+   1.1606,
+   0.0914,
+   0.0913
+  ],
+  "size": [
+   2.3217,
+   0.1828,
+   1.0667
+  ]
+ },
+ "triangles": 232,
+ "filmTriangles": 232,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.891,
+  "texelsPerStud": 202.4
+ },
+ "components": [
+  {
+   "name": "Plank",
+   "component": "Plank",
+   "kind": "atlas",
+   "triangles": 232,
+   "sizeStuds": [
+    2.3217,
+    0.1828,
+    1.0667
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    0.0,
+    -0.442
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    0.0,
+    0.442
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "Plank": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": 88,
+   "unit": "graus"
+  }
+ },
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.0002,
+     0.0,
+     -0.442
+    ],
+    "size": [
+     2.3217,
+     0.1828,
+     1.0667
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Animatable",
+  "Walkable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "prancha",
+  "filmObjects": [
+   "Prancha"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A"
+ ],
+ "use": "Ponte entre a doca e a plataforma encostada.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "Plank": 0
+   }
+  },
+  {
+   "pose": {
+    "Plank": 88
+   }
+  }
+ ],
+ "glb": "BoardingPlank.glb",
+ "glbBytes": 187476
+}

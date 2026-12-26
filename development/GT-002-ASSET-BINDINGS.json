@@ -1,0 +1,232 @@
+{
+  "version": "1.0",
+  "scope": "design-only; not runtime verified",
+  "assetSourceCommit": "a90096f59c1a9bc3c192fbb8b1d080b368da3456",
+  "assets": [
+    {
+      "priority": "required",
+      "id": "UPT-EQP-001",
+      "status": "READY",
+      "role": "visual exclusivo da carga UPPER, TopRing/BaseCenter",
+      "glb": "assets/uptown/equipment/CargoBoxRoof7/CargoBoxRoof7.glb",
+      "manifest": "assets/uptown/equipment/CargoBoxRoof7/CargoBoxRoof7.json",
+      "preview": "assets/uptown/previews/CargoBoxRoof7.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-PRP-012",
+      "status": "READY",
+      "role": "somente CrateMedium isolado, etiquetas LOCAL/RETURN",
+      "glb": "assets/uptown/props/WoodCrateKit/WoodCrateKit.glb",
+      "manifest": "assets/uptown/props/WoodCrateKit/WoodCrateKit.json",
+      "preview": "assets/uptown/previews/WoodCrateKit.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-EQP-003",
+      "status": "READY",
+      "role": "OPEN/LOCKED do pickup autoritativo, Drum/lâmpadas",
+      "glb": "assets/uptown/equipment/CargoLock/CargoLock.glb",
+      "manifest": "assets/uptown/equipment/CargoLock/CargoLock.json",
+      "preview": "assets/uptown/previews/CargoLock.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-EQP-005",
+      "status": "READY",
+      "role": "mosquetão de linha pessoal cosmética",
+      "glb": "assets/uptown/equipment/CarabinerSmall/CarabinerSmall.glb",
+      "manifest": "assets/uptown/equipment/CarabinerSmall/CarabinerSmall.json",
+      "preview": "assets/uptown/previews/CarabinerSmall.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-INF-001",
+      "status": "READY",
+      "role": "bancada de roletes Dispatch",
+      "glb": "assets/uptown/infrastructure/DispatchConveyor/DispatchConveyor.glb",
+      "manifest": "assets/uptown/infrastructure/DispatchConveyor/DispatchConveyor.json",
+      "preview": "assets/uptown/previews/DispatchConveyor.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-INF-002",
+      "status": "READY",
+      "role": "berço decorativo na central",
+      "glb": "assets/uptown/infrastructure/DispatchTray/DispatchTray.glb",
+      "manifest": "assets/uptown/infrastructure/DispatchTray/DispatchTray.json",
+      "preview": "assets/uptown/previews/DispatchTray.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-INF-010",
+      "status": "READY",
+      "role": "corrimão alinhado a proxy existente",
+      "glb": "assets/uptown/infrastructure/SafetyRailStreet4/SafetyRailStreet4.glb",
+      "manifest": "assets/uptown/infrastructure/SafetyRailStreet4/SafetyRailStreet4.json",
+      "preview": "assets/uptown/previews/SafetyRailStreet4.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-INF-030",
+      "status": "READY",
+      "role": "casca placa térrea, dígitos dinâmicos",
+      "glb": "assets/uptown/infrastructure/GravityFlipBoard/GravityFlipBoard.glb",
+      "manifest": "assets/uptown/infrastructure/GravityFlipBoard/GravityFlipBoard.json",
+      "preview": "assets/uptown/previews/GravityFlipBoard.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-INF-031",
+      "status": "READY",
+      "role": "placa Roof7, dígitos dinâmicos",
+      "glb": "assets/uptown/infrastructure/GravityReturnBoard/GravityReturnBoard.glb",
+      "manifest": "assets/uptown/infrastructure/GravityReturnBoard/GravityReturnBoard.json",
+      "preview": "assets/uptown/previews/GravityReturnBoard.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-ARC-018",
+      "status": "READY",
+      "role": "terminal Local; quiosque estático",
+      "glb": "assets/uptown/architecture/MarasKiosk/MarasKiosk.glb",
+      "manifest": "assets/uptown/architecture/MarasKiosk/MarasKiosk.json",
+      "preview": "assets/uptown/previews/MarasKiosk.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-ARC-012",
+      "status": "ADAPT",
+      "role": "fachada/balcão/awning adaptados em vez da loja completa",
+      "glb": "assets/uptown/architecture/Roof7Shop/Roof7Shop.glb",
+      "manifest": "assets/uptown/architecture/Roof7Shop/Roof7Shop.json",
+      "preview": "assets/uptown/previews/Roof7Shop.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "required",
+      "id": "UPT-INF-032",
+      "status": "READY",
+      "role": "placas: selecionar peças pertinentes, ocultar instruções de recursos futuros",
+      "glb": "assets/uptown/infrastructure/StationSignsA/StationSignsA.glb",
+      "manifest": "assets/uptown/infrastructure/StationSignsA/StationSignsA.json",
+      "preview": "assets/uptown/previews/StationSignsA.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "optional",
+      "id": "UPT-INF-003",
+      "status": "READY",
+      "role": "decoração de operação, não lift",
+      "glb": "assets/uptown/infrastructure/DispatchControlPanel/DispatchControlPanel.glb",
+      "manifest": "assets/uptown/infrastructure/DispatchControlPanel/DispatchControlPanel.json",
+      "preview": "assets/uptown/previews/DispatchControlPanel.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "optional",
+      "id": "UPT-INF-023",
+      "status": "READY",
+      "role": "relógio da central, sem horário enganoso",
+      "glb": "assets/uptown/infrastructure/DispatchWallClock/DispatchWallClock.glb",
+      "manifest": "assets/uptown/infrastructure/DispatchWallClock/DispatchWallClock.json",
+      "preview": "assets/uptown/previews/DispatchWallClock.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "optional",
+      "id": "UPT-INF-012",
+      "status": "READY",
+      "role": "somente peça relevante decorativa",
+      "glb": "assets/uptown/infrastructure/AnchorRings/AnchorRings.glb",
+      "manifest": "assets/uptown/infrastructure/AnchorRings/AnchorRings.json",
+      "preview": "assets/uptown/previews/AnchorRings.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "optional",
+      "id": "UPT-EQP-014",
+      "status": "READY",
+      "role": "linha cosmética, nenhuma força adicional",
+      "glb": "assets/uptown/equipment/TetherParts/TetherParts.glb",
+      "manifest": "assets/uptown/equipment/TetherParts/TetherParts.json",
+      "preview": "assets/uptown/previews/TetherParts.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "optional",
+      "id": "UPT-EQP-010",
+      "status": "ADAPT",
+      "role": "adaptar a R15, não importar estados juntos",
+      "glb": "assets/uptown/equipment/VisitorBelt/VisitorBelt.glb",
+      "manifest": "assets/uptown/equipment/VisitorBelt/VisitorBelt.json",
+      "preview": "assets/uptown/previews/VisitorBelt.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "optional",
+      "id": "UPT-EQP-011",
+      "status": "ADAPT",
+      "role": "referência analógica p/ peça Mk II original",
+      "glb": "assets/uptown/equipment/VisitorBeltIndicator/VisitorBeltIndicator.glb",
+      "manifest": "assets/uptown/equipment/VisitorBeltIndicator/VisitorBeltIndicator.json",
+      "preview": "assets/uptown/previews/VisitorBeltIndicator.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "optional",
+      "id": "UPT-EQP-006",
+      "status": "READY",
+      "role": "vara exposta, resgate futuro",
+      "glb": "assets/uptown/equipment/RecoveryHookPole/RecoveryHookPole.glb",
+      "manifest": "assets/uptown/equipment/RecoveryHookPole/RecoveryHookPole.json",
+      "preview": "assets/uptown/previews/RecoveryHookPole.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "optional",
+      "id": "UPT-EQP-007",
+      "status": "READY",
+      "role": "suporte fixo da vara",
+      "glb": "assets/uptown/equipment/RecoveryRack/RecoveryRack.glb",
+      "manifest": "assets/uptown/equipment/RecoveryRack/RecoveryRack.json",
+      "preview": "assets/uptown/previews/RecoveryRack.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "optional",
+      "id": "UPT-INF-021",
+      "status": "READY",
+      "role": "relógio decorativo se legível e sem confusão",
+      "glb": "assets/uptown/infrastructure/StreetPostClock/StreetPostClock.glb",
+      "manifest": "assets/uptown/infrastructure/StreetPostClock/StreetPostClock.json",
+      "preview": "assets/uptown/previews/StreetPostClock.jpg",
+      "integrationStatus": "NOT_RUN"
+    },
+    {
+      "priority": "deferred",
+      "id": "UPT-CHR-002",
+      "status": "ADAPT",
+      "role": "rig e animação futuros; opcional estátua não interativa se aprovada",
+      "glb": "assets/uptown/characters/Nico/Nico.glb",
+      "manifest": "assets/uptown/characters/Nico/Nico.json",
+      "preview": "assets/uptown/previews/Nico.jpg",
+      "integrationStatus": "NOT_RUN"
+    }
+  ],
+  "missingOriginals": [
+    "backpack/strap harness (make minimal original)",
+    "Gravity Controller Mk II (make minimal original wrist visual)"
+  ],
+  "future": "Remaining library deferred pending task gates"
+}

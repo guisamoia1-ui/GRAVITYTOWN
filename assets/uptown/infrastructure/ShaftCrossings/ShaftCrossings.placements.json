@@ -1,0 +1,5 @@
+{"format": ["x", "y", "z", "qx", "qy", "qz", "qw", "sx", "sy", "sz"],
+ "items": [
+{"asset": "TownsfolkSimple", "component": "Person1", "at": [[-2.9, 17.28, 1.4, 0.0, -0.2588, 0.0, 0.9659, 0.93, 0.93, 0.93]]},
+{"asset": "TownsfolkSimple", "component": "Person3", "at": [[3.0, 17.28, 1.7, 0.0, -0.0872, 0.0, 0.9962, 0.93, 0.93, 0.93]]}
+]}

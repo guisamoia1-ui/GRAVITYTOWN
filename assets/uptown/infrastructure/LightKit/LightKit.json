@@ -1,0 +1,350 @@
+{
+ "id": "UPT-INF-053",
+ "name": "LightKit",
+ "title": "Cordão de luzes de 10 studs, lanterna e giroflex",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "ponto de fixação do cordão",
+ "boundsStuds": {
+  "min": [
+   -9.7611,
+   -0.98,
+   -0.3517
+  ],
+  "max": [
+   5.0072,
+   0.2003,
+   0.3517
+  ],
+  "size": [
+   14.7683,
+   1.1803,
+   0.7033
+  ]
+ },
+ "triangles": 1630,
+ "filmTriangles": 1630,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.037,
+  "texelsPerStud": 53.8
+ },
+ "components": [
+  {
+   "name": "StringLights",
+   "component": "StringLights",
+   "kind": "atlas",
+   "triangles": 166,
+   "sizeStuds": [
+    10.0145,
+    0.7561,
+    0.0543
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.3505,
+    -0.0029
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.3505,
+    0.0029
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "HangingLantern",
+   "component": "HangingLantern",
+   "kind": "atlas",
+   "triangles": 104,
+   "sizeStuds": [
+    0.7214,
+    0.701,
+    0.7033
+   ],
+   "centerFromAssetOrigin": [
+    -7.5,
+    -0.1502,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -7.5,
+    -0.5,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.3498,
+    -0.0
+   ],
+   "openEdges": 28,
+   "doubleSided": true
+  },
+  {
+   "name": "BeaconBase",
+   "component": "BeaconBase",
+   "kind": "atlas",
+   "triangles": 64,
+   "sizeStuds": [
+    0.5221,
+    0.1421,
+    0.5221
+   ],
+   "centerFromAssetOrigin": [
+    -9.5,
+    -0.43,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -9.5,
+    -0.5,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.07,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "BeaconReflector",
+   "component": "BeaconReflector",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.051,
+    0.2428,
+    0.2628
+   ],
+   "centerFromAssetOrigin": [
+    -9.5,
+    -0.22,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -9.5,
+    -0.5,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.28,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "StringLights_Glow",
+   "component": "StringLights",
+   "kind": "neon",
+   "triangles": 864,
+   "sizeStuds": [
+    8.24,
+    0.688,
+    0.24
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.636,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.636,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "HangingLantern_Glow",
+   "component": "HangingLantern",
+   "kind": "neon",
+   "triangles": 140,
+   "sizeStuds": [
+    0.3315,
+    0.34,
+    0.3153
+   ],
+   "centerFromAssetOrigin": [
+    -7.5,
+    -0.5,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -7.5,
+    -0.5,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "BeaconBase_Glass",
+   "component": "BeaconBase",
+   "kind": "glass",
+   "triangles": 108,
+   "sizeStuds": [
+    0.42,
+    0.41,
+    0.4136
+   ],
+   "centerFromAssetOrigin": [
+    -9.5,
+    -0.155,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -9.5,
+    -0.5,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.345,
+    -0.0
+   ],
+   "openEdges": 36,
+   "doubleSided": false,
+   "colorSrgb": "#ff9d2e",
+   "transparency": 0.65
+  },
+  {
+   "name": "BeaconReflector_Glow",
+   "component": "BeaconReflector",
+   "kind": "neon",
+   "triangles": 140,
+   "sizeStuds": [
+    0.195,
+    0.2,
+    0.1854
+   ],
+   "centerFromAssetOrigin": [
+    -9.57,
+    -0.22,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -9.5,
+    -0.5,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.07,
+    -0.28,
+    0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a1f",
+   "transparency": 0
+  }
+ ],
+ "motion": {
+  "BeaconReflector": {
+   "type": "rotate",
+   "axis": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  }
+ },
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -2.3769,
+     -0.3899,
+     0.0
+    ],
+    "size": [
+     14.7683,
+     1.1803,
+     0.7033
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Lamp",
+  "Alert",
+  "Kit"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/alto3/adereco.py",
+  "function": "fio_luz, lanterna, farol",
+  "filmObjects": [
+   "Fio_luz",
+   "Farol0",
+   "Farol0_giro",
+   "Praca (lanternas)"
+  ],
+  "tapes": [
+   1,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01C",
+  "VHS-03A",
+  "REF-008"
+ ],
+ "use": "Luzes de ambiente e aviso giratório da virada.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "BeaconReflector": 0
+   }
+  },
+  {
+   "pose": {
+    "BeaconReflector": 360
+   }
+  }
+ ],
+ "glb": "LightKit.glb",
+ "glbBytes": 135496
+}

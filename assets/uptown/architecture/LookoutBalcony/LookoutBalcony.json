@@ -1,0 +1,605 @@
+{
+ "id": "UPT-ARC-014",
+ "name": "LookoutBalcony",
+ "title": "Varanda LOOKOUT",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -2.9521,
+   -0.0018,
+   -5.9047
+  ],
+  "max": [
+   2.9521,
+   19.1329,
+   5.9048
+  ],
+  "size": [
+   5.9042,
+   19.1347,
+   11.8096
+  ]
+ },
+ "triangles": 18565,
+ "filmTriangles": 19256,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_Bulbo",
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_EsmaltePetro",
+   "UPT_FlowerOrange",
+   "UPT_Foliage",
+   "UPT_IronDark",
+   "UPT_SteelMetal",
+   "UPT_WoodDark",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "Balcony__WoodLight",
+   "component": "Balcony",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 440,
+   "sizeStuds": [
+    5.165,
+    0.7833,
+    6.4042
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    12.2858,
+    2.3535
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -12.2858,
+    -2.3535
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "Balcony__EnamelTeal",
+   "component": "Balcony",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 1234,
+   "sizeStuds": [
+    5.4207,
+    19.0308,
+    11.252
+   ],
+   "centerFromAssetOrigin": [
+    0.0003,
+    9.5136,
+    0.2788
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0003,
+    -9.5136,
+    -0.2788
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Balcony__CopperMetal",
+   "component": "Balcony",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 464,
+   "sizeStuds": [
+    5.4017,
+    6.9825,
+    11.3024
+   ],
+   "centerFromAssetOrigin": [
+    0.0002,
+    14.9719,
+    0.0033
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -14.9719,
+    -0.0033
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Balcony__BrassMetal",
+   "component": "Balcony",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 1496,
+   "sizeStuds": [
+    5.3734,
+    1.518,
+    6.5724
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    14.744,
+    2.354
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -14.744,
+    -2.354
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Balcony__IronDark",
+   "component": "Balcony",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 740,
+   "sizeStuds": [
+    5.4442,
+    6.6522,
+    9.146
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    15.407,
+    1.1022
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -15.407,
+    -1.1022
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Balcony__SteelMetal",
+   "component": "Balcony",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 1728,
+   "sizeStuds": [
+    5.253,
+    0.3242,
+    5.792
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    13.8317,
+    2.6881
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -13.8317,
+    -2.6881
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Balcony__WoodDark",
+   "component": "Balcony",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 396,
+   "sizeStuds": [
+    5.9042,
+    0.1632,
+    4.5003
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    18.5017,
+    -3.2467
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -18.5017,
+    3.2467
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "Balcony__Foliage",
+   "component": "Balcony",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 9036,
+   "sizeStuds": [
+    5.578,
+    7.0645,
+    11.2535
+   ],
+   "centerFromAssetOrigin": [
+    -0.0543,
+    15.6006,
+    -0.278
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0543,
+    -15.6006,
+    0.278
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "Balcony__FlowerOrange",
+   "component": "Balcony",
+   "kind": "tile",
+   "material": "UPT_FlowerOrange",
+   "triangles": 2030,
+   "sizeStuds": [
+    5.3144,
+    6.467,
+    11.0544
+   ],
+   "centerFromAssetOrigin": [
+    0.2108,
+    15.8896,
+    -0.1155
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.2108,
+    -15.8896,
+    0.1155
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9743c",
+   "transparency": 0
+  },
+  {
+   "name": "Balcony__Glow",
+   "component": "Balcony",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 560,
+   "sizeStuds": [
+    3.7033,
+    0.8618,
+    9.2888
+   ],
+   "centerFromAssetOrigin": [
+    0.1054,
+    17.8619,
+    1.0585
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1054,
+    -17.8619,
+    -1.0585
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "Sign__Text",
+   "component": "Sign",
+   "kind": "text",
+   "material": "UPT_EnamelCream",
+   "triangles": 225,
+   "sizeStuds": [
+    1.334,
+    0.1812,
+    0.0
+   ],
+   "centerFromAssetOrigin": [
+    -0.0057,
+    17.6725,
+    -5.6485
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0057,
+    -17.6725,
+    5.6485
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Sign__EsmaltePetro",
+   "component": "Sign",
+   "kind": "plain",
+   "material": "UPT_EsmaltePetro",
+   "triangles": 88,
+   "sizeStuds": [
+    2.2,
+    0.66,
+    0.0733
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    17.6817,
+    -5.6032
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -17.6817,
+    5.6032
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f6468",
+   "transparency": 0
+  },
+  {
+   "name": "Sign__BrassMetal",
+   "component": "Sign",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 128,
+   "sizeStuds": [
+    2.011,
+    0.4714,
+    0.0306
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    17.6817,
+    -5.6415
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -17.6817,
+    5.6415
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  -3.8,
+  47.9183,
+  -30.1535
+ ],
+ "lights": [
+  {
+   "at": [
+    0.0,
+    17.0817,
+    -3.0465
+   ],
+   "colorSrgb": "#ffc07a",
+   "filmWatts": 90.0,
+   "name": "Caramanchao"
+  }
+ ],
+ "previewSpot": {
+  "at": [
+   0.0,
+   12.0817,
+   2.1535
+  ],
+  "dir": [
+   -0.7,
+   -1,
+   0.4
+  ],
+  "radius": 7
+ },
+ "placements": null,
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     11.9787,
+     2.3535
+    ],
+    "size": [
+     5.165,
+     0.169,
+     6.404
+    ]
+   },
+   {
+    "center": [
+     2.6,
+     11.7617,
+     2.3535
+    ],
+    "size": [
+     0.202,
+     0.562,
+     6.602
+    ]
+   },
+   {
+    "center": [
+     -2.6,
+     11.7617,
+     2.3535
+    ],
+    "size": [
+     0.201,
+     0.561,
+     6.601
+    ]
+   },
+   {
+    "center": [
+     0.0,
+     11.7617,
+     -0.8465
+    ],
+    "size": [
+     5.401,
+     0.561,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     0.0,
+     11.7617,
+     5.5535
+    ],
+    "size": [
+     5.4,
+     0.56,
+     0.2
+    ]
+   }
+  ],
+  "found": 5
+ },
+ "tags": [
+  "Viewpoint",
+  "Walkable"
+ ],
+ "labels": [
+  {
+   "texto": "LOOKOUT"
+  }
+ ],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "varanda",
+  "filmObjects": [
+   "Varanda",
+   "Placa_varanda",
+   "txt_LOOKOUT"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03C",
+  "REF-007"
+ ],
+ "use": "Mirante para a cidade invertida, com fileira de argolas.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.8,
+   -1,
+   0.45
+  ],
+  [
+   0.8,
+   -0.8,
+   0.6
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "LookoutBalcony.glb",
+ "glbBytes": 894216
+}

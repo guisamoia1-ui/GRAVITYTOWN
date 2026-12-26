@@ -1,0 +1,1463 @@
+{
+ "id": "UPT-ARC-012",
+ "name": "Roof7Shop",
+ "title": "Loja ROOF 7: balcão, prateleiras, cozinha",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -5.14,
+   -0.001,
+   -5.0311
+  ],
+  "max": [
+   5.1403,
+   12.8417,
+   5.0312
+  ],
+  "size": [
+   10.2803,
+   12.8427,
+   10.0623
+  ]
+ },
+ "triangles": 28210,
+ "filmTriangles": 45144,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_Blackboard",
+   "UPT_BrassMetal",
+   "UPT_BrickCream",
+   "UPT_Bulbo",
+   "UPT_CanvasStripeCopper",
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelRed",
+   "UPT_EnamelTeal",
+   "UPT_EsmaltePetro",
+   "UPT_EsmaltePlaca",
+   "UPT_EsmalteVerm",
+   "UPT_Giz",
+   "UPT_IronDark",
+   "UPT_Letreiro",
+   "UPT_RoofMetal",
+   "UPT_SteelMetal",
+   "UPT_Tinta",
+   "UPT_VidroA",
+   "UPT_VidroC",
+   "UPT_VidroPote",
+   "UPT_VidroV",
+   "UPT_WebbingOrange",
+   "UPT_WoodDark",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "Shop__WoodDark",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 1188,
+   "sizeStuds": [
+    9.0042,
+    5.9633,
+    8.1246
+   ],
+   "centerFromAssetOrigin": [
+    -0.04,
+    3.454,
+    -0.8509
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.04,
+    -3.454,
+    0.8509
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__EnamelTeal",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 1072,
+   "sizeStuds": [
+    9.221,
+    7.6424,
+    9.7534
+   ],
+   "centerFromAssetOrigin": [
+    -0.0395,
+    3.8202,
+    -0.0543
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0395,
+    -3.8202,
+    0.0543
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__CopperMetal",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 2020,
+   "sizeStuds": [
+    9.8031,
+    12.7828,
+    10.0623
+   ],
+   "centerFromAssetOrigin": [
+    -0.0398,
+    6.4503,
+    0.0001
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0398,
+    -6.4503,
+    -0.0001
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__BrickCream",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_BrickCream",
+   "triangles": 264,
+   "sizeStuds": [
+    9.0021,
+    7.9032,
+    4.5407
+   ],
+   "centerFromAssetOrigin": [
+    -0.0407,
+    4.5902,
+    -0.2996
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0407,
+    -4.5902,
+    0.2996
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb48d",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__WoodLight",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 3268,
+   "sizeStuds": [
+    8.7607,
+    6.4422,
+    5.441
+   ],
+   "centerFromAssetOrigin": [
+    -0.0703,
+    3.8608,
+    0.3805
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0703,
+    -3.8608,
+    -0.3805
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__RoofMetal",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 40,
+   "sizeStuds": [
+    10.2,
+    1.7,
+    5.8
+   ],
+   "centerFromAssetOrigin": [
+    -0.04,
+    9.69,
+    -0.33
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.04,
+    -9.69,
+    0.33
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__IronDark",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 120,
+   "sizeStuds": [
+    10.2,
+    3.9614,
+    7.7243
+   ],
+   "centerFromAssetOrigin": [
+    -0.04,
+    8.5193,
+    0.6321
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.04,
+    -8.5193,
+    -0.6321
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__CanvasStripeCopper",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeCopper",
+   "triangles": 1280,
+   "sizeStuds": [
+    9.5007,
+    0.9803,
+    2.9007
+   ],
+   "centerFromAssetOrigin": [
+    0.01,
+    7.8498,
+    3.52
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.01,
+    -7.8498,
+    -3.52
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__BrassMetal",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 924,
+   "sizeStuds": [
+    8.2742,
+    3.586,
+    6.2271
+   ],
+   "centerFromAssetOrigin": [
+    -0.005,
+    5.113,
+    0.9631
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.005,
+    -5.113,
+    -0.9631
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__SteelMetal",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 3160,
+   "sizeStuds": [
+    8.1793,
+    4.1751,
+    6.0836
+   ],
+   "centerFromAssetOrigin": [
+    0.0475,
+    4.8317,
+    0.8871
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0475,
+    -4.8317,
+    -0.8871
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__VidroC",
+   "component": "Shop",
+   "kind": "plain",
+   "material": "UPT_VidroC",
+   "triangles": 864,
+   "sizeStuds": [
+    7.7,
+    2.0804,
+    2.2332
+   ],
+   "centerFromAssetOrigin": [
+    0.2417,
+    5.0738,
+    -0.9751
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.2417,
+    -5.0738,
+    0.9751
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#a9c4bd",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__VidroV",
+   "component": "Shop",
+   "kind": "plain",
+   "material": "UPT_VidroV",
+   "triangles": 1872,
+   "sizeStuds": [
+    7.1349,
+    3.008,
+    2.7217
+   ],
+   "centerFromAssetOrigin": [
+    0.5243,
+    5.5376,
+    -0.7598
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.5243,
+    -5.5376,
+    0.7598
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4d7a56",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__EnamelCream",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 1100,
+   "sizeStuds": [
+    8.1726,
+    2.9021,
+    2.8076
+   ],
+   "centerFromAssetOrigin": [
+    0.0472,
+    5.4843,
+    -0.763
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0472,
+    -5.4843,
+    0.763
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__VidroA",
+   "component": "Shop",
+   "kind": "plain",
+   "material": "UPT_VidroA",
+   "triangles": 576,
+   "sizeStuds": [
+    6.5636,
+    2.0544,
+    1.6903
+   ],
+   "centerFromAssetOrigin": [
+    0.8092,
+    5.0622,
+    -1.2538
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.8092,
+    -5.0622,
+    1.2538
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#8a4f22",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__WebbingOrange",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_WebbingOrange",
+   "triangles": 476,
+   "sizeStuds": [
+    6.998,
+    2.8611,
+    4.5493
+   ],
+   "centerFromAssetOrigin": [
+    0.3881,
+    5.4648,
+    0.126
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.3881,
+    -5.4648,
+    -0.126
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9822b",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__EnamelRed",
+   "component": "Shop",
+   "kind": "tile",
+   "material": "UPT_EnamelRed",
+   "triangles": 612,
+   "sizeStuds": [
+    8.1691,
+    2.839,
+    4.5635
+   ],
+   "centerFromAssetOrigin": [
+    0.0472,
+    5.4095,
+    0.1494
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0472,
+    -5.4095,
+    -0.1494
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c4261d",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__Glow",
+   "component": "Shop",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 560,
+   "sizeStuds": [
+    6.313,
+    0.7218,
+    5.0985
+   ],
+   "centerFromAssetOrigin": [
+    0.8508,
+    6.7498,
+    2.0609
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.8508,
+    -6.7498,
+    -2.0609
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "Shop__Glass",
+   "component": "Shop",
+   "kind": "glass",
+   "material": "UPT_VidroPote",
+   "triangles": 128,
+   "sizeStuds": [
+    0.48,
+    0.5,
+    0.48
+   ],
+   "centerFromAssetOrigin": [
+    -2.69,
+    3.74,
+    2.22
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.69,
+    -3.74,
+    -2.22
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cfe0dc",
+   "transparency": 0.65
+  },
+  {
+   "name": "Awning__CanvasStripeCopper",
+   "component": "Awning",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeCopper",
+   "triangles": 160,
+   "sizeStuds": [
+    9.5007,
+    0.5207,
+    0.02
+   ],
+   "centerFromAssetOrigin": [
+    0.01,
+    7.13,
+    4.96
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.01,
+    -7.13,
+    -4.96
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__WoodDark",
+   "component": "Signs",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 44,
+   "sizeStuds": [
+    0.08,
+    2.3,
+    1.5
+   ],
+   "centerFromAssetOrigin": [
+    4.16,
+    5.64,
+    1.02
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.16,
+    -5.64,
+    -1.02
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__Blackboard",
+   "component": "Signs",
+   "kind": "tile",
+   "material": "UPT_Blackboard",
+   "triangles": 44,
+   "sizeStuds": [
+    0.03,
+    2.1,
+    1.3
+   ],
+   "centerFromAssetOrigin": [
+    4.11,
+    5.64,
+    1.02
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.11,
+    -5.64,
+    -1.02
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f2a28",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__EsmalteVerm",
+   "component": "Signs",
+   "kind": "plain",
+   "material": "UPT_EsmalteVerm",
+   "triangles": 220,
+   "sizeStuds": [
+    7.0503,
+    8.7511,
+    2.3461
+   ],
+   "centerFromAssetOrigin": [
+    1.5852,
+    5.9895,
+    3.1473
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.5852,
+    -5.9895,
+    -3.1473
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b4281c",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__EsmaltePetro",
+   "component": "Signs",
+   "kind": "plain",
+   "material": "UPT_EsmaltePetro",
+   "triangles": 220,
+   "sizeStuds": [
+    8.288,
+    8.6311,
+    1.6307
+   ],
+   "centerFromAssetOrigin": [
+    0.8533,
+    5.9895,
+    2.85
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.8533,
+    -5.9895,
+    -2.85
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f6468",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__BrassMetal",
+   "component": "Signs",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 768,
+   "sizeStuds": [
+    8.336,
+    8.5614,
+    2.1564
+   ],
+   "centerFromAssetOrigin": [
+    0.9723,
+    5.99,
+    3.1475
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.9723,
+    -5.99,
+    -3.1475
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__IronDark",
+   "component": "Signs",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 72,
+   "sizeStuds": [
+    6.6107,
+    2.205,
+    0.3524
+   ],
+   "centerFromAssetOrigin": [
+    1.7054,
+    8.1485,
+    3.195
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.7054,
+    -8.1485,
+    -3.195
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__Glow",
+   "component": "Signs",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 1512,
+   "sizeStuds": [
+    4.3669,
+    1.7734,
+    0.1708
+   ],
+   "centerFromAssetOrigin": [
+    0.3632,
+    9.69,
+    3.55
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.3632,
+    -9.69,
+    -3.55
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__EsmaltePlaca",
+   "component": "Signs",
+   "kind": "plain",
+   "material": "UPT_EsmaltePlaca",
+   "triangles": 88,
+   "sizeStuds": [
+    8.3534,
+    4.9404,
+    2.18
+   ],
+   "centerFromAssetOrigin": [
+    0.9463,
+    4.4098,
+    3.17
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.9463,
+    -4.4098,
+    -3.17
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#efe2c0",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__Text",
+   "component": "Signs",
+   "kind": "text",
+   "material": "UPT_Giz",
+   "triangles": 3459,
+   "sizeStuds": [
+    0.0,
+    1.5882,
+    0.9628
+   ],
+   "centerFromAssetOrigin": [
+    4.086,
+    5.6882,
+    1.0158
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.086,
+    -5.6882,
+    -1.0158
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#f3ecd8",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__TextLit",
+   "component": "Signs",
+   "kind": "textLit",
+   "material": "UPT_Letreiro",
+   "triangles": 193,
+   "sizeStuds": [
+    2.7289,
+    0.5059,
+    0.0
+   ],
+   "centerFromAssetOrigin": [
+    0.3717,
+    9.6643,
+    3.522
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.3717,
+    -9.6643,
+    -3.522
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffdf9e",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__Text_2",
+   "component": "Signs",
+   "kind": "text",
+   "material": "UPT_Tinta",
+   "triangles": 811,
+   "sizeStuds": [
+    8.1966,
+    4.4488,
+    1.3213
+   ],
+   "centerFromAssetOrigin": [
+    1.0337,
+    4.3557,
+    3.1643
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.0337,
+    -4.3557,
+    -3.1643
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#2a2723",
+   "transparency": 0
+  },
+  {
+   "name": "Signs__Text_3",
+   "component": "Signs",
+   "kind": "text",
+   "material": "UPT_EnamelCream",
+   "triangles": 1095,
+   "sizeStuds": [
+    5.7732,
+    4.5325,
+    1.021
+   ],
+   "centerFromAssetOrigin": [
+    2.0714,
+    4.2451,
+    2.8516
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.0714,
+    -4.2451,
+    -2.8516
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  -1.96,
+  59.36,
+  -44.07
+ ],
+ "lights": [
+  {
+   "at": [
+    -1.44,
+    6.24,
+    1.17
+   ],
+   "colorSrgb": "#ffb867",
+   "filmWatts": 120.0,
+   "name": "Roof7_a"
+  },
+  {
+   "at": [
+    2.36,
+    6.24,
+    1.17
+   ],
+   "colorSrgb": "#ffb867",
+   "filmWatts": 120.0,
+   "name": "Roof7_b"
+  },
+  {
+   "at": [
+    -0.04,
+    6.04,
+    -0.53
+   ],
+   "colorSrgb": "#ffb867",
+   "filmWatts": 110.0,
+   "name": "Roof7_c"
+  },
+  {
+   "at": [
+    0.56,
+    6.64,
+    4.67
+   ],
+   "colorSrgb": "#ffc98a",
+   "filmWatts": 70.0,
+   "name": "Roof7_d"
+  }
+ ],
+ "previewSpot": {
+  "at": [
+   -0.04,
+   0.64,
+   4.47
+  ],
+  "dir": [
+   -0.35,
+   -1,
+   0.3
+  ],
+  "radius": 7
+ },
+ "placements": null,
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     -0.04,
+     4.59,
+     -2.45
+    ],
+    "size": [
+     9.0,
+     7.9,
+     0.24
+    ]
+   },
+   {
+    "center": [
+     -0.04,
+     8.66,
+     -0.23
+    ],
+    "size": [
+     9.803,
+     0.243,
+     5.303
+    ]
+   },
+   {
+    "center": [
+     -0.04,
+     0.557,
+     -1.4304
+    ],
+    "size": [
+     9.004,
+     0.169,
+     6.966
+    ]
+   },
+   {
+    "center": [
+     4.34,
+     4.59,
+     -0.33
+    ],
+    "size": [
+     0.241,
+     7.901,
+     4.001
+    ]
+   },
+   {
+    "center": [
+     -4.42,
+     4.59,
+     1.345
+    ],
+    "size": [
+     0.241,
+     7.901,
+     1.251
+    ]
+   },
+   {
+    "center": [
+     -4.42,
+     4.59,
+     -1.755
+    ],
+    "size": [
+     0.242,
+     7.902,
+     1.152
+    ]
+   },
+   {
+    "center": [
+     -4.42,
+     2.34,
+     -0.23
+    ],
+    "size": [
+     0.243,
+     3.403,
+     1.903
+    ]
+   },
+   {
+    "center": [
+     0.06,
+     1.99,
+     2.07
+    ],
+    "size": [
+     6.802,
+     2.602,
+     0.082
+    ]
+   },
+   {
+    "center": [
+     -4.42,
+     7.24,
+     -0.23
+    ],
+    "size": [
+     0.243,
+     2.604,
+     1.904
+    ]
+   },
+   {
+    "center": [
+     -0.04,
+     0.34,
+     -4.93
+    ],
+    "size": [
+     9.201,
+     0.561,
+     0.201
+    ]
+   },
+   {
+    "center": [
+     -0.04,
+     0.34,
+     2.07
+    ],
+    "size": [
+     9.2,
+     0.56,
+     0.2
+    ]
+   },
+   {
+    "center": [
+     4.46,
+     0.34,
+     -1.43
+    ],
+    "size": [
+     0.202,
+     0.562,
+     7.202
+    ]
+   },
+   {
+    "center": [
+     -4.54,
+     0.34,
+     -1.43
+    ],
+    "size": [
+     0.201,
+     0.561,
+     7.201
+    ]
+   },
+   {
+    "center": [
+     0.06,
+     6.39,
+     -1.95
+    ],
+    "size": [
+     8.401,
+     0.091,
+     0.621
+    ]
+   },
+   {
+    "center": [
+     0.06,
+     5.19,
+     -1.95
+    ],
+    "size": [
+     8.401,
+     0.091,
+     0.621
+    ]
+   },
+   {
+    "center": [
+     0.06,
+     3.99,
+     -1.95
+    ],
+    "size": [
+     8.4,
+     0.09,
+     0.62
+    ]
+   },
+   {
+    "center": [
+     3.49,
+     1.99,
+     2.57
+    ],
+    "size": [
+     0.141,
+     2.601,
+     1.101
+    ]
+   },
+   {
+    "center": [
+     -3.37,
+     1.99,
+     2.57
+    ],
+    "size": [
+     0.141,
+     2.601,
+     1.101
+    ]
+   },
+   {
+    "center": [
+     0.36,
+     9.69,
+     3.47
+    ],
+    "size": [
+     4.6,
+     1.35,
+     0.06
+    ]
+   },
+   {
+    "center": [
+     0.21,
+     2.19,
+     3.15
+    ],
+    "size": [
+     3.302,
+     1.152,
+     0.061
+    ]
+   },
+   {
+    "center": [
+     5.08,
+     6.19,
+     3.17
+    ],
+    "size": [
+     0.061,
+     1.501,
+     2.301
+    ]
+   },
+   {
+    "center": [
+     3.94,
+     5.39,
+     -0.53
+    ],
+    "size": [
+     0.523,
+     0.092,
+     2.603
+    ]
+   },
+   {
+    "center": [
+     3.94,
+     3.99,
+     -0.53
+    ],
+    "size": [
+     0.522,
+     0.092,
+     2.602
+    ]
+   }
+  ],
+  "found": 23
+ },
+ "tags": [
+  "Shop",
+  "QuestGiver",
+  "Landmark"
+ ],
+ "labels": [
+  {
+   "texto": "TODAY"
+  },
+  {
+   "texto": "coffee"
+  },
+  {
+   "texto": "soup (hold it)"
+  },
+  {
+   "texto": "rope & clips"
+  },
+  {
+   "texto": "good advice: free"
+  },
+  {
+   "texto": "ROOF 7"
+  },
+  {
+   "texto": "ROOF 7"
+  },
+  {
+   "texto": "DELIVERIES"
+  },
+  {
+   "texto": "CLIP IN"
+  },
+  {
+   "texto": "BEFORE YOU GO"
+  },
+  {
+   "texto": "CLIP YOUR CUP"
+  },
+  {
+   "texto": "ROOF 7"
+  },
+  {
+   "texto": "RING FOR NICO"
+  }
+ ],
+ "notes": [
+  "Interior completo do lado do vendedor: dá para entrar com a câmera.",
+  "Fumaça e brilho de janela do filme (Baforada) não foram exportados: refazer com ParticleEmitter e luz."
+ ],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "roof7",
+  "filmObjects": [
+   "Roof7",
+   "Babado_roof7",
+   "Roof7_placas",
+   "txt_*"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03B",
+  "REF-002"
+ ],
+ "use": "Destino da entrega da caixa ROOF 7 e posto do Nico.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.45,
+   -1,
+   0.3
+  ],
+  [
+   0.6,
+   -1,
+   0.45
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "Roof7Shop.glb",
+ "glbBytes": 1307904
+}

@@ -1,0 +1,724 @@
+{
+ "id": "UPT-TRN-001",
+ "name": "CargoLift2",
+ "title": "Plataforma CARGO LIFT 2 com passageiro e barra",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do piso da plataforma (piso 0,17 acima)",
+ "boundsStuds": {
+  "min": [
+   -3.1314,
+   -0.211,
+   -2.56
+  ],
+  "max": [
+   3.1303,
+   6.9403,
+   2.7018
+  ],
+  "size": [
+   6.2617,
+   7.1514,
+   5.2618
+  ]
+ },
+ "triangles": 6113,
+ "filmTriangles": 7444,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_CheckerPlate",
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_EsmaltePetro",
+   "UPT_HazardStripe",
+   "UPT_IronDark",
+   "UPT_Juta",
+   "UPT_LampPlat",
+   "UPT_SteelMetal",
+   "UPT_WebbingOrange"
+  ]
+ },
+ "components": [
+  {
+   "name": "Platform__EnamelTeal",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 864,
+   "sizeStuds": [
+    5.6432,
+    6.5931,
+    5.0607
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    3.0855,
+    0.0003
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -3.0855,
+    -0.0003
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__HazardStripe",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_HazardStripe",
+   "triangles": 88,
+   "sizeStuds": [
+    5.0207,
+    0.0306,
+    5.1004
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    0.215,
+    0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.215,
+    -0.0002
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e0a02c",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__CheckerPlate",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_CheckerPlate",
+   "triangles": 44,
+   "sizeStuds": [
+    4.7,
+    0.12,
+    4.7
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.11,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.11,
+    -0.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5d646a",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__IronDark",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 364,
+   "sizeStuds": [
+    5.4536,
+    6.9518,
+    4.6804
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    3.3245,
+    0.3602
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -3.3245,
+    -0.3602
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__CopperMetal",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 692,
+   "sizeStuds": [
+    5.8404,
+    5.5972,
+    5.0765
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    4.0925,
+    0.0621
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -4.0925,
+    -0.0621
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__SteelMetal",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 688,
+   "sizeStuds": [
+    6.2017,
+    6.2937,
+    1.1185
+   ],
+   "centerFromAssetOrigin": [
+    -0.0005,
+    2.9504,
+    2.1425
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0005,
+    -2.9504,
+    -2.1425
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__BrassMetal",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 1776,
+   "sizeStuds": [
+    6.2617,
+    5.893,
+    4.9983
+   ],
+   "centerFromAssetOrigin": [
+    -0.0005,
+    2.9504,
+    0.0026
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0005,
+    -2.9504,
+    -0.0026
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__Juta",
+   "component": "Platform",
+   "kind": "plain",
+   "material": "UPT_Juta",
+   "triangles": 320,
+   "sizeStuds": [
+    1.32,
+    0.864,
+    1.2
+   ],
+   "centerFromAssetOrigin": [
+    -1.4,
+    1.98,
+    -0.35
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.4,
+    -1.98,
+    0.35
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b69a63",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__WebbingOrange",
+   "component": "Platform",
+   "kind": "tile",
+   "material": "UPT_WebbingOrange",
+   "triangles": 224,
+   "sizeStuds": [
+    0.9287,
+    2.7261,
+    3.3314
+   ],
+   "centerFromAssetOrigin": [
+    -1.3754,
+    1.5607,
+    0.4996
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.3754,
+    -1.5607,
+    -0.4996
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9822b",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__EsmaltePetro",
+   "component": "Platform",
+   "kind": "plain",
+   "material": "UPT_EsmaltePetro",
+   "triangles": 44,
+   "sizeStuds": [
+    0.05,
+    0.34,
+    0.95
+   ],
+   "centerFromAssetOrigin": [
+    2.5,
+    1.62,
+    -1.55
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.5,
+    -1.62,
+    1.55
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f6468",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__Text",
+   "component": "Platform",
+   "kind": "text",
+   "material": "UPT_EnamelCream",
+   "triangles": 429,
+   "sizeStuds": [
+    4.1206,
+    1.7526,
+    1.3708
+   ],
+   "centerFromAssetOrigin": [
+    0.4997,
+    0.7796,
+    -1.8746
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4997,
+    -0.7796,
+    1.8746
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Platform__Glow",
+   "component": "Platform",
+   "kind": "neon",
+   "material": "UPT_LampPlat",
+   "triangles": 384,
+   "sizeStuds": [
+    5.7204,
+    0.3807,
+    0.3807
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    6.75,
+    2.35
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -6.75,
+    -2.35
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb14a",
+   "transparency": 0
+  },
+  {
+   "name": "PassengerBar__HazardStripe",
+   "component": "PassengerBar",
+   "kind": "tile",
+   "material": "UPT_HazardStripe",
+   "triangles": 40,
+   "sizeStuds": [
+    0.13,
+    0.1236,
+    2.0
+   ],
+   "centerFromAssetOrigin": [
+    2.42,
+    1.35,
+    0.38
+   ],
+   "pivotFromAssetOrigin": [
+    2.42,
+    1.35,
+    -0.62
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e0a02c",
+   "transparency": 0
+  },
+  {
+   "name": "PassengerBar__BrassMetal",
+   "component": "PassengerBar",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 48,
+   "sizeStuds": [
+    0.24,
+    0.26,
+    0.26
+   ],
+   "centerFromAssetOrigin": [
+    2.42,
+    1.35,
+    -0.62
+   ],
+   "pivotFromAssetOrigin": [
+    2.42,
+    1.35,
+    -0.62
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "PassengerBar__SteelMetal",
+   "component": "PassengerBar",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 108,
+   "sizeStuds": [
+    0.194,
+    0.2,
+    0.197
+   ],
+   "centerFromAssetOrigin": [
+    2.417,
+    1.35,
+    1.38
+   ],
+   "pivotFromAssetOrigin": [
+    2.42,
+    1.35,
+    -0.62
+   ],
+   "pivotFromMeshCenter": [
+    0.003,
+    0.0,
+    -2.0
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  }
+ ],
+ "motion": {
+  "PassengerBar": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 84,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "PassengerAnchor": [
+   2.12,
+   2.35,
+   1.62
+  ],
+  "GuideWest": [
+   2.9,
+   0.1,
+   2.4
+  ],
+  "GuideEast": [
+   -2.9,
+   0.1,
+   2.4
+  ],
+  "CableWest": [
+   1.1,
+   6.9,
+   2.35
+  ],
+  "CableEast": [
+   -1.1,
+   6.9,
+   2.35
+  ],
+  "PassengerSpot": [
+   1.4,
+   0.17,
+   0.6
+  ],
+  "CargoTray": [
+   0.97,
+   0.4,
+   -2.42
+  ]
+ },
+ "filmPosition": null,
+ "lights": [],
+ "previewSpot": null,
+ "placements": {
+  "file": "CargoLift2.placements.json",
+  "total": 4,
+  "byAsset": {
+   "WoodCrateKit/CrateLarge": 4
+  }
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     -0.03,
+     -0.0
+    ],
+    "size": [
+     5.06,
+     0.4,
+     5.06
+    ]
+   },
+   {
+    "center": [
+     -1.2,
+     1.2,
+     -2.42
+    ],
+    "size": [
+     2.44,
+     2.1,
+     0.15
+    ]
+   },
+   {
+    "center": [
+     2.17,
+     1.2,
+     -2.42
+    ],
+    "size": [
+     0.5,
+     2.1,
+     0.15
+    ]
+   },
+   {
+    "center": [
+     -2.42,
+     1.2,
+     -0.16
+    ],
+    "size": [
+     0.15,
+     2.1,
+     4.5
+    ]
+   },
+   {
+    "center": [
+     2.42,
+     1.2,
+     -1.52
+    ],
+    "size": [
+     0.15,
+     2.1,
+     1.8
+    ]
+   },
+   {
+    "center": [
+     2.42,
+     1.2,
+     1.94
+    ],
+    "size": [
+     0.15,
+     2.1,
+     0.32
+    ]
+   },
+   {
+    "center": [
+     -0.0,
+     3.2,
+     2.35
+    ],
+    "size": [
+     5.6,
+     6.2,
+     0.34
+    ]
+   }
+  ],
+  "found": 7
+ },
+ "tags": [
+  "Transport",
+  "Animatable"
+ ],
+ "labels": [
+  {
+   "texto": "LIFT 2"
+  },
+  {
+   "texto": "PASSENGER"
+  }
+ ],
+ "notes": [
+  "Caixotes entram pela lista de encaixes: dá para tirar ou trocar.",
+  "Trilho, cabos e roldanas ficam em DispatchHall e LiftTower."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "plataforma2",
+  "filmObjects": [
+   "Plataforma",
+   "Plat_barra",
+   "Carga0..3",
+   "Carga_macia",
+   "Plat_placa",
+   "Plataforma_luz",
+   "Plat_txt"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02C",
+  "VHS-03A",
+  "REF-004-Q1"
+ ],
+ "use": "Elevador de carga da central até a doca da ROOF 7. A posição pertence ao servidor.",
+ "previewFront": false,
+ "previewDirs": null,
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {
+    "PassengerBar": 0
+   }
+  },
+  {
+   "pose": {
+    "PassengerBar": 84
+   }
+  }
+ ],
+ "glb": "CargoLift2.glb",
+ "glbBytes": 294152
+}

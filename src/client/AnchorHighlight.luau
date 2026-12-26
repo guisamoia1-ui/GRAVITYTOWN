@@ -1,0 +1,62 @@
+--!strict
+-- AnchorHighlight: shows which anchor a press would grab. It asks the same rule the simulation uses, so the
+-- outline never promises an anchor that the server would refuse.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local PlayerTraversal = require(GravityLab.Simulation.PlayerTraversal)
+local WorldRegistry = require(GravityLab.WorldRegistry)
+local LocalAvatar = require(script.Parent.LocalAvatar)
+
+local INTERVAL = 0.1
+
+local AnchorHighlight = {}
+
+local currentId: string? = nil
+
+function AnchorHighlight.getTargetId(): string?
+	return currentId
+end
+
+function AnchorHighlight.start()
+	local highlight = Instance.new("Highlight")
+	highlight.Name = "AnchorHighlight"
+	highlight.FillTransparency = 0.6
+	highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+	highlight.Enabled = false
+	highlight.Parent = script
+
+	local elapsed = 0
+	RunService.PreRender:Connect(function(deltaTime)
+		elapsed += deltaTime
+		if elapsed < INTERVAL then
+			return
+		end
+		elapsed = 0
+
+		local root = LocalAvatar.getRoot()
+		local state = LocalAvatar.getState()
+		local part: BasePart? = nil
+		currentId = nil
+		if root and state then
+			if state.State == "ANCHORED" then
+				local anchor = WorldRegistry.getAnchor(state.AnchorId)
+				part = if anchor then anchor.part else nil
+				highlight.FillColor = Color3.fromRGB(120, 230, 140)
+			elseif state.State ~= "RECOVERING" then
+				local anchor = PlayerTraversal.findAnchor(root.Position)
+				if anchor then
+					part = anchor.part
+					currentId = anchor.id
+				end
+				highlight.FillColor = Color3.fromRGB(255, 200, 90)
+			end
+		end
+		highlight.Adornee = part
+		highlight.Enabled = part ~= nil
+	end)
+end
+
+return AnchorHighlight

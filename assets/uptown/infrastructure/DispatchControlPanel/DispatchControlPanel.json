@@ -1,0 +1,268 @@
+{
+ "id": "UPT-INF-003",
+ "name": "DispatchControlPanel",
+ "title": "Painel mecânico da central: volante, manômetros e alavanca",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -1.3511,
+   0.0,
+   -0.621
+  ],
+  "max": [
+   1.3511,
+   5.041,
+   0.45
+  ],
+  "size": [
+   2.7021,
+   5.041,
+   1.0711
+  ]
+ },
+ "triangles": 1700,
+ "filmTriangles": 1700,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.834,
+  "texelsPerStud": 130.7
+ },
+ "components": [
+  {
+   "name": "Body",
+   "component": "Body",
+   "kind": "atlas",
+   "triangles": 968,
+   "sizeStuds": [
+    2.7021,
+    5.041,
+    1.0504
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    2.5205,
+    -0.0752
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -2.5205,
+    0.0752
+   ],
+   "openEdges": 264,
+   "doubleSided": false
+  },
+  {
+   "name": "Wheel",
+   "component": "Wheel",
+   "kind": "atlas",
+   "triangles": 440,
+   "sizeStuds": [
+    1.0962,
+    1.1042,
+    0.3521
+   ],
+   "centerFromAssetOrigin": [
+    0.75,
+    3.15,
+    -0.445
+   ],
+   "pivotFromAssetOrigin": [
+    0.75,
+    3.15,
+    -0.52
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.075
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Lever",
+   "component": "Lever",
+   "kind": "atlas",
+   "triangles": 196,
+   "sizeStuds": [
+    0.2842,
+    1.2806,
+    0.2642
+   ],
+   "centerFromAssetOrigin": [
+    -0.25,
+    3.1315,
+    -0.42
+   ],
+   "pivotFromAssetOrigin": [
+    -0.25,
+    2.62,
+    -0.42
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.5115,
+    0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Body_Glow",
+   "component": "Body",
+   "kind": "neon",
+   "triangles": 96,
+   "sizeStuds": [
+    0.65,
+    0.2,
+    0.07
+   ],
+   "centerFromAssetOrigin": [
+    -0.625,
+    3.3,
+    -0.185
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.625,
+    -3.3,
+    0.185
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ffab3d",
+   "transparency": 0
+  }
+ ],
+ "motion": {
+  "Lever": {
+   "type": "rotate",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "min": 0,
+   "max": -55,
+   "unit": "graus"
+  },
+  "Wheel": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "LeverHandle": [
+   -0.25,
+   3.6,
+   -0.42
+  ],
+  "WheelHub": [
+   0.75,
+   3.15,
+   -0.52
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     1.25,
+     -0.0
+    ],
+    "size": [
+     2.7,
+     2.6,
+     1.0
+    ]
+   },
+   {
+    "center": [
+     0.0,
+     3.8,
+     0.1
+    ],
+    "size": [
+     2.7,
+     2.5,
+     0.6
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Station",
+  "Animatable",
+  "Interactable"
+ ],
+ "labels": [],
+ "notes": [
+  "Os canos que subiam pela parede do galpão ficaram fora."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "painel",
+  "filmObjects": [
+   "Painel",
+   "Volante",
+   "Alavanca_painel"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02C",
+  "REF-005"
+ ],
+ "use": "Ponto de interação que chama a plataforma.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "Lever": 0,
+    "Wheel": 0
+   }
+  },
+  {
+   "pose": {
+    "Lever": -55,
+    "Wheel": 360
+   }
+  }
+ ],
+ "glb": "DispatchControlPanel.glb",
+ "glbBytes": 495948
+}

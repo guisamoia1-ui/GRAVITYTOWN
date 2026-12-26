@@ -1,0 +1,246 @@
+<#
+.SYNOPSIS
+    Turns the original GLB models into data a place file can carry. Needs only Windows PowerShell 5.1.
+
+.DESCRIPTION
+    Reads src/gt002/art/catalog.json (which pieces of which models) and src/gt002/art/districts/*.json (where they
+    stand, one file per district) and
+    writes to build/art, which is generated and not versioned:
+      data/*.txt        meshes and colour textures, Base64, in pieces below Roblox's 200,000-character limit
+      world.model.json  origins, simple collision boxes, blocks, sign and display parts
+    The sources in assets/uptown are only read. Nothing is uploaded and no asset id is used or invented.
+    The same sources always give the same output. Run tools/build-gt002.ps1 for the whole place.
+#>
+[CmdletBinding()]
+param([string]$OutputDirectory = 'build/art')
+
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2
+
+$root = Split-Path -Parent $PSScriptRoot
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$pieceLength = 180000
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions
+
+$catalog = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/catalog.json'), $utf8) | ConvertFrom-Json
+$districtFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/districts') -Filter '*.json' | Sort-Object Name)
+$target = Join-Path $root $OutputDirectory
+$data = Join-Path $target 'data'
+if (Test-Path -LiteralPath $data) { Remove-Item -LiteralPath $data -Recurse -Force }
+New-Item -ItemType Directory -Force $data | Out-Null
+
+function Get-Field($object, [string]$name, $fallback = $null) {
+    $property = $object.PSObject.Properties[$name]
+    if ($null -eq $property) { return $fallback }
+    return , $property.Value
+}
+function Get-SourcePath([string]$relative) { Join-Path $root ($relative -replace '/', '\') }
+function ConvertTo-Rgb([string]$hex) { 1, 3, 5 | ForEach-Object { [Convert]::ToInt32($hex.Substring($_, 2), 16) } }
+
+$script:totalBytes = 0
+function Write-Blob([string]$name, [byte[]]$bytes) {
+    $text = [Convert]::ToBase64String($bytes)
+    $script:totalBytes += $bytes.Length
+    $count = [int][Math]::Ceiling($text.Length / $pieceLength)
+    for ($i = 0; $i -lt $count; $i++) {
+        $piece = $text.Substring($i * $pieceLength, [Math]::Min($pieceLength, $text.Length - $i * $pieceLength))
+        [IO.File]::WriteAllText((Join-Path $data "$name.$($i + 1).txt"), $piece, $utf8)
+    }
+    return $count
+}
+
+$textures = [ordered]@{}
+function Add-Texture([string]$name, [byte[]]$file, [int]$size) {
+    if (-not $textures.Contains($name)) { $textures[$name] = Write-Blob "t.$name" ([Bc1]::Encode($file, $size)) }
+}
+
+$assets = [ordered]@{}
+$report = New-Object System.Collections.ArrayList
+foreach ($entry in $catalog.assets.PSObject.Properties) {
+    $asset = $entry.Value
+    $file = New-Object GltfFile (Get-SourcePath $asset.glb)
+    $groups = [ordered]@{}
+    $triangles = 0
+    foreach ($item in $asset.groups.PSObject.Properties) {
+        $group = $item.Value
+        $nodes = @($group.nodes)
+        $colors = Get-Field $group 'nodeColors'
+        $origin = if (Get-Field $group 'centered') { $file.Translation($nodes[0]) } else { [double[]](Get-Field $asset 'origin' @(0, 0, 0)) }
+        $mesh = New-Object GltfMesh
+        for ($i = 0; $i -lt $nodes.Count; $i++) {
+            $color = $null
+            if ($null -ne $colors) { $color = [byte[]](@(ConvertTo-Rgb $colors[$i]) + 255) }
+            $file.AddNode($mesh, $nodes[$i], [double[]]$origin, $color)
+        }
+        $keep = Get-Field $asset 'keep'
+        $drop = Get-Field $group 'drop'
+        if ($null -ne $keep) {
+            [double[][]]$boxes = @(foreach ($box in $drop) { , [double[]]$box })
+            $mesh.Filter([double[]]$keep, $boxes)
+        }
+        $blob = $mesh.ToBlob()
+        $info = [ordered]@{
+            pieces = Write-Blob "m.$($entry.Name).$($item.Name)" $blob
+            center = @($mesh.Center | ForEach-Object { [Math]::Round($_, 5) })
+            material = $group.material
+        }
+        $texture = Get-Field $group 'texture'
+        if ($texture -eq 'atlas') {
+            $info.texture = $entry.Name
+            Add-Texture $entry.Name ($file.Image('_Color')) $asset.atlasSize
+        } elseif ($null -ne $texture) {
+            $info.texture = $texture
+            Add-Texture $texture ([GltfFile]::ReadFile((Get-SourcePath "assets/uptown/materials/$texture/${texture}_Color.jpg"))) (Get-Field $catalog.tileSize $texture $catalog.tileSize.default)
+        }
+        $flat = Get-Field $group 'color'
+        if ($null -ne $flat) { $info.color = @(ConvertTo-Rgb $flat) }
+        $pivot = Get-Field $group 'pivot'
+        if ($null -ne $pivot) { $info.pivot = $pivot }
+        $groups[$item.Name] = $info
+        $triangles += $mesh.Triangles.Count
+    }
+    $assets[$entry.Name] = [ordered]@{ groups = $groups; attachments = Get-Field $asset 'attachments' ([ordered]@{}) }
+    [void]$report.Add("  $($entry.Name): $($groups.Count) meshes, $triangles triangles")
+}
+# --- architecture drawn by code: one mesh per material for each composition
+foreach ($item in $catalog.kit.materials.PSObject.Properties) {
+    $texture = Get-Field $item.Value 'texture'
+    $source = if ($null -ne $texture) { Get-SourcePath "assets/uptown/materials/$texture/$texture.json" }
+    if ($null -ne $source) {
+        $manifest = $utf8.GetString([GltfFile]::ReadFile($source)) | ConvertFrom-Json
+        [CityKit]::StudsPerTile[$item.Name] = [double](Get-Field $manifest 'studsPerTile' 4)
+    }
+}
+foreach ($name in $catalog.kit.compositions) {
+    $kit = [OldUptown]::Build($name)
+    $groups = [ordered]@{}
+    $triangles = 0
+    foreach ($material in @($kit.Meshes.Keys)) {
+        $look = Get-Field $catalog.kit.materials $material
+        if ($null -eq $look) { throw "$name uses '$material', which has no look in catalog.json" }
+        $mesh = $kit.Meshes[$material]
+        $blob = $mesh.ToBlob()
+        $info = [ordered]@{
+            pieces = Write-Blob "m.$name.$material" $blob
+            center = @($mesh.Center | ForEach-Object { [Math]::Round($_, 5) })
+            material = $look.material
+        }
+        $texture = Get-Field $look 'texture'
+        if ($null -ne $texture) {
+            $info.texture = $texture
+            Add-Texture $texture ([GltfFile]::ReadFile((Get-SourcePath "assets/uptown/materials/$texture/${texture}_Color.jpg"))) (Get-Field $catalog.tileSize $texture $catalog.tileSize.default)
+        }
+        $flat = Get-Field $look 'color'
+        if ($null -ne $flat) { $info.color = @(ConvertTo-Rgb $flat) }
+        $see = Get-Field $look 'transparency'
+        if ($null -ne $see) { $info.transparency = $see }
+        if ($name -like 'Skyline*') { $info.far = $true }
+        $groups[$material] = $info
+        $triangles += $mesh.Triangles.Count
+    }
+    $assets[$name] = [ordered]@{ groups = $groups; attachments = [ordered]@{} }
+    [void]$report.Add("  ${name}: $($groups.Count) meshes, $triangles triangles")
+}
+$index = [ordered]@{ version = 1; assets = $assets; textures = $textures }
+[IO.File]::WriteAllText((Join-Path $data 'Index.txt'), ($index | ConvertTo-Json -Depth 8 -Compress), $utf8)
+
+# --- world: one folder per placement, with its origin and its collision boxes
+function Get-Matrix([double]$yaw) {
+    $a = $yaw * [Math]::PI / 180
+    $c = [Math]::Round([Math]::Cos($a), 6); $s = [Math]::Round([Math]::Sin($a), 6)
+    return , @($c, 0, $s, 0, 1, 0, (0 - $s), 0, $c)
+}
+function Get-CFrame($position, [double]$yaw, $offset = @(0, 0, 0)) {
+    $m = Get-Matrix $yaw
+    $p = for ($r = 0; $r -lt 3; $r++) { [Math]::Round($position[$r] + $m[$r * 3] * $offset[0] + $m[$r * 3 + 1] * $offset[1] + $m[$r * 3 + 2] * $offset[2], 5) }
+    return , (@($p) + $m)
+}
+function New-Part([string]$name, $cframe, $size, [string]$color, [string]$material, $extra = @{}, $attributes = $null) {
+    $rgb = @(ConvertTo-Rgb $color | ForEach-Object { [Math]::Round($_ / 255, 4) })
+    $properties = [ordered]@{ Anchored = $true; TopSurface = 'Smooth'; BottomSurface = 'Smooth'; CFrame = $cframe; Size = $size; Color = $rgb; Material = $material }
+    foreach ($key in ($extra.Keys | Sort-Object)) { $properties[$key] = $extra[$key] }
+    $part = [ordered]@{ name = $name; className = 'Part'; properties = $properties }
+    if ($null -ne $attributes) { $part.attributes = $attributes }
+    return $part
+}
+$ghost = @{ CanCollide = $false; CanQuery = $false; CanTouch = $false; CastShadow = $false }
+$hidden = $ghost + @{ Transparency = 1 }
+
+$districts = foreach ($districtFile in $districtFiles) {
+$layout = [IO.File]::ReadAllText($districtFile.FullName, $utf8) | ConvertFrom-Json
+$children = New-Object System.Collections.ArrayList
+foreach ($place in $layout.placements) {
+    if (-not $assets.Contains($place.asset)) { throw "$($districtFile.Name): '$($place.name)' uses unknown asset '$($place.asset)'" }
+    $attributes = [ordered]@{ Asset = $place.asset }
+    $only = Get-Field $place 'groups'
+    if ($null -ne $only) {
+        foreach ($name in $only) { if (-not $assets[$place.asset].groups.Contains($name)) { throw "$($districtFile.Name): '$($place.name)' uses unknown group '$name'" } }
+        $attributes.Groups = $only -join ','
+    }
+    $parts = New-Object System.Collections.ArrayList
+    [void]$parts.Add((New-Part 'Origin' (Get-CFrame $place.position $place.yaw) @(0.2, 0.2, 0.2) '#ffffff' 'SmoothPlastic' ($hidden + @{ Tags = @('UptownArtOrigin') }) $attributes))
+    foreach ($box in $place.colliders) {
+        $solid = @{ Transparency = 1; CastShadow = $false }
+        # a volume as big as a house also stops the camera (CameraWalls); rails, lamps and planters do not
+        if ($box[3] -ge 4 -and $box[4] -ge 7 -and $box[5] -ge 4) { $solid.Tags = @('UptownWall') }
+        [void]$parts.Add((New-Part 'Collider' (Get-CFrame $place.position $place.yaw $box[0..2]) $box[3..5] '#ffffff' 'SmoothPlastic' $solid))
+    }
+    $display = Get-Field $place 'display'
+    if ($null -ne $display) {
+        [void]$parts.Add((New-Part 'Display' (Get-CFrame $place.position $place.yaw $display[0..2]) $display[3..5] '#1d2025' 'SmoothPlastic' ($ghost + @{ Tags = @('GravityBoard') })))
+    }
+    [void]$children.Add([ordered]@{ name = $place.name; className = 'Folder'; children = $parts.ToArray() })
+}
+$blocks = foreach ($block in $layout.blocks) {
+    New-Part $block.name (Get-CFrame $block.position 0) $block.size $block.color $block.material $(if ($block.collide) { @{} } else { $ghost })
+}
+# what stops the camera without being solid: awnings and pillars (CameraWalls)
+$cameraWalls = foreach ($box in $layout.cameraWalls) { New-Part 'CameraWall' (Get-CFrame $box[0..2] 0) $box[3..5] '#ffffff' 'SmoothPlastic' ($hidden + @{ Tags = @('UptownWall') }) }
+[void]$children.Add([ordered]@{ name = 'CameraWalls'; className = 'Folder'; children = @($cameraWalls) })
+$signs = foreach ($sign in $layout.signs) {
+    New-Part $sign.name (Get-CFrame $sign.position $sign.yaw) $sign.size '#1f5f63' 'SmoothPlastic' ($ghost + @{ Tags = @('UptownSign') }) ([ordered]@{ TextKey = $sign.key })
+}
+[void]$children.Add([ordered]@{ name = 'Blocks'; className = 'Folder'; children = @($blocks) })
+$terminals = foreach ($terminal in $layout.terminals) {
+    New-Part $terminal.id (Get-CFrame $terminal.position 0) @(1, 0.2, 1) '#ffffff' 'SmoothPlastic' ($hidden + @{ Tags = @('DeliveryTerminal') }) ([ordered]@{ Id = $terminal.id })
+}
+[void]$children.Add([ordered]@{ name = 'Signs'; className = 'Folder'; children = @($signs) })
+[void]$children.Add([ordered]@{ name = 'Terminals'; className = 'Folder'; children = @($terminals) })
+$lights = foreach ($light in $layout.lights) {
+    $lamp = New-Part 'Light' (Get-CFrame $light.position 0) @(0.2, 0.2, 0.2) '#ffffff' 'SmoothPlastic' $hidden
+    $lamp.children = @([ordered]@{ name = 'PointLight'; className = 'PointLight'; properties = [ordered]@{ Color = @(1, 0.698, 0.369); Range = $light.range; Brightness = $light.brightness; Shadows = $false } })
+    $lamp
+}
+[void]$children.Add([ordered]@{ name = 'Lights'; className = 'Folder'; children = @($lights) })
+$steam = foreach ($vent in $layout.steam) { New-Part 'Vent' (Get-CFrame $vent.position 0) @(0.2, 0.2, 0.2) '#ffffff' 'SmoothPlastic' ($hidden + @{ Tags = @('UptownVent') }) ([ordered]@{ Scale = $vent.size }) }
+[void]$children.Add([ordered]@{ name = 'Vents'; className = 'Folder'; children = @($steam) })
+[ordered]@{ name = $layout.name; className = 'Folder'; children = $children.ToArray() }
+}
+$world = [ordered]@{ className = 'Model'; properties = [ordered]@{ ModelStreamingMode = 'Persistent' }; children = @($districts) }
+[IO.File]::WriteAllText((Join-Path $target 'world.model.json'), ($world | ConvertTo-Json -Depth 10), $utf8)
+
+# --- the lab with its GT-002 look. Position and size are copied as they are.
+$labSource = [IO.File]::ReadAllText((Join-Path $root 'src/world/GravityLab.model.json'), $utf8) | ConvertFrom-Json
+$labLook = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/lab-look.json'), $utf8) | ConvertFrom-Json
+$looks = @{}
+foreach ($entry in $labLook.parts.PSObject.Properties) { foreach ($name in $entry.Name.Split('|')) { $looks[$name] = $entry.Value } }
+$allowed = 'Color', 'Material', 'Transparency', 'CastShadow', 'QaLabel'
+$styled = @{}
+function Set-Look($node) {
+    if ($node.PSObject.Properties['name'] -and $looks.ContainsKey($node.name)) {
+        $styled[$node.name] = $true
+        foreach ($change in $looks[$node.name].PSObject.Properties) {
+            if ($allowed -notcontains $change.Name) { throw "lab-look.json may not change '$($change.Name)' of $($node.name)" }
+            if ($change.Name -eq 'QaLabel') { $node.properties.Tags = @('LabLabelQa'); continue }
+            $value = if ($change.Name -eq 'Color') { , @(ConvertTo-Rgb $change.Value | ForEach-Object { [Math]::Round($_ / 255, 4) }) } else { $change.Value }
+            $node.properties | Add-Member -NotePropertyName $change.Name -NotePropertyValue $value -Force
+        }
+    }
+    if ($node.PSObject.Properties['children']) { foreach ($child in $node.children) { Set-Look $child } }
+}
+Set-Look $labSource
+foreach ($name in $looks.Keys) { if (-not $styled.ContainsKey($name)) { throw "lab-look.json names a part that is not in the lab: $name" } }
+[IO.File]::WriteAllText((Join-Path $target 'lab.model.json'), ($labSource | ConvertTo-Json -Depth 12), $utf8)
+
+$report | ForEach-Object { Write-Output $_ }
+Write-Output ("Built $OutputDirectory ({0} textures, {1:N2} MB of mesh and texture data)" -f $textures.Count, ($script:totalBytes / 1MB))

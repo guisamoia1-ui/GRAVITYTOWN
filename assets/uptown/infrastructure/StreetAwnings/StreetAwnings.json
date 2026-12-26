@@ -1,0 +1,463 @@
+{
+ "id": "UPT-INF-051",
+ "name": "StreetAwnings",
+ "title": "Lona da rua, babado do toldo e cordão de luzes, nos dois estados",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -9.3727,
+   -0.0017,
+   -6.808
+  ],
+  "max": [
+   9.3731,
+   6.1507,
+   6.8066
+  ],
+  "size": [
+   18.7458,
+   6.1524,
+   13.6146
+  ]
+ },
+ "triangles": 12292,
+ "filmTriangles": 12292,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_Bulbo",
+   "UPT_CanvasStripeCopper",
+   "UPT_CanvasStripeTeal",
+   "UPT_ClothTeal",
+   "UPT_IronDark",
+   "UPT_Rope"
+  ]
+ },
+ "components": [
+  {
+   "name": "StreetCanvasDown__CanvasStripeCopper",
+   "component": "StreetCanvasDown",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeCopper",
+   "triangles": 3456,
+   "sizeStuds": [
+    16.6007,
+    1.3687,
+    8.7007
+   ],
+   "centerFromAssetOrigin": [
+    0.4409,
+    4.1153,
+    -1.7438
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4409,
+    -4.1153,
+    1.7438
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "StreetCanvasUp__CanvasStripeCopper",
+   "component": "StreetCanvasUp",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeCopper",
+   "triangles": 3456,
+   "sizeStuds": [
+    16.6007,
+    2.0814,
+    8.7007
+   ],
+   "centerFromAssetOrigin": [
+    0.4409,
+    5.11,
+    -1.7438
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4409,
+    -5.11,
+    1.7438
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "AwningValanceDown__ClothTeal",
+   "component": "AwningValanceDown",
+   "kind": "tile",
+   "material": "UPT_ClothTeal",
+   "triangles": 408,
+   "sizeStuds": [
+    0.02,
+    0.4242,
+    13.6146
+   ],
+   "centerFromAssetOrigin": [
+    4.9409,
+    1.5097,
+    -0.0007
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.9409,
+    -1.5097,
+    0.0007
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#2a7074",
+   "transparency": 0
+  },
+  {
+   "name": "AwningValanceDown__CanvasStripeTeal",
+   "component": "AwningValanceDown",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeTeal",
+   "triangles": 384,
+   "sizeStuds": [
+    0.02,
+    0.4242,
+    12.7889
+   ],
+   "centerFromAssetOrigin": [
+    4.9409,
+    1.5097,
+    -0.0003
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.9409,
+    -1.5097,
+    0.0003
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "AwningValanceUp__ClothTeal",
+   "component": "AwningValanceUp",
+   "kind": "tile",
+   "material": "UPT_ClothTeal",
+   "triangles": 408,
+   "sizeStuds": [
+    0.088,
+    0.4442,
+    13.6146
+   ],
+   "centerFromAssetOrigin": [
+    4.9076,
+    1.9397,
+    -0.0007
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.9076,
+    -1.9397,
+    0.0007
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#2a7074",
+   "transparency": 0
+  },
+  {
+   "name": "AwningValanceUp__CanvasStripeTeal",
+   "component": "AwningValanceUp",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeTeal",
+   "triangles": 384,
+   "sizeStuds": [
+    0.088,
+    0.4442,
+    12.7889
+   ],
+   "centerFromAssetOrigin": [
+    4.9076,
+    1.9397,
+    -0.0003
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.9076,
+    -1.9397,
+    0.0003
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "CafeStringLightsDown__IronDark",
+   "component": "CafeStringLightsDown",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 494,
+   "sizeStuds": [
+    0.0714,
+    1.0563,
+    12.8108
+   ],
+   "centerFromAssetOrigin": [
+    4.8409,
+    0.6917,
+    0.2063
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.8409,
+    -0.6917,
+    -0.2063
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "CafeStringLightsDown__Glow",
+   "component": "CafeStringLightsDown",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 1152,
+   "sizeStuds": [
+    0.1734,
+    0.8122,
+    11.0022
+   ],
+   "centerFromAssetOrigin": [
+    4.8409,
+    0.4044,
+    0.2055
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.8409,
+    -0.4044,
+    -0.2055
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "CafeStringLightsUp__IronDark",
+   "component": "CafeStringLightsUp",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 494,
+   "sizeStuds": [
+    0.0714,
+    0.7088,
+    12.8067
+   ],
+   "centerFromAssetOrigin": [
+    4.8409,
+    1.5334,
+    0.2063
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.8409,
+    -1.5334,
+    -0.2063
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "CafeStringLightsUp__Glow",
+   "component": "CafeStringLightsUp",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 1152,
+   "sizeStuds": [
+    0.1734,
+    0.5636,
+    11.0022
+   ],
+   "centerFromAssetOrigin": [
+    4.8409,
+    1.7713,
+    0.2055
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.8409,
+    -1.7713,
+    -0.2055
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "CanvasRopes__Rope",
+   "component": "CanvasRopes",
+   "kind": "tile",
+   "material": "UPT_Rope",
+   "triangles": 504,
+   "sizeStuds": [
+    18.7458,
+    2.9436,
+    8.771
+   ],
+   "centerFromAssetOrigin": [
+    0.0002,
+    4.5408,
+    -1.7439
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -4.5408,
+    1.7439
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb68a",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  0.2591,
+  6.0003,
+  -1.2062
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": null,
+ "collision": {
+  "mode": "manual",
+  "boxes": [],
+  "found": 0
+ },
+ "tags": [
+  "GravityProp",
+  "Ambient"
+ ],
+ "labels": [],
+ "notes": [
+  "Cada pano tem dois estados prontos, Down (antes das 18h) e Up (gravidade virada). No filme a passagem é uma deformação contínua: trocar visibilidade com um corte curto ou refazer com ossos."
+ ],
+ "source": {
+  "generator": "source-generators/film/chegada.py",
+  "function": "lonas_vivas",
+  "filmObjects": [
+   "Lona_rua",
+   "Lona_cordas",
+   "Babado",
+   "Cordao_cafe"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B",
+  "VHS-01C"
+ ],
+ "use": "Panos e luzes que caem para cima: a leitura mais barata da virada.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.6,
+   -1,
+   0.35
+  ],
+  [
+   -0.8,
+   -1,
+   0.2
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "hide": [
+    "StreetCanvasUp",
+    "AwningValanceUp",
+    "CafeStringLightsUp"
+   ]
+  },
+  {
+   "hide": [
+    "StreetCanvasDown",
+    "AwningValanceDown",
+    "CafeStringLightsDown"
+   ]
+  }
+ ],
+ "glb": "StreetAwnings.glb",
+ "glbBytes": 341284
+}

@@ -1,0 +1,123 @@
+{
+ "id": "UPT-PRP-017",
+ "name": "Teaspoon",
+ "title": "Colher",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "meio do cabo",
+ "boundsStuds": {
+  "min": [
+   -0.0731,
+   -0.301,
+   -0.0256
+  ],
+  "max": [
+   0.0731,
+   0.405,
+   0.0284
+  ],
+  "size": [
+   0.1462,
+   0.706,
+   0.054
+  ]
+ },
+ "triangles": 206,
+ "filmTriangles": 206,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.354,
+  "texelsPerStud": 435.4
+ },
+ "components": [
+  {
+   "name": "Spoon",
+   "component": "Spoon",
+   "kind": "atlas",
+   "triangles": 206,
+   "sizeStuds": [
+    0.1462,
+    0.706,
+    0.054
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.052,
+    0.0014
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.052,
+    -0.0014
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.052,
+     0.0014
+    ],
+    "size": [
+     0.1462,
+     0.706,
+     0.054
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup",
+  "GravityProp"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "talher",
+  "filmObjects": [
+   "Colher"
+  ],
+  "tapes": [
+   1,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A"
+ ],
+ "use": "Objeto leve de mesa.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "Teaspoon.glb",
+ "glbBytes": 51292
+}

@@ -1,0 +1,232 @@
+{
+ "id": "UPT-EQP-004",
+ "name": "LockCarabiner",
+ "title": "Mosquetão de trava, três peças móveis",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do olhal",
+ "boundsStuds": {
+  "min": [
+   -0.0978,
+   -0.2668,
+   -0.8844
+  ],
+  "max": [
+   0.0978,
+   0.2657,
+   0.1719
+  ],
+  "size": [
+   0.1955,
+   0.5325,
+   1.0563
+  ]
+ },
+ "triangles": 944,
+ "filmTriangles": 944,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.651,
+  "texelsPerStud": 342.3
+ },
+ "components": [
+  {
+   "name": "Body",
+   "component": "Body",
+   "kind": "atlas",
+   "triangles": 420,
+   "sizeStuds": [
+    0.1476,
+    0.5264,
+    1.0563
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0025,
+    -0.3563
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.0025,
+    0.3563
+   ],
+   "openEdges": 28,
+   "doubleSided": true
+  },
+  {
+   "name": "Gate",
+   "component": "Gate",
+   "kind": "atlas",
+   "triangles": 88,
+   "sizeStuds": [
+    0.1528,
+    0.1317,
+    0.5914
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    -0.1742,
+    -0.3069
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -0.169,
+    -0.075
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0052,
+    0.2319
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Sleeve",
+   "component": "Sleeve",
+   "kind": "atlas",
+   "triangles": 436,
+   "sizeStuds": [
+    0.1955,
+    0.1955,
+    0.191
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.169,
+    -0.195
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -0.169,
+    -0.195
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 28,
+   "doubleSided": true
+  }
+ ],
+ "motion": {
+  "Gate": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": -34,
+   "unit": "graus"
+  },
+  "Sleeve": {
+   "type": "slide",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "min": 0,
+   "max": 0.28,
+   "unit": "studs"
+  }
+ },
+ "attachments": {
+  "Eye": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "HookSeat": [
+   0.0,
+   0.0,
+   -0.72
+  ],
+  "GateTip": [
+   0.0,
+   -0.184,
+   -0.6
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     -0.36
+    ],
+    "size": [
+     0.15,
+     0.44,
+     1.0
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Anchor",
+  "Lock"
+ ],
+ "labels": [],
+ "notes": [
+  "Ordem de travar: Gate fecha, Sleeve corre 0,28 stud e gira 137 graus sobre o próprio eixo.",
+  "Sleeve é filha de Gate: ao abrir a portinhola, a luva vai junto."
+ ],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "mosquetao_trava",
+  "filmObjects": [
+   "Mosq_trava",
+   "Mosq_portinhola",
+   "Mosq_luva"
+  ],
+  "tapes": [
+   2,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02C",
+  "VHS-04C",
+  "REF-008-Q3"
+ ],
+ "use": "Segura a argola da caixa ou a argola do cinto. É a peça que faz o clique.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "Sleeve": 0.28
+   }
+  },
+  {
+   "pose": {
+    "Gate": -34
+   },
+   "hide": [
+    "Sleeve"
+   ]
+  }
+ ],
+ "glb": "LockCarabiner.glb",
+ "glbBytes": 384280
+}

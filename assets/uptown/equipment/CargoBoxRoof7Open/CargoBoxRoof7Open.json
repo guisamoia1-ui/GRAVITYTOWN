@@ -1,0 +1,265 @@
+{
+ "id": "UPT-EQP-002",
+ "name": "CargoBoxRoof7Open",
+ "title": "Caixa ROOF 7 que abre (oca, com tampa e palha)",
+ "category": "equipment",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro geométrico da caixa",
+ "boundsStuds": {
+  "min": [
+   -0.8296,
+   -0.5018,
+   -0.6509
+  ],
+  "max": [
+   0.8305,
+   0.8085,
+   0.6703
+  ],
+  "size": [
+   1.6601,
+   1.3102,
+   1.3212
+  ]
+ },
+ "triangles": 2792,
+ "filmTriangles": 7888,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.895,
+  "texelsPerStud": 190.4
+ },
+ "components": [
+  {
+   "name": "Body",
+   "component": "Body",
+   "kind": "atlas",
+   "triangles": 2012,
+   "sizeStuds": [
+    1.6601,
+    0.8935,
+    1.2967
+   ],
+   "centerFromAssetOrigin": [
+    0.0005,
+    -0.055,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0005,
+    0.055,
+    -0.0
+   ],
+   "openEdges": 52,
+   "doubleSided": false
+  },
+  {
+   "name": "Lid",
+   "component": "Lid",
+   "kind": "atlas",
+   "triangles": 780,
+   "sizeStuds": [
+    1.1018,
+    0.4788,
+    1.3212
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.5691,
+    0.0097
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.39,
+    -0.625
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.1791,
+    -0.6347
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "Lid": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 110,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "TopRing": [
+   0.0,
+   0.645,
+   -0.0
+  ],
+  "HandleSouth": [
+   -0.775,
+   -0.21,
+   -0.0
+  ],
+  "HandleNorth": [
+   0.775,
+   -0.21,
+   0.0
+  ],
+  "Can1": [
+   -0.21,
+   -0.13,
+   -0.36
+  ],
+  "Can2": [
+   -0.21,
+   -0.13,
+   -0.0
+  ],
+  "Can3": [
+   -0.21,
+   -0.13,
+   0.36
+  ],
+  "Can4": [
+   0.21,
+   -0.13,
+   -0.36
+  ],
+  "Can5": [
+   0.21,
+   -0.13,
+   0.0
+  ],
+  "Can6": [
+   0.21,
+   -0.13,
+   0.36
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     -0.05,
+     -0.0
+    ],
+    "size": [
+     1.08,
+     0.88,
+     1.28
+    ]
+   },
+   {
+    "center": [
+     0.0,
+     0.44,
+     -0.0
+    ],
+    "size": [
+     1.08,
+     0.1,
+     1.28
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Cargo",
+  "Openable"
+ ],
+ "labels": [
+  {
+   "texto": "ROOF 7",
+   "altura_studs": 0.16,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f4ead2",
+   "componente": "Body",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "ROOF 7",
+   "altura_studs": 0.16,
+   "fonte": "Arial Black",
+   "cor_srgb": "#f4ead2",
+   "componente": "Body",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "UPPER DISTRICT",
+   "altura_studs": 0.069,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "Body",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "UPPER DISTRICT",
+   "altura_studs": 0.069,
+   "fonte": "Arial Black",
+   "cor_srgb": "#8f1512",
+   "componente": "Body",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "Encaixes Can1 a Can6 recebem UPT-PRP-001 CoffeeCan."
+ ],
+ "source": {
+  "generator": "source-generators/film/elenco3.py",
+  "function": "pacote3",
+  "filmObjects": [
+   "Pacote",
+   "Pacote_tampa"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03B",
+  "REF-005"
+ ],
+ "use": "Cena de entrega: a tampa gira na dobradiça e mostra as latas.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "Lid": 0
+   }
+  },
+  {
+   "pose": {
+    "Lid": 110
+   }
+  }
+ ],
+ "glb": "CargoBoxRoof7Open.glb",
+ "glbBytes": 769108
+}

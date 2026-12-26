@@ -1,0 +1,312 @@
+{
+ "id": "UPT-TRN-008",
+ "name": "GearSet",
+ "title": "Engrenagens da central e dos elevadores (5)",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "eixo da engrenagem grande",
+ "boundsStuds": {
+  "min": [
+   -8.8362,
+   -1.358,
+   -0.2104
+  ],
+  "max": [
+   1.3573,
+   1.357,
+   0.2104
+  ],
+  "size": [
+   10.1935,
+   2.715,
+   0.4207
+  ]
+ },
+ "triangles": 6928,
+ "filmTriangles": 6928,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.677,
+  "texelsPerStud": 124.6
+ },
+ "components": [
+  {
+   "name": "GearLarge",
+   "component": "GearLarge",
+   "kind": "atlas",
+   "triangles": 1720,
+   "sizeStuds": [
+    2.7136,
+    2.715,
+    0.4207
+   ],
+   "centerFromAssetOrigin": [
+    0.0005,
+    -0.0005,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0005,
+    0.0005,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "GearMedium",
+   "component": "GearMedium",
+   "kind": "atlas",
+   "triangles": 1412,
+   "sizeStuds": [
+    1.7852,
+    1.7705,
+    0.4207
+   ],
+   "centerFromAssetOrigin": [
+    -2.4973,
+    0.0051,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -2.4973,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0051,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "GearSmall",
+   "component": "GearSmall",
+   "kind": "atlas",
+   "triangles": 1412,
+   "sizeStuds": [
+    1.7415,
+    1.7272,
+    0.4207
+   ],
+   "centerFromAssetOrigin": [
+    -4.5076,
+    0.0051,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -4.5076,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.0051,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Pinion",
+   "component": "Pinion",
+   "kind": "atlas",
+   "triangles": 1324,
+   "sizeStuds": [
+    0.9773,
+    0.9667,
+    0.2247
+   ],
+   "centerFromAssetOrigin": [
+    -6.1146,
+    0.0056,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -6.1146,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0056,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LiftWheel",
+   "component": "LiftWheel",
+   "kind": "atlas",
+   "triangles": 1060,
+   "sizeStuds": [
+    1.9838,
+    1.9844,
+    0.2242
+   ],
+   "centerFromAssetOrigin": [
+    -7.8443,
+    -0.0002,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -7.8434,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0009,
+    0.0002,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "GearLarge": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "GearMedium": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "GearSmall": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "Pinion": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "LiftWheel": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  }
+ },
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -3.7394,
+     -0.0005,
+     0.0
+    ],
+    "size": [
+     10.1935,
+     2.715,
+     0.4207
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Animatable",
+  "Kit"
+ ],
+ "labels": [],
+ "notes": [
+  "Para engrenar, a velocidade angular é inversa ao número de dentes."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco/praca4.py",
+  "function": "engrenagem",
+  "filmObjects": [
+   "Eng0",
+   "Eng1",
+   "Eng2",
+   "Pinhao",
+   "Engrenagem4"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02C",
+  "REF-008"
+ ],
+ "use": "Máquinas aparentes. Dentes: 20, 13, 13, 11 e 16.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "GearLarge": 0,
+    "GearMedium": 0,
+    "GearSmall": 0,
+    "Pinion": 0,
+    "LiftWheel": 0
+   }
+  },
+  {
+   "pose": {
+    "GearLarge": 360,
+    "GearMedium": 360,
+    "GearSmall": 360,
+    "Pinion": 360,
+    "LiftWheel": 360
+   }
+  }
+ ],
+ "glb": "GearSet.glb",
+ "glbBytes": 1013356
+}

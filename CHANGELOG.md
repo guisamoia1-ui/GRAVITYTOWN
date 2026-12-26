@@ -1,5 +1,88 @@
 # Changelog
 
+## v0.3.0-old-uptown — 2026-12-26 (GT-002.B, aguardando revisão dos criadores)
+**Added**
+- Três contratos jogáveis: Local, Upper e Return, com carga visível, trava, Credits e Reputação de sessão.
+- Gravity Controller Mk II: 300 Credits, 15% mais força de manobra no ar, dial no pulso.
+- HUD de objetivo, quadro de contratos, marcador de destino e botões para toque.
+- Primeiro trecho de Old UPtown: rua com Dispatch, Mara e seis lojas, piso, lampiões, toldos, portão do relógio, deck do Roof 7 e skyline.
+- Suíte multicliente do loop (52 verificações) e 13 testes unitários novos.
+- Runbook com playtest de 6 minutos, vídeo real e clipe com dois jogadores.
+
+**Changed**
+- `src/gt002/art/layout.json` virou `districts/old-uptown.json`: um arquivo por distrito.
+- A câmera não entra mais nas construções.
+
+**Fixed**
+- GT-001-B2: a entrada não fica mais presa por até 8 s depois de um engasgo do servidor.
+
+**Known issues**
+- Celular físico, gamepad e experiência publicada não testados.
+- O progresso acaba quando o jogador sai.
+- Quem sobe logo na virada espera cerca de 45 s em Roof 7.
+
+**Tests:** [relatório](development/qa/GT-002B-QA.md). `build/GravityLab.rbxlx` não mudou.
+
+## v0.2.5-uptown-first — 2026-12-26 (direção de mundo e conceito)
+- Criadores definem UPtown primeiro; GT003/Downtown adiado até GT-U06. Masterplan de cinco distritos grandes conectados, roadmap, gate U, prompt GT002.B, status/backlog/decisões e referências atualizados.
+- REF-U01: conceito panorâmico original gerado para direção de escala/arquitetura/atmosfera (não screenshot, GLB ou gameplay).
+- Zero mudanças em código/build/assets originais, testes, aprovação de mobile ou publicação. Zenith expansão futura; ordem e parâmetros documentados.
+
+## v0.2.4-gt002-art-preparation — 2026-12-26 (GT-002, preparação; sem entregas ainda)
+**Added**
+- `build/GravityTown-GT002.rbxlx`: o Gravity Lab com Dispatch, quiosque da Mara e Roof 7, feitos com os 12 modelos originais obrigatórios.
+- Pipeline reproduzível sem upload: `tools/build-art.ps1` e `tools/build-gt002.ps1`.
+- Duas placas físicas que leem o mesmo relógio do HUD.
+- Caixa Roof 7, caixote com etiqueta, trava OPEN/LOCKED, arnês e dial Mk II, prontos mas ainda sem jogo.
+- 9 testes unitários de arte e suíte multicliente com entrada tardia.
+
+**Changed**
+- Luz de fim de tarde, só no place do GT-002.
+
+**Fixed** (durante a preparação)
+- A arte enviada pelo servidor fazia o recém-chegado perder a primeira ancoragem. Agora cada cliente monta as próprias peças.
+
+**Known issues**
+- GT-001-B2: a entrada pode levar até 8 s depois de um engasgo do servidor.
+- Materiais com menos relevo que as fitas; as peças surgem de 3 a 5 s depois de entrar.
+- Celular físico, gamepad e internet real não testados.
+
+**Tests:** [relatório](development/qa/GT-002-PREFLIGHT-QA.md). A build e o código do GT-001 não mudaram.
+
+## v0.2.3-gt002-handoff — 2026-12-25 (design e assets consolidados)
+- Baseline de execução reúne GT001, canon VHS e biblioteca de 136 GLBs (PR #2/#3/#5), sem modificar fontes/arte original, build ou main.
+- Handoff com layout, regras de interação/loop, batch de arte, paths e IDs, importação e A01–A09; atualizado prompt GT002, status/backlog/decisões/QA. Gate anterior preservado, nenhum teste Roblox executado nesta revisão.
+
+## v0.2.2-vhs-canon — 2026-12-25 (documentação e referências)
+- Quatro fitas UPtown analisadas e 12 stills autênticos catalogados em references/vhs-stills/ e VHS_UPTOWN_CANON.md; matriz de aplicação à mecânica/arte futura.
+- GT-002 agora referencia Roof 7, clip LOCKED, sinalização diegética, cabo/âncora e source-asset audit, sem ampliar o gate de contratos/upgrade. GT-003/006 usam frames para mercado e landmarks; resgate/lifts ficam em GT-007/008/009.
+- Atualizados catálogo/manifest, direção de arte, status, prompts e instruções de produção. Nenhuma alteração de scripts, place, testes executados, relógio ou gate GT-001.
+
+## v0.2.1-gt001-review — 2026-12-25 (direção/QA documental, não muda build)
+- Analisado vídeo real v01: núcleo visual de GT-001 aprovado; retorno natural DOWN confirmado por quadros intermediários. Nenhum teste de Studio reexecutado nesta revisão; QA e código permanecem no PR #2.
+- Riscos de leitura de câmera/rede e ritmo de espera registrados; gate técnico não fechado (celular físico, evidência dois clientes/recuperação e revisão/integração).
+- GT-002 detalhado: três rotas, carga visível, transações de sessão idempotentes, um upgrade real de manobra, contratos que não incentivam espera ociosa e referências visuais específicas. Preparação autorizada; execução depende do gate.
+- Atualizados status, backlog, log audiovisual e decisões experimentais. Sem alterações de física, código, place, vídeo original ou monetização.
+
+## v0.2.0-gravity-lab — 2026-12-25 (GT-001, não integrado à main)
+**Added**
+- Gravity Lab: arena graybox com áreas inferior, térrea e superior, cinco âncoras, três zonas estáveis, checkpoints e três caixotes de teste.
+- Ciclo de gravidade DOWN/UP de 60 s + 60 s controlado pelo servidor, com HUD, contagem e avisos em 10 s e 5 s.
+- Movimento previsto no cliente e decidido pelo servidor: subida e queda com limite, manobra no ar, prender-se, soltar-se e recuperação automática.
+- Controles para teclado e toque. Gamepad mapeado, sem teste.
+- Gerador do place sem dependências externas, 33 testes unitários e suíte multi-cliente automática.
+- Runbook, relatório de QA e decisões D-019 a D-025.
+- Primeiro vídeo de progresso em `progress-videos/`, com entrada no [log](development/PROGRESS_VIDEO_LOG.md).
+
+**Fixed** (durante os testes; detalhes no relatório de QA)
+- Caixotes soldados ao chão, botão de recuperação sem resposta, âncora mostrada e desfeita logo após entrar, fase piscando na virada e tranco ao pular preso.
+
+**Known issues**
+- Toque curto pode se perder se o servidor ou o cliente travar naquele instante (P2).
+- Não testado em celular físico, com gamepad ou pela internet.
+
+**Tests:** [relatório de QA](development/qa/GT-001-QA.md).
+
 ## v0.1.2-progress-archive — 2026-12-25
 - Criador relatou teste positivo de gravidade e ancoragem no GT-001; registro do resultado informado, sem alegar verificação integral.
 - Criado diretório `progress-videos/` e instruções de arquivo/log para capturas reais, revisão e marketing futuro antes/depois.

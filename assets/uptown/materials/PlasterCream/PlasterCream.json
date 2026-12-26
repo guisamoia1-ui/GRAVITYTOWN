@@ -1,0 +1,18 @@
+{
+ "name": "UPT_PlasterCream",
+ "kind": "tile",
+ "generatorMaterial": "reboco",
+ "studsPerTile": 8.0,
+ "resolution": 512,
+ "baseMaterial": "Plaster",
+ "averageColorSrgb": "#dcc9a2",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.899,
+ "seamError": 0.00163,
+ "innerStep": 0.0015,
+ "maps": [
+  "PlasterCream_Color.jpg",
+  "PlasterCream_Normal.jpg",
+  "PlasterCream_Roughness.jpg"
+ ]
+}

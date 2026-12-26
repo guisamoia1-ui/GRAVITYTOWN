@@ -1,0 +1,146 @@
+{
+ "id": "UPT-PRP-026",
+ "name": "MenuBoard",
+ "title": "Lousa SOUP UNTIL 5:55",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -0.8621,
+   -0.001,
+   -0.9279
+  ],
+  "max": [
+   1.0075,
+   3.1504,
+   0.6801
+  ],
+  "size": [
+   1.8696,
+   3.1514,
+   1.608
+  ]
+ },
+ "triangles": 176,
+ "filmTriangles": 4236,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.848,
+  "texelsPerStud": 103.6
+ },
+ "components": [
+  {
+   "name": "Board",
+   "component": "Board",
+   "kind": "atlas",
+   "triangles": 176,
+   "sizeStuds": [
+    1.8696,
+    3.1514,
+    1.608
+   ],
+   "centerFromAssetOrigin": [
+    0.0727,
+    1.5747,
+    -0.1239
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0727,
+    -1.5747,
+    0.1239
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0727,
+     1.5747,
+     -0.1239
+    ],
+    "size": [
+     1.8696,
+     3.1514,
+     1.608
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Sign"
+ ],
+ "labels": [
+  {
+   "texto": "SOUP",
+   "altura_studs": 0.148,
+   "fonte": "Segoe Print Bold",
+   "cor_srgb": "#f3ecd8",
+   "componente": "Board",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "UNTIL 5:55",
+   "altura_studs": 0.095,
+   "fonte": "Segoe Print Bold",
+   "cor_srgb": "#f3ecd8",
+   "componente": "Board",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "cafe",
+  "filmObjects": [
+   "Lousa",
+   "txt_SOUP",
+   "txt_UNTIL 5:55"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A",
+  "REF-002"
+ ],
+ "use": "Lousa do café, com o horário da última sopa.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "MenuBoard.glb",
+ "glbBytes": 240544
+}

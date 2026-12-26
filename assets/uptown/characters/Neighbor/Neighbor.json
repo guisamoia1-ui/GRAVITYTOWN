@@ -1,0 +1,625 @@
+{
+ "id": "UPT-CHR-008",
+ "name": "Neighbor",
+ "title": "Vizinho de boina",
+ "category": "characters",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "chão, entre os pés",
+ "boundsStuds": {
+  "min": [
+   -1.7573,
+   -0.0155,
+   -0.7781
+  ],
+  "max": [
+   1.7591,
+   4.935,
+   0.6858
+  ],
+  "size": [
+   3.5164,
+   4.9505,
+   1.4639
+  ]
+ },
+ "triangles": 7664,
+ "filmTriangles": 7664,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.792,
+  "texelsPerStud": 99.1
+ },
+ "components": [
+  {
+   "name": "LowerTorso",
+   "component": "LowerTorso",
+   "kind": "atlas",
+   "triangles": 328,
+   "sizeStuds": [
+    1.5337,
+    0.4707,
+    1.0518
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    2.0553,
+    -0.0506
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    2.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.0553,
+    0.0506
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "UpperTorso",
+   "component": "UpperTorso",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    1.4728,
+    1.4535,
+    0.9042
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    2.9054,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    2.18,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.7254,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Head",
+   "component": "Head",
+   "kind": "atlas",
+   "triangles": 5092,
+   "sizeStuds": [
+    1.3471,
+    1.459,
+    1.4639
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    4.2055,
+    -0.0461
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    3.62,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.5854,
+    0.0461
+   ],
+   "openEdges": 592,
+   "doubleSided": true
+  },
+  {
+   "name": "LeftUpperArm",
+   "component": "LeftUpperArm",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    1.1461,
+    1.2003,
+    0.9397
+   ],
+   "centerFromAssetOrigin": [
+    -1.1519,
+    3.0584,
+    -0.0159
+   ],
+   "pivotFromAssetOrigin": [
+    -1.0815,
+    3.34,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0704,
+    0.2816,
+    0.0159
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LeftLowerArm",
+   "component": "LeftLowerArm",
+   "kind": "atlas",
+   "triangles": 88,
+   "sizeStuds": [
+    1.116,
+    0.9876,
+    1.0815
+   ],
+   "centerFromAssetOrigin": [
+    -1.1993,
+    2.5046,
+    -0.0183
+   ],
+   "pivotFromAssetOrigin": [
+    -1.2045,
+    2.764,
+    0.0028
+   ],
+   "pivotFromMeshCenter": [
+    -0.0051,
+    0.2594,
+    0.0211
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LeftHand",
+   "component": "LeftHand",
+   "kind": "atlas",
+   "triangles": 396,
+   "sizeStuds": [
+    1.0906,
+    0.8952,
+    0.7088
+   ],
+   "centerFromAssetOrigin": [
+    -0.959,
+    1.7719,
+    -0.1696
+   ],
+   "pivotFromAssetOrigin": [
+    -1.12,
+    2.12,
+    -0.12
+   ],
+   "pivotFromMeshCenter": [
+    -0.161,
+    0.3481,
+    0.0496
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "RightUpperArm",
+   "component": "RightUpperArm",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    1.1447,
+    1.1989,
+    0.9383
+   ],
+   "centerFromAssetOrigin": [
+    1.1519,
+    3.0584,
+    -0.0159
+   ],
+   "pivotFromAssetOrigin": [
+    1.0815,
+    3.34,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0704,
+    0.2816,
+    0.0159
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "RightLowerArm",
+   "component": "RightLowerArm",
+   "kind": "atlas",
+   "triangles": 88,
+   "sizeStuds": [
+    1.1195,
+    0.9911,
+    1.085
+   ],
+   "centerFromAssetOrigin": [
+    1.1993,
+    2.5046,
+    -0.0183
+   ],
+   "pivotFromAssetOrigin": [
+    1.2045,
+    2.764,
+    0.0028
+   ],
+   "pivotFromMeshCenter": [
+    0.0051,
+    0.2594,
+    0.0211
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "RightHand",
+   "component": "RightHand",
+   "kind": "atlas",
+   "triangles": 396,
+   "sizeStuds": [
+    1.0892,
+    0.8938,
+    0.7074
+   ],
+   "centerFromAssetOrigin": [
+    0.959,
+    1.7719,
+    -0.1696
+   ],
+   "pivotFromAssetOrigin": [
+    1.12,
+    2.12,
+    -0.12
+   ],
+   "pivotFromMeshCenter": [
+    0.161,
+    0.3481,
+    0.0496
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LeftUpperLeg",
+   "component": "LeftUpperLeg",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.7141,
+    1.0407,
+    0.9882
+   ],
+   "centerFromAssetOrigin": [
+    -0.3544,
+    1.4704,
+    -0.0758
+   ],
+   "pivotFromAssetOrigin": [
+    -0.29,
+    1.82,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0644,
+    0.3496,
+    0.0758
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LeftLowerLeg",
+   "component": "LeftLowerLeg",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    0.7073,
+    0.8869,
+    0.9315
+   ],
+   "centerFromAssetOrigin": [
+    -0.3311,
+    0.7316,
+    -0.089
+   ],
+   "pivotFromAssetOrigin": [
+    -0.3237,
+    1.0221,
+    -0.1863
+   ],
+   "pivotFromMeshCenter": [
+    0.0074,
+    0.2906,
+    -0.0972
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "LeftFoot",
+   "component": "LeftFoot",
+   "kind": "atlas",
+   "triangles": 308,
+   "sizeStuds": [
+    0.6207,
+    0.6755,
+    1.1214
+   ],
+   "centerFromAssetOrigin": [
+    -0.31,
+    0.3223,
+    -0.0896
+   ],
+   "pivotFromAssetOrigin": [
+    -0.31,
+    0.41,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0878,
+    0.0896
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "RightUpperLeg",
+   "component": "RightUpperLeg",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.7169,
+    1.0435,
+    0.991
+   ],
+   "centerFromAssetOrigin": [
+    0.3544,
+    1.4704,
+    -0.0758
+   ],
+   "pivotFromAssetOrigin": [
+    0.29,
+    1.82,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0644,
+    0.3496,
+    0.0758
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "RightLowerLeg",
+   "component": "RightLowerLeg",
+   "kind": "atlas",
+   "triangles": 132,
+   "sizeStuds": [
+    0.7052,
+    0.8848,
+    0.9294
+   ],
+   "centerFromAssetOrigin": [
+    0.3311,
+    0.7316,
+    -0.089
+   ],
+   "pivotFromAssetOrigin": [
+    0.3237,
+    1.0221,
+    -0.1863
+   ],
+   "pivotFromMeshCenter": [
+    -0.0074,
+    0.2906,
+    -0.0972
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "RightFoot",
+   "component": "RightFoot",
+   "kind": "atlas",
+   "triangles": 308,
+   "sizeStuds": [
+    0.6235,
+    0.6769,
+    1.1217
+   ],
+   "centerFromAssetOrigin": [
+    0.31,
+    0.323,
+    -0.0909
+   ],
+   "pivotFromAssetOrigin": [
+    0.31,
+    0.41,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0871,
+    0.0909
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Head_Glow",
+   "component": "Head",
+   "kind": "neon",
+   "triangles": 88,
+   "sizeStuds": [
+    0.549,
+    0.1104,
+    0.004
+   ],
+   "centerFromAssetOrigin": [
+    0.0085,
+    4.2298,
+    -0.6008
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    3.62,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0085,
+    -0.6098,
+    0.6008
+   ],
+   "openEdges": 70,
+   "doubleSided": false,
+   "colorSrgb": "#ffffff",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "Root": [
+   0.0,
+   2.0,
+   -0.0
+  ],
+  "Waist": [
+   0.0,
+   2.18,
+   -0.0
+  ],
+  "Neck": [
+   0.0,
+   3.62,
+   -0.0
+  ],
+  "LeftShoulder": [
+   -1.0815,
+   3.34,
+   -0.0
+  ],
+  "LeftElbow": [
+   -1.2045,
+   2.764,
+   0.0028
+  ],
+  "LeftWrist": [
+   -1.12,
+   2.12,
+   -0.12
+  ],
+  "RightShoulder": [
+   1.0815,
+   3.34,
+   -0.0
+  ],
+  "RightElbow": [
+   1.2045,
+   2.764,
+   0.0028
+  ],
+  "RightWrist": [
+   1.12,
+   2.12,
+   -0.12
+  ],
+  "LeftHip": [
+   -0.29,
+   1.82,
+   -0.0
+  ],
+  "LeftKnee": [
+   -0.3237,
+   1.0221,
+   -0.1863
+  ],
+  "LeftAnkle": [
+   -0.31,
+   0.41,
+   -0.0
+  ],
+  "RightHip": [
+   0.29,
+   1.82,
+   -0.0
+  ],
+  "RightKnee": [
+   0.3237,
+   1.0221,
+   -0.1863
+  ],
+  "RightAnkle": [
+   0.31,
+   0.41,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     2.6,
+     -0.0
+    ],
+    "size": [
+     3.0,
+     5.2,
+     1.2
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "NPC",
+  "R15Parts"
+ ],
+ "labels": [],
+ "notes": [
+  "Quinze componentes com os nomes do R15 e pivô na junta: ligar com Motor6D pelos attachments, ou refazer o esqueleto (skinning) antes de importar como personagem.",
+  "O rosto está em pose neutra numa malha só; piscar, falar e olhar eram deformações do Blender e precisam de FaceControls ou troca de textura.",
+  "O corpo é um manequim neutro próprio, não o avatar usado nos filmes. Se o jogo usar o avatar do jogador, aproveite só cabeça, roupa e acessórios."
+ ],
+ "source": {
+  "generator": "source-generators/film/personagens.py",
+  "function": "figurante",
+  "filmObjects": [
+   "Vizinho_*"
+  ],
+  "tapes": [
+   1,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01B"
+ ],
+ "use": "Morador de rua: loja, conversa, tarefa ou só movimento.",
+ "previewFront": true,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "Neighbor.glb",
+ "glbBytes": 1152464
+}

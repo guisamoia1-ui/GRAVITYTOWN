@@ -1,0 +1,18 @@
+{
+ "name": "UPT_FlowerOrange",
+ "kind": "tile",
+ "generatorMaterial": "flor",
+ "studsPerTile": 2.0,
+ "resolution": 256,
+ "baseMaterial": "LeafyGrass",
+ "averageColorSrgb": "#d9743c",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.801,
+ "seamError": 0.00115,
+ "innerStep": 0.00114,
+ "maps": [
+  "FlowerOrange_Color.jpg",
+  "FlowerOrange_Normal.jpg",
+  "FlowerOrange_Roughness.jpg"
+ ]
+}

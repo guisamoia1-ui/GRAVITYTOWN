@@ -1,0 +1,281 @@
+{
+ "id": "UPT-ARC-026",
+ "name": "ValleyHorizon",
+ "title": "Vale, encosta e serras do horizonte",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -617.1762,
+   -0.0018,
+   -642.5643
+  ],
+  "max": [
+   617.1763,
+   164.4497,
+   642.5644
+  ],
+  "size": [
+   1234.3526,
+   164.4515,
+   1285.1287
+  ]
+ },
+ "triangles": 27384,
+ "filmTriangles": 27384,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrickRed",
+   "UPT_CliffRock",
+   "UPT_EnamelCream"
+  ]
+ },
+ "components": [
+  {
+   "name": "Hillside__CliffRock",
+   "component": "Hillside",
+   "kind": "tile",
+   "material": "UPT_CliffRock",
+   "triangles": 2400,
+   "sizeStuds": [
+    170.0,
+    60.761,
+    280.0
+   ],
+   "centerFromAssetOrigin": [
+    128.4184,
+    45.0087,
+    197.4304
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -128.4184,
+    -45.0087,
+    -197.4304
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#7a6a5c",
+   "transparency": 0
+  },
+  {
+   "name": "Chimneys__BrickRed",
+   "component": "Chimneys",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 336,
+   "sizeStuds": [
+    39.8007,
+    37.8007,
+    45.7058
+   ],
+   "centerFromAssetOrigin": [
+    170.8181,
+    68.6996,
+    170.4302
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -170.8181,
+    -68.6996,
+    -170.4302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "Chimneys__EnamelCream",
+   "component": "Chimneys",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 168,
+   "sizeStuds": [
+    39.0007,
+    5.4007,
+    44.9258
+   ],
+   "centerFromAssetOrigin": [
+    170.8181,
+    79.1996,
+    170.4302
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -170.8181,
+    -79.1996,
+    -170.4302
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "Ridges__CliffRock",
+   "component": "Ridges",
+   "kind": "tile",
+   "material": "UPT_CliffRock",
+   "triangles": 12240,
+   "sizeStuds": [
+    955.2111,
+    164.4515,
+    668.5641
+   ],
+   "centerFromAssetOrigin": [
+    -139.5707,
+    82.224,
+    308.2823
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    139.5707,
+    -82.224,
+    -308.2823
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#7a6a5c",
+   "transparency": 0
+  },
+  {
+   "name": "Ridges__CliffRock_2",
+   "component": "Ridges",
+   "kind": "tile",
+   "material": "UPT_CliffRock",
+   "triangles": 12240,
+   "sizeStuds": [
+    1206.6232,
+    164.1942,
+    633.053
+   ],
+   "centerFromAssetOrigin": [
+    13.8647,
+    82.0953,
+    -326.0378
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -13.8647,
+    -82.0953,
+    326.0378
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#7a6a5c",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  -222.8184,
+  -90.0,
+  -197.4304
+ ],
+ "lights": [],
+ "previewSpot": null,
+ "placements": {
+  "file": "ValleyHorizon.placements.json",
+  "total": 110,
+  "byAsset": {
+   "HouseKit/House01": 9,
+   "HouseKit/House10": 10,
+   "HouseKit/House03": 7,
+   "HouseKit/House08": 20,
+   "HouseKit/House11": 8,
+   "HouseKit/House05": 7,
+   "HouseKit/House09": 7,
+   "HouseKit/House06": 11,
+   "HouseKit/House00": 10,
+   "HouseKit/House02": 7,
+   "HouseKit/House04": 7,
+   "HouseKit/House07": 7
+  }
+ },
+ "collision": {
+  "mode": "manual",
+  "boxes": [],
+  "found": 0
+ },
+ "tags": [
+  "Background",
+  "Terrain"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "horizonte",
+  "filmObjects": [
+   "Encosta",
+   "Chamines",
+   "Serras",
+   "casa_vale"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A",
+  "REF-007"
+ ],
+ "use": "Linha do horizonte a oeste.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   1,
+   -0.35,
+   0.4
+  ],
+  [
+   1,
+   0.6,
+   0.25
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ValleyHorizon.glb",
+ "glbBytes": 674688
+}

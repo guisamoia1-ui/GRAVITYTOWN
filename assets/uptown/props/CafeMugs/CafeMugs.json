@@ -1,0 +1,271 @@
+{
+ "id": "UPT-PRP-002",
+ "name": "CafeMugs",
+ "title": "Canecas esmaltadas do café, superfície de café e elo de corrente",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da fila",
+ "boundsStuds": {
+  "min": [
+   -2.8144,
+   -0.3021,
+   -0.2908
+  ],
+  "max": [
+   3.0414,
+   0.3123,
+   0.2908
+  ],
+  "size": [
+   5.8558,
+   0.6144,
+   0.5816
+  ]
+ },
+ "triangles": 3284,
+ "filmTriangles": 3284,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.723,
+  "texelsPerStud": 128.5
+ },
+ "components": [
+  {
+   "name": "MugTeal",
+   "component": "MugTeal",
+   "kind": "atlas",
+   "triangles": 704,
+   "sizeStuds": [
+    0.8022,
+    0.6122,
+    0.5795
+   ],
+   "centerFromAssetOrigin": [
+    2.6403,
+    0.0061,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    2.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.1097,
+    -0.0061,
+    -0.0
+   ],
+   "openEdges": 120,
+   "doubleSided": false
+  },
+  {
+   "name": "MugCopper",
+   "component": "MugCopper",
+   "kind": "atlas",
+   "triangles": 704,
+   "sizeStuds": [
+    0.8043,
+    0.6133,
+    0.5816
+   ],
+   "centerFromAssetOrigin": [
+    1.5403,
+    0.0056,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    1.65,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.1097,
+    -0.0056,
+    -0.0
+   ],
+   "openEdges": 120,
+   "doubleSided": false
+  },
+  {
+   "name": "MugCream",
+   "component": "MugCream",
+   "kind": "atlas",
+   "triangles": 704,
+   "sizeStuds": [
+    0.8015,
+    0.6141,
+    0.5788
+   ],
+   "centerFromAssetOrigin": [
+    0.4403,
+    0.0049,
+    0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.55,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.1097,
+    -0.0049,
+    -0.0
+   ],
+   "openEdges": 120,
+   "doubleSided": false
+  },
+  {
+   "name": "MugRed",
+   "component": "MugRed",
+   "kind": "atlas",
+   "triangles": 704,
+   "sizeStuds": [
+    0.8036,
+    0.6129,
+    0.5809
+   ],
+   "centerFromAssetOrigin": [
+    -0.6597,
+    0.0058,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -0.55,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.1097,
+    -0.0058,
+    -0.0
+   ],
+   "openEdges": 120,
+   "doubleSided": false
+  },
+  {
+   "name": "CoffeeSurface",
+   "component": "CoffeeSurface",
+   "kind": "atlas",
+   "triangles": 300,
+   "sizeStuds": [
+    0.5245,
+    0.051,
+    0.5216
+   ],
+   "centerFromAssetOrigin": [
+    -1.65,
+    0.025,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -1.65,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.025,
+    -0.0
+   ],
+   "openEdges": 60,
+   "doubleSided": true
+  },
+  {
+   "name": "ChainLink",
+   "component": "ChainLink",
+   "kind": "atlas",
+   "triangles": 168,
+   "sizeStuds": [
+    0.1288,
+    0.2274,
+    0.0428
+   ],
+   "centerFromAssetOrigin": [
+    -2.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    -2.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.1135,
+     0.0051,
+     0.0
+    ],
+    "size": [
+     5.8558,
+     0.6144,
+     0.5816
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup",
+  "GravityProp"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar.",
+  "Colar a corrente: repetir ChainLink girando 90 graus a cada elo."
+ ],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "caneca_malha, cafe_malha, elo_malha",
+  "filmObjects": [
+   "Caneca_*",
+   "CafeNivel",
+   "Elo_*"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A",
+  "VHS-04A"
+ ],
+ "use": "Copos do café. CoffeeSurface cresce em Y para mostrar o café inchando na virada.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "CafeMugs.glb",
+ "glbBytes": 437980
+}

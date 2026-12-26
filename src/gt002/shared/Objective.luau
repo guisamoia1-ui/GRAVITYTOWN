@@ -1,0 +1,98 @@
+--!strict
+-- Objective: what the courier should do next, from the state the server sent and where the avatar is. Pure: the HUD, the
+-- waypoint and the action button all use the same answer, so they can never point at different things.
+
+local ContractRules = require(script.Parent.ContractRules)
+local DeliveryConfig = require(script.Parent.DeliveryConfig)
+
+export type Snapshot = {
+	credits: number,
+	reputation: number,
+	deliveries: number,
+	upgrades: { [string]: boolean },
+	deliveredInPhase: { [string]: number },
+	contract: { id: string, templateId: string, status: ContractRules.Status }?,
+}
+
+export type Situation = {
+	terminalId: string?, -- the terminal in reach
+	nearestBoard: string, -- the closest terminal with contracts, wherever it is
+	height: number, -- of the avatar
+	heights: { [string]: number }, -- of each terminal
+	phase: "DOWN" | "UP",
+	phaseId: number,
+	anchored: boolean,
+}
+
+export type Action = "DELIVER" | "PICK_UP" | "OPEN_BOARD"
+
+local LANDING_MARGIN = 2
+local DROP_HEIGHT = 12
+
+local Objective = {}
+
+-- Can this contract be accepted now, as far as this client knows? The server decides again.
+function Objective.offerState(snapshot: Snapshot, templateId: string, phaseId: number): "OPEN" | "BUSY" | "NOT_YET"
+	if snapshot.contract then
+		return "BUSY"
+	end
+	local template = DeliveryConfig.Templates[templateId]
+	if template.oncePerPhase and snapshot.deliveredInPhase[templateId] == phaseId then
+		return "NOT_YET"
+	end
+	return "OPEN"
+end
+
+-- The one thing the action button does here, or nil. Delivering comes before everything else.
+function Objective.action(snapshot: Snapshot, terminalId: string?): Action?
+	if terminalId == nil then
+		return nil
+	end
+	local contract = snapshot.contract
+	if contract then
+		local template = DeliveryConfig.Templates[contract.templateId]
+		if contract.status == "ACCEPTED" and terminalId == template.origin then
+			return "PICK_UP"
+		elseif contract.status ~= "ACCEPTED" and terminalId == template.destination then
+			return "DELIVER"
+		end
+	end
+	local terminal = DeliveryConfig.Terminals[terminalId]
+	return if #terminal.offers > 0 or #terminal.shop > 0 then "OPEN_BOARD" else nil
+end
+
+-- The terminal to go to and the string keys that explain it.
+function Objective.current(snapshot: Snapshot, situation: Situation): { target: string, titleKey: string, hintKey: string }
+	local contract = snapshot.contract
+	if contract == nil then
+		local target = situation.nearestBoard
+		if snapshot.deliveries == 0 then
+			return { target = target, titleKey = "objective.first", hintKey = "hint.first" }
+		end
+		return { target = target, titleKey = `objective.next.{target}`, hintKey = "hint.next" }
+	end
+	local template = DeliveryConfig.Templates[contract.templateId]
+	if contract.status == "ACCEPTED" then
+		return { target = template.origin, titleKey = `objective.pickup.{template.origin}`, hintKey = "hint.pickup" }
+	end
+	local above = situation.height - (situation.heights[template.destination] or 0) -- over the destination's floor
+	local hint = "hint.level"
+	if template.route == "UP" then
+		if above > -LANDING_MARGIN then
+			hint = "hint.up.land"
+		elseif situation.phase == "DOWN" then
+			hint = "hint.up.wait"
+		else
+			hint = if situation.anchored then "hint.up.release" else "hint.up.fly"
+		end
+	elseif template.route == "DOWN" then
+		if above < DROP_HEIGHT then
+			hint = "hint.down.street"
+		else
+			hint = if situation.phase == "UP" then "hint.down.wait" else "hint.down.drop"
+		end
+	end
+	return { target = template.destination, titleKey = `objective.deliver.{template.destination}`, hintKey = hint }
+end
+
+return Objective

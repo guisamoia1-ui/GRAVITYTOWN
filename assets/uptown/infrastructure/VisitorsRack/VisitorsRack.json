@@ -1,0 +1,145 @@
+{
+ "id": "UPT-INF-050",
+ "name": "VisitorsRack",
+ "title": "Barra VISITORS com cintos pendurados",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -2.161,
+   -0.001,
+   -0.2611
+  ],
+  "max": [
+   2.1604,
+   4.8771,
+   0.2611
+  ],
+  "size": [
+   4.3214,
+   4.8781,
+   0.5221
+  ]
+ },
+ "triangles": 1512,
+ "filmTriangles": 4352,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.358,
+  "texelsPerStud": 109.0
+ },
+ "components": [
+  {
+   "name": "Rack",
+   "component": "Rack",
+   "kind": "atlas",
+   "triangles": 1512,
+   "sizeStuds": [
+    4.3214,
+    4.8781,
+    0.5221
+   ],
+   "centerFromAssetOrigin": [
+    -0.0003,
+    2.438,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0003,
+    -2.438,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     -0.0003,
+     2.438,
+     0.0
+    ],
+    "size": [
+     4.3214,
+     4.8781,
+     0.5221
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Station",
+  "Tutorial",
+  "Sign"
+ ],
+ "labels": [
+  {
+   "texto": "VISITORS",
+   "altura_studs": 0.33,
+   "fonte": "Arial Black",
+   "cor_srgb": "#c4261d",
+   "componente": "Rack",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "CLIP IN BEFORE SIX",
+   "altura_studs": 0.16,
+   "fonte": "Arial Black",
+   "cor_srgb": "#2a2723",
+   "componente": "Rack",
+   "aceso_no_filme": false,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/praca4.py",
+  "function": "visitantes",
+  "filmObjects": [
+   "Visitantes",
+   "txt_VISITORS",
+   "txt_CLIP IN BEFORE SIX"
+  ],
+  "tapes": [
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04B",
+  "REF-005"
+ ],
+ "use": "Ponto onde o jogador recebe o cinto na praça baixa.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "VisitorsRack.glb",
+ "glbBytes": 333284
+}

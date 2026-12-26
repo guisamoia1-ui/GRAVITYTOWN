@@ -1,0 +1,260 @@
+{
+ "id": "UPT-INF-023",
+ "name": "DispatchWallClock",
+ "title": "Relógio de parede da central de entregas",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do mostrador",
+ "boundsStuds": {
+  "min": [
+   -0.9204,
+   -0.9204,
+   -0.1504
+  ],
+  "max": [
+   0.9204,
+   0.9204,
+   0.1404
+  ],
+  "size": [
+   1.8407,
+   1.8407,
+   0.2907
+  ]
+ },
+ "triangles": 1204,
+ "filmTriangles": 1204,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.763,
+  "texelsPerStud": 195.2
+ },
+ "components": [
+  {
+   "name": "Clock",
+   "component": "Clock",
+   "kind": "atlas",
+   "triangles": 1072,
+   "sizeStuds": [
+    1.8407,
+    1.8407,
+    0.2907
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.005
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.005
+   ],
+   "openEdges": 152,
+   "doubleSided": true
+  },
+  {
+   "name": "HandHour",
+   "component": "HandHour",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.085,
+    0.48,
+    0.02
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    0.14,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.14,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "HandMinute",
+   "component": "HandMinute",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.0557,
+    0.6807,
+    0.0204
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.24,
+    -0.07
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.07
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -0.24,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "HandSecond",
+   "component": "HandSecond",
+   "kind": "atlas",
+   "triangles": 44,
+   "sizeStuds": [
+    0.0255,
+    0.7214,
+    0.0204
+   ],
+   "centerFromAssetOrigin": [
+    -0.0,
+    0.26,
+    -0.09
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.09
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.26,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "HandHour": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "HandMinute": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  },
+  "HandSecond": {
+   "type": "rotate",
+   "axis": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "Hub": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "size": [
+     1.86,
+     1.86,
+     0.35
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Clock",
+  "Animatable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "estacao2 (bloco relógio da estação)",
+  "filmObjects": [
+   "Relogio_estacao",
+   "Est_h",
+   "Est_m",
+   "Est_s"
+  ],
+  "tapes": [
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-02A",
+  "REF-005"
+ ],
+ "use": "Relógio visível ao preparar a caixa.",
+ "previewFront": true,
+ "previewStates": [
+  {
+   "pose": {
+    "HandHour": 172.5,
+    "HandMinute": 270,
+    "HandSecond": 60
+   }
+  },
+  {
+   "pose": {
+    "HandHour": 180,
+    "HandMinute": 0,
+    "HandSecond": 0
+   }
+  }
+ ],
+ "glb": "DispatchWallClock.glb",
+ "glbBytes": 404632
+}

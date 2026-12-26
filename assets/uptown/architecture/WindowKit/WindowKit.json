@@ -1,0 +1,946 @@
+{
+ "id": "UPT-ARC-027",
+ "name": "WindowKit",
+ "title": "Kit de janelas (7 modelos)",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da vidraça da janela do meio",
+ "boundsStuds": {
+  "min": [
+   -11.181,
+   -1.3111,
+   -0.6768
+  ],
+  "max": [
+   11.605,
+   1.3007,
+   0.1607
+  ],
+  "size": [
+   22.786,
+   2.6118,
+   0.8375
+  ]
+ },
+ "triangles": 2186,
+ "filmTriangles": 2186,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_CopperMetal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_FlowerOrange",
+   "UPT_Foliage",
+   "UPT_GlassDark",
+   "UPT_IronDark",
+   "UPT_WindowLit_A",
+   "UPT_WindowLit_B",
+   "UPT_WindowLit_C",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "WindowA__WindowLit",
+   "component": "WindowA",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 12,
+   "sizeStuds": [
+    1.35,
+    2.2,
+    0.06
+   ],
+   "centerFromAssetOrigin": [
+    10.2,
+    0.0,
+    0.01
+   ],
+   "pivotFromAssetOrigin": [
+    10.2,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.01
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb765",
+   "transparency": 0
+  },
+  {
+   "name": "WindowA__EnamelCream",
+   "component": "WindowA",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 84,
+   "sizeStuds": [
+    1.8121,
+    2.5117,
+    0.5118
+   ],
+   "centerFromAssetOrigin": [
+    10.2,
+    -0.0052,
+    -0.0952
+   ],
+   "pivotFromAssetOrigin": [
+    10.2,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0052,
+    0.0952
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "WindowA__EnamelTeal",
+   "component": "WindowA",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 240,
+   "sizeStuds": [
+    2.811,
+    2.3021,
+    0.1516
+   ],
+   "centerFromAssetOrigin": [
+    10.1995,
+    0.0,
+    -0.1499
+   ],
+   "pivotFromAssetOrigin": [
+    10.2,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0005,
+    0.0,
+    0.1499
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "WindowB__WindowLit",
+   "component": "WindowB",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 12,
+   "sizeStuds": [
+    1.35,
+    2.2,
+    0.06
+   ],
+   "centerFromAssetOrigin": [
+    6.8,
+    0.0,
+    0.01
+   ],
+   "pivotFromAssetOrigin": [
+    6.8,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.01
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9e45",
+   "transparency": 0
+  },
+  {
+   "name": "WindowB__EnamelCream",
+   "component": "WindowB",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 84,
+   "sizeStuds": [
+    1.8121,
+    2.5117,
+    0.5118
+   ],
+   "centerFromAssetOrigin": [
+    6.8,
+    -0.0052,
+    -0.0952
+   ],
+   "pivotFromAssetOrigin": [
+    6.8,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0052,
+    0.0952
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "WindowC__GlassDark",
+   "component": "WindowC",
+   "kind": "tile",
+   "material": "UPT_GlassDark",
+   "triangles": 12,
+   "sizeStuds": [
+    1.35,
+    2.2,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    3.4,
+    0.0,
+    0.07
+   ],
+   "pivotFromAssetOrigin": [
+    3.4,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0,
+    -0.07
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#27343a",
+   "transparency": 0
+  },
+  {
+   "name": "WindowC__CopperMetal",
+   "component": "WindowC",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 84,
+   "sizeStuds": [
+    1.8121,
+    2.5117,
+    0.5118
+   ],
+   "centerFromAssetOrigin": [
+    3.4,
+    -0.0052,
+    -0.0952
+   ],
+   "pivotFromAssetOrigin": [
+    3.4,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0052,
+    0.0952
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "WindowD__WindowLit",
+   "component": "WindowD",
+   "kind": "window",
+   "material": "UPT_WindowLit_C",
+   "triangles": 12,
+   "sizeStuds": [
+    1.4,
+    2.1,
+    0.06
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0,
+    0.01
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.01
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc987",
+   "transparency": 0
+  },
+  {
+   "name": "WindowD__EnamelCream",
+   "component": "WindowD",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 84,
+   "sizeStuds": [
+    1.8621,
+    2.4118,
+    0.5118
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -0.0052,
+    -0.0952
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    0.0052,
+    0.0952
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "WindowD__WoodLight",
+   "component": "WindowD",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 12,
+   "sizeStuds": [
+    1.9,
+    0.34,
+    0.5
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    -1.07,
+    -0.42
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    1.07,
+    0.42
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "WindowD__FlowerOrange",
+   "component": "WindowD",
+   "kind": "tile",
+   "material": "UPT_FlowerOrange",
+   "triangles": 280,
+   "sizeStuds": [
+    1.4539,
+    0.4221,
+    0.4344
+   ],
+   "centerFromAssetOrigin": [
+    0.1187,
+    -0.7,
+    -0.455
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1187,
+    0.7,
+    0.455
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9743c",
+   "transparency": 0
+  },
+  {
+   "name": "WindowD__Foliage",
+   "component": "WindowD",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 560,
+   "sizeStuds": [
+    1.5801,
+    0.4406,
+    0.5038
+   ],
+   "centerFromAssetOrigin": [
+    -0.0716,
+    -0.7072,
+    -0.4249
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0716,
+    0.7072,
+    0.4249
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "WindowD__IronDark",
+   "component": "WindowD",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 182,
+   "sizeStuds": [
+    1.8346,
+    0.8682,
+    0.5636
+   ],
+   "centerFromAssetOrigin": [
+    -0.0002,
+    -0.618,
+    -0.3949
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    0.618,
+    0.3949
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "WindowE__WindowLit",
+   "component": "WindowE",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 12,
+   "sizeStuds": [
+    1.5,
+    2.3,
+    0.06
+   ],
+   "centerFromAssetOrigin": [
+    -3.4,
+    0.0,
+    0.01
+   ],
+   "pivotFromAssetOrigin": [
+    -3.4,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.01
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9e45",
+   "transparency": 0
+  },
+  {
+   "name": "WindowE__IronDark",
+   "component": "WindowE",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 204,
+   "sizeStuds": [
+    1.9621,
+    2.6118,
+    0.5118
+   ],
+   "centerFromAssetOrigin": [
+    -3.4,
+    -0.0052,
+    -0.0952
+   ],
+   "pivotFromAssetOrigin": [
+    -3.4,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0052,
+    0.0952
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "WindowF__WindowLit",
+   "component": "WindowF",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 12,
+   "sizeStuds": [
+    1.5,
+    2.3,
+    0.06
+   ],
+   "centerFromAssetOrigin": [
+    -6.8,
+    0.0,
+    0.01
+   ],
+   "pivotFromAssetOrigin": [
+    -6.8,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.01
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb765",
+   "transparency": 0
+  },
+  {
+   "name": "WindowF__CopperMetal",
+   "component": "WindowF",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 84,
+   "sizeStuds": [
+    1.9621,
+    2.6118,
+    0.5118
+   ],
+   "centerFromAssetOrigin": [
+    -6.8,
+    -0.0052,
+    -0.0952
+   ],
+   "pivotFromAssetOrigin": [
+    -6.8,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0052,
+    0.0952
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "WindowG__GlassDark",
+   "component": "WindowG",
+   "kind": "tile",
+   "material": "UPT_GlassDark",
+   "triangles": 12,
+   "sizeStuds": [
+    1.5,
+    2.3,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    -10.2,
+    0.0,
+    0.07
+   ],
+   "pivotFromAssetOrigin": [
+    -10.2,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.07
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#27343a",
+   "transparency": 0
+  },
+  {
+   "name": "WindowG__CopperMetal",
+   "component": "WindowG",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 48,
+   "sizeStuds": [
+    1.9621,
+    2.6118,
+    0.5118
+   ],
+   "centerFromAssetOrigin": [
+    -10.2,
+    -0.0052,
+    -0.0952
+   ],
+   "pivotFromAssetOrigin": [
+    -10.2,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0052,
+    0.0952
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "WindowG__IronDark",
+   "component": "WindowG",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 156,
+   "sizeStuds": [
+    1.8042,
+    2.5028,
+    0.051
+   ],
+   "centerFromAssetOrigin": [
+    -10.2,
+    0.0,
+    -0.22
+   ],
+   "pivotFromAssetOrigin": [
+    -10.2,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    0.22
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": null,
+ "lights": [],
+ "previewSpot": null,
+ "placements": null,
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     -10.2,
+     0.0,
+     0.07
+    ],
+    "size": [
+     1.5,
+     2.3,
+     0.12
+    ]
+   },
+   {
+    "center": [
+     3.4,
+     0.0,
+     0.07
+    ],
+    "size": [
+     1.35,
+     2.2,
+     0.12
+    ]
+   },
+   {
+    "center": [
+     0.0,
+     -1.07,
+     -0.42
+    ],
+    "size": [
+     1.9,
+     0.34,
+     0.5
+    ]
+   },
+   {
+    "center": [
+     -3.4,
+     0.0,
+     0.01
+    ],
+    "size": [
+     1.5,
+     2.3,
+     0.06
+    ]
+   },
+   {
+    "center": [
+     -6.8,
+     0.0,
+     0.01
+    ],
+    "size": [
+     1.5,
+     2.3,
+     0.06
+    ]
+   },
+   {
+    "center": [
+     6.8,
+     0.0,
+     0.01
+    ],
+    "size": [
+     1.35,
+     2.2,
+     0.06
+    ]
+   },
+   {
+    "center": [
+     10.2,
+     0.0,
+     0.01
+    ],
+    "size": [
+     1.35,
+     2.2,
+     0.06
+    ]
+   },
+   {
+    "center": [
+     -0.0,
+     0.0,
+     0.01
+    ],
+    "size": [
+     1.4,
+     2.1,
+     0.06
+    ]
+   },
+   {
+    "center": [
+     -10.2,
+     -1.23,
+     -0.1
+    ],
+    "size": [
+     1.962,
+     0.162,
+     0.502
+    ]
+   },
+   {
+    "center": [
+     -6.8,
+     -1.23,
+     -0.1
+    ],
+    "size": [
+     1.962,
+     0.162,
+     0.502
+    ]
+   },
+   {
+    "center": [
+     -3.4,
+     -1.23,
+     -0.1
+    ],
+    "size": [
+     1.962,
+     0.162,
+     0.502
+    ]
+   },
+   {
+    "center": [
+     0.0,
+     -1.13,
+     -0.1
+    ],
+    "size": [
+     1.862,
+     0.162,
+     0.502
+    ]
+   },
+   {
+    "center": [
+     3.4,
+     -1.18,
+     -0.1
+    ],
+    "size": [
+     1.812,
+     0.162,
+     0.502
+    ]
+   },
+   {
+    "center": [
+     6.8,
+     -1.18,
+     -0.1
+    ],
+    "size": [
+     1.812,
+     0.162,
+     0.502
+    ]
+   },
+   {
+    "center": [
+     10.2,
+     -1.18,
+     -0.1
+    ],
+    "size": [
+     1.812,
+     0.162,
+     0.502
+    ]
+   },
+   {
+    "center": [
+     9.105,
+     0.0,
+     -0.12
+    ],
+    "size": [
+     0.622,
+     2.302,
+     0.092
+    ]
+   },
+   {
+    "center": [
+     11.295,
+     0.0,
+     -0.12
+    ],
+    "size": [
+     0.62,
+     2.3,
+     0.09
+    ]
+   }
+  ],
+  "found": 17
+ },
+ "tags": [
+  "Kit",
+  "Building"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar.",
+  "Vidraça e pinázios foram trazidos para a frente da parede: no filme ficavam atrás dela.",
+  "WindowA tem venezianas, WindowD floreira, WindowE e WindowG grade de ferro; WindowC e WindowG estão apagadas."
+ ],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "janela_mod",
+  "filmObjects": [
+   "jan_a",
+   "jan_b",
+   "jan_c",
+   "jan_d",
+   "jan_e",
+   "jan_f",
+   "jan_g",
+   "jan"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "REF-002",
+  "REF-007"
+ ],
+ "use": "Janelas acesas dos prédios. Os cenários as posicionam por lista de encaixes: uma malha, muitas cópias.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   0.25,
+   1,
+   0.15
+  ],
+  [
+   -0.6,
+   1,
+   0.25
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "WindowKit.glb",
+ "glbBytes": 143712
+}

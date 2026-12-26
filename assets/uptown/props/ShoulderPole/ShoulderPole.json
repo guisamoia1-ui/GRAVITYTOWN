@@ -1,0 +1,132 @@
+{
+ "id": "UPT-PRP-015",
+ "name": "ShoulderPole",
+ "title": "Vara de ombro para levar sacos",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "meio da vara",
+ "boundsStuds": {
+  "min": [
+   -0.1114,
+   -2.0,
+   -0.1114
+  ],
+  "max": [
+   0.1114,
+   2.0,
+   0.1114
+  ],
+  "size": [
+   0.2228,
+   4.0,
+   0.2228
+  ]
+ },
+ "triangles": 424,
+ "filmTriangles": 424,
+ "texture": {
+  "size": 256,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.156,
+  "texelsPerStud": 64.2
+ },
+ "components": [
+  {
+   "name": "Pole",
+   "component": "Pole",
+   "kind": "atlas",
+   "triangles": 424,
+   "sizeStuds": [
+    0.2228,
+    4.0,
+    0.2228
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {
+  "HookLeft": [
+   0.0,
+   -1.77,
+   -0.0
+  ],
+  "HookRight": [
+   0.0,
+   1.77,
+   -0.0
+  ]
+ },
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2228,
+     4.0,
+     0.2228
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Tool"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/montar da cena 3.py",
+  "function": "bloco Vara_carga",
+  "filmObjects": [
+   "Vara_carga"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A"
+ ],
+ "use": "O carregador pendura um saco em cada ponta.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ShoulderPole.glb",
+ "glbBytes": 57040
+}

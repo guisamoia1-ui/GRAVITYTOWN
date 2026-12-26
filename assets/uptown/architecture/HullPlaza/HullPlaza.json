@@ -1,0 +1,823 @@
+{
+ "id": "UPT-ARC-015",
+ "name": "HullPlaza",
+ "title": "Praça sobre o casco, com feira",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -19.0276,
+   -0.0021,
+   -12.3721
+  ],
+  "max": [
+   19.4152,
+   8.1182,
+   16.5521
+  ],
+  "size": [
+   38.4428,
+   8.1204,
+   28.9242
+  ]
+ },
+ "triangles": 24170,
+ "filmTriangles": 24170,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_Bulbo",
+   "UPT_CanvasStripeCopper",
+   "UPT_CanvasStripeTeal",
+   "UPT_ClothRed",
+   "UPT_CopperMetal",
+   "UPT_EnamelTeal",
+   "UPT_FlowerOrange",
+   "UPT_Foliage",
+   "UPT_IronDark",
+   "UPT_SteelMetal",
+   "UPT_WebbingOrange",
+   "UPT_WoodDark",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "Plaza__WoodLight",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 456,
+   "sizeStuds": [
+    37.7661,
+    2.7788,
+    28.4042
+   ],
+   "centerFromAssetOrigin": [
+    0.195,
+    1.8618,
+    1.93
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.195,
+    -1.8618,
+    -1.93
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__EnamelTeal",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 2856,
+   "sizeStuds": [
+    38.3326,
+    4.8439,
+    28.7684
+   ],
+   "centerFromAssetOrigin": [
+    0.1945,
+    2.4198,
+    2.1121
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1945,
+    -2.4198,
+    -2.1121
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__CopperMetal",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 464,
+   "sizeStuds": [
+    38.2767,
+    2.7086,
+    28.8786
+   ],
+   "centerFromAssetOrigin": [
+    0.1579,
+    1.4122,
+    2.0672
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1579,
+    -1.4122,
+    -2.0672
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__BrassMetal",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 5760,
+   "sizeStuds": [
+    38.3724,
+    0.1734,
+    28.2727
+   ],
+   "centerFromAssetOrigin": [
+    0.194,
+    2.73,
+    2.3803
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.194,
+    -2.73,
+    -2.3803
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__IronDark",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 800,
+   "sizeStuds": [
+    38.4428,
+    3.5529,
+    28.3432
+   ],
+   "centerFromAssetOrigin": [
+    0.1938,
+    2.4157,
+    2.3805
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1938,
+    -2.4157,
+    -2.3805
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__SteelMetal",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 7920,
+   "sizeStuds": [
+    37.3231,
+    0.3242,
+    27.2888
+   ],
+   "centerFromAssetOrigin": [
+    -0.2705,
+    2.49,
+    2.8162
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2705,
+    -2.49,
+    -2.8162
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__CanvasStripeCopper",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeCopper",
+   "triangles": 4,
+   "sizeStuds": [
+    14.2003,
+    1.1007,
+    3.0003
+   ],
+   "centerFromAssetOrigin": [
+    -3.4053,
+    4.39,
+    -8.0702
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    3.4053,
+    -4.39,
+    8.0702
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__WoodDark",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 48,
+   "sizeStuds": [
+    19.6011,
+    2.5021,
+    1.9014
+   ],
+   "centerFromAssetOrigin": [
+    -0.305,
+    1.89,
+    -7.3697
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.305,
+    -1.89,
+    7.3697
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__Foliage",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 560,
+   "sizeStuds": [
+    18.278,
+    0.3442,
+    1.3433
+   ],
+   "centerFromAssetOrigin": [
+    -0.7415,
+    3.4,
+    -7.5008
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.7415,
+    -3.4,
+    7.5008
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__FlowerOrange",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_FlowerOrange",
+   "triangles": 630,
+   "sizeStuds": [
+    17.9008,
+    0.3442,
+    1.5376
+   ],
+   "centerFromAssetOrigin": [
+    0.2864,
+    3.4,
+    -7.4379
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.2864,
+    -3.4,
+    7.4379
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9743c",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__WebbingOrange",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_WebbingOrange",
+   "triangles": 1104,
+   "sizeStuds": [
+    18.157,
+    2.9342,
+    15.679
+   ],
+   "centerFromAssetOrigin": [
+    -0.8976,
+    2.105,
+    -0.4687
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.8976,
+    -2.105,
+    0.4687
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#d9822b",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__ClothRed",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_ClothRed",
+   "triangles": 560,
+   "sizeStuds": [
+    18.5479,
+    0.3442,
+    1.3521
+   ],
+   "centerFromAssetOrigin": [
+    -0.4255,
+    3.4,
+    -7.1619
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.4255,
+    -3.4,
+    7.1619
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b0402c",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__Glow",
+   "component": "Plaza",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 560,
+   "sizeStuds": [
+    16.8545,
+    0.2621,
+    1.0425
+   ],
+   "centerFromAssetOrigin": [
+    -0.405,
+    3.89,
+    -6.9697
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.405,
+    -3.89,
+    6.9697
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "Plaza__CanvasStripeTeal",
+   "component": "Plaza",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeTeal",
+   "triangles": 4,
+   "sizeStuds": [
+    15.5004,
+    1.1007,
+    3.5003
+   ],
+   "centerFromAssetOrigin": [
+    2.1447,
+    4.39,
+    -7.9198
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.1447,
+    -4.39,
+    7.9198
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "StringLights__IronDark",
+   "component": "StringLights",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 332,
+   "sizeStuds": [
+    35.017,
+    0.9571,
+    4.0541
+   ],
+   "centerFromAssetOrigin": [
+    0.1962,
+    7.6397,
+    -6.1677
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.1962,
+    -7.6397,
+    6.1677
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "StringLights__Glow",
+   "component": "StringLights",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 2112,
+   "sizeStuds": [
+    32.3233,
+    0.8681,
+    3.6327
+   ],
+   "centerFromAssetOrigin": [
+    0.4028,
+    7.3423,
+    -6.1997
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4028,
+    -7.3423,
+    6.1997
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  9.3055,
+  45.31,
+  -40.33
+ ],
+ "lights": [],
+ "previewSpot": {
+  "at": [
+   -0.3055,
+   0.64,
+   -3.27
+  ],
+  "dir": [
+   -0.6,
+   -1,
+   0.4
+  ],
+  "radius": 10
+ },
+ "placements": {
+  "file": "HullPlaza.placements.json",
+  "total": 16,
+  "byAsset": {
+   "WoodCrateKit/CrateMedium": 6,
+   "HouseKit/House06": 1,
+   "HouseKit/House01": 1,
+   "HouseKit/House04": 1,
+   "HouseKit/House09": 1,
+   "HouseKit/House07": 1,
+   "TownsfolkSimple/Person0": 1,
+   "TownsfolkSimple/Person1": 1,
+   "TownsfolkSimple/Person2": 1,
+   "TownsfolkSimple/Person3": 1,
+   "TownsfolkSimple/Person4": 1
+  }
+ },
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     11.8941,
+     0.557,
+     1.93
+    ],
+    "size": [
+     14.368,
+     0.169,
+     28.404
+    ]
+   },
+   {
+    "center": [
+     -12.0548,
+     0.557,
+     1.93
+    ],
+    "size": [
+     13.266,
+     0.169,
+     28.404
+    ]
+   },
+   {
+    "center": [
+     -0.3553,
+     0.557,
+     -6.92
+    ],
+    "size": [
+     10.068,
+     0.169,
+     10.704
+    ]
+   },
+   {
+    "center": [
+     7.8945,
+     1.89,
+     -6.97
+    ],
+    "size": [
+     3.202,
+     2.502,
+     1.102
+    ]
+   },
+   {
+    "center": [
+     -3.7055,
+     1.89,
+     -7.77
+    ],
+    "size": [
+     3.001,
+     2.501,
+     1.101
+    ]
+   },
+   {
+    "center": [
+     1.8945,
+     1.89,
+     -7.67
+    ],
+    "size": [
+     2.801,
+     2.501,
+     1.101
+    ]
+   },
+   {
+    "center": [
+     -8.7055,
+     1.89,
+     -7.37
+    ],
+    "size": [
+     2.8,
+     2.5,
+     1.1
+    ]
+   },
+   {
+    "center": [
+     0.1952,
+     0.34,
+     -12.27
+    ],
+    "size": [
+     38.002,
+     0.563,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     4.6945,
+     0.34,
+     1.93
+    ],
+    "size": [
+     0.204,
+     0.564,
+     28.604
+    ]
+   },
+   {
+    "center": [
+     -5.4055,
+     0.34,
+     1.93
+    ],
+    "size": [
+     0.202,
+     0.562,
+     28.602
+    ]
+   },
+   {
+    "center": [
+     -18.7055,
+     0.34,
+     1.93
+    ],
+    "size": [
+     0.201,
+     0.561,
+     28.601
+    ]
+   },
+   {
+    "center": [
+     19.0945,
+     0.34,
+     1.93
+    ],
+    "size": [
+     0.2,
+     0.56,
+     28.6
+    ]
+   },
+   {
+    "center": [
+     11.8945,
+     0.34,
+     16.13
+    ],
+    "size": [
+     14.603,
+     0.563,
+     0.203
+    ]
+   },
+   {
+    "center": [
+     -12.0555,
+     0.34,
+     16.13
+    ],
+    "size": [
+     13.5,
+     0.56,
+     0.2
+    ]
+   },
+   {
+    "center": [
+     -0.3555,
+     0.34,
+     -1.57
+    ],
+    "size": [
+     10.301,
+     0.561,
+     0.201
+    ]
+   }
+  ],
+  "found": 15
+ },
+ "tags": [
+  "District",
+  "Walkable"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "praca",
+  "filmObjects": [
+   "Praca",
+   "Fio_luz",
+   "casa",
+   "Caixote_rua",
+   "gente_v"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "REF-003"
+ ],
+ "use": "Primeira rua que aparece ao sair da escotilha.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.6,
+   -1,
+   0.55
+  ],
+  [
+   0.7,
+   0.8,
+   0.6
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "HullPlaza.glb",
+ "glbBytes": 1029668
+}

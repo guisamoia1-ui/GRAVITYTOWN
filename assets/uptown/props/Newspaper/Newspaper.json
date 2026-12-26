@@ -1,0 +1,124 @@
+{
+ "id": "UPT-PRP-005",
+ "name": "Newspaper",
+ "title": "Jornal dobrável",
+ "category": "props",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro da base",
+ "boundsStuds": {
+  "min": [
+   -1.0503,
+   -0.0003,
+   -0.2976
+  ],
+  "max": [
+   1.0503,
+   1.5004,
+   0.2979
+  ],
+  "size": [
+   2.1007,
+   1.5007,
+   0.5955
+  ]
+ },
+ "triangles": 340,
+ "filmTriangles": 340,
+ "texture": {
+  "size": 512,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.731,
+  "texelsPerStud": 163.0
+ },
+ "components": [
+  {
+   "name": "Newspaper",
+   "component": "Newspaper",
+   "kind": "atlas",
+   "triangles": 340,
+   "sizeStuds": [
+    2.1007,
+    1.5007,
+    0.5955
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.75,
+    0.0002
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -0.75,
+    -0.0002
+   ],
+   "openEdges": 176,
+   "doubleSided": false
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.75,
+     0.0002
+    ],
+    "size": [
+     2.1007,
+     1.5007,
+     0.5955
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Pickup",
+  "GravityProp"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/adereco.py",
+  "function": "jornal",
+  "filmObjects": [
+   "Jornal",
+   "Jornal_vizinho"
+  ],
+  "tapes": [
+   1,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-04A"
+ ],
+ "use": "Folha leve que sobe na virada.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "Newspaper.glb",
+ "glbBytes": 198108
+}

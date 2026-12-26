@@ -1,0 +1,18 @@
+{
+ "name": "UPT_CliffRock",
+ "kind": "tile",
+ "generatorMaterial": "rocha",
+ "studsPerTile": 24.0,
+ "resolution": 1024,
+ "baseMaterial": "Rock",
+ "averageColorSrgb": "#716357",
+ "metalnessMean": 0.0,
+ "roughnessMean": 0.95,
+ "seamError": 0.00113,
+ "innerStep": 0.00098,
+ "maps": [
+  "CliffRock_Color.jpg",
+  "CliffRock_Normal.jpg",
+  "CliffRock_Roughness.jpg"
+ ]
+}

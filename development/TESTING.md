@@ -31,6 +31,11 @@ Nenhum agente deve usar "sem bugs" como garantia. O objetivo é prevenir erros c
 | D05 | Rejoin/desconectar ao entregar | comportamento documentado, nenhuma concessão dupla; persistência gate |
 | D06 | Inventário cheio/saldo insuficiente | erro claro, sem saldo negativo |
 | D07 | Repetir compra/requests inválidos | idempotente, sem crédito arbitrário |
+| D08 | Contrato local durante UP e DOWN | rota acessível em ambas as fases sem espera obrigatória |
+| D09 | Retirar, ancorar/soltar, subir e entregar na Upper Dock | caixa visível/única, pouso local estável, payout correto, não teleporta |
+| D10 | Pegar retorno e descer pela abertura quando DOWN | entrega no térreo e recuperação possível, sem atalho R |
+| D11 | Mesma rota com/sem Gravity Controller Mk II | benefício único, perceptível/medido, caps preservados |
+| D12 | Carregar/ancorar/voar com câmera perto da rede, desktop e mobile | avatar/carga/destino legíveis, sem clipping impeditivo; teste 2 clientes e dispositivo físico |
 | F01 | Escolha e spawn de ambos lados | contratos, ambiente e reputação coerentes |
 | F02 | Avanço sem pagar | jogador acessa rota/equipamento essencial |
 | F03 | Side A/B com mesmo tier | compare rewards/min e tempo; corrigir desbalanceamento significativo |
@@ -40,6 +45,9 @@ Nenhum agente deve usar "sem bugs" como garantia. O objetivo é prevenir erros c
 | P01 | Save e rejoin | preserva estado aprovado; não tratar sessão como persistência |
 | P02 | Save/load erro ou timeout | não sobrescreve dados antigos, ação segura |
 | P03 | Replay/transação intermitente | sem perda/duplicação |
+
+## Automação disponível
+G, D e A têm suítes multicliente repetíveis (`GT001`, `GT002LOOP`, `GT002ART`) e testes unitários. Comandos e valores esperados no [runbook do GT-002](GT-002-RUNBOOK.md#testes). Rodar as três depois de qualquer mudança no núcleo, nos contratos ou na cidade. Elas não substituem celular físico nem playtest com pessoas.
 
 ## Playtest manual
 - Jogador novo: consegue identificar fase, primeiro contrato, ancoragem, carregar/entregar, próximo upgrade? medir tempo e observar confusão.
@@ -61,3 +69,6 @@ Use GT-ID, build/commit, data, ambiente, preparação, passos numerados, esperad
 
 ## Arquivo audiovisual de evolução
 Para cada milestone, registrar captura real curta conforme [política](PROGRESS_VIDEO_ARCHIVE.md) e [log](PROGRESS_VIDEO_LOG.md), enviar ao criador em primeiro lugar, guardar cópia em progress-videos/ e preservar a versão antiga. Não confundir vídeo ou relato de usuário de algumas ações com aprovação de toda a matriz. Captura pode documentar ações observáveis, mas não substituir testes técnicos/G regressão.
+
+## Gate visual e importação GT-002
+A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.

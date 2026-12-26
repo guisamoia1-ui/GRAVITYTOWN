@@ -1,0 +1,4828 @@
+{
+ "id": "UPT-ARC-028",
+ "name": "HouseKit",
+ "title": "Kit de casas de fundo (12 modelos)",
+ "category": "architecture",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "chão, meio da fila; cada casa tem pivô no chão, na frente",
+ "boundsStuds": {
+  "min": [
+   -73.1389,
+   -0.4922,
+   -1.9
+  ],
+  "max": [
+   72.0122,
+   18.239,
+   7.5
+  ],
+  "size": [
+   145.1511,
+   18.7311,
+   9.4
+  ]
+ },
+ "triangles": 14230,
+ "filmTriangles": 14230,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrickCream",
+   "UPT_BrickRed",
+   "UPT_BulboLonge",
+   "UPT_CanvasStripeCopper",
+   "UPT_CanvasStripeTeal",
+   "UPT_CopperMetal",
+   "UPT_CorrugatedCopper",
+   "UPT_CorrugatedTeal",
+   "UPT_EnamelCream",
+   "UPT_EnamelTeal",
+   "UPT_Foliage",
+   "UPT_GlassDark",
+   "UPT_IronDark",
+   "UPT_PlasterCream",
+   "UPT_PlasterTeal",
+   "UPT_RoofMetal",
+   "UPT_WindowLit_A",
+   "UPT_WindowLit_B",
+   "UPT_WindowLit_C",
+   "UPT_WoodDark",
+   "UPT_WoodLight"
+  ]
+ },
+ "components": [
+  {
+   "name": "House00__BrickRed",
+   "component": "House00",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 12,
+   "sizeStuds": [
+    5.7244,
+    10.912,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    68.75,
+    5.456,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.456,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "House00__EnamelCream",
+   "component": "House00",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 252,
+   "sizeStuds": [
+    6.0244,
+    5.5828,
+    7.3921
+   ],
+   "centerFromAssetOrigin": [
+    68.75,
+    7.24,
+    3.454
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -7.24,
+    -3.454
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "House00__RoofMetal",
+   "component": "House00",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 8,
+   "sizeStuds": [
+    6.5244,
+    2.6,
+    8.0
+   ],
+   "centerFromAssetOrigin": [
+    68.75,
+    12.212,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -12.212,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "House00__WindowLit",
+   "component": "House00",
+   "kind": "window",
+   "material": "UPT_WindowLit_C",
+   "triangles": 24,
+   "sizeStuds": [
+    3.9626,
+    1.7507,
+    0.1207
+   ],
+   "centerFromAssetOrigin": [
+    68.7498,
+    5.5,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -5.5,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffcb8a",
+   "transparency": 0
+  },
+  {
+   "name": "House00__WindowLit_2",
+   "component": "House00",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 24,
+   "sizeStuds": [
+    3.5039,
+    10.2754,
+    3.8403
+   ],
+   "centerFromAssetOrigin": [
+    68.9792,
+    4.7373,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.2292,
+    -4.7373,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House00__GlassDark",
+   "component": "House00",
+   "kind": "tile",
+   "material": "UPT_GlassDark",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    67.3189,
+    9.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.4311,
+    -9.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#27343a",
+   "transparency": 0
+  },
+  {
+   "name": "House00__WindowLit_3",
+   "component": "House00",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 12,
+   "sizeStuds": [
+    4.7244,
+    2.4,
+    0.16
+   ],
+   "centerFromAssetOrigin": [
+    68.75,
+    1.7,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -1.7,
+    0.05
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House00__WoodDark",
+   "component": "House00",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 60,
+   "sizeStuds": [
+    4.8456,
+    2.4028,
+    0.1224
+   ],
+   "centerFromAssetOrigin": [
+    68.7494,
+    1.7,
+    -0.12
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0006,
+    -1.7,
+    0.12
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "House00__CanvasStripeCopper",
+   "component": "House00",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeCopper",
+   "triangles": 2,
+   "sizeStuds": [
+    5.1244,
+    0.65,
+    1.85
+   ],
+   "centerFromAssetOrigin": [
+    68.75,
+    3.275,
+    -0.975
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.275,
+    0.975
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "House00__IronDark",
+   "component": "House00",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 24,
+   "sizeStuds": [
+    5.9251,
+    8.1003,
+    8.7504
+   ],
+   "centerFromAssetOrigin": [
+    68.75,
+    3.7498,
+    2.7252
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.7498,
+    -2.7252
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House00__EnamelTeal",
+   "component": "House00",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 180,
+   "sizeStuds": [
+    4.0708,
+    1.5042,
+    0.0679
+   ],
+   "centerFromAssetOrigin": [
+    68.7532,
+    8.45,
+    -1.6
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0032,
+    -8.45,
+    1.6
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "House00__CopperMetal",
+   "component": "House00",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 84,
+   "sizeStuds": [
+    4.6501,
+    12.9041,
+    5.6011
+   ],
+   "centerFromAssetOrigin": [
+    68.4857,
+    5.9603,
+    1.1505
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2643,
+    -5.9603,
+    -1.1505
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House00__Foliage",
+   "component": "House00",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 280,
+   "sizeStuds": [
+    2.3796,
+    0.6421,
+    0.5955
+   ],
+   "centerFromAssetOrigin": [
+    69.5517,
+    8.05,
+    -1.35
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.8017,
+    -8.05,
+    1.35
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "House00__Glow",
+   "component": "House00",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    71.1122,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    68.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.3622,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House01__PlasterCream",
+   "component": "House01",
+   "kind": "tile",
+   "material": "UPT_PlasterCream",
+   "triangles": 12,
+   "sizeStuds": [
+    7.2921,
+    8.9607,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    56.25,
+    4.4803,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -4.4803,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#dcc9a2",
+   "transparency": 0
+  },
+  {
+   "name": "House01__EnamelTeal",
+   "component": "House01",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 564,
+   "sizeStuds": [
+    7.9929,
+    8.3624,
+    8.9843
+   ],
+   "centerFromAssetOrigin": [
+    56.25,
+    5.1298,
+    2.8582
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.1298,
+    -2.8582
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "House01__WoodLight",
+   "component": "House01",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 120,
+   "sizeStuds": [
+    2.2,
+    3.2,
+    2.2
+   ],
+   "centerFromAssetOrigin": [
+    54.7916,
+    11.5607,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.4584,
+    -11.5607,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "House01__IronDark",
+   "component": "House01",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 104,
+   "sizeStuds": [
+    7.4957,
+    10.3635,
+    8.7532
+   ],
+   "centerFromAssetOrigin": [
+    56.25,
+    4.88,
+    2.7252
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -4.88,
+    -2.7252
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House01__GlassDark",
+   "component": "House01",
+   "kind": "tile",
+   "material": "UPT_GlassDark",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    58.6807,
+    2.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.4307,
+    -2.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#27343a",
+   "transparency": 0
+  },
+  {
+   "name": "House01__WindowLit",
+   "component": "House01",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 36,
+   "sizeStuds": [
+    3.5311,
+    6.7761,
+    3.8411
+   ],
+   "centerFromAssetOrigin": [
+    55.0345,
+    2.9873,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.2155,
+    -2.9873,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House01__WindowLit_2",
+   "component": "House01",
+   "kind": "window",
+   "material": "UPT_WindowLit_C",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    53.8193,
+    2.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.4307,
+    -2.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffcb8a",
+   "transparency": 0
+  },
+  {
+   "name": "House01__WindowLit_3",
+   "component": "House01",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 24,
+   "sizeStuds": [
+    3.5311,
+    1.7507,
+    0.1207
+   ],
+   "centerFromAssetOrigin": [
+    57.4652,
+    5.5,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.2152,
+    -5.5,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House01__CopperMetal",
+   "component": "House01",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 84,
+   "sizeStuds": [
+    5.9983,
+    10.9528,
+    5.6011
+   ],
+   "centerFromAssetOrigin": [
+    55.876,
+    4.9846,
+    1.1505
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.374,
+    -4.9846,
+    -1.1505
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House01__Foliage",
+   "component": "House01",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 350,
+   "sizeStuds": [
+    3.5799,
+    0.6428,
+    0.5962
+   ],
+   "centerFromAssetOrigin": [
+    56.9219,
+    4.55,
+    -1.35
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.6719,
+    -4.55,
+    1.35
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "House01__Glow",
+   "component": "House01",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    59.3961,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    56.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.1461,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House02__CorrugatedTeal",
+   "component": "House02",
+   "kind": "tile",
+   "material": "UPT_CorrugatedTeal",
+   "triangles": 22,
+   "sizeStuds": [
+    5.7341,
+    13.6201,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    43.75,
+    6.81,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -6.81,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#2b6d70",
+   "transparency": 0
+  },
+  {
+   "name": "House02__EnamelCream",
+   "component": "House02",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 252,
+   "sizeStuds": [
+    6.0334,
+    5.5828,
+    7.3921
+   ],
+   "centerFromAssetOrigin": [
+    43.75,
+    7.24,
+    3.454
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -7.24,
+    -3.454
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "House02__RoofMetal",
+   "component": "House02",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 28,
+   "sizeStuds": [
+    6.3334,
+    1.6,
+    7.8
+   ],
+   "centerFromAssetOrigin": [
+    43.75,
+    12.9197,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -12.9197,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "House02__IronDark",
+   "component": "House02",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 40,
+   "sizeStuds": [
+    6.1334,
+    13.9501,
+    7.7
+   ],
+   "centerFromAssetOrigin": [
+    43.75,
+    6.6747,
+    3.47
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -6.6747,
+    -3.47
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House02__WindowLit",
+   "component": "House02",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 36,
+   "sizeStuds": [
+    3.9671,
+    10.2761,
+    3.8411
+   ],
+   "centerFromAssetOrigin": [
+    43.7498,
+    4.7373,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -4.7373,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House02__WindowLit_2",
+   "component": "House02",
+   "kind": "window",
+   "material": "UPT_WindowLit_C",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    42.3166,
+    5.5,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.4334,
+    -5.5,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffcb8a",
+   "transparency": 0
+  },
+  {
+   "name": "House02__WindowLit_3",
+   "component": "House02",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 24,
+   "sizeStuds": [
+    4.7341,
+    9.3753,
+    0.1607
+   ],
+   "centerFromAssetOrigin": [
+    43.75,
+    5.1873,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.1873,
+    0.05
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House02__WoodDark",
+   "component": "House02",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 60,
+   "sizeStuds": [
+    4.8546,
+    2.4028,
+    0.1224
+   ],
+   "centerFromAssetOrigin": [
+    43.7494,
+    1.7,
+    -0.12
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0006,
+    -1.7,
+    0.12
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "House02__CanvasStripeTeal",
+   "component": "House02",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeTeal",
+   "triangles": 2,
+   "sizeStuds": [
+    5.1334,
+    0.65,
+    1.85
+   ],
+   "centerFromAssetOrigin": [
+    43.75,
+    3.275,
+    -0.975
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.275,
+    0.975
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "House02__CopperMetal",
+   "component": "House02",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 72,
+   "sizeStuds": [
+    3.1715,
+    14.1111,
+    4.3178
+   ],
+   "centerFromAssetOrigin": [
+    42.7423,
+    6.5642,
+    1.7918
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.0077,
+    -6.5642,
+    -1.7918
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House02__Glow",
+   "component": "House02",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    46.1167,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    43.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.3667,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House03__PlasterTeal",
+   "component": "House03",
+   "kind": "tile",
+   "material": "UPT_PlasterTeal",
+   "triangles": 12,
+   "sizeStuds": [
+    8.7246,
+    10.9222,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    31.25,
+    5.4611,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.4611,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3d7a74",
+   "transparency": 0
+  },
+  {
+   "name": "House03__EnamelTeal",
+   "component": "House03",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 912,
+   "sizeStuds": [
+    9.0246,
+    9.0828,
+    8.784
+   ],
+   "centerFromAssetOrigin": [
+    31.25,
+    5.49,
+    2.758
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.49,
+    -2.758
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "House03__RoofMetal",
+   "component": "House03",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 8,
+   "sizeStuds": [
+    9.5246,
+    2.6,
+    8.0
+   ],
+   "centerFromAssetOrigin": [
+    31.25,
+    12.2222,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -12.2222,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "House03__WindowLit",
+   "component": "House03",
+   "kind": "window",
+   "material": "UPT_WindowLit_C",
+   "triangles": 72,
+   "sizeStuds": [
+    7.6466,
+    8.7521,
+    0.1224
+   ],
+   "centerFromAssetOrigin": [
+    31.2498,
+    5.5007,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -5.5007,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffcb8a",
+   "transparency": 0
+  },
+  {
+   "name": "House03__GlassDark",
+   "component": "House03",
+   "kind": "tile",
+   "material": "UPT_GlassDark",
+   "triangles": 24,
+   "sizeStuds": [
+    5.4626,
+    1.7507,
+    0.1207
+   ],
+   "centerFromAssetOrigin": [
+    30.1593,
+    2.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.0907,
+    -2.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#27343a",
+   "transparency": 0
+  },
+  {
+   "name": "House03__WindowLit_2",
+   "component": "House03",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 48,
+   "sizeStuds": [
+    5.4633,
+    10.2767,
+    3.8417
+   ],
+   "centerFromAssetOrigin": [
+    30.1596,
+    4.7373,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.0904,
+    -4.7373,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House03__WindowLit_3",
+   "component": "House03",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    30.1594,
+    9.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.0906,
+    -9.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House03__IronDark",
+   "component": "House03",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 24,
+   "sizeStuds": [
+    8.9253,
+    8.1003,
+    8.7504
+   ],
+   "centerFromAssetOrigin": [
+    31.25,
+    3.7498,
+    2.7252
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.7498,
+    -2.7252
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House03__CopperMetal",
+   "component": "House03",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 84,
+   "sizeStuds": [
+    7.2302,
+    12.9143,
+    5.6011
+   ],
+   "centerFromAssetOrigin": [
+    30.7757,
+    5.9654,
+    1.1505
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.4743,
+    -5.9654,
+    -1.1505
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House03__Foliage",
+   "component": "House03",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 280,
+   "sizeStuds": [
+    2.9796,
+    0.6421,
+    0.5955
+   ],
+   "centerFromAssetOrigin": [
+    32.0518,
+    8.05,
+    -1.35
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.8018,
+    -8.05,
+    1.35
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "House03__Glow",
+   "component": "House03",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    35.1123,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    31.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.8623,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House04__BrickCream",
+   "component": "House04",
+   "kind": "tile",
+   "material": "UPT_BrickCream",
+   "triangles": 12,
+   "sizeStuds": [
+    8.6559,
+    14.039,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    18.75,
+    7.0195,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -7.0195,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb48d",
+   "transparency": 0
+  },
+  {
+   "name": "House04__EnamelTeal",
+   "component": "House04",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 924,
+   "sizeStuds": [
+    9.3566,
+    9.9407,
+    8.9843
+   ],
+   "centerFromAssetOrigin": [
+    18.75,
+    9.419,
+    2.8582
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -9.419,
+    -2.8582
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "House04__WoodLight",
+   "component": "House04",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 120,
+   "sizeStuds": [
+    2.2,
+    3.2,
+    2.2
+   ],
+   "centerFromAssetOrigin": [
+    17.0188,
+    16.639,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.7312,
+    -16.639,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "House04__IronDark",
+   "component": "House04",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 104,
+   "sizeStuds": [
+    8.8594,
+    15.4418,
+    8.7532
+   ],
+   "centerFromAssetOrigin": [
+    18.75,
+    7.4191,
+    2.7252
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -7.4191,
+    -2.7252
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House04__WindowLit",
+   "component": "House04",
+   "kind": "window",
+   "material": "UPT_WindowLit_C",
+   "triangles": 24,
+   "sizeStuds": [
+    3.2643,
+    8.7503,
+    0.1207
+   ],
+   "centerFromAssetOrigin": [
+    20.9138,
+    9.0002,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.1638,
+    -9.0002,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffcb8a",
+   "transparency": 0
+  },
+  {
+   "name": "House04__WindowLit_2",
+   "component": "House04",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 36,
+   "sizeStuds": [
+    3.4483,
+    13.7761,
+    3.8411
+   ],
+   "centerFromAssetOrigin": [
+    18.6578,
+    6.4873,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0922,
+    -6.4873,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House04__WindowLit_3",
+   "component": "House04",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 84,
+   "sizeStuds": [
+    7.6601,
+    12.8788,
+    0.1632
+   ],
+   "centerFromAssetOrigin": [
+    18.75,
+    6.9373,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -6.9373,
+    0.05
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House04__GlassDark",
+   "component": "House04",
+   "kind": "tile",
+   "material": "UPT_GlassDark",
+   "triangles": 24,
+   "sizeStuds": [
+    3.2643,
+    1.7507,
+    0.1207
+   ],
+   "centerFromAssetOrigin": [
+    20.9138,
+    9.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.1638,
+    -9.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#27343a",
+   "transparency": 0
+  },
+  {
+   "name": "House04__WoodDark",
+   "component": "House04",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 60,
+   "sizeStuds": [
+    7.7771,
+    2.4028,
+    0.1224
+   ],
+   "centerFromAssetOrigin": [
+    18.7494,
+    1.7,
+    -0.12
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0006,
+    -1.7,
+    0.12
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "House04__CanvasStripeCopper",
+   "component": "House04",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeCopper",
+   "triangles": 2,
+   "sizeStuds": [
+    8.0559,
+    0.65,
+    1.85
+   ],
+   "centerFromAssetOrigin": [
+    18.75,
+    3.275,
+    -0.975
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.275,
+    0.975
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "House04__CopperMetal",
+   "component": "House04",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 84,
+   "sizeStuds": [
+    7.1711,
+    16.0311,
+    5.6011
+   ],
+   "centerFromAssetOrigin": [
+    18.2805,
+    7.5238,
+    1.1505
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.4695,
+    -7.5238,
+    -1.1505
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House04__Foliage",
+   "component": "House04",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 420,
+   "sizeStuds": [
+    4.7803,
+    0.6435,
+    0.5969
+   ],
+   "centerFromAssetOrigin": [
+    19.2308,
+    11.55,
+    -1.35
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4808,
+    -11.55,
+    1.35
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "House04__Glow",
+   "component": "House04",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    22.5779,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    18.75,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.8279,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House05__CorrugatedCopper",
+   "component": "House05",
+   "kind": "tile",
+   "material": "UPT_CorrugatedCopper",
+   "triangles": 22,
+   "sizeStuds": [
+    8.3619,
+    11.6187,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    6.25,
+    5.8094,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    6.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.8094,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#a8623a",
+   "transparency": 0
+  },
+  {
+   "name": "House05__EnamelCream",
+   "component": "House05",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 372,
+   "sizeStuds": [
+    8.6612,
+    5.5828,
+    7.3921
+   ],
+   "centerFromAssetOrigin": [
+    6.25,
+    3.74,
+    3.454
+   ],
+   "pivotFromAssetOrigin": [
+    6.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.74,
+    -3.454
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "House05__RoofMetal",
+   "component": "House05",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 28,
+   "sizeStuds": [
+    8.9612,
+    1.6,
+    7.8
+   ],
+   "centerFromAssetOrigin": [
+    6.25,
+    10.9184,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    6.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -10.9184,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "House05__IronDark",
+   "component": "House05",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 40,
+   "sizeStuds": [
+    8.7612,
+    11.9487,
+    7.7
+   ],
+   "centerFromAssetOrigin": [
+    6.25,
+    5.674,
+    3.47
+   ],
+   "pivotFromAssetOrigin": [
+    6.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.674,
+    -3.47
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House05__GlassDark",
+   "component": "House05",
+   "kind": "tile",
+   "material": "UPT_GlassDark",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    9.0371,
+    2.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    6.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.7871,
+    -2.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#27343a",
+   "transparency": 0
+  },
+  {
+   "name": "House05__WindowLit",
+   "component": "House05",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 48,
+   "sizeStuds": [
+    6.6752,
+    6.7767,
+    3.8418
+   ],
+   "centerFromAssetOrigin": [
+    6.2498,
+    2.9873,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    6.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -2.9873,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House05__WindowLit_2",
+   "component": "House05",
+   "kind": "window",
+   "material": "UPT_WindowLit_C",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    3.4629,
+    2.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    6.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.7871,
+    -2.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffcb8a",
+   "transparency": 0
+  },
+  {
+   "name": "House05__WindowLit_3",
+   "component": "House05",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    6.25,
+    5.5,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    6.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.5,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House05__CopperMetal",
+   "component": "House05",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 72,
+   "sizeStuds": [
+    4.2226,
+    12.1098,
+    4.3178
+   ],
+   "centerFromAssetOrigin": [
+    4.454,
+    5.5635,
+    1.7918
+   ],
+   "pivotFromAssetOrigin": [
+    6.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.796,
+    -5.5635,
+    -1.7918
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House05__Glow",
+   "component": "House05",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    9.9306,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    6.25,
+    0.0,
+    0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.6806,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House06__BrickRed",
+   "component": "House06",
+   "kind": "tile",
+   "material": "UPT_BrickRed",
+   "triangles": 12,
+   "sizeStuds": [
+    7.7585,
+    14.2583,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    -6.25,
+    7.1292,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -7.1292,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#99563f",
+   "transparency": 0
+  },
+  {
+   "name": "House06__EnamelCream",
+   "component": "House06",
+   "kind": "tile",
+   "material": "UPT_EnamelCream",
+   "triangles": 552,
+   "sizeStuds": [
+    8.0585,
+    9.0828,
+    7.3921
+   ],
+   "centerFromAssetOrigin": [
+    -6.25,
+    8.99,
+    3.4539
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -8.99,
+    -3.454
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e9d9b6",
+   "transparency": 0
+  },
+  {
+   "name": "House06__RoofMetal",
+   "component": "House06",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 8,
+   "sizeStuds": [
+    8.5585,
+    2.6,
+    8.0
+   ],
+   "centerFromAssetOrigin": [
+    -6.25,
+    15.5583,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -15.5583,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "House06__WindowLit",
+   "component": "House06",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 72,
+   "sizeStuds": [
+    6.2737,
+    13.7776,
+    3.843
+   ],
+   "centerFromAssetOrigin": [
+    -6.2507,
+    6.4876,
+    1.8303
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0007,
+    -6.4876,
+    -1.8303
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House06__GlassDark",
+   "component": "House06",
+   "kind": "tile",
+   "material": "UPT_GlassDark",
+   "triangles": 24,
+   "sizeStuds": [
+    1.1007,
+    5.2503,
+    0.1207
+   ],
+   "centerFromAssetOrigin": [
+    -3.6638,
+    10.7502,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.5862,
+    -10.7502,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#27343a",
+   "transparency": 0
+  },
+  {
+   "name": "House06__WindowLit_2",
+   "component": "House06",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 36,
+   "sizeStuds": [
+    6.7599,
+    9.376,
+    0.1614
+   ],
+   "centerFromAssetOrigin": [
+    -6.25,
+    5.1873,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -5.1873,
+    0.05
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House06__WoodDark",
+   "component": "House06",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 60,
+   "sizeStuds": [
+    6.8797,
+    2.4028,
+    0.1224
+   ],
+   "centerFromAssetOrigin": [
+    -6.2506,
+    1.7,
+    -0.12
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0006,
+    -1.7,
+    0.12
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "House06__CanvasStripeTeal",
+   "component": "House06",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeTeal",
+   "triangles": 2,
+   "sizeStuds": [
+    7.1585,
+    0.65,
+    1.85
+   ],
+   "centerFromAssetOrigin": [
+    -6.25,
+    3.275,
+    -0.975
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.275,
+    0.975
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "House06__IronDark",
+   "component": "House06",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 24,
+   "sizeStuds": [
+    7.9592,
+    11.6004,
+    8.7504
+   ],
+   "centerFromAssetOrigin": [
+    -6.25,
+    5.4998,
+    2.7252
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.4998,
+    -2.7252
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House06__EnamelTeal",
+   "component": "House06",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 180,
+   "sizeStuds": [
+    5.4946,
+    1.5042,
+    0.0679
+   ],
+   "centerFromAssetOrigin": [
+    -6.2468,
+    11.95,
+    -1.6
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0032,
+    -11.95,
+    1.6
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "House06__CopperMetal",
+   "component": "House06",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 84,
+   "sizeStuds": [
+    6.3994,
+    16.2504,
+    5.6011
+   ],
+   "centerFromAssetOrigin": [
+    -6.6566,
+    7.6335,
+    1.1505
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.4066,
+    -7.6335,
+    -1.1505
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House06__Foliage",
+   "component": "House06",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 350,
+   "sizeStuds": [
+    3.5799,
+    0.6428,
+    0.5962
+   ],
+   "centerFromAssetOrigin": [
+    -6.0382,
+    11.55,
+    -1.35
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.2118,
+    -11.55,
+    1.35
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "House06__Glow",
+   "component": "House06",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    -2.8708,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    -6.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.3792,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House07__PlasterCream",
+   "component": "House07",
+   "kind": "tile",
+   "material": "UPT_PlasterCream",
+   "triangles": 12,
+   "sizeStuds": [
+    6.0873,
+    11.8597,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    -18.75,
+    5.9298,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.9298,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#dcc9a2",
+   "transparency": 0
+  },
+  {
+   "name": "House07__EnamelTeal",
+   "component": "House07",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 564,
+   "sizeStuds": [
+    6.788,
+    11.2607,
+    8.9843
+   ],
+   "centerFromAssetOrigin": [
+    -18.75,
+    6.5797,
+    2.8582
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -6.5797,
+    -2.8582
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "House07__WoodLight",
+   "component": "House07",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 120,
+   "sizeStuds": [
+    2.2,
+    3.2,
+    2.2
+   ],
+   "centerFromAssetOrigin": [
+    -19.9675,
+    14.4597,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.2175,
+    -14.4597,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "House07__IronDark",
+   "component": "House07",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 104,
+   "sizeStuds": [
+    6.2908,
+    13.2625,
+    8.7532
+   ],
+   "centerFromAssetOrigin": [
+    -18.75,
+    6.3295,
+    2.7252
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -6.3295,
+    -2.7252
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House07__WindowLit",
+   "component": "House07",
+   "kind": "window",
+   "material": "UPT_WindowLit_C",
+   "triangles": 24,
+   "sizeStuds": [
+    4.144,
+    8.7503,
+    0.1207
+   ],
+   "centerFromAssetOrigin": [
+    -18.7502,
+    5.5002,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -5.5002,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffcb8a",
+   "transparency": 0
+  },
+  {
+   "name": "House07__WindowLit_2",
+   "component": "House07",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 36,
+   "sizeStuds": [
+    4.144,
+    6.7761,
+    3.841
+   ],
+   "centerFromAssetOrigin": [
+    -18.7498,
+    2.9873,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0002,
+    -2.9873,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House07__WindowLit_3",
+   "component": "House07",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    -20.2718,
+    5.5,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.5218,
+    -5.5,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House07__GlassDark",
+   "component": "House07",
+   "kind": "tile",
+   "material": "UPT_GlassDark",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    -17.2282,
+    9.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.5218,
+    -9.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#27343a",
+   "transparency": 0
+  },
+  {
+   "name": "House07__CopperMetal",
+   "component": "House07",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 84,
+   "sizeStuds": [
+    4.9622,
+    13.8518,
+    5.6011
+   ],
+   "centerFromAssetOrigin": [
+    -19.0397,
+    6.4341,
+    1.1505
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.2897,
+    -6.4341,
+    -1.1505
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House07__Foliage",
+   "component": "House07",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 280,
+   "sizeStuds": [
+    3.5796,
+    0.6421,
+    0.5955
+   ],
+   "centerFromAssetOrigin": [
+    -18.4394,
+    8.05,
+    -1.35
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.3106,
+    -8.05,
+    1.35
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "House07__Glow",
+   "component": "House07",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    -16.2063,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    -18.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.5437,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House08__CorrugatedTeal",
+   "component": "House08",
+   "kind": "tile",
+   "material": "UPT_CorrugatedTeal",
+   "triangles": 22,
+   "sizeStuds": [
+    5.6706,
+    15.1176,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    -31.25,
+    7.5588,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -31.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -7.5588,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#2b6d70",
+   "transparency": 0
+  },
+  {
+   "name": "House08__EnamelTeal",
+   "component": "House08",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 252,
+   "sizeStuds": [
+    5.9699,
+    5.5828,
+    7.3921
+   ],
+   "centerFromAssetOrigin": [
+    -31.25,
+    7.24,
+    3.4539
+   ],
+   "pivotFromAssetOrigin": [
+    -31.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -7.24,
+    -3.454
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "House08__RoofMetal",
+   "component": "House08",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 28,
+   "sizeStuds": [
+    6.2699,
+    1.6,
+    7.8
+   ],
+   "centerFromAssetOrigin": [
+    -31.25,
+    14.4173,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -31.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -14.4173,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "House08__IronDark",
+   "component": "House08",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 40,
+   "sizeStuds": [
+    6.0699,
+    15.4476,
+    7.7
+   ],
+   "centerFromAssetOrigin": [
+    -31.25,
+    7.4235,
+    3.47
+   ],
+   "pivotFromAssetOrigin": [
+    -31.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -7.4235,
+    -3.47
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House08__WindowLit",
+   "component": "House08",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 24,
+   "sizeStuds": [
+    3.4848,
+    6.7754,
+    3.8403
+   ],
+   "centerFromAssetOrigin": [
+    -31.0249,
+    2.9873,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    -31.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.2251,
+    -2.9873,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House08__WindowLit_2",
+   "component": "House08",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 48,
+   "sizeStuds": [
+    4.672,
+    9.3767,
+    0.1621
+   ],
+   "centerFromAssetOrigin": [
+    -31.25,
+    5.1873,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    -31.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.1873,
+    0.05
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House08__WoodDark",
+   "component": "House08",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 60,
+   "sizeStuds": [
+    4.7911,
+    2.4028,
+    0.1224
+   ],
+   "centerFromAssetOrigin": [
+    -31.2506,
+    1.7,
+    -0.12
+   ],
+   "pivotFromAssetOrigin": [
+    -31.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0006,
+    -1.7,
+    0.12
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "House08__CanvasStripeCopper",
+   "component": "House08",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeCopper",
+   "triangles": 2,
+   "sizeStuds": [
+    5.0699,
+    0.65,
+    1.85
+   ],
+   "centerFromAssetOrigin": [
+    -31.25,
+    3.275,
+    -0.975
+   ],
+   "pivotFromAssetOrigin": [
+    -31.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0,
+    -3.275,
+    0.975
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "House08__CopperMetal",
+   "component": "House08",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 72,
+   "sizeStuds": [
+    3.1461,
+    15.6087,
+    4.3178
+   ],
+   "centerFromAssetOrigin": [
+    -32.2386,
+    7.3129,
+    1.7918
+   ],
+   "pivotFromAssetOrigin": [
+    -31.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.9886,
+    -7.3129,
+    -1.7918
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House08__Glow",
+   "component": "House08",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    -28.9151,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    -31.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.3349,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House09__PlasterTeal",
+   "component": "House09",
+   "kind": "tile",
+   "material": "UPT_PlasterTeal",
+   "triangles": 12,
+   "sizeStuds": [
+    6.2065,
+    10.9446,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    -43.75,
+    5.4723,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -43.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.4723,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3d7a74",
+   "transparency": 0
+  },
+  {
+   "name": "House09__EnamelTeal",
+   "component": "House09",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 552,
+   "sizeStuds": [
+    6.5065,
+    9.0828,
+    8.784
+   ],
+   "centerFromAssetOrigin": [
+    -43.75,
+    5.49,
+    2.758
+   ],
+   "pivotFromAssetOrigin": [
+    -43.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.49,
+    -2.758
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "House09__RoofMetal",
+   "component": "House09",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 8,
+   "sizeStuds": [
+    7.0065,
+    2.6,
+    8.0
+   ],
+   "centerFromAssetOrigin": [
+    -43.75,
+    12.2446,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -43.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -12.2446,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "House09__WindowLit",
+   "component": "House09",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 36,
+   "sizeStuds": [
+    4.2039,
+    8.751,
+    0.1214
+   ],
+   "centerFromAssetOrigin": [
+    -43.7504,
+    5.5002,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    -43.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0004,
+    -5.5002,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House09__WindowLit_2",
+   "component": "House09",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 36,
+   "sizeStuds": [
+    4.2036,
+    6.7761,
+    3.8411
+   ],
+   "centerFromAssetOrigin": [
+    -43.7502,
+    2.9873,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    -43.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0002,
+    -2.9873,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House09__GlassDark",
+   "component": "House09",
+   "kind": "tile",
+   "material": "UPT_GlassDark",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    -42.1984,
+    9.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    -43.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.5516,
+    -9.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#27343a",
+   "transparency": 0
+  },
+  {
+   "name": "House09__IronDark",
+   "component": "House09",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 24,
+   "sizeStuds": [
+    6.4072,
+    8.1003,
+    8.7504
+   ],
+   "centerFromAssetOrigin": [
+    -43.75,
+    3.7498,
+    2.7252
+   ],
+   "pivotFromAssetOrigin": [
+    -43.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.7498,
+    -2.7252
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House09__CopperMetal",
+   "component": "House09",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 84,
+   "sizeStuds": [
+    5.0647,
+    12.9367,
+    5.6011
+   ],
+   "centerFromAssetOrigin": [
+    -44.048,
+    5.9766,
+    1.1505
+   ],
+   "pivotFromAssetOrigin": [
+    -43.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.298,
+    -5.9766,
+    -1.1505
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House09__Foliage",
+   "component": "House09",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 350,
+   "sizeStuds": [
+    3.5799,
+    0.6428,
+    0.5962
+   ],
+   "centerFromAssetOrigin": [
+    -43.4038,
+    8.05,
+    -1.35
+   ],
+   "pivotFromAssetOrigin": [
+    -43.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.3462,
+    -8.05,
+    1.35
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "House09__Glow",
+   "component": "House09",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    -41.1467,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    -43.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.6033,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House10__BrickCream",
+   "component": "House10",
+   "kind": "tile",
+   "material": "UPT_BrickCream",
+   "triangles": 12,
+   "sizeStuds": [
+    8.5633,
+    10.4103,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    -56.25,
+    5.2051,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.2051,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb48d",
+   "transparency": 0
+  },
+  {
+   "name": "House10__EnamelTeal",
+   "component": "House10",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 444,
+   "sizeStuds": [
+    9.264,
+    6.5627,
+    8.9843
+   ],
+   "centerFromAssetOrigin": [
+    -56.25,
+    7.4793,
+    2.8582
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -7.4793,
+    -2.8582
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "House10__WoodLight",
+   "component": "House10",
+   "kind": "tile",
+   "material": "UPT_WoodLight",
+   "triangles": 120,
+   "sizeStuds": [
+    2.2,
+    3.2,
+    2.2
+   ],
+   "centerFromAssetOrigin": [
+    -57.9627,
+    13.0103,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.7127,
+    -13.0103,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b98a55",
+   "transparency": 0
+  },
+  {
+   "name": "House10__IronDark",
+   "component": "House10",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 104,
+   "sizeStuds": [
+    8.7668,
+    11.8131,
+    8.7532
+   ],
+   "centerFromAssetOrigin": [
+    -56.25,
+    5.6048,
+    2.7252
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.6048,
+    -2.7252
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House10__WindowLit",
+   "component": "House10",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 36,
+   "sizeStuds": [
+    7.5647,
+    5.876,
+    0.1614
+   ],
+   "centerFromAssetOrigin": [
+    -56.25,
+    3.4373,
+    -0.05
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.4373,
+    0.05
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House10__WindowLit_2",
+   "component": "House10",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 36,
+   "sizeStuds": [
+    5.382,
+    6.7761,
+    3.8411
+   ],
+   "centerFromAssetOrigin": [
+    -57.3206,
+    2.9873,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    1.0706,
+    -2.9873,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House10__WoodDark",
+   "component": "House10",
+   "kind": "tile",
+   "material": "UPT_WoodDark",
+   "triangles": 60,
+   "sizeStuds": [
+    7.6845,
+    2.4028,
+    0.1224
+   ],
+   "centerFromAssetOrigin": [
+    -56.2506,
+    1.7,
+    -0.12
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0006,
+    -1.7,
+    0.12
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#6b4227",
+   "transparency": 0
+  },
+  {
+   "name": "House10__CanvasStripeTeal",
+   "component": "House10",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeTeal",
+   "triangles": 2,
+   "sizeStuds": [
+    7.9633,
+    0.65,
+    1.85
+   ],
+   "centerFromAssetOrigin": [
+    -56.25,
+    3.275,
+    -0.975
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -3.275,
+    0.975
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "House10__CopperMetal",
+   "component": "House10",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 84,
+   "sizeStuds": [
+    7.0916,
+    12.4024,
+    5.6011
+   ],
+   "centerFromAssetOrigin": [
+    -56.713,
+    5.7094,
+    1.1505
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.463,
+    -5.7094,
+    -1.1505
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House10__Foliage",
+   "component": "House10",
+   "kind": "tile",
+   "material": "UPT_Foliage",
+   "triangles": 420,
+   "sizeStuds": [
+    4.7803,
+    0.6435,
+    0.5969
+   ],
+   "centerFromAssetOrigin": [
+    -55.7969,
+    4.55,
+    -1.35
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.4531,
+    -4.55,
+    1.35
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#5f7f3b",
+   "transparency": 0
+  },
+  {
+   "name": "House10__Glow",
+   "component": "House10",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    -52.4683,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    -56.25,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.7817,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  },
+  {
+   "name": "House11__CorrugatedCopper",
+   "component": "House11",
+   "kind": "tile",
+   "material": "UPT_CorrugatedCopper",
+   "triangles": 22,
+   "sizeStuds": [
+    8.1785,
+    10.5961,
+    7.0
+   ],
+   "centerFromAssetOrigin": [
+    -68.75,
+    5.298,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -68.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.298,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#a8623a",
+   "transparency": 0
+  },
+  {
+   "name": "House11__CopperMetal",
+   "component": "House11",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 444,
+   "sizeStuds": [
+    8.4778,
+    11.0889,
+    7.5182
+   ],
+   "centerFromAssetOrigin": [
+    -68.75,
+    5.0523,
+    3.3909
+   ],
+   "pivotFromAssetOrigin": [
+    -68.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.0523,
+    -3.3909
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "House11__RoofMetal",
+   "component": "House11",
+   "kind": "tile",
+   "material": "UPT_RoofMetal",
+   "triangles": 28,
+   "sizeStuds": [
+    8.7778,
+    1.6,
+    7.8
+   ],
+   "centerFromAssetOrigin": [
+    -68.75,
+    9.8957,
+    3.5
+   ],
+   "pivotFromAssetOrigin": [
+    -68.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -9.8957,
+    -3.5
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#3c4a50",
+   "transparency": 0
+  },
+  {
+   "name": "House11__IronDark",
+   "component": "House11",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 40,
+   "sizeStuds": [
+    8.5778,
+    10.9261,
+    7.7
+   ],
+   "centerFromAssetOrigin": [
+    -68.75,
+    5.1627,
+    3.47
+   ],
+   "pivotFromAssetOrigin": [
+    -68.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    -5.1627,
+    -3.47
+   ],
+   "openEdges": -1,
+   "doubleSided": true,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "House11__WindowLit",
+   "component": "House11",
+   "kind": "window",
+   "material": "UPT_WindowLit_B",
+   "triangles": 48,
+   "sizeStuds": [
+    6.5526,
+    6.7767,
+    3.8418
+   ],
+   "centerFromAssetOrigin": [
+    -68.7504,
+    2.9873,
+    1.8302
+   ],
+   "pivotFromAssetOrigin": [
+    -68.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0004,
+    -2.9873,
+    -1.8302
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ff9a3e",
+   "transparency": 0
+  },
+  {
+   "name": "House11__WindowLit_2",
+   "component": "House11",
+   "kind": "window",
+   "material": "UPT_WindowLit_C",
+   "triangles": 12,
+   "sizeStuds": [
+    1.1,
+    1.75,
+    0.12
+   ],
+   "centerFromAssetOrigin": [
+    -71.4759,
+    2.0,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    -68.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    2.7259,
+    -2.0,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffcb8a",
+   "transparency": 0
+  },
+  {
+   "name": "House11__WindowLit_3",
+   "component": "House11",
+   "kind": "window",
+   "material": "UPT_WindowLit_A",
+   "triangles": 24,
+   "sizeStuds": [
+    3.8263,
+    1.7507,
+    0.1207
+   ],
+   "centerFromAssetOrigin": [
+    -67.3872,
+    5.5,
+    -0.03
+   ],
+   "pivotFromAssetOrigin": [
+    -68.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -1.3628,
+    -5.5,
+    0.03
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffb45c",
+   "transparency": 0
+  },
+  {
+   "name": "House11__Glow",
+   "component": "House11",
+   "kind": "neon",
+   "material": "UPT_BulboLonge",
+   "triangles": 96,
+   "sizeStuds": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "centerFromAssetOrigin": [
+    -65.1611,
+    3.1,
+    -0.45
+   ],
+   "pivotFromAssetOrigin": [
+    -68.75,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -3.5889,
+    -3.1,
+    0.45
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffc476",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": null,
+ "lights": [],
+ "previewSpot": null,
+ "placements": null,
+ "collision": {
+  "mode": "auto-boxes",
+  "boxes": [
+   {
+    "center": [
+     18.75,
+     7.0195,
+     3.5
+    ],
+    "size": [
+     8.656,
+     14.039,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     -6.25,
+     7.1292,
+     3.5
+    ],
+    "size": [
+     7.758,
+     14.258,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     31.25,
+     5.4611,
+     3.5
+    ],
+    "size": [
+     8.725,
+     10.922,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     -56.25,
+     5.2051,
+     3.5
+    ],
+    "size": [
+     8.563,
+     10.41,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     6.25,
+     5.0592,
+     3.5
+    ],
+    "size": [
+     8.361,
+     10.118,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     -31.25,
+     6.8086,
+     3.5
+    ],
+    "size": [
+     5.67,
+     13.617,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     -68.75,
+     4.5479,
+     3.5
+    ],
+    "size": [
+     8.178,
+     9.096,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     -18.75,
+     5.9298,
+     3.5
+    ],
+    "size": [
+     6.087,
+     11.86,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     43.75,
+     6.0599,
+     3.5
+    ],
+    "size": [
+     5.733,
+     12.12,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     -43.75,
+     5.4723,
+     3.5
+    ],
+    "size": [
+     6.206,
+     10.945,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     56.25,
+     4.4803,
+     3.5
+    ],
+    "size": [
+     7.292,
+     8.961,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     68.75,
+     5.456,
+     3.5
+    ],
+    "size": [
+     5.724,
+     10.912,
+     7.0
+    ]
+   },
+   {
+    "center": [
+     18.75,
+     14.189,
+     3.5
+    ],
+    "size": [
+     9.357,
+     0.401,
+     7.701
+    ]
+   },
+   {
+    "center": [
+     -56.25,
+     10.5603,
+     3.5
+    ],
+    "size": [
+     9.264,
+     0.401,
+     7.701
+    ]
+   },
+   {
+    "center": [
+     56.25,
+     9.1107,
+     3.5
+    ],
+    "size": [
+     7.993,
+     0.401,
+     7.701
+    ]
+   },
+   {
+    "center": [
+     -18.75,
+     12.0097,
+     3.5
+    ],
+    "size": [
+     6.788,
+     0.401,
+     7.701
+    ]
+   },
+   {
+    "center": [
+     18.75,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     8.859,
+     0.303,
+     7.203
+    ]
+   },
+   {
+    "center": [
+     31.25,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     8.925,
+     0.301,
+     7.201
+    ]
+   },
+   {
+    "center": [
+     -56.25,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     8.767,
+     0.303,
+     7.204
+    ]
+   },
+   {
+    "center": [
+     6.25,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     8.562,
+     0.301,
+     7.201
+    ]
+   },
+   {
+    "center": [
+     31.25,
+     5.2427,
+     3.5
+    ],
+    "size": [
+     9.025,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     18.75,
+     6.7387,
+     3.5
+    ],
+    "size": [
+     8.956,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     -68.75,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     8.379,
+     0.301,
+     7.201
+    ]
+   },
+   {
+    "center": [
+     -56.25,
+     4.9969,
+     3.5
+    ],
+    "size": [
+     8.863,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     6.25,
+     4.8568,
+     3.5
+    ],
+    "size": [
+     8.661,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     -68.75,
+     4.3659,
+     3.5
+    ],
+    "size": [
+     8.478,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     -6.25,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     7.959,
+     0.301,
+     7.201
+    ]
+   },
+   {
+    "center": [
+     -6.25,
+     6.844,
+     3.5
+    ],
+    "size": [
+     8.058,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     56.25,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     7.496,
+     0.303,
+     7.203
+    ]
+   },
+   {
+    "center": [
+     56.25,
+     4.3011,
+     3.5
+    ],
+    "size": [
+     7.592,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     -43.75,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     6.407,
+     0.301,
+     7.201
+    ]
+   },
+   {
+    "center": [
+     -18.75,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     6.291,
+     0.303,
+     7.204
+    ]
+   },
+   {
+    "center": [
+     -43.75,
+     5.2534,
+     3.5
+    ],
+    "size": [
+     6.507,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     -18.75,
+     5.6926,
+     3.5
+    ],
+    "size": [
+     6.387,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     43.75,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     5.934,
+     0.301,
+     7.201
+    ]
+   },
+   {
+    "center": [
+     68.75,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     5.925,
+     0.301,
+     7.201
+    ]
+   },
+   {
+    "center": [
+     -31.25,
+     -0.15,
+     3.5
+    ],
+    "size": [
+     5.871,
+     0.301,
+     7.201
+    ]
+   },
+   {
+    "center": [
+     43.75,
+     5.8175,
+     3.5
+    ],
+    "size": [
+     6.033,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     68.75,
+     5.2377,
+     3.5
+    ],
+    "size": [
+     6.024,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     -31.25,
+     6.5363,
+     3.5
+    ],
+    "size": [
+     5.97,
+     0.28,
+     7.3
+    ]
+   },
+   {
+    "center": [
+     18.75,
+     11.2,
+     -0.8
+    ],
+    "size": [
+     6.062,
+     0.203,
+     1.703
+    ]
+   },
+   {
+    "center": [
+     31.25,
+     7.7,
+     -0.8
+    ],
+    "size": [
+     6.107,
+     0.2,
+     1.7
+    ]
+   },
+   {
+    "center": [
+     -56.25,
+     4.2,
+     -0.8
+    ],
+    "size": [
+     5.997,
+     0.203,
+     1.703
+    ]
+   },
+   {
+    "center": [
+     -6.25,
+     11.2,
+     -0.8
+    ],
+    "size": [
+     5.431,
+     0.2,
+     1.7
+    ]
+   },
+   {
+    "center": [
+     56.25,
+     4.2,
+     -0.7999
+    ],
+    "size": [
+     5.107,
+     0.203,
+     1.703
+    ]
+   },
+   {
+    "center": [
+     -43.75,
+     7.7,
+     -0.8
+    ],
+    "size": [
+     4.345,
+     0.2,
+     1.7
+    ]
+   },
+   {
+    "center": [
+     -18.75,
+     7.7,
+     -0.8
+    ],
+    "size": [
+     4.264,
+     0.203,
+     1.703
+    ]
+   },
+   {
+    "center": [
+     68.75,
+     7.7,
+     -0.8
+    ],
+    "size": [
+     4.007,
+     0.2,
+     1.7
+    ]
+   }
+  ],
+  "found": 48
+ },
+ "tags": [
+  "Kit",
+  "Building"
+ ],
+ "labels": [],
+ "notes": [
+  "Peças independentes em fila só para o arquivo: cada componente tem o próprio pivô e pode ser separado depois de importar.",
+  "Cada casa tem de 700 a 1.700 triângulos. Para uso de perto, REF-003 pede nível de detalhe maior."
+ ],
+ "source": {
+  "generator": "source-generators/film/cenario.py",
+  "function": "casas",
+  "filmObjects": [
+   "Casa00..11",
+   "casa",
+   "casa_pend",
+   "casa_vale",
+   "casa_sul",
+   "casa_oeste"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "REF-003",
+  "REF-007"
+ ],
+ "use": "Casas de média distância. Todas as listas de encaixe dos bairros apontam para cá.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   0.15,
+   1,
+   0.18
+  ],
+  [
+   -0.5,
+   1,
+   0.35
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "HouseKit.glb",
+ "glbBytes": 864044
+}

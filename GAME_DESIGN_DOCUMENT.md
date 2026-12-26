@@ -2,6 +2,8 @@
 
 **Status:** baseline criativa; implementações e parâmetros a validar. Plataforma Roblox, multiplayer, controle mobile/desktop; público amplo; interface inicial em inglês localizável. O título comercial é provisório. UPtown e Downtown são duas partes do mesmo universo.
 
+**Sequência de produção aprovada (26/12/2026):** UPtown First. Produzir e validar primeiro a metrópole superior completa no escopo acordado, depois Downtown. [Masterplan](world/UPTOWN_MASTERPLAN.md) tem cinco distritos, referências, milestones e gate U. Seção abaixo descreve o jogo FINAL; no dev/playtest superior, a entrada é provisoriamente UPtown, sem seleção falsa de facção ou Downtown incompleto. Preparar sistemas extensíveis, sem implementar o lado inferior antes do gate.
+
 ## 1. Pitch
 Em uma civilização vertical, todo dia a gravidade muda por um minuto. Quem domina esse fenômeno controla as rotas de entrega. Escolha a ordem de UPtown ou a rebelião de Downtown; prenda-se, solte-se, pilote a trajetória, transporte cargas, evolua equipamentos, descubra distritos e dispute contratos. **Gravity doesn't pick a side. You do.**
 

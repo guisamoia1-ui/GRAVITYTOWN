@@ -1,0 +1,12 @@
+{
+ "name": "UPT_WindowLit_C",
+ "kind": "window",
+ "generatorMaterial": "jan_noite",
+ "resolution": 256,
+ "baseMaterial": "Glass",
+ "averageColorSrgb": "#ffc987",
+ "maps": [
+  "WindowLit_C_Color.jpg"
+ ],
+ "note": "Usar a mesma imagem como cor e como mapa Emissive (SurfaceAppearance). UV da vidraça precisa ir de 0 a 1."
+}

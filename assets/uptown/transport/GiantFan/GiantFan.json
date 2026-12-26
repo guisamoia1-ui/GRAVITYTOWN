@@ -1,0 +1,141 @@
+{
+ "id": "UPT-TRN-010",
+ "name": "GiantFan",
+ "title": "Hélice de seis pás",
+ "category": "transport",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "cubo da hélice",
+ "boundsStuds": {
+  "min": [
+   -4.0501,
+   -0.5021,
+   -3.7372
+  ],
+  "max": [
+   4.0511,
+   0.5021,
+   3.7362
+  ],
+  "size": [
+   8.1011,
+   1.0042,
+   7.4735
+  ]
+ },
+ "triangles": 328,
+ "filmTriangles": 328,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness"
+  ],
+  "atlasUse": 0.794,
+  "texelsPerStud": 122.8
+ },
+ "components": [
+  {
+   "name": "Rotor",
+   "component": "Rotor",
+   "kind": "atlas",
+   "triangles": 328,
+   "sizeStuds": [
+    8.1011,
+    1.0042,
+    7.4735
+   ],
+   "centerFromAssetOrigin": [
+    0.0005,
+    0.0,
+    -0.0005
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0005,
+    0.0,
+    0.0005
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  }
+ ],
+ "motion": {
+  "Rotor": {
+   "type": "rotate",
+   "axis": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 360,
+   "unit": "graus"
+  }
+ },
+ "attachments": {},
+ "collision": {
+  "mode": "box",
+  "boxes": [
+   {
+    "center": [
+     0.0005,
+     0.0,
+     -0.0005
+    ],
+    "size": [
+     8.1011,
+     1.0042,
+     7.4735
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Animatable",
+  "Landmark"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/estacao2.py",
+  "function": "casco",
+  "filmObjects": [
+   "Helice_alta",
+   "Helice_bairro"
+  ],
+  "tapes": [
+   2,
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "REF-007"
+ ],
+ "use": "Ventilador da cidade. No bairro alto o filme o usa 2,2 vezes maior, sobre o mastro de LiftTower.",
+ "previewFront": false,
+ "previewStates": [
+  {
+   "pose": {
+    "Rotor": 0
+   }
+  },
+  {
+   "pose": {
+    "Rotor": 360
+   }
+  }
+ ],
+ "glb": "GiantFan.glb",
+ "glbBytes": 377784
+}

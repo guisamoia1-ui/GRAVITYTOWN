@@ -1,0 +1,370 @@
+{
+ "id": "UPT-INF-031",
+ "name": "GravityReturnBoard",
+ "title": "Painel de contagem do retorno: GRAVITY RETURNS IN 08 SECONDS",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "READY",
+ "gt002": true,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "-Z (LookVector do pivô do ativo)",
+ "assetOrigin": "centro do painel",
+ "boundsStuds": {
+  "min": [
+   -2.6,
+   -1.15,
+   -0.2455
+  ],
+  "max": [
+   2.6,
+   1.15,
+   0.3
+  ],
+  "size": [
+   5.2,
+   2.3,
+   0.5455
+  ]
+ },
+ "triangles": 4120,
+ "filmTriangles": 10616,
+ "texture": {
+  "size": 1024,
+  "maps": [
+   "Color",
+   "Normal",
+   "Roughness",
+   "Metalness",
+   "Emissive"
+  ],
+  "atlasUse": 0.801,
+  "texelsPerStud": 101.8
+ },
+ "components": [
+  {
+   "name": "Board",
+   "component": "Board",
+   "kind": "atlas",
+   "triangles": 88,
+   "sizeStuds": [
+    5.2,
+    2.3,
+    0.4804
+   ],
+   "centerFromAssetOrigin": [
+    0.0,
+    0.0,
+    0.0598
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0,
+    0.0,
+    -0.0598
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FlapReturns",
+   "component": "FlapReturns",
+   "kind": "atlas",
+   "triangles": 792,
+   "sizeStuds": [
+    4.4628,
+    0.8342,
+    0.051
+   ],
+   "centerFromAssetOrigin": [
+    -0.0004,
+    0.48,
+    -0.22
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.48,
+    -0.22
+   ],
+   "pivotFromMeshCenter": [
+    0.0004,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FlapDown",
+   "component": "FlapDown",
+   "kind": "atlas",
+   "triangles": 792,
+   "sizeStuds": [
+    4.4628,
+    0.8342,
+    0.051
+   ],
+   "centerFromAssetOrigin": [
+    0.0007,
+    0.48,
+    -0.22
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.48,
+    -0.22
+   ],
+   "pivotFromMeshCenter": [
+    -0.0007,
+    0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FlapWatch",
+   "component": "FlapWatch",
+   "kind": "atlas",
+   "triangles": 792,
+   "sizeStuds": [
+    4.4635,
+    0.8342,
+    0.051
+   ],
+   "centerFromAssetOrigin": [
+    -0.0004,
+    -0.48,
+    -0.22
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -0.48,
+    -0.22
+   ],
+   "pivotFromMeshCenter": [
+    0.0004,
+    -0.0,
+    -0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "FlapSeconds",
+   "component": "FlapSeconds",
+   "kind": "atlas",
+   "triangles": 792,
+   "sizeStuds": [
+    4.4614,
+    0.8342,
+    0.051
+   ],
+   "centerFromAssetOrigin": [
+    -0.0004,
+    -0.48,
+    -0.22
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    -0.48,
+    -0.22
+   ],
+   "pivotFromMeshCenter": [
+    0.0004,
+    -0.0,
+    0.0
+   ],
+   "openEdges": 0,
+   "doubleSided": false
+  },
+  {
+   "name": "Board_Glow",
+   "component": "Board",
+   "kind": "neon",
+   "triangles": 864,
+   "sizeStuds": [
+    5.1455,
+    1.74,
+    0.1477
+   ],
+   "centerFromAssetOrigin": [
+    -0.0023,
+    -0.005,
+    -0.14
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.0023,
+    0.005,
+    0.14
+   ],
+   "openEdges": 0,
+   "doubleSided": false,
+   "colorSrgb": "#ffb14a",
+   "transparency": 0
+  }
+ ],
+ "motion": {
+  "FlapReturns": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 90,
+   "unit": "graus"
+  },
+  "FlapDown": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 90,
+   "unit": "graus"
+  },
+  "FlapWatch": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 90,
+   "unit": "graus"
+  },
+  "FlapSeconds": {
+   "type": "rotate",
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "min": 0,
+   "max": 90,
+   "unit": "graus"
+  }
+ },
+ "attachments": {
+  "TopRow": [
+   0.0,
+   0.48,
+   -0.26
+  ],
+  "BottomRow": [
+   0.0,
+   -0.48,
+   -0.26
+  ]
+ },
+ "collision": {
+  "mode": "boxes",
+  "boxes": [
+   {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     5.2,
+     2.3,
+     0.6
+    ]
+   }
+  ]
+ },
+ "tags": [
+  "Sign",
+  "Animatable",
+  "GravityCycle"
+ ],
+ "labels": [
+  {
+   "texto": "GRAVITY RETURNS",
+   "altura_studs": 0.426,
+   "fonte": "Arial Black",
+   "cor_srgb": "#ffe9b8",
+   "componente": "FlapReturns",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "GRAVITY DOWN",
+   "altura_studs": 0.426,
+   "fonte": "Arial Black",
+   "cor_srgb": "#ffe9b8",
+   "componente": "FlapDown",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "WATCH YOUR STEP",
+   "altura_studs": 0.426,
+   "fonte": "Arial Black",
+   "cor_srgb": "#ffe9b8",
+   "componente": "FlapWatch",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  },
+  {
+   "texto": "IN 08 SECONDS",
+   "altura_studs": 0.426,
+   "fonte": "Arial Black",
+   "cor_srgb": "#ffe9b8",
+   "componente": "FlapSeconds",
+   "aceso_no_filme": true,
+   "cobertura": 1.0
+  }
+ ],
+ "notes": [
+  "FlapReturns/FlapSeconds antes do retorno; FlapDown/FlapWatch depois.",
+  "Mesma mecânica de UPT-INF-030."
+ ],
+ "source": {
+  "generator": "source-generators/film/alto3.py",
+  "function": "placa_contagem",
+  "filmObjects": [
+   "Placa3",
+   "Aba3_0..n"
+  ],
+  "tapes": [
+   3
+  ]
+ },
+ "refs": [
+  "VHS-03A",
+  "REF-002-Q4"
+ ],
+ "use": "Aviso do fim da janela de gravidade invertida.",
+ "previewFront": true,
+ "previewStates": [
+  {
+   "hide": [
+    "FlapDown",
+    "FlapWatch"
+   ]
+  },
+  {
+   "hide": [
+    "FlapReturns",
+    "FlapSeconds"
+   ]
+  }
+ ],
+ "glb": "GravityReturnBoard.glb",
+ "glbBytes": 835844
+}

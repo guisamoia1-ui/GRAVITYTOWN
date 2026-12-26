@@ -1,0 +1,519 @@
+{
+ "id": "UPT-INF-043",
+ "name": "ArrivalNets",
+ "title": "Redes e corrimão da rua de chegada",
+ "category": "infrastructure",
+ "version": "1.0.0",
+ "status": "ADAPT",
+ "gt002": false,
+ "scale": "1 unidade = 1 stud; avatar R15 padrão ~5 studs",
+ "frontAxis": "eixos do mapa do filme: norte = -Z, leste = +X",
+ "assetOrigin": "centro da base do trecho",
+ "boundsStuds": {
+  "min": [
+   -9.3767,
+   -0.0007,
+   -9.2675
+  ],
+  "max": [
+   9.3763,
+   11.9259,
+   7.3066
+  ],
+  "size": [
+   18.753,
+   11.9266,
+   16.574
+  ]
+ },
+ "triangles": 12736,
+ "filmTriangles": 12736,
+ "texture": {
+  "size": 0,
+  "maps": [],
+  "mode": "tile",
+  "materials": [
+   "UPT_BrassMetal",
+   "UPT_Bulbo",
+   "UPT_CanvasStripeTeal",
+   "UPT_CopperMetal",
+   "UPT_EnamelTeal",
+   "UPT_HazardStripe",
+   "UPT_IronDark",
+   "UPT_Rope",
+   "UPT_SteelMetal"
+  ]
+ },
+ "components": [
+  {
+   "name": "Nets__Rope",
+   "component": "Nets",
+   "kind": "tile",
+   "material": "UPT_Rope",
+   "triangles": 6312,
+   "sizeStuds": [
+    18.7464,
+    3.0413,
+    12.6929
+   ],
+   "centerFromAssetOrigin": [
+    0.0031,
+    10.4052,
+    -2.921
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.0031,
+    -10.4052,
+    2.921
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#cdb68a",
+   "transparency": 0
+  },
+  {
+   "name": "Nets__EnamelTeal",
+   "component": "Nets",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 80,
+   "sizeStuds": [
+    0.2207,
+    9.9007,
+    7.2096
+   ],
+   "centerFromAssetOrigin": [
+    -3.4563,
+    4.9658,
+    -0.1327
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    3.4563,
+    -4.9658,
+    0.1327
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Nets__IronDark",
+   "component": "Nets",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 1288,
+   "sizeStuds": [
+    18.1286,
+    9.7192,
+    9.9236
+   ],
+   "centerFromAssetOrigin": [
+    -0.3124,
+    4.8747,
+    1.0286
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    0.3124,
+    -4.8747,
+    -1.0286
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Nets__SteelMetal",
+   "component": "Nets",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 336,
+   "sizeStuds": [
+    0.0613,
+    0.3614,
+    7.3703
+   ],
+   "centerFromAssetOrigin": [
+    -3.4563,
+    2.8158,
+    0.0273
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    3.4563,
+    -2.8158,
+    -0.0273
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  },
+  {
+   "name": "Nets__CanvasStripeTeal",
+   "component": "Nets",
+   "kind": "tile",
+   "material": "UPT_CanvasStripeTeal",
+   "triangles": 1440,
+   "sizeStuds": [
+    16.6007,
+    0.9362,
+    5.4007
+   ],
+   "centerFromAssetOrigin": [
+    0.6437,
+    10.4477,
+    -6.5325
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.6437,
+    -10.4477,
+    6.5325
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#efe0bd",
+   "transparency": 0
+  },
+  {
+   "name": "Nets__Glow",
+   "component": "Nets",
+   "kind": "neon",
+   "material": "UPT_Bulbo",
+   "triangles": 1920,
+   "sizeStuds": [
+    10.1899,
+    1.0563,
+    9.5172
+   ],
+   "centerFromAssetOrigin": [
+    2.6253,
+    7.6369,
+    1.0582
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.6253,
+    -7.6369,
+    -1.0582
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#ffbe66",
+   "transparency": 0
+  },
+  {
+   "name": "Handrail__CopperMetal",
+   "component": "Handrail",
+   "kind": "tile",
+   "material": "UPT_CopperMetal",
+   "triangles": 212,
+   "sizeStuds": [
+    4.0514,
+    3.1057,
+    11.4518
+   ],
+   "centerFromAssetOrigin": [
+    2.718,
+    1.5629,
+    1.442
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -2.718,
+    -1.5629,
+    -1.442
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b5673a",
+   "transparency": 0
+  },
+  {
+   "name": "Handrail__BrassMetal",
+   "component": "Handrail",
+   "kind": "tile",
+   "material": "UPT_BrassMetal",
+   "triangles": 332,
+   "sizeStuds": [
+    0.3014,
+    0.5307,
+    5.4898
+   ],
+   "centerFromAssetOrigin": [
+    4.6437,
+    2.9004,
+    4.5617
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.6437,
+    -2.9004,
+    -4.5617
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#c79a4b",
+   "transparency": 0
+  },
+  {
+   "name": "Handrail__EnamelTeal",
+   "component": "Handrail",
+   "kind": "tile",
+   "material": "UPT_EnamelTeal",
+   "triangles": 80,
+   "sizeStuds": [
+    0.1707,
+    2.8607,
+    4.162
+   ],
+   "centerFromAssetOrigin": [
+    4.6437,
+    1.4458,
+    3.9673
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.6437,
+    -1.4458,
+    -3.9673
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#1f5f63",
+   "transparency": 0
+  },
+  {
+   "name": "Handrail__IronDark",
+   "component": "Handrail",
+   "kind": "tile",
+   "material": "UPT_IronDark",
+   "triangles": 144,
+   "sizeStuds": [
+    0.4807,
+    0.1807,
+    4.4803
+   ],
+   "centerFromAssetOrigin": [
+    4.6437,
+    0.1458,
+    3.9673
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.6437,
+    -0.1458,
+    -3.9673
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#4a4e53",
+   "transparency": 0
+  },
+  {
+   "name": "Handrail__HazardStripe",
+   "component": "Handrail",
+   "kind": "tile",
+   "material": "UPT_HazardStripe",
+   "triangles": 88,
+   "sizeStuds": [
+    0.1807,
+    0.5007,
+    4.1804
+   ],
+   "centerFromAssetOrigin": [
+    4.6437,
+    1.7158,
+    3.9673
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -4.6437,
+    -1.7158,
+    -3.9673
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#e0a02c",
+   "transparency": 0
+  },
+  {
+   "name": "Handrail__SteelMetal",
+   "component": "Handrail",
+   "kind": "tile",
+   "material": "UPT_SteelMetal",
+   "triangles": 504,
+   "sizeStuds": [
+    0.362,
+    0.353,
+    10.0707
+   ],
+   "centerFromAssetOrigin": [
+    0.9437,
+    0.1758,
+    0.9672
+   ],
+   "pivotFromAssetOrigin": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "pivotFromMeshCenter": [
+    -0.9437,
+    -0.1758,
+    -0.9672
+   ],
+   "openEdges": -1,
+   "doubleSided": false,
+   "colorSrgb": "#b9bec4",
+   "transparency": 0
+  }
+ ],
+ "motion": {},
+ "attachments": {},
+ "filmPosition": [
+  0.2563,
+  -0.0158,
+  16.0325
+ ],
+ "lights": [
+  {
+   "at": [
+    -5.4563,
+    5.4158,
+    -0.0325
+   ],
+   "colorSrgb": "#ffb25e",
+   "filmWatts": 260.0,
+   "name": "Poste4_luz"
+  }
+ ],
+ "previewSpot": {
+  "at": [
+   1.7437,
+   0.0158,
+   3.9675
+  ],
+  "dir": [
+   -0.4,
+   -1,
+   0.4
+  ],
+  "radius": 9
+ },
+ "placements": {
+  "file": "ArrivalNets.placements.json",
+  "total": 4,
+  "byAsset": {
+   "StreetLamp": 1,
+   "StreetBench": 1,
+   "Planter": 1,
+   "TrashBin": 1
+  }
+ },
+ "collision": {
+  "mode": "manual",
+  "boxes": [],
+  "found": 0
+ },
+ "tags": [
+  "SafetyNet",
+  "Anchor"
+ ],
+ "labels": [],
+ "notes": [],
+ "source": {
+  "generator": "source-generators/film/chegada.py",
+  "function": "redes_chegada",
+  "filmObjects": [
+   "Redes_chegada",
+   "Corrimao_chegada",
+   "Poste4"
+  ],
+  "tapes": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "refs": [
+  "VHS-01A",
+  "VHS-01B",
+  "REF-004-Q2"
+ ],
+ "use": "Trecho entre o portal e a rua principal.",
+ "previewFront": false,
+ "previewDirs": [
+  [
+   -0.6,
+   -1,
+   0.5
+  ],
+  [
+   0.6,
+   1,
+   0.5
+  ]
+ ],
+ "previewBox": null,
+ "previewStates": [
+  {
+   "pose": {}
+  },
+  {
+   "pose": {}
+  }
+ ],
+ "glb": "ArrivalNets.glb",
+ "glbBytes": 506828
+}

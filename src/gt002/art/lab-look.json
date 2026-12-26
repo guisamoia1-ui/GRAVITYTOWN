@@ -1,0 +1,27 @@
+{
+  "about": "How the parts of the approved lab look in GT-002. Only colour, material, transparency, shadow and label tag may change here: tools/build-art.ps1 refuses anything else, so the measured geometry of GT-001 stays as it is.",
+  "parts": {
+    "GroundWest|GroundEast|GroundNorth|GroundSouth": { "Color": "#8f8472", "Material": "Pavement" },
+    "CurbNorth|CurbSouth": { "Color": "#b59a74", "Material": "Brick" },
+    "SpawnPad": { "Color": "#5f452f", "Material": "WoodPlanks" },
+    "ShelterRoof": { "Color": "#dff0e4", "Material": "SmoothPlastic", "Transparency": 0.86, "CastShadow": false },
+    "ShelterPostNW|ShelterPostNE|ShelterPostSW|ShelterPostSE": { "Color": "#1f5f63", "Material": "Metal" },
+    "LaunchPad": { "Color": "#1f5f63", "Material": "Metal" },
+    "UpperEast|UpperWest|UpperNorth|UpperSouth": { "Color": "#6f5338", "Material": "WoodPlanks" },
+    "UpperColumnNW|UpperColumnSW|UpperColumnNE|UpperColumnSE": { "Color": "#8c4a34", "Material": "Brick" },
+    "UpperDockPad": { "Color": "#cbb795", "Material": "Limestone" },
+    "SafetyNet": { "Color": "#c79a4b", "Material": "SmoothPlastic", "Transparency": 0.9, "CastShadow": false },
+    "StableGround|StableUpper|StableLower": { "Transparency": 1 },
+    "StartPost|ShaftPost|HighPost|LowPost": { "Color": "#1f5f63", "Material": "Metal" },
+    "SignSpawn|SignLaunch|SignUpper|SignCrates|SignBlocked": { "Transparency": 1, "CastShadow": false, "QaLabel": true },
+    "LowerFloor": { "Color": "#8f8472", "Material": "Pavement" },
+    "LowerColumnNW|LowerColumnSW|LowerColumnNE|LowerColumnSE|LowerDockPostN|LowerDockPostS": { "Color": "#1f5f63", "Material": "Metal" },
+    "LowerDockRoof": { "Color": "#8c4a34", "Material": "WoodPlanks" },
+    "LowerDockPad": { "Color": "#cbb795", "Material": "Limestone" },
+    "LowerLampA|LowerLampB": { "Color": "#d6702c" },
+    "CrateLoose": { "Color": "#b98a55" },
+    "CrateTied": { "Color": "#8a5f38" },
+    "CrateFixed": { "Color": "#4a4a46" },
+    "SignShaft|SignLower": { "Color": "#1f5f63", "Material": "Metal" }
+  }
+}
