@@ -83,7 +83,6 @@ HomeWard.ways = {
 	{ "laneCorner", "shaftCorner" },
 	{ "shaftCorner", "shaftWest" },
 	{ "shaftWest", "shaftEast" },
-	{ "arrival", "shaftWest", "DOWN" },
 	{ "upper", "bridge" },
 	{ "bridge", "lookout" },
 	{ "arrival", "street", "DOWN" },
