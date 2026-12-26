@@ -92,7 +92,7 @@ return {
 
 		["speaker.Osric"] = "OSRIC",
 		["speaker.Thea"] = "THEA",
-		["speaker.Millhand"] = "BRAM",
+		["speaker.Millhand"] = "HOBB",
 		["speaker.Angler"] = "SISSEL",
 
 		["say.receive.GRAIN"] = "Set it by the stones. Smells of dry fields, wherever those are.",
