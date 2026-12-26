@@ -1,0 +1,85 @@
+--!strict
+-- Waypoint: a marker on the screen over the terminal to go to. It stays at the edge of the screen, with an arrow, while
+-- the terminal is out of view, and says the height difference, because the way there may be up or down.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local Terminals = require(GravityTown:WaitForChild("Terminals"))
+local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
+local Courier = require(script.Parent.Courier)
+local UiKit = require(script.Parent.UiKit)
+
+local LIFT = Vector3.new(0, 6.5, 0) -- above the counter
+local HIDE_WITHIN = 7
+local LEVEL_DIFFERENCE = 10
+local MARGIN = { side = 80, top = 150, bottom = 170 } -- clear of the clock and of the thumbs
+
+local Waypoint = {}
+
+function Waypoint.create(gui: ScreenGui): (view: Courier.View?) -> ()
+	local marker = UiKit.plate(gui, "Waypoint")
+	marker.AnchorPoint = Vector2.new(0.5, 0.5)
+	marker.Size = UDim2.fromOffset(112, 40)
+	marker.Visible = false
+	local name = UiKit.text(marker, "Name", 14, true)
+	name.TextXAlignment = Enum.TextXAlignment.Center
+	name.Position = UDim2.fromOffset(0, 3)
+	local distance = UiKit.text(marker, "Distance", 12, false, UiKit.Colors.gold)
+	distance.TextXAlignment = Enum.TextXAlignment.Center
+	distance.Position = UDim2.fromOffset(0, 20)
+	local arrow = UiKit.text(marker, "Arrow", 20, true, UiKit.Colors.copper)
+	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
+	arrow.Size = UDim2.fromOffset(24, 24)
+	arrow.TextXAlignment = Enum.TextXAlignment.Center
+	arrow.TextWrapped = false
+	arrow.Text = "▼"
+
+	return function(view)
+		local part = if view then Terminals.getPart(view.target) else nil
+		local camera = workspace.CurrentCamera
+		if view == nil or part == nil or camera == nil then
+			marker.Visible = false
+			return
+		end
+		local offset = part.Position - view.position
+		if offset.Magnitude < HIDE_WITHIN then
+			marker.Visible = false
+			return
+		end
+		marker.Visible = true
+		name.Text = UptownStrings.get(`terminal.{view.target}`)
+		local vertical = if offset.Y > LEVEL_DIFFERENCE then "  ▲" elseif offset.Y < -LEVEL_DIFFERENCE then "  ▼" else ""
+		distance.Text = `{math.round(offset.Magnitude)} studs{vertical}`
+
+		local size = gui.AbsoluteSize
+		local centre = size / 2
+		local point, visible = camera:WorldToViewportPoint(part.Position + LIFT)
+		local inset = gui.AbsolutePosition
+		local at = Vector2.new(point.X, point.Y) - inset
+		local low = Vector2.new(MARGIN.side, MARGIN.top)
+		local high = size - Vector2.new(MARGIN.side, MARGIN.bottom)
+		local inside = visible and at.X >= low.X and at.X <= high.X and at.Y >= low.Y and at.Y <= high.Y
+		local direction = Vector2.new(0, 1)
+		if not inside then
+			direction = at - centre
+			if point.Z < 0 then
+				direction = -direction -- behind the camera the projection is mirrored
+			end
+			direction = if direction.Magnitude > 1 then direction.Unit else Vector2.new(0, 1)
+			local room = (high - low) / 2
+			local middle = (high + low) / 2
+			local scale = math.min(
+				if math.abs(direction.X) > 1e-3 then room.X / math.abs(direction.X) else math.huge,
+				if math.abs(direction.Y) > 1e-3 then room.Y / math.abs(direction.Y) else math.huge
+			)
+			at = middle + direction * scale
+		end
+		marker.Position = UDim2.fromOffset(math.round(at.X), math.round(at.Y))
+		local reach = Vector2.new(68, 32)
+		arrow.Position = UDim2.new(0.5, direction.X * reach.X, 0.5, direction.Y * reach.Y)
+		arrow.Rotation = math.deg(math.atan2(direction.Y, direction.X)) - 90
+	end
+end
+
+return Waypoint

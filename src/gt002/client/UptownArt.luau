@@ -26,6 +26,8 @@ type GroupInfo = {
 	texture: string?,
 	color: { number }?,
 	pivot: { number }?,
+	transparency: number?,
+	far: boolean?, -- part of the horizon: no shadows
 }
 type AssetInfo = { groups: { [string]: GroupInfo }, attachments: { [string]: { number } } }
 type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number } }
@@ -169,7 +171,10 @@ local function buildPart(assetName: string, groupName: string, info: GroupInfo):
 	end, function(mesh: EditableMesh)
 		fillMesh(mesh, source)
 	end)
-	local part = AssetService:CreateMeshPartAsync(content, { CollisionFidelity = Enum.CollisionFidelity.Box })
+	local part = AssetService:CreateMeshPartAsync(content, {
+		CollisionFidelity = Enum.CollisionFidelity.Box,
+		RenderFidelity = Enum.RenderFidelity.Precise, -- merged pieces lose whole windows at a lower detail
+	})
 	part.Name = groupName
 	part.Anchored = true
 	part.CanCollide = false
@@ -179,7 +184,8 @@ local function buildPart(assetName: string, groupName: string, info: GroupInfo):
 	part.CFrame = CFrame.new(vector(info.center))
 	part.Material = (Enum.Material :: any)[info.material]
 	part.Color = if info.color then Color3.fromRGB(info.color[1], info.color[2], info.color[3]) else Color3.new(1, 1, 1)
-	part.CastShadow = part.Material ~= Enum.Material.Neon
+	part.Transparency = info.transparency or 0
+	part.CastShadow = part.Material ~= Enum.Material.Neon and part.Transparency == 0 and not info.far
 	if info.texture then
 		part.TextureContent = getTexture(info.texture)
 	end

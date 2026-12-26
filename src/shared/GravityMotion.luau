@@ -10,6 +10,9 @@ export type Pull = "DOWN" | "UP"
 
 local GravityMotion = {}
 
+GravityMotion.AIR_CONTROL_ATTRIBUTE = "GT_AirControl" -- on the HumanoidRootPart, written only by the server
+GravityMotion.MAX_AIR_CONTROL = 1.5
+
 -- 0 at the flip, 1 once the new pull is at full strength.
 function GravityMotion.ramp(elapsed: number, rampSeconds: number): number
 	if rampSeconds <= 0 then
@@ -37,6 +40,15 @@ function GravityMotion.nextVerticalSpeed(
 		return math.min(-config.FallSpeedCap, current + config.BrakeAcceleration * deltaTime)
 	end
 	return math.max(-config.FallSpeedCap, current - engineGravity * ramp * deltaTime)
+end
+
+-- Air acceleration with an equipment bonus. `control` is a multiplier the server put on the avatar; anything else, or
+-- anything out of range, counts as no bonus or the largest allowed one.
+function GravityMotion.airAcceleration(base: number, control: any): number
+	if type(control) ~= "number" or control ~= control then
+		return base
+	end
+	return base * math.clamp(control, 1, GravityMotion.MAX_AIR_CONTROL)
 end
 
 -- Moves a horizontal velocity towards `wanted` by at most `maxChange`.

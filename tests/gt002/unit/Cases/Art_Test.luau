@@ -12,6 +12,7 @@ local GravityConfig = require(ReplicatedStorage.GravityLab.GravityConfig)
 local UptownStrings = require(ReplicatedStorage.GravityTown.UptownStrings)
 local ArtClient = StarterPlayer.StarterPlayerScripts.GravityTownClient
 local ArtDecoder = require(ArtClient.ArtDecoder)
+local CameraWalls = require(ArtClient.CameraWalls)
 local UptownArt = require(ArtClient.UptownArt)
 local CargoArt = require(ServerScriptService.GravityTownServer.CargoArt)
 
@@ -129,6 +130,26 @@ return function(t: any)
 		expect.equal(meshes.LampGreenGlow.Transparency, 0)
 	end)
 
+	test("the camera stops in front of the houses and nowhere else", function()
+		local boxes = CameraWalls.boxes()
+		local atMara = Vector3.new(0, 4.5, 5)
+		local back = Vector3.new(0, 3.2, 12.1)
+		local distance = CameraWalls.distance(atMara, back, boxes)
+		expect.truthy(distance < back.Magnitude)
+		expect.truthy((atMara + back.Unit * distance).Z < 11.3) -- in front of the sign of Mara's shop
+		for _, free in { Vector3.new(12, 3, 0), Vector3.new(-12, 3, 0), Vector3.new(0, 3, -11) } do
+			expect.near(CameraWalls.distance(atMara, free, boxes), free.Magnitude, 1e-4)
+		end
+		-- An awning over the shop front: the camera stops before it, and passes above it. A pillar stops it too.
+		local atDispatch = Vector3.new(6, 4.5, -5)
+		local under, over = Vector3.new(0, 6.5, -13), Vector3.new(0, 14, -6)
+		local stopped = atDispatch + under.Unit * CameraWalls.distance(atDispatch, under, boxes)
+		expect.truthy(stopped.Z > -10)
+		expect.near(CameraWalls.distance(atDispatch, over, boxes), over.Magnitude, 1e-4)
+		local atLaunch, pastPillar = Vector3.new(-23, 4.5, 4), Vector3.new(15, 3, 7.4)
+		expect.truthy(CameraWalls.distance(atLaunch, pastPillar, boxes) < 13)
+	end)
+
 	test("an unknown asset is an error, not an empty model", function()
 		expect.equal(UptownArt.has("Nope"), false)
 		expect.throws(function()
@@ -137,7 +158,7 @@ return function(t: any)
 	end)
 
 	test("board and sign texts exist", function()
-		for _, sign in art.Signs:GetChildren() do
+		for _, sign in art.OldUptown.Signs:GetChildren() do
 			local key = sign:GetAttribute("TextKey")
 			expect.truthy(UptownStrings.get(key) ~= key)
 		end

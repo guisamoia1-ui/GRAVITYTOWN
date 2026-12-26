@@ -49,7 +49,7 @@
       "glb": "assets/uptown/infrastructure/GravityFlipBoard/GravityFlipBoard.glb", "atlasSize": 512,
       "groups": {
         "Board": { "nodes": ["Board"], "texture": "atlas", "material": "Metal" },
-        "Bulbs": { "nodes": ["Board_Glow"], "color": "#f0a040", "material": "Neon" }
+        "Bulbs": { "nodes": ["Board_Glow"], "color": "#d6702c", "material": "Neon" }
       },
       "left out": "FlapWelcome, FlapUptown, FlapGravityUp, FlapSeconds: printed words and numbers that would lie about the time"
     },
@@ -57,7 +57,7 @@
       "glb": "assets/uptown/infrastructure/GravityReturnBoard/GravityReturnBoard.glb", "atlasSize": 512,
       "groups": {
         "Board": { "nodes": ["Board"], "texture": "atlas", "material": "Metal" },
-        "Bulbs": { "nodes": ["Board_Glow"], "color": "#f0a040", "material": "Neon" }
+        "Bulbs": { "nodes": ["Board_Glow"], "color": "#d6702c", "material": "Neon" }
       },
       "left out": "FlapReturns, FlapSeconds, FlapDown, FlapWatch: printed words and numbers that would lie about the time"
     },
@@ -95,9 +95,31 @@
           "nodeColors": ["#b4281c", "#1f6468", "#efe2c0", "#f3ecd8", "#ffdf9e", "#2a2723", "#e9d9b6"], "material": "SmoothPlastic"
         },
         "Jars": { "nodes": ["Shop__EnamelCream", "Shop__EnamelRed", "Shop__WebbingOrange"], "nodeColors": ["#e9d9b6", "#c4261d", "#d9822b"], "material": "SmoothPlastic" },
-        "Bulbs": { "nodes": ["Signs__Glow", "Shop__Glow"], "color": "#f0a040", "material": "Neon" }
+        "Bulbs": { "nodes": ["Signs__Glow", "Shop__Glow"], "color": "#d6702c", "material": "Neon" }
       },
       "left out": "glass bottles, jar glass, steel fittings, shelf rods, the floor behind the back wall and the RING FOR NICO plate (no Nico in GT-002)"
+    },
+    "ClockGatehouse": {
+      "glb": "assets/uptown/architecture/ClockGatehouse/ClockGatehouse.glb", "origin": [-0.5, 1, 14],
+      "groups": {
+        "BrickRed": { "nodes": ["Gatehouse__BrickRed"], "texture": "BrickRed", "material": "Brick" },
+        "BrickCream": { "nodes": ["Gatehouse__BrickCream"], "texture": "BrickCream", "material": "Brick" },
+        "BrassMetal": { "nodes": ["Gatehouse__BrassMetal"], "texture": "BrassMetal", "material": "Metal" },
+        "CopperMetal": { "nodes": ["Gatehouse__CopperMetal"], "texture": "CopperMetal", "material": "Metal" },
+        "EnamelTeal": { "nodes": ["Gatehouse__EnamelTeal"], "texture": "EnamelTeal", "material": "Metal" },
+        "IronDark": { "nodes": ["Gatehouse__IronDark"], "texture": "IronDark", "material": "Metal" },
+        "RoofMetal": { "nodes": ["Gatehouse__RoofMetal"], "texture": "RoofMetal", "material": "Metal" },
+        "Painted": { "nodes": ["Gatehouse__EnamelCream"], "nodeColors": ["#e9d9b6"], "material": "SmoothPlastic" },
+        "Bulbs": { "nodes": ["Gatehouse__Glow"], "color": "#d6702c", "material": "Neon" }
+      },
+      "left out": "the BackStreet half of the model: buildings that belong to another street"
+    },
+    "StreetLamp": {
+      "glb": "assets/uptown/infrastructure/StreetLamp/StreetLamp.glb", "atlasSize": 256,
+      "groups": {
+        "Post": { "nodes": ["Post"], "texture": "atlas", "material": "Metal" },
+        "Glow": { "nodes": ["Post_Glow", "Post_Glass"], "color": "#d6702c", "material": "Neon" }
+      }
     },
     "StationSignsA": {
       "glb": "assets/uptown/infrastructure/StationSignsA/StationSignsA.glb", "atlasSize": 1024,
@@ -108,5 +130,37 @@
       "left out": "CLIP FIRST THEN CARGO, LISTEN FOR THE CLICK, LOCK BEFORE..., PREPARE and RECOVERY HOOK: extra steps or features GT-002 does not have"
     }
   },
-  "tileSize": { "default": 256, "BrickCream": 512, "CheckerPlate": 512, "Blackboard": 128 }
+  "kit": {
+    "about": "Architecture drawn by tools/art/CityKit.cs and composed in tools/art/OldUptown.cs, with the tiling materials of the library. How each material looks:",
+    "compositions": ["StreetNorth", "StreetSouth", "StreetFloor", "Ironwork", "HangingHouses", "UpperStreet", "BackAlleys", "LowerDock", "SkylineTown", "SkylineCapital"],
+    "materials": {
+      "BrickRed": { "texture": "BrickRed", "material": "Brick" },
+      "BrickCream": { "texture": "BrickCream", "material": "Brick" },
+      "PlasterCream": { "texture": "PlasterCream", "material": "Plaster" },
+      "PlasterTeal": { "texture": "PlasterTeal", "material": "Plaster" },
+      "PlasterOchre": { "texture": "PlasterOchre", "material": "Plaster" },
+      "Stone": { "color": "#cbb795", "material": "Limestone" },
+      "StonePaving": { "texture": "StonePaving", "material": "Pavement" },
+      "EnamelTeal": { "texture": "EnamelTeal", "material": "Metal" },
+      "IronDark": { "texture": "IronDark", "material": "Metal" },
+      "CopperMetal": { "texture": "CopperMetal", "material": "Metal" },
+      "BrassMetal": { "texture": "BrassMetal", "material": "Metal" },
+      "RoofMetal": { "texture": "RoofMetal", "material": "Metal" },
+      "WoodDark": { "texture": "WoodDark", "material": "Wood" },
+      "WoodLight": { "texture": "WoodLight", "material": "Wood" },
+      "CanvasStripeTeal": { "texture": "CanvasStripeTeal", "material": "Fabric" },
+      "CanvasStripeCopper": { "texture": "CanvasStripeCopper", "material": "Fabric" },
+      "Foliage": { "texture": "Foliage", "material": "LeafyGrass" },
+      "WindowLit_A": { "texture": "WindowLit_A", "material": "Neon" },
+      "WindowLit_B": { "texture": "WindowLit_B", "material": "Neon" },
+      "WindowLit_C": { "texture": "WindowLit_C", "material": "Neon" },
+      "GlassDark": { "color": "#33464a", "material": "Glass" },
+      "Glass": { "color": "#dff0e4", "material": "SmoothPlastic", "transparency": 0.82 },
+      "Glow": { "color": "#d6702c", "material": "Neon" },
+      "SkyGlow": { "color": "#b8743a", "material": "Neon" },
+      "Paint": { "material": "SmoothPlastic" },
+      "Cloud": { "material": "SmoothPlastic" }
+    }
+  },
+  "tileSize": { "default": 256, "BrickRed": 512, "BrickCream": 512, "StonePaving": 512, "CheckerPlate": 512, "Blackboard": 128 }
 }

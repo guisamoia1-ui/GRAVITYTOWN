@@ -28,6 +28,9 @@ $propertyTypes = @{
     Anchored = 'bool'; CanCollide = 'bool'; CanQuery = 'bool'; CanTouch = 'bool'; CastShadow = 'bool'
     Neutral = 'bool'; StreamingEnabled = 'bool'; GlobalShadows = 'bool'
     Duration = 'int'
+    Range = 'float'; Shadows = 'bool'
+    PrioritizeLightingQuality = 'bool'; GeographicLatitude = 'float'; ShadowSoftness = 'float'; Intensity = 'float'; Threshold = 'float'
+    Technology = 'enum'; LightingStyle = 'enum'; TonemapperPreset = 'enum'
     Transparency = 'float'; Gravity = 'float'; FallenPartsDestroyHeight = 'float'; Brightness = 'float'
     ClockTime = 'time'
     CFrame = 'cframe'; Size = 'size'; Color = 'color3uint8'; Ambient = 'color3'; OutdoorAmbient = 'color3'
@@ -41,14 +44,17 @@ $propertyTypes = @{
 }
 
 # The same name can have another type in another class.
-$classPropertyTypes = @{ 'Atmosphere.Color' = 'color3' }
+$classPropertyTypes = @{ 'Atmosphere.Color' = 'color3'; 'PointLight.Color' = 'color3'; 'BloomEffect.Size' = 'float' }
 
 $rollout = @{ Default = 0; Disabled = 1; Enabled = 2 }
 $enums = @{
     Material = @{
         SmoothPlastic = 272; Neon = 288; Wood = 512; WoodPlanks = 528; Concrete = 816; Brick = 848
-        CorrodedMetal = 1040; DiamondPlate = 1056; Metal = 1088; Glass = 1568
+        CorrodedMetal = 1040; Slate = 800; Limestone = 820; Pavement = 836; Cobblestone = 880; DiamondPlate = 1056; Metal = 1088; Glass = 1568
     }
+    Technology = @{ ShadowMap = 3; Future = 4; Unified = 5 }
+    LightingStyle = @{ Realistic = 0; Soft = 1 }
+    TonemapperPreset = @{ Default = 0; Retro = 1 }
     Shape = @{ Ball = 0; Block = 1; Cylinder = 2 }
     ModelStreamingMode = @{ Default = 0; Atomic = 1; Persistent = 2; PersistentPerPlayer = 3; Nonatomic = 4 }
     # Always given for parts: a file without them loads as Studs/Inlet, and the engine then joins touching parts.

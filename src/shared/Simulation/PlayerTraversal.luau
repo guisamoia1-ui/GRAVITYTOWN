@@ -123,7 +123,9 @@ local function steerInAir(state: State, humanoid: Humanoid, root: BasePart, delt
 	local current = if (actual - state.AirVelocity).Magnitude > AIR_RESYNC_SPEED then actual else state.AirVelocity
 	local direction = humanoid.MoveDirection
 	local wanted = Vector3.new(direction.X, 0, direction.Z) * MOTION.AirSpeed
-	local steered = GravityMotion.approach(current, wanted, MOTION.AirAcceleration * deltaTime)
+	local control = root:GetAttribute(GravityMotion.AIR_CONTROL_ATTRIBUTE)
+	local acceleration = GravityMotion.airAcceleration(MOTION.AirAcceleration, control)
+	local steered = GravityMotion.approach(current, wanted, acceleration * deltaTime)
 	state.AirVelocity = steered
 	humanoid.WalkSpeed = steered.Magnitude
 	root.AssemblyLinearVelocity = Vector3.new(steered.X, velocity.Y, steered.Z)

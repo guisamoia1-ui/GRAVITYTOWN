@@ -14,24 +14,38 @@
         "Gravity": 196.2,
         "FallenPartsDestroyHeight": -500
       },
-      "GravityLab": { "$path": "src/world/GravityLab.model.json" },
+      "GravityLab": { "$path": "build/art/lab.model.json" },
       "GT002Art": { "$path": "build/art/world.model.json" }
     },
     "Lighting": {
       "$className": "Lighting",
+      "$attributes": { "RBX_LightingTechnologyUnifiedMigration": true },
       "$properties": {
-        "Ambient": [0.41, 0.37, 0.33],
-        "OutdoorAmbient": [0.55, 0.49, 0.44],
-        "Brightness": 2.5,
-        "ColorShift_Top": [1, 0.78, 0.53],
-        "EnvironmentDiffuseScale": 0,
-        "EnvironmentSpecularScale": 0.25,
-        "ClockTime": 16.4,
+        "Technology": "Unified",
+        "LightingStyle": "Realistic",
+        "PrioritizeLightingQuality": false,
+        "Ambient": [0.24, 0.21, 0.2],
+        "OutdoorAmbient": [0.5, 0.455, 0.5],
+        "Brightness": 3.2,
+        "ColorShift_Top": [0.3, 0.16, 0.02],
+        "EnvironmentDiffuseScale": 0.6,
+        "EnvironmentSpecularScale": 0.6,
+        "ClockTime": 8.25,
+        "GeographicLatitude": 63,
+        "ShadowSoftness": 0.3,
         "GlobalShadows": true
       },
       "Atmosphere": {
         "$className": "Atmosphere",
-        "$properties": { "Color": [1, 0.81, 0.57], "Decay": [0.84, 0.66, 0.55], "Density": 0.28, "Haze": 1.8, "Glare": 0.25, "Offset": 0 }
+        "$properties": { "Color": [1, 0.84, 0.67], "Decay": [0.84, 0.64, 0.59], "Density": 0.36, "Haze": 1.6, "Glare": 0.2, "Offset": 0.05 }
+      },
+      "Bloom": {
+        "$className": "BloomEffect",
+        "$properties": { "Intensity": 0.35, "Size": 28, "Threshold": 1.4 }
+      },
+      "ColorGrading": {
+        "$className": "ColorGradingEffect",
+        "$properties": { "TonemapperPreset": "Default" }
       }
     },
     "ReplicatedStorage": {
@@ -40,7 +54,15 @@
         "$path": "src/shared",
         "ClockSnapshot": { "$className": "Configuration" }
       },
-      "GravityTown": { "$path": "src/gt002/shared" },
+      "GravityTown": {
+        "$path": "src/gt002/shared",
+        "Net": {
+          "$className": "Folder",
+          "Request": { "$className": "RemoteEvent" },
+          "State": { "$className": "RemoteEvent" },
+          "Notice": { "$className": "RemoteEvent" }
+        }
+      },
       "GT002ArtData": { "$path": "build/art/data" }
     },
     "ServerScriptService": {
@@ -48,7 +70,8 @@
       "GravityLabServer": { "$path": "src/server" },
       "GravityTownServer": { "$path": "src/gt002/server" },
       "GravityLabTestServer": { "$path": "tests/integration/TestServer.server.luau" },
-      "GravityTownArtTestServer": { "$path": "tests/gt002/integration/ArtServer.server.luau" }
+      "GravityTownArtTestServer": { "$path": "tests/gt002/integration/ArtServer.server.luau" },
+      "GravityTownLoopTestServer": { "$path": "tests/gt002/integration/LoopServer.server.luau" }
     },
     "ServerStorage": {
       "$className": "ServerStorage",
@@ -66,7 +89,8 @@
         "GravityLabClient": { "$path": "src/client" },
         "GravityTownClient": { "$path": "src/gt002/client" },
         "GravityLabTestClient": { "$path": "tests/integration/TestClient.client.luau" },
-        "GravityTownArtTestClient": { "$path": "tests/gt002/integration/ArtClient.client.luau" }
+        "GravityTownArtTestClient": { "$path": "tests/gt002/integration/ArtClient.client.luau" },
+        "GravityTownLoopTestClient": { "$path": "tests/gt002/integration/LoopClient.client.luau" }
       }
     }
   }
