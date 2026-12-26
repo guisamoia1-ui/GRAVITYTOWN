@@ -97,3 +97,7 @@ GT012 narrativa local superior pode ser faseada sem produzir Downtown; restante 
 
 ## Revisão de produção — 26/12/2026
 O criador encaminhou [o prompt do GT-004-U](../prompts/GT-004U-FIRST-SHIFT-MOBILE.md) em 26/12 e o candidato foi entregue para revisão no mesmo dia ([QA](qa/GT-004U-QA.md)). A [auditoria de publicação](qa/GT-ROBLOX-PUBLISH-AUDIT.md) não achou nenhuma publicação. Prioridades do ciclo: risco mobile, primeiro turno, vida e direção visual. Ver [revisão matinal](GT-U01-MORNING-REVIEW.md). Nenhuma aprovação de gates/publicação/merge inferida. Mk II a 300 temporariamente; medir sessão real antes de tuning. Não antecipar GT-U02 ou Downtown.
+
+
+## Continuação após build C — D-056 (26/12/2026)
+GT-005 PROPOSED/READY para execução local quando criador enviar prompt: [playtest C, persistência e preflight](../prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md). P1 mobile/rede/publicação real e novo jogador ainda NOT RUN no QA C; GT001-Q1 G02/G04 instáveis, GT004U-V1/V2 conflitos HUD a corrigir e retestar. Tela posterior do criador mostra executor preparando publicação privada C, não comprova conclusão; reconciliar auditoria e manter atividade isolada. GT-U02.A PROPOSED, dependente de gate C/GT005: [travessia real + primeiro ward Roofline](../prompts/GT-U02A-ROOFLINE-TRAVERSAL.md), depois Upper completo. Mapear silhueta/IDs e escoamento por setores no preflight; não expandir skyline falso como produto final. [Diretriz permanente](../world/UPTOWN_PLAYABLE_WORLD.md). Nenhum gate aprovado automaticamente.
