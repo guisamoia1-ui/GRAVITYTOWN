@@ -27,6 +27,8 @@ local scripts = player:WaitForChild("PlayerScripts")
 local lab = scripts:WaitForChild("GravityLabClient")
 local town = scripts:WaitForChild("GravityTownClient")
 local SyncGate = require(lab:WaitForChild("SyncGate")) :: any
+local DisplayClock = require(lab:WaitForChild("DisplayClock")) :: any
+local GravityState = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("GravityState")) :: any
 local Courier = require(town:WaitForChild("Courier")) :: any
 local ContractBoard = require(town:WaitForChild("ContractBoard")) :: any
 local Dialogue = require(town:WaitForChild("Dialogue")) :: any
@@ -41,6 +43,19 @@ end
 LogService.MessageOut:Connect(function(message, kind)
 	if kind == Enum.MessageType.MessageError and not string.find(message, "CoreGui", 1, true) and not string.find(message, "Script Context", 1, true) then
 		report:FireServer("problem", message)
+	end
+end)
+
+-- How wrong the time on the screen has been since this client joined, against the server's own.
+local worstClock, clockFrames = 0, 0
+local clockWatch: RBXScriptConnection
+clockWatch = RunService.PreRender:Connect(function()
+	local lead = GravityState.getLead()
+	if SyncGate.isOpen() then
+		clockWatch:Disconnect()
+	elseif lead then
+		clockFrames += 1
+		worstClock = math.max(worstClock, math.abs(DisplayClock.now() - (time() - lead)))
 	end
 end)
 
@@ -357,6 +372,7 @@ local function late()
 	drive(30, function()
 		return UptownArt.isReady() and Courier.getSnapshot() ~= nil and SyncGate.isOpen()
 	end)
+	check("S05", "whoever joins late is shown the right time from the first moment", worstClock < 2.1 and clockFrames > 0, string.format("off by at most %.2f s in %d frames", worstClock, clockFrames))
 	check("S12", "a client without editable meshes shows the plain town", PlainTown.isShown(), playable())
 	local visible = 0
 	for _, part in workspace.GT002Art:GetDescendants() do
