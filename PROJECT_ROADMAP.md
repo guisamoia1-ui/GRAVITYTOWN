@@ -21,3 +21,7 @@ GT006 (arte/VFX/áudio) integra passes em cada distrito, não esperar até todos
 
 ## Regra de continuidade D-056
 [A metrópole jogável](world/UPTOWN_PLAYABLE_WORLD.md) estabelece que Uptown não pode terminar como pequeno hub rodeado de cenário. Build C é o quarteirão fundador/primeiro turno. GT-005: [validação C + save + preflight de mundo](prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md). GT-U02 fica subdividido: [GT-U02.A primeiro ward e travessia real](prompts/GT-U02A-ROOFLINE-TRAVERSAL.md), depois demais wards/rotas de Upper (escopo definido por revisão). Preservar U-GATE e Downtown depois dele.
+
+
+### D-AUTO-01 — sequência de candidatos Functional Alpha (sem alterar gates)
+[Prompt completo](prompts/GT-UPTOWN-AUTONOMOUS-FUNCTIONAL-ALPHA.md): E Roofline (GT-U02.A), F Tanner+Chimney+Kite (U02.B), G terminar Old Uptown, H Hanging Gardens (U03), I Cloud Harbor (U04), J Sky Capital (U05) e preflight U06. Execução local encadeada autorizada quando criador enviar prompt; preservar testes e builds. U-GATE e revisão real de Uptown seguem obrigatórios antes de Downtown. Status iniciais de plano, não entregas.
