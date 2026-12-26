@@ -80,7 +80,6 @@ return {
 		["sign.walk"] = "WEATHERVANE WALK",
 		["sign.number3"] = "No. 3",
 		["sign.netloft"] = "NET LOFT",
-		["sign.gate.gardens"] = "HANGING GARDENS\nNOT OPEN YET",
 		["sign.station"] = "ROOFLIGHT STATION",
 
 		["speaker.Halyard"] = "HALYARD",
