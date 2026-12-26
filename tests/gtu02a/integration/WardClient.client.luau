@@ -174,16 +174,16 @@ local function travel(target: Vector3, limit: number): (number?, string)
 			guideWorst = math.max(guideWorst, step.left - guideLast)
 		end
 		guideLast = math.min(guideLast or math.huge, step.left)
-		local goal = step.point
+		local goal = step.entry or step.point
 		if step.wait and ((goal - at) * Vector3.new(1, 0, 1)).Magnitude < 2 then
 			stop() -- the way on opens when gravity turns
 			lastMoved = os.clock()
 			continue
 		end
-		if step.leap and now.phase == step.leap then
+		if step.leap and now.phase == step.leap and ((goal - at) * Vector3.new(1, 0, 1)).Magnitude < 2.5 then
 			-- Into the open, and towards where this quick way ends.
-			for _, id in { "CLOCKGATE", wardId } do
-				for _, shortcut in (Atlas.map.charts[id] :: any).shortcuts do
+			for _, chart in Atlas.map.charts :: any do
+				for _, shortcut in chart.shortcuts do
 					if shortcut.phase == step.leap and (shortcut.a - step.point).Magnitude < 1 then
 						goal = shortcut.b
 						local flownAt = os.clock()
