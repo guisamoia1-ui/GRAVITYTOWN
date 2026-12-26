@@ -1,0 +1,80 @@
+{
+  "id": "ARCHIVE_HILL",
+  "district": "SKY_CAPITAL",
+  "about": "The city's memory on three terraces: the Reading Court, the Story Terrace and, under the copper dome, the Archive. City axes: x east, z south, y the height of the city. REF-U01 (domes of the capital), REF-001 A, REF-003 D.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "FROM_SQUARE", -790, 390, -40, "-x", 7, 9],
+      ["gate", "ARCHIVE_STAIR", "WHITE_STAIRS", "ARCHIVE_HILL", [-786, 390, -40], [-793, 390, -40], [-790.6, -789.4, 389.4, 399.4, -43.6, -36.4]],
+      ["hall", "ArchiveSteps", "FROM_SQUARE", "READING_IN", { "look": "glass" }], ["lantern", -810, 409, -40],
+
+      ["deck", "ReadingCourt", 410, 22, [
+        ["open", -900, -830, -130, -30, { "rings": 34 }],
+        ["cover", -900, -830, -130, -122, {}],
+        ["cover", -838, -830, -130, -30, {}],
+        ["cover", -900, -892, -130, -30, { "posts": "False" }],
+        ["cover", -900, -830, -38, -30, {}],
+        ["cover", -892, -838, -84, -76, { "look": "glass" }],
+        ["row", -900, -830, -146, -130, { "dir": "+z", "types": ["CB", "CA", "CB", "CC"] }],
+        ["row", -830, -814, -130, -94, { "dir": "-x", "types": ["CB", "CA"] }],
+        ["room", -830, -814, -94, -62, { "dir": "-x", "door": -79, "high": 12 }],
+        ["row", -830, -814, -62, -46, { "dir": "-x", "types": ["CA"] }],
+        ["row", -900, -830, -30, -14, { "dir": "-z", "types": ["CC", "CB", "CA", "CB"] }]
+      ], { "piers": 220, "portals": [["READING_IN", -830, -40, "+x", 7, 9], ["PAGE_FOOT", -900, -116, "-x", 14, 10], ["STORY_STEPS", -900, -62, "-x", 7, 9]] }],
+      ["posts", "ReadingCourt", -899.9, -892.1, 410, 420, -108, -67, 10.2], ["posts", "ReadingCourt", -899.9, -892.1, 410, 420, -57, -30.1, 9],
+      ["box", "Counter", -823.4, -821.6, 410, 413, -85, -73, { "look": "counter" }], ["terminal", "INDEX_ROOM", -826.2, 410, -79],
+      ["prop", "BookShelf", -815, 410, -87, -90, {}], ["prop", "BookShelf", -815, 410, -71, -90, {}], ["prop", "SortShelf", -815, 410, -79, -90, {}], ["prop", "Desk", -823, 410, -67, 180, {}], ["lantern", -825, 422, -86], ["lantern", -825, 422, -72],
+      ["person", "Thaddeus", "Nico", -818.6, 410, -79, 90, {}], ["sign", "sign.indexroom", -830.3, 421, -79, 90, 12, 1.4],
+      ["prop", "Statue", -865, 410, -104, 180, {}], ["prop", "Fountain", -865, 410, -56, 0, {}], ["prop", "FlowerBed", -880, 410, -96, 0, {}], ["prop", "FlowerBed", -850, 410, -96, 0, {}], ["prop", "Tree", -882, 410, -52, 0, {}], ["prop", "Tree", -848, 410, -52, 70, {}], ["prop", "Desk", -880, 410, -68, 0, {}], ["prop", "Desk", -850, 410, -68, 0, {}], ["prop", "Bench", -865, 410, -88, 0, {}], ["prop", "Bench", -865, 410, -72, 180, {}],
+      ["lamp", -878, 410, -88], ["lamp", -852, 410, -88], ["lamp", -878, 410, -46], ["lamp", -852, 410, -46], ["lamp", -865, 410, -116],
+      ["lantern", -896, 420, -90], ["lantern", -896, 420, -46], ["lantern", -834, 420, -108], ["lantern", -834, 420, -52], ["lantern", -865, 420, -126], ["lantern", -865, 420, -34], ["lantern", -865, 420, -80],
+      ["checkpoint", "CP_READING_COURT", -844, 410.1, -34, 8, 6], ["person", "Reader", "TownsfolkSimple", -888, 410, -33.4, 0, { "groups": ["Person2"] }],
+      ["sign", "sign.archivehill", -830.4, 420, -40, -90, 8, 1.2], ["sign", "sign.to.stories", -899.6, 420, -62, -90, 8, 1.2],
+
+      ["floor", "PageFoot", -928, -900, 410, -130, -102, {}],
+      ["drop", "PageLift", -928, -900, 410, 462, -130, -102, [["+x", -123, -109, 409, 420], ["-z", -927, -901, 449, 463]], { "ground": true }],
+      ["ring", -897.4, 410, -121.4], ["ring", -897.4, 410, -110.6], ["ring", -925, 450, -132.4], ["ring", -903, 450, -132.4],
+      ["shortcut", "UP", [-904, 410, -116], [-914, 450, -135]], ["shortcut", "DOWN", [-914, 450, -135], [-904, 410, -116]],
+      ["sign", "sign.pagelift.up", -899.6, 420.8, -116, 90, 11, 1.2], ["sign", "sign.pagelift.down", -914, 461, -130.8, 0, 12, 1.3],
+
+      ["hall", "StorySteps", "STORY_STEPS", "STORY_IN", { "look": "glass" }], ["lantern", -918, 429, -62],
+      ["deck", "StoryTerrace", 430, 22, [
+        ["open", -1000, -936, -94, -30, { "rings": 26 }],
+        ["cover", -944, -936, -94, -30, {}],
+        ["cover", -1000, -936, -94, -86, {}],
+        ["cover", -1000, -992, -94, -30, {}],
+        ["cover", -1000, -936, -38, -30, {}],
+        ["row", -1016, -1000, -94, -30, { "dir": "+x", "types": ["CB", "CD", "CB"] }]
+      ], { "piers": 240, "portals": [["STORY_IN", -936, -62, "+x", 7, 9], ["DOME_STEPS", -968, -94, "-z", 7, 9], ["STAR_STEPS", -985, -30, "+z", 7, 9]] }],
+      ["prop", "Obelisk", -968, 430, -62, 0, { "scale": 0.8 }], ["prop", "Bench", -968, 430, -73, 180, {}], ["prop", "Bench", -968, 430, -51, 0, {}], ["prop", "Bench", -979, 430, -62, 90, {}], ["prop", "Bench", -957, 430, -62, -90, {}], ["prop", "BookShelf", -988, 430, -80, 0, {}], ["prop", "PlantBed", -953, 430, -46, 90, {}], ["prop", "Tree", -983, 430, -46, 30, {}], ["prop", "PalmPot", -951, 430, -80, 0, { "scale": 0.8 }],
+      ["lamp", -978, 430, -72], ["lamp", -958, 430, -52], ["lamp", -958, 430, -76], ["lantern", -940, 440, -80], ["lantern", -940, 440, -44], ["lantern", -996, 440, -62], ["lantern", -968, 440, -90], ["lantern", -960, 440, -34],
+      ["gate", "STAR_STAIR", "ARCHIVE_HILL", "OBSERVATORY_QUAY", [-985, 430, -34], [-985, 430, -27], [-988.6, -981.4, 429.4, 439.4, -30.6, -29.4]],
+      ["checkpoint", "CP_STORY_TERRACE", -952, 430.1, -34, 8, 6], ["person", "Storyteller", "Greengrocer", -996.4, 430, -74, -90, {}], ["person", "Child", "TownsfolkSimple", -952, 430, -90.4, 180, { "groups": ["Person1"] }],
+      ["sign", "sign.stories", -936.4, 440, -62, -90, 8, 1.2], ["sign", "sign.to.archivedoor", -968, 440, -93.6, 180, 8, 1.2], ["sign", "sign.to.observatory", -985, 440, -30.4, 0, 9, 1.2],
+
+      ["hall", "DomeSteps", "DOME_STEPS", "DOME_IN", { "look": "glass" }], ["lantern", -968, 449, -112],
+      ["deck", "ArchiveCourt", 450, 24, [
+        ["open", -1010, -900, -214, -130, { "rings": 36 }],
+        ["cover", -1010, -900, -138, -130, { "high": 12, "posts": "False" }],
+        ["cover", -1010, -1002, -214, -130, {}],
+        ["cover", -908, -900, -214, -130, {}],
+        ["cover", -1010, -900, -214, -206, {}],
+        ["cover", -964, -956, -206, -138, { "look": "glass" }],
+        ["row", -1010, -974, -230, -214, { "dir": "+z", "types": ["CB", "CA"] }],
+        ["room", -974, -946, -238, -214, { "dir": "+z", "door": -960, "high": 14 }],
+        ["row", -946, -900, -230, -214, { "dir": "+z", "types": ["CA", "CC", "CA"] }],
+        ["row", -1026, -1010, -214, -130, { "dir": "+x", "types": ["CD", "CB", "CB", "CB"] }],
+        ["row", -900, -884, -214, -130, { "dir": "-x", "types": ["CB", "CB", "CB", "CD"] }]
+      ], { "piers": 260, "portals": [["DOME_IN", -968, -130, "+z", 7, 9], ["PAGE_TOP", -914, -130, "+z", 26, 12]] }],
+      ["posts", "ArchiveCourt", -1009.9, -900.1, 450, 462, -137.9, -130.1, 13.7],
+      ["prop", "GreatDome", -960, 466, -226, 0, { "scale": 0.8 }],
+      ["box", "Counter", -966, -954, 450, 453, -222.4, -220.6, { "look": "counter" }], ["terminal", "ARCHIVE", -960, 450, -217.8],
+      ["prop", "BookShelf", -969, 450, -237, 0, {}], ["prop", "BookShelf", -960, 450, -237, 0, {}], ["prop", "BookShelf", -951, 450, -237, 0, {}], ["prop", "BookShelf", -973, 450, -229, 90, {}], ["prop", "BookShelf", -947, 450, -229, -90, {}], ["lantern", -967, 463, -219], ["lantern", -953, 463, -219], ["lantern", -960, 463, -230],
+      ["person", "Cordelia", "Mara", -960, 450, -225.4, 180, {}], ["sign", "sign.archive", -960, 462, -213.7, 180, 13, 1.6],
+      ["prop", "Column", -973, 450, -200, 0, {}], ["prop", "Column", -947, 450, -200, 0, {}], ["prop", "Column", -973, 450, -184, 0, {}], ["prop", "Column", -947, 450, -184, 0, {}], ["prop", "Statue", -986, 450, -172, 90, {}], ["prop", "Statue", -934, 450, -172, -90, {}], ["prop", "FlowerBed", -984, 450, -192, 90, {}], ["prop", "FlowerBed", -936, 450, -192, 90, {}], ["prop", "PlantBed", -986, 450, -152, 0, {}], ["prop", "PlantBed", -934, 450, -152, 0, {}], ["prop", "Bench", -973, 450, -160, 90, {}], ["prop", "Bench", -947, 450, -160, -90, {}],
+      ["lamp", -975, 450, -150], ["lamp", -945, 450, -150], ["lamp", -975, 450, -192], ["lamp", -945, 450, -192], ["lantern", -1006, 460, -190], ["lantern", -1006, 460, -152], ["lantern", -904, 460, -190], ["lantern", -904, 460, -152], ["lantern", -985, 460, -210], ["lantern", -930, 460, -210], ["lantern", -960, 460, -172],
+      ["checkpoint", "CP_ARCHIVE", -984, 450.1, -210, 8, 6], ["person", "Copyist", "TownsfolkSimple", -903.6, 450, -170, 90, { "groups": ["Person4"] }],
+      ["bounds", -832, -788, 380, 430, -48, -32], ["bounds", -902, -812, 396, 446, -148, -12], ["bounds", -938, -898, 400, 456, -72, -52], ["bounds", -932, -898, 400, 480, -136, -100], ["bounds", -1018, -934, 416, 468, -132, -28], ["bounds", -1028, -882, 436, 490, -240, -128]
+    ] }
+  ]
+}
