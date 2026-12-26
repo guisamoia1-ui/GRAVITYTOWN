@@ -127,8 +127,9 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	local map = UiKit.button(panel, "Map", 14)
 	map.Text = UptownStrings.get("menu.map")
 	local shift = UiKit.button(panel, "Shift", 14)
+	local errand = UiKit.button(panel, "Errand", 13)
 	local visuals = UiKit.button(panel, "Visuals", 14)
-	for order, row in { map, shift, visuals } do
+	for order, row in { map, errand, shift, visuals } do
 		row.LayoutOrder = 10 + order
 		row.Size = UDim2.new(1, 0, 0, ROW)
 	end
@@ -137,6 +138,10 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		TownMenu.onMap()
 	end)
 	shift.Activated:Connect(toggleShift)
+	errand.Activated:Connect(function()
+		local _, paused = Courier.getErrand()
+		Courier.pauseErrand(not paused)
+	end)
 	visuals.Activated:Connect(Quality.nextChoice)
 
 	return button, function(left, top, side, compact)
@@ -151,6 +156,11 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		license.Text, nextLicense.Text = licenseLines()
 		nextLicense.Visible = nextLicense.Text ~= ""
 		saving.Text = saveLine()
+		local questId, paused = Courier.getErrand()
+		errand.Visible = questId ~= nil
+		if questId then
+			errand.Text = UptownStrings.get(if paused then "menu.errand.paused" else "menu.errand", { quest = UptownStrings.get(`quest.{questId}`) })
+		end
 		local status, count, total = ShiftGuide.status()
 		local key = if status == "ACTIVE" and os.clock() - askedAt < SURE_SECONDS then "menu.shift.sure" else `menu.shift.{status}`
 		shift.Text = UptownStrings.get(key, { count = tostring(count), total = tostring(total) })

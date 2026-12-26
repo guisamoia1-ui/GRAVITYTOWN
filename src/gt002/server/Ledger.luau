@@ -8,6 +8,7 @@ local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local ContractRules = require(GravityTown.ContractRules)
 local DeliveryConfig = require(GravityTown.DeliveryConfig)
 local Licenses = require(GravityTown.Licenses)
+local Quests = require(GravityTown.Quests)
 
 export type Receipt = { contractId: string, templateId: string, credits: number, reputation: number }
 export type Account = {
@@ -21,6 +22,7 @@ export type Account = {
 	lastPaid: { [string]: number }, -- when each was paid last, in Unix seconds
 	licenses: { [string]: number }, -- licence id -> when it was granted
 	lessons: { [string]: boolean }, -- of the first shift, as the server saw them
+	flags: { [string]: number }, -- how far each quest is, by its key (Quests)
 	shiftSkipped: boolean, -- a preference, worth nothing
 }
 
@@ -45,6 +47,7 @@ function Ledger.new(): Account
 		lastPaid = {},
 		licenses = {},
 		lessons = {},
+		flags = {},
 		shiftSkipped = false,
 	}
 end
@@ -76,6 +79,23 @@ function Ledger.pay(account: Account, contract: ContractRules.Contract): Receipt
 	account.delivered[template.id] = math.min(Ledger.MAX_COUNT, (account.delivered[template.id] or 0) + 1)
 	account.lastPaid[template.id] = os.time()
 	return receipt
+end
+
+-- Starts a quest or closes the step it is on. The reward is paid here, at the step that ends it, so it can only be paid
+-- once: from then on the quest has no step to close. Returns whether it is over.
+function Ledger.advance(account: Account, questId: string): boolean
+	local quest = Quests.List[questId]
+	local at = account.flags[quest.key] or 0
+	if at > #quest.steps then
+		return false
+	end
+	account.flags[quest.key] = at + 1
+	if at < #quest.steps then
+		return false
+	end
+	account.credits = math.min(Ledger.MAX_CREDITS, account.credits + quest.credits)
+	account.reputation = math.min(Ledger.MAX_REPUTATION, account.reputation + quest.reputation)
+	return true
 end
 
 -- nil when it was bought.

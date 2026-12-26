@@ -41,6 +41,15 @@ return {
 			cargo = { asset = "CrateMedium", labelKey = "cargo.bakery" },
 		},
 	},
+	quests = {
+		STUCK_WHEEL = {
+			giver = "Angler",
+			needs = { license = "CERTIFIED" },
+			steps = { { talk = "Osric" }, { deliver = "BROKEN_PADDLE" }, { talk = "Angler" } },
+			credits = 60,
+			reputation = 1,
+		},
+	},
 	folk = { Millhand = 2, Angler = 2 },
 	text = {
 		["ward.MILLRACE"] = "Millrace",
@@ -62,6 +71,15 @@ return {
 		["hint.paddle.down"] = "Gravity is DOWN: the Sluice beside the mill drops you to the lower race.",
 		["hint.paddle.up"] = "By the covered steps at the east end of the quay.",
 		["hint.millflour"] = "Up to the market, the glass arcade, Tanner's Steps, then the stair to the chimneys.",
+
+		["quest.STUCK_WHEEL"] = "The Quiet Wheel",
+		["quest.STUCK_WHEEL.todo.1"] = "Ask Osric at the mill why the small wheel stands still.",
+		["quest.STUCK_WHEEL.todo.2"] = "Take the Broken Paddle from the mill to the wheelwright.",
+		["quest.STUCK_WHEEL.todo.3"] = "Tell Sissel on the lower race.",
+		["quest.STUCK_WHEEL.say.0"] = "Hear that? No. That's the trouble. One wheel has gone quiet and the fish have gone with it.",
+		["quest.STUCK_WHEEL.say.0.2"] = "Osric won't hear it from me. He might from somebody with a licence.",
+		["quest.STUCK_WHEEL.say.1"] = "She noticed, did she? A paddle cracked at the last turn. Take it down to Thea, it's on the counter.",
+		["quest.STUCK_WHEEL.say.3"] = "There. Listen to it. I'll save you the second fish. The first one's mine.",
 
 		["sign.millrace"] = "MILLRACE",
 		["sign.quay"] = "MILL QUAY",

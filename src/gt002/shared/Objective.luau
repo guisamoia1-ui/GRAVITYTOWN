@@ -14,6 +14,7 @@ export type Snapshot = {
 	delivered: { [string]: number }?, -- times each contract was ever paid
 	lessons: { [string]: boolean }?,
 	licenses: { [string]: number }?,
+	flags: { [string]: number }?, -- how far each quest is (Quests)
 	shiftSkipped: boolean?,
 	contract: { id: string, templateId: string, status: ContractRules.Status }?,
 }
@@ -30,7 +31,7 @@ export type Situation = {
 	anchored: boolean,
 }
 
-export type Action = "DELIVER" | "PICK_UP" | "OPEN_BOARD" | "LOOK" | "TALK" -- the last two only show something; the server never hears of them
+export type Action = "DELIVER" | "PICK_UP" | "OPEN_BOARD" | "LOOK" | "TALK" -- the last two only show something; the server hears of a talk when a quest is in it
 
 local LANDING_MARGIN = 2
 local DROP_HEIGHT = 12

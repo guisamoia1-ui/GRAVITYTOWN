@@ -50,6 +50,23 @@ return {
 			cargo = { asset = "CrateMedium", labelKey = "cargo.wheelwright" },
 		},
 	},
+	quests = {
+		LATE_ELEVEN = {
+			giver = "Passenger",
+			needs = { license = "CERTIFIED" },
+			steps = { { talk = "Ada" }, { deliver = "SIGNAL_LAMPS" }, { talk = "Rufus" }, { talk = "Passenger" } },
+			credits = 60,
+			reputation = 1,
+		},
+		-- Three wards, and it ends at the counter where it began. The archive answers it one day.
+		NO_ADDRESS = {
+			giver = "Wendell",
+			needs = { license = "CERTIFIED", delivered = "MORNING_SORT" },
+			steps = { { talk = "Osric" }, { talk = "Ignace" }, { talk = "Wendell" } },
+			credits = 180,
+			reputation = 2,
+		},
+	},
 	folk = { Conductor = 2, Passenger = 2 },
 	text = {
 		["ward.TRAMSHED"] = "Tramshed",
@@ -76,6 +93,28 @@ return {
 		["hint.seven"] = "Back over the bridge, through the glass arcade, then up the steps.",
 		["hint.axle.down"] = "To the market, down the stair, then let the Sluice take you.",
 		["hint.axle.up"] = "To the market, down the stair, and by the covered steps to the lower race.",
+
+		["quest.LATE_ELEVEN"] = "The Late Eleven",
+		["quest.LATE_ELEVEN.todo.1"] = "Ask Ada, in the workshop, what keeps the tram.",
+		["quest.LATE_ELEVEN.todo.2"] = "Take the Signal Lamps from Ada's counter to the Signal Box.",
+		["quest.LATE_ELEVEN.todo.3"] = "Ask Rufus to light the line.",
+		["quest.LATE_ELEVEN.todo.4"] = "Tell Mr. Fenn on the platform.",
+		["quest.LATE_ELEVEN.say.0"] = "You're a courier. You walk. Would you walk over to Ada and ask where my tram is?",
+		["quest.LATE_ELEVEN.say.1"] = "The Eleven? She's fine. It's the signals that are blind. Nobody took the new lamps up.",
+		["quest.LATE_ELEVEN.say.1.2"] = "They're on my counter. Certified couriers only, so: you.",
+		["quest.LATE_ELEVEN.say.3"] = "There. Green all the way to the harbor. Go on, tell the gentleman before he grows roots.",
+		["quest.LATE_ELEVEN.say.4"] = "Green, you say? Then I'll wait a little longer. Properly, this time. Thank you.",
+
+		["quest.NO_ADDRESS"] = "A Parcel Without an Address",
+		["quest.NO_ADDRESS.todo.1"] = "It smells of flour. Ask Osric at the mill, down in Millrace.",
+		["quest.NO_ADDRESS.todo.2"] = "Osric knows the string. Ask Ignace in the bakery on Chimney Row.",
+		["quest.NO_ADDRESS.todo.3"] = "Tell Wendell what they said.",
+		["quest.NO_ADDRESS.say.0"] = "See this one? No name, no number. It's been round the middle belt since before the first flip.",
+		["quest.NO_ADDRESS.say.0.2"] = "It smells of flour. Would you ask the miller? The parcel stays here. Rules.",
+		["quest.NO_ADDRESS.say.1"] = "Flour, yes, but not mine. Mine's tied with red. Blue string, that's the old bakery's.",
+		["quest.NO_ADDRESS.say.2"] = "Blue string? My grandmother tied those. She sent one bread a year to the top of the city.",
+		["quest.NO_ADDRESS.say.2.2"] = "She never said to whom. Only that somebody up there still kept the old hours.",
+		["quest.NO_ADDRESS.say.3"] = "To the top, then. I'll keep it dry until somebody can take it there. Thank you, courier.",
 
 		["sign.tramshed"] = "TRAMSHED",
 		["sign.sheds"] = "TRAMSHED",

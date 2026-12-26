@@ -15,6 +15,7 @@ local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local FirstShift = require(GravityTown:WaitForChild("FirstShift"))
 local Objective = require(GravityTown:WaitForChild("Objective"))
+local Quests = require(GravityTown:WaitForChild("Quests"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
@@ -151,7 +152,10 @@ local function talk()
 	if host == nil and view then
 		host, lines = folkAt(view.position)
 	end
-	if host then
+	local snapshot = Courier.getSnapshot()
+	if host and snapshot and Quests.matterOf(snapshot, host) then
+		Courier.request("TALK", host) -- the server answers with a notice, and that is when it is said
+	elseif host then
 		local index = (talked[host] or 0) % lines + 1
 		talked[host] = (talked[host] or 0) + 1
 		Dialogue.clear()
@@ -159,7 +163,24 @@ local function talk()
 	end
 end
 
--- The action button, for the two actions the server never hears of. Returns false for any other.
+-- What is said when a quest begins or moves. A person's second line is the same key with .2.
+local function tell(data: any)
+	local quest, step = Quests.List[data.questId], data.step
+	local at = quest.steps[step]
+	local template = if at and at.deliver then DeliveryConfig.Templates[at.deliver] else nil
+	local speaker = if template then hostOf(template.destination) elseif at then at.talk else quest.giver
+	if template == nil then
+		Dialogue.clear()
+	end
+	for _, more in { "", ".2" } do
+		local key = `quest.{data.questId}.say.{step}{more}`
+		if speaker and UptownStrings.has(key) then
+			Dialogue.say(speaker, key)
+		end
+	end
+end
+
+-- The action button, for the two actions that only this client knows. Returns false for any other.
 function ShiftGuide.act(action: Objective.Action?): boolean
 	if action == "LOOK" then
 		look()
@@ -179,7 +200,10 @@ end
 -- host of the counter has something to say. Never in the way of anything: after their lines the board is back.
 local function action(snapshot: Objective.Snapshot, situation: FirstShift.Situation, base: Objective.Action?): Objective.Action?
 	local host = hostOf(situation.terminalId)
-	if host == nil then
+	local person = host or (if situation.position then folkAt(situation.position) else nil)
+	if person and base ~= "DELIVER" and base ~= "PICK_UP" and Quests.matterOf(snapshot, person) then
+		return "TALK"
+	elseif host == nil then
 		return if base == nil and situation.position and folkAt(situation.position) then "TALK" else base
 	end
 	local contract = snapshot.contract
@@ -259,6 +283,9 @@ function ShiftGuide.start()
 	Courier.onNotice(function(kind, data)
 		if kind == "LICENSE" and UptownStrings.has(`say.clerk.license.{data.licenseId}`) then
 			Dialogue.sayOnce("Clerk", `say.clerk.license.{data.licenseId}`)
+		end
+		if kind == "QUEST" then
+			tell(data)
 		end
 		if kind ~= "RECEIPT" then
 			return
