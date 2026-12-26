@@ -2,12 +2,17 @@
 -- LookControl: applies the level of Quality to the drawn town. Three things follow it: goods on shelves and stalls,
 -- which are only shown from near; the shadows of the buildings; and how many lamps light their surroundings. Where no
 -- shadow is drawn the sun is turned down, or every room of the town would be as bright as the street.
+-- And one thing holds at every level: of the wards one is not in, only what makes the city is drawn from afar, which is
+-- walls, roofs, lit windows and landmarks. With every ward open that is what keeps a view from the rooftops affordable.
 -- Colliders, rings, signs, boards, nets and terminals are never touched, so the game is the same at every level.
 
 local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Stats = game:GetService("Stats")
 
+local Atlas = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Atlas"))
+local HomeWard = require(ReplicatedStorage.GravityTown:WaitForChild("HomeWard"))
 local Quality = require(script.Parent.Quality)
 local UptownArt = require(script.Parent.UptownArt)
 
@@ -18,10 +23,21 @@ local FLAT_SUN, FLAT_EXPOSURE = 1.8, -0.7 -- the engine draws no shadows at its 
 local OPEN_SUN = 2.4 -- the engine draws shadows, but LOW keeps the buildings out of them
 
 type Near = { part: BasePart, low: Vector3, high: Vector3, shown: boolean }
+type Fitting = { part: BasePart, ward: string?, shown: boolean }
 
 local LookControl = {}
 
+-- Small things and the fittings of the houses are drawn up to this many studs, and less far when they stand in another ward
+-- than the avatar.
+LookControl.ABROAD_STUDS = 100
+local OWN_STUDS = 140
+local FITTINGS = { Metals = true, Foliage = true, Paint = true, Woods = true, Glazing = true, CanvasStripeTeal = true, CanvasStripeCopper = true }
+local LANDMARKS = { ClockTower = true, Ironwork = true, SquareNet = true, Airship = true }
+local TRINKET_STUDS = 14 -- the longest side of a small thing
+
 local near: { Near } = {}
+local fittings: { Fitting } = {}
+local here: string? = nil
 local casters: { [BasePart]: boolean } = {}
 local lamps: { PointLight } = {}
 local flatChecks = 0
@@ -47,6 +63,35 @@ function LookControl.nearest(distances: { number }, count: number): { boolean }
 		chosen[order[rank]] = true
 	end
 	return chosen
+end
+
+-- The ward that a drawn piece belongs to.
+local function wardOf(part: BasePart): string?
+	if part:IsDescendantOf(workspace.GT002Art) then
+		return HomeWard.id
+	end
+	local folder = part.Parent
+	return if folder and folder.Parent and folder.Parent.Name == "WardDress" then folder.Name else Atlas.wardAt(part.Position)
+end
+
+local function updateFittings(eye: Vector3, avatar: Vector3)
+	here = Atlas.wardAt(avatar) or here
+	for i = #fittings, 1, -1 do
+		local entry = fittings[i]
+		local part = entry.part
+		if part.Parent == nil then
+			fittings[i] = fittings[#fittings]
+			fittings[#fittings] = nil
+			continue
+		end
+		local at, half = part.CFrame:PointToObjectSpace(eye), part.Size / 2
+		local reach = (if entry.ward == here then OWN_STUDS else LookControl.ABROAD_STUDS) + (if entry.shown then HYSTERESIS_STUDS else 0)
+		local shown = LookControl.distance(at, -half, half) < reach
+		if shown ~= entry.shown then
+			entry.shown = shown
+			part.LocalTransparencyModifier = if shown then 0 else 1
+		end
+	end
 end
 
 local function update(eye: Vector3)
@@ -111,7 +156,12 @@ local function applyShadows()
 end
 
 function LookControl.start()
-	UptownArt.onDrawn(function(part, group)
+	UptownArt.onDrawn(function(part, group, furniture)
+		if not (group.near or group.far or furniture or LANDMARKS[(part.Parent :: Instance).Name]) then
+			if FITTINGS[part.Name] or math.max(part.Size.X, part.Size.Y, part.Size.Z) < TRINKET_STUDS then
+				table.insert(fittings, { part = part, ward = wardOf(part), shown = true })
+			end
+		end
 		if group.near then
 			local half = part.Size / 2
 			table.insert(near, { part = part, low = part.Position - half, high = part.Position + half, shown = true })
@@ -141,6 +191,7 @@ function LookControl.start()
 		if since >= CHECK_SECONDS and camera then
 			since = 0
 			update(camera.CFrame.Position)
+			updateFittings(camera.CFrame.Position, camera.Focus.Position)
 			watchShadows()
 		end
 	end)

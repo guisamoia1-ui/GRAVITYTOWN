@@ -99,6 +99,24 @@ public static partial class OldUptown
         return Finish(k);
     }
 
+    // water in a channel or a basin: flat stone along the banks, and small crescents that lie across the stream
+    static void Water(CityKit k, double x, double y, double z, string bank)
+    {
+        bool east = x >= z; double length = east ? x : z, half = east ? z : x;
+        k.Colour("#4b929b"); k.Box(CityKit.Paint, -x, -y, -z, x, y, z, "b");
+        foreach (double at in new double[] { -half, half - 0.7 }) if (east) k.Box(bank, -x, y, at, x, y + 0.05, at + 0.7, "b"); else k.Box(bank, at, y, -z, at + 0.7, y + 0.05, z, "b");
+        k.Colour("#86c3c4");
+        for (double u = -length + 2; u < length - 1; u += 2.3)
+        {
+            double wide = 0.6 + k.Pick(4) * 0.2, across = (k.Pick(9) - 4) / 4.0 * (half - 1.1 - wide), h = y + 0.03;
+            for (int i = 0; i < 4; i++)
+            {
+                double t0 = i / 2.0 - 1, t1 = t0 + 0.5, a0 = u - t0 * t0 * 0.45, a1 = u - t1 * t1 * 0.45, b0 = a0 + 0.17 * (1 - t0 * t0) + 0.02, b1 = a1 + 0.17 * (1 - t1 * t1) + 0.02, w0 = across + t0 * wide, w1 = across + t1 * wide;
+                if (east) k.Face(CityKit.Paint, V(a0, h, w0), V(a1, h, w1), V(b1, h, w1), V(b0, h, w0)); else k.Face(CityKit.Paint, V(w0, h, b0), V(w1, h, b1), V(w1, h, a1), V(w0, h, a0));
+            }
+        }
+    }
+
     static void BoxOf(CityKit k, double x, double y, double z, string look, string mat, Style s)
     {
         if (look == "post") { k.Box(s.Beam, -x, -y, -z, x, y, z, "td"); k.Box(s.Trim, -x - 0.2, -y, -z - 0.2, x + 0.2, -y + 0.7, z + 0.2, "d"); k.Box(CityKit.Brass, -x - 0.12, y - 1.1, -z - 0.12, x + 0.12, y - 0.8, z + 0.12); }
@@ -114,10 +132,9 @@ public static partial class OldUptown
             }
             k.F = f0;
         }
-        else if (look == "water") { k.Colour("#5f9fa3"); k.Box(CityKit.Paint, -x, -y, -z, x, y, z, "b"); k.Colour("#a9d3cf"); double long_ = Math.Max(x, z), wide = Math.Min(x, z); for (double u = -long_ + 1.5; u < long_ - 4; u += 5.5) { double w = (k.Pick(9) - 4) / 5.0 * (wide - 0.4), n = 1.4 + k.Pick(4) * 0.7; if (x >= z) k.Box(CityKit.Paint, u, y, w - 0.07, u + n, y + 0.02, w + 0.07, "bdlrf"); else k.Box(CityKit.Paint, w - 0.07, y, u, w + 0.07, y + 0.02, u + n, "bdlrf"); } }
+        else if (look == "water") Water(k, x, y, z, s.Trim);
         else if (look == "counter") { k.Box(mat ?? "WoodDark", -x, -y, -z, x, y - 0.2, z, "dt"); k.Box("WoodLight", -x - 0.2, y - 0.2, -z - 0.2, x + 0.2, y, z + 0.2); k.Box(CityKit.Copper, -x - 0.05, -y, -z - 0.05, x + 0.05, -y + 0.35, z + 0.05, "dt"); }
         else if (look == "planter") { k.Box(mat ?? "BrickCream", -x, -y, -z, x, y, z, "d"); k.Box(s.Trim, -x - 0.15, y - 0.25, -z - 0.15, x + 0.15, y, z + 0.15); for (double u = -x + 0.9; u < x; u += 2.2) for (double w = -z + 0.9; w < z; w += 2.2) k.Bush(u, y - 0.2, w, 1.15, Flowers[k.Pick(4)]); }
-        else if (look == "water") { k.Box(s.Trim, -x, -y, -z, x, y, z, "td"); k.Colour("#5fa9ad"); k.Face(CityKit.Paint, V(-x + 0.4, y - 0.25, z - 0.4), V(x - 0.4, y - 0.25, z - 0.4), V(x - 0.4, y - 0.25, -z + 0.4), V(-x + 0.4, y - 0.25, -z + 0.4)); foreach (double w in new double[] { -z, z - 0.4 }) k.Box(s.Trim, -x, y - 0.3, w, x, y, w + 0.4, "d"); foreach (double u in new double[] { -x, x - 0.4 }) k.Box(s.Trim, u, y - 0.3, -z, u + 0.4, y, z, "d"); }
         else k.Box(mat ?? s.Trim, -x, -y, -z, x, y, z);
     }
 

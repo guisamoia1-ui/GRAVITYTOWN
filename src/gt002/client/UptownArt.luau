@@ -290,14 +290,14 @@ function UptownArt.has(assetName: string): boolean
 end
 
 -- Calls back for every mesh placed in the world, after it has its place.
-function UptownArt.onDrawn(handler: (MeshPart, GroupInfo) -> ())
+function UptownArt.onDrawn(handler: (MeshPart, GroupInfo, boolean?) -> ())
 	table.insert(drawnHandlers, handler)
 end
 
--- Tells the others about a mesh that somebody else placed.
-function UptownArt.announce(part: MeshPart, info: GroupInfo)
+-- Tells the others about a mesh that somebody else placed. `furniture`: whoever placed it also takes it away with distance.
+function UptownArt.announce(part: MeshPart, info: GroupInfo, furniture: boolean?)
 	for _, handler in drawnHandlers do
-		handler(part, info)
+		handler(part, info, furniture)
 	end
 end
 

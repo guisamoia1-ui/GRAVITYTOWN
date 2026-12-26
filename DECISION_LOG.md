@@ -145,3 +145,9 @@ O criador pediu máximo avanço enquanto ausente, por etapas encadeadas e sem ne
 | D-069 | EXPERIMENTO | O bairro detalhado aparece a 72 studs e sai a 90; mais longe, uma silhueta leve. | Com todos os bairros abertos, desenhar tudo não caberia no orçamento. | Custo depende dos vizinhos, e não do tamanho da cidade. |
 | D-070 | EXPERIMENTO | A licença tranca o trabalho, e não a rua: qualquer um passeia pela Roofline. | Portão fechado sem motivo visível frustra; o trabalho pago já dá a razão de voltar. | O quadro diz qual licença falta. |
 | D-071 | EXPERIMENTO | O ganho por minuto de um bairro novo fica na faixa dos contratos antigos. | Se cada bairro pagasse mais, os anteriores morreriam. | Um teste unitário compara os ganhos. |
+
+### Decisões de execução da build F (26/12/2026, reversíveis)
+| ID | Tipo | Decisão | Motivo | Consequência |
+|---|---|---|---|---|
+| D-072 | EXPERIMENTO | De outro bairro, a mais de 100 studs, só se desenham paredes, telhados, janelas acesas e marcos. | Com quatro bairros abertos, 54 de 696 vistas passavam do orçamento. | Vale para qualquer bairro, sem lista por bairro. |
+| D-073 | EXPERIMENTO | Toda coluna de gravidade tem a rua do guia até a soleira. | O guia cortava caminho por dentro de casas. | O verificador falha se a soleira não for alcançada. |
