@@ -92,12 +92,27 @@ public class WardCheck
 
     // --- 2. reachable ---------------------------------------------------------------------------------------------------
 
-    const byte Solid = 1, Stand = 4, Seen = 8;
+    const byte Solid = 1, Stand = 4, Tight = 8; // Tight: one can stand here, but shoulder to shoulder with something
+    // Marks what is within `side` of a piece at the height of a body.
+    void Narrow(WardPiece p, double side)
+    {
+        double[] r = p.Reach(side); int[] a = new int[3], b = new int[3]; int[] n = { nx, ny, nz };
+        for (int i = 0; i < 3; i++) { a[i] = Math.Max(0, (int)((p.F.O[i] - r[i] - low[i]) / Step)); b[i] = Math.Min(n[i] - 1, (int)((p.F.O[i] + r[i] - low[i]) / Step)); }
+        for (int j = a[1]; j <= b[1]; j++) for (int k = a[2]; k <= b[2]; k++) for (int i = a[0]; i <= b[0]; i++)
+                {
+                    double[] q = p.Local(new double[] { low[0] + (i + 0.5) * Step, low[1] + (j + 0.5) * Step, low[2] + (k + 0.5) * Step });
+                    if (Math.Abs(q[0]) <= p.X + side && Math.Abs(q[1]) <= p.Y && Math.Abs(q[2]) <= p.Z + side) grid[At(i, j, k)] |= Tight;
+                }
+    }
+    // The body of somebody who stands there: 2 by 5 by 1.4 studs, as in the place.
+    static WardPiece Body(WardPoint p) { return new WardPiece { Kind = "BOX", Name = p.Id, F = KitFrame.Facing(p.P[0], p.P[1] + 2.5, p.P[2], p.Yaw, false), X = 1, Y = 2.5, Z = 0.7 }; }
 
     public void Reachable()
     {
         Array.Clear(grid, 0, grid.Length);
-        foreach (WardPiece s in solids) Mark(s, 1.15, 0.9, Solid);
+        List<WardPiece> all = new List<WardPiece>(solids); foreach (WardPoint p in plan.Points) if (p.Kind == "PERSON") all.Add(Body(p));
+        foreach (WardPiece s in all) Mark(s, 1.15, 0.9, Solid);
+        foreach (WardPiece s in all) if (s.Kind != "FLOOR" && s.Kind != "RAMP") { Narrow(s, 2); bodies.Add(s); }
         // where one can stand under cover: something below, room for the head above
         int layer = nx * nz, tall = (int)Math.Ceiling(3.4 / Step);
         bool[] covered = new bool[grid.Length];
@@ -113,8 +128,8 @@ public class WardCheck
         }
         for (int c = layer; c < grid.Length - layer * (tall + 1); c++)
         {
-            if (grid[c] == Solid || !covered[c] || (grid[c - layer] & Solid) == 0) continue;
-            bool room = true; for (int t = 1; t <= tall && room; t++) room = grid[c + layer * t] != Solid;
+            if ((grid[c] & Solid) != 0 || !covered[c] || (grid[c - layer] & Solid) == 0) continue;
+            bool room = true; for (int t = 1; t <= tall && room; t++) room = (grid[c + layer * t] & Solid) == 0;
             if (room) grid[c] |= Stand;
         }
         List<KeyValuePair<string, double[]>> targets = new List<KeyValuePair<string, double[]>>();
@@ -131,16 +146,44 @@ public class WardCheck
                 if (!from.ContainsKey(end)) { if (first == 0) Problems.Add(targets[n].Key + " cannot be reached under cover from " + targets[0].Key + Nearest(from, targets[n].Value)); continue; }
                 List<int> cells = new List<int>(); for (int c = end; c >= 0; c = from[c]) cells.Add(c); cells.Reverse();
                 WardRoute route = new WardRoute { To = targets[n].Key, Points = new List<double[]>() }; int at = 0; route.Points.Add(Floor(cells[0]));
-                while (at < cells.Count - 1) { int far = at + 1; for (int t = Math.Min(cells.Count - 1, at + 160); t > at + 1; t--) if (Straight(cells[at], cells[t])) { far = t; break; } route.Points.Add(Floor(cells[far])); at = far; }
+                while (at < cells.Count - 1) { int far = at + 1; for (int t = Math.Min(cells.Count - 1, at + 160); t > at + 1; t--) if (Straight(cells[at], cells[t], Squeezed(cells, at, t)) && Passes(Floor(cells[at]), Floor(cells[t]))) { far = t; break; } route.Points.Add(Floor(cells[far])); at = far; }
                 for (int i = 1; i < route.Points.Count; i++) { double[] a = route.Points[i - 1], b = route.Points[i]; route.Length += Math.Sqrt(Math.Pow(a[0] - b[0], 2) + Math.Pow(a[1] - b[1], 2) + Math.Pow(a[2] - b[2], 2)); }
-                if (first == 0) Routes.Add(route); int before = -1; foreach (double[] p in route.Points) { int node = Node(p); if (before >= 0 && node != before) { long key = (long)Math.Min(before, node) * 100000 + Math.Max(before, node); if (!edges.Contains(key)) { edges.Add(key); } } before = node; }
+                if (first == 0) Routes.Add(route); int before = -1;
+                for (int i = 0; i < route.Points.Count; i++) { int node = Node(route.Points[i], before, i + 1 < route.Points.Count ? route.Points[i + 1] : null); if (before >= 0 && node != before) { long key = (long)Math.Min(before, node) * 100000 + Math.Max(before, node); if (!edges.Contains(key)) { edges.Add(key); } } before = node; }
             }
         }
     }
 
     // The streets of the ward as a graph, for the guide in the game: the shortest covered ways between all its addresses.
     readonly List<double[]> nodes = new List<double[]>(); readonly List<long> edges = new List<long>();
-    int Node(double[] p) { for (int i = 0; i < nodes.Count; i++) if (Math.Abs(nodes[i][0] - p[0]) + Math.Abs(nodes[i][2] - p[2]) < 2.6 && Math.Abs(nodes[i][1] - p[1]) < 2) return i; nodes.Add(p); return nodes.Count - 1; }
+    // A corner close to one that is known becomes that one, unless the way before or after it would then cut through something.
+    int Node(double[] p, int before, double[] next)
+    {
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            double away = Math.Abs(nodes[i][0] - p[0]) + Math.Abs(nodes[i][2] - p[2]); if (away >= 2.6 || Math.Abs(nodes[i][1] - p[1]) >= 2) continue;
+            if (away < 0.01 || (before < 0 || before == i || Free(nodes[before], nodes[i])) && (next == null || Free(nodes[i], next))) return i;
+        }
+        nodes.Add(p); return nodes.Count - 1;
+    }
+    bool Free(double[] a, double[] b) { return Straight(Foot(a), Foot(b), true) && Passes(a, b) || Math.Abs(a[0] - b[0]) + Math.Abs(a[2] - b[2]) < 0.01; }
+    // The same for the pieces themselves instead of cubes: a body of 1.05 studs to each side along the line.
+    bool Passes(double[] a, double[] b)
+    {
+        double dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2]; int steps = Math.Max(1, (int)(Math.Sqrt(dx * dx + dz * dz) / 0.5));
+        foreach (WardPiece s in bodies)
+        {
+            double[] r = s.Reach(1.1); bool near = true; for (int i = 0; i < 3; i++) near &= s.F.O[i] + r[i] + 5 > Math.Min(a[i], b[i]) && s.F.O[i] - r[i] - 5 < Math.Max(a[i], b[i]); if (!near) continue;
+            for (int t = 0; t <= steps; t++)
+            {
+                double[] q = s.Local(new double[] { a[0] + dx * t / steps, a[1] + dy * t / steps + 3.6, a[2] + dz * t / steps });
+                if (Math.Abs(q[0]) < s.X + 1.05 && Math.Abs(q[1]) < s.Y + 1.2 && Math.Abs(q[2]) < s.Z + 1.05) return false;
+            }
+        }
+        return true;
+    }
+    List<WardPiece> bodies = new List<WardPiece>();
+    bool Squeezed(List<int> cells, int from, int to) { for (int i = from; i <= to; i++) if ((grid[cells[i]] & Tight) != 0) return true; return false; }
     public string GraphLuau()
     {
         StringBuilder s = new StringBuilder("\t\tnodes = { "); foreach (double[] p in nodes) s.Append(string.Format(CultureInfo.InvariantCulture, "Vector3.new({0:0.#}, {1:0.#}, {2:0.#}), ", p[0], p[1], p[2]));
@@ -149,12 +192,20 @@ public class WardCheck
 
     Dictionary<int, int> Spread(int start)
     {
-        Dictionary<int, int> from = new Dictionary<int, int>(); Queue<int> queue = new Queue<int>(); queue.Enqueue(start); from[start] = -1; int layer = nx * nz; int[] sides = { -1, 1, -nx, nx };
-        while (queue.Count > 0)
-        {
-            int c = queue.Dequeue();
-            foreach (int side in sides) for (int up = -1; up <= 1; up++) { int t = c + side + up * layer; if (t < 0 || t >= grid.Length || (grid[t] & Stand) == 0 || from.ContainsKey(t)) continue; from[t] = c; queue.Enqueue(t); }
-        }
+        // the shortest way, where a step beside a wall or a person counts as three: people walk in the middle of the street
+        Dictionary<int, int> from = new Dictionary<int, int>(), far = new Dictionary<int, int>(); Queue<int>[] line = { new Queue<int>(), new Queue<int>(), new Queue<int>(), new Queue<int>() };
+        line[0].Enqueue(start); from[start] = -1; far[start] = 0; int layer = nx * nz, open = 1; int[] sides = { -1, 1, -nx, nx };
+        for (int d = 0; open > 0; d++)
+            while (line[d % 4].Count > 0)
+            {
+                int c = line[d % 4].Dequeue(); open--; if (far[c] != d) continue;
+                foreach (int side in sides) for (int up = -1; up <= 1; up++)
+                    {
+                        int t = c + side + up * layer, known; if (t < 0 || t >= grid.Length || (grid[t] & Stand) == 0) continue;
+                        int then = d + ((grid[t] & Tight) != 0 ? 3 : 1); if (far.TryGetValue(t, out known) && known <= then) continue;
+                        from[t] = c; far[t] = then; line[then % 4].Enqueue(t); open++;
+                    }
+            }
         return from;
     }
 
@@ -177,13 +228,14 @@ public class WardCheck
     }
 
     // Can one walk from a to b in a straight line?
-    bool Straight(int a, int b)
+    bool Straight(int a, int b, bool squeeze)
     {
+        if (a < 0 || b < 0) return false;
         double[] p = Middle(a), q = Middle(b); double dx = q[0] - p[0], dz = q[2] - p[2], flat = Math.Sqrt(dx * dx + dz * dz); int steps = (int)Math.Ceiling(flat / (Step * 0.5)); if (steps == 0) return false; int layer = nx * nz, j = a / layer;
         for (int s = 1; s <= steps; s++)
         {
             int i = (int)((p[0] + dx * s / steps - low[0]) / Step), k = (int)((p[2] + dz * s / steps - low[2]) / Step); bool ok = false;
-            foreach (int up in new int[] { 0, 1, -1 }) if (j + up > 0 && j + up < ny && (grid[At(i, j + up, k)] & Stand) != 0) { j += up; ok = true; break; }
+            foreach (int up in new int[] { 0, 1, -1 }) if (j + up > 0 && j + up < ny && (grid[At(i, j + up, k)] & Stand) != 0 && (squeeze || (grid[At(i, j + up, k)] & Tight) == 0)) { j += up; ok = true; break; }
             if (!ok) return false;
         }
         double slope = (q[1] - p[1]) / flat;
