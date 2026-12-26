@@ -166,9 +166,16 @@ local function run()
 	-- COURIER delivers and is gone the same moment.
 	waitFor("COURIER/route", 60)
 	waitGone("COURIER")
+	-- Two requests were told to fail, so the last save is still being tried again, for up to 3.6 s. Nobody else may read or
+	-- write this profile before it is through: that is what its lock is for.
+	local goneAt = os.clock()
+	while stored("COURIER").session ~= nil and os.clock() - goneAt < 8 do
+		task.wait()
+	end
+	local closedAfter = os.clock() - goneAt
 	local left = stored("COURIER")
 	check("P01", "paid a moment before leaving: the money is stored and the lock is free", left.data.credits == 220 and #left.data.receipts == 2 and left.session == nil,
-		`{left.data.credits} Credits, {#left.data.receipts} receipts, lock {left.session ~= nil}`)
+		`{left.data.credits} Credits, {#left.data.receipts} receipts, lock {left.session ~= nil}, closed {string.format("%.1f", closedAfter)} s after the check began`)
 	check("P01", "neither contract, position, anchor nor clock is stored", left.data.contract == nil and left.data.position == nil and left.data.anchor == nil and left.data.phase == nil, HttpService:JSONEncode(left.data))
 
 	-- The old server "has not closed yet" when COURIER is back. VETERAN joins at the same time.
