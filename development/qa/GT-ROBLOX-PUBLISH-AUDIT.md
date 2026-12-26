@@ -2,6 +2,8 @@
 
 **2026-12-26, 10h BRT · somente leitura.** Nada foi publicado, alterado ou apagado durante a verificação.
 
+> **Atualização, 12h47:** depois desta auditoria, os criadores autorizaram um [place privado de teste](#publicação-privada-autorizada).
+
 ## Conclusão
 **Nenhuma build do GRAVITYTOWN foi publicada a partir deste computador ou da conta conectada ao Studio.** Não há Universe ID, Place ID, versão, visibilidade ou link a informar, porque a experiência não existe nessa conta. É por isso que ela não aparece nas experiências recentes.
 
@@ -23,5 +25,21 @@ Ao fim da sessão noturna, o executor perguntou se podia publicar o GT-U01 em mo
 - **Creator Dashboard:** não consultado. O navegador do executor não está conectado ao Roblox, e ele não digita senhas. A lista acima vem da mesma conta, pelo Studio.
 - **Outras contas ou aparelhos:** UNKNOWN. Se alguém publicou por outra conta, só o dono dela pode confirmar.
 
-## Se os criadores quiserem testar no celular
+## Publicação privada autorizada
+**2026-12-26, 12h47 BRT.** Depois da auditoria, os criadores autorizaram um place **novo e privado** com a build C, na conta conectada ao Studio, só para o teste no celular. O texto acima continua valendo como registro do que havia antes.
+
+| Item | Resultado |
+|---|---|
+| Build enviada | `build/GravityTown-GT004U-preview.rbxlx`, SHA-256 `04995e45…` |
+| Experiência | Nova. As duas que já existiam na conta não foram tocadas |
+| Visibilidade | `PRIVATE`, segundo o Roblox. Para quem está de fora: não jogável, sem nome nem descrição |
+| Conteúdo na nuvem | Baixado de volta e comparado: 1.250 objetos, scripts e dados iguais aos da build |
+| Convites, lançamento público, compra | Nenhum |
+| Desligado na criação | Criação em equipe e uso dos dados do jogo para treinar IA da Roblox |
+| "Enable Mesh / Image APIs" | **Desligada.** Só o dono ativa, porque envolve aceitar termos |
+| Celular físico | NOT RUN |
+
+Os IDs e o link não ficam neste repositório, que é público. Foram entregues aos criadores. Mudar a visibilidade, convidar alguém ou publicar outra build exige autorização nova.
+
+## Condições para publicar
 É preciso uma autorização nova e específica. Antes de executar, o executor apresenta: conta ou grupo dono, place de teste isolado, visibilidade privada e a build exata com o SHA-256.

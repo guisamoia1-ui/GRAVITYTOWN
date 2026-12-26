@@ -10,8 +10,8 @@
 **Checkpoint B:** `build/GravityTown-GTU01-preview.rbxlx` (GT-U01), SHA-256 `621f3602…`. Preservada sem alteração.
 **Checkpoint A:** `build/GravityTown-GT002.rbxlx`, SHA-256 `9cd8954a…`, tag `gt-002b-checkpoint-a`. Preservada sem alteração.
 **Build histórica:** `build/GravityLab.rbxlx` (GT-001), SHA-256 `742e16f2…`, preservada sem alteração.
-**Publicação no Roblox:** nenhuma build foi publicada a partir deste computador ou da conta conectada ao Studio ([auditoria de 26/12](development/qa/GT-ROBLOX-PUBLISH-AUDIT.md)). Outras contas e aparelhos: UNKNOWN.
-**Não testado:** celular físico, gamepad, experiência publicada e jogador novo sem instrução. Nada disso está aprovado.
+**Publicação no Roblox:** a build C está em uma experiência **nova e privada**, só para o teste no celular, com autorização dos criadores em 26/12 ([registro](development/qa/GT-ROBLOX-PUBLISH-AUDIT.md#publicação-privada-autorizada)). Nada é público. Outras contas e aparelhos: UNKNOWN.
+**Não testado:** celular físico, gamepad, a experiência publicada fora do Studio e jogador novo sem instrução. Nada disso está aprovado.
 **Fonte de verdade para execução GT-002:** `feature/gt-002-execution-ready`, consolidada com PRs #2, #3 e #5. Main permanece sem alterações; revisão e integração definitivas exigem autorização.
 
 | Entregável | Estado | Evidência |
@@ -37,9 +37,9 @@ Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e
 **Depois:** [próximo passo recomendado](development/qa/GT-004U-QA.md#9-próximo-passo), ainda não iniciado.
 
 ## Bloqueios e questões abertas
-- **Decisões para a revisão:** autorizar um place privado de teste e, nele, a opção "Enable Mesh / Image APIs"? Sem ela, a cidade publicada aparece na versão simples (GT-004U-P1).
+- **Decisões para a revisão:** ativar "Enable Mesh / Image APIs" no place privado, que já existe? Só o dono pode, e sem isso a cidade publicada aparece na versão simples (GT-004U-P1).
 - P1 GT-001-T1: celular físico **NOT RUN**, adiado para o primeiro playtest privado completo (D-035). O GT-004-U cortou de 36% a 41% dos desenhos nas vistas mais pesadas, mas só um aparelho real confirma os 30 FPS.
-- P1 GT-002-T1: experiência publicada e internet real NOT RUN. Exige autorização para publicar em modo privado.
+- P1 GT-002-T1: experiência publicada e internet real NOT RUN. O place privado está no ar desde 26/12; falta alguém entrar por ele.
 - P2 GT-001-T2: gamepad físico NOT RUN. P2 GT-001-B1: toque curto pode se perder em travamentos.
 - P2 GT-002-UX1: espera de até 45 s em Roof 7 para quem sobe logo na virada.
 - Credits, Reputação e Mk II acabam quando o jogador sai: salvar é do GT-005.

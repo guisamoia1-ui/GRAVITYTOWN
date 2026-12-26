@@ -108,3 +108,6 @@ A interpretação da D-037 e o ritmo de ganho (Mk II em cerca de 2 min no melhor
 | D-053 | EXPERIMENTO | Sem permissão para malhas geradas, o jogo mostra os colisores com cores lisas. | O Roblox bloqueia `EditableMesh` em experiências publicadas até o dono permitir. Sem isso, a cidade publicada ficaria invisível. | Todo contrato continua jogável. A cidade completa publicada depende da permissão ou de assets enviados. |
 | D-054 | EXPERIMENTO | O balcão da torre ganhou uma passagem e um checkpoint. | Quem voltava à praça durante UP ficava ilhado sob o toldo, sem caminho coberto. | "Coberto é seguro" vale também ali: a torre liga o balcão ao jardim e ao mercado. |
 | D-055 | EXPERIMENTO | O horizonte são bairros em alturas diferentes, com neblina embaixo, e não anéis de casas. | Os anéis pareciam muralha e eram repetidos. | Silhueta mais forte com menos geometria. É cenário: nada ali é acessível ou prometido. |
+
+## D-056 — BASELINE: place privado para o teste no celular (2026-12-26, decisão dos criadores)
+Os criadores autorizaram um place **novo e privado** com a build C, só para o teste no celular. Usar um place existente poria outro projeto em risco. Não vale para outra build, convites, lançamento público nem mudança de permissões. [Registro](development/qa/GT-ROBLOX-PUBLISH-AUDIT.md#publicação-privada-autorizada).

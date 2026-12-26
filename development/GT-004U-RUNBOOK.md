@@ -49,10 +49,26 @@ Jogue sem ler a tabela acima, e só depois confira.
 **Queremos ouvir de vocês:** em que momento ficaram perdidos? Alguma fala atrapalhou? A espera antes da subida cansou? Dá vontade de fazer um segundo turno?
 
 ## Teste no celular
-**Ainda não foi feito.** A janela de emulação do Studio não substitui um aparelho. Para testar é preciso, nesta ordem:
-1. Uma autorização nova dos criadores para publicar em um place privado.
-2. O dono da experiência ativar **Creator Dashboard → Configure → Settings → Enable Mesh / Image APIs**. Sem isso, o Roblox bloqueia as malhas geradas no jogo publicado e a cidade aparece na versão simples (abaixo).
-3. O [roteiro de celular](qa/GT-002-PREFLIGHT-QA.md).
+**Ainda não foi feito.** A janela de emulação do Studio não substitui um aparelho. A build C já está em um place privado, e o link fica com os criadores.
+
+**Preparar**
+1. O dono ativa **Creator Dashboard → Configure → Settings → Enable Mesh / Image APIs**. No Studio, a mesma opção é **Experience Settings → Security → Allow Mesh / Image APIs**. Leia os termos que o Roblox mostra. Sem isso, a cidade aparece na versão simples (abaixo).
+2. No celular, entre no Roblox com a conta dona do place. Outra conta só entra se for convidada.
+3. Ligue **Settings → Performance Stats** no menu do Roblox para ver o FPS.
+
+**Executar, cerca de 8 minutos**
+
+| # | Faça | Certo se |
+|---|---|---|
+| 1 | Entre com o celular deitado e conte o tempo | A cidade completa aparece e você já consegue andar |
+| 2 | Faça a primeira entrega | Joystick, pulo e balcão respondem sem um cobrir o outro |
+| 3 | Leia o relógio e toque em `HOLD ON` em um anel | O polegar alcança e prende na primeira tentativa |
+| 4 | Espere a virada e toque em `LET GO` | A rede segura e a câmera não gira sozinha |
+| 5 | Leve a fruta e suba a Roof 7 | O FPS fica perto de 30 ou mais na praça e lá em cima |
+| 6 | Gire o celular no meio do caminho | O relógio e o cartão continuam inteiros |
+| 7 | Volte e termine o turno | Aparece `First shift complete`, sem travar nem esquentar demais |
+
+**Anotar:** modelo, sistema, Wi-Fi ou 4G, menor FPS visto e onde. Uma gravação da tela ajuda muito.
 
 ## Qualidade gráfica e versão simples
 | Nível | Mercadorias e miudezas | Sombras dos prédios | Lampiões que iluminam | Vapor |

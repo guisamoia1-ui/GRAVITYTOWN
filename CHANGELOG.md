@@ -26,7 +26,8 @@
 - Quem entra em um servidor em andamento via uma contagem errada por até 1,6 s. Agora vê a hora do servidor desde o início.
 
 **Known issues**
-- Celular físico, controle físico, experiência publicada e jogador novo de verdade: não testados.
+- Celular físico, controle físico, a experiência publicada fora do Studio e jogador novo de verdade: não testados.
+- A build C está em um place privado, só para o teste no celular ([registro](development/qa/GT-ROBLOX-PUBLISH-AUDIT.md#publicação-privada-autorizada)).
 - A cidade completa em uma experiência publicada depende de uma permissão que só o dono pode ativar ([detalhe](development/GT-004U-RUNBOOK.md#teste-no-celular)).
 - O jogo não tem som.
 

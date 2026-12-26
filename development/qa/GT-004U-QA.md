@@ -11,7 +11,7 @@
 | `build/GravityLab.rbxlx` (GT-001, intocada) | `742e16f21eda6091bf090949b2e67fc8693d95693d1ce338aa07de79ebf29054` |
 
 **Resumo:** o primeiro turno funciona do começo ao fim no Studio, com o ciclo real de 60 s + 60 s, e as suítes anteriores passam; duas verificações da GT-001 oscilam entre rodadas (seção 1). As vistas mais pesadas usam de 36% a 41% menos draw calls que a build B. Nenhum P0 novo.
-**Não foi testado:** celular físico, gamepad, experiência publicada e jogador novo sem instrução.
+**Não foi testado:** celular físico, gamepad, a experiência publicada fora do Studio e jogador novo sem instrução.
 
 ## 1. Testes automáticos na build entregue
 | Verificação | Resultado |
@@ -112,6 +112,8 @@ Galaxy A06 simulado, 640×360 e 360×640, nível gráfico 4 do motor, onde o Rob
 ## 5. Sem permissão para malhas geradas
 No jogo publicado, o Roblox bloqueia `EditableMesh` até o dono da experiência ativar "Enable Mesh / Image APIs". Preparei a **versão simples** da cidade para esse caso: os colisores aparecem com cores lisas, junto com placas, anéis e caixas. A suíte põe um cliente nesse modo e ele entrega e recebe normalmente. [Como fica](gt004u/plain-town.jpg).
 
+**Confirmado na experiência privada (26/12).** Abri no Studio a versão publicada da build C, com a permissão desligada. O Roblox recusou as malhas (`EditableMesh is not accessible`), a versão simples apareceu em 2,3 s, e o relógio, o HUD e o primeiro passo do turno apareceram. Não percorri o turno inteiro ali, e ainda não é um teste em servidor real.
+
 ## 6. Defeitos encontrados e corrigidos
 | Defeito | Correção |
 |---|---|
@@ -132,7 +134,7 @@ No jogo publicado, o Roblox bloqueia `EditableMesh` até o dono da experiência 
 | GT-U01-T1 | P1 | Celular físico: NOT RUN |
 | GT-004U-P1 | P1 | A cidade completa publicada depende da permissão do dono |
 | GT-004U-T1 | P1 | Jogador novo de verdade: NOT RUN |
-| GT-U01-T2 | P1 | Experiência publicada e internet real: NOT RUN |
+| GT-U01-T2 | P1 | Experiência publicada e internet real: NOT RUN. O place privado já existe |
 | GT-U01-B1 | P2 | O Mk II sai cedo no melhor caso. Preço mantido em 300 |
 | GT-001-Q1 | P3 | Duas verificações da suíte `GT001` oscilam entre rodadas (seção 1) |
 | GT-004U-V1 | P3 | No celular deitado, o quadro aberto cobre metade do `HOLD ON`. Todo balcão é zona segura |
@@ -155,7 +157,7 @@ No jogo publicado, o Roblox bloqueia `EditableMesh` até o dono da experiência 
 As pranchas são conceitos, não prova de jogo. Da biblioteca UPtown entraram VisitorsRack, DeliverySchedulePost, RailSignaler, VisitorAnchorStation, ClipInRailSign, MarketBasket, Newspaper e StationSignsA. Textos falsos, como `BEFORE SIX` e os horários, foram trocados por informação verdadeira. Nenhum upload.
 
 ## 9. Próximo passo
-1. **Testar no celular antes de construir mais.** Precisa de um place privado novo e da permissão de GT-004U-P1, ambos com autorização dos criadores.
+1. **Testar no celular antes de construir mais.** O place privado já existe; faltam a permissão de GT-004U-P1, que só o dono ativa, e o [roteiro no aparelho](../GT-004U-RUNBOOK.md#teste-no-celular).
 2. **Um jogador que nunca viu o jogo**, em silêncio, pelo [playtest de 8 minutos](../GT-004U-RUNBOOK.md#playtest-de-8-minutos).
 3. **Som próprio** e salvar o progresso (GT-005). O Upper District só depois disso.
 
