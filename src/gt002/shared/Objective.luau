@@ -16,7 +16,7 @@ export type Snapshot = {
 
 export type Situation = {
 	terminalId: string?, -- the terminal in reach
-	nearestBoard: string, -- the closest terminal with contracts, wherever it is
+	nearestBoard: string, -- the closest terminal with a contract to take now, wherever it is
 	height: number, -- of the avatar
 	heights: { [string]: number }, -- of each terminal
 	phase: "DOWN" | "UP",
@@ -43,6 +43,17 @@ function Objective.offerState(snapshot: Snapshot, templateId: string, phaseId: n
 	return "OPEN"
 end
 
+-- Does this terminal have a contract that can be taken in this phase?
+function Objective.hasOpenOffer(snapshot: Snapshot, terminalId: string, phaseId: number): boolean
+	for _, templateId in DeliveryConfig.Terminals[terminalId].offers do
+		local template = DeliveryConfig.Templates[templateId]
+		if not (template.oncePerPhase and snapshot.deliveredInPhase[templateId] == phaseId) then
+			return true
+		end
+	end
+	return false
+end
+
 -- The one thing the action button does here, or nil. Delivering comes before everything else.
 function Objective.action(snapshot: Snapshot, terminalId: string?): Action?
 	if terminalId == nil then
@@ -65,10 +76,12 @@ end
 function Objective.current(snapshot: Snapshot, situation: Situation): { target: string, titleKey: string, hintKey: string }
 	local contract = snapshot.contract
 	if contract == nil then
-		local target = situation.nearestBoard
 		if snapshot.deliveries == 0 then
-			return { target = target, titleKey = "objective.first", hintKey = "hint.first" }
+			local first = DeliveryConfig.FirstTerminal
+			local near = situation.nearestBoard == first
+			return { target = first, titleKey = "objective.first", hintKey = if near then "hint.first" else "hint.first.far" }
 		end
+		local target = situation.nearestBoard
 		return { target = target, titleKey = `objective.next.{target}`, hintKey = "hint.next" }
 	end
 	local template = DeliveryConfig.Templates[contract.templateId]
@@ -76,7 +89,7 @@ function Objective.current(snapshot: Snapshot, situation: Situation): { target: 
 		return { target = template.origin, titleKey = `objective.pickup.{template.origin}`, hintKey = "hint.pickup" }
 	end
 	local above = situation.height - (situation.heights[template.destination] or 0) -- over the destination's floor
-	local hint = "hint.level"
+	local hint = if template.levelHints then template.levelHints[situation.phase] else "hint.level"
 	if template.route == "UP" then
 		if above > -LANDING_MARGIN then
 			hint = "hint.up.land"

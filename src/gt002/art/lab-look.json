@@ -8,7 +8,7 @@
     "ShelterPostNW|ShelterPostNE|ShelterPostSW|ShelterPostSE": { "Color": "#1f5f63", "Material": "Metal" },
     "LaunchPad": { "Color": "#1f5f63", "Material": "Metal" },
     "UpperEast|UpperWest|UpperNorth|UpperSouth": { "Color": "#6f5338", "Material": "WoodPlanks" },
-    "UpperColumnNW|UpperColumnSW|UpperColumnNE|UpperColumnSE": { "Color": "#8c4a34", "Material": "Brick" },
+    "UpperColumnNW|UpperColumnSW|UpperColumnNE|UpperColumnSE": { "Color": "#1f5f63", "Material": "Metal" },
     "UpperDockPad": { "Color": "#cbb795", "Material": "Limestone" },
     "SafetyNet": { "Color": "#c79a4b", "Material": "SmoothPlastic", "Transparency": 0.9, "CastShadow": false },
     "StableGround|StableUpper|StableLower": { "Transparency": 1 },

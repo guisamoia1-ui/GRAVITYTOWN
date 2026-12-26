@@ -8,8 +8,9 @@
     writes to build/art, which is generated and not versioned:
       data/*.txt        meshes and colour textures, Base64, in pieces below Roblox's 200,000-character limit
       world.model.json  origins, simple collision boxes, blocks, sign and display parts
+      play.model.json   what the districts add to the rules' world: stable zones, checkpoints and anchors
     The sources in assets/uptown are only read. Nothing is uploaded and no asset id is used or invented.
-    The same sources always give the same output. Run tools/build-gt002.ps1 for the whole place.
+    The same sources always give the same output. Run tools/build-town.ps1 for the whole place.
 #>
 [CmdletBinding()]
 param([string]$OutputDirectory = 'build/art')
@@ -20,7 +21,7 @@ Set-StrictMode -Version 2
 $root = Split-Path -Parent $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $pieceLength = 180000
-Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions
 
 $catalog = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/catalog.json'), $utf8) | ConvertFrom-Json
 $districtFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/districts') -Filter '*.json' | Sort-Object Name)
@@ -163,6 +164,9 @@ function New-Part([string]$name, $cframe, $size, [string]$color, [string]$materi
     if ($null -ne $attributes) { $part.attributes = $attributes }
     return $part
 }
+# the look of an invisible part that gameplay finds by its tag; same properties as in the lab
+$zoneLook = @{ CanCollide = $false; CanQuery = $false; CanTouch = $false; CastShadow = $false; Transparency = 1; Tags = @('StableZone') }
+$play = New-Object System.Collections.ArrayList
 $ghost = @{ CanCollide = $false; CanQuery = $false; CanTouch = $false; CastShadow = $false }
 $hidden = $ghost + @{ Transparency = 1 }
 
@@ -177,8 +181,11 @@ foreach ($place in $layout.placements) {
         foreach ($name in $only) { if (-not $assets[$place.asset].groups.Contains($name)) { throw "$($districtFile.Name): '$($place.name)' uses unknown group '$name'" } }
         $attributes.Groups = $only -join ','
     }
+    $scale = Get-Field $place 'scale'
+    if ($null -ne $scale) { $attributes.Scale = $scale }
+    $tags = @('UptownArtOrigin') + @(Get-Field $place 'tag' @())
     $parts = New-Object System.Collections.ArrayList
-    [void]$parts.Add((New-Part 'Origin' (Get-CFrame $place.position $place.yaw) @(0.2, 0.2, 0.2) '#ffffff' 'SmoothPlastic' ($hidden + @{ Tags = @('UptownArtOrigin') }) $attributes))
+    [void]$parts.Add((New-Part 'Origin' (Get-CFrame $place.position $place.yaw) @(0.2, 0.2, 0.2) '#ffffff' 'SmoothPlastic' ($hidden + @{ Tags = $tags }) $attributes))
     foreach ($box in $place.colliders) {
         $solid = @{ Transparency = 1; CastShadow = $false }
         # a volume as big as a house also stops the camera (CameraWalls); rails, lamps and planters do not
@@ -214,10 +221,18 @@ $lights = foreach ($light in $layout.lights) {
 [void]$children.Add([ordered]@{ name = 'Lights'; className = 'Folder'; children = @($lights) })
 $steam = foreach ($vent in $layout.steam) { New-Part 'Vent' (Get-CFrame $vent.position 0) @(0.2, 0.2, 0.2) '#ffffff' 'SmoothPlastic' ($hidden + @{ Tags = @('UptownVent') }) ([ordered]@{ Scale = $vent.size }) }
 [void]$children.Add([ordered]@{ name = 'Vents'; className = 'Folder'; children = @($steam) })
+$clocks = foreach ($clock in (Get-Field $layout 'clocks' @())) { New-Part 'Dial' (Get-CFrame $clock.position $clock.yaw) @(($clock.radius * 2), ($clock.radius * 2), 0.1) '#ffffff' 'SmoothPlastic' ($hidden + @{ Tags = @('UptownClock') }) }
+if ($null -ne $clocks) { [void]$children.Add([ordered]@{ name = 'Clocks'; className = 'Folder'; children = @($clocks) }) }
+foreach ($zone in (Get-Field $layout 'stableZones' @())) { [void]$play.Add((New-Part $zone.id (Get-CFrame $zone.position 0) $zone.size '#6fc3a2' 'SmoothPlastic' $zoneLook ([ordered]@{ Id = $zone.id }))) }
+foreach ($pad in (Get-Field $layout 'checkpoints' @())) { [void]$play.Add((New-Part $pad.id (Get-CFrame $pad.position 0) $pad.size '#cbb795' 'Limestone' @{ Transparency = 1; CastShadow = $false; Tags = @('GravityCheckpoint') } ([ordered]@{ Id = $pad.id }))) }
+foreach ($anchor in (Get-Field $layout 'anchors' @())) { [void]$play.Add((New-Part $anchor.id (Get-CFrame $anchor.position 0) @(2, 2, 2) '#d08a45' 'Metal' @{ Shape = 'Ball'; Transparency = 1; CastShadow = $false; Tags = @('GravityAnchor') } ([ordered]@{ Id = $anchor.id }))) }
 [ordered]@{ name = $layout.name; className = 'Folder'; children = $children.ToArray() }
 }
 $world = [ordered]@{ className = 'Model'; properties = [ordered]@{ ModelStreamingMode = 'Persistent' }; children = @($districts) }
 [IO.File]::WriteAllText((Join-Path $target 'world.model.json'), ($world | ConvertTo-Json -Depth 10), $utf8)
+
+$rules = [ordered]@{ className = 'Model'; properties = [ordered]@{ ModelStreamingMode = 'Persistent' }; children = $play.ToArray() }
+[IO.File]::WriteAllText((Join-Path $target 'play.model.json'), ($rules | ConvertTo-Json -Depth 10), $utf8)
 
 # --- the lab with its GT-002 look. Position and size are copied as they are.
 $labSource = [IO.File]::ReadAllText((Join-Path $root 'src/world/GravityLab.model.json'), $utf8) | ConvertFrom-Json
