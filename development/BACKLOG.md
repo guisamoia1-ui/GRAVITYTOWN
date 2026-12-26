@@ -88,3 +88,7 @@ Não iniciar Downtown antes da validação da cidade superior conforme [masterpl
 | GT-U06 | Gate UPtown: 5 distritos, loop, save, mobile, rede e aprovação MISTERS | GT-U05 + QA dos sistemas usados |
 
 GT012 narrativa local superior pode ser faseada sem produzir Downtown; restante futuro. Arte, design e performance avaliados por distrito, não só no fim. A visão final de duas facções permanece. O próximo prompt é [GT-002.B UPtown First](../prompts/GT-002B-UPTOWN-FIRST.md).
+
+
+## Revisão de produção — 26/12/2026
+GT-004-U permanece PROPOSED até o criador encaminhar [o novo prompt](../prompts/GT-004U-FIRST-SHIFT-MOBILE.md), com desenvolvimento isolado do candidato e revisão manual pendente. Prioridade: auditoria Roblox somente leitura (possível publicação após handoff: UNKNOWN), risco mobile, primeiro turno, vida e direção visual. Ver [revisão matinal](GT-U01-MORNING-REVIEW.md). Nenhuma aprovação de gates/publicação/merge inferida. Mk II a 300 temporariamente; medir sessão real antes de tuning. Não antecipar GT-U02 ou Downtown.

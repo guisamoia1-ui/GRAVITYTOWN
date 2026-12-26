@@ -58,3 +58,7 @@ Registrar commit/PR, build, método, resultados, evidências autorizadas, erros,
 
 ## Handoff GT-002
 A entrega agora usa 12 assets-alvo obrigatórios, lote opcional condicionado e 3 terminais na topologia existente; rota local, subida e retorno, 1 upgrade. Leia [Execution Handoff](development/GT-002-EXECUTION_HANDOFF.md) e [Asset Integration](development/GT-002-ASSET-INTEGRATION.md). Situação em 2026-12-26: G, D e A executados na build integrada, com PASS no desktop e NOT RUN no celular físico ([QA](development/qa/GT-002B-QA.md)). Nada foi publicado. Não mesclar PRs #2/#3/#5 em duplicidade após integrar baseline consolidada.
+
+
+## Revisão matinal — 26/12/2026
+Consultar [revisão](development/GT-U01-MORNING-REVIEW.md) e [prompt GT-004-U First Shift + Mobile Readiness](prompts/GT-004U-FIRST-SHIFT-MOBILE.md). O criador relatou possível autorização de publicação por terceiro após a sessão noturna: **estado Roblox atual UNKNOWN**; “não publicada” acima refere-se ao último relatório do executor, não à confirmação ao vivo. Auditar em modo somente leitura, sem republicação ou troca de permissões/visibilidade. Gate anterior continua IN_REVIEW. Ao enviar o prompt, desenvolver candidato isolado, sem aprovação implícita/publicação; mobile físico/rede real continuam NOT RUN até prova.
