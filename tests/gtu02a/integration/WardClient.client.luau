@@ -22,6 +22,7 @@ local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local Atlas = require(GravityTown:WaitForChild("Atlas"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local GravityState = require(GravityLab:WaitForChild("GravityState")) :: any
+local Quests = require(GravityTown:WaitForChild("Quests"))
 local Terminals = require(GravityTown:WaitForChild("Terminals"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
 local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
@@ -230,6 +231,97 @@ end
 
 -- Roles ----------------------------------------------------------------------------------------------------
 
+-- The quests a ward's people give. The ways between their steps are walked by the contracts above, so the courier is put
+-- beside whoever comes next; what counts here is that only the right step, at the right place, moves a quest.
+local function quests()
+	local function stepOf(id: string): number
+		request:FireServer("SYNC")
+		task.wait(0.15)
+		local _, index = Quests.step(Courier.getSnapshot(), id)
+		return index
+	end
+	local function beside(person: string)
+		for id, terminal in DeliveryConfig.Terminals do
+			if terminal.host == person then
+				place((Terminals.getPart(id) :: BasePart).Position + HIP)
+				return
+			end
+		end
+		for _, origin in CollectionService:GetTagged("UptownFolk") do
+			if origin:IsA("BasePart") and origin.Parent and origin.Parent.Name == person then
+				place((origin.CFrame * CFrame.new(0, 0, -4)).Position + HIP) -- face to face
+				return
+			end
+		end
+	end
+	for _, id in Quests.Order do
+		local quest = Quests.List[id]
+		if quest.ward ~= wardId then
+			continue
+		end
+		ask:InvokeServer("quest", id)
+		request:FireServer("SYNC")
+		place(Vector3.new(0.5, 3.2, -5))
+		check("W09", `{id} cannot be taken from far away`, send("TALK", quest.giver) == "WRONG_PLACE" and stepOf(id) == 0, refusals[#refusals])
+		local before = Courier.getSnapshot().credits
+		beside(quest.giver)
+		check("W09", `{id}: {quest.giver} offers to talk`, waitUntil(2, function()
+			local view = Courier.view()
+			return view and view.action == "TALK"
+		end), "")
+		press(interactBinding)
+		check("W09", `{id} begins by talking to {quest.giver}`, waitUntil(2, function()
+			return stepOf(id) == 1
+		end), "")
+		for index, step in quest.steps do
+			if step.talk then
+				local person = step.talk :: string
+				if index == 1 then
+					check("W09", `{id}: {person} has to be visited`, send("TALK", person) == "WRONG_PLACE" and stepOf(id) == 1, refusals[#refusals])
+				end
+				beside(person)
+				for _ = 1, 4 do
+					request:FireServer("TALK", person)
+				end
+				task.wait(0.4)
+			else
+				local contractId = step.deliver :: string
+				local template = DeliveryConfig.Templates[contractId]
+				local from, to = (Terminals.getPart(template.origin) :: BasePart).Position, (Terminals.getPart(template.destination) :: BasePart).Position
+				place(from + HIP)
+				waitUntil(45, function() -- the next order may have to wait for the turn
+					request:FireServer("ACCEPT", contractId)
+					task.wait(0.5)
+					return contractOf() ~= nil
+				end)
+				request:FireServer("CANCEL", contractOf() and contractOf().id or "")
+				waitStatus(nil)
+				check("W09", `{id}: a cancelled contract moves nothing`, stepOf(id) == index, "")
+				request:FireServer("ACCEPT", contractId)
+				waitStatus("ACCEPTED")
+				local held = contractOf()
+				if held then
+					request:FireServer("PICK_UP", held.id)
+					waitStatus("IN_TRANSIT")
+					task.wait(0.7)
+					place(to + HIP)
+					for _ = 1, 3 do
+						request:FireServer("DELIVER", held.id)
+					end
+					waitStatus(nil)
+					before += template.credits
+					report:FireServer("delivered", contractId)
+				end
+			end
+			check("W09", `{id}: step {index} counts once`, stepOf(id) == index + 1, tostring(stepOf(id)))
+		end
+		task.wait(0.3)
+		check("W09", `{id} pays once, at its end`, Courier.getSnapshot().credits == before + quest.credits and Quests.isDone(Courier.getSnapshot(), id), `{before} -> {Courier.getSnapshot().credits}`)
+		report:FireServer("delivered", id)
+		check("W09", `{id} is over`, send("TALK", quest.giver) ~= "" and Courier.getSnapshot().credits == before + quest.credits, refusals[#refusals])
+	end
+end
+
 local function courier()
 	local ids = {}
 	for id in ward.contracts do
@@ -295,6 +387,7 @@ local function courier()
 			end
 		end
 	end
+	quests()
 	report:FireServer("done", "route")
 end
 
@@ -303,6 +396,8 @@ local function wanderer()
 	check("W01", "a contract that does not exist is refused", send("ACCEPT", "FREE_MONEY") == "UNKNOWN", refusals[#refusals])
 	send("DELIVER", { 1, 2 })
 	send(12, nil)
+	check("W09", "nobody has an errand for a courier without a licence", send("TALK", if ward.quests then (select(2, next(ward.quests)) :: any).giver else "Nobody") == "UNKNOWN", refusals[#refusals])
+	send("TALK", { "Ada" })
 	local nodes = chart.nodes
 	local middle = Vector3.zero
 	for _, node in nodes do

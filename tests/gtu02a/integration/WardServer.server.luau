@@ -30,6 +30,7 @@ local Server = ServerScriptService:WaitForChild("GravityTownServer")
 local CourierService = require(Server:WaitForChild("CourierService"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local ProfileService = require(Server:WaitForChild("Profile"):WaitForChild("ProfileService"))
+local Quests = require(GravityTown:WaitForChild("Quests"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
 local dev = ServerStorage:WaitForChild("GravityLabDev")
 
@@ -92,6 +93,18 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 			recoverCount = root:GetAttribute("GT_RecoverCount"),
 			courier = CourierService.getSnapshot(player),
 		}
+	elseif request == "quest" then -- what this quest asks for before it opens
+		local account, quest = ProfileService.getAccount(player), Quests.List[value]
+		if account and quest then
+			if quest.needs.delivered then
+				account.delivered[quest.needs.delivered] = math.max(1, account.delivered[quest.needs.delivered] or 0)
+			end
+			if quest.needs.quest then
+				local before = Quests.List[quest.needs.quest]
+				account.flags[before.key] = #before.steps + 1
+			end
+		end
+		return true
 	elseif request == "license" then
 		local account = ProfileService.getAccount(player)
 		if account then
@@ -159,6 +172,9 @@ local function run()
 		local template = DeliveryConfig.Templates[id]
 		if template then
 			sum += template.credits
+			table.insert(expected, tostring(sum))
+		elseif Quests.List[id] then
+			sum += Quests.List[id].credits
 			table.insert(expected, tostring(sum))
 		end
 	end
