@@ -19,6 +19,7 @@ local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
 local SyncGate = require(lab:WaitForChild("SyncGate"))
+local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
 local Dialogue = require(script.Parent.Dialogue)
 local Townsfolk = require(script.Parent.Townsfolk)
@@ -57,6 +58,7 @@ local STAGE_LINES: { [string]: { speaker: string, key: string } } = {
 local STAGE_SETTLE_SECONDS = 0.25 -- a stage must last this long before anybody talks about it
 local ARRIVAL_PATIENCE_SECONDS = 25 -- later than this after joining nobody is "arriving" any more
 local ARRIVAL_STUDS = 4
+local ARRIVAL_STILL_SECONDS = 1 -- whoever walked a moment ago knows where to go: leave the camera alone
 
 local ShiftGuide = {}
 
@@ -183,16 +185,24 @@ local function meet(snapshot: Objective.Snapshot)
 	finished = FirstShift.countDone(snapshot, memory) == #FirstShift.Steps
 end
 
+local function isWalking(): boolean
+	local character = Players.LocalPlayer.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	return humanoid == nil or humanoid.MoveDirection.Magnitude >= 0.1
+end
+
 local function arrive()
 	local startedAt = os.clock()
+	local walkedAt = -math.huge
 	while not (UptownArt.isReady() and SyncGate.isOpen() and Courier.view()) do
 		if os.clock() - startedAt > ARRIVAL_PATIENCE_SECONDS then
 			return
 		end
-		task.wait(0.1)
+		if SyncGate.isOpen() and isWalking() then
+			walkedAt = os.clock()
+		end
+		task.wait()
 	end
-	local character = Players.LocalPlayer.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = LocalAvatar.getRoot()
 	local start = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
 	local snapshot = Courier.getSnapshot()
@@ -203,8 +213,9 @@ local function arrive()
 		and start ~= nil
 		and ((root.Position - start.Position) * Vector3.new(1, 0, 1)).Magnitude < ARRIVAL_STUDS
 		and root:GetAttribute("GT_State") == "GROUNDED"
-		and humanoid ~= nil
-		and humanoid.MoveDirection.Magnitude < 0.1 -- whoever already walks knows where to go
+		and not isWalking()
+		and os.clock() - walkedAt >= ARRIVAL_STILL_SECONDS
+		and not ContractBoard.isOpen()
 		and snapshot ~= nil
 		and snapshot.contract == nil
 		and snapshot.deliveries == 0
