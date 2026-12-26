@@ -103,17 +103,21 @@ local function steer(target: Vector3, near: number): boolean
 	return false
 end
 
+-- Real seconds: the time() of a client that has just joined jumps to the server's when it synchronizes, and a deadline on it
+-- would pass at once. `lastDrive` keeps both clocks for the report.
+local lastDrive = ""
 local function drive(seconds: number, step: () -> boolean?): boolean
-	local deadline = time() + seconds
-	while time() < deadline do
-		if step() then
-			stop()
-			return true
+	local from, gameFrom = os.clock(), time()
+	local done = false
+	while not done and os.clock() - from < seconds do
+		done = step() == true
+		if not done then
+			task.wait()
 		end
-		task.wait()
 	end
 	stop()
-	return false
+	lastDrive = string.format("%.1f s, %.1f s on the game's clock", os.clock() - from, time() - gameFrom)
+	return done
 end
 
 local function goTo(x: number, z: number, seconds: number?): boolean
@@ -233,9 +237,11 @@ function roles.RETURNED()
 		return Courier.getSave().status == "WAITING" and SyncGate.isOpen()
 	end)
 	check("P01", "while the last server holds the profile this one says so and shows no money", Courier.getSave().status == "WAITING" and Courier.getSnapshot() == nil, `{Courier.getSave().status}`)
-	check("P01", "on the screen too", drive(3, function()
+	local waitedFor = lastDrive
+	local shown = drive(3, function()
 		return hud("Objective") == UptownStrings.get("save.WAITING")
-	end), hud("Objective"))
+	end)
+	check("P01", "on the screen too", shown, `{hud("Objective")}; state after {waitedFor}, screen after {lastDrive}`)
 	goTo(0.5, -5)
 	check("P01", "one can walk, but contracts wait for the profile", send("ACCEPT", "LOCAL") == "LOADING", `{refusals[#refusals]} at {root().Position}`)
 	report:FireServer("done", "waiting")
