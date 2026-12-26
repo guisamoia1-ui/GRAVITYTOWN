@@ -3,7 +3,7 @@
 | ID | Prioridade | Estado inicial | Tarefa | Depende |
 |---|---|---|---|---|
 | GT-001 | P0 | IN_PROGRESS | Gravity Lab: clock, selective forces, anchor, recovery, HUD/actions, 2 clients | Fundação |
-| GT-002 | P0 | IN_PROGRESS (preflight e arte isolada; entregas condicionadas ao gate) | Delivery Loop: local + UP + retorno DOWN, carga/tether, payout idempotente, primeiro upgrade | GT-001 gate |
+| GT-002 | P0 | IN_REVIEW (GT-002.B entregue em 2026-12-26; falta a revisão dos criadores) | Delivery Loop: local + UP + retorno DOWN, carga/tether, payout idempotente, primeiro upgrade | GT-001 gate |
 | GT-003 | P0 | PROPOSED (adiado) | Dual Factions: seleção e Downtown, cidade inferior com identidade própria | GT-U06 (U-GATE) |
 | GT-004 | P0 | PROPOSED | GT-004-U: vertical slice UPtown: onboarding, multiplayer, sistemas integrados, mobile/perf, QA | GT-002 gate + GT-U01 |
 | GT-005 | P0 | PROPOSED | Persistência versionada/segura, migrações e transações de progressão | Loop validado |
@@ -25,6 +25,7 @@
 - [x] 001.D Controlador de gravidade por avatar/dummy, limites, controles, ancoragem e cleanup.
 - [x] 001.E Testes G01–G15 e dois clientes, observações e correções P0.
 - [ ] 001.F Documentar execução, tuning, evidências, status e PR. Gate aprovado para GT-002.
+  - 2026-12-26: os criadores liberaram o GT-002.B e adiaram o celular físico (D-035). O item segue aberto até esse teste.
 
 ## Gestão
 Issue e PR referenciam GT-ID. Detalhar critérios a cada fase, não começar item PROPOSED antes da dependência. Bug fix pode ser aberto separadamente com severidade e ligação. Não mover checkboxes sem teste; não criar dezenas de tickets sem contexto. Reavaliar prioridades com feedback do usuário e build real.
@@ -35,20 +36,24 @@ Pendências abertas pelo GT-001:
 | ID | Severidade | Pendência |
 |---|---|---|
 | GT-001-B1 | P2 | Um toque curto pode se perder quando o servidor ou o cliente trava naquele instante (repro no relatório de QA). |
-| GT-001-B2 | P2 | Ao entrar, os controles podem demorar até 8 s: um engasgo do servidor deixa o relógio publicado até 0,1 s velho. Causa e correção proposta no [relatório](qa/GT-002-PREFLIGHT-QA.md). |
-| GT-001-T1 | P1 | Playtest em celular físico: conforto, alcance do polegar e FPS. [Roteiro](qa/GT-002-PREFLIGHT-QA.md) pronto. |
+| GT-001-B2 | P2 | **Corrigido** no commit `7168662`. Regressão 46/46 em cinco rodadas; entrada tardia em 3,3 s. |
+| GT-001-T1 | P1 | Celular físico: conforto, alcance do polegar e FPS. **NOT RUN**, adiado pelos criadores para o primeiro playtest privado completo (D-035). [Roteiro](qa/GT-002-PREFLIGHT-QA.md) pronto. |
 | GT-001-T2 | P2 | Teste com gamepad físico. |
 | GT-001-V1 | P2 | Verificar legibilidade da câmera perto da rede/tela no topo (00:57–01:19); hipótese, não clipping confirmado. |
-| GT-002-UX1 | P2 | Validar ritmo de entrega em ambas as fases para evitar espera passiva, sem alterar o 60/60 antes de medir. |
+| GT-002-UX1 | P2 | Espera de até 45 s em Roof 7 para quem sobe logo na virada. Validar com jogadores antes de mudar o 60/60. |
+| GT-002-T1 | P1 | Experiência publicada em modo privado, com internet real: NOT RUN. Exige autorização. |
+| GT-002-V1 | P3 | O relógio do HUD cobre parte do letreiro LAUNCH; o marcador de destino às vezes passa sobre a placa física. |
+| GT-002-V2 | P3 | Materiais sem relevo (exigem upload) e rua ainda sem moradores. |
 
 ## Subtarefas GT-002
-- [ ] 002.A Preflight G, gate e integração autorizada da baseline GT-001; branch dedicada.
-- [ ] 002.B Dispatch e terminais, rota local, UP e retorno DOWN; waypoint legível.
-- [ ] 002.C Máquina de estados/posse de uma carga e representação visual, falha/reset/rejoin.
-- [ ] 002.D Payout/reputação de sessão e upgrade de controle, validação e idempotência.
-- [ ] 002.E Integrar batch original de assets exatos (ver GT-002-ASSET-INTEGRATION e bindings), layer decorativa, relógios sincronizados, caixa/clip sem massa, HUD/câmera; evitar expansão.
-  - Parcial em 2026-12-26: 12 modelos desenhados sem upload e placas sincronizadas; caixa, trava e Mk II prontos, sem ligação com o jogo.
+- [x] 002.A Preflight G, gate e integração autorizada da baseline GT-001; branch dedicada.
+- [x] 002.B Dispatch e terminais, rota local, UP e retorno DOWN; waypoint legível.
+- [x] 002.C Máquina de estados/posse de uma carga e representação visual, falha/reset/rejoin.
+- [x] 002.D Payout/reputação de sessão e upgrade de controle, validação e idempotência.
+- [x] 002.E Integrar batch original de assets exatos (ver GT-002-ASSET-INTEGRATION e bindings), layer decorativa, relógios sincronizados, caixa/clip sem massa, HUD/câmera; evitar expansão.
+  - Completo em 2026-12-26, com o primeiro trecho de rua de Old UPtown. Falta a aprovação visual dos criadores.
 - [ ] 002.F QA D01–D12 + A01–A09, G regressão, 2 clientes, mobile, gravação de comparação e relatório/PR.
+  - Feito no desktop: G, D, A, dois clientes, gravação e [relatório](qa/GT-002B-QA.md). **Aberto:** celular físico e revisão dos criadores.
 
 ## Pranchetas e tarefas de criação (biblioteca v1)
 GT-001 aprovado visualmente, gate final pendente. GT-002 tem prompt revisado com preflight e referências; GT-003 permanece bloqueado pelo U-GATE (GT-U06); GT-006 tem visual pass definido. Ver [biblioteca](../references/README.md), [GT-002](../prompts/GT-002-DELIVERY.md), [GT-003](../prompts/GT-003-DUAL-FACTIONS.md) e [GT-006](../prompts/GT-006-VISUAL-PASS.md). 
@@ -64,7 +69,7 @@ Os demais detalhes/novos prompts devem indicar imagens específicas do MANIFEST.
 GT-002 v0.2.3: biblioteca PR #5 consolidada com PR #2/#3 em `feature/gt-002-execution-ready`. Escolher lote finito na [matriz](GT-002-ASSET-INTEGRATION.md), seguir [handoff](GT-002-EXECUTION_HANDOFF.md); design READY, todos checkboxes GT002 continuam abertos. Não confundir READY do catálogo com integração e QA.
 
 ## Sequência de produção UPtown First (D-034)
-Não iniciar Downtown antes da validação da cidade superior conforme [masterplan](../world/UPTOWN_MASTERPLAN.md) e [roadmap](../PROJECT_ROADMAP.md). Nenhum novo item foi implementado. GT002.B é próxima ação, preflight gate/mobile pendente de decisão explícita; todos U itens PROPOSED.
+Não iniciar Downtown antes da validação da cidade superior conforme [masterplan](../world/UPTOWN_MASTERPLAN.md) e [roadmap](../PROJECT_ROADMAP.md). Nenhum novo item foi implementado. GT002.B foi entregue para revisão em 2026-12-26; todos os itens U seguem PROPOSED.
 
 | ID | Escopo | Depende |
 |---|---|---|

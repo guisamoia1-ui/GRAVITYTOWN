@@ -34,6 +34,8 @@ Os botões da tela também aceitam clique no computador. Gamepad está mapeado, 
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-place.ps1
 ```
 
+> Desde o GT-002.B o núcleo evoluiu (D-036). Reconstruir com o código atual gera um laboratório mais novo por cima do arquivo aprovado. Para refazer o aprovado, use o commit `90125c8`; para testar o núcleo atual, use `-Output` com outro caminho.
+
 O script lê o formato de projeto do Rojo e para com erro em qualquer propriedade que não conheça. O mesmo `default.project.json` deve servir ao Rojo, mas isso **não foi validado**: Rojo não está instalado na máquina de desenvolvimento.
 
 ## Árvore de serviços

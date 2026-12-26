@@ -68,3 +68,20 @@ Contexto: não há autorização para upload permanente, e o conteúdo criado em
 
 ## D-034 — BASELINE: UPtown First — metrópole superior antes de Downtown (2026-12-26)
 Direção expressa dos criadores: maximizar UPtown e torná-la jogável antes de descer, ambas cidades realmente grandes e visualmente distintas. Preserva D-001–D-003 e a escolha final de facção; substitui a ordem anterior GT003 imediatamente após GT002. GT002.B conclui core delivery e hero strip; GT-U01–U06 expande cinco bairros superiores (Old UPtown, Upper District, Hanging Gardens, Cloud Harbor, Sky Capital) com GT004/005 e sistemas aprovados, gate U com revisão de criadores e QA. Depois GT003/Downtown; Zenith futura expansão. Nomes/quantidades/tuning e escopo final U são propostas, não resultados. [Masterplan](world/UPTOWN_MASTERPLAN.md), [roadmap](PROJECT_ROADMAP.md), [REF-U01](references/boards/REF-U01-uptown-metropolis.png) (conceito original IA, não gameplay). Nenhum gate de mobile/publicação alterado por esta decisão.
+
+## D-035 — BASELINE: teste em celular físico adiado (2026-12-26, decisão dos criadores)
+"Autorizamos o adiamento do teste físico mobile para o primeiro playtest privado completo." GT-001-T1 fica **NOT RUN e sem aprovação**. Deixa de bloquear o GT-002.B e volta a ser obrigatório no primeiro playtest privado completo. Não autoriza publicar.
+
+## Decisões técnicas do GT-002.B (2026-12-26, Claude, a validar pelos criadores na revisão)
+
+| ID | Estado | Decisão | Alternativas e motivo | Impacto |
+|---|---|---|---|---|
+| D-036 | EXPERIMENTO | O núcleo do GT-001 evolui no lugar: correção B2 e multiplicador de manobra aérea. Ajusta a D-033. | Copiar o núcleo para o GT-002 criaria duas físicas para manter. | `build/GravityLab.rbxlx` continua sendo o arquivo aprovado, byte a byte. Para reconstruí-lo, use o commit `90125c8`: o código atual gera outro hash. |
+| D-037 | EXPERIMENTO | Depois de entregue, o Local só volta ao quadro na próxima virada. | A especificação pedia Local sem espera, mas também que ele não fosse a única rota eficiente. Medido sem limite: 2.173 Credits/min, contra 220 na rota completa. | Continua possível em UP e em DOWN. Para desligar: `oncePerPhase = false` em `DeliveryConfig`. |
+| D-038 | EXPERIMENTO | O cliente pede com ação e um ID; o servidor decide todo o resto. O contrato é um estado, e a caixa só o mostra. | Caixa física solta exigiria resgate, posse e colisão antes de o loop ser validado. | Pagamento único por contrato. Reset, `R`, queda ou saída encerram sem pagar. |
+| D-039 | EXPERIMENTO | O alcance dos balcões no servidor é um pouco maior que no cliente (6,5 e 5 studs). | O servidor vê o pouso um instante depois. Sem a margem, a primeira entrega após pousar era recusada. | Dois balcões nunca ficam ao alcance ao mesmo tempo; há teste para isso. |
+| D-040 | EXPERIMENTO | Fachadas, piso e skyline vêm de um kit gerado por código, ao lado de recortes da biblioteca UPtown. | Usar só a biblioteca não fechava a rua sem importar prédios pesados. | Geometria original, sem upload. Os GLBs não mudaram. |
+| D-041 | EXPERIMENTO | Um arquivo de dados por distrito, e serviços que não conhecem contrato, balcão ou bairro pelo nome. | Criar já um sistema de distritos seria antecipar o GT-U01. | Novo bairro: um JSON e entradas em `DeliveryConfig`. Nenhum distrito futuro foi implementado. |
+| D-042 | EXPERIMENTO | A câmera para antes de fachadas, toldos, pilares e portão, por cálculo próprio. | A câmera do Roblox ignora paredes invisíveis e entrava nas lojas. | Só aproxima. A direção escolhida pelo jogador não muda. |
+
+A interpretação da D-037 e o ritmo de ganho (Mk II em cerca de 2 min no melhor caso, contra a hipótese de 5–10) pedem a opinião dos criadores.

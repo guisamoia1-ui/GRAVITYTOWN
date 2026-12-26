@@ -1,5 +1,7 @@
 # GT-002 — Preflight do GT-001 e preparação da arte
 
+> **Histórico.** Descreve o commit `90125c8`. O estado atual está no [QA do GT-002.B](GT-002B-QA.md): B2 corrigido, entregas implementadas e `layout.json` renomeado para `districts/old-uptown.json`.
+
 **Data:** 2026-12-26 · **Commit testado:** `90125c8` · **Ambiente:** Windows 11, Roblox Studio 0.751, RTX 3060, 16 GB
 **Etapa:** preparação artística isolada. Contratos, economia, melhoria e HUD de entrega **não foram implementados**: aguardam a decisão sobre o gate do GT-001.
 

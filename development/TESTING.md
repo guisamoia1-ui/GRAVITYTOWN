@@ -46,6 +46,9 @@ Nenhum agente deve usar "sem bugs" como garantia. O objetivo é prevenir erros c
 | P02 | Save/load erro ou timeout | não sobrescreve dados antigos, ação segura |
 | P03 | Replay/transação intermitente | sem perda/duplicação |
 
+## Automação disponível
+G, D e A têm suítes multicliente repetíveis (`GT001`, `GT002LOOP`, `GT002ART`) e testes unitários. Comandos e valores esperados no [runbook do GT-002](GT-002-RUNBOOK.md#testes). Rodar as três depois de qualquer mudança no núcleo, nos contratos ou na cidade. Elas não substituem celular físico nem playtest com pessoas.
+
 ## Playtest manual
 - Jogador novo: consegue identificar fase, primeiro contrato, ancoragem, carregar/entregar, próximo upgrade? medir tempo e observar confusão.
 - Jogador experiente: sensação de controle, diferença entre upgrade e habilidade, risco da carga, rotas alternativas, falhas recuperáveis. Fase não deve produzir espera ociosa.

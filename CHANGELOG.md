@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.3.0-old-uptown — 2026-12-26 (GT-002.B, aguardando revisão dos criadores)
+**Added**
+- Três contratos jogáveis: Local, Upper e Return, com carga visível, trava, Credits e Reputação de sessão.
+- Gravity Controller Mk II: 300 Credits, 15% mais força de manobra no ar, dial no pulso.
+- HUD de objetivo, quadro de contratos, marcador de destino e botões para toque.
+- Primeiro trecho de Old UPtown: rua com Dispatch, Mara e seis lojas, piso, lampiões, toldos, portão do relógio, deck do Roof 7 e skyline.
+- Suíte multicliente do loop (52 verificações) e 13 testes unitários novos.
+- Runbook com playtest de 6 minutos, vídeo real e clipe com dois jogadores.
+
+**Changed**
+- `src/gt002/art/layout.json` virou `districts/old-uptown.json`: um arquivo por distrito.
+- A câmera não entra mais nas construções.
+
+**Fixed**
+- GT-001-B2: a entrada não fica mais presa por até 8 s depois de um engasgo do servidor.
+
+**Known issues**
+- Celular físico, gamepad e experiência publicada não testados.
+- O progresso acaba quando o jogador sai.
+- Quem sobe logo na virada espera cerca de 45 s em Roof 7.
+
+**Tests:** [relatório](development/qa/GT-002B-QA.md). `build/GravityLab.rbxlx` não mudou.
+
 ## v0.2.5-uptown-first — 2026-12-26 (direção de mundo e conceito)
 - Criadores definem UPtown primeiro; GT003/Downtown adiado até GT-U06. Masterplan de cinco distritos grandes conectados, roadmap, gate U, prompt GT002.B, status/backlog/decisões e referências atualizados.
 - REF-U01: conceito panorâmico original gerado para direção de escala/arquitetura/atmosfera (não screenshot, GLB ou gameplay).

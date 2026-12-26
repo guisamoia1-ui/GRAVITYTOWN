@@ -54,9 +54,26 @@ Correspondência entre esta proposta e o código. A árvore completa está no [r
 | Parte | Código | Observação |
 |---|---|---|
 | Conversão dos GLBs | `tools/build-art.ps1`, `tools/art/GltfArt.cs` | Lê os originais e gera `build/art/`, que não é versionado |
-| Escolha e posição | `src/gt002/art/catalog.json`, `layout.json` | Recortes, materiais, colisores simples e placas |
+| Escolha e posição | `src/gt002/art/catalog.json`, `districts/*.json` | Recortes, materiais, colisores simples, balcões e placas; um arquivo por distrito |
 | Montagem no cliente | `src/gt002/client/UptownArt.luau` | Marcadores `UptownArtOrigin`; só decoração, sem colisão nem raycast |
 | Placas | `src/gt002/client/GravityBoards.luau` | Mesmo snapshot e mesmo arredondamento do HUD |
 | Peças no avatar | `src/gt002/server/CargoArt.luau` | Sem massa; mostra o estado, não decide |
+| Kit de cidade | `tools/art/CityKit.cs`, `OldUptown.cs` | Fachadas, piso e skyline originais, gerados na construção |
+| Câmera | `src/gt002/client/CameraWalls.luau` | Para antes das construções, por cálculo próprio, sem raycast |
+
+### Entregas do GT-002.B
+| Proposta | Código | Observação |
+|---|---|---|
+| ContractCatalog, ItemCatalog | `src/gt002/shared/DeliveryConfig.luau` | Única fonte de contratos, balcões, preços e limites |
+| ContractService | `src/gt002/server/CourierService.luau`, `shared/ContractRules.luau` | Um contrato por jogador. Regras puras, testadas à parte |
+| EconomyService | `src/gt002/server/Ledger.luau` | Só sessão. Cada contrato paga uma vez |
+| ProfileService | Não existe | Fica para o GT-005: nada é salvo |
+| ContractController | `src/gt002/client/Courier.luau`, `CourierHud.luau`, `ContractBoard.luau`, `Waypoint.luau` | Mostra o que o servidor publicou |
+
+**Pedido do cliente:** uma ação (`ACCEPT`, `PICK_UP`, `DELIVER`, `CANCEL`, `BUY`) e um ID. O servidor lê sozinho posição, posse, saldo e pagamento, e responde a no máximo 10 pedidos seguidos e 5 por segundo.
+
+**Mk II:** o servidor grava `GT_AirControl` no avatar, e a simulação do GT-001 lê esse número, limitado a 1,5. Escrever o atributo no cliente não muda o servidor.
+
+**Novo distrito:** um JSON em `districts/`, com seus balcões, e as entradas em `DeliveryConfig`. Nenhum serviço conhece bairro pelo nome.
 
 Contrato de rede: a linha *anchor/release* da tabela acima previa um `targetId` enviado pelo cliente. Na implementação o cliente envia só o estado do botão, e o servidor escolhe a âncora válida mais próxima.
