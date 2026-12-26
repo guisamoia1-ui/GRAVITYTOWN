@@ -64,7 +64,8 @@ Pendências abertas pelo GT-001:
 | GT-005-L1 | P3 | No registro do servidor, o aviso de perfil ilegível pode repetir o texto de um erro anterior. Não muda o que o jogador vê. |
 | GT-005-D1 | P2 | Decisão dos criadores: o progresso do teste é descartado no lançamento (previsto) ou migra? |
 | GT-U02A-R1 | P2 | O dirigível do horizonte passa a menos de 30 studs dos telhados de Roofline. Mudar a rota no GT-U02.A. |
-| GT-U02A-C1 | P2 | Três vistas da build E passam do orçamento por até 1,7% (305 desenhos, 402,6 mil triângulos). [Medidas](qa/GT-U02A-QA.md#4-custo-de-desenho). |
+| GT-U02A-C1 | P2 | Na build F, 4 de 696 vistas passam do orçamento, todas da ponta oeste do quarteirão fundador (302 desenhos, 433,9 mil triângulos). Reduzir a malha antiga do quarteirão. [Medidas](qa/GT-U02B-QA.md#4-custo-de-desenho). |
+| GT-U02B-Q1 | P3 | A suíte `GT005` falhou uma vez em oito: o convidado do P02 terminou com 0 Credits. Sem causa provada; o teste agora registra onde ele parou. |
 | GT-U02A-C2 | P2 | A cidade leva 6 a 7 s para ser desenhada no PC de teste; medir em celular e, se preciso, montar o quarteirão também por partes. |
 
 ## Subtarefas GT-002

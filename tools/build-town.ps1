@@ -15,15 +15,16 @@
       build/GravityTown-GT004U-preview.rbxlx  GT-004-U, build C. Its sources are the commit 054eac8.
       build/GravityTown-GT005-preview.rbxlx   GT-005, build D. Its sources are the commit aa7bd86.
       build/GravityTown-GTU02A-preview.rbxlx  GT-U02.A, build E. Its sources are the commit d635b66.
+      build/GravityTown-GTU02B-preview.rbxlx  GT-U02.B, build F. Its sources are the commit 5ac392d.
 
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-town.ps1
 #>
 [CmdletBinding()]
-param([string]$Output = 'build/GravityTown-GTU02B-preview.rbxlx')
+param([string]$Output = 'build/GravityTown-GTU02C-preview.rbxlx')
 
 $ErrorActionPreference = 'Stop'
-if (@('GravityLab.rbxlx', 'GravityTown-GT002.rbxlx', 'GravityTown-GTU01-preview.rbxlx', 'GravityTown-GT004U-preview.rbxlx', 'GravityTown-GT005-preview.rbxlx', 'GravityTown-GTU02A-preview.rbxlx') -contains (Split-Path -Leaf $Output)) { throw "$Output is a frozen build: choose another name" }
+if (@('GravityLab.rbxlx', 'GravityTown-GT002.rbxlx', 'GravityTown-GTU01-preview.rbxlx', 'GravityTown-GT004U-preview.rbxlx', 'GravityTown-GT005-preview.rbxlx', 'GravityTown-GTU02A-preview.rbxlx', 'GravityTown-GTU02B-preview.rbxlx') -contains (Split-Path -Leaf $Output)) { throw "$Output is a frozen build: choose another name" }
 function Invoke-Step([string]$script, [string[]]$arguments) {
     & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot $script) @arguments
     if ($LASTEXITCODE -ne 0) { throw "$script failed" }

@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.8.0-upper-district — 2026-12-26 (GT-U02.B, candidato local; aguardando revisão dos criadores)
+**Added**
+- Tanner's Steps, Chimney Row e Kite Green: ruas, casas, balcões, moradores, checkpoints e nove contratos, só com plantas e conteúdo.
+- Segunda rota até o Upper District, por Tanner's Steps e Chimney Row. O percurso agora forma um circuito.
+- Três atalhos da gravidade: Hoistway, The Flue e Updraft.
+- `UptownViewCost`: mede o custo de desenho a partir de todas as ruas, com um atributo no console.
+- Teste que percorre cada entrega de porta a porta seguindo o guia, nas duas fases.
+
+**Changed**
+- De outro bairro, a mais de 100 studs, a cidade é desenhada sem ferragens, plantas e miudezas; no próprio bairro, o limite é 140. Placas de texto somem quando não dá mais para ler.
+- O guia leva até a soleira de cada coluna e mede a rua na planta, não na escada.
+
+**Known issues**
+- Quatro vistas do quarteirão fundador ainda passam do limite de triângulos, no máximo 8,5% (GT-U02A-C1).
+- Uma falha intermitente no teste do convidado, sem causa provada (GT-U02B-Q1).
+
+**Tests:** [relatório](development/qa/GT-U02B-QA.md). As builds A a E não mudaram.
+
 ## v0.7.0-roofline — 2026-12-26 (GT-U02.A, candidato local; aguardando revisão dos criadores)
 **Added**
 - Roofline, o primeiro bairro fora do quarteirão fundador: torre com escada coberta, coluna de gravidade, doca, ponte habitada, Ridge Street, travessa, pátio, passadiço e estação.

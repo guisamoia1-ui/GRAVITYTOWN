@@ -81,4 +81,16 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-26_GT-U02A_d635b66_v01_roofline-crossing.mp4`, SHA-256 `436e99916c2b621908aa2a72fbcdb1d6698e286a1b918973c10f5a3604f35680`.
 - **Original:** the full-quality recording (567 MB) and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-26 — GT-U02.B v01 second-way-up
+- **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, quality on Auto. One continuous take of 2 min 11 s, 1372×772, 60 fps, no audio, no cuts, nothing sped up. Only the idle end was trimmed.
+- **Controls:** a script walked the streets the city's own guide shows, through the same actions as a player, and turned the camera. It cannot touch contracts or physics, and it exists only in the recording copy of the place. This is not a manual playtest. The player list was hidden, so the account name is not public.
+- **Prepared for the take:** the recording copy gave the courier the `CERTIFIED` licence and skipped the first shift. Everything paid here was earned in the take.
+- **Timeline:** 0:03 the Dispatch board · 0:05 takes Post for No. 7 · 0:09 Tanner's Lane · 0:21 delivered, +90 · 0:32 takes First Hides at the Old Tannery · 0:46 delivered at Marit's, +90 · 0:57 gravity turns UP in the stair to Chimney Row · 1:09 takes Morning Rolls at the bakery · 1:31 delivered in Cooper's Cut, +100 · 1:47 Kite Green · 1:57 takes Kite Paper · 1:58 gravity turns DOWN · 2:04 delivered at the Wind House, +70, 350 Credits and 4 Rep.
+- **Not shown:** the three gravity shortcuts, a second client, touch, gamepad, a physical phone, a published experience.
+- **Seen in the footage:** in Dispatch and at a few corners the camera is pushed against a wall or a post for a moment, because the script turns there.
+- **Build:** the code of commit `5ac392d`, the one of the delivered build F.
+- **Comparison:** the same start as GT-U02.A. That take reaches Cooper's Cut through Roofline; this one, through Tanner's Steps and Chimney Row.
+- **File:** `2026-12-26_GT-U02B_5ac392d_v01_second-way-up.mp4`, SHA-256 `7455d04a027a7c24e5b350dfcee0e0189e8339bff6dde8a45c3b550bc2ff217f`.
+- **Original:** the full-quality recording (500 MB) and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.
