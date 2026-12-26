@@ -5,7 +5,7 @@
 | GT-001 | P0 | IN_PROGRESS | Gravity Lab: clock, selective forces, anchor, recovery, HUD/actions, 2 clients | Fundação |
 | GT-002 | P0 | IN_REVIEW (GT-002.B entregue em 2026-12-26; falta a revisão dos criadores) | Delivery Loop: local + UP + retorno DOWN, carga/tether, payout idempotente, primeiro upgrade | GT-001 gate |
 | GT-003 | P0 | PROPOSED (adiado) | Dual Factions: seleção e Downtown, cidade inferior com identidade própria | GT-U06 (U-GATE) |
-| GT-004 | P0 | PROPOSED | GT-004-U: vertical slice UPtown: onboarding, multiplayer, sistemas integrados, mobile/perf, QA | GT-002 gate + GT-U01 |
+| GT-004 | P0 | IN_REVIEW (candidato entregue em 2026-12-26, [QA](qa/GT-004U-QA.md); falta a revisão dos criadores e o celular físico) | GT-004-U: vertical slice UPtown: onboarding, multiplayer, sistemas integrados, mobile/perf, QA | GT-002 gate + GT-U01 |
 | GT-005 | P0 | PROPOSED | Persistência versionada/segura, migrações e transações de progressão | Loop validado |
 | GT-006 | P1 | PROPOSED | Passes de produção visual por distrito (UPtown primeiro) + áudio/VFX original | GT004 para expansão; base em GT002.B/GT-U01 |
 | GT-007 | P1 | PROPOSED | Contratos expressos, frágeis/pesados, diversidade e balanceamento | GT-004/005 |
@@ -40,17 +40,22 @@ Pendências abertas pelo GT-001:
 | GT-001-T1 | P1 | Celular físico: conforto, alcance do polegar e FPS. **NOT RUN**, adiado pelos criadores para o primeiro playtest privado completo (D-035). [Roteiro](qa/GT-002-PREFLIGHT-QA.md) pronto. |
 | GT-001-T2 | P2 | Teste com gamepad físico. |
 | GT-001-V1 | P2 | Verificar legibilidade da câmera perto da rede/tela no topo (00:57–01:19); hipótese, não clipping confirmado. |
+| GT-001-Q1 | P3 | Duas verificações da suíte `GT001` oscilam entre rodadas: `G02` LATE lê o relógio do cliente antes da sincronização, `G04` mede às vezes um salto de 4,38 (limite 4). Fazer a primeira esperar e provar a causa da segunda. [Detalhe](qa/GT-004U-QA.md#1-testes-automáticos-na-build-entregue). |
 | GT-002-UX1 | P2 | Espera de até 45 s em Roof 7 para quem sobe logo na virada. Validar com jogadores antes de mudar o 60/60. |
-| GT-002-T1 | P1 | Experiência publicada em modo privado, com internet real: NOT RUN. Exige autorização. |
+| GT-002-T1 | P1 | Experiência publicada em modo privado, com internet real: NOT RUN. O place privado está no ar desde 26/12; falta entrar por ele. |
 | GT-002-V1 | P3 | O relógio do HUD cobre parte do letreiro LAUNCH; o marcador de destino às vezes passa sobre a placa física. |
 | GT-002-V2 | P3 | Materiais sem relevo (exigem upload). Os moradores chegaram no GT-U01. |
-| GT-U01-T1 | P1 | Celular físico com o quarteirão completo: NOT RUN. Exige aparelho e, de preferência, place privado autorizado. |
-| GT-U01-B1 | P2 | Mk II comprado em 51 s no melhor caso. Decisão de economia dos criadores. |
-| GT-U01-V1 | P3 | Os painéis de vidro na entrada norte da galeria duplicam a imagem vistos quase de lado. |
-| GT-U01-V2 | P3 | Do spawn só se vê a base da torre; o mostrador aparece depois de 12 a 24 studs. |
+| GT-U01-T1 | P1 | Celular físico com o quarteirão completo: NOT RUN. O place privado está pronto; faltam o aparelho e a permissão de GT-004U-P1. [Roteiro](GT-004U-RUNBOOK.md#teste-no-celular). |
+| GT-U01-B1 | P2 | Mk II cedo demais no melhor caso. Preço mantido em 300 a pedido; decisão de economia dos criadores depois de sessões reais. |
+| GT-U01-V1 | P3 | **Corrigido** no GT-004-U: os vidros da galeria e da caixa ao lado dela não duplicam mais a imagem. |
+| GT-U01-V2 | P3 | **Corrigido** no GT-004-U: um relógio de rua aparece desde o ponto de chegada. |
 | GT-U01-V3 | P3 | O relógio do HUD cobre parte dos letreiros altos. |
-| GT-U01-V4 | P3 | Caixotes do laboratório no pátio ainda simples. |
-| GT-U01-S1 | P3 | A cidade não tem som; o sino da torre só balança. |
+| GT-U01-V4 | P3 | **Corrigido** no GT-004-U: tábuas, cintas e cantoneiras nos caixotes. |
+| GT-U01-S1 | P3 | A cidade não tem som. [Lista pronta](GT-004U-RUNBOOK.md#som); produzir e enviar exige autorização. |
+| GT-004U-P1 | P1 | Em uma experiência publicada, o Roblox bloqueia malhas geradas até o dono ativar "Enable Mesh / Image APIs". Sem isso aparece a versão simples, o que foi **confirmado** no place privado em 26/12. Decisão dos criadores; a alternativa definitiva é enviar os modelos como assets. |
+| GT-004U-T1 | P1 | Jogador novo de verdade, sem instrução: NOT RUN. O turno só foi percorrido por script. |
+| GT-004U-V1 | P3 | No celular deitado, o quadro de contratos aberto cobre metade do botão `HOLD ON`. Todo balcão é zona segura. |
+| GT-004U-V2 | P3 | No celular deitado, a etiqueta do destino pode passar por cima de `BACK TO SAFETY`. |
 
 ## Subtarefas GT-002
 - [x] 002.A Preflight G, gate e integração autorizada da baseline GT-001; branch dedicada.
@@ -80,7 +85,7 @@ Não iniciar Downtown antes da validação da cidade superior conforme [masterpl
 
 | ID | Escopo | Depende |
 |---|---|---|
-| GT-U01 | Old UPtown quarteirão fundador interligado e first shift. **IN_REVIEW:** candidato entregue em 2026-12-26 ([QA](qa/GT-U01-QA.md)); o primeiro turno guiado segue PROPOSED ([proposta](GT-NEXT-UPTOWN-BRIEF.md)) | GT002 gate |
+| GT-U01 | Old UPtown quarteirão fundador interligado e first shift. **IN_REVIEW:** candidato entregue em 2026-12-26 ([QA](qa/GT-U01-QA.md)); o primeiro turno guiado chegou no [GT-004-U](qa/GT-004U-QA.md) | GT002 gate |
 | GT-U02 | Upper District: ruas/terraços/rotas/novos clientes | GT-U01 + GT004-U + GT005 + sistemas necessários |
 | GT-U03 | Hanging Gardens: bairro verde, contratos especializados | GT-U02 + GT007 quando necessário |
 | GT-U04 | Cloud Harbor: cais, peso, infraestrutura/coop quando aprovado | GT-U03 + GT008/009 quando necessários |
@@ -91,4 +96,4 @@ GT012 narrativa local superior pode ser faseada sem produzir Downtown; restante 
 
 
 ## Revisão de produção — 26/12/2026
-GT-004-U permanece PROPOSED até o criador encaminhar [o novo prompt](../prompts/GT-004U-FIRST-SHIFT-MOBILE.md), com desenvolvimento isolado do candidato e revisão manual pendente. Prioridade: auditoria Roblox somente leitura (possível publicação após handoff: UNKNOWN), risco mobile, primeiro turno, vida e direção visual. Ver [revisão matinal](GT-U01-MORNING-REVIEW.md). Nenhuma aprovação de gates/publicação/merge inferida. Mk II a 300 temporariamente; medir sessão real antes de tuning. Não antecipar GT-U02 ou Downtown.
+O criador encaminhou [o prompt do GT-004-U](../prompts/GT-004U-FIRST-SHIFT-MOBILE.md) em 26/12 e o candidato foi entregue para revisão no mesmo dia ([QA](qa/GT-004U-QA.md)). A [auditoria de publicação](qa/GT-ROBLOX-PUBLISH-AUDIT.md) não achou nenhuma publicação. Prioridades do ciclo: risco mobile, primeiro turno, vida e direção visual. Ver [revisão matinal](GT-U01-MORNING-REVIEW.md). Nenhuma aprovação de gates/publicação/merge inferida. Mk II a 300 temporariamente; medir sessão real antes de tuning. Não antecipar GT-U02 ou Downtown.

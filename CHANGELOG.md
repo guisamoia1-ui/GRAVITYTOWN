@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.5.0-first-shift — 2026-12-26 (GT-004-U, candidato; aguardando revisão dos criadores)
+**Added**
+- Primeiro turno guiado em sete passos, da chegada no bonde ao retorno de Roof 7. Pode ser pulado e retomado, e cada jogador tem o seu.
+- Falas curtas da atendente, de Mara, de Pip, de Nico e do guardião da torre; quem recebe uma entrega reage.
+- Cenas curtas de câmera na chegada, no relógio e em Roof 7. O primeiro passo do jogador devolve o controle.
+- Bonde e terminal na entrada leste, relógio de rua visível do spawn, painéis com os contratos reais, sinaleiros com bandeira e martelo, estação de visitantes e jornal que sobe em UP e volta em DOWN.
+- Três níveis gráficos e um modo automático que mede o tempo de cada quadro.
+- Versão simples da cidade para quando o aparelho não consegue criar as malhas.
+- Checkpoint e passagem coberta no balcão do guardião.
+- Suíte `GT004U` e 24 testes unitários.
+
+**Changed**
+- Horizonte refeito: bairros em alturas diferentes, torres de elevador, capital branca e neblina no vale.
+- Materiais parecidos unidos em uma malha só; miudezas de vitrine e barraca aparecem de perto; aletas das placas sem cantos arredondados, que custavam 144 desenhos.
+- Lampiões, vidros, caixotes e redes redesenhados.
+- HUD reorganizado em telas pequenas, em pé e deitadas: relógio, cartão e avisos não se cobrem mais.
+- `tools/build-town.ps1` gera a build C e recusa também o nome da build B.
+
+**Fixed**
+- GT-U01-V1: os vidros da galeria e da caixa ao lado dela não duplicam mais a imagem.
+- GT-U01-V2: há um mostrador visível do ponto de chegada.
+- GT-U01-V4: os caixotes do laboratório têm tábuas, cintas e cantoneiras de latão.
+- Quem voltava à praça durante UP ficava ilhado sob o toldo da torre.
+- Quem entra em um servidor em andamento via uma contagem errada por até 1,6 s. Agora vê a hora do servidor desde o início.
+
+**Known issues**
+- Celular físico, controle físico, a experiência publicada fora do Studio e jogador novo de verdade: não testados.
+- A build C está em um place privado, só para o teste no celular ([registro](development/qa/GT-ROBLOX-PUBLISH-AUDIT.md#publicação-privada-autorizada)).
+- A cidade completa em uma experiência publicada depende de uma permissão que só o dono pode ativar ([detalhe](development/GT-004U-RUNBOOK.md#teste-no-celular)).
+- O jogo não tem som.
+
+**Tests:** [relatório](development/qa/GT-004U-QA.md). As três builds anteriores não mudaram.
+
 ## v0.4.0-clockgate-square — 2026-12-26 (GT-U01, candidato; aguardando revisão dos criadores)
 **Added**
 - Quarteirão fundador de Old UPtown: praça com a torre do relógio, mercado, galeria de vidro, Tinker Row, terraço norte, jardim coberto e pátio de carga.

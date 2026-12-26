@@ -47,8 +47,13 @@
     { "name": "AnchorRailWest", "asset": "SafetyRailStreet4", "groups": ["Rail"], "position": [-30, 0, 6], "yaw": 0, "colliders": [] },
     { "name": "AnchorRail", "asset": "SafetyRailStreet4", "groups": ["Rail"], "position": [-26, 0, 6], "yaw": 0, "colliders": [] },
     { "name": "AnchorRailEast", "asset": "SafetyRailStreet4", "position": [-22, 0, 6], "yaw": 0, "colliders": [] },
-    { "name": "AnchorClipInSign", "asset": "StationSignsA", "groups": ["ClipIn"], "position": [-20, 2.35, 5.85], "yaw": 0, "colliders": [] },
-    { "name": "GroundBoard", "asset": "GravityFlipBoard", "position": [-46, 18.6, 0], "yaw": -90, "colliders": [], "display": [0, 0, -0.27, 8.55, 2.36, 0.06] },
+    { "name": "AnchorClipInSign", "asset": "ClipInRailSign", "scale": 1.9, "position": [-20, 2.35, 5.85], "yaw": 0, "colliders": [] },
+    { "name": "LaunchRack", "asset": "VisitorsRack", "position": [-16.4, 0, 9.9], "yaw": 0, "colliders": [[0, 2.4, 0, 4.3, 4.8, 0.5]] },
+    { "name": "SchedulePostStreet", "asset": "DeliverySchedulePost", "scale": 1.15, "position": [5.9, 0, -9.9], "yaw": 180, "colliders": [[0, 3.3, 0, 0.4, 6.6, 0.4]] },
+    { "name": "SchedulePostVertical", "asset": "DeliverySchedulePost", "scale": 1.15, "position": [-18.4, 0, -9.9], "yaw": 180, "colliders": [[0, 3.3, 0, 0.4, 6.6, 0.4]] },
+    { "name": "LaunchSignal", "asset": "RailSignaler", "scale": 3, "tag": "UptownSignal", "position": [-20.5, 14.0, -8.6], "yaw": 180, "colliders": [] },
+    { "name": "Roof7Signal", "asset": "RailSignaler", "scale": 2.6, "tag": "UptownSignal", "position": [-21.6, 68.5, -10.85], "yaw": 0, "colliders": [] },
+    { "name": "GroundBoard", "asset": "GravityFlipBoard", "position": [-20.5, 15.1, 5.6], "yaw": -90, "colliders": [], "display": [0, 0, -0.27, 8.55, 2.36, 0.06] },
     { "name": "Roof7Front", "asset": "Roof7Front", "position": [-1, 60, 11.65], "yaw": 180, "colliders": [
       [-0.04, 4.3, -0.15, 9.0, 8.6, 4.9], [0.06, 1.7, 2.72, 7.0, 3.4, 0.86], [-0.04, 9.0, -0.2, 10.2, 1.2, 5.8] ] },
     { "name": "ReturnBoard", "asset": "GravityReturnBoard", "position": [-20.5, 66.9, -9], "yaw": -65, "colliders": [], "display": [0, 0, -0.22, 4.46, 1.79, 0.05] }
@@ -94,11 +99,14 @@
     { "name": "DispatchCounterEdge", "position": [2.8, 1.7, -9.4], "size": [4.55, 0.14, 1.95], "color": "#b5673a", "material": "Metal", "collide": false },
     { "name": "MaraSignPostWest", "position": [-2.0, 2.9, 11.45], "size": [0.22, 5.8, 0.22], "color": "#1f5f63", "material": "Metal", "collide": true },
     { "name": "MaraSignPostEast", "position": [2.0, 2.9, 11.45], "size": [0.22, 5.8, 0.22], "color": "#1f5f63", "material": "Metal", "collide": true },
-    { "name": "GroundBoardBeam", "position": [-46.2, 21.3, 0], "size": [0.6, 0.7, 24.6], "color": "#1f5f63", "material": "Metal", "collide": false },
-    { "name": "GroundBoardHangerNorth", "position": [-46.2, 20.4, -3.4], "size": [0.22, 1.4, 0.22], "color": "#b5673a", "material": "Metal", "collide": false },
-    { "name": "GroundBoardHangerSouth", "position": [-46.2, 20.4, 3.4], "size": [0.22, 1.4, 0.22], "color": "#b5673a", "material": "Metal", "collide": false },
+    { "name": "GroundBoardPostNorth", "position": [-20.5, 13.7, 2.8], "size": [0.26, 1.2, 0.26], "color": "#b5673a", "material": "Metal", "collide": false },
+    { "name": "GroundBoardPostSouth", "position": [-20.5, 13.7, 8.4], "size": [0.26, 1.2, 0.26], "color": "#b5673a", "material": "Metal", "collide": false },
     { "name": "ReturnBoardPostNorth", "position": [-21.6, 63.9, -10.85], "size": [0.3, 7.8, 0.3], "color": "#1f5f63", "material": "Metal", "collide": true },
     { "name": "ReturnBoardPostSouth", "position": [-20.0, 63.9, -7.4], "size": [0.3, 7.8, 0.3], "color": "#1f5f63", "material": "Metal", "collide": true }
+  ],
+  "clocks": [
+    { "position": [-63.05, 26.2, -6.4], "yaw": -90, "radius": 3.5 },
+    { "position": [-64.95, 26.2, -6.4], "yaw": 90, "radius": 3.5 }
   ],
   "signs": [
     { "name": "SafeZoneWest", "key": "sign.safe", "position": [-12.6, 16.4, 0], "size": [12, 1.5, 0.16], "yaw": 90 },
@@ -111,9 +119,13 @@
     { "name": "GrocerSign", "key": "sign.grocer", "position": [-44, 7.95, 13.6], "size": [9.4, 1.15, 0.1], "yaw": 0 },
     { "name": "FruitSign", "key": "sign.fruit", "position": [-32, 7.95, 13.6], "size": [9.4, 1.15, 0.1], "yaw": 0 },
     { "name": "FlowerSign", "key": "sign.flowers", "position": [-19.5, 7.95, 13.6], "size": [10.4, 1.15, 0.1], "yaw": 0 },
-    { "name": "TownSign", "key": "sign.town", "position": [21.9, 10.0, 0], "size": [9, 1.4, 0.16], "yaw": -90 },
+    { "name": "TownSign", "key": "sign.welcome", "position": [21.9, 10.0, 0], "size": [9, 1.4, 0.16], "yaw": -90 },
     { "name": "DispatchSign", "key": "sign.dispatch", "position": [-2.4, 5.4, -11.45], "size": [4.4, 1.3, 0.16], "yaw": 180 },
-    { "name": "MaraSign", "key": "sign.mara", "position": [0, 5.0, 11.3], "size": [4.4, 1.5, 0.16], "yaw": 0 }
+    { "name": "MaraSign", "key": "sign.mara", "position": [0, 5.0, 11.3], "size": [4.4, 1.5, 0.16], "yaw": 0 },
+    { "name": "FirstShiftSign", "key": "sign.first_shift", "position": [0, 7.75, -11.6], "size": [10.6, 1.05, 0.16], "yaw": 180 },
+    { "name": "RackSign", "key": "sign.visitors", "position": [-16.4, 4.38, 9.6], "size": [4.12, 0.92, 0.06], "yaw": 0 },
+    { "name": "ScheduleStreet", "key": "sign.schedule.street", "position": [5.27, 5.75, -9.63], "size": [2.16, 1.7, 0.05], "yaw": 180 },
+    { "name": "ScheduleVertical", "key": "sign.schedule.vertical", "position": [-19.03, 5.75, -9.63], "size": [2.16, 1.7, 0.05], "yaw": 180 }
   ],
   "lights": [
     { "position": [-46.5, 5.6, -11.2], "range": 24, "brightness": 0.9 },

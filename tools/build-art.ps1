@@ -21,7 +21,7 @@ Set-StrictMode -Version 2
 $root = Split-Path -Parent $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $pieceLength = 180000
-Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions
 
 $catalog = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/catalog.json'), $utf8) | ConvertFrom-Json
 $districtFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/districts') -Filter '*.json' | Sort-Object Name)
@@ -55,6 +55,48 @@ function Add-Texture([string]$name, [byte[]]$file, [int]$size) {
     if (-not $textures.Contains($name)) { $textures[$name] = Write-Blob "t.$name" ([Bc1]::Encode($file, $size)) }
 }
 
+# The middle colour of each material, and the families: materials that differ only in colour become one mesh, with one
+# grey texture and the colours in the vertices (MeshPacker.cs).
+$averages = @{}
+foreach ($item in $catalog.kit.materials.PSObject.Properties) {
+    $texture = Get-Field $item.Value 'texture'
+    $flat = Get-Field $item.Value 'color'
+    if ($null -ne $texture) { $averages[$item.Name] = [MeshPacker]::Average([GltfFile]::ReadFile((Get-SourcePath "assets/uptown/materials/$texture/${texture}_Color.jpg"))) }
+    elseif ($null -ne $flat) { $averages[$item.Name] = [double[]]@(ConvertTo-Rgb $flat) }
+    if ($averages.ContainsKey($item.Name)) { [CityKit]::Colours[$item.Name] = [MeshPacker]::Tint($averages[$item.Name], 1) }
+}
+$joins = New-Object System.Collections.ArrayList
+$familyLook = @{}
+$familyTint = @{}
+foreach ($entry in $catalog.kit.families.PSObject.Properties) {
+    $family = $entry.Value
+    $look = [ordered]@{ material = $family.material }
+    $members = @($family.of)
+    $grain = Get-Field $family 'grain'
+    $sheet = @(Get-Field $family 'sheet' | ForEach-Object { $_ } | Where-Object { $_ })
+    $level = 1.0
+    if ($null -ne $grain) {
+        [double[][]]$colours = @(foreach ($member in $members) { , $averages[$member] })
+        $level = [MeshPacker]::Level($colours)
+        $size = Get-Field $catalog.tileSize $grain $catalog.tileSize.default
+        $look.texture = $entry.Name
+        Add-Texture $entry.Name ([MeshPacker]::Grain([GltfFile]::ReadFile((Get-SourcePath "assets/uptown/materials/$grain/${grain}_Color.jpg")), $size, $level)) $size
+    } elseif ($sheet.Count -gt 0) {
+        [byte[][]]$files = @(foreach ($texture in $sheet) { , [GltfFile]::ReadFile((Get-SourcePath "assets/uptown/materials/$texture/${texture}_Color.jpg")) })
+        $look.texture = $entry.Name
+        Add-Texture $entry.Name ([MeshPacker]::Sheet($files, 512)) 512
+    }
+    $see = Get-Field $family 'transparency'
+    if ($null -ne $see) { $look.transparency = $see }
+    $familyLook[$entry.Name] = [pscustomobject]$look
+    foreach ($member in $members) {
+        $cell = if ($null -ne $grain) { -1 } elseif ($sheet -contains $member) { [Array]::IndexOf($sheet, $member) } else { 3 }
+        [byte[]]$tint = if ($cell -ge 0 -and $cell -lt 3) { 255, 255, 255, 255 } else { [MeshPacker]::Tint($averages[$member], $level) }
+        $familyTint[$member] = $tint
+        [void]$joins.Add(@{ material = $member; family = $entry.Name; tint = $tint; cell = $cell })
+    }
+}
+
 $assets = [ordered]@{}
 $report = New-Object System.Collections.ArrayList
 foreach ($entry in $catalog.assets.PSObject.Properties) {
@@ -66,11 +108,13 @@ foreach ($entry in $catalog.assets.PSObject.Properties) {
         $group = $item.Value
         $nodes = @($group.nodes)
         $colors = Get-Field $group 'nodeColors'
+        $members = Get-Field $group 'members' # the materials of its nodes, when they are drawn as a family
         $origin = if (Get-Field $group 'centered') { $file.Translation($nodes[0]) } else { [double[]](Get-Field $asset 'origin' @(0, 0, 0)) }
         $mesh = New-Object GltfMesh
         for ($i = 0; $i -lt $nodes.Count; $i++) {
             $color = $null
             if ($null -ne $colors) { $color = [byte[]](@(ConvertTo-Rgb $colors[$i]) + 255) }
+            if ($null -ne $members) { $color = [byte[]]$familyTint[$members[$i]] }
             $file.AddNode($mesh, $nodes[$i], [double[]]$origin, $color)
         }
         $keep = Get-Field $asset 'keep'
@@ -91,7 +135,7 @@ foreach ($entry in $catalog.assets.PSObject.Properties) {
             Add-Texture $entry.Name ($file.Image('_Color')) $asset.atlasSize
         } elseif ($null -ne $texture) {
             $info.texture = $texture
-            Add-Texture $texture ([GltfFile]::ReadFile((Get-SourcePath "assets/uptown/materials/$texture/${texture}_Color.jpg"))) (Get-Field $catalog.tileSize $texture $catalog.tileSize.default)
+            if (-not $textures.Contains($texture)) { Add-Texture $texture ([GltfFile]::ReadFile((Get-SourcePath "assets/uptown/materials/$texture/${texture}_Color.jpg"))) (Get-Field $catalog.tileSize $texture $catalog.tileSize.default) }
         }
         $flat = Get-Field $group 'color'
         if ($null -ne $flat) { $info.color = @(ConvertTo-Rgb $flat) }
@@ -114,10 +158,13 @@ foreach ($item in $catalog.kit.materials.PSObject.Properties) {
 }
 foreach ($name in $catalog.kit.compositions) {
     $kit = [OldUptown]::Build($name)
+    foreach ($join in $joins) { [MeshPacker]::Join($kit, $join.material, $join.family, $join.tint, $join.cell) }
+    [MeshPacker]::Split($kit)
     $groups = [ordered]@{}
     $triangles = 0
     foreach ($material in @($kit.Meshes.Keys)) {
-        $look = Get-Field $catalog.kit.materials $material
+        $plain = $material -replace '\d+$', ''
+        $look = if ($familyLook.ContainsKey($plain)) { $familyLook[$plain] } elseif ($plain -like 'Detail*') { $catalog.kit.materials.Detail } else { Get-Field $catalog.kit.materials $plain }
         if ($null -eq $look) { throw "$name uses '$material', which has no look in catalog.json" }
         $mesh = $kit.Meshes[$material]
         $blob = $mesh.ToBlob()
@@ -129,13 +176,14 @@ foreach ($name in $catalog.kit.compositions) {
         $texture = Get-Field $look 'texture'
         if ($null -ne $texture) {
             $info.texture = $texture
-            Add-Texture $texture ([GltfFile]::ReadFile((Get-SourcePath "assets/uptown/materials/$texture/${texture}_Color.jpg"))) (Get-Field $catalog.tileSize $texture $catalog.tileSize.default)
+            if (-not $textures.Contains($texture)) { Add-Texture $texture ([GltfFile]::ReadFile((Get-SourcePath "assets/uptown/materials/$texture/${texture}_Color.jpg"))) (Get-Field $catalog.tileSize $texture $catalog.tileSize.default) }
         }
         $flat = Get-Field $look 'color'
         if ($null -ne $flat) { $info.color = @(ConvertTo-Rgb $flat) }
         $see = Get-Field $look 'transparency'
         if ($null -ne $see) { $info.transparency = $see }
         if ($name -like 'Skyline*') { $info.far = $true }
+        if ($plain -like 'Detail*') { $info.near = $true }
         $groups[$material] = $info
         $triangles += $mesh.Triangles.Count
     }
@@ -181,6 +229,8 @@ foreach ($place in $layout.placements) {
         foreach ($name in $only) { if (-not $assets[$place.asset].groups.Contains($name)) { throw "$($districtFile.Name): '$($place.name)' uses unknown group '$name'" } }
         $attributes.Groups = $only -join ','
     }
+    $holder = Get-Field $place 'holder'
+    if ($null -ne $holder) { $attributes.Holder = $holder }
     $scale = Get-Field $place 'scale'
     if ($null -ne $scale) { $attributes.Scale = $scale }
     $tags = @('UptownArtOrigin') + @(Get-Field $place 'tag' @())

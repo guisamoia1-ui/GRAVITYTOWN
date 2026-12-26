@@ -68,10 +68,7 @@
         "HazardStripe": { "nodes": ["Kiosk__HazardStripe"], "texture": "HazardStripe", "material": "SmoothPlastic" },
         "SteelMetal": { "nodes": ["Kiosk__SteelMetal"], "texture": "SteelMetal", "material": "Metal" },
         "WoodLight": { "nodes": ["Kiosk__WoodLight"], "texture": "WoodLight", "material": "Wood" },
-        "CopperMetal": { "nodes": ["Kiosk__CopperMetal"], "texture": "CopperMetal", "material": "Metal" },
-        "EnamelTeal": { "nodes": ["Kiosk__EnamelTeal"], "texture": "EnamelTeal", "material": "SmoothPlastic" },
-        "IronDark": { "nodes": ["Kiosk__IronDark"], "texture": "IronDark", "material": "Metal" },
-        "BrassMetal": { "nodes": ["Kiosk__BrassMetal"], "texture": "BrassMetal", "material": "Metal" },
+        "Metals": { "nodes": ["Kiosk__CopperMetal", "Kiosk__EnamelTeal", "Kiosk__IronDark", "Kiosk__BrassMetal"], "members": ["CopperMetal", "EnamelTeal", "IronDark", "BrassMetal"], "texture": "Metals", "material": "Metal" },
         "Painted": { "nodes": ["Kiosk__EnamelCream", "Kiosk__EnamelRed", "Kiosk__CopoPapel", "Kiosk__Text"], "nodeColors": ["#e9d9b6", "#c4261d", "#efe3c8", "#2a2723"], "material": "SmoothPlastic" }
       }
     },
@@ -81,14 +78,10 @@
       "groups": {
         "BrickCream": { "nodes": ["Shop__BrickCream"], "texture": "BrickCream", "material": "Brick" },
         "Canvas": { "nodes": ["Shop__CanvasStripeCopper", "Awning__CanvasStripeCopper"], "texture": "CanvasStripeCopper", "material": "Fabric" },
-        "CopperMetal": { "nodes": ["Shop__CopperMetal"], "texture": "CopperMetal", "material": "Metal" },
-        "EnamelTeal": { "nodes": ["Shop__EnamelTeal"], "texture": "EnamelTeal", "material": "SmoothPlastic" },
+        "Metals": { "nodes": ["Shop__CopperMetal", "Shop__EnamelTeal", "Shop__IronDark", "Signs__IronDark", "Signs__BrassMetal"], "members": ["CopperMetal", "EnamelTeal", "IronDark", "IronDark", "BrassMetal"], "drop": [[2.2, 1.7, 2.9, 4.4, 3.1, 3.5]], "texture": "Metals", "material": "Metal" },
         "RoofMetal": { "nodes": ["Shop__RoofMetal"], "texture": "RoofMetal", "material": "Metal" },
-        "IronDark": { "nodes": ["Shop__IronDark", "Signs__IronDark"], "texture": "IronDark", "material": "Metal" },
-        "WoodDark": { "nodes": ["Shop__WoodDark", "Signs__WoodDark"], "texture": "WoodDark", "material": "Wood" },
-        "WoodLight": { "nodes": ["Shop__WoodLight"], "texture": "WoodLight", "material": "Wood" },
+        "Woods": { "nodes": ["Shop__WoodDark", "Signs__WoodDark", "Shop__WoodLight"], "members": ["WoodDark", "WoodDark", "WoodLight"], "texture": "Woods", "material": "Wood" },
         "Blackboard": { "nodes": ["Signs__Blackboard"], "texture": "Blackboard", "material": "Slate" },
-        "BrassMetal": { "nodes": ["Signs__BrassMetal"], "drop": [[2.2, 1.7, 2.9, 4.4, 3.1, 3.5]], "texture": "BrassMetal", "material": "Metal" },
         "Painted": {
           "drop": [[2.2, 1.7, 2.9, 4.4, 3.1, 3.5]],
           "nodes": ["Signs__EsmalteVerm", "Signs__EsmaltePetro", "Signs__EsmaltePlaca", "Signs__Text", "Signs__TextLit", "Signs__Text_2", "Signs__Text_3"],
@@ -104,10 +97,7 @@
       "groups": {
         "BrickRed": { "nodes": ["Gatehouse__BrickRed"], "texture": "BrickRed", "material": "Brick" },
         "BrickCream": { "nodes": ["Gatehouse__BrickCream"], "texture": "BrickCream", "material": "Brick" },
-        "BrassMetal": { "nodes": ["Gatehouse__BrassMetal"], "texture": "BrassMetal", "material": "Metal" },
-        "CopperMetal": { "nodes": ["Gatehouse__CopperMetal"], "texture": "CopperMetal", "material": "Metal" },
-        "EnamelTeal": { "nodes": ["Gatehouse__EnamelTeal"], "texture": "EnamelTeal", "material": "Metal" },
-        "IronDark": { "nodes": ["Gatehouse__IronDark"], "texture": "IronDark", "material": "Metal" },
+        "Metals": { "nodes": ["Gatehouse__BrassMetal", "Gatehouse__CopperMetal", "Gatehouse__EnamelTeal", "Gatehouse__IronDark"], "members": ["BrassMetal", "CopperMetal", "EnamelTeal", "IronDark"], "texture": "Metals", "material": "Metal" },
         "RoofMetal": { "nodes": ["Gatehouse__RoofMetal"], "texture": "RoofMetal", "material": "Metal" },
         "Painted": { "nodes": ["Gatehouse__EnamelCream"], "nodeColors": ["#e9d9b6"], "material": "SmoothPlastic" },
         "Bulbs": { "nodes": ["Gatehouse__Glow"], "color": "#d6702c", "material": "Neon" }
@@ -124,10 +114,44 @@
     "StationSignsA": {
       "glb": "assets/uptown/infrastructure/StationSignsA/StationSignsA.glb", "atlasSize": 1024,
       "groups": {
-        "Roof7Deliveries": { "nodes": ["SignRoof7Deliveries"], "texture": "atlas", "material": "SmoothPlastic", "centered": true },
-        "ClipIn": { "nodes": ["SignClipInBefore"], "texture": "atlas", "material": "SmoothPlastic", "centered": true }
+        "Roof7Deliveries": { "nodes": ["SignRoof7Deliveries"], "texture": "atlas", "material": "SmoothPlastic", "centered": true }
       },
-      "left out": "CLIP FIRST THEN CARGO, LISTEN FOR THE CLICK, LOCK BEFORE..., PREPARE and RECOVERY HOOK: extra steps or features GT-002 does not have"
+      "left out": "CLIP IN BEFORE SIX (gravity follows no hour: ClipInRailSign says CLIP IN), CLIP FIRST THEN CARGO, LISTEN FOR THE CLICK, LOCK BEFORE..., PREPARE and RECOVERY HOOK: extra steps or features GT-002 does not have"
+    },
+    "VisitorsRack": {
+      "glb": "assets/uptown/infrastructure/VisitorsRack/VisitorsRack.glb", "atlasSize": 512,
+      "groups": { "Rack": { "nodes": ["Rack"], "texture": "atlas", "material": "Metal" } },
+      "left out": "nothing; its printed words (CLIP IN BEFORE SIX) are covered by a plate with our own text"
+    },
+    "DeliverySchedulePost": {
+      "glb": "assets/uptown/infrastructure/DeliverySchedulePost/DeliverySchedulePost.glb", "atlasSize": 256,
+      "groups": { "Post": { "nodes": ["Post", "Sign"], "texture": "atlas", "material": "Metal" } },
+      "left out": "nothing; its printed hours are covered by a plate with the contracts that exist"
+    },
+    "ClipInRailSign": {
+      "glb": "assets/uptown/infrastructure/ClipInRailSign/ClipInRailSign.glb", "atlasSize": 256,
+      "groups": { "Sign": { "nodes": ["Sign"], "texture": "atlas", "material": "SmoothPlastic" } }
+    },
+    "VisitorAnchorStation": {
+      "glb": "assets/uptown/equipment/VisitorAnchorStation/VisitorAnchorStation.glb", "atlasSize": 512,
+      "groups": { "Station": { "nodes": ["Station", "Rail"], "texture": "atlas", "material": "Metal" } }
+    },
+    "RailSignaler": {
+      "glb": "assets/uptown/infrastructure/RailSignaler/RailSignaler.glb", "atlasSize": 256,
+      "groups": {
+        "Box": { "nodes": ["Box"], "texture": "atlas", "material": "Metal" },
+        "Lamp": { "nodes": ["Box_Glow"], "color": "#d6702c", "material": "Neon" },
+        "Flag": { "nodes": ["Flag"], "texture": "atlas", "material": "SmoothPlastic", "pivot": [0, -0.1, -0.18] },
+        "Hammer": { "nodes": ["Hammer"], "texture": "atlas", "material": "Metal", "pivot": [0.22, 0.2, 0.02] }
+      }
+    },
+    "MarketBasket": {
+      "glb": "assets/uptown/props/MarketBasket/MarketBasket.glb", "atlasSize": 512,
+      "groups": { "Basket": { "nodes": ["Basket", "Lid", "Latch"], "texture": "atlas", "material": "Fabric" } }
+    },
+    "Newspaper": {
+      "glb": "assets/uptown/props/Newspaper/Newspaper.glb", "atlasSize": 256,
+      "groups": { "Newspaper": { "nodes": ["Newspaper"], "texture": "atlas", "material": "Fabric" } }
     },
     "Mara": {
       "glb": "assets/uptown/characters/Mara/Mara.glb", "atlasSize": 512,
@@ -191,9 +215,16 @@
     }
   },
   "kit": {
-    "about": "Architecture drawn by tools/art/CityKit.cs and composed in tools/art/OldUptown.cs and ClockgateWard.cs, with the tiling materials of the library. How each material looks:",
+    "about": "Architecture drawn by tools/art/CityKit.cs and composed in tools/art/OldUptown.cs, ClockgateWard.cs, ArrivalWard.cs and Horizon.cs, with the tiling materials of the library. The materials of a family become one mesh: one texture without colour (grain) or one sheet of pictures, with the colours in the vertices (MeshPacker.cs).",
     "compositions": ["StreetNorth", "StreetSouth", "StreetFloor", "Ironwork", "HangingHouses", "UpperStreet", "BackAlleys", "LowerDock", "SkylineTown", "SkylineCapital",
-      "SquareFloor", "Belvedere", "ClockTower", "TowerBridge", "SquareNorth", "SquareSouth", "MarketHall", "GlassArcade", "TinkerRow", "ShaftRow", "SquareNet", "SquareLife", "YardLife", "SkylineAirship"],
+      "SquareFloor", "Belvedere", "ClockTower", "TowerBridge", "SquareNorth", "SquareSouth", "MarketHall", "GlassArcade", "TinkerRow", "ShaftRow", "SquareNet", "SquareLife", "YardLife", "SkylineAirship", "Arrival", "StreetClock", "CrateLoose", "CrateTied", "CrateFixed"],
+    "families": {
+      "Metals": { "of": ["EnamelTeal", "IronDark", "CopperMetal", "BrassMetal"], "grain": "EnamelTeal", "material": "Metal" },
+      "Woods": { "of": ["WoodDark", "WoodLight"], "grain": "WoodLight", "material": "Wood" },
+      "Plasters": { "of": ["PlasterCream", "PlasterTeal", "PlasterOchre"], "grain": "PlasterCream", "material": "Plaster" },
+      "Lights": { "of": ["WindowLit_A", "WindowLit_B", "WindowLit_C", "Glow", "SkyGlow", "GlassDark"], "sheet": ["WindowLit_A", "WindowLit_B", "WindowLit_C"], "material": "Neon" },
+      "Glazing": { "of": ["Glass", "GlassBelow"], "transparency": 0.7, "material": "SmoothPlastic" }
+    },
     "materials": {
       "BrickRed": { "texture": "BrickRed", "material": "Brick" },
       "BrickCream": { "texture": "BrickCream", "material": "Brick" },
@@ -221,7 +252,8 @@
       "Glow": { "color": "#d6702c", "material": "Neon" },
       "SkyGlow": { "color": "#b8743a", "material": "Neon" },
       "Paint": { "material": "SmoothPlastic" },
-      "Cloud": { "material": "SmoothPlastic" }
+      "Detail": { "material": "SmoothPlastic" },
+      "Mist": { "material": "SmoothPlastic", "transparency": 0.62 }
     }
   },
   "tileSize": { "default": 256, "BrickRed": 512, "BrickCream": 512, "StonePaving": 512, "CheckerPlate": 512, "Blackboard": 128 }

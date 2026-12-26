@@ -8,7 +8,8 @@
 -- simulation for several seconds, and that player's first grab was lost (GT-001 G02 and G03).
 --
 -- Everything here is decoration: no collision, no queries, no gameplay state. This is the one place that knows where
--- the art comes from, so moving to uploaded ids later changes only this module.
+-- the art comes from, so moving to uploaded ids later changes only this module. A client that cannot draw it gets
+-- PlainTown instead.
 
 local AssetService = game:GetService("AssetService")
 local CollectionService = game:GetService("CollectionService")
@@ -18,8 +19,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local ArtDecoder = require(script.Parent.ArtDecoder)
+local PlainTown = require(script.Parent.PlainTown)
 
-type GroupInfo = {
+export type GroupInfo = {
 	pieces: number,
 	center: { number },
 	material: string,
@@ -28,6 +30,7 @@ type GroupInfo = {
 	pivot: { number }?,
 	transparency: number?,
 	far: boolean?, -- part of the horizon: no shadows
+	near: boolean?, -- small things nobody misses from afar: no shadows, and LookControl shows them from near only
 }
 type AssetInfo = { groups: { [string]: GroupInfo }, attachments: { [string]: { number } } }
 type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number } }
@@ -37,6 +40,7 @@ local SLICE_SECONDS = 0.004 -- building may use this much of a frame
 local EDITABLE_PATIENCE_SECONDS = 10
 local PIECES_IN_WORK = 12 -- decoded pieces held in memory at the same time
 local EDITABLES_IN_WORK = 3
+local CARGO_ASSETS = { CrateMedium = true, CargoBoxRoof7 = true } -- the boxes of the contracts: they always show, if only as a plain box
 
 local LOCK_ASSET = "CargoLock"
 local DRUM_ANGLE = { OFF = 0, OPEN = 0, LOCKED = 180 } -- degrees about X, from the model's manifest
@@ -52,7 +56,11 @@ local UptownArt = {}
 local data = ReplicatedStorage:WaitForChild("GT002ArtData")
 local index: Index = HttpService:JSONDecode((data:WaitForChild("Index") :: StringValue).Value)
 local dressed: { [BasePart]: { Instance } } = {}
+-- To see and test the town of a client that is not allowed to build meshes: every build fails, as it would there.
+local blocked = ReplicatedStorage:WaitForChild("GravityTown"):GetAttribute("PlainTown") == true
 local ready = false
+local failures = 0
+local drawnHandlers: { (MeshPart, GroupInfo) -> () } = {}
 
 -- Time slicing: heavy steps call breathe(), which lets the frame go once building has used its share of it.
 local frame, sliceFrame, sliceStartedAt = 0, -1, 0
@@ -205,7 +213,7 @@ local function buildPart(assetName: string, groupName: string, info: GroupInfo):
 	part.Material = (Enum.Material :: any)[info.material]
 	part.Color = if info.color then Color3.fromRGB(info.color[1], info.color[2], info.color[3]) else Color3.new(1, 1, 1)
 	part.Transparency = info.transparency or 0
-	part.CastShadow = part.Material ~= Enum.Material.Neon and part.Transparency == 0 and not info.far
+	part.CastShadow = part.Material ~= Enum.Material.Neon and part.Transparency == 0 and not info.far and not info.near
 	if info.texture then
 		part.TextureContent = getTexture(info.texture)
 	end
@@ -220,6 +228,7 @@ end
 local getMeshes = once(function(assetName: string): { MeshPart }
 	local info = index.assets[assetName]
 	assert(info, `unknown art asset "{assetName}"`)
+	assert(not blocked, "building meshes is switched off")
 	-- The slow part is waiting for the engine to store each piece, so several pieces wait together.
 	local meshes: { MeshPart } = {}
 	local waiting, failure = 0, nil :: string?
@@ -247,6 +256,11 @@ UptownArt.getMeshes = getMeshes
 
 function UptownArt.has(assetName: string): boolean
 	return index.assets[assetName] ~= nil
+end
+
+-- Calls back for every mesh placed in the world, after it has its place.
+function UptownArt.onDrawn(handler: (MeshPart, GroupInfo) -> ())
+	table.insert(drawnHandlers, handler)
 end
 
 -- True once every placement that was in the world when this client started is drawn.
@@ -304,6 +318,11 @@ function UptownArt.dress(origin: BasePart)
 			end
 			part.Parent = origin.Parent
 			table.insert(parts, part)
+			if origin.Anchored then
+				for _, handler in drawnHandlers do
+					handler(part, index.assets[assetName].groups[part.Name])
+				end
+			end
 		end
 	end
 	if assetName == LOCK_ASSET and origin.Parent and not origin.Anchored then
@@ -326,8 +345,17 @@ end
 
 local function tryDress(origin: Instance)
 	if origin:IsA("BasePart") and origin:IsDescendantOf(workspace) then
-		local ok, message = pcall(UptownArt.dress, origin)
+		local plain = PlainTown.isShown()
+		local ok, message = true, nil :: any
+		if not plain then
+			ok, message = pcall(UptownArt.dress, origin)
+		end
+		if (plain or not ok) and not origin.Anchored and CARGO_ASSETS[origin:GetAttribute("Asset") :: any] then
+			dressed[origin] = { PlainTown.box(origin) }
+		end
 		if not ok then
+			failures += 1
+			PlainTown.standIn(origin)
 			warn(`[UptownArt] {origin:GetFullName()} stays undressed: {message}`)
 		end
 	end
@@ -387,6 +415,9 @@ function UptownArt.start()
 		end
 		while waiting > 0 do
 			task.wait()
+		end
+		if failures > #origins / 2 then -- no permission or no memory for editable meshes
+			PlainTown.show()
 		end
 		ready = true
 		if RunService:IsStudio() then

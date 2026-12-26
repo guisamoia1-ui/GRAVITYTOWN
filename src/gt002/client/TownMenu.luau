@@ -1,0 +1,103 @@
+--!strict
+-- TownMenu: the small button beside the courier's card. Two rows: skip or resume the first shift, and how much the town
+-- draws. Skipping asks once more, because a thumb may hit it by mistake; nothing is lost by it.
+
+local GuiService = game:GetService("GuiService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
+local Quality = require(script.Parent.Quality)
+local ShiftGuide = require(script.Parent.ShiftGuide)
+local UiKit = require(script.Parent.UiKit)
+
+local C = UiKit.Colors
+local WIDTH, ROW = 250, 44
+local SURE_SECONDS = 3
+
+local TownMenu = {}
+
+local panel: Frame
+local askedAt = -math.huge
+
+local function toggleShift()
+	local status = ShiftGuide.status()
+	if status == "SKIPPED" then
+		ShiftGuide.setSkipped(false)
+	elseif status == "ACTIVE" then
+		if os.clock() - askedAt < SURE_SECONDS then
+			askedAt = -math.huge
+			ShiftGuide.setSkipped(true)
+		else
+			askedAt = os.clock()
+		end
+	end
+end
+
+function TownMenu.isOpen(): boolean
+	return panel ~= nil and panel.Visible
+end
+
+function TownMenu.toggle()
+	panel.Visible = not panel.Visible
+	askedAt = -math.huge
+	if panel.Visible and UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
+		GuiService.SelectedObject = panel:FindFirstChild("Shift", true) :: GuiObject
+	elseif GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(panel) then
+		GuiService.SelectedObject = nil
+	end
+end
+
+function TownMenu.close()
+	if TownMenu.isOpen() then
+		TownMenu.toggle()
+	end
+end
+
+-- Returns the button and the function that keeps it beside the card.
+function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: number, side: number) -> ())
+	local button = UiKit.button(gui, "MenuButton", 20)
+	button.Text = "≡"
+	button.BackgroundColor3 = C.plate
+	button.BackgroundTransparency = 0.1
+	local edge = Instance.new("UIStroke")
+	edge.Color = C.copper
+	edge.Thickness = 2
+	edge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	edge.Parent = button
+
+	panel = UiKit.plate(gui, "TownMenu")
+	panel.BackgroundTransparency = 0.04
+	panel.Active = true
+	panel.Visible = false
+	panel.ZIndex = 5
+	panel.AutomaticSize = Enum.AutomaticSize.Y
+	panel.Size = UDim2.fromOffset(WIDTH, 0)
+	UiKit.pad(panel, 8, 8)
+	UiKit.stack(panel, 6)
+	local shift = UiKit.button(panel, "Shift", 14)
+	local visuals = UiKit.button(panel, "Visuals", 14)
+	for order, row in { shift, visuals } do
+		row.LayoutOrder = order
+		row.Size = UDim2.new(1, 0, 0, ROW)
+	end
+	shift.Activated:Connect(toggleShift)
+	visuals.Activated:Connect(Quality.nextChoice)
+
+	return button, function(left, top, side)
+		button.Position = UDim2.fromOffset(left, top)
+		button.Size = UDim2.fromOffset(side, side)
+		if not panel.Visible then
+			return
+		end
+		panel.Position = UDim2.fromOffset(math.max(12, math.min(left, gui.AbsoluteSize.X - WIDTH - 12)), top + side + 6)
+		local status, count, total = ShiftGuide.status()
+		local key = if status == "ACTIVE" and os.clock() - askedAt < SURE_SECONDS then "menu.shift.sure" else `menu.shift.{status}`
+		shift.Text = UptownStrings.get(key, { count = tostring(count), total = tostring(total) })
+		shift.Active, shift.AutoButtonColor = status ~= "DONE", status ~= "DONE"
+		visuals.Text = UptownStrings.get("menu.visuals", { level = UptownStrings.get(`quality.{Quality.getChoice()}`) })
+	end
+end
+
+return TownMenu

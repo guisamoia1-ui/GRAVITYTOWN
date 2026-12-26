@@ -1,6 +1,7 @@
 --!strict
--- CourierHud: wallet, objective and cargo in one small plate, the action button of the counter in reach, and short
--- messages. The clock, the anchor button and Back to Safety stay in the GT-001 HUD, which this never covers.
+-- CourierHud: shift, wallet, objective and cargo in one small plate, the action button of the counter in reach, and short
+-- messages. The clock, the anchor button and Back to Safety stay in the GT-001 HUD, which this never covers. ScreenFit
+-- says how both share a phone.
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
@@ -12,17 +13,25 @@ local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityClock = require(GravityLab:WaitForChild("GravityClock"))
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
-local SyncGate = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("SyncGate"))
+local PlayerInput = require(GravityLab:WaitForChild("Simulation"):WaitForChild("PlayerInput"))
+local Strings = require(GravityLab:WaitForChild("Strings"))
+local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
+local ScreenFit = require(lab:WaitForChild("ScreenFit"))
+local SyncGate = require(lab:WaitForChild("SyncGate"))
 local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
+local Dialogue = require(script.Parent.Dialogue)
+local ShiftGuide = require(script.Parent.ShiftGuide)
+local TownMenu = require(script.Parent.TownMenu)
 local UiKit = require(script.Parent.UiKit)
+local Vista = require(script.Parent.Vista)
 local Waypoint = require(script.Parent.Waypoint)
 
 local C = UiKit.Colors
 local CLOCK_HALF_WIDTH = 150 -- the GT-001 clock plate, at the top centre
 local CARD_WIDTH = 292
 local TOUCH_WIDTH, TOUCH_GAP = 132, 14
-local TOAST_SECONDS = { good = 3.5, bad = 2.5 }
+local TOAST_SECONDS = { good = 3.5, bad = 2.5, shift = 6 }
 
 local CourierHud = {}
 
@@ -51,8 +60,15 @@ function CourierHud.interact()
 	if view == nil or not SyncGate.isOpen() then
 		return
 	end
+	if Vista.isPlaying() then
+		Vista.cancel()
+		return
+	end
 	if ContractBoard.isOpen() then
 		ContractBoard.close()
+		return
+	end
+	if ShiftGuide.act(view.action) then
 		return
 	end
 	local contract = view.snapshot.contract
@@ -61,6 +77,30 @@ function CourierHud.interact()
 	elseif contract and (view.action == "PICK_UP" or view.action == "DELIVER") then
 		Courier.request(view.action, contract.id)
 	end
+end
+
+-- The name of a control as this player sees it: the button on the screen, or the key.
+local function controlNames(): { [string]: string }
+	local input = UserInputService.PreferredInput
+	if input == Enum.PreferredInput.Touch then
+		return { hold = Strings.get("action.hold"), safe = Strings.get("action.recover") }
+	end
+	local gamepad = input == Enum.PreferredInput.Gamepad
+	local function key(actionName: string): string
+		local action = PlayerInput.getAction(Players.LocalPlayer, actionName)
+		for _, binding in if action then action:GetChildren() else {} do
+			if binding:IsA("InputBinding") and binding.KeyCode ~= Enum.KeyCode.None then
+				local name = binding.KeyCode.Name
+				local ofGamepad = string.find(name, "^Button") ~= nil or string.find(name, "^DPad") ~= nil
+				if ofGamepad == gamepad then
+					local text = UserInputService:GetStringForKeyCode(binding.KeyCode)
+					return if text ~= "" then text else string.gsub(name, "^Button", "")
+				end
+			end
+		end
+		return "?"
+	end
+	return { hold = `[{key(PlayerInput.ANCHOR_ACTION)}]`, safe = `[{key(PlayerInput.RECOVER_ACTION)}]` }
 end
 
 function CourierHud.start()
@@ -80,11 +120,12 @@ function CourierHud.start()
 	card.AutomaticSize = Enum.AutomaticSize.Y
 	UiKit.pad(card, 12, 8)
 	UiKit.stack(card, 3)
+	local shift = UiKit.text(card, "Shift", 12, true, C.greenText)
 	local wallet = UiKit.text(card, "Wallet", 15, true, C.gold)
 	local objective = UiKit.text(card, "Objective", 17, true)
 	local hint = UiKit.text(card, "Hint", 13, false, C.muted)
 	local cargo = UiKit.text(card, "Cargo", 13, true)
-	for order, label in { wallet, objective, hint, cargo } do
+	for order, label in { shift, wallet, objective, hint, cargo } do
 		label.LayoutOrder = order
 		label.Size = UDim2.new(1, 0, 0, 0)
 		label.AutomaticSize = Enum.AutomaticSize.Y
@@ -109,6 +150,10 @@ function CourierHud.start()
 	local toastEdge = toast:FindFirstChildOfClass("UIStroke") :: UIStroke
 	local toastUntil = 0
 
+	local showDialogue = Dialogue.create(gui)
+	local menuButton, placeMenu = TownMenu.create(gui)
+	menuButton.Activated:Connect(TownMenu.toggle)
+
 	local function say(heading: string, text: string, good: boolean)
 		toastTitle.Text = heading
 		toastTitle.Visible = heading ~= ""
@@ -118,6 +163,16 @@ function CourierHud.start()
 		toastTitle.TextColor3 = C.greenText
 		toastEdge.Color = if good then C.green else C.red
 		toastUntil = os.clock() + (if good then TOAST_SECONDS.good else TOAST_SECONDS.bad)
+	end
+
+	ShiftGuide.onFinished = function()
+		say(UptownStrings.get("shift.done"), UptownStrings.get("shift.done.about"), true)
+		toastUntil = os.clock() + TOAST_SECONDS.shift
+		Dialogue.sayOnce("Clerk", "say.receive.RETURN")
+		local snapshot = Courier.getSnapshot()
+		if snapshot and not snapshot.upgrades.MK2 then
+			Dialogue.sayOnce("Clerk", "say.clerk.after")
+		end
 	end
 
 	Courier.onNotice(function(kind, data)
@@ -149,6 +204,8 @@ function CourierHud.start()
 		end)
 	end
 
+	newAction("MenuAction", { Enum.KeyCode.M, Enum.KeyCode.DPadUp }, TownMenu.toggle)
+
 	ContractBoard.create(gui)
 	local boardScale = Instance.new("UIScale")
 	boardScale.Parent = gui:FindFirstChild("ContractBoard")
@@ -161,17 +218,23 @@ function CourierHud.start()
 
 	local lastContract = ""
 
-	local function layout()
-		local size = gui.AbsoluteSize
+	local function layout(): ScreenFit.Fit
+		local fit = ScreenFit.of(gui)
+		local size = fit.size
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-		-- Never under the clock, however narrow the screen is.
-		local width = math.clamp(size.X / 2 - CLOCK_HALF_WIDTH - 24, 150, CARD_WIDTH)
-		card.Size = UDim2.fromOffset(width, 0)
-		local small = width < 230
-		objective.TextSize = if small then 14 else 17
-		wallet.TextSize = if small then 13 else 15
-		hint.Visible = not small
-		boardScale.Scale = math.clamp((size.Y - 72) / ContractBoard.TALLEST, 0.64, 1) -- between the clock and the lower edge
+		if fit.compact then
+			card.Position = UDim2.fromOffset(ScreenFit.CARD.X, ScreenFit.CARD.Y)
+			card.Size = UDim2.fromOffset(math.min(ScreenFit.CARD.WIDTH, size.X - ScreenFit.MENU - ScreenFit.GAP - 24), 0)
+			wallet.TextSize, objective.TextSize, hint.TextSize, cargo.TextSize, shift.TextSize = 12, 14, 12, 12, 11
+			boardScale.Scale = math.clamp(math.min((size.Y - 8) / ContractBoard.TALLEST, (size.X - 16) / ContractBoard.WIDTH), 0.5, 1)
+		else
+			card.Position = UDim2.fromOffset(12, 8)
+			-- Never under the clock, however narrow the window is.
+			card.Size = UDim2.fromOffset(math.clamp(size.X / 2 - CLOCK_HALF_WIDTH - 24 - ScreenFit.MENU, 180, CARD_WIDTH), 0)
+			wallet.TextSize, objective.TextSize, hint.TextSize, cargo.TextSize, shift.TextSize = 15, 17, 13, 13, 12
+			boardScale.Scale = math.clamp((size.Y - 72) / ContractBoard.TALLEST, 0.64, 1) -- between the clock and the lower edge
+		end
+		placeMenu(card.Position.X.Offset + card.Size.X.Offset + ScreenFit.GAP, card.Position.Y.Offset, if fit.compact or touch then ScreenFit.MENU else 36)
 		local boardShift = 0
 		if touch then
 			-- Above the thumb's HOLD ON button, which is always on the screen on a phone.
@@ -197,19 +260,39 @@ function CourierHud.start()
 			button.Size = UDim2.fromOffset(220, 48)
 			button.TextSize = 18
 		end
-		ContractBoard.setShift(boardShift)
+		ContractBoard.setShift(if fit.compact then math.max(boardShift, ContractBoard.WIDTH * boardScale.Scale / 2 + 8 - size.X / 2) else boardShift, fit.compact)
+		return fit
 	end
 
-	local function render()
-		layout()
+	local function render(deltaTime: number)
+		local fit = layout()
 		local view = Courier.view()
-		card.Visible = view ~= nil
+		local looking, boardOpen = Vista.isPlaying(), ContractBoard.isOpen()
+		-- On a phone the board takes the place of the card and of the messages.
+		card.Visible = view ~= nil and not looking and not (fit.compact and boardOpen)
+		menuButton.Visible = card.Visible
+		if not card.Visible then
+			TownMenu.close()
+		end
 		ContractBoard.update(view)
-		showWaypoint(if ContractBoard.isOpen() then nil else view)
+		showWaypoint(if boardOpen or looking then nil else view)
 		toast.Visible = os.clock() < toastUntil
+		local cardBottom = card.AbsolutePosition.Y - gui.AbsolutePosition.Y + card.AbsoluteSize.Y
+		if fit.compact then
+			local area = ScreenFit.messageArea(fit, cardBottom)
+			toast.Position = UDim2.fromOffset((area.Min.X + area.Max.X) / 2, area.Min.Y)
+		else
+			toast.Position = UDim2.new(0.5, 0, 0, 128)
+		end
+		showDialogue(deltaTime, fit, cardBottom, toast.Visible or boardOpen or TownMenu.isOpen())
 		if view == nil then
 			button.Visible = false
 			return
+		end
+		local status, count, total = ShiftGuide.status()
+		shift.Visible = status == "ACTIVE" and view.guidance ~= nil
+		if shift.Visible then
+			shift.Text = UptownStrings.get("shift.progress", { marks = string.rep("■", count) .. string.rep("□", total - count) })
 		end
 		local snapshot = view.snapshot
 		local contract = snapshot.contract
@@ -217,7 +300,9 @@ function CourierHud.start()
 			.. "   ·   "
 			.. UptownStrings.get("wallet.reputation", { reputation = tostring(snapshot.reputation) })
 		objective.Text = UptownStrings.get(view.titleKey)
-		hint.Text = UptownStrings.get(view.hintKey, { time = GravityClock.formatCountdown(view.remaining) })
+		local words = controlNames()
+		words.time = GravityClock.formatCountdown(view.remaining)
+		hint.Text = UptownStrings.get(view.hintKey, words)
 		if contract == nil then
 			cargo.Visible = false
 		else
@@ -234,14 +319,14 @@ function CourierHud.start()
 			ContractBoard.close()
 		end
 
-		local action = if SyncGate.isOpen() and not ContractBoard.isOpen() then view.action else nil
+		local action = if SyncGate.isOpen() and not ContractBoard.isOpen() and not looking then view.action else nil
 		button.Visible = action ~= nil
 		if action then
 			local keyboard = UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
 			local gamepad = UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
 			button.Text = (if keyboard then "[F]  " elseif gamepad then "[Y]  " else "") .. UptownStrings.get(`action.{action}`)
 			local ready = action ~= "DELIVER" or (contract ~= nil and contract.status == "IN_TRANSIT")
-			button.BackgroundColor3 = if not ready then C.disabled elseif action == "OPEN_BOARD" then C.plateLight else C.green
+			button.BackgroundColor3 = if not ready then C.disabled elseif action == "OPEN_BOARD" or action == "TALK" then C.plateLight elseif action == "LOOK" then C.copper else C.green
 		end
 		local pulse = action == "DELIVER" and not GuiService.ReducedMotionEnabled
 		button.BackgroundTransparency = if pulse then 0.1 + 0.1 * math.sin(os.clock() * 5) else 0.05

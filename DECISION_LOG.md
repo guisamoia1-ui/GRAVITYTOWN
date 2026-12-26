@@ -72,6 +72,9 @@ Direção expressa dos criadores: maximizar UPtown e torná-la jogável antes de
 ## D-035 — BASELINE: teste em celular físico adiado (2026-12-26, decisão dos criadores)
 "Autorizamos o adiamento do teste físico mobile para o primeiro playtest privado completo." GT-001-T1 fica **NOT RUN e sem aprovação**. Deixa de bloquear o GT-002.B e volta a ser obrigatório no primeiro playtest privado completo. Não autoriza publicar.
 
+## D-057 — BASELINE: place privado para o teste no celular (2026-12-26, decisão dos criadores)
+Os criadores autorizaram um place **novo e privado** com a build C, só para o teste no celular. Usar um place existente poria outro projeto em risco. Não vale para outra build, convites, lançamento público nem mudança de permissões. [Registro](development/qa/GT-ROBLOX-PUBLISH-AUDIT.md#publicação-privada-autorizada).
+
 ## Decisões técnicas do GT-002.B (2026-12-26, Claude, a validar pelos criadores na revisão)
 
 | ID | Estado | Decisão | Alternativas e motivo | Impacto |
@@ -96,3 +99,15 @@ A interpretação da D-037 e o ritmo de ganho (Mk II em cerca de 2 min no melhor
 | D-046 | EXPERIMENTO | Moradores são cenário: respiram, olham e acenam. Sem diálogo, rota ou IA. | Rigs completos custam caro e não são deste marco. | Ficam sempre sob telhado, com um volume fixo que impede atravessá-los. |
 | D-047 | EXPERIMENTO | O ponteiro da torre dá uma volta por fase de gravidade, não por hora do dia. | Um relógio comum seria só enfeite. | A mesma leitura do HUD, à distância e sem texto. |
 | D-048 | EXPERIMENTO | Uma build nova para cada marco. O script de construção recusa os nomes congelados. | Sobrescrever apagaria a comparação e o ponto de retorno. | O GT-002.B se reconstrói pela tag `gt-002b-checkpoint-a`. |
+
+## Decisões técnicas do GT-004-U (2026-12-26, Claude, a validar pelos criadores na revisão)
+
+| ID | Estado | Decisão | Alternativas e motivo | Impacto |
+|---|---|---|---|---|
+| D-049 | EXPERIMENTO | O turno só observa: uma regra pura no cliente lê o estado que o servidor já envia. | Um tutorial no servidor teria poder sobre dinheiro, posição ou relógio. | Não paga, não teleporta, não pede nada ao servidor. Pular, retomar ou fazer fora de ordem sempre funciona. |
+| D-050 | EXPERIMENTO | Segurar um anel com mais de 22 s de DOWN pela frente já conclui a lição. | Obrigar a esperar a virada criaria até um minuto parado. | Quem chega perto da virada vive a cena completa; quem chega cedo segue trabalhando. |
+| D-051 | EXPERIMENTO | O nível gráfico segue o tempo medido de cada quadro, nunca o tipo de entrada. | Toque não é sinônimo de aparelho fraco. | Três níveis e `AUTO`. Nenhum altera colisão, anel, balcão, placa ou rede. |
+| D-052 | EXPERIMENTO | Materiais parecidos viram uma malha só, com a cor nos vértices. | Uma malha por material era o maior custo de desenho da cidade. | Menos draw calls com a mesma aparência. Continua sem upload. |
+| D-053 | EXPERIMENTO | Sem permissão para malhas geradas, o jogo mostra os colisores com cores lisas. | O Roblox bloqueia `EditableMesh` em experiências publicadas até o dono permitir. Sem isso, a cidade publicada ficaria invisível. | Todo contrato continua jogável. A cidade completa publicada depende da permissão ou de assets enviados. |
+| D-054 | EXPERIMENTO | O balcão da torre ganhou uma passagem e um checkpoint. | Quem voltava à praça durante UP ficava ilhado sob o toldo, sem caminho coberto. | "Coberto é seguro" vale também ali: a torre liga o balcão ao jardim e ao mercado. |
+| D-055 | EXPERIMENTO | O horizonte são bairros em alturas diferentes, com neblina embaixo, e não anéis de casas. | Os anéis pareciam muralha e eram repetidos. | Silhueta mais forte com menos geometria. É cenário: nada ali é acessível ou prometido. |
