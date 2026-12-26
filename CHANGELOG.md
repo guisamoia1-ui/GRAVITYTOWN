@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.7.0-roofline — 2026-12-26 (GT-U02.A, candidato local; aguardando revisão dos criadores)
+**Added**
+- Roofline, o primeiro bairro fora do quarteirão fundador: torre com escada coberta, coluna de gravidade, doca, ponte habitada, Ridge Street, travessa, pátio, passadiço e estação.
+- Três contratos com a licença Certified Courier: Rope for the Loft, Number Three e Empty Spools.
+- Cidade em dados: um bairro é uma planta em JSON e um módulo de conteúdo. Mapa, limites, checkpoints, guia, contratos, falas e testes saem deles, sem mexer nos sistemas.
+- Guia por ruas: a etiqueta leva pelo caminho coberto ou pelo atalho da fase, e diz quando esperar.
+- `MAP OF UPTOWN` no menu: os 16 bairros, quais estão abertos e "me leve até lá".
+- Verificador de plantas (`tools/check-wards.ps1`): buracos, frestas entre redes, corredores bloqueados e objetos na rua, em menos de um segundo por bairro.
+- Suíte `WARD`, que serve para qualquer bairro, e 19 testes unitários.
+
+**Changed**
+- Cada bairro é montado quando alguém chega perto e sai de cena quando se afasta; de longe fica a silhueta.
+- A atendente e o quadro mostram o trabalho que pede licença, com o motivo quando ainda não dá para aceitar.
+
+**Known issues**
+- Três vistas passam do orçamento de desenho por até 1,7% (GT-U02A-C1).
+- Celular físico, Data Store real e jogador novo de verdade: não testados.
+
+**Tests:** [relatório](development/qa/GT-U02A-QA.md). As builds A, B, C e D não mudaram.
+
 ## v0.6.0-courier-file — 2026-12-26 (GT-005, candidato; aguardando revisão dos criadores)
 **Added**
 - Progresso salvo: Credits, Reputação, Mk II, licenças, entregas e o ponto do primeiro turno voltam com o jogador. O jogo só diz que salvou depois da confirmação.
