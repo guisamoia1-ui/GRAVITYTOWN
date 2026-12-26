@@ -417,12 +417,15 @@ local function rival()
 end
 
 local function late()
-	local snapshotReady = drive(10, function()
-		return Courier.getSnapshot() ~= nil
-	end)
+	-- Real seconds: a late client's time() jumps to the server's when it synchronizes, and a deadline on it would pass at once.
+	local deadline = os.clock() + 10
+	while Courier.getSnapshot() == nil and os.clock() < deadline do
+		task.wait()
+	end
+	local snapshotReady = Courier.getSnapshot() ~= nil
 	local own = Courier.getSnapshot()
 	check("D01", "a late client starts with its own empty state", snapshotReady and own.credits == 0 and own.contract == nil and next(own.upgrades) == nil,
-		if own then `{own.credits} Credits` else "no state")
+		if own then `{own.credits} Credits, {own.reputation} Rep, upgrades {next(own.upgrades)}, contract {own.contract and own.contract.templateId}, user {player.UserId}` else "no state")
 	local function other(role: string): Player?
 		for _, candidate in Players:GetPlayers() do
 			if candidate:GetAttribute("TestRole") == role then

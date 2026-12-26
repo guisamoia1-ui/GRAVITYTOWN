@@ -34,6 +34,7 @@
 - [Economia e monetização](systems/ECONOMY_MONETIZATION.md)
 - [UI, tutorial e acessibilidade](systems/PLAYER_EXPERIENCE.md)
 - [Mapa vertical e distritos](world/DISTRICTS.md)
+- [Uptown jogável: mapa e conexões dos 16 bairros](world/UPTOWN_TOPOLOGY.md)
 - [Direção artística e narrativa audiovisual](world/ART_DIRECTION.md)
 
 ## Fluxo oficial

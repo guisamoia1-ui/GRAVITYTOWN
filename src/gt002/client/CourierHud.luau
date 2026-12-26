@@ -154,7 +154,7 @@ function CourierHud.start()
 
 	-- Good news queue up, because one delivery can bring a receipt, a licence and the end of the shift at once. A refusal
 	-- answers what was just pressed, so it goes first.
-	type Toast = { heading: string, text: string, good: boolean, left: number }
+	type Toast = { heading: string, text: string, good: boolean, left: number, shown: boolean }
 	local toasts: { Toast } = {}
 
 	local function showToast(deltaTime: number)
@@ -171,6 +171,16 @@ function CourierHud.start()
 		toastText.TextColor3 = if now.good then C.gold else C.cream
 		toastTitle.TextColor3 = C.greenText
 		toastEdge.Color = if now.good then C.green else C.red
+		-- A receipt that a refusal pushed aside was already read: its time keeps running, so the two never add up and whoever
+		-- received the box still gets to say thank you.
+		local behind = toasts[2]
+		if not now.good and behind and behind.shown then
+			behind.left -= deltaTime
+			if behind.left <= 0 then
+				table.remove(toasts, 2)
+			end
+		end
+		now.shown = true
 		now.left = math.min(now.left - deltaTime, if toasts[2] then TOAST_SHARED_SECONDS else math.huge)
 		if now.left <= 0 then
 			table.remove(toasts, 1)
@@ -182,7 +192,7 @@ function CourierHud.start()
 	menuButton.Activated:Connect(TownMenu.toggle)
 
 	local function say(heading: string, text: string, good: boolean, seconds: number?)
-		local entry = { heading = heading, text = text, good = good, left = seconds or (if good then TOAST_SECONDS.good else TOAST_SECONDS.bad) }
+		local entry = { heading = heading, text = text, good = good, left = seconds or (if good then TOAST_SECONDS.good else TOAST_SECONDS.bad), shown = false }
 		if good then
 			table.insert(toasts, entry)
 			return
