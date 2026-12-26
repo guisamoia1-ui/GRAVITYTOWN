@@ -105,3 +105,7 @@ GT-005 PROPOSED/READY para execução local quando criador enviar prompt: [playt
 
 ## Produção escalável — D-SCALE-01 (26/12/2026)
 Aplicar [padrão de produção](SCALABLE_PRODUCTION_STANDARD.md) em GT005 e seguintes sem invalidar o trabalho em andamento. Completar cada loop funcional e a prova de extensão antes de depender dele; manter IDs, interfaces, migrações e configs comuns às facções. Registrar polimento P2/P3 não impeditivo em lote por etapa, não interromper a expansão para microajustes; P0/P1 pertinentes, qualidade essencial, QA e segurança continuam gates. Monitorar [peso do Git](REPOSITORY_ASSET_POLICY.md) nos marcos; preservar mídia/builds, sem migração ou reescrita sem autorização. Nenhuma alteração do estado real da build publicada; sincronizar os registros mais recentes da branch C antes de começar próxima execução.
+
+
+## Feedback do criador — Build C (26/12/2026)
+[Relato e encaminhamento](GT-004U-CREATOR-PLAYTEST-FEEDBACK.md): direção visual de Studio positiva, tutorial confuso (GT-004U-UX-ONB: observar primeiro jogador, correção proporcional no próximo lote de QA; P1 se bloquear primeira rota), qualidade privada inferior relatada (hipótese PlainTown/GT-004U-P1, confirmar configuração e erro real). Não interromper GT005 nem fazer rework cosmético; manter gates de segurança/gameplay/mobile e seguir produção escalável. Nenhuma aprovação de teste completo/publicação nova inferida.
