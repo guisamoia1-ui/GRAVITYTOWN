@@ -9,10 +9,13 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityState = require(GravityLab:WaitForChild("GravityState"))
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local Atlas = require(GravityTown:WaitForChild("Atlas"))
+local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local Objective = require(GravityTown:WaitForChild("Objective"))
 local FirstShift = require(GravityTown:WaitForChild("FirstShift"))
 local Terminals = require(GravityTown:WaitForChild("Terminals"))
+local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local DisplayClock = require(lab:WaitForChild("DisplayClock"))
 local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
@@ -25,6 +28,7 @@ export type View = {
 	action: Objective.Action?,
 	target: string,
 	point: Vector3?, -- where the target is
+	way: Wayfinder.Step?, -- the next corner on the way there; nil where one simply walks towards it
 	pointKey: string, -- its name
 	titleKey: string,
 	hintKey: string,
@@ -42,6 +46,7 @@ export type Guide = {
 }
 
 local SYNC_RETRY_SECONDS = 2
+local TURN_SECONDS = 9 -- this close to a flip, the way of the coming phase counts
 
 local Courier = {}
 
@@ -51,6 +56,9 @@ local snapshot: Objective.Snapshot? = nil
 local save: Save = { status = "LOADING", saved = false, durable = false }
 local noticeHandlers: { (kind: string, data: any) -> () } = {}
 local guide: Guide? = nil
+local lead: string? = nil -- a ward chosen on the map
+local ways: { [string]: Wayfinder.Way } = {} -- to the last targets, by target and phase
+local waysKept = 0
 
 function Courier.getSnapshot(): Objective.Snapshot?
 	return snapshot
@@ -80,6 +88,44 @@ local function positionOf(target: string): Vector3?
 		end
 	end
 	return nil
+end
+
+-- Leads to a ward until it is reached, or nowhere. Work in hand always comes first.
+function Courier.setLead(wardId: string?)
+	lead = if wardId and CityMap.isOpen(wardId) then wardId else nil
+end
+
+function Courier.getLead(): string?
+	return lead
+end
+
+-- Where somebody who walks into a ward arrives first.
+local function entranceOf(wardId: string): Vector3?
+	local chart = Atlas.map.charts[wardId]
+	return if chart then chart.nodes[math.min(3, #chart.nodes)] else nil
+end
+
+-- The next corner towards a point. In the founding block the marker stands on the counter itself, as it always did.
+local function wayTo(name: string, point: Vector3, position: Vector3, phase: string, remaining: number): Wayfinder.Step?
+	local from, to = Atlas.wardAt(position), Atlas.wardAt(point)
+	if from == nil or to == nil or (from == to and from == "CLOCKGATE") then
+		return nil
+	end
+	local coming = if remaining < TURN_SECONDS then (if phase == "UP" then "DOWN" else "UP") else phase
+	local key = `{name}/{coming}`
+	if ways[key] == nil then
+		if waysKept > 12 then
+			table.clear(ways)
+			waysKept = 0
+		end
+		local way = Wayfinder.to(Atlas.map, point, coming)
+		if way == nil then
+			return nil
+		end
+		ways[key] = way
+		waysKept += 1
+	end
+	return Wayfinder.step(Atlas.map, ways[key], position)
 end
 
 function Courier.onNotice(handler: (kind: string, data: any) -> ())
@@ -113,9 +159,11 @@ function Courier.view(): View?
 	local situation: FirstShift.Situation = {
 		terminalId = terminalId,
 		nearestBoard = nearestBoard,
+		position = position,
 		height = position.Y,
 		heights = heights,
 		phase = clock.phase,
+		ward = Atlas.wardAt(position),
 		phaseId = clock.phaseId,
 		anchored = root:GetAttribute("GT_State") == "ANCHORED",
 		remaining = clock.remaining,
@@ -126,17 +174,33 @@ function Courier.view(): View?
 	if guide then
 		action = guide.action(snapshot, situation, action)
 	end
+	local target, titleKey, hintKey = objective.target, objective.titleKey, objective.hintKey
+	local point = positionOf(target)
+	local pointKey = `terminal.{target}`
+	if lead and situation.ward == lead then
+		lead = nil
+	elseif lead and snapshot.contract == nil then
+		target, point = `ward/{lead}`, entranceOf(lead)
+		pointKey, titleKey, hintKey = `ward.{lead}`, "map.lead", "map.lead.hint"
+	end
+	local way = if point then wayTo(target, point, position, clock.phase, clock.remaining) else nil
+	if way and way.leap == clock.phase then
+		hintKey = `hint.way.{way.leap}`
+	elseif way and way.wait then
+		hintKey = `hint.way.wait.{way.wait}`
+	end
 	return {
 		snapshot = snapshot,
 		situation = situation,
 		position = position,
 		remaining = clock.remaining,
 		action = action,
-		target = objective.target,
-		point = positionOf(objective.target),
-		pointKey = `terminal.{objective.target}`,
-		titleKey = objective.titleKey,
-		hintKey = objective.hintKey,
+		target = target,
+		point = point,
+		way = way,
+		pointKey = pointKey,
+		titleKey = titleKey,
+		hintKey = hintKey,
 		recommend = if guidance then guidance.recommend else nil,
 		guidance = guidance,
 	}

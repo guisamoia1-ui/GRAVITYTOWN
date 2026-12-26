@@ -69,6 +69,14 @@ local function adopt(origin: Instance)
 		end
 	end
 	origin.Parent.ChildAdded:Connect(add)
+	origin.Parent.ChildRemoved:Connect(function(part) -- the drawing of a ward goes when everybody has left it
+		for i = #person.limbs, 1, -1 do
+			if person.limbs[i].part == part then
+				table.remove(person.limbs, i)
+			end
+		end
+		person.whole = person.whole or #person.limbs == 0
+	end)
 	for _, part in origin.Parent:GetChildren() do
 		add(part)
 	end
@@ -100,6 +108,20 @@ function Townsfolk.gesture(name: string)
 			person.noddedAt = os.clock()
 		end
 	end
+end
+
+-- The name of whoever stands closest, within `reach` studs, or nil.
+function Townsfolk.nearest(position: Vector3, reach: number): string?
+	local name: string?, best = nil, reach
+	for origin in people do
+		if origin.Parent then
+			local gap = ((origin :: BasePart).Position + Vector3.new(0, 3, 0) - position).Magnitude
+			if gap < best then
+				name, best = origin.Parent.Name, gap
+			end
+		end
+	end
+	return name
 end
 
 -- 0 with the arm down, 1 with the hand up.

@@ -8,7 +8,7 @@ if not RunService:IsStudio() then
 	return
 end
 
-local OLDER = { GT001 = true, GT002LOOP = true, GT002ART = true, GTU01 = true }
+local OLDER = { GT001 = true, GT002LOOP = true, GT002ART = true, GTU01 = true, WARD = true }
 
 local ok, args = pcall(function()
 	return game:GetService("StudioTestService"):GetTestArgs()

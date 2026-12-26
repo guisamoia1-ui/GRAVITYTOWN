@@ -16,5 +16,6 @@ ProfileConfig.Attempts = 5
 ProfileConfig.RetryBaseSeconds = 0.8
 ProfileConfig.RetryCapSeconds = 16
 ProfileConfig.LockedRetrySeconds = 5
+ProfileConfig.RestCapSeconds = 60 -- longest pause between two rounds of retries; shorter than the lock lasts
 
 return ProfileConfig

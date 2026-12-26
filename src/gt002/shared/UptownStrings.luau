@@ -1,6 +1,8 @@
 --!strict
 -- UptownStrings: the texts of the town that players read, by key. Same rules as GravityLab.Strings: English first, never
--- hardcode text elsewhere.
+-- hardcode text elsewhere. The wards beyond the founding block bring their own words (Wards/<ID>.luau).
+
+local Wards = require(script.Parent.Wards)
 
 local en: { [string]: string } = {
 	["board.next.up"] = "GRAVITY UP IN",
@@ -125,13 +127,13 @@ local en: { [string]: string } = {
 	["say.sign.release"] = "GRAVITY UP. Let go and steer to the deck of Roof 7.",
 	["say.receive.UPPER"] = "From the street, in one turn? You'll do.",
 	["say.nico.arrive"] = "Catch your breath and come look at this.",
-	["say.nico.view"] = "All of that is Uptown. The white towers are the Upper District. That road isn't open yet.",
+	["say.nico.view"] = "All of that is Uptown. Those roofs past the tower are the Roofline: a certified courier has work there.",
 	["say.nico.return"] = "This crate goes back to Dispatch. Never go down with empty hands.",
 	["say.nico.wait"] = "Wait on the deck till the board says DOWN. The covered bridge has the best view in town.",
 	["say.receive.RETURN"] = "Up and back, one piece. First shift done, courier.",
 	["say.clerk.after"] = "Save up for the Mk II controller. It steers better in the air, and there's always another box.",
 
-	["say.clerk.license.CERTIFIED"] = "Certified. That's the card the Upper District asks for. Keep it: the road up is being built.",
+	["say.clerk.license.CERTIFIED"] = "Certified. The Roofline takes that card: up the Windlass Tower, behind the garden walk.",
 
 	["say.clerk.talk1"] = "Every box out of here is locked. That's why they still send us boxes.",
 	["say.clerk.talk2"] = "The bell swings ten seconds before the turn. Ten seconds is plenty, if you listen.",
@@ -162,6 +164,7 @@ local en: { [string]: string } = {
 	["license.next"] = "Next: {license}",
 	["license.reputation"] = "{have}/{need} Reputation",
 	["license.CERTIFIED.soon"] = "Cleared for the Upper District. The road up is still being built.",
+	["license.CERTIFIED.open"] = "Cleared for work on the Roofline and beyond.",
 
 	["save.LOADING"] = "Finding your courier file",
 	["save.LOADING.hint"] = "You can look around. Contracts open when it is here.",
@@ -175,6 +178,7 @@ local en: { [string]: string } = {
 	["save.RETRYING.menu"] = "Not saved yet. Trying again...",
 	["save.GUEST.menu"] = "This visit is not saved",
 	["save.LOST.menu"] = "Open in another server",
+	["save.pending.card"] = "Saving your last delivery...",
 	["save.saved"] = "Progress saved",
 	["save.saving"] = "Saving...",
 	["save.memory"] = "Test session: progress is not kept",
@@ -211,6 +215,9 @@ local en: { [string]: string } = {
 	["wallet.reputation"] = "{reputation} Rep",
 	["reward"] = "{credits} Credits  +{reputation} Rep",
 
+	["objective.next"] = "Take a contract at {place}",
+	["objective.pickup"] = "Pick up the cargo at {place}",
+	["objective.deliver"] = "Deliver to {place}",
 	["objective.first"] = "Collect your first delivery",
 	["objective.next.DISPATCH_GROUND"] = "Take a contract at Dispatch",
 	["objective.next.ROOF7_UPPER"] = "Take a contract at Roof 7",
@@ -227,6 +234,10 @@ local en: { [string]: string } = {
 	["hint.first.far"] = "The Dispatch counter is on the main street.",
 	["hint.next"] = "Every delivery pays Credits and Reputation.",
 	["hint.pickup"] = "The lock closes once it is on your back.",
+	["hint.way.UP"] = "Gravity is UP: hold a ring at the edge, let go and steer.",
+	["hint.way.DOWN"] = "Gravity is DOWN: step off here and steer with your feet.",
+	["hint.way.wait.UP"] = "From here gravity carries you, once it is UP. Wait under the roof.",
+	["hint.way.wait.DOWN"] = "The way on is open sky. Wait under the roof until gravity is DOWN.",
 	["hint.level"] = "Across the street. Works in any gravity.",
 	["hint.tower.down"] = "Straight down the main street, on the square.",
 	["hint.tower.up"] = "The Glass Arcade behind Dispatch is covered all the way.",
@@ -245,12 +256,43 @@ local en: { [string]: string } = {
 	["cargo.OPEN"] = "LOCK OPEN",
 	["cargo.LOCKED"] = "LOCKED",
 
+	["map.title"] = "UPTOWN",
+	["map.open"] = "OPEN",
+	["map.here"] = "YOU ARE HERE",
+	["map.closed"] = "NOT OPEN YET",
+	["map.count"] = "{open} of {all} wards open  ·  choose one to be led there",
+	["map.lead"] = "On the way to {place}",
+	["map.lead.hint"] = "Follow the marker. Open the map again to stop.",
+	["menu.map"] = "MAP OF UPTOWN",
+	["district.OLD_UPTOWN"] = "Old Uptown",
+	["district.UPPER_DISTRICT"] = "Upper District",
+	["district.HANGING_GARDENS"] = "Hanging Gardens",
+	["district.CLOUD_HARBOR"] = "Cloud Harbor",
+	["district.SKY_CAPITAL"] = "Sky Capital",
+	["ward.CLOCKGATE"] = "Clockgate",
+	["ward.TANNERS_STEPS"] = "Tanner's Steps",
+	["ward.TRAMSHED"] = "Tramshed",
+	["ward.MILLRACE"] = "Millrace",
+	["ward.ROOFLINE"] = "Roofline",
+	["ward.CHIMNEY_ROW"] = "Chimney Row",
+	["ward.KITE_GREEN"] = "Kite Green",
+	["ward.GLASSHOUSE_TERRACES"] = "Glasshouse Terraces",
+	["ward.APOTHECARY_WALK"] = "Apothecary Walk",
+	["ward.WATERSTAIR"] = "Waterstair",
+	["ward.LONG_PIER"] = "Long Pier",
+	["ward.RIGGERS_REST"] = "Riggers' Rest",
+	["ward.BONDED_STORES"] = "Bonded Stores",
+	["ward.WHITE_STAIRS"] = "White Stairs",
+	["ward.ARCHIVE_HILL"] = "Archive Hill",
+	["ward.OBSERVATORY_QUAY"] = "Observatory Quay",
+
 	["action.OPEN_BOARD"] = "CONTRACTS",
 	["action.PICK_UP"] = "PICK UP",
 	["action.DELIVER"] = "DELIVER",
 
 	["menu.title"] = "{terminal} board",
 	["menu.accept"] = "ACCEPT",
+	["menu.license"] = "CERTIFIED ONLY",
 	["menu.not_yet"] = "AFTER THE FLIP",
 	["menu.busy"] = "ONE AT A TIME",
 	["menu.active"] = "ACTIVE",
@@ -274,6 +316,7 @@ local en: { [string]: string } = {
 	["refused.UNKNOWN"] = "That is not on offer.",
 	["refused.BUSY"] = "Finish or cancel your contract first.",
 	["refused.WRONG_PLACE"] = "Go to the right counter for that.",
+	["refused.NEEDS_LICENSE"] = "That work needs a licence. The menu says what is missing.",
 	["refused.NOT_YET"] = "The next order for them comes when gravity flips.",
 	["refused.NOT_READY"] = "Not yet.",
 	["refused.NO_CONTRACT"] = "You have no contract.",
@@ -282,6 +325,20 @@ local en: { [string]: string } = {
 	["refused.OWNED"] = "You already have it.",
 	["refused.NOT_ENOUGH"] = "Not enough Credits yet.",
 }
+
+for _, ward in Wards.list do
+	for key, text in ward.text do
+		en[key] = text
+	end
+	for id in ward.counters do
+		for _, moment in { "next", "pickup", "deliver" } do
+			local key = `objective.{moment}.{id}`
+			if en[key] == nil then
+				en[key] = string.gsub(en[`objective.{moment}`], "{place}", en[`terminal.{id}`])
+			end
+		end
+	end
+end
 
 local UptownStrings = {}
 

@@ -1,0 +1,421 @@
+--!strict
+-- Ward suite, client half. Waits for the folder that only the server half creates. The avatar moves by the stick and the
+-- keys of a person; only where a role starts is set by the server.
+
+local RunService = game:GetService("RunService")
+if not RunService:IsStudio() then
+	return
+end
+
+local CollectionService = game:GetService("CollectionService")
+local LogService = game:GetService("LogService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local folder = ReplicatedStorage:WaitForChild("WardTest", 5)
+if folder == nil then
+	return
+end
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local Atlas = require(GravityTown:WaitForChild("Atlas"))
+local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
+local GravityState = require(GravityLab:WaitForChild("GravityState")) :: any
+local Terminals = require(GravityTown:WaitForChild("Terminals"))
+local Wards = require(GravityTown:WaitForChild("Wards"))
+local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
+local WorldRegistry = require(GravityLab:WaitForChild("WorldRegistry"))
+local request = GravityTown:WaitForChild("Net"):WaitForChild("Request") :: RemoteEvent
+local report = folder:WaitForChild("Report") :: RemoteEvent
+local ask = folder:WaitForChild("Ask") :: RemoteFunction
+local player = Players.LocalPlayer
+local scripts = player:WaitForChild("PlayerScripts")
+local lab = scripts:WaitForChild("GravityLabClient")
+local town = scripts:WaitForChild("GravityTownClient")
+local SyncGate = require(lab:WaitForChild("SyncGate")) :: any
+local DisplayClock = require(lab:WaitForChild("DisplayClock")) :: any
+local Courier = require(town:WaitForChild("Courier")) :: any
+local UptownArt = require(town:WaitForChild("UptownArt")) :: any
+local WardArt = require(town:WaitForChild("WardArt")) :: any
+
+local wardId = folder:GetAttribute("Ward") :: string
+local ward = Wards.byId[wardId]
+local chart = Atlas.map.charts[wardId]
+local HIP = Vector3.new(0, 3, 0)
+
+local function check(id: string, name: string, pass: boolean, detail: string?)
+	report:FireServer("check", id, name, pass, detail or "")
+end
+LogService.MessageOut:Connect(function(message, kind)
+	if kind == Enum.MessageType.MessageError and not string.find(message, "CoreGui", 1, true) and not string.find(message, "Script Context", 1, true) then
+		report:FireServer("problem", message)
+	end
+end)
+
+local refusals: { string } = {}
+Courier.onNotice(function(kind: string, data: any)
+	if kind == "REFUSED" then
+		table.insert(refusals, data.reason)
+	end
+end)
+
+-- Pilot ----------------------------------------------------------------------------------------------------
+
+local function scripted(action: Instance): any
+	local binding = Instance.new("InputBinding")
+	binding.Name = "TestBinding"
+	binding.Type = Enum.InputBindingType.Scriptable
+	binding.Parent = action
+	return binding
+end
+
+local moveBinding = scripted(player:WaitForChild("InputContexts"):WaitForChild("CharacterContext"):WaitForChild("MoveAction"))
+local interactBinding = scripted(GravityTown:WaitForChild("CourierContext"):WaitForChild("InteractAction"))
+
+local function root(): BasePart
+	local character = player.Character or player.CharacterAdded:Wait()
+	return character:WaitForChild("HumanoidRootPart") :: BasePart
+end
+local function stateOf(): string
+	return tostring(root():GetAttribute("GT_State"))
+end
+local function clock(): any
+	return GravityState.resolve(DisplayClock.now())
+end
+local function stop()
+	moveBinding:Fire(Vector2.zero)
+end
+local function push(direction: Vector3)
+	local camera = workspace.CurrentCamera.CFrame
+	local flat = (direction * Vector3.new(1, 0, 1))
+	if flat.Magnitude < 0.01 then
+		stop()
+		return
+	end
+	local forward = (camera.LookVector * Vector3.new(1, 0, 1)).Unit
+	local right = (camera.RightVector * Vector3.new(1, 0, 1)).Unit
+	moveBinding:Fire(Vector2.new(flat.Unit:Dot(right), flat.Unit:Dot(forward)))
+end
+local function press(binding: any)
+	binding:Fire(true)
+	task.wait(0.05)
+	binding:Fire(false)
+	task.wait(0.05)
+end
+local function waitUntil(seconds: number, ready: () -> any): boolean
+	local deadline = os.clock() + seconds
+	while os.clock() < deadline do
+		if ready() then
+			return true
+		end
+		task.wait()
+	end
+	return false
+end
+local function place(point: Vector3)
+	ask:InvokeServer("place", point)
+	waitUntil(2, function()
+		return (root().Position - point).Magnitude < 6
+	end)
+	task.wait(0.35)
+end
+local function send(action: any, id: any): string
+	local since = #refusals
+	request:FireServer(action, id)
+	waitUntil(0.8, function()
+		return #refusals > since
+	end)
+	return refusals[since + 1] or ""
+end
+local function contractOf(): any
+	local snapshot = Courier.getSnapshot()
+	return snapshot and snapshot.contract
+end
+local function waitStatus(status: string?): boolean
+	return waitUntil(2.5, function()
+		local contract = contractOf()
+		return (if contract then contract.status else nil) == status
+	end)
+end
+
+-- Goes to a point of the city as a courier would: along the streets, by the quick ways of the running phase, waiting under
+-- cover where the way on belongs to the other phase. Returns the seconds it took, or nil and where it got stuck.
+local TURN_SECONDS = 6
+local FLIGHT_SECONDS = 45 -- a quick way may end under a net, until gravity turns again
+local function travel(target: Vector3, limit: number): (number?, string)
+	local map = Atlas.map
+	local startedAt = os.clock()
+	local lastMoved, lastPosition = os.clock(), root().Position
+	local way: any, planned = nil, ""
+	local guideWorst, guideLast = 0, nil :: number?
+	local slowest, frames = 0, 0 -- the longest frame, and the frames since the avatar last moved
+	while os.clock() - startedAt < limit do
+		local slept = task.wait()
+		slowest, frames = math.max(slowest, slept), frames + 1
+		local at, now = root().Position, clock()
+		if now == nil then
+			continue
+		end
+		if ((at - target) * Vector3.new(1, 0, 1)).Magnitude < 2.4 and math.abs(at.Y - 3 - target.Y) < 3 then
+			stop()
+			return os.clock() - startedAt, string.format("marker never more than %.0f studs worse", guideWorst)
+		end
+		local phase = now.phase
+		if now.remaining < TURN_SECONDS then
+			phase = if phase == "UP" then "DOWN" else "UP"
+		end
+		if way == nil or planned ~= phase then
+			way, planned = Wayfinder.to(map, target, phase), phase
+			guideLast = nil
+		end
+		local step = Wayfinder.step(map, way, at)
+		if step == nil then
+			return nil, `no way from {at}`
+		end
+		if guideLast and stateOf() == "GROUNDED" then
+			guideWorst = math.max(guideWorst, step.left - guideLast)
+		end
+		guideLast = math.min(guideLast or math.huge, step.left)
+		local goal = step.ahead
+		if step.wait and ((step.point - at) * Vector3.new(1, 0, 1)).Magnitude < 2 then
+			stop() -- the way on opens when gravity turns
+			lastMoved = os.clock()
+			continue
+		end
+		if step.leap and now.phase == step.leap and ((step.point - at) * Vector3.new(1, 0, 1)).Magnitude < 2.5 then
+			-- Into the open, and towards where this quick way ends.
+			for _, chart in Atlas.map.charts :: any do
+				for _, shortcut in chart.shortcuts do
+					if shortcut.phase == step.leap and (shortcut.a - step.point).Magnitude < 1 then
+						goal = shortcut.b
+						local flownAt = os.clock()
+						while os.clock() - flownAt < FLIGHT_SECONDS do
+							local here = root().Position
+							local offset = goal + HIP - here
+							if math.abs(offset.Y) < 2.5 and stateOf() == "GROUNDED" and os.clock() - flownAt > 0.8 then
+								break
+							end
+							push(offset)
+							task.wait()
+						end
+						way = nil
+					end
+				end
+			end
+			lastMoved = os.clock()
+			continue
+		elseif step.leap then
+			if ((step.point - at) * Vector3.new(1, 0, 1)).Magnitude < 2 then
+				stop()
+				lastMoved = os.clock()
+				continue
+			end
+		end
+		push(goal - at)
+		if (at - lastPosition).Magnitude > 2 then
+			lastMoved, lastPosition, frames = os.clock(), at, 0
+		elseif os.clock() - lastMoved > 5 and frames > 60 and stateOf() == "GROUNDED" then
+			local humanoid = (player.Character :: Model):FindFirstChildOfClass("Humanoid") :: Humanoid
+			local told = string.format("%d frames, slowest %.1f s, told to go (%.1f, %.1f), speed %.1f, gate %s, truth %s", frames, slowest, humanoid.MoveDirection.X, humanoid.MoveDirection.Z, root().AssemblyLinearVelocity.Magnitude, tostring(SyncGate.isOpen()), tostring(ask:InvokeServer("truth").position))
+			stop()
+			local params = RaycastParams.new()
+			params.FilterDescendantsInstances = { player.Character :: any }
+			local toward = (goal - at) * Vector3.new(1, 0, 1)
+			local wall = workspace:Blockcast(CFrame.new(at), Vector3.new(2, 3, 1), if toward.Magnitude > 0.1 then toward.Unit * 4 else Vector3.zAxis, params)
+			local corner = step.point
+			return nil, string.format("stuck at (%.1f, %.1f, %.1f), next (%.1f, %.1f, %.1f) of the corner (%.0f, %.0f, %.0f), %s, before %s; %s", at.X, at.Y - 3, at.Z, goal.X, goal.Y, goal.Z, corner.X, corner.Y, corner.Z, phase, if wall then wall.Instance:GetFullName() else "nothing", told)
+		end
+	end
+	stop()
+	local at = root().Position
+	return nil, string.format("still at (%.0f, %.0f, %.0f) %s after %.0f s", at.X, at.Y - 3, at.Z, stateOf(), limit)
+end
+
+-- Roles ----------------------------------------------------------------------------------------------------
+
+local function courier()
+	local ids = {}
+	for id in ward.contracts do
+		table.insert(ids, id)
+	end
+	table.sort(ids)
+	local licensed = false
+	for _, id in ids do
+		local template = DeliveryConfig.Templates[id]
+		local only = folder:GetAttribute("Only")
+		if only ~= "" and only ~= id then
+			continue
+		end
+		local from, to = (Terminals.getPart(template.origin) :: BasePart).Position, (Terminals.getPart(template.destination) :: BasePart).Position
+		check("W01", `{id} is refused from far away`, send("ACCEPT", id) ~= "" and contractOf() == nil, refusals[#refusals])
+		place(from + HIP)
+		if template.license and not licensed then
+			check("W01", `{id} is refused without its licence`, send("ACCEPT", id) == "NEEDS_LICENSE" and contractOf() == nil, refusals[#refusals])
+			ask:InvokeServer("license")
+			request:FireServer("SYNC")
+			licensed = true
+		end
+		local before = Courier.getSnapshot().credits
+		request:FireServer("ACCEPT", id)
+		check("W02", `{id} is accepted at {template.origin}`, waitStatus("ACCEPTED"), refusals[#refusals])
+		press(interactBinding)
+		if not waitStatus("IN_TRANSIT") then
+			check("W02", `{id} is picked up`, false, refusals[#refusals])
+			continue
+		end
+		task.wait(0.7)
+		local contractId = contractOf().id
+		check("W02", `{id} cannot be delivered where it was picked up`, send("DELIVER", contractId) ~= "", refusals[#refusals])
+		local recovered = ask:InvokeServer("truth").recoverCount
+		local seconds, how = travel(to, 200)
+		check("W03", `{id}: gets from {template.origin} to {template.destination} along the streets`, seconds ~= nil, if seconds then string.format("%.0f s, %s", seconds, how) else how)
+		report:FireServer("measure", id, seconds)
+		check("W03", `{id}: without a recovery`, ask:InvokeServer("truth").recoverCount == recovered, "")
+		if seconds == nil then
+			request:FireServer("CANCEL", contractId)
+			waitStatus(nil)
+			continue
+		end
+		task.wait(0.2)
+		for _ = 1, 4 do -- impatient fingers
+			request:FireServer("DELIVER", contractId)
+		end
+		local paid = waitStatus(nil)
+		task.wait(0.4)
+		check("W04", `{id} is paid once, whatever is sent`, paid and Courier.getSnapshot().credits == before + template.credits, `{before} -> {Courier.getSnapshot().credits}`)
+		if paid then
+			report:FireServer("delivered", id)
+		end
+		if template.oncePerPhase then
+			local phaseId = clock().phaseId
+			place(from + HIP)
+			local reason = send("ACCEPT", id)
+			if clock().phaseId == phaseId then
+				check("W04", `{id} waits for the next turn of gravity`, reason == "NOT_YET" and contractOf() == nil, reason)
+			elseif contractOf() then
+				request:FireServer("CANCEL", contractOf().id)
+				waitStatus(nil)
+			end
+		end
+	end
+	report:FireServer("done", "route")
+end
+
+-- Pushes outwards from the floors of the ward, whatever gravity does meanwhile, and must always end on something.
+local function wanderer()
+	check("W01", "a contract that does not exist is refused", send("ACCEPT", "FREE_MONEY") == "UNKNOWN", refusals[#refusals])
+	send("DELIVER", { 1, 2 })
+	send(12, nil)
+	local nodes = chart.nodes
+	local middle = Vector3.zero
+	for _, node in nodes do
+		middle += node / #nodes
+	end
+	local random = Random.new(#nodes)
+	local count = math.min(26, #nodes)
+	local lost, turned = {}, 0
+	local before = ask:InvokeServer("truth").recoverCount
+	for index = 1, count do
+		local node = nodes[math.floor((index - 0.5) * #nodes / count) + 1]
+		place(node + HIP + Vector3.new(0, 0.3, 0))
+		local outward = (node - middle) * Vector3.new(1, 0, 1)
+		local direction = CFrame.Angles(0, random:NextNumber(-1.2, 1.2), 0) * (if outward.Magnitude > 1 then outward.Unit else Vector3.xAxis)
+		local phaseId = clock().phaseId
+		waitUntil(2.2, function()
+			push(direction)
+			return false
+		end)
+		stop()
+		-- Down on a floor, or up against a roof or a net: at rest within a few seconds either way.
+		local rested = waitUntil(6, function()
+			return math.abs(root().AssemblyLinearVelocity.Y) < 1.5 and not WorldRegistry.isOutside(root().Position)
+		end)
+		turned += if clock().phaseId ~= phaseId then 1 else 0
+		local count_ = ask:InvokeServer("truth").recoverCount
+		if not rested or count_ ~= before then
+			table.insert(lost, string.format("from (%.0f, %.0f, %.0f) towards (%.1f, %.1f): %s", node.X, node.Y, node.Z, direction.X, direction.Z, tostring(root().Position)))
+			before = count_
+		end
+	end
+	check("W06", `pushing outwards from {count} places never leaves the ward, in both phases and through {turned} turns`, #lost == 0, table.concat(lost, "; "))
+	report:FireServer("done", "route")
+end
+
+local function late()
+	local target = nil :: Vector3?
+	for _, checkpoint in WorldRegistry.getCheckpoints() do
+		if Atlas.wardAt(checkpoint.part.Position + HIP) == wardId then
+			target = checkpoint.part.Position
+			break
+		end
+	end
+	local point = target :: Vector3
+	ask:InvokeServer("place", point + HIP + Vector3.new(0, 1, 0))
+	local lowest, watched = math.huge, os.clock()
+	waitUntil(3, function()
+		if (root().Position - point).Magnitude < 12 then
+			lowest = math.min(lowest, root().Position.Y - point.Y)
+		end
+		return false
+	end)
+	check("W07", "stands in the ward before it is drawn", lowest > 1.5 and lowest < 6, string.format("lowest %.1f, drawn: %s", lowest, tostring(WardArt.isShown(wardId))))
+	local shown = waitUntil(45, function()
+		return UptownArt.isReady() and WardArt.isShown(wardId)
+	end)
+	report:FireServer("measure", "secondsToShowForLate", os.clock() - watched)
+	local dress = workspace:FindFirstChild("WardDress")
+	local drawn = dress and dress:FindFirstChild(wardId)
+	check("W07", "then sees it drawn", shown and drawn ~= nil and #(drawn :: Instance):GetChildren() > 20, `{drawn and #drawn:GetChildren()} meshes`)
+	local people, missing = 0, {}
+	for _, origin in CollectionService:GetTagged("UptownFolk") do
+		if origin:GetAttribute("Ward") == wardId then
+			people += 1
+			if origin.Parent == nil or #origin.Parent:GetChildren() < 3 then
+				table.insert(missing, tostring(origin.Parent))
+			end
+		end
+	end
+	check("W07", "and its people", #missing == 0, `{people} people; missing {table.concat(missing, ", ")}`)
+	-- far away its drawing goes, its floors stay
+	ask:InvokeServer("place", Vector3.new(0.5, 3.2, -5))
+	task.wait(1.5)
+	local gone = waitUntil(4, function()
+		return dress == nil or dress:FindFirstChild(wardId) == nil
+	end)
+	local near = math.huge
+	for _, volume in chart.limits do
+		local at = volume.cframe:PointToObjectSpace(root().Position)
+		near = math.min(near, (at - at:Max(-volume.size / 2):Min(volume.size / 2)).Magnitude)
+	end
+	check("W08", "far from the ward its drawing is put away", gone or near < 110, string.format("%.0f studs away", near))
+	local solids = #workspace.UptownWards[wardId].Solid:GetChildren()
+	check("W08", "but its floors, rings and counters stay", solids > 50 and Terminals.getPart(next(ward.counters) :: string) ~= nil, `{solids} solids`)
+	ask:InvokeServer("place", point + HIP)
+	check("W08", "and it is drawn again for whoever returns", waitUntil(6, function()
+		return dress ~= nil and dress:FindFirstChild(wardId) ~= nil and WardArt.isShown(wardId)
+	end), "")
+	report:FireServer("done", "route")
+end
+
+root()
+while player:GetAttribute("TestRole") == nil do
+	task.wait()
+end
+local role = player:GetAttribute("TestRole")
+while not SyncGate.isOpen() or Courier.getSnapshot() == nil do
+	task.wait()
+end
+if role ~= "LATE" then
+	report:FireServer("done", "ready")
+	while folder:GetAttribute("Started") == nil do
+		task.wait()
+	end
+	task.wait(0.5)
+end
+local ok, message = xpcall(if role == "COURIER" then courier elseif role == "WANDERER" then wanderer else late, debug.traceback)
+if not ok then
+	check("SETUP", "client script ran to the end", false, message)
+	report:FireServer("done", "route")
+end
+stop()

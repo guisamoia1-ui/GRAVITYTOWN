@@ -17,6 +17,7 @@ local C = UiKit.Colors
 local WIDTH, OFFSET_Y = 460, 33 -- the clock above stays in view
 local ROW, GAP, FRAME = 74, 8, 66
 local SURE_SECONDS = 3
+local VISIBLE_ROWS = 4 -- a longer board scrolls, so its buttons stay big enough for a thumb
 
 type Row = {
 	frame: Frame,
@@ -28,14 +29,14 @@ type Row = {
 -- The height of the longest board there is, before it is scaled to the screen.
 local mostRows = 1
 for _, terminal in DeliveryConfig.Terminals do
-	mostRows = math.max(mostRows, #terminal.offers + #terminal.shop)
+	mostRows = math.clamp(#terminal.offers + #terminal.shop, mostRows, VISIBLE_ROWS)
 end
 
 local ContractBoard = { WIDTH = WIDTH, OFFSET_Y = OFFSET_Y, TALLEST = FRAME + mostRows * ROW + (mostRows - 1) * GAP }
 
 local panel: Frame
 local title: TextLabel
-local list: Frame
+local list: ScrollingFrame
 local rows: { Row } = {}
 local edges: { [string]: UIStroke } = {} -- of the contracts on offer, by template
 local openTerminal: string? = nil
@@ -105,6 +106,8 @@ local function addContract(index: number, templateId: string)
 		local state = Objective.offerState(view.snapshot, templateId, view.situation.phaseId)
 		if state == "OPEN" then
 			setButton(button, hint(index) .. UptownStrings.get("menu.accept"), true)
+		elseif state == "NEEDS_LICENSE" then
+			setButton(button, UptownStrings.get("menu.license"), false)
 		elseif state == "NOT_YET" then
 			setButton(button, UptownStrings.get("menu.not_yet"), false)
 		else
@@ -167,13 +170,25 @@ local function fill(view: Courier.View, terminalId: string)
 	if contract then
 		addActive(1, contract.id, contract.templateId)
 	else
-		for index, templateId in terminal.offers do
-			addContract(index, templateId)
+		-- The work of the block, the shop, and then the work that needs a licence, however many wards add to it.
+		for _, templateId in terminal.offers do
+			if DeliveryConfig.Templates[templateId].license == nil then
+				addContract(#rows + 1, templateId)
+			end
 		end
 	end
 	for _, upgradeId in terminal.shop do
 		addUpgrade(#rows + 1, upgradeId)
 	end
+	for _, templateId in if contract then {} else terminal.offers do
+		if DeliveryConfig.Templates[templateId].license then
+			addContract(#rows + 1, templateId)
+		end
+	end
+	local shown = math.min(#rows, VISIBLE_ROWS)
+	list.Size = UDim2.new(1, 0, 0, shown * ROW + (shown - 1) * GAP + 4)
+	list.ScrollBarThickness = if #rows > shown then 6 else 0
+	list.CanvasPosition = Vector2.zero
 	title.Text = UptownStrings.get("menu.title", { terminal = UptownStrings.get(`terminal.{terminalId}`) })
 end
 
@@ -252,13 +267,18 @@ function ContractBoard.create(gui: ScreenGui)
 	closeButton.Text = UptownStrings.get("menu.close")
 	closeButton.Activated:Connect(ContractBoard.close)
 
-	list = Instance.new("Frame")
+	list = Instance.new("ScrollingFrame")
 	list.Name = "List"
 	list.BackgroundTransparency = 1
-	list.Position = UDim2.fromOffset(0, 42)
-	list.Size = UDim2.new(1, 0, 0, 0)
-	list.AutomaticSize = Enum.AutomaticSize.Y
+	list.BorderSizePixel = 0
+	list.Position = UDim2.fromOffset(0, 40)
+	list.CanvasSize = UDim2.new()
+	list.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	list.ScrollingDirection = Enum.ScrollingDirection.Y
+	list.ScrollBarImageColor3 = C.copper
+	list.Selectable = false
 	list.Parent = panel
+	UiKit.pad(list, 3, 2) -- room for the edge of the recommended contract
 	UiKit.stack(list, GAP)
 end
 

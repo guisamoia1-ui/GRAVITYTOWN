@@ -62,8 +62,7 @@ return function(t: any)
 			end
 			if license.opens then
 				expect.truthy(CityMap.Wards[license.opens])
-				expect.equal(CityMap.isOpen(license.opens), false)
-				expect.truthy(Strings.has(`license.{id}.soon`))
+				expect.truthy(Strings.has(`license.{id}.{if CityMap.isOpen(license.opens) then "open" else "soon"}`)) -- the words follow the map
 			end
 		end
 		for id, ward in CityMap.Wards do

@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
-    Builds the town as it is on this branch: the GT-001 lab, the GT-002 layer, the GT-U01 block, the GT-004-U first shift and the
-    GT-005 saved progress.
+    Builds the town as it is on this branch: the GT-001 lab, the GT-002 layer, the GT-U01 block, the GT-004-U first shift, the
+    GT-005 saved progress and the wards beyond the founding block.
     Needs only Windows PowerShell 5.1.
 
 .DESCRIPTION
@@ -13,15 +13,16 @@
       build/GravityTown-GT002.rbxlx           GT-002.B, build A. Its sources are the tag gt-002b-checkpoint-a.
       build/GravityTown-GTU01-preview.rbxlx   GT-U01, build B. Its sources are the commit 7af8c14.
       build/GravityTown-GT004U-preview.rbxlx  GT-004-U, build C. Its sources are the commit 054eac8.
+      build/GravityTown-GT005-preview.rbxlx   GT-005, build D. Its sources are the commit aa7bd86.
 
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-town.ps1
 #>
 [CmdletBinding()]
-param([string]$Output = 'build/GravityTown-GT005-preview.rbxlx')
+param([string]$Output = 'build/GravityTown-GTU02A-preview.rbxlx')
 
 $ErrorActionPreference = 'Stop'
-if (@('GravityLab.rbxlx', 'GravityTown-GT002.rbxlx', 'GravityTown-GTU01-preview.rbxlx', 'GravityTown-GT004U-preview.rbxlx') -contains (Split-Path -Leaf $Output)) { throw "$Output is a frozen build: choose another name" }
+if (@('GravityLab.rbxlx', 'GravityTown-GT002.rbxlx', 'GravityTown-GTU01-preview.rbxlx', 'GravityTown-GT004U-preview.rbxlx', 'GravityTown-GT005-preview.rbxlx') -contains (Split-Path -Leaf $Output)) { throw "$Output is a frozen build: choose another name" }
 function Invoke-Step([string]$script, [string[]]$arguments) {
     & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot $script) @arguments
     if ($LASTEXITCODE -ne 0) { throw "$script failed" }

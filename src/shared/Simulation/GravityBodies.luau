@@ -8,7 +8,6 @@ local GravityClock = require(script.Parent.Parent.GravityClock)
 local GravityConfig = require(script.Parent.Parent.GravityConfig)
 local GravityMotion = require(script.Parent.Parent.GravityMotion)
 local WorldRegistry = require(script.Parent.Parent.WorldRegistry)
-local ZoneRules = require(script.Parent.Parent.ZoneRules)
 
 local MOTION = GravityConfig.Motion
 
@@ -18,7 +17,6 @@ GravityBodies.HOME_ATTRIBUTE = "GT_Home"
 
 function GravityBodies.step(clock: GravityClock.Resolved, deltaTime: number)
 	local ramp = GravityMotion.ramp(clock.elapsed, MOTION.TransitionRampSeconds)
-	local zones = WorldRegistry.getStableZones()
 
 	for _, body in WorldRegistry.getBodies() do
 		if body.Anchored or RunService:GetPredictionStatus(body) == Enum.PredictionStatus.None then
@@ -26,7 +24,7 @@ function GravityBodies.step(clock: GravityClock.Resolved, deltaTime: number)
 		end
 
 		local home = body:GetAttribute(GravityBodies.HOME_ATTRIBUTE)
-		if typeof(home) == "CFrame" and ZoneRules.outOfBounds(body.Position, GravityConfig.Bounds) then
+		if typeof(home) == "CFrame" and WorldRegistry.isOutside(body.Position) then
 			body.CFrame = home
 			body.AssemblyLinearVelocity = Vector3.zero
 			body.AssemblyAngularVelocity = Vector3.zero
@@ -34,7 +32,7 @@ function GravityBodies.step(clock: GravityClock.Resolved, deltaTime: number)
 		end
 
 		local speed = body.AssemblyLinearVelocity.Y
-		local pulledUp = clock.phase == "UP" and not ZoneRules.containsAny(zones, body.Position)
+		local pulledUp = clock.phase == "UP" and not WorldRegistry.isStable(body.Position)
 		-- In DOWN the engine's gravity is already right: correct only the fade-in and the speed cap. This also
 		-- lets resting bodies sleep.
 		if not pulledUp and ramp >= 1 and speed > -MOTION.FallSpeedCap then

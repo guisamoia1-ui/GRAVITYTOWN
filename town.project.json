@@ -1,5 +1,5 @@
 {
-  "name": "GravityTown-GT005",
+  "name": "GravityTown-GTU02A",
   "tree": {
     "$className": "DataModel",
     "Workspace": {
@@ -16,7 +16,9 @@
       },
       "GravityLab": { "$path": "build/art/lab.model.json" },
       "GT002Art": { "$path": "build/art/world.model.json" },
-      "UptownPlay": { "$path": "build/art/play.model.json" }
+      "UptownPlay": { "$path": "build/art/play.model.json" },
+      "UptownWards": { "$path": "build/art/wards" },
+      "UptownWardRules": { "$path": "build/art/ward-rules" }
     },
     "Lighting": {
       "$className": "Lighting",
@@ -57,6 +59,7 @@
       },
       "GravityTown": {
         "$path": "src/gt002/shared",
+        "WardAtlas": { "$path": "build/art/WardAtlas.luau" },
         "Net": {
           "$className": "Folder",
           "Request": { "$className": "RemoteEvent" },
@@ -77,7 +80,8 @@
       "UptownShiftOlderSuites": { "$path": "tests/gt004u/integration/OlderSuites.server.luau" },
       "UptownShiftTestServer": { "$path": "tests/gt004u/integration/ShiftServer.server.luau" },
       "UptownSaveTestServer": { "$path": "tests/gt005/integration/SaveServer.server.luau" },
-      "ShortTapTestServer": { "$path": "tests/gt005/integration/TapServer.server.luau" }
+      "ShortTapTestServer": { "$path": "tests/gt005/integration/TapServer.server.luau" },
+      "UptownWardTestServer": { "$path": "tests/gtu02a/integration/WardServer.server.luau" }
     },
     "ServerStorage": {
       "$className": "ServerStorage",
@@ -89,7 +93,8 @@
       "UnitTestGT002": { "$path": "tests/gt002/unit" },
       "UnitTestGTU01": { "$path": "tests/gtu01/unit" },
       "UnitTestGT004U": { "$path": "tests/gt004u/unit" },
-      "UnitTestGT005": { "$path": "tests/gt005/unit" }
+      "UnitTestGT005": { "$path": "tests/gt005/unit" },
+      "UnitTestGTU02A": { "$path": "tests/gtu02a/unit" }
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",
@@ -103,7 +108,8 @@
         "UptownBlockTestClient": { "$path": "tests/gtu01/integration/TownClient.client.luau" },
         "UptownShiftTestClient": { "$path": "tests/gt004u/integration/ShiftClient.client.luau" },
         "UptownSaveTestClient": { "$path": "tests/gt005/integration/SaveClient.client.luau" },
-        "ShortTapTestClient": { "$path": "tests/gt005/integration/TapClient.client.luau" }
+        "ShortTapTestClient": { "$path": "tests/gt005/integration/TapClient.client.luau" },
+        "UptownWardTestClient": { "$path": "tests/gtu02a/integration/WardClient.client.luau" }
       }
     }
   }

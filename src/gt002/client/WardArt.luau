@@ -1,0 +1,310 @@
+--!strict
+-- WardArt: draws the wards beyond the founding block, each one only while somebody is near enough to see it. A ward is one
+-- drawn shell (floors, roofs, walls, nets) and clones of a shared library of houses and street furniture, so a new ward
+-- costs little memory and few draw calls. From afar there is a simple silhouette instead.
+--
+-- Floors, walls, nets, rings, counters, signs and lamps are ordinary parts of the place and exist all the time: whoever
+-- arrives before the drawing is done stands on the same street, and leaving a ward never takes a floor away.
+
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Atlas = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Atlas"))
+local PlainTown = require(script.Parent.PlainTown)
+local Quality = require(script.Parent.Quality)
+local UptownArt = require(script.Parent.UptownArt)
+
+local CHECK_SECONDS = 0.25
+local PREPARE_STUDS = 260 -- from here on its models are built: more than four seconds of the quickest way in
+local SHOW_STUDS, HIDE_STUDS = 72, 90
+local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forgotten
+local SLICE_SECONDS = 0.003 -- placing may use this much of a frame
+local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street furniture is drawn; houses always are
+local HYSTERESIS_STUDS = 10
+local HOUSE = "^House"
+local NO_SHADOW = { Lights = true, Metals = true, Glazing = true, Foliage = true, DetailStreet = true }
+
+type Pack = { ward: string, modules: { string }, place: { { number } } }
+type Small = { parts: { BasePart }, groups: { [string]: any }, position: Vector3, shown: boolean }
+type State = {
+	id: string,
+	pack: Pack,
+	volumes: { { cframe: CFrame, size: Vector3 } },
+	stage: "FAR" | "PREPARING" | "READY" | "PLACING" | "SHOWN" | "PLAIN",
+	folder: Folder?,
+	far: { MeshPart },
+	small: { Small },
+}
+
+local WardArt = {}
+
+local states: { State } = {}
+local shownHandlers: { (wardId: string, shown: boolean) -> () } = {}
+
+local function distanceTo(state: State, point: Vector3): number
+	local best = math.huge
+	for _, volume in state.volumes do
+		local at = volume.cframe:PointToObjectSpace(point)
+		local half = volume.size / 2
+		best = math.min(best, (at - at:Max(-half):Min(half)).Magnitude)
+	end
+	return best
+end
+
+-- Is this ward drawn in full now?
+function WardArt.isShown(wardId: string): boolean
+	for _, state in states do
+		if state.id == wardId then
+			return state.stage == "SHOWN" or state.stage == "PLAIN"
+		end
+	end
+	return false
+end
+
+function WardArt.onShown(handler: (wardId: string, shown: boolean) -> ())
+	table.insert(shownHandlers, handler)
+end
+
+local function setFar(state: State, visible: boolean)
+	for _, part in state.far do
+		part.LocalTransparencyModifier = if visible then 0 else 1
+	end
+end
+
+local function goPlain(state: State, message: any)
+	warn(`[WardArt] {state.id} is shown in plain boxes: {message}`)
+	state.stage = "PLAIN"
+	setFar(state, false)
+	PlainTown.showWard(state.id)
+end
+
+local function shellOf(state: State): string
+	return `Shell{state.id}`
+end
+
+-- People and other single things that stand in this ward. Asked for each time: more of the place may have arrived since.
+local function originsOf(state: State): { BasePart }
+	local origins = {}
+	for _, origin in CollectionService:GetTagged("UptownArtOrigin") do
+		if origin:IsA("BasePart") and origin:GetAttribute("Ward") == state.id and origin:IsDescendantOf(workspace) then
+			table.insert(origins, origin)
+		end
+	end
+	return origins
+end
+
+local function prepare(state: State)
+	state.stage = "PREPARING"
+	local waiting, failure = 0, nil :: any
+	local names = table.clone(state.pack.modules)
+	table.insert(names, 1, shellOf(state))
+	for _, origin in originsOf(state) do
+		local asset = origin:GetAttribute("Asset")
+		if type(asset) == "string" and not table.find(names, asset) then
+			table.insert(names, asset)
+		end
+	end
+	for _, name in names do
+		waiting += 1
+		task.spawn(function()
+			local ok, message = pcall(UptownArt.getMeshes, name)
+			failure = if ok then failure else message
+			waiting -= 1
+		end)
+	end
+	while waiting > 0 do
+		task.wait()
+	end
+	if failure then
+		goPlain(state, failure)
+	else
+		state.stage = "READY"
+	end
+end
+
+-- Puts clones of a model at `frame`, stretched by `size`. Returns them. Small things cast no shadow, and of a house only
+-- its big surfaces do: the rest would cost a draw call each for a shadow nobody can tell apart.
+local function put(name: string, frame: CFrame, size: Vector3, parent: Instance, small: boolean): { BasePart }
+	local parts = {}
+	local groups = (UptownArt.info(name) :: any).groups
+	for _, mesh in UptownArt.getMeshes(name) do
+		local part = mesh:Clone()
+		part.Size *= size
+		part.CFrame = frame * CFrame.new(mesh.Position * size)
+		if small or NO_SHADOW[part.Name] then
+			part.CastShadow = false
+		end
+		part.Parent = parent
+		UptownArt.announce(part, groups[part.Name])
+		table.insert(parts, part)
+	end
+	return parts
+end
+
+local function place(state: State)
+	state.stage = "PLACING"
+	local folder = Instance.new("Folder")
+	folder.Name = state.id
+	folder.Parent = workspace:WaitForChild("WardDress")
+	state.folder = folder
+	local startedAt = os.clock()
+	local ok, message = pcall(function()
+		put(shellOf(state), CFrame.identity, Vector3.one, folder, false)
+		for _, entry in state.pack.place do
+			local name = state.pack.modules[entry[1]]
+			local frame = CFrame.new(entry[2], entry[3], entry[4]) * CFrame.Angles(0, math.rad(entry[5]), 0)
+			local size = if entry[7] then Vector3.new(entry[7], entry[8], entry[9]) else Vector3.one
+			local small = string.find(name, HOUSE) == nil
+			local parts = put(name, frame, size, folder, small)
+			if small then
+				table.insert(state.small, { parts = parts, groups = (UptownArt.info(name) :: any).groups, position = frame.Position, shown = true })
+			end
+			if os.clock() - startedAt > SLICE_SECONDS then
+				task.wait()
+				startedAt = os.clock()
+			end
+		end
+		for _, origin in originsOf(state) do
+			UptownArt.dress(origin)
+		end
+	end)
+	if not ok then
+		folder:Destroy()
+		state.folder = nil
+		table.clear(state.small)
+		goPlain(state, message)
+		return
+	end
+	state.stage = "SHOWN"
+	setFar(state, false)
+	for _, handler in shownHandlers do
+		handler(state.id, true)
+	end
+end
+
+local function remove(state: State)
+	state.stage = "READY"
+	setFar(state, true)
+	table.clear(state.small)
+	for _, origin in originsOf(state) do
+		UptownArt.undress(origin)
+	end
+	if state.folder then
+		state.folder:Destroy()
+		state.folder = nil
+	end
+	for _, handler in shownHandlers do
+		handler(state.id, false)
+	end
+end
+
+-- Forgets the models of a ward that is far away, unless a nearer ward uses them too.
+local function release(state: State)
+	state.stage = "FAR"
+	local kept: { [string]: boolean } = {}
+	for _, other in states do
+		if other.stage ~= "FAR" and other.stage ~= "PLAIN" then
+			for _, name in other.pack.modules do
+				kept[name] = true
+			end
+		end
+	end
+	UptownArt.release(shellOf(state))
+	for _, name in state.pack.modules do
+		if not kept[name] then
+			UptownArt.release(name)
+		end
+	end
+end
+
+local function updateSmall(state: State, eye: Vector3)
+	local reach = SMALL_STUDS[Quality.getLevel()]
+	for _, entry in state.small do
+		local shown = (entry.position - eye).Magnitude < reach + (if entry.shown then HYSTERESIS_STUDS else 0)
+		if shown ~= entry.shown then
+			entry.shown = shown
+			for _, part in entry.parts do
+				part.Parent = if shown then state.folder else nil
+				if shown and entry.groups[part.Name].near then -- who hides goods seen from afar forgot it meanwhile
+					part.LocalTransparencyModifier = 0
+					UptownArt.announce(part, entry.groups[part.Name])
+				end
+			end
+		end
+	end
+end
+
+local function update(eye: Vector3, avatar: Vector3)
+	for _, state in states do
+		local distance = math.min(distanceTo(state, eye), distanceTo(state, avatar))
+		if state.stage == "FAR" and distance < PREPARE_STUDS then
+			task.spawn(prepare, state)
+		elseif state.stage == "READY" and distance < SHOW_STUDS then
+			task.spawn(place, state)
+		elseif state.stage == "READY" and distance > RELEASE_STUDS then
+			release(state)
+		elseif state.stage == "SHOWN" then
+			if distance > HIDE_STUDS then
+				remove(state)
+			else
+				updateSmall(state, eye)
+			end
+		end
+	end
+end
+
+function WardArt.start()
+	local dress = Instance.new("Folder")
+	dress.Name = "WardDress"
+	dress.Parent = workspace
+	for _, id in UptownArt.wards() do
+		table.insert(states, {
+			id = id,
+			pack = UptownArt.pack(id),
+			volumes = Atlas.map.charts[id].limits,
+			stage = "FAR" :: any,
+			folder = nil,
+			far = {},
+			small = {},
+		})
+	end
+	task.spawn(function()
+		while not UptownArt.isReady() do
+			task.wait(0.25) -- the block where everybody arrives comes first
+		end
+		if PlainTown.isShown() then
+			for _, state in states do
+				state.stage = "PLAIN"
+				PlainTown.showWard(state.id)
+			end
+			return
+		end
+		local eager = os.clock()
+		for _, state in states do
+			local ok, meshes = pcall(UptownArt.getMeshes, `Far{state.id}`)
+			for _, mesh in if ok then meshes else {} do
+				local part = mesh:Clone()
+				part.CastShadow = false
+				part.LocalTransparencyModifier = if state.stage == "SHOWN" then 1 else 0
+				part.Parent = dress
+				table.insert(state.far, part)
+			end
+		end
+		if RunService:IsStudio() then
+			print(string.format("[WardArt] %d silhouettes in %.2f s", #states, os.clock() - eager))
+		end
+	end)
+	local since = CHECK_SECONDS
+	RunService.PreRender:Connect(function(deltaTime)
+		since += deltaTime
+		local camera = workspace.CurrentCamera
+		if since < CHECK_SECONDS or camera == nil or not UptownArt.isReady() or PlainTown.isShown() then
+			return
+		end
+		since = 0
+		update(camera.CFrame.Position, camera.Focus.Position)
+	end)
+end
+
+return WardArt

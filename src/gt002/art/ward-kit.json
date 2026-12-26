@@ -1,0 +1,49 @@
+{
+  "about": "The house types of every ward but Clockgate. tools/art/WardArt.cs draws each type once, tools/art/WardPlan.cs places copies. wide: studs along the street. shop: bread, goods, clocks, fruit, flowers; without a shop a door colour makes it a home. Rule: at least 22 studs high, so that the net over a street always meets a wall.",
+  "propsAbout": "The solid boxes of the street things: x, y, z of the middle and the three sizes. A plan may give others with its own option solid; an empty list makes a thing one can walk through.",
+  "props": {
+    "Anvil": [[0.4, 1.35, 0, 3.2, 2.7, 1.8]], "Barrels": [[0, 1.2, -0.4, 4.4, 2.4, 3.6]], "Bench": [[0, 0.8, 0, 4, 1.7, 1.6]], "Bollard": [[0, 1.1, 0, 1.4, 2.2, 1.4]],
+    "BookShelf": [[0, 5, -0.9, 9, 10, 1.7]], "BreadRack": [[0, 4, -0.9, 7, 8, 1.7]], "Buffer": [[0, 1.5, 0, 4, 3, 1.2]], "Bush": [[0, 1, 0, 2.6, 2, 2.6]],
+    "CafeTable": [[0, 1.4, 0, 4.4, 2.8, 4.4]], "Cart": [[1, 1.4, 0, 6.4, 2.8, 3]], "Chimney": [[0, 8, 0, 3.4, 16, 3.4]], "CisternTank": [[0, 17, 0, 13, 34, 13]],
+    "Clothesline": [[-6, 4, 0, 0.4, 8, 0.4], [6, 4, 0, 0.4, 8, 0.4]], "Column": [[0, 7, 0, 2.4, 14, 2.4]], "Conveyor": [[0, 1.9, 0, 16.4, 3.8, 3]], "Crane": [[0, 8, 0, 4.4, 16, 4.4]],
+    "Crate": [[0, 0.95, 0, 2.1, 1.9, 2.1]], "CrateStack": [[0, 1.5, 0, 4.4, 3, 2.4]], "Desk": [[0, 1.5, 0, 5.6, 3, 3]], "FlowerBed": [[0, 0.6, 0, 8.2, 1.2, 3]],
+    "Fountain": [[0, 1.2, 0, 10, 2.4, 10], [0, 3.8, 0, 2, 7.6, 2]], "GateClosed": [[0, 4.4, 0.4, 11.6, 8.8, 1]], "GoodsShelf": [[0, 4.4, -0.9, 8, 8.8, 1.7]], "GreatChimney": [[0, 24, 0, 7, 48, 7]],
+    "Hides": [[0, 3, 0, 8.6, 6, 0.6]], "Hoist": [[0, 7, 0, 0.8, 14, 0.8]], "JarShelf": [[0, 5, -0.9, 8, 10, 1.7]], "KiteFrame": [[0, 4.4, 0, 8, 8.8, 0.6]], "Lashed": [[0, 1.6, 0, 6, 3.2, 3.2]],
+    "Mast": [[0, 17, 0, 1.2, 34, 1.2]], "Millstone": [[0, 2, 0, 5.4, 4, 5.4]], "Obelisk": [[0, 16, 0, 5.6, 32, 5.6]], "Orrery": [[0, 2, 0, 5, 4, 5]], "Oven": [[0, 4, -1.6, 6, 8, 5.8]],
+    "PalmPot": [[0, 1.2, 0, 2.6, 2.4, 2.6]], "PlantBed": [[0, 1, 0, 8.4, 2, 3.2]], "Planter": [[0, 1.1, 0, 2.4, 2.2, 2.4]], "RopeShelf": [[0, 5, -0.9, 8, 10, 1.7]], "Sacks": [[0, 1.2, 0, 3.4, 2.4, 1.7]],
+    "SortShelf": [[0, 5, -0.9, 10, 10, 1.7]], "Spools": [[0.4, 1.3, 0, 5.6, 2.6, 2.6]], "StallFlowers": [[0, 1.3, -0.3, 8, 2.6, 2.4]], "StallFruit": [[0, 1.3, -0.3, 8, 2.6, 2.4]], "StallGoods": [[0, 1.3, -0.3, 8, 2.6, 2.4]],
+    "Statue": [[0, 5, 0, 4.6, 10, 4.6]], "Still": [[1, 2.6, 0, 5, 5.2, 3.2]], "Telescope": [[0, 2, 0, 4, 4, 4]], "Tram": [[0, 4.7, -0.2, 17, 9.4, 4.6]], "Tree": [[0, 0.9, 0, 4, 1.8, 4]],
+    "Vat": [[0, 1.4, 0, 4, 2.8, 4]], "VegBed": [[0, 0.6, 0, 8, 1.2, 4]], "WaterGate": [[0, 5, 0, 10, 10, 1.2]], "Winch": [[0, 1.6, 0, 4.6, 3.2, 3]], "WindmillSmall": [[0, 5, 0, 1.6, 10, 1.6]], "Windsock": [[0, 5, 0, 0.6, 10, 0.6]]
+  },
+  "houses": {
+    "UA": { "wide": 12, "wall": "BrickCream", "shop": "goods", "floors": 2, "bays": 3, "canvas": "CanvasStripeTeal", "balcony": 1, "flower": "#f0c35a" },
+    "UB": { "wide": 14, "wall": "BrickRed", "shop": "bread", "floors": 3, "bays": 4, "canvas": "CanvasStripeCopper", "shutters": true },
+    "UC": { "wide": 16, "wall": "PlasterCream", "shop": "clocks", "floors": 2, "bays": 4, "canvas": "CanvasStripeTeal", "roof": "garden", "balcony": 2, "flower": "#e58a5a" },
+    "UD": { "wide": 12, "wall": "PlasterOchre", "door": "#1f5f63", "floors": 4, "bays": 3, "shutters": true, "flower": "#d9567a" },
+    "UE": { "wide": 14, "wall": "BrickCream", "door": "#7a2f2a", "floors": 5, "bays": 3, "balcony": 3, "arched": false },
+    "UF": { "wide": 14, "wall": "BrickRed", "door": "#c08a3a", "floors": 4, "bays": 4, "roof": "garden", "flower": "#f3ead6" },
+    "UG": { "wide": 16, "wall": "PlasterTeal", "door": "#b5673a", "floors": 4, "bays": 4, "balcony": 2 },
+    "UH": { "wide": 26, "wall": "BrickRed", "shop": "goods", "floors": 2, "bays": 6, "canvas": "CanvasStripeTeal", "arched": true },
+
+    "TA": { "wide": 12, "wall": "BrickRed", "door": "#1f5f63", "floors": 4, "bays": 3, "shutters": true, "flower": "#e58a5a" },
+    "TB": { "wide": 14, "wall": "PlasterOchre", "door": "#7a2f2a", "floors": 4, "bays": 3, "balcony": 2, "flower": "#f3ead6" },
+    "TC": { "wide": 16, "wall": "BrickRed", "shop": "goods", "floors": 3, "bays": 4, "canvas": "CanvasStripeCopper" },
+    "TD": { "wide": 12, "wall": "PlasterCream", "door": "#3a4f7a", "floors": 5, "bays": 2, "arched": false, "flower": "#d9567a" },
+    "TE": { "wide": 14, "wall": "BrickCream", "shop": "fruit", "floors": 2, "bays": 3, "canvas": "CanvasStripeTeal", "roof": "garden" },
+
+    "GA": { "wide": 14, "wall": "PlasterTeal", "shop": "flowers", "floors": 2, "bays": 3, "canvas": "CanvasStripeTeal", "roof": "garden", "flower": "#f3ead6" },
+    "GB": { "wide": 16, "wall": "PlasterCream", "door": "#1f5f63", "floors": 4, "bays": 4, "roof": "garden", "balcony": 2, "flower": "#d9567a" },
+    "GC": { "wide": 12, "wall": "BrickCream", "shop": "clocks", "floors": 3, "bays": 3, "canvas": "CanvasStripeTeal", "balcony": 2, "roof": "garden", "flower": "#f0c35a" },
+    "GD": { "wide": 14, "wall": "PlasterTeal", "door": "#b5673a", "floors": 4, "bays": 3, "roof": "garden", "balcony": 3, "flower": "#e58a5a" },
+
+    "HA": { "wide": 16, "wall": "BrickCream", "shop": "goods", "floors": 2, "bays": 3, "canvas": "CanvasStripeCopper", "arched": false, "shutters": true },
+    "HB": { "wide": 14, "wall": "PlasterOchre", "door": "#2f4f6a", "floors": 4, "bays": 3, "arched": false, "shutters": true },
+    "HC": { "wide": 20, "wall": "BrickRed", "shop": "goods", "floors": 2, "bays": 5, "canvas": "CanvasStripeTeal", "arched": true },
+    "HD": { "wide": 12, "wall": "PlasterCream", "door": "#1f5f63", "floors": 4, "bays": 2, "arched": false, "balcony": 2 },
+
+    "CA": { "wide": 16, "wall": "WhiteStone", "door": "#1f5f63", "floors": 4, "bays": 4, "balcony": 2, "flower": "#f3ead6" },
+    "CB": { "wide": 20, "wall": "WhiteStone", "door": "#7a2f2a", "floors": 5, "bays": 5, "roof": "garden", "flower": "#f0c35a" },
+    "CC": { "wide": 14, "wall": "PlasterCream", "shop": "clocks", "floors": 3, "bays": 3, "canvas": "CanvasStripeTeal" },
+    "CD": { "wide": 24, "wall": "WhiteStone", "door": "#c08a3a", "floors": 4, "bays": 6, "balcony": 1, "flower": "#d9567a" }
+  }
+}

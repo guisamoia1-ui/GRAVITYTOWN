@@ -66,6 +66,12 @@ function ProfileStore.backoff(attempt: number, random: number): number
 	return math.min(ProfileConfig.RetryCapSeconds, delay * (1 + random * 0.5))
 end
 
+-- Seconds to leave the store alone after `failures` saves in a row that failed with all their retries. During an outage
+-- a full server would otherwise ask more often than the limit of Roblox's data stores and make the outage worse.
+function ProfileStore.rest(failures: number): number
+	return math.min(ProfileConfig.RestCapSeconds, ProfileConfig.MinSaveGapSeconds * 2 ^ failures)
+end
+
 -- True once a request got through. `isWanted` ends the retries early.
 local function request(self: any, key: string, transform: (any) -> any, userIds: { number }, isWanted: (() -> boolean)?): boolean
 	for attempt = 1, ProfileConfig.Attempts do

@@ -18,6 +18,9 @@ local Strings = require(GravityLab:WaitForChild("Strings"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local ScreenFit = require(lab:WaitForChild("ScreenFit"))
 local SyncGate = require(lab:WaitForChild("SyncGate"))
+local Atlas = require(GravityTown:WaitForChild("Atlas"))
+local CityMap = require(GravityTown:WaitForChild("CityMap"))
+local CityPlan = require(script.Parent.CityPlan)
 local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
 local Dialogue = require(script.Parent.Dialogue)
@@ -34,6 +37,8 @@ local TOUCH_WIDTH, TOUCH_GAP = 132, 14
 local TOAST_SECONDS = { good = 3.5, bad = 2.5, long = 6 }
 local TOAST_SHARED_SECONDS = 2.2 -- of a good message while another one waits behind it
 local LOADING_NOTICE_SECONDS = 1.5 -- a profile that takes longer than this is worth a word
+local UNSAVED_NOTICE_SECONDS = 3 -- a delivery that takes longer than this to be stored says so on the card
+local WARD_SETTLE_SECONDS = 0.8 -- in a ward this long before its name is shown
 
 local CourierHud = {}
 
@@ -68,6 +73,9 @@ function CourierHud.interact()
 	end
 	if ContractBoard.isOpen() then
 		ContractBoard.close()
+		return
+	elseif CityPlan.isOpen() then
+		CityPlan.close()
 		return
 	end
 	if ShiftGuide.act(view.action) then
@@ -187,11 +195,12 @@ function CourierHud.start()
 		end
 	end
 
+	local say: (heading: string, text: string, good: boolean, seconds: number?) -> ()
 	local showDialogue = Dialogue.create(gui)
 	local menuButton, placeMenu = TownMenu.create(gui)
 	menuButton.Activated:Connect(TownMenu.toggle)
 
-	local function say(heading: string, text: string, good: boolean, seconds: number?)
+	function say(heading: string, text: string, good: boolean, seconds: number?)
 		local entry = { heading = heading, text = text, good = good, left = seconds or (if good then TOAST_SECONDS.good else TOAST_SECONDS.bad), shown = false }
 		if good then
 			table.insert(toasts, entry)
@@ -237,7 +246,7 @@ function CourierHud.start()
 	press.Name = "ScreenButton"
 	press.UIButton = button
 	press.Parent = interact
-	for index, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four } do
+	for index, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five, Enum.KeyCode.Six, Enum.KeyCode.Seven, Enum.KeyCode.Eight, Enum.KeyCode.Nine } do
 		newAction(`BoardAction{index}`, { key }, function()
 			ContractBoard.press(index)
 		end)
@@ -246,6 +255,8 @@ function CourierHud.start()
 	newAction("MenuAction", { Enum.KeyCode.M, Enum.KeyCode.DPadUp }, TownMenu.toggle)
 
 	ContractBoard.create(gui)
+	local placePlan = CityPlan.create(gui)
+	TownMenu.onMap = CityPlan.toggle
 	local boardScale = Instance.new("UIScale")
 	boardScale.Parent = gui:FindFirstChild("ContractBoard")
 
@@ -256,6 +267,8 @@ function CourierHud.start()
 	context.Parent = GravityTown
 
 	local lastContract = ""
+	local ward: string?, wardSince, wardShown = nil, 0, "CLOCKGATE" -- everybody starts there and knows it
+	local unsavedSince: number? = nil
 	local startedAt = os.clock()
 
 	-- The thumb's buttons of the GT-001 HUD, and jump, in this gui's coordinates. Empty without touch.
@@ -323,7 +336,10 @@ function CourierHud.start()
 			end
 		else
 			button.AnchorPoint = Vector2.new(0.5, 1)
-			button.Position = UDim2.new(0.5, 0, 1, -84)
+			-- Above HOLD ON and its line when a ring is in reach too, or one would hide the other.
+			local labHud = playerGui:FindFirstChild("GravityHud")
+			local hold = labHud and labHud:FindFirstChild("AnchorButton")
+			button.Position = UDim2.new(0.5, 0, 1, if hold and hold:IsA("GuiObject") and hold.Visible then -168 else -84)
 			button.Size = UDim2.fromOffset(220, 48)
 			button.TextSize = 18
 		end
@@ -334,12 +350,25 @@ function CourierHud.start()
 		return fit, covered
 	end
 
+	-- The name of a ward, when the courier walks into it.
+	local function announceWard(view: Courier.View?)
+		local now = if view then view.situation.ward else nil
+		if now ~= ward then
+			ward, wardSince = now, os.clock()
+		elseif now and now ~= wardShown and os.clock() - wardSince > WARD_SETTLE_SECONDS then
+			wardShown = now
+			say(string.upper(UptownStrings.get(`ward.{now}`)), UptownStrings.get(`district.{CityMap.Wards[now].district}`), true, TOAST_SECONDS.bad)
+		end
+	end
+
 	local function render(deltaTime: number)
 		local fit, covered = layout()
 		local view = Courier.view()
+		announceWard(view)
+		placePlan(fit, view)
 		local save = Courier.getSave()
 		local loading = Courier.getSnapshot() == nil and os.clock() - startedAt > LOADING_NOTICE_SECONDS and SyncGate.isOpen()
-		local looking, boardOpen = Vista.isPlaying(), ContractBoard.isOpen()
+		local looking, boardOpen = Vista.isPlaying(), ContractBoard.isOpen() or CityPlan.isOpen()
 		-- On a phone the board takes the place of the card and of the messages, and the menu that of the card.
 		local roomForCard = not looking and not (fit.compact and boardOpen)
 		card.Visible = (view ~= nil or loading) and roomForCard and not (fit.compact and TownMenu.isOpen())
@@ -368,9 +397,14 @@ function CourierHud.start()
 			return
 		end
 		-- Only trouble is worth room on the screen; the menu always says how it stands.
-		saving.Visible = UptownStrings.has(`save.{save.status}.card`)
+		-- A payment counts as kept only when the store said so: until then, after a moment, the card says it is not there yet.
+		unsavedSince = if save.status == "READY" and save.durable and not save.saved then unsavedSince or os.clock() else nil
+		local pending = unsavedSince ~= nil and os.clock() - unsavedSince > UNSAVED_NOTICE_SECONDS
+		local trouble = UptownStrings.has(`save.{save.status}.card`)
+		saving.Visible = trouble or pending
 		if saving.Visible then
-			saving.Text = UptownStrings.get(`save.{save.status}.card`)
+			saving.Text = UptownStrings.get(if trouble then `save.{save.status}.card` else "save.pending.card")
+			saving.TextColor3 = if trouble then C.redText else C.muted
 		end
 		local status, count, total = ShiftGuide.status()
 		shift.Visible = status == "ACTIVE" and view.guidance ~= nil
@@ -382,7 +416,7 @@ function CourierHud.start()
 		wallet.Text = UptownStrings.get("wallet.credits", { credits = tostring(snapshot.credits) })
 			.. "   ·   "
 			.. UptownStrings.get("wallet.reputation", { reputation = tostring(snapshot.reputation) })
-		objective.Text = UptownStrings.get(view.titleKey)
+		objective.Text = UptownStrings.get(view.titleKey, { place = UptownStrings.get(view.pointKey) })
 		local words = controlNames()
 		words.time = GravityClock.formatCountdown(view.remaining)
 		hint.Text = UptownStrings.get(view.hintKey, words)
@@ -402,7 +436,7 @@ function CourierHud.start()
 			ContractBoard.close()
 		end
 
-		local action = if SyncGate.isOpen() and not ContractBoard.isOpen() and not looking then view.action else nil
+		local action = if SyncGate.isOpen() and not boardOpen and not looking then view.action else nil
 		button.Visible = action ~= nil
 		if action then
 			local keyboard = UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse

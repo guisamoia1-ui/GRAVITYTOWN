@@ -46,8 +46,14 @@ FirstShift.RING_PATIENCE_SECONDS = 22
 -- With more DOWN left than this, there is time for another contract before the climb.
 FirstShift.SPARE_SECONDS = 32
 
-local ROOF_HEIGHT = 40 -- above this the courier is on the level of Roof 7
+local HOME = "CLOCKGATE" -- the whole shift happens in this ward
+local ROOF_HEIGHT = 40 -- above this, in that ward, the courier is on the level of Roof 7
 local ALOFT_HEIGHT = 14 -- above this and below the roof level: rising, or resting in a net
+
+-- Other wards are higher than Roof 7, and nobody there is "on the roof".
+local function isOnRoof(situation: Situation): boolean
+	return situation.height > ROOF_HEIGHT and (situation.ward == nil or situation.ward == HOME)
+end
 
 function FirstShift.newMemory(): Memory
 	return { skipped = false, read = false, gripped = false, hung = false, roofSeen = false }
@@ -79,7 +85,7 @@ end
 
 -- The first step that is left. On the roof the way back comes first: nobody is sent down with empty hands.
 function FirstShift.step(snapshot: Objective.Snapshot, situation: Situation, memory: Memory): StepId
-	if situation.height > ROOF_HEIGHT and delivered(snapshot, "UPPER") and not delivered(snapshot, "RETURN") then
+	if isOnRoof(situation) and delivered(snapshot, "UPPER") and not delivered(snapshot, "RETURN") then
 		return "RETURN"
 	end
 	for _, step in FirstShift.Steps do
@@ -91,7 +97,7 @@ function FirstShift.step(snapshot: Objective.Snapshot, situation: Situation, mem
 end
 
 local function isAloft(situation: Situation): boolean
-	return situation.phase == "UP" and situation.height > ALOFT_HEIGHT and situation.height < ROOF_HEIGHT + ALOFT_HEIGHT and not situation.anchored
+	return situation.phase == "UP" and (situation.ward == nil or situation.ward == HOME) and situation.height > ALOFT_HEIGHT and situation.height < ROOF_HEIGHT + ALOFT_HEIGHT and not situation.anchored
 end
 
 -- The contract in hand is always what is guided, whatever step it belongs to.
@@ -101,7 +107,9 @@ local function carry(step: StepId, snapshot: Objective.Snapshot, situation: Situ
 	local id: string, status = contract.templateId, contract.status
 	local stage = `{id}.{status}`
 	local hint, action = base.hintKey, nil :: Objective.Action?
-	if status == "ACCEPTED" then
+	if table.find(FirstShift.Steps :: { string }, id) == nil then
+		return { step = step, stage = stage, target = base.target, titleKey = base.titleKey, hintKey = hint, recommend = nil, action = nil }
+	elseif status == "ACCEPTED" then
 		hint = `shift.pickup.{id}`
 	elseif id == "LOCAL" or id == "TOWER" or id == "PRODUCE" then
 		if situation.phase == "UP" and id ~= "LOCAL" then
@@ -149,7 +157,7 @@ function FirstShift.current(snapshot: Objective.Snapshot, situation: Situation, 
 		return carry(step, snapshot, situation)
 	end
 	-- Still on the ring after the lesson: letting go is the next thing, not the next contract.
-	if situation.anchored and (step == "CLIP" or step == "CLOCK" or (step == "PRODUCE" and situation.height < ROOF_HEIGHT)) then
+	if situation.anchored and (step == "CLIP" or step == "CLOCK" or (step == "PRODUCE" and not isOnRoof(situation))) then
 		if step == "PRODUCE" then
 			local hanging = situation.phase == "UP"
 			return {
@@ -183,14 +191,14 @@ function FirstShift.current(snapshot: Objective.Snapshot, situation: Situation, 
 	local title, hint, recommend, action = `shift.take.{step}`, `shift.take.{step}.hint`, step :: string, nil :: Objective.Action?
 	local stage = `{step}.TAKE`
 	if step == "RETURN" then
-		if situation.height < ROOF_HEIGHT then
+		if not isOnRoof(situation) then
 			-- Down again without the cargo of the way back: the way to Roof 7 is another climb, and it pays.
 			target, title, hint, recommend, stage = "DISPATCH_GROUND", "shift.climb_again", "shift.climb_again.hint", "UPPER", "RETURN.AGAIN"
 		elseif not memory.roofSeen then
 			title, hint, recommend, stage = "shift.look", "shift.look.hint", nil :: any, "RETURN.LOOK"
 			action = if situation.terminalId == target then "LOOK" else nil
 		end
-	elseif situation.height > ROOF_HEIGHT then
+	elseif isOnRoof(situation) then
 		hint = if situation.phase == "UP" then "hint.down.wait" else "hint.down.drop"
 	elseif step == "PRODUCE" then
 		hint = if situation.phase == "UP" then "shift.take.PRODUCE.up" else hint

@@ -43,14 +43,16 @@ return function(t: any)
 					expect.truthy(Strings.has(key))
 					expect.equal(Objective.current(snapshot(1, {}, contract), situation("DISPATCH_GROUND", phase)).hintKey, key)
 				end
-				expect.truthy(template.levelHints.DOWN ~= template.levelHints.UP)
+				if template.license == nil then -- the square has an open street; a ward further on may be covered all the way
+					expect.truthy(template.levelHints.DOWN ~= template.levelHints.UP)
+				end
 			end
 		end
 	end)
 
 	test("every counter still offers the GT-002 contracts first, in the same order", function()
 		local dispatch = DeliveryConfig.Terminals.DISPATCH_GROUND
-		expect.equal(table.concat(dispatch.offers, ","), "LOCAL,UPPER,TOWER")
+		expect.equal(table.concat(dispatch.offers, ",", 1, 3), "LOCAL,UPPER,TOWER") -- wards add theirs after these
 		expect.equal(DeliveryConfig.Terminals.ROOF7_UPPER.offers[1], "RETURN")
 	end)
 

@@ -43,7 +43,7 @@ function PlayerTraversal.hasLineOfSight(origin: Vector3, candidate: AnchorRules.
 end
 
 function PlayerTraversal.findAnchor(origin: Vector3): (AnchorRules.Candidate?, AnchorRules.RejectReason?)
-	return AnchorRules.select(origin, WorldRegistry.getAnchors(), ANCHOR.Range, PlayerTraversal.hasLineOfSight)
+	return AnchorRules.select(origin, WorldRegistry.getAnchorsNear(origin), ANCHOR.Range, PlayerTraversal.hasLineOfSight)
 end
 
 local function release(state: State, now: number)
@@ -74,7 +74,7 @@ local function startRecovery(state: State, root: BasePart, now: number)
 end
 
 local function updateCheckpoint(state: State, position: Vector3)
-	for _, checkpoint in WorldRegistry.getCheckpoints() do
+	for _, checkpoint in WorldRegistry.getCheckpointsNear(position) do
 		if ZoneRules.contains(checkpoint.zone, position) then
 			state.CheckpointId = checkpoint.id
 			return
@@ -171,7 +171,7 @@ function PlayerTraversal.step(
 
 	-- 1. Recovery comes first: no other state may keep an avatar outside the world.
 	if state.State ~= "RECOVERING" then
-		local outside = ZoneRules.outOfBounds(root.Position, GravityConfig.Bounds) ~= nil
+		local outside = WorldRegistry.isOutside(root.Position)
 		if outside or (recoverPressed and now >= state.RecoverReadyAt) then
 			startRecovery(state, root, now)
 		end
@@ -200,7 +200,7 @@ function PlayerTraversal.step(
 	local ramp = GravityMotion.ramp(clock.elapsed, MOTION.TransitionRampSeconds)
 	local speed = root.AssemblyLinearVelocity.Y
 	local airborne = humanoid.FloorMaterial == Enum.Material.Air
-	local stable = ZoneRules.containsAny(WorldRegistry.getStableZones(), root.Position)
+	local stable = WorldRegistry.isStable(root.Position)
 	local pulledUp = clock.phase == "UP" and not stable
 
 	if pulledUp then

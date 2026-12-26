@@ -24,6 +24,9 @@ local SURE_SECONDS = 3
 
 local TownMenu = {}
 
+-- Replaced by the HUD: opens the map of the city.
+TownMenu.onMap = function() end
+
 local panel: Frame
 local askedAt = -math.huge
 
@@ -59,7 +62,7 @@ local function licenseLines(): (string, string)
 		return title, UptownStrings.get("license.next", { license = UptownStrings.get(`license.{progress.id}`) }) .. "\n" .. table.concat(parts, "\n")
 	end
 	local ward = Licenses.List[held].opens
-	return title, if ward and not CityMap.isOpen(ward) then UptownStrings.get(`license.{held}.soon`) else ""
+	return title, if ward then UptownStrings.get(`license.{held}.{if CityMap.isOpen(ward) then "open" else "soon"}`) else ""
 end
 
 local function saveLine(): string
@@ -121,12 +124,18 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		label.Size = UDim2.new(1, 0, 0, 0)
 		label.AutomaticSize = Enum.AutomaticSize.Y
 	end
+	local map = UiKit.button(panel, "Map", 14)
+	map.Text = UptownStrings.get("menu.map")
 	local shift = UiKit.button(panel, "Shift", 14)
 	local visuals = UiKit.button(panel, "Visuals", 14)
-	for order, row in { shift, visuals } do
+	for order, row in { map, shift, visuals } do
 		row.LayoutOrder = 10 + order
 		row.Size = UDim2.new(1, 0, 0, ROW)
 	end
+	map.Activated:Connect(function()
+		TownMenu.close()
+		TownMenu.onMap()
+	end)
 	shift.Activated:Connect(toggleShift)
 	visuals.Activated:Connect(Quality.nextChoice)
 

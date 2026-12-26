@@ -158,13 +158,11 @@ public static partial class OldUptown
     static void SkylineTown(CityKit k)
     {
         k.Coarse = true;
-        // west, what one sees from the garden, the lookout and Roof 7: shelves at many heights, with the valley between
+        // west, what one sees from the garden, the lookout and Roof 7: shelves at many heights, with the valley between. The two that stood where the Roofline is now are gone
         Draw(k, new Shelf { D = 215, B = -34, Turn = 14, Wide = 86, Top = -34, Arches = 3, Seed = 11, Stone = "#8f7f74", Size = 1.05, Mill = true });
-        Draw(k, new Shelf { D = 235, B = 27, Turn = -10, Wide = 104, Top = -18, Arches = 4, Seed = 12, Stone = "#948377", Size = 1.05 });
         Draw(k, new Shelf { D = 300, B = -15, Turn = 5, Wide = 92, Top = -2, Arches = 3, Seed = 13, Stone = "#97867a", Size = 1.2 });
         Draw(k, new Shelf { D = 330, B = -44, Turn = 22, Wide = 118, Top = 26, Arches = 5, Seed = 14, Stone = "#9b8a7d", Size = 1.25, Rows = 3, Dome = true });
         Draw(k, new Shelf { D = 345, B = 46, Turn = -20, Wide = 124, Top = 38, Arches = 4, Seed = 15, Stone = "#9b8a7d", Size = 1.3, Rows = 3 });
-        Draw(k, new Shelf { D = 385, B = 12, Turn = -4, Wide = 112, Top = 22, Arches = 4, Seed = 16, Stone = "#a08e80", Size = 1.4 });
         foreach (double[] t in new double[][] { V(222, -9, 34), V(262, 41, 58), V(318, -29, 92), V(372, 25, 112) }) Lift(k, t[0], t[1], t[2]);
         Viaduct(k, 285, 33, 68, 24, 34);
         DoubleDeck(k, 292, -62, 66, 150, 30, 21);

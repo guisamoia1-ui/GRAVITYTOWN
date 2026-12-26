@@ -16,6 +16,7 @@ local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local FirstShift = require(GravityTown:WaitForChild("FirstShift"))
 local Objective = require(GravityTown:WaitForChild("Objective"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
+local Wards = require(GravityTown:WaitForChild("Wards"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
 local SyncGate = require(lab:WaitForChild("SyncGate"))
@@ -26,9 +27,17 @@ local Townsfolk = require(script.Parent.Townsfolk)
 local UptownArt = require(script.Parent.UptownArt)
 local Vista = require(script.Parent.Vista)
 
--- Who stands at each counter, and the small talk they have for a courier who asks.
-local HOSTS = { DISPATCH_GROUND = "Clerk", MARA_GROUND = "Mara", ROOF7_UPPER = "Nico", TOWER_CLOCK = "Keeper", MARKET_PIP = "Pip" }
+-- The small talk of whoever stands at a counter (`host` of the counter), for a courier who asks.
 local TALK_LINES = 3
+local FOLK_STUDS = 6.5
+
+-- People of the wards who only talk, and how many lines they have.
+local folk: { [string]: number } = {}
+for _, ward in Wards.list do
+	for name, lines in ward.folk or {} do
+		folk[name] = lines
+	end
+end
 
 -- What is said when a stage begins. One line each, once per session.
 local STAGE_LINES: { [string]: { speaker: string, key: string } } = {
@@ -127,14 +136,23 @@ local function look()
 end
 
 local function hostOf(terminalId: string?): string?
-	return if terminalId then HOSTS[terminalId] else nil
+	return if terminalId then DeliveryConfig.Terminals[terminalId].host else nil
+end
+
+-- Somebody without a counter who has something to say to a courier this close, and how many lines.
+local function folkAt(position: Vector3): (string?, number)
+	local name = Townsfolk.nearest(position, FOLK_STUDS)
+	return if name and folk[name] then name else nil, if name then folk[name] or 0 else 0
 end
 
 local function talk()
 	local view = Courier.view()
-	local host = hostOf(if view then view.situation.terminalId else nil)
+	local host, lines = hostOf(if view then view.situation.terminalId else nil), TALK_LINES
+	if host == nil and view then
+		host, lines = folkAt(view.position)
+	end
 	if host then
-		local index = (talked[host] or 0) % TALK_LINES + 1
+		local index = (talked[host] or 0) % lines + 1
 		talked[host] = (talked[host] or 0) + 1
 		Dialogue.clear()
 		Dialogue.say(host, `say.{string.lower(host)}.talk{index}`)
@@ -162,7 +180,7 @@ end
 local function action(snapshot: Objective.Snapshot, situation: FirstShift.Situation, base: Objective.Action?): Objective.Action?
 	local host = hostOf(situation.terminalId)
 	if host == nil then
-		return base
+		return if base == nil and situation.position and folkAt(situation.position) then "TALK" else base
 	end
 	local contract = snapshot.contract
 	local waits = base == "OPEN_BOARD" and contract ~= nil and contract.templateId == "RETURN" and situation.phase == "UP"
@@ -249,7 +267,8 @@ function ShiftGuide.start()
 		local host = if template then hostOf(template.destination) else nil
 		if host then
 			Townsfolk.gesture(host)
-			if not memory.skipped and not finished then
+			local ofShift = table.find(FirstShift.Steps, data.templateId) ~= nil
+			if not ofShift or (not memory.skipped and not finished) then
 				Dialogue.hurry()
 				Dialogue.sayOnce(host, `say.receive.{data.templateId}`)
 			end

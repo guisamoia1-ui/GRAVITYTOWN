@@ -21,9 +21,11 @@ export type Snapshot = {
 export type Situation = {
 	terminalId: string?, -- the terminal in reach
 	nearestBoard: string, -- the closest terminal with a contract to take now, wherever it is
+	position: Vector3?, -- of the avatar; only talk needs it
 	height: number, -- of the avatar
 	heights: { [string]: number }, -- of each terminal
 	phase: "DOWN" | "UP",
+	ward: string?, -- where the avatar is
 	phaseId: number,
 	anchored: boolean,
 }
@@ -36,11 +38,14 @@ local DROP_HEIGHT = 12
 local Objective = {}
 
 -- Can this contract be accepted now, as far as this client knows? The server decides again.
-function Objective.offerState(snapshot: Snapshot, templateId: string, phaseId: number): "OPEN" | "BUSY" | "NOT_YET"
+function Objective.offerState(snapshot: Snapshot, templateId: string, phaseId: number): "OPEN" | "BUSY" | "NOT_YET" | "NEEDS_LICENSE"
 	if snapshot.contract then
 		return "BUSY"
 	end
 	local template = DeliveryConfig.Templates[templateId]
+	if template.license and not (snapshot.licenses and snapshot.licenses[template.license]) then
+		return "NEEDS_LICENSE"
+	end
 	if template.oncePerPhase and snapshot.deliveredInPhase[templateId] == phaseId then
 		return "NOT_YET"
 	end
@@ -51,7 +56,8 @@ end
 function Objective.hasOpenOffer(snapshot: Snapshot, terminalId: string, phaseId: number): boolean
 	for _, templateId in DeliveryConfig.Terminals[terminalId].offers do
 		local template = DeliveryConfig.Templates[templateId]
-		if not (template.oncePerPhase and snapshot.deliveredInPhase[templateId] == phaseId) then
+		local allowed = template.license == nil or (snapshot.licenses ~= nil and snapshot.licenses[template.license] ~= nil)
+		if allowed and not (template.oncePerPhase and snapshot.deliveredInPhase[templateId] == phaseId) then
 			return true
 		end
 	end
