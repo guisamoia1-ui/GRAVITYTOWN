@@ -52,20 +52,23 @@ O passo 4 acontece no primeiro UP, quando ele vier: a tarefa se adapta ao relóg
 ## 4. Lista curta de assets
 Todos da biblioteca UPtown já no repositório. `READY` significa que o modelo está pronto, não que foi testado no jogo.
 
-| Ponto | Asset | Estado | Triângulos | Uso |
-|---|---|---|---|---|
-| A | VisitorsRack | READY | 1.512 | Marca o começo do turno |
-| A | StationSignsA | READY | 1.512 | Instruções sem interface: preparar, prender, travar |
-| B | DeliverySchedulePost | READY | 672 | Contratos do dia na rua |
-| B | ClipInRailSign | READY | 44 | Lembrete no corrimão |
-| C | VisitorAnchorStation | READY | 1.548 | Primeira ancoragem |
-| D | RailSignaler | READY | 660 | Aviso mecânico da virada |
-| E | MarketBasket, Newspaper | READY | 3.012 | Objetos presos ou que sobem na virada |
-| Reserva | June | ADAPT | 15.820 | Visitante do tutorial; pesada, precisa de versão leve |
-| Reserva | VisitorBelt | ADAPT | 4.192 | Cinto no avatar; precisa virar acessório |
+![Prévias, da esquerda para a direita: VisitorsRack, StationSignsA, DeliverySchedulePost; VisitorAnchorStation, RailSignaler, ClipInRailSign; MarketBasket, Newspaper, June](qa/gtu01/next-shortlist.jpg)
+
+| Ponto | Asset | Estado | Triângulos | Uso | O que vi na prévia |
+|---|---|---|---|---|---|
+| A | VisitorsRack | READY | 1.512 | Marca o começo do turno | Barra verde com argolas de cobre, da altura do avatar. A placa diz "CLIP IN BEFORE SIX": **trocar o texto**, porque o jogo tem fases de 60 s |
+| A | StationSignsA | READY | 1.512 | Instruções sem interface | Placas esmaltadas em vermelho e verde. O texto menor não se lê de longe: usar uma por passo, perto do balcão |
+| B | DeliverySchedulePost | READY | 672 | Contratos do dia na rua | Poste verde com quadro creme, um pouco mais alto que o avatar. Mostra horários (17:20, 17:40, 18:00): **trocar o texto** pelos contratos |
+| B | ClipInRailSign | READY | 44 | Lembrete no corrimão | Pequena, letras brancas grandes. Boa de perto |
+| C | VisitorAnchorStation | READY | 1.548 | Primeira ancoragem | Corrimão de cobre com duas travas penduradas. Combina com os anéis atuais |
+| D | RailSignaler | READY | 660 | Aviso mecânico da virada | **Muito pequeno**, menos de 1 stud de altura. Precisa ficar junto ao anel ou ser ampliado |
+| E | MarketBasket, Newspaper | READY | 3.012 | Um fica preso, o outro sobe na virada | Cesto com trava vermelha visível; jornal legível só como forma |
+| Reserva | June | ADAPT | 15.820 | Visitante do tutorial | Personagem mais baixa que o avatar, de cachecol amarelo. Pesada: precisa de versão leve |
+| Reserva | VisitorBelt | ADAPT | 4.192 | Cinto no avatar | Não aberta agora; precisa virar acessório |
 
 Sem a reserva, são cerca de 9 mil triângulos: 2% da vista mais pesada de hoje.
-**Referências para abrir antes de modelar:** VHS-01C, VHS-04C, REF-008-Q3 e REF-001-Q3.
+
+**Referências a abrir antes de construir:** VHS-01B (placas no corrimão), VHS-01C (anel durante UP), VHS-04B (chegada e quadro), VHS-04C (primeira ancoragem), REF-005 e REF-008-Q3.
 
 ## 5. Decisões que dependem dos criadores
 1. Autorizar um place **privado** para testar no celular e com internet real?

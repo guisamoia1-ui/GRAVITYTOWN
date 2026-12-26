@@ -64,6 +64,7 @@ Nenhum P0 conhecido.
 | | A — GT-002.B | B — GT-U01 |
 |---|---|---|
 | Branch | `feature/gt-002-execution-ready` | `feature/gt-u01-old-uptown` |
+| Pull request | [PR 6](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/6), rascunho aberto | [PR 7](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/7), aberto, com base no PR 6 |
 | Ponto fixo | tag `gt-002b-checkpoint-a` | tag `gt-u01-checkpoint-b`; código em `89699bc` |
 | SHA-256 da build | `9cd8954a…37bb26` | `621f3602…cd83a8` |
 | QA | [GT-002B-QA](GT-002B-QA.md) | [GT-U01-QA](GT-U01-QA.md) |
