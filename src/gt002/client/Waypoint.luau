@@ -20,16 +20,19 @@ local TALL_MARGIN = { side = 66, top = 200, bottom = 190 } -- portrait phone
 
 local Waypoint = {}
 
-local HALF = Vector2.new(74, 40) -- of the marker with its arrow
+local HEIGHT, NARROWEST = 40, 112 -- of the plate: a long name makes it wider
+local NAME_ROOM = 20 -- left and right of the name together
+local ARROW_ROOM = Vector2.new(18, 20) -- around the plate
 
 function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect }) -> ()
 	local marker = UiKit.plate(gui, "Waypoint")
 	marker.AnchorPoint = Vector2.new(0.5, 0.5)
-	marker.Size = UDim2.fromOffset(112, 40)
+	marker.Size = UDim2.fromOffset(NARROWEST, HEIGHT)
 	marker.Visible = false
 	local name = UiKit.text(marker, "Name", 14, true)
 	name.TextXAlignment = Enum.TextXAlignment.Center
 	name.Position = UDim2.fromOffset(0, 3)
+	name.TextWrapped = false
 	local distance = UiKit.text(marker, "Distance", 12, false, UiKit.Colors.gold)
 	distance.TextXAlignment = Enum.TextXAlignment.Center
 	distance.Position = UDim2.fromOffset(0, 20)
@@ -58,6 +61,8 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect 
 		end
 		marker.Visible = true
 		name.Text = UptownStrings.get(view.pointKey)
+		local width = math.max(NARROWEST, math.ceil(name.TextBounds.X) + NAME_ROOM)
+		marker.Size = UDim2.fromOffset(width, HEIGHT)
 		local vertical = if offset.Y > LEVEL_DIFFERENCE then "  ▲" elseif offset.Y < -LEVEL_DIFFERENCE then "  ▼" else ""
 		distance.Text = `{math.round(if way then way.left else offset.Magnitude)} studs{vertical}`
 
@@ -67,8 +72,9 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect 
 		local point, visible = camera:WorldToViewportPoint(place + LIFT)
 		local inset = gui.AbsolutePosition
 		local at = Vector2.new(point.X, point.Y) - inset
-		local low = Vector2.new(margin.side, margin.top)
-		local high = size - Vector2.new(margin.side, margin.bottom)
+		local side = margin.side + (width - NARROWEST) / 2
+		local low = Vector2.new(side, margin.top)
+		local high = size - Vector2.new(side, margin.bottom)
 		local inside = visible and at.X >= low.X and at.X <= high.X and at.Y >= low.Y and at.Y <= high.Y
 		local direction = Vector2.new(0, 1)
 		if not inside then
@@ -85,9 +91,9 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect 
 			)
 			at = middle + direction * scale
 		end
-		at = ScreenFit.clearOf(at, HALF, buttons)
+		at = ScreenFit.clearOf(at, Vector2.new(width, HEIGHT) / 2 + ARROW_ROOM, buttons)
 		marker.Position = UDim2.fromOffset(math.round(at.X), math.round(at.Y))
-		local reach = Vector2.new(68, 32)
+		local reach = Vector2.new(width, HEIGHT) / 2 + Vector2.new(12, 12)
 		arrow.Position = UDim2.new(0.5, direction.X * reach.X, 0.5, direction.Y * reach.Y)
 		arrow.Rotation = math.deg(math.atan2(direction.Y, direction.X)) - 90
 	end
