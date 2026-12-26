@@ -195,7 +195,8 @@ local function saved(seconds: number): boolean
 end
 local function describe(): string
 	local save, snapshot = Courier.getSave(), Courier.getSnapshot()
-	return `{save.status}, saved {save.saved}, {snapshot and snapshot.credits} Credits`
+	local contract = snapshot and snapshot.contract
+	return `{save.status}, saved {save.saved}, {snapshot and snapshot.credits} Credits, contract {if contract then `{contract.templateId} {contract.status}` else "none"}, board {if ContractBoard.isOpen() then "open" else "shut"}, {stateOf()} at {root().Position}`
 end
 local function arrivedSafe(): boolean
 	local start = workspace:FindFirstChildWhichIsA("SpawnLocation", true)

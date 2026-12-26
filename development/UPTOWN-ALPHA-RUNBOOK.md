@@ -20,11 +20,17 @@ Unitários, com o Play ligado, no console do **servidor**:
 ```lua
 for _, n in { "UnitTestGT002", "UnitTestGTU01", "UnitTestGT004U", "UnitTestGT005", "UnitTestGTU02A" } do local r = require(game.ServerStorage[n].Run)() print(n, r.passed, "/", r.run) end
 ```
-Um bairro inteiro, com dois jogadores e um que entra tarde (2 a 3 minutos), com o Play **parado**, na barra de comandos:
+Os bairros com suíte: `ROOFLINE`, `TANNERS_STEPS`, `CHIMNEY_ROW`, `KITE_GREEN`. Um bairro inteiro, com dois jogadores e um que entra tarde (2 a 3 minutos), com o Play **parado**, na barra de comandos:
 ```lua
 local r = game:GetService("StudioTestService"):ExecuteMultiplayerTestAsync(2, { suite = "WARD", ward = "ROOFLINE" }) print(r.total - r.failed, "/", r.total)
 ```
 As outras suítes: `GT005`, `GT004U`, `GTU01`, `GT002LOOP`, `GT002ART`, `GT001`. Espere as janelas de uma sessão sumirem antes de abrir outra.
+
+## Medir o custo de desenho
+Com o Play ligado, no console do **cliente**. São 3 a 4 minutos; o resultado aparece nos atributos de `ReplicatedStorage.ViewCost`:
+```lua
+game.ReplicatedStorage.GravityTown:SetAttribute("Quality", "HIGH") game.ReplicatedStorage:SetAttribute("ViewCost", "ALL")
+```
 
 ## Verificar as plantas, sem Studio
 ```powershell

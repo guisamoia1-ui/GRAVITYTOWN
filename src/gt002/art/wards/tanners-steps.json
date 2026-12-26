@@ -1,0 +1,74 @@
+{
+  "id": "TANNERS_STEPS",
+  "district": "OLD_UPTOWN",
+  "about": "Door to door by number: tanners and shoemakers on three landings behind the square. x runs west and z north from the lane under the north row of Clockgate; y is the height of the city.",
+  "sections": [
+    { "frame": [7.6, 0, -54.2, 180], "do": [
+      ["ramp", "LaneSlope", 0, 0, -19.5, 0, 3.2, -11.4, 5.8, {}], ["floor", "Lane", -3.2, 3.2, 3.2, -11.4, 0.4, {}],
+      ["cover", "LaneGlass", -3.4, 3.4, 0, 11.6, -22.6, -9.8, { "look": "glass" }], ["posts", "LaneGlass", -3.4, 3.4, 0, 11.6, -22.6, -9.8, 12], ["zone", "Lane", -3.2, 3.2, -0.5, 12.6, -10, 1],
+      ["portal", "LANE", 0, 3.2, 0, "+z", 6.4, 9],
+      ["hall", "LowerSteps", "LANE", "YARD_IN", { "lap": 0.4 }],
+      ["sign", "sign.tanners", 0, 13.8, -10.5, 0, 8, 1.3], ["lantern", 0, 11.6, -16], ["lantern", 0, 14, 12],
+      ["gate", "TANNERS_LANE", "CLOCKGATE", "TANNERS_STEPS", [0, 0, -19.2], [0, 3.2, 1.6], [-3.9, 3.9, 2.6, 12.8, -0.6, 0.4]],
+
+      ["deck", "Tanyard", 12, 22, [
+        ["open", -66, 42, 31, 54, { "lamps": 27 }],
+        ["cover", -66, 42, 54, 61, {}],
+        ["cover", -5, 5, 31, 54, { "look": "glass" }],
+        ["room", -66, -44, 31, 45, { "dir": "+z", "door": -55, "high": 12 }],
+        ["cover", -59, -51, 45, 54, { "look": "glass", "posts": "False" }],
+        ["row", -66, -50, 61, 77, { "dir": "-z", "types": ["TC"] }],
+        ["cover", -50, -42, 61, 77, {}],
+        ["row", -42, 26, 61, 77, { "dir": "-z", "types": ["TB", "TD", "TE", "TA", "HA"] }],
+        ["cover", 26, 42, 61, 84, {}]
+      ], { "piers": -140, "portals": [["YARD_IN", 0, 31, "-z", 7, 9], ["YARD_STEPS", -46, 77, "+z", 7, 9], ["HOIST_FOOT", 34, 84, "+z", 14, 10]] }],
+      ["box", "Counter", -60, -50, 12, 15, 36.6, 38.6, { "look": "counter" }], ["terminal", "TANNERY", -55, 12, 41.2],
+      ["prop", "Hides", -64.6, 12, 38, 90, {}], ["prop", "GoodsShelf", -50, 12, 33.5, 0, {}], ["prop", "GoodsShelf", -60, 12, 33.5, 0, {}], ["lantern", -60, 24, 40], ["lantern", -50, 24, 40],
+      ["person", "Gerrit", "CafeRegular", -55, 12, 34.6, 180, {}],
+      ["sign", "sign.tannery", -55, 23, 45.4, 180, 12, 1.5],
+      ["prop", "Vat", -36, 12, 46, 0, {}], ["prop", "Vat", -30, 12, 41, 0, {}], ["prop", "Vat", -18, 12, 46, 0, {}], ["prop", "Vat", -12, 12, 41, 0, {}],
+      ["prop", "Hides", -33, 12, 34, 0, {}], ["prop", "Hides", -17, 12, 34, 0, {}], ["prop", "Hides", 14, 12, 38, 90, {}], ["prop", "Hides", 22, 12, 38, 90, {}],
+      ["prop", "Cart", 36, 12, 40, 30, {}], ["prop", "Barrels", 38, 12, 49, 0, {}], ["prop", "Bunting", 22, 31, 42, 0, {}], ["prop", "Bunting", -26, 31, 42, 0, {}],
+      ["ring", -40, 12, 51.6], ["ring", -9, 12, 51.6], ["ring", 12, 12, 51.6], ["ring", 30, 12, 51.6],
+      ["checkpoint", "CP_TANYARD", 12, 12.1, 57.5, 8, 6], ["person", "Yardhand", "TownsfolkSimple", 20, 12, 58.6, 20, { "groups": ["Person1"] }],
+      ["sign", "sign.tanyard", 0, 20, 31.4, 0, 8, 1.3], ["sign", "sign.up.middle", -46, 20.4, 60.6, 0, 7, 1.2],
+
+      ["floor", "HoistFoot", 27, 41, 12, 84, 100, {}],
+      ["drop", "Hoistway", 27, 41, 12, 56, 84, 100, [["-z", 27, 41, 11, 22], ["+z", 27, 41, 43, 55]], { "ground": true }],
+      ["ring", 28.6, 12, 82], ["ring", 39.4, 12, 82], ["ring", 28.6, 44, 101], ["ring", 39.4, 44, 101],
+      ["shortcut", "UP", [34, 12, 88], [34, 44, 103.5]], ["shortcut", "DOWN", [34, 44, 103.5], [34, 12, 88]],
+      ["sign", "sign.hoist.up", 34, 20.6, 83.6, 0, 11, 1.3], ["sign", "sign.hoist.down", 34, 52.6, 100.6, 180, 11, 1.3],
+
+      ["hall", "MiddleSteps", "YARD_STEPS", "MIDDLE_IN", {}], ["lantern", -46, 29, 92],
+      ["deck", "Middle", 28, 22, [
+        ["open", -70, -6, 107, 137, { "lamps": 21 }],
+        ["cover", -70, -6, 107, 114, {}],
+        ["cover", -70, -6, 130, 137, {}],
+        ["cover", -41, -34, 114, 130, { "look": "glass" }],
+        ["row", -70, -6, 137, 153, { "dir": "-z", "types": ["TA", "TE", "UD", "TB", "TD"] }]
+      ], { "piers": -140, "portals": [["MIDDLE_IN", -46, 107, "-z", 7, 9], ["MIDDLE_STEPS", -6, 110.5, "+x", 6, 9]] }],
+      ["terminal", "NUMBER_SEVEN", -38, 28, 134.4], ["person", "Odette", "TownsfolkSimple", -33.6, 28, 134.8, 10, { "groups": ["Person2"] }], ["sign", "sign.number7", -38, 36.2, 136.7, 0, 5, 1.1],
+      ["prop", "Bench", -55, 28, 118, 0, {}], ["prop", "Tree", -20, 28, 122, 0, {}], ["prop", "Planter", -66, 28, 122, 0, {}], ["prop", "Clothesline", -56, 28, 125.5, 0, {}],
+      ["ring", -60, 28, 115.6], ["ring", -28, 28, 115.6], ["ring", -44, 28, 128.4], ["ring", -12, 28, 128.4],
+      ["checkpoint", "CP_MIDDLE_STEPS", -20, 28.1, 110.5, 8, 6], ["sign", "sign.middle", -46, 36.6, 107.5, 0, 9, 1.3],
+
+      ["hall", "UpperSteps", "MIDDLE_STEPS", "UPPER_IN", {}], ["lantern", 9, 45, 110.5],
+      ["deck", "Upper", 44, 20, [
+        ["open", 24, 78, 100, 134, { "lamps": 18 }],
+        ["cover", 24, 78, 100, 107, { "high": 11 }],
+        ["cover", 24, 78, 127, 134, {}],
+        ["cover", 24, 31, 107, 127, {}],
+        ["row", 24, 78, 134, 150, { "dir": "-z", "types": ["TA", "UE", "TD", "HA"] }]
+      ], { "piers": -140, "portals": [["UPPER_IN", 24, 110.5, "-x", 6, 9], ["HOIST_TOP", 34, 100, "-z", 14, 10], ["CHIMNEY_STAIR", 78, 103.5, "+x", 6, 9]] }],
+      ["gate", "CHIMNEY_STAIR", "TANNERS_STEPS", "CHIMNEY_ROW", [74.5, 44, 103.5], [81, 44, 103.5], [77.4, 78.6, 43.4, 53.4, 100.3, 106.7]], ["sign", "sign.to.chimney", 77.6, 53.6, 103.5, 90, 6, 1],
+      ["terminal", "CORDWAINER", 70, 44, 131], ["person", "Marit", "Greengrocer", 74.4, 44, 131.8, 10, {}], ["sign", "sign.cordwainer", 70, 52.4, 133.6, 0, 11, 1.3],
+      ["prop", "StallGoods", 58, 44, 117, 180, {}], ["prop", "Bench", 44, 44, 113, 0, {}], ["prop", "Planter", 74, 44, 112, 0, {}],
+      ["ring", 40, 44, 125.4], ["ring", 64, 44, 125.4], ["ring", 52, 44, 108.6], ["ring", 72, 44, 108.6],
+      ["checkpoint", "CP_CORDWAINERS", 56, 44.1, 103.5, 8, 6], ["person", "Walker", "TownsfolkSimple", 47, 44, 130.6, 20, { "groups": ["Person4"] }],
+      ["sign", "sign.landing", 24.4, 52.6, 110.5, 90, 7, 1.2],
+      ["vent", -36, 44, 72, 0.9], ["vent", 40, 78, 142, 0.9],
+
+      ["bounds", -76, 50, -10, 48, -26, 104], ["bounds", -80, 12, 12, 76, 72, 162], ["bounds", 10, 90, 8, 90, 72, 160]
+    ] }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "name": "GravityTown-GTU02A",
+  "name": "GravityTown-Uptown",
   "tree": {
     "$className": "DataModel",
     "Workspace": {
@@ -109,7 +109,8 @@
         "UptownShiftTestClient": { "$path": "tests/gt004u/integration/ShiftClient.client.luau" },
         "UptownSaveTestClient": { "$path": "tests/gt005/integration/SaveClient.client.luau" },
         "ShortTapTestClient": { "$path": "tests/gt005/integration/TapClient.client.luau" },
-        "UptownWardTestClient": { "$path": "tests/gtu02a/integration/WardClient.client.luau" }
+        "UptownWardTestClient": { "$path": "tests/gtu02a/integration/WardClient.client.luau" },
+        "UptownViewCost": { "$path": "tests/gtu02a/integration/ViewCost.client.luau" }
       }
     }
   }

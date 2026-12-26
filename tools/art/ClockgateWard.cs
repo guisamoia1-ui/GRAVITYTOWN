@@ -473,15 +473,17 @@ public static partial class OldUptown
             At(k, x, 0, -44.1, 0, false);
             double top = 21 + (i * 5 % 3) * 3.2; k.Seed(561 + i);
             // ground floor: a wide workshop window over the kerb, with its bench and tools in the light
-            Opening o = new Opening(1.4, wide[i] - 1.4, 3.2, 8.6, 0); List<Opening> hole = new List<Opening>(); hole.Add(o);
-            k.Wall(walls[i], 0, 0, wide[i], top, 0, hole); k.Reveal(CityKit.Stone, o, 0, 1.6, true); k.Picture(i % 2 == 0 ? "WindowLit_C" : "WindowLit_A", V(o.U0, o.V0, -1.6), V(o.U1, o.V0, -1.6), V(o.U1, o.V1, -1.6), V(o.U0, o.V1, -1.6));
+            bool lane = i == 4; // the fifth house stands over the lane to Tanner's Steps: x 4.4..10.8, from the kerb up
+            Opening o = lane ? new Opening(3.0, 9.4, 3.2, 12.6, 2.2) : new Opening(1.4, wide[i] - 1.4, 3.2, 8.6, 0); List<Opening> hole = new List<Opening>(); hole.Add(o);
+            k.Wall(walls[i], 0, 0, wide[i], top, 0, hole); k.Reveal(lane ? "BrickCream" : CityKit.Stone, o, 0, lane ? 10.1 : 1.6, !lane); if (!lane) k.Picture(i % 2 == 0 ? "WindowLit_C" : "WindowLit_A", V(o.U0, o.V0, -1.6), V(o.U1, o.V0, -1.6), V(o.U1, o.V1, -1.6), V(o.U0, o.V1, -1.6));
             k.Face(walls[i], V(0, 0, -2.2), V(0, 0, 0), V(0, top, 0), V(0, top, -2.2)); k.Face(walls[i], V(wide[i], 0, 0), V(wide[i], 0, -2.2), V(wide[i], top, -2.2), V(wide[i], top, 0));
-            for (int j = 1; j < 4; j++) { double u = o.U0 + (o.U1 - o.U0) * j / 4; k.Box(CityKit.Petrol, u - 0.09, o.V0, -0.35, u + 0.09, o.V1, -0.15, "dt"); } k.Box(CityKit.Petrol, o.U0, 7.1, -0.35, o.U1, 7.28, -0.15, "lr");
-            k.Box(CityKit.Wood, o.U0, 3.2, -1.6, o.U1, 3.75, -0.5, "bdlr"); for (double u = o.U0 + 0.7; u < o.U1 - 0.5; u += k.Between(1.0, 1.7)) { int kind = k.Pick(3); if (kind == 0) Gear(k, u, 4.35, -1.3, 0.55, 8, CityKit.Brass); else if (kind == 1) { k.Colour(k.Next() < 0.5 ? "#1f5f63" : "#b5673a"); k.Tube(CityKit.Paint, V(u, 3.75, -1.0), V(u, 4.7, -1.0), 0.28, 0.2, 7, true); } else k.Ring(CityKit.Copper, u, 4.4, 0.3, 0.55, -1.2, -1.0, 0, 360, 12, 1); }
-            k.Box(CityKit.Stone, 0, 9.0, 0, wide[i], 9.5, 0.4, "blr"); k.Box(CityKit.Petrol, 1.0, 9.5, 0, wide[i] - 1.0, 11.0, 0.22, "b");
+            if (lane) { k.Ring(CityKit.Stone, 6.2, o.Spring, 3.2, 3.9, 0, 0.5, 0, 180, 16, 2.9 / 3.9); k.Box(CityKit.Stone, 2.3, 3.2, 0, 3.0, o.Spring, 0.5, "bd"); k.Box(CityKit.Stone, 9.4, 3.2, 0, 10.1, o.Spring, 0.5, "bd"); k.Lantern(1.5, 11.0, 1.0, 0.4, 1.0); k.Bar(CityKit.Iron, V(1.5, 11.0, 0), V(1.5, 11.0, 1.1), 0.12); }
+            else { for (int j = 1; j < 4; j++) { double u = o.U0 + (o.U1 - o.U0) * j / 4; k.Box(CityKit.Petrol, u - 0.09, o.V0, -0.35, u + 0.09, o.V1, -0.15, "dt"); } k.Box(CityKit.Petrol, o.U0, 7.1, -0.35, o.U1, 7.28, -0.15, "lr");
+            k.Box(CityKit.Wood, o.U0, 3.2, -1.6, o.U1, 3.75, -0.5, "bdlr"); for (double u = o.U0 + 0.7; u < o.U1 - 0.5; u += k.Between(1.0, 1.7)) { int kind = k.Pick(3); if (kind == 0) Gear(k, u, 4.35, -1.3, 0.55, 8, CityKit.Brass); else if (kind == 1) { k.Colour(k.Next() < 0.5 ? "#1f5f63" : "#b5673a"); k.Tube(CityKit.Paint, V(u, 3.75, -1.0), V(u, 4.7, -1.0), 0.28, 0.2, 7, true); } else k.Ring(CityKit.Copper, u, 4.4, 0.3, 0.55, -1.2, -1.0, 0, 360, 12, 1); } }
+            if (!lane) { k.Box(CityKit.Stone, 0, 9.0, 0, wide[i], 9.5, 0.4, "blr"); k.Box(CityKit.Petrol, 1.0, 9.5, 0, wide[i] - 1.0, 11.0, 0.22, "b"); }
             if (i % 2 == 1) k.Awning(i == 3 ? "CanvasStripeCopper" : "CanvasStripeTeal", 1.2, wide[i] - 1.2, 8.9, 0.2, 2.2, 1.1);
             string[] lit = { "WindowLit_A", "WindowLit_B", "GlassDark", "WindowLit_C" };
-            for (double v = 12.6; v + 4 < top; v += 5.4)
+            for (double v = lane ? 14.6 : 12.6; v + 4 < top; v += 5.4)
                 for (int j = 0; j < 3; j++)
                 {
                     double c = wide[i] * (j + 0.5) / 3, h = 1.05; k.Picture(lit[k.Pick(4)], V(c - h, v, 0.05), V(c + h, v, 0.05), V(c + h, v + 3.3, 0.05), V(c - h, v + 3.3, 0.05));
@@ -490,6 +492,15 @@ public static partial class OldUptown
                 }
             k.Quoins(0, 0.3, top - 1.5, 0, 1); k.Quoins(wide[i], 0.3, top - 1.5, 0, -1); k.Cornice(-0.1, wide[i] + 0.1, top - 1.2, 0, 1.2, true); k.Mansard(0, wide[i], top, 0.35, 4.2, 1.4, 9.5, 1); k.Pipe(wide[i] - 0.3, 0.3, top - 1.5, 0.5, 0.22);
             k.Chimney(i % 2 == 0 ? 2.4 : wide[i] - 2.4, top + 3.2, -5, 3);
+            // the backs, which the people of Tanner's Steps see
+            At(k, x + wide[i], 0, -54.2, 180, false);
+            if (!lane) Rear(k, wide[i], top, walls[i], 3, 4.5, 591 + i, false);
+            else
+            {
+                Opening back = new Opening(wide[i] - o.U1, wide[i] - o.U0, 3.2, 12.6, 2.2); hole.Clear(); hole.Add(back); k.Wall(walls[i], 0, 0, wide[i], top, 0.04, hole); double c = (back.U0 + back.U1) / 2;
+                k.Ring(CityKit.Stone, c, back.Spring, 3.2, 3.9, 0, 0.45, 0, 180, 16, 2.9 / 3.9); k.Box(CityKit.Stone, back.U0 - 0.7, 3.2, 0, back.U0, back.Spring, 0.45, "bd"); k.Box(CityKit.Stone, back.U1, 3.2, 0, back.U1 + 0.7, back.Spring, 0.45, "bd");
+                foreach (double u in new double[] { 2.4, 9.8 }) Pane(k, u - 1.1, u + 1.1, 16.4, 20.2, 0.04, "WindowLit_B");
+            }
             x += wide[i];
         }
     }
@@ -631,7 +642,7 @@ public static partial class OldUptown
         Crate(k, 13.1, 1.81, -34.6, 0.75, 25); Crate(k, -34.1, 1.81, 40.9, 0.7, -15); Crate(k, -20.4, 1.81, 29.3, 0.7, 30);
         foreach (double[] b in new double[][] { V(-10, 0.9, -41.4), V(-12.1, 0.8, -41.7), V(-44, 0.95, -41.2), V(-47, 0.95, 30), V(-45.2, 0.8, 29), V(-26, 0.9, 41.6), V(17, 0.9, -41.5) }) Barrel(k, b[0], b[2], b[1], false);
         Cart(k, -29, -38.4, 12); Cart(k, -42, 36, -24); Cart(k, 24, 30, 70);
-        foreach (double x in new double[] { -44, -26, -6, 10 }) LampPost(k, x, 0, x == -6 ? -40.5 : -40); foreach (double x in new double[] { -46, -26, 19 }) LampPost(k, x, 0, x == 19 ? 24 : 33.5);
+        foreach (double x in new double[] { -44, -26, -6, 12.4 }) LampPost(k, x, 0, x == -6 ? -40.5 : -40); foreach (double x in new double[] { -46, -26, 19 }) LampPost(k, x, 0, x == 19 ? 24 : 33.5);
         foreach (double x in new double[] { -38, -14 }) Bench(k, x, x == -14 ? 41.8 : -34.5, x == -14 ? 180 : 180);
         // washing across the lane and the yard
         foreach (double[] line in new double[][] { V(-33, 18.5, -24.4), V(-9, 16.5, -24.4), V(-31, 17, 26.8) })

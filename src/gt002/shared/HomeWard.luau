@@ -27,6 +27,9 @@ local places = {
 	arcadeIn = P(-44, 0, -28.9),
 	arcadeTurn = P(-45, 0, -25.7), -- and past the other one
 	arcadeWest = P(-51, 0, -25.7),
+	laneCorner = P(11, 0, -25.8),
+	laneEntry = P(10.4, 0, -29.2), -- between that column and the first post of the lane
+	laneFoot = P(8, 0, -34),
 	towerNorth = P(-72, 0, -27),
 	tower = P(-72, 0, -16),
 	towerSide = P(-69.8, 0, -14.5), -- beside the counter, not through it
@@ -52,6 +55,10 @@ HomeWard.ways = {
 	{ "dispatch", "shelterEast" },
 	{ "shelterEast", "passage" },
 	{ "passage", "arcadeDoor" },
+	{ "passage", "laneCorner" },
+	{ "arcadeDoor", "laneCorner" },
+	{ "laneCorner", "laneEntry" },
+	{ "laneEntry", "laneFoot" },
 	{ "arcadeDoor", "arcadeEast" },
 	{ "arcadeEast", "arcadeIn" },
 	{ "arcadeIn", "arcadeTurn" },
