@@ -32,7 +32,8 @@ local dev = ServerStorage:WaitForChild("GravityLabDev")
 
 local DOWN_SECONDS, UP_SECONDS = 30, 22
 local ROLES = { "ROOKIE", "VETERAN", "LATE" }
-local KNOWN_REQUESTS = { SYNC = true, ACCEPT = true, PICK_UP = true, DELIVER = true }
+-- SHIFT, since GT-005, only tells the server to remember that the player skipped or resumed the guide.
+local KNOWN_REQUESTS = { SYNC = true, ACCEPT = true, PICK_UP = true, DELIVER = true, SHIFT = true }
 
 local checks: { { id: string, name: string, pass: boolean, detail: string } } = {}
 local problems: { string } = {}
@@ -158,7 +159,7 @@ local function run()
 			end
 		end
 	end
-	check("S06", "the shift asks nothing of the server", #strange == 0, table.concat(strange, ", "))
+	check("S06", "the shift asks nothing of the server but to remember that it was skipped", #strange == 0, table.concat(strange, ", "))
 end
 
 task.spawn(function()

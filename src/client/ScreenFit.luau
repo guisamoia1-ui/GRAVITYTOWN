@@ -58,4 +58,40 @@ function ScreenFit.messageArea(fit: Fit, cardBottom: number): Rect
 	return Rect.new(card.X + card.WIDTH + ScreenFit.MENU + 2 * ScreenFit.GAP, card.Y, fit.size.X - card.X, fit.size.Y)
 end
 
+-- Scale of a board that stands in the middle of the screen (`offsetY` below it), and how far it moves from there, so that
+-- it leaves the thumb's buttons free. `buttons` is the area they take in the lower right corner, or nil without touch.
+-- It goes beside them or above them, wherever it stays larger. Pure.
+function ScreenFit.board(size: Vector2, compact: boolean, board: Vector2, offsetY: number, buttons: Rect?): (number, Vector2)
+	local top = if compact then 4 else 72 -- the clock is above it
+	local scale = if compact
+		then math.clamp(math.min((size.Y - 8) / board.Y, (size.X - 16) / board.X), 0.5, 1)
+		else math.clamp((size.Y - 72) / board.Y, 0.64, 1)
+	local centre = size.Y / 2 + offsetY
+	if buttons == nil or centre + board.Y * scale / 2 <= buttons.Min.Y - ScreenFit.GAP then
+		return scale, Vector2.zero
+	end
+	local right, bottom = buttons.Min.X - ScreenFit.GAP, buttons.Min.Y - ScreenFit.GAP
+	local beside, above = (right - ScreenFit.GAP) / board.X, (bottom - top) / board.Y
+	if beside >= math.min(above, scale) then
+		scale = math.clamp(beside, 0.5, scale)
+		return scale, Vector2.new(math.min(0, right - (size.X + board.X * scale) / 2), 0)
+	end
+	scale = math.clamp(above, 0.5, scale)
+	return scale, Vector2.new(0, math.min(0, bottom - board.Y * scale / 2 - centre))
+end
+
+-- The nearest place above or to the left of these areas for something with this half size. Pure.
+function ScreenFit.clearOf(at: Vector2, half: Vector2, areas: { Rect }): Vector2
+	for _ = 1, #areas do
+		for _, area in areas do
+			local left, top = area.Min.X - half.X - ScreenFit.GAP, area.Min.Y - half.Y - ScreenFit.GAP
+			local right, bottom = area.Max.X + half.X + ScreenFit.GAP, area.Max.Y + half.Y + ScreenFit.GAP
+			if at.X > left and at.X < right and at.Y > top and at.Y < bottom then
+				at = if at.Y - top < at.X - left then Vector2.new(at.X, top) else Vector2.new(left, at.Y)
+			end
+		end
+	end
+	return at
+end
+
 return ScreenFit

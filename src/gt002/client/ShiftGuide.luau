@@ -15,6 +15,7 @@ local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local FirstShift = require(GravityTown:WaitForChild("FirstShift"))
 local Objective = require(GravityTown:WaitForChild("Objective"))
+local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
 local SyncGate = require(lab:WaitForChild("SyncGate"))
@@ -67,8 +68,10 @@ function ShiftGuide.getMemory(): FirstShift.Memory
 	return memory
 end
 
+-- A choice of the player: the server keeps it for the next visit.
 function ShiftGuide.setSkipped(value: boolean)
 	memory.skipped = value
+	Courier.request("SHIFT", if value then "SKIP" else "RESUME")
 	if value then
 		Dialogue.clear()
 	end
@@ -167,6 +170,19 @@ local function action(snapshot: Objective.Snapshot, situation: FirstShift.Situat
 	return if base == nil then "TALK" else base
 end
 
+local met = false
+
+-- Takes up the shift where this courier left it on an earlier visit. A shift that was finished then is not celebrated
+-- again.
+local function meet(snapshot: Objective.Snapshot)
+	if met then
+		return
+	end
+	met = true
+	memory.skipped = memory.skipped or snapshot.shiftSkipped == true
+	finished = FirstShift.countDone(snapshot, memory) == #FirstShift.Steps
+end
+
 local function arrive()
 	local startedAt = os.clock()
 	while not (UptownArt.isReady() and SyncGate.isOpen() and Courier.view()) do
@@ -180,6 +196,9 @@ local function arrive()
 	local root = LocalAvatar.getRoot()
 	local start = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
 	local snapshot = Courier.getSnapshot()
+	if snapshot then
+		meet(snapshot)
+	end
 	local fresh = root ~= nil
 		and start ~= nil
 		and ((root.Position - start.Position) * Vector3.new(1, 0, 1)).Magnitude < ARRIVAL_STUDS
@@ -209,6 +228,9 @@ function ShiftGuide.start()
 	end)
 
 	Courier.onNotice(function(kind, data)
+		if kind == "LICENSE" and UptownStrings.has(`say.clerk.license.{data.licenseId}`) then
+			Dialogue.sayOnce("Clerk", `say.clerk.license.{data.licenseId}`)
+		end
 		if kind ~= "RECEIPT" then
 			return
 		end
@@ -229,6 +251,7 @@ function ShiftGuide.start()
 		if view == nil then
 			return
 		end
+		meet(view.snapshot)
 		FirstShift.observe(view.snapshot, view.situation :: FirstShift.Situation, memory)
 		local guidance = view.guidance
 		if not finished and FirstShift.countDone(view.snapshot, memory) == #FirstShift.Steps then

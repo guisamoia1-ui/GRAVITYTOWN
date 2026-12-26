@@ -1,5 +1,5 @@
 {
-  "name": "GravityTown-GT004U",
+  "name": "GravityTown-GT005",
   "tree": {
     "$className": "DataModel",
     "Workspace": {
@@ -75,7 +75,8 @@
       "GravityTownLoopTestServer": { "$path": "tests/gt002/integration/LoopServer.server.luau" },
       "UptownBlockTestServer": { "$path": "tests/gtu01/integration/TownServer.server.luau" },
       "UptownShiftOlderSuites": { "$path": "tests/gt004u/integration/OlderSuites.server.luau" },
-      "UptownShiftTestServer": { "$path": "tests/gt004u/integration/ShiftServer.server.luau" }
+      "UptownShiftTestServer": { "$path": "tests/gt004u/integration/ShiftServer.server.luau" },
+      "UptownSaveTestServer": { "$path": "tests/gt005/integration/SaveServer.server.luau" }
     },
     "ServerStorage": {
       "$className": "ServerStorage",
@@ -86,7 +87,8 @@
       "UnitTest": { "$path": "tests/unit" },
       "UnitTestGT002": { "$path": "tests/gt002/unit" },
       "UnitTestGTU01": { "$path": "tests/gtu01/unit" },
-      "UnitTestGT004U": { "$path": "tests/gt004u/unit" }
+      "UnitTestGT004U": { "$path": "tests/gt004u/unit" },
+      "UnitTestGT005": { "$path": "tests/gt005/unit" }
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",
@@ -98,7 +100,8 @@
         "GravityTownArtTestClient": { "$path": "tests/gt002/integration/ArtClient.client.luau" },
         "GravityTownLoopTestClient": { "$path": "tests/gt002/integration/LoopClient.client.luau" },
         "UptownBlockTestClient": { "$path": "tests/gtu01/integration/TownClient.client.luau" },
-        "UptownShiftTestClient": { "$path": "tests/gt004u/integration/ShiftClient.client.luau" }
+        "UptownShiftTestClient": { "$path": "tests/gt004u/integration/ShiftClient.client.luau" },
+        "UptownSaveTestClient": { "$path": "tests/gt005/integration/SaveClient.client.luau" }
       }
     }
   }

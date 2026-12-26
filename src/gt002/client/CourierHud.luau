@@ -31,7 +31,9 @@ local C = UiKit.Colors
 local CLOCK_HALF_WIDTH = 150 -- the GT-001 clock plate, at the top centre
 local CARD_WIDTH = 292
 local TOUCH_WIDTH, TOUCH_GAP = 132, 14
-local TOAST_SECONDS = { good = 3.5, bad = 2.5, shift = 6 }
+local TOAST_SECONDS = { good = 3.5, bad = 2.5, long = 6 }
+local TOAST_SHARED_SECONDS = 2.2 -- of a good message while another one waits behind it
+local LOADING_NOTICE_SECONDS = 1.5 -- a profile that takes longer than this is worth a word
 
 local CourierHud = {}
 
@@ -125,7 +127,8 @@ function CourierHud.start()
 	local objective = UiKit.text(card, "Objective", 17, true)
 	local hint = UiKit.text(card, "Hint", 13, false, C.muted)
 	local cargo = UiKit.text(card, "Cargo", 13, true)
-	for order, label in { shift, wallet, objective, hint, cargo } do
+	local saving = UiKit.text(card, "Saving", 12, false, C.redText)
+	for order, label in { shift, wallet, objective, hint, cargo, saving } do
 		label.LayoutOrder = order
 		label.Size = UDim2.new(1, 0, 0, 0)
 		label.AutomaticSize = Enum.AutomaticSize.Y
@@ -148,26 +151,50 @@ function CourierHud.start()
 		label.AutomaticSize = Enum.AutomaticSize.XY
 	end
 	local toastEdge = toast:FindFirstChildOfClass("UIStroke") :: UIStroke
-	local toastUntil = 0
+
+	-- Good news queue up, because one delivery can bring a receipt, a licence and the end of the shift at once. A refusal
+	-- answers what was just pressed, so it goes first.
+	type Toast = { heading: string, text: string, good: boolean, left: number }
+	local toasts: { Toast } = {}
+
+	local function showToast(deltaTime: number)
+		local now = toasts[1]
+		if now == nil then
+			toast.Visible = false
+			return
+		end
+		toast.Visible = true
+		toastTitle.Text = now.heading
+		toastTitle.Visible = now.heading ~= ""
+		toastText.Text = now.text
+		toastText.TextSize = if now.good then 22 else 16
+		toastText.TextColor3 = if now.good then C.gold else C.cream
+		toastTitle.TextColor3 = C.greenText
+		toastEdge.Color = if now.good then C.green else C.red
+		now.left = math.min(now.left - deltaTime, if toasts[2] then TOAST_SHARED_SECONDS else math.huge)
+		if now.left <= 0 then
+			table.remove(toasts, 1)
+		end
+	end
 
 	local showDialogue = Dialogue.create(gui)
 	local menuButton, placeMenu = TownMenu.create(gui)
 	menuButton.Activated:Connect(TownMenu.toggle)
 
-	local function say(heading: string, text: string, good: boolean)
-		toastTitle.Text = heading
-		toastTitle.Visible = heading ~= ""
-		toastText.Text = text
-		toastText.TextSize = if good then 22 else 16
-		toastText.TextColor3 = if good then C.gold else C.cream
-		toastTitle.TextColor3 = C.greenText
-		toastEdge.Color = if good then C.green else C.red
-		toastUntil = os.clock() + (if good then TOAST_SECONDS.good else TOAST_SECONDS.bad)
+	local function say(heading: string, text: string, good: boolean, seconds: number?)
+		local entry = { heading = heading, text = text, good = good, left = seconds or (if good then TOAST_SECONDS.good else TOAST_SECONDS.bad) }
+		if good then
+			table.insert(toasts, entry)
+			return
+		end
+		if toasts[1] and not toasts[1].good then
+			table.remove(toasts, 1)
+		end
+		table.insert(toasts, 1, entry)
 	end
 
 	ShiftGuide.onFinished = function()
-		say(UptownStrings.get("shift.done"), UptownStrings.get("shift.done.about"), true)
-		toastUntil = os.clock() + TOAST_SECONDS.shift
+		say(UptownStrings.get("shift.done"), UptownStrings.get("shift.done.about"), true, TOAST_SECONDS.long)
 		Dialogue.sayOnce("Clerk", "say.receive.RETURN")
 		local snapshot = Courier.getSnapshot()
 		if snapshot and not snapshot.upgrades.MK2 then
@@ -181,6 +208,8 @@ function CourierHud.start()
 			say(UptownStrings.get("toast.receipt"), "+" .. reward, true)
 		elseif kind == "BOUGHT" then
 			say("", UptownStrings.get("toast.bought", { upgrade = UptownStrings.get(`upgrade.{data.upgradeId}`) }), true)
+		elseif kind == "LICENSE" then
+			say(UptownStrings.get("toast.license"), UptownStrings.get(`license.{data.licenseId}`), true)
 		elseif kind == "ENDED" then
 			say("", UptownStrings.get(`ended.{data.reason}`), false)
 		elseif kind == "REFUSED" then
@@ -217,8 +246,33 @@ function CourierHud.start()
 	context.Parent = GravityTown
 
 	local lastContract = ""
+	local startedAt = os.clock()
 
-	local function layout(): ScreenFit.Fit
+	-- The thumb's buttons of the GT-001 HUD, and jump, in this gui's coordinates. Empty without touch.
+	local function thumbButtons(): { [string]: Rect }
+		local found = {}
+		if UserInputService.PreferredInput ~= Enum.PreferredInput.Touch then
+			return found
+		end
+		local labHud = playerGui:FindFirstChild("GravityHud")
+		local touchGui = playerGui:FindFirstChild("TouchGui")
+		for name, instance in
+			{
+				hold = labHud and labHud:FindFirstChild("AnchorButton"),
+				safe = labHud and labHud:FindFirstChild("RecoverButton"),
+				jump = touchGui and touchGui:FindFirstChild("JumpButton", true),
+			} :: { [string]: any }
+		do
+			if instance and instance:IsA("GuiObject") and instance.AbsoluteSize.X > 0 then
+				local from = instance.AbsolutePosition - gui.AbsolutePosition
+				found[name] = Rect.new(from, from + instance.AbsoluteSize)
+			end
+		end
+		return found
+	end
+
+	-- Returns how this screen is shared and what the waypoint must not cover.
+	local function layout(): (ScreenFit.Fit, { Rect })
 		local fit = ScreenFit.of(gui)
 		local size = fit.size
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
@@ -226,57 +280,65 @@ function CourierHud.start()
 			card.Position = UDim2.fromOffset(ScreenFit.CARD.X, ScreenFit.CARD.Y)
 			card.Size = UDim2.fromOffset(math.min(ScreenFit.CARD.WIDTH, size.X - ScreenFit.MENU - ScreenFit.GAP - 24), 0)
 			wallet.TextSize, objective.TextSize, hint.TextSize, cargo.TextSize, shift.TextSize = 12, 14, 12, 12, 11
-			boardScale.Scale = math.clamp(math.min((size.Y - 8) / ContractBoard.TALLEST, (size.X - 16) / ContractBoard.WIDTH), 0.5, 1)
 		else
 			card.Position = UDim2.fromOffset(12, 8)
 			-- Never under the clock, however narrow the window is.
 			card.Size = UDim2.fromOffset(math.clamp(size.X / 2 - CLOCK_HALF_WIDTH - 24 - ScreenFit.MENU, 180, CARD_WIDTH), 0)
 			wallet.TextSize, objective.TextSize, hint.TextSize, cargo.TextSize, shift.TextSize = 15, 17, 13, 13, 12
-			boardScale.Scale = math.clamp((size.Y - 72) / ContractBoard.TALLEST, 0.64, 1) -- between the clock and the lower edge
 		end
 		placeMenu(card.Position.X.Offset + card.Size.X.Offset + ScreenFit.GAP, card.Position.Y.Offset, if fit.compact or touch then ScreenFit.MENU else 36)
-		local boardShift = 0
+
+		local covered: { Rect } = {}
+		local corner: Rect? = nil
 		if touch then
-			-- Above the thumb's HOLD ON button, which is always on the screen on a phone.
-			local lab = playerGui:FindFirstChild("GravityHud")
-			local anchor = lab and lab:FindFirstChild("AnchorButton")
-			local corner = if anchor and anchor:IsA("GuiObject") then anchor.AbsolutePosition - gui.AbsolutePosition else size - Vector2.new(262, 92)
-			local left = corner.X
-			-- and clear of BACK TO SAFETY, which ends the contract: a thumb must never hit it by mistake.
-			local recover = lab and lab:FindFirstChild("RecoverButton")
-			if recover and recover:IsA("GuiObject") then
-				left = math.min(left, recover.AbsolutePosition.X - gui.AbsolutePosition.X - TOUCH_GAP - TOUCH_WIDTH)
+			local thumbs = thumbButtons()
+			for _, area in thumbs do
+				table.insert(covered, area)
 			end
+			-- Above the thumb's HOLD ON button, which is always on the screen on a phone.
+			local hold = thumbs.hold or Rect.new(size - Vector2.new(262, 92), size - Vector2.new(130, 20))
+			local left, top = hold.Min.X, hold.Min.Y
+			-- and clear of BACK TO SAFETY, which ends the contract: a thumb must never hit it by mistake.
+			if thumbs.safe then
+				left = math.min(left, thumbs.safe.Min.X - TOUCH_GAP - TOUCH_WIDTH)
+				top = math.min(top, thumbs.safe.Min.Y)
+			end
+			corner = Rect.new(Vector2.new(hold.Min.X, top), size)
 			button.AnchorPoint = Vector2.new(0, 1)
-			button.Position = UDim2.fromOffset(left, corner.Y - 34)
+			button.Position = UDim2.fromOffset(left, hold.Min.Y - 34)
 			button.Size = UDim2.fromOffset(TOUCH_WIDTH, 60)
 			button.TextSize = 16
-			-- The board makes room for the thumb's buttons too.
-			local boardRight = size.X / 2 + ContractBoard.WIDTH * boardScale.Scale / 2
-			boardShift = math.min(0, corner.X - TOUCH_GAP - boardRight)
+			if button.Visible then
+				table.insert(covered, Rect.new(left, hold.Min.Y - 94, left + TOUCH_WIDTH, hold.Min.Y - 34))
+			end
 		else
 			button.AnchorPoint = Vector2.new(0.5, 1)
 			button.Position = UDim2.new(0.5, 0, 1, -84)
 			button.Size = UDim2.fromOffset(220, 48)
 			button.TextSize = 18
 		end
-		ContractBoard.setShift(if fit.compact then math.max(boardShift, ContractBoard.WIDTH * boardScale.Scale / 2 + 8 - size.X / 2) else boardShift, fit.compact)
-		return fit
+		-- The board makes room for the thumb's buttons too.
+		local boardShift
+		boardScale.Scale, boardShift = ScreenFit.board(size, fit.compact, Vector2.new(ContractBoard.WIDTH, ContractBoard.TALLEST), if fit.compact then 0 else ContractBoard.OFFSET_Y, corner)
+		ContractBoard.setShift(boardShift, fit.compact)
+		return fit, covered
 	end
 
 	local function render(deltaTime: number)
-		local fit = layout()
+		local fit, covered = layout()
 		local view = Courier.view()
+		local save = Courier.getSave()
+		local loading = Courier.getSnapshot() == nil and os.clock() - startedAt > LOADING_NOTICE_SECONDS and SyncGate.isOpen()
 		local looking, boardOpen = Vista.isPlaying(), ContractBoard.isOpen()
 		-- On a phone the board takes the place of the card and of the messages.
-		card.Visible = view ~= nil and not looking and not (fit.compact and boardOpen)
-		menuButton.Visible = card.Visible
-		if not card.Visible then
+		card.Visible = (view ~= nil or loading) and not looking and not (fit.compact and boardOpen)
+		menuButton.Visible = card.Visible and view ~= nil
+		if not menuButton.Visible then
 			TownMenu.close()
 		end
 		ContractBoard.update(view)
-		showWaypoint(if boardOpen or looking then nil else view)
-		toast.Visible = os.clock() < toastUntil
+		showWaypoint(if boardOpen or looking then nil else view, covered)
+		showToast(deltaTime)
 		local cardBottom = card.AbsolutePosition.Y - gui.AbsolutePosition.Y + card.AbsoluteSize.Y
 		if fit.compact then
 			local area = ScreenFit.messageArea(fit, cardBottom)
@@ -285,9 +347,19 @@ function CourierHud.start()
 			toast.Position = UDim2.new(0.5, 0, 0, 128)
 		end
 		showDialogue(deltaTime, fit, cardBottom, toast.Visible or boardOpen or TownMenu.isOpen())
+		wallet.Visible = view ~= nil
 		if view == nil then
-			button.Visible = false
+			button.Visible, shift.Visible, cargo.Visible, saving.Visible = false, false, false, false
+			if loading then
+				local key = if save.status == "WAITING" then "save.WAITING" else "save.LOADING"
+				objective.Text, hint.Text = UptownStrings.get(key), UptownStrings.get(key .. ".hint")
+			end
 			return
+		end
+		-- Only trouble is worth room on the screen; the menu always says how it stands.
+		saving.Visible = UptownStrings.has(`save.{save.status}.card`)
+		if saving.Visible then
+			saving.Text = UptownStrings.get(`save.{save.status}.card`)
 		end
 		local status, count, total = ShiftGuide.status()
 		shift.Visible = status == "ACTIVE" and view.guidance ~= nil

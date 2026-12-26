@@ -1,11 +1,14 @@
 --!strict
--- CourierService: each player's contract, cargo, money and equipment for this session. The only writer of all of them.
+-- CourierService: each player's contract, cargo, money, equipment and licences. The only writer of all of them.
 --
 -- A client can only ask, with the name of an action and one id. Who the courier is, where they stand, what they carry
 -- and what a contract pays are read here. No request yields, so requests from one player can never overlap: a repeated
 -- delivery finds the contract already closed.
 --
 -- The cargo is a state, not a physical object. The box on the avatar (CargoArt) only shows it.
+--
+-- The account comes from Profile/ and goes back there. A contract, the cargo, the place where somebody stood and the clock
+-- are never saved: whoever leaves with a cargo has lost the contract, and everybody starts at the arrival of Old Uptown.
 
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -18,14 +21,16 @@ local GravityState = require(GravityLab.GravityState)
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local ContractRules = require(GravityTown.ContractRules)
 local DeliveryConfig = require(GravityTown.DeliveryConfig)
+local FirstShift = require(GravityTown.FirstShift)
 local Terminals = require(GravityTown.Terminals)
 local UptownStrings = require(GravityTown.UptownStrings)
 local CargoArt = require(script.Parent.CargoArt)
 local Ledger = require(script.Parent.Ledger)
+local ProfileService = require(script.Parent.Profile.ProfileService)
 
 type Avatar = { character: Model, root: BasePart, humanoid: Humanoid }
 type Session = {
-	account: Ledger.Account,
+	account: Ledger.Account?, -- nil until the profile is loaded
 	contract: ContractRules.Contract?,
 	avatar: Avatar?, -- the avatar that accepted the contract
 	recoverCount: number, -- its recoveries at that moment
@@ -72,15 +77,20 @@ end
 
 function CourierService.getSnapshot(player: Player): any
 	local session = sessions[player]
-	if session == nil then
+	local account = session and session.account
+	if session == nil or account == nil then
 		return nil
 	end
-	local account, contract = session.account, session.contract
+	local contract = session.contract
 	return {
 		credits = account.credits,
 		reputation = account.reputation,
 		deliveries = account.deliveries,
 		upgrades = table.clone(account.upgrades),
+		delivered = table.clone(account.delivered),
+		licenses = table.clone(account.licenses),
+		lessons = table.clone(account.lessons),
+		shiftSkipped = account.shiftSkipped,
 		deliveredInPhase = table.clone(session.deliveredInPhase),
 		contract = if contract
 			then { id = contract.id, templateId = contract.template.id, status = contract.status }
@@ -88,8 +98,9 @@ function CourierService.getSnapshot(player: Player): any
 	}
 end
 
+-- The snapshot, or nil while there is none, and how safe it is.
 local function sendState(player: Player)
-	stateEvent:FireClient(player, CourierService.getSnapshot(player))
+	stateEvent:FireClient(player, CourierService.getSnapshot(player), ProfileService.getState(player))
 end
 
 local function notify(player: Player, kind: string, data: { [string]: any })
@@ -120,25 +131,26 @@ end
 
 -- The bonus itself: read by the predicted simulation on both sides.
 local function applyAirControl(player: Player, session: Session)
-	local avatar = avatarOf(player)
-	if avatar == nil then
+	local avatar, account = avatarOf(player), session.account
+	if avatar == nil or account == nil then
 		return
 	end
 	local control = 1
-	for id in session.account.upgrades do
-		control = math.max(control, DeliveryConfig.Upgrades[id].airControl)
+	for id in account.upgrades do
+		local upgrade = DeliveryConfig.Upgrades[id] -- a profile may hold something this version does not know
+		control = if upgrade then math.max(control, upgrade.airControl) else control
 	end
 	avatar.root:SetAttribute(GravityMotion.AIR_CONTROL_ATTRIBUTE, control)
 end
 
 local function wearUpgrades(player: Player, session: Session)
 	applyAirControl(player, session)
-	local avatar = avatarOf(player)
-	if avatar == nil then
+	local avatar, account = avatarOf(player), session.account
+	if avatar == nil or account == nil then
 		return
 	end
 	local arm = avatar.character:FindFirstChild("RightLowerArm") or avatar.character:FindFirstChild("Right Arm")
-	if session.account.upgrades.MK2 and arm and arm:IsA("BasePart") and not avatar.character:FindFirstChild("GravityControllerMkII") then
+	if account.upgrades.MK2 and arm and arm:IsA("BasePart") and not avatar.character:FindFirstChild("GravityControllerMkII") then
 		CargoArt.attach(arm, CargoArt.newWristController(arm.Size), CFrame.new(0, -arm.Size.Y * 0.2, 0))
 	end
 end
@@ -178,7 +190,7 @@ local function reconcile(player: Player, session: Session)
 end
 
 -- Actions. Each returns the reason it was refused, or nil.
-type Action = (player: Player, session: Session, avatar: Avatar, id: string) -> string?
+type Action = (player: Player, session: Session, avatar: Avatar, id: string, account: Ledger.Account) -> string?
 local actions: { [string]: Action } = {}
 
 function actions.ACCEPT(player, session, avatar, templateId)
@@ -201,18 +213,24 @@ function actions.ACCEPT(player, session, avatar, templateId)
 	return nil
 end
 
-local function ownContract(session: Session, contractId: string): (ContractRules.Contract?, string?)
+local function ownContract(session: Session, account: Ledger.Account, contractId: string): (ContractRules.Contract?, string?)
 	local contract = session.contract
 	if contract and contract.id == contractId then
 		return contract, nil
-	elseif session.account.receipts[contractId] then
+	elseif account.receipts[contractId] then
 		return nil, "ALREADY_DONE"
 	end
 	return nil, if contract then "WRONG_CONTRACT" else "NO_CONTRACT"
 end
 
-function actions.PICK_UP(player, session, avatar, contractId)
-	local contract, refusal = ownContract(session, contractId)
+local function grantLicenses(player: Player, account: Ledger.Account)
+	for _, id in Ledger.license(account) do
+		notify(player, "LICENSE", { licenseId = id })
+	end
+end
+
+function actions.PICK_UP(player, session, avatar, contractId, account)
+	local contract, refusal = ownContract(session, account, contractId)
 	if contract == nil then
 		return refusal
 	end
@@ -223,8 +241,8 @@ function actions.PICK_UP(player, session, avatar, contractId)
 	return reason
 end
 
-function actions.DELIVER(player, session, avatar, contractId)
-	local contract, refusal = ownContract(session, contractId)
+function actions.DELIVER(player, session, avatar, contractId, account)
+	local contract, refusal = ownContract(session, account, contractId)
 	if contract == nil then
 		return refusal
 	end
@@ -232,18 +250,20 @@ function actions.DELIVER(player, session, avatar, contractId)
 	if reason then
 		return reason
 	end
-	local receipt = Ledger.pay(session.account, contract)
+	local receipt = Ledger.pay(account, contract)
 	session.contract, session.avatar = nil, nil
 	session.deliveredInPhase[contract.template.id] = currentPhase()
 	dropRig(session)
 	if receipt then
 		notify(player, "RECEIPT", receipt :: any)
 	end
+	grantLicenses(player, account)
+	ProfileService.changed(player)
 	return nil
 end
 
-function actions.CANCEL(player, session, _, contractId)
-	local contract, refusal = ownContract(session, contractId)
+function actions.CANCEL(player, session, _, contractId, account)
+	local contract, refusal = ownContract(session, account, contractId)
 	if contract == nil then
 		return refusal
 	end
@@ -251,15 +271,16 @@ function actions.CANCEL(player, session, _, contractId)
 	return nil
 end
 
-function actions.BUY(player, session, avatar, upgradeId)
+function actions.BUY(player, session, avatar, upgradeId, account)
 	local terminalId = Terminals.at(avatar.root.Position, true)
 	if DeliveryConfig.Upgrades[upgradeId] == nil then
 		return "UNKNOWN"
 	elseif terminalId == nil or table.find(DeliveryConfig.Terminals[terminalId].shop, upgradeId) == nil then
 		return "WRONG_PLACE"
 	end
-	local reason = Ledger.buy(session.account, upgradeId)
+	local reason = Ledger.buy(account, upgradeId)
 	if reason == nil then
+		ProfileService.changed(player)
 		wearUpgrades(player, session)
 		notify(player, "BOUGHT", { upgradeId = upgradeId })
 	end
@@ -286,19 +307,54 @@ local function onRequest(player: Player, action: unknown, id: unknown)
 		sendState(player)
 		return
 	end
+	local account = session.account
+	if action == "SHIFT" then
+		-- Only a preference: whether the guide leads. It pays nothing and finishes no step.
+		if account and (id == "SKIP" or id == "RESUME") and account.shiftSkipped ~= (id == "SKIP") then
+			account.shiftSkipped = id == "SKIP"
+			ProfileService.changed(player)
+			sendState(player)
+		end
+		return
+	end
 	local handler = actions[action]
 	if handler == nil or type(id) ~= "string" or #id > MAX_ID_LENGTH then
 		return
 	end
 	reconcile(player, session)
 	local avatar = avatarOf(player)
-	local refusal = if avatar and avatar.root:GetAttribute("GT_State") ~= "RECOVERING"
-		then handler(player, session, avatar, id)
-		else "NOT_READY"
+	local refusal: string?
+	if account == nil then
+		refusal = "LOADING"
+	elseif action ~= "CANCEL" and ProfileService.getState(player).status == "LOST" then
+		refusal = "ELSEWHERE" -- another server has this courier's profile: nothing may be earned twice
+	elseif avatar and avatar.root:GetAttribute("GT_State") ~= "RECOVERING" then
+		refusal = handler(player, session, avatar, id, account)
+	else
+		refusal = "NOT_READY"
+	end
 	if refusal then
 		notify(player, "REFUSED", { action = action, reason = refusal })
 	end
 	sendState(player)
+end
+
+-- The one lesson of the first shift that the server can see for itself: holding a ring through the turn, or in good time
+-- before it. The same condition as FirstShift.observe, on the server's own clock and avatar.
+local function watchLessons(player: Player, session: Session)
+	local account = session.account
+	if account == nil or account.lessons.CLIP or not account.delivered.TOWER then
+		return
+	end
+	local avatar, clock = avatarOf(player), GravityState.resolve(time())
+	if avatar == nil or clock == nil or avatar.root:GetAttribute("GT_State") ~= "ANCHORED" then
+		return
+	end
+	if clock.phase == "UP" or clock.remaining > FirstShift.RING_PATIENCE_SECONDS then
+		account.lessons.CLIP = true
+		ProfileService.changed(player)
+		sendState(player)
+	end
 end
 
 -- Lifecycle ----------------------------------------------------------------------------------------------------
@@ -320,12 +376,40 @@ local function onCharacter(player: Player, character: Model)
 	end
 end
 
+-- What was delivered since the last flip stays delivered for whoever leaves and comes back before the next one.
+local function deliveredSinceFlip(account: Ledger.Account): { [string]: number }
+	local list = {}
+	local clock = GravityState.resolve(time())
+	for templateId, at in account.lastPaid do
+		if clock and at >= os.time() - clock.elapsed then
+			list[templateId] = clock.phaseId
+		end
+	end
+	return list
+end
+
+-- Runs whenever the profile was loaded, saved or lost.
+local function onProfile(player: Player)
+	local session = sessions[player]
+	if session == nil then
+		return
+	end
+	local account = ProfileService.getAccount(player)
+	if session.account == nil and account then
+		session.account = account
+		session.deliveredInPhase = deliveredSinceFlip(account)
+		wearUpgrades(player, session)
+		grantLicenses(player, account) -- the requirements may have changed since the last visit
+	end
+	sendState(player)
+end
+
 local function open(player: Player)
 	if sessions[player] then
 		return
 	end
 	sessions[player] = {
-		account = Ledger.new(),
+		account = nil,
 		contract = nil,
 		avatar = nil,
 		recoverCount = 0,
@@ -334,6 +418,9 @@ local function open(player: Player)
 		tokens = DeliveryConfig.RateLimit.Burst,
 		tokensAt = os.clock(),
 	}
+	ProfileService.open(player, function()
+		onProfile(player)
+	end)
 	player.CharacterAdded:Connect(function(character)
 		onCharacter(player, character)
 	end)
@@ -350,10 +437,12 @@ local function close(player: Player)
 			ContractRules.close(session.contract, "CANCELLED", "LEFT", time())
 		end
 		dropRig(session)
+		ProfileService.close(player)
 	end
 end
 
 function CourierService.start()
+	ProfileService.start()
 	Players.PlayerAdded:Connect(open)
 	Players.PlayerRemoving:Connect(close)
 	for _, player in Players:GetPlayers() do
@@ -363,6 +452,7 @@ function CourierService.start()
 	RunService.PostSimulation:Connect(function()
 		for player, session in sessions do
 			reconcile(player, session)
+			watchLessons(player, session)
 		end
 	end)
 end

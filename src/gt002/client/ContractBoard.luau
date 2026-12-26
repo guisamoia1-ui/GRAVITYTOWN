@@ -31,7 +31,7 @@ for _, terminal in DeliveryConfig.Terminals do
 	mostRows = math.max(mostRows, #terminal.offers + #terminal.shop)
 end
 
-local ContractBoard = { WIDTH = WIDTH, TALLEST = FRAME + mostRows * ROW + (mostRows - 1) * GAP }
+local ContractBoard = { WIDTH = WIDTH, OFFSET_Y = OFFSET_Y, TALLEST = FRAME + mostRows * ROW + (mostRows - 1) * GAP }
 
 local panel: Frame
 local title: TextLabel
@@ -227,9 +227,9 @@ function ContractBoard.update(view: Courier.View?)
 	end
 end
 
--- Moves the board sideways from the centre, in pixels. On a phone the clock is not above it, so it stands in the middle.
-function ContractBoard.setShift(x: number, compact: boolean?)
-	panel.Position = UDim2.new(0.5, x, 0.5, if compact then 0 else OFFSET_Y)
+-- Moves the board from the centre, in pixels. On a phone the clock is not above it, so it stands in the middle.
+function ContractBoard.setShift(shift: Vector2, compact: boolean?)
+	panel.Position = UDim2.new(0.5, shift.X, 0.5, shift.Y + (if compact then 0 else OFFSET_Y))
 end
 
 function ContractBoard.create(gui: ScreenGui)
