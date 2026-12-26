@@ -29,6 +29,7 @@ local town = scripts:WaitForChild("GravityTownClient")
 local SyncGate = require(lab:WaitForChild("SyncGate")) :: any
 local Courier = require(town:WaitForChild("Courier")) :: any
 local ContractBoard = require(town:WaitForChild("ContractBoard")) :: any
+local Dialogue = require(town:WaitForChild("Dialogue")) :: any
 local PlainTown = require(town:WaitForChild("PlainTown")) :: any
 local Quality = require(town:WaitForChild("Quality")) :: any
 local ShiftGuide = require(town:WaitForChild("ShiftGuide")) :: any
@@ -236,6 +237,10 @@ local function playable(): string
 end
 
 local function rookie()
+	local spoken = {}
+	Dialogue.onSpoken(function()
+		table.insert(spoken, Dialogue.current())
+	end)
 	check("S01", "the shift starts at Dispatch with nothing done", progress() == "ACTIVE 0/7" and says("shift.take.LOCAL"), `{progress()}; {hud("Objective")}`)
 	goTo(0.5, -5)
 	check("S01", "the first step gives the controls back from the arrival scene", not Vista.isPlaying() and workspace.CurrentCamera.CameraType == Enum.CameraType.Custom, tostring(root().Position))
@@ -276,6 +281,7 @@ local function rookie()
 		return (root().Position * Vector3.new(1, 0, 1) - Vector3.new(-72, 0, -8.5)).Magnitude < 6 and stateOf() == "GROUNDED"
 	end) and progress() == "ACTIVE 4/7" and credits() == 220, `{root().Position}; {progress()}`)
 	check("S04", "Fresh Fruit is next", says("shift.take.PRODUCE"), hud("Objective"))
+	check("S02", "whoever receives a box has a word for the courier, once", #string.split(table.concat(spoken, " "), "say.receive.LOCAL") == 2, table.concat(spoken, ", "))
 	report:FireServer("done", "route")
 	-- still here while the others play: nobody else's work may move this shift
 	task.wait(24)

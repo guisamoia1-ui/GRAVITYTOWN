@@ -107,6 +107,7 @@ local function look()
 	end
 	local view = Courier.view()
 	local roof = view ~= nil and view.situation.terminalId == "ROOF7_UPPER"
+	Dialogue.hurry() -- the view explains itself while it lasts
 	if roof then
 		Dialogue.sayOnce("Nico", "say.nico.view")
 		Vista.play(ROOF_LOOK, function()
@@ -195,7 +196,7 @@ local function arrive()
 	Dialogue.sayOnce("", "say.sign.welcome")
 	Vista.play(ARRIVAL, function()
 		if not memory.skipped then
-			Dialogue.sayOnce("Clerk", "say.clerk.arrive")
+			Dialogue.sayOnce("Clerk", "say.clerk.arrive", nil, true)
 		end
 	end)
 end
@@ -238,6 +239,7 @@ function ShiftGuide.start()
 		local now = if guidance then guidance.stage else ""
 		if now ~= stage then
 			stage, since = now, 0
+			Dialogue.endStage()
 			return
 		end
 		local before = since
@@ -245,8 +247,7 @@ function ShiftGuide.start()
 		if before < STAGE_SETTLE_SECONDS and since >= STAGE_SETTLE_SECONDS then
 			local line = STAGE_LINES[stage]
 			if line then
-				Dialogue.hurry()
-				Dialogue.sayOnce(line.speaker, line.key)
+				Dialogue.sayOnce(line.speaker, line.key, nil, true)
 			end
 		end
 	end)

@@ -169,7 +169,10 @@ function CourierHud.start()
 		say(UptownStrings.get("shift.done"), UptownStrings.get("shift.done.about"), true)
 		toastUntil = os.clock() + TOAST_SECONDS.shift
 		Dialogue.sayOnce("Clerk", "say.receive.RETURN")
-		Dialogue.sayOnce("Clerk", "say.clerk.after")
+		local snapshot = Courier.getSnapshot()
+		if snapshot and not snapshot.upgrades.MK2 then
+			Dialogue.sayOnce("Clerk", "say.clerk.after")
+		end
 	end
 
 	Courier.onNotice(function(kind, data)

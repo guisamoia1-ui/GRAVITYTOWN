@@ -9,32 +9,43 @@ local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local ScreenFit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("ScreenFit"))
 local UiKit = require(script.Parent.UiKit)
 
-type Line = { speaker: string, key: string, args: { [string]: string }?, left: number, started: boolean }
+type Line = { speaker: string, key: string, args: { [string]: string }?, left: number, started: boolean, ofStage: boolean, born: number }
 
 local BASE_SECONDS, SECONDS_PER_LETTER = 1.8, 0.052
 local WIDTH = 540
 local HURRY_SECONDS = 1.6
+local STALE_SECONDS = 14 -- a line that could not be shown by then has nothing to do with the moment any more
 
 local Dialogue = {}
 
 local waiting: { Line } = {}
 local heard: { [string]: boolean } = {}
 local spokenHandlers: { (speaker: string) -> () } = {}
+local covered = false -- a board or a receipt has the screen
 
 function Dialogue.seconds(text: string): number
 	return BASE_SECONDS + #text * SECONDS_PER_LETTER
 end
 
--- Queues a line. `speaker` is the name of a person of the town (Townsfolk) or "" for the town's own signs.
-function Dialogue.say(speaker: string, key: string, args: { [string]: string }?)
-	table.insert(waiting, { speaker = speaker, key = key, args = args, left = Dialogue.seconds(UptownStrings.get(key, args)), started = false })
+-- Queues a line. `speaker` is the name of a person of the town (Townsfolk) or "" for the town's own signs. A line that
+-- belongs to a stage of the shift ends with it.
+function Dialogue.say(speaker: string, key: string, args: { [string]: string }?, ofStage: boolean?)
+	table.insert(waiting, {
+		speaker = speaker,
+		key = key,
+		args = args,
+		left = Dialogue.seconds(UptownStrings.get(key, args)),
+		started = false,
+		ofStage = ofStage == true,
+		born = os.clock(),
+	})
 end
 
 -- The same line is said once per session.
-function Dialogue.sayOnce(speaker: string, key: string, args: { [string]: string }?)
+function Dialogue.sayOnce(speaker: string, key: string, args: { [string]: string }?, ofStage: boolean?)
 	if not heard[key] then
 		heard[key] = true
-		Dialogue.say(speaker, key, args)
+		Dialogue.say(speaker, key, args, ofStage)
 	end
 end
 
@@ -49,6 +60,18 @@ function Dialogue.hurry()
 	if now and now.started then
 		now.left = math.min(now.left, HURRY_SECONDS)
 		table.insert(waiting, now)
+	end
+end
+
+-- A stage of the shift has passed. Its lines go with it, but whoever has just received a box still says thank you.
+function Dialogue.endStage()
+	for i = #waiting, 1, -1 do
+		local line = waiting[i]
+		if line.ofStage and line.started and not covered then
+			line.left = math.min(line.left, HURRY_SECONDS)
+		elseif line.ofStage then
+			table.remove(waiting, i)
+		end
 	end
 end
 
@@ -78,7 +101,11 @@ function Dialogue.create(gui: ScreenGui): (deltaTime: number, fit: ScreenFit.Fit
 	local shown: Line? = nil
 
 	return function(deltaTime, fit, cardBottom, busy)
+		while waiting[1] and not waiting[1].started and os.clock() - waiting[1].born > STALE_SECONDS do
+			table.remove(waiting, 1)
+		end
 		local line = waiting[1]
+		covered = busy
 		plate.Visible = line ~= nil and not busy
 		if line == nil or busy then
 			return
