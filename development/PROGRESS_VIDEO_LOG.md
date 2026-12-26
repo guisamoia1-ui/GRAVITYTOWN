@@ -9,6 +9,7 @@ The creator reported a successful hands-on test of gravity inversion and holding
 | 2026-12-26 | GT-002.B / commit `80eed8f`, `build/GravityTown-GT002.rbxlx` SHA-256 `9cd8954a…` | [v01 delivery-loop](../progress-videos/2026-12-26_GT-002_80eed8f_v01_delivery-loop.mp4) | Three contracts, cargo and lock, recovery without reward, hold through the flip, Mk II before and after, the street and Roof 7 | Sent to the creators first; their review is pending |
 | 2026-12-26 | GT-U01 candidate / commit `89699bc`, `build/GravityTown-GTU01-preview.rbxlx` SHA-256 `621f3602…` | [v01 old-uptown-block](../progress-videos/2026-12-26_GT-U01_89699bc_v01_old-uptown-block.mp4) | The founding block: clock square, market, covered way in UP, Roof 7, bridge and lookout, Tinker Row, the net over the square | Sent to the creators first; their review is pending |
 | 2026-12-26 | GT-002.B / same build | [v01 two-couriers](../progress-videos/2026-12-26_GT-002_80eed8f_v01_two-couriers.mp4) | Two clients at once: own cargo, same anchor, own payout | Sent to the creators first; their review is pending |
+| 2026-12-26 | GT-004-U candidate / commit `ed57834`; delivered build `build/GravityTown-GT004U-preview.rbxlx` SHA-256 `04995e45…` | [v01 first-shift](../progress-videos/2026-12-26_GT-004U_ed57834_v01_first-shift.mp4) | The whole first shift: arrival, first delivery, tower clock, ring through the flip, net, market in UP, Mk II, Roof 7, return | Sent to the creators first; their review is pending |
 
 ## 2026-12-25 — GT-001 v01 gravity-test
 - **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, nothing changed in the game. One continuous take of 1 min 27 s, 1354×762 (16:9), 60 fps, no audio. Only the idle start and end were trimmed.
@@ -46,5 +47,15 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **Not shown:** a second client, touch, gamepad, a physical phone, a published experience, Back to Safety.
 - **Comparison with GT-002.B:** same four cameras in both builds. [Side by side](qa/gtu01/gt002b-vs-gtu01.jpg).
 - **Original:** the full-quality recording (608 MB) and the script that repeats the route are kept outside the repository, on the PC that recorded them. Three earlier takes were rehearsals: the camera problem they showed at the lookout was fixed before this one.
+
+## 2026-12-26 — GT-004-U v01 first-shift
+- **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, quality on Auto. One continuous take of 2 min 15 s, 1478×830, 60 fps, no audio, no cuts, nothing sped up. Only the idle start and end were trimmed; the town is still drawing its far end in the first two seconds.
+- **Controls:** a script played through the same actions as a player and turned the camera. It cannot touch Credits, contracts or physics, and it exists only in the recording copy of the place. This is not a manual playtest, and its times are a best case. The player list was hidden, so the account name is not public.
+- **Timeline:** 0:02 arrival scene, tram and gate · 0:10 the clerk · 0:14 takes Local · 0:16 delivered to Mara, +100 · 0:20 takes Clock Parts · 0:25 delivered at the tower, +120 · 0:26 looks up at the clock · 0:35 holds a ring · 0:47 warning · 0:57 flip to UP, hanging · 1:00 lets go · 1:04 in the net · 1:07 Back to Safety · 1:14 takes Fresh Fruit · 1:26 delivered in UP without leaving the roofs, +120 · 1:29 buys the Mk II · 1:32 takes Upper · 1:33 rises through the opening · 1:38 delivered on Roof 7, +140 · 1:39 the view · 1:49 takes Return · 1:57 flip to DOWN · 1:59 back in the street · 2:02 Return delivered, +140, `First shift complete`.
+- **Not shown:** waiting at Launch for the next UP, a second client, touch, gamepad, a physical phone, a published experience.
+- **Seen in the footage:** during the climb the camera passes through a flower barrel for a fraction of a second.
+- **Difference from the delivered build:** the take was made right before commit `ed57834`, and the final build (`054eac8`) came after it. What changed since: the clerk no longer advises buying the Mk II to someone who owns it, the glass box of the yard, and the first moments of the clock for whoever joins a running server. None of it appears here.
+- **Comparison with GT-U01 and GT-002.B:** same cameras in the three builds. [Side by side](qa/gt004u/a-b-c.jpg).
+- **Original:** the full-quality recording (520 MB) and the script that repeats the route are kept outside the repository, on the PC that recorded them. An earlier take showed the thanks of whoever receives a box being skipped; that was fixed before this one.
 
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

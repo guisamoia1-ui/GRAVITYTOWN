@@ -1,14 +1,17 @@
 # Estado do projeto
 
-**Baseline:** 2026-12-26 — v0.4.0-clockgate-square (branch `feature/gt-u01-old-uptown`)
-**Situação:** duas etapas prontas para a revisão dos criadores, nenhuma aprovada ainda. **Comece pelo [relatório da noite](development/qa/GT-OVERNIGHT-HANDOFF.md).**
-- **GT-U01, candidato:** o quarteirão fundador de Old UPtown, com praça do relógio, mercado, galeria, mirante e cinco contratos. [QA](development/qa/GT-U01-QA.md) · [como jogar](development/GT-U01-RUNBOOK.md)
+**Baseline:** 2026-12-26 — v0.5.0-first-shift (branch `feature/gt004u-first-shift`)
+**Situação:** três etapas prontas para a revisão dos criadores, nenhuma aprovada ainda.
+- **GT-004-U, candidato:** o primeiro turno guiado em Old UPtown, a cidade revista e os níveis gráficos para celular. [QA](development/qa/GT-004U-QA.md) · [como jogar](development/GT-004U-RUNBOOK.md)
+- **GT-U01, candidato:** o quarteirão fundador, com praça do relógio, mercado, galeria, mirante e cinco contratos. [QA](development/qa/GT-U01-QA.md) · [como jogar](development/GT-U01-RUNBOOK.md)
 - **GT-002.B:** o loop de entregas e a primeira rua. [QA](development/qa/GT-002B-QA.md) · [como jogar](development/GT-002-RUNBOOK.md)
 
-**Build atual:** `build/GravityTown-GTU01-preview.rbxlx`, SHA-256 `621f3602…`, código do commit `89699bc`. Não publicada no Roblox.
+**Build atual (C):** `build/GravityTown-GT004U-preview.rbxlx`, SHA-256 `04995e45…`, código do commit `054eac8`.
+**Checkpoint B:** `build/GravityTown-GTU01-preview.rbxlx` (GT-U01), SHA-256 `621f3602…`. Preservada sem alteração.
 **Checkpoint A:** `build/GravityTown-GT002.rbxlx`, SHA-256 `9cd8954a…`, tag `gt-002b-checkpoint-a`. Preservada sem alteração.
 **Build histórica:** `build/GravityLab.rbxlx` (GT-001), SHA-256 `742e16f2…`, preservada sem alteração.
-**Não testado:** celular físico, gamepad e experiência publicada. Nada disso está aprovado.
+**Publicação no Roblox:** nenhuma build foi publicada a partir deste computador ou da conta conectada ao Studio ([auditoria de 26/12](development/qa/GT-ROBLOX-PUBLISH-AUDIT.md)). Outras contas e aparelhos: UNKNOWN.
+**Não testado:** celular físico, gamepad, experiência publicada e jogador novo sem instrução. Nada disso está aprovado.
 **Fonte de verdade para execução GT-002:** `feature/gt-002-execution-ready`, consolidada com PRs #2, #3 e #5. Main permanece sem alterações; revisão e integração definitivas exigem autorização.
 
 | Entregável | Estado | Evidência |
@@ -22,7 +25,7 @@
 | GT-U01: quarteirão fundador de Old UPtown | IN_REVIEW, candidato — implementado e testado no Studio; falta a revisão dos criadores | [QA](development/qa/GT-U01-QA.md), [runbook](development/GT-U01-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [PR 7](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/7) |
 | UPtown grande (GT-U02–U06) | PROPOSED | [masterplan](world/UPTOWN_MASTERPLAN.md), [roadmap](PROJECT_ROADMAP.md) |
 | GT-003: facções e Downtown | PROPOSED — adiado até U-GATE | prompts/GT-003-DUAL-FACTIONS.md |
-| GT-004: integração multiplayer vertical slice superior | PROPOSED | Depende de GT002 e GT-U01 |
+| GT-004-U: primeiro turno e preparo para celular | IN_REVIEW, candidato — implementado e testado no Studio; faltam a revisão dos criadores e o celular físico | [QA](development/qa/GT-004U-QA.md), [runbook](development/GT-004U-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-004U-FIRST-SHIFT-MOBILE.md) |
 | Monetização comercial | PROPOSED | Fora do protótipo |
 | Qualidade visual final | PROPOSED | prompts/GT-006-VISUAL-PASS.md, após prova do core loop |
 
@@ -30,12 +33,12 @@
 Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e torná-la jogável primeiro; então descer para Downtown. Sem mudança de escopo do GT002.B: três contratos, primeira melhoria e hero strip; consulte [novo prompt](prompts/GT-002B-UPTOWN-FIRST.md) e [visão de metrópole](world/UPTOWN_MASTERPLAN.md). GT003 fica após U-GATE. O adiamento do celular físico foi autorizado depois (D-035). Publicação, upload e merge continuam exigindo decisão específica.
 
 ## Próxima tarefa
-**Dos criadores:** jogar a build do GT-U01 pelo [playtest de 5 minutos](development/GT-U01-RUNBOOK.md#playtest-de-5-minutos), ver o vídeo e aprovar ou pedir mudanças. Nenhum bairro ou sistema novo começa antes disso.
-**Depois:** há uma [proposta para a etapa seguinte](development/GT-NEXT-UPTOWN-BRIEF.md), ainda não iniciada.
+**Dos criadores:** ver o vídeo, jogar a build C pelo [playtest de 8 minutos](development/GT-004U-RUNBOOK.md#playtest-de-8-minutos) e aprovar ou pedir mudanças. Nenhum bairro ou sistema novo começa antes disso.
+**Depois:** [próximo passo recomendado](development/qa/GT-004U-QA.md#9-próximo-passo), ainda não iniciado.
 
 ## Bloqueios e questões abertas
-- **Decisões para a revisão:** autorizar um place privado para testar no celular? Manter o Mk II a 300 Credits, que hoje saem em 51 s no melhor caso?
-- P1 GT-001-T1: celular físico **NOT RUN**, adiado para o primeiro playtest privado completo (D-035). O GT-U01 tem cerca do dobro da geometria do GT-002.B, então o celular é o maior risco técnico.
+- **Decisões para a revisão:** autorizar um place privado de teste e, nele, a opção "Enable Mesh / Image APIs"? Sem ela, a cidade publicada aparece na versão simples (GT-004U-P1).
+- P1 GT-001-T1: celular físico **NOT RUN**, adiado para o primeiro playtest privado completo (D-035). O GT-004-U cortou de 36% a 41% dos desenhos nas vistas mais pesadas, mas só um aparelho real confirma os 30 FPS.
 - P1 GT-002-T1: experiência publicada e internet real NOT RUN. Exige autorização para publicar em modo privado.
 - P2 GT-001-T2: gamepad físico NOT RUN. P2 GT-001-B1: toque curto pode se perder em travamentos.
 - P2 GT-002-UX1: espera de até 45 s em Roof 7 para quem sobe logo na virada.
@@ -61,4 +64,6 @@ A entrega agora usa 12 assets-alvo obrigatórios, lote opcional condicionado e 3
 
 
 ## Revisão matinal — 26/12/2026
+**Resolvido em 26/12:** a auditoria não encontrou publicação (ver o topo desta página), e o candidato do GT-004-U foi entregue para revisão. O texto abaixo é o registro da manhã.
+
 Consultar [revisão](development/GT-U01-MORNING-REVIEW.md) e [prompt GT-004-U First Shift + Mobile Readiness](prompts/GT-004U-FIRST-SHIFT-MOBILE.md). O criador relatou possível autorização de publicação por terceiro após a sessão noturna: **estado Roblox atual UNKNOWN**; “não publicada” acima refere-se ao último relatório do executor, não à confirmação ao vivo. Auditar em modo somente leitura, sem republicação ou troca de permissões/visibilidade. Gate anterior continua IN_REVIEW. Ao enviar o prompt, desenvolver candidato isolado, sem aprovação implícita/publicação; mobile físico/rede real continuam NOT RUN até prova.
