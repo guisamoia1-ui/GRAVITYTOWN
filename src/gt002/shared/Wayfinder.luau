@@ -42,11 +42,9 @@ local SAME_POINT = 0.5
 
 local Wayfinder = {}
 
--- How deep a point is inside a volume: negative outside.
-local function depth(volume: Volume, point: Vector3): number
-	local at = volume.cframe:PointToObjectSpace(point):Abs()
-	local room = volume.size / 2 - at
-	return math.min(room.X, room.Y, room.Z)
+local function holds(volume: Volume, point: Vector3): boolean
+	local room = volume.size / 2 - volume.cframe:PointToObjectSpace(point):Abs()
+	return math.min(room.X, room.Y, room.Z) > 0
 end
 
 local function far(a: Vector3, b: Vector3): number
@@ -54,7 +52,8 @@ local function far(a: Vector3, b: Vector3): number
 	return (gap * FLATTEN).Magnitude
 end
 
-local function nearest(map: Map, wardId: string?, point: Vector3): number?
+-- The point closest to `point` in the given wards, or in the whole city when they are none or have no streets.
+local function nearest(map: Map, wardIds: { string }, point: Vector3): number?
 	local best: number?, bestGap = nil, math.huge
 	local function try(index: number)
 		local gap = far(map.points[index], point)
@@ -62,12 +61,12 @@ local function nearest(map: Map, wardId: string?, point: Vector3): number?
 			best, bestGap = index, gap
 		end
 	end
-	local list = if wardId then map.byWard[wardId] else nil
-	if list and #list > 0 then
-		for _, index in list do
+	for _, wardId in wardIds do
+		for _, index in map.byWard[wardId] do
 			try(index)
 		end
-	else
+	end
+	if best == nil then
 		for index in map.points do
 			try(index)
 		end
@@ -127,7 +126,7 @@ function Wayfinder.new(charts: { [string]: Chart }): Map
 			end
 			seen[gate.id] = true
 			table.insert(map.gates, gate)
-			local inside, outside = nearest(map, gate.from, gate.a), nearest(map, gate.to, gate.b)
+			local inside, outside = nearest(map, { gate.from }, gate.a), nearest(map, { gate.to }, gate.b)
 			local a, b = add(gate.from, gate.a), add(gate.to, gate.b)
 			both(a, inside)
 			both(b, outside)
@@ -137,7 +136,7 @@ function Wayfinder.new(charts: { [string]: Chart }): Map
 	for _, id in ids do
 		for _, shortcut in charts[id].shortcuts do
 			local wardA, wardB = Wayfinder.wardAt(map, shortcut.a) or id, Wayfinder.wardAt(map, shortcut.b) or id
-			local from, to = nearest(map, wardA, shortcut.a), nearest(map, wardB, shortcut.b)
+			local from, to = nearest(map, { wardA }, shortcut.a), nearest(map, { wardB }, shortcut.b)
 			local a, b = add(wardA, shortcut.a), add(wardB, shortcut.b)
 			both(a, from)
 			both(b, to)
@@ -147,23 +146,37 @@ function Wayfinder.new(charts: { [string]: Chart }): Map
 	return map
 end
 
--- The ward a point is in, or nil outside of all. Where two overlap, the one it is deeper in.
+-- The ward a point is in, or nil outside of all. Where limits overlap, the smallest one is the most precise.
 function Wayfinder.wardAt(map: Map, point: Vector3): string?
-	local best: string?, deepest = nil, 0
+	local best: string?, least = nil, math.huge
 	for id, chart in map.charts do
 		for _, volume in chart.limits do
-			local inside = depth(volume, point)
-			if inside > deepest or (inside == deepest and best and id < best) then
-				best, deepest = id, inside
+			local room = volume.size.X * volume.size.Y * volume.size.Z
+			if (room < least or (room == least and best and id < best)) and holds(volume, point) then
+				best, least = id, room
 			end
 		end
 	end
 	return best
 end
 
+-- Every ward whose limits hold the point: a street next to it may belong to any of them.
+local function wardsAt(map: Map, point: Vector3): { string }
+	local found = {}
+	for id, chart in map.charts do
+		for _, volume in chart.limits do
+			if holds(volume, point) then
+				table.insert(found, id)
+				break
+			end
+		end
+	end
+	return found
+end
+
 -- The ways to `target` from every point, for one phase of gravity.
 function Wayfinder.to(map: Map, target: Vector3, phase: string): Way?
-	local last = nearest(map, Wayfinder.wardAt(map, target), target)
+	local last = nearest(map, wardsAt(map, target), target)
 	if last == nil then
 		return nil
 	end
@@ -186,7 +199,7 @@ end
 
 -- The corner to walk to first: an end of a street close to `feet`, the one on the shortest way in all. Going straight to it
 -- never makes another corner the better choice, so the marker does not swing to and fro.
-local function firstCorner(map: Map, way: Way, wardId: string?, feet: Vector3): number?
+local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector3): number?
 	local at = feet * FLATTEN
 	local gaps: { [Stretch]: number } = {}
 	local closest = math.huge
@@ -202,7 +215,9 @@ local function firstCorner(map: Map, way: Way, wardId: string?, feet: Vector3): 
 			end
 		end
 	end
-	look(if wardId then map.streets[wardId] else {})
+	for _, wardId in wardIds do
+		look(map.streets[wardId])
+	end
 	if closest == math.huge then
 		for _, streets in map.streets do
 			look(streets)
@@ -225,7 +240,7 @@ end
 -- What to walk to now, for an avatar whose centre is at `position`. nil when no way is known from here.
 function Wayfinder.step(map: Map, way: Way, position: Vector3): Step?
 	local feet = position - FEET
-	local current = firstCorner(map, way, Wayfinder.wardAt(map, position), feet)
+	local current = firstCorner(map, way, wardsAt(map, position), feet)
 	if current == nil then
 		return nil
 	end
