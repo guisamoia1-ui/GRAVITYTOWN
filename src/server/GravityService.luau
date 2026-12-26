@@ -12,7 +12,9 @@ local GravityState = require(GravityLab.GravityState)
 
 local GravityService = {}
 
-local EPOCH_TOLERANCE = 0.1 -- seconds; simulation time falls behind wall-clock time when the server stalls
+-- Seconds. Simulation time falls behind wall-clock time when the server stalls. This must stay well below the lead a
+-- client keeps in sync (about 0.06): with 0.1, a stall of 0.07 went unpublished and new clients waited 8 s (GT-001-B2).
+local EPOCH_TOLERANCE = 0.02
 
 local snapshot: GravityClock.Snapshot? = nil
 local publishedEpoch = 0
