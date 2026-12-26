@@ -30,6 +30,7 @@ public static partial class OldUptown
     public static void LoadKit(string path)
     {
         Dictionary<string, object> kit = (Dictionary<string, object>)new JavaScriptSerializer().DeserializeObject(File.ReadAllText(path, Encoding.UTF8)); int seed = 200;
+        foreach (KeyValuePair<string, object> entry in (Dictionary<string, object>)kit["props"]) WardPlan.Props[entry.Key] = (object[])entry.Value;
         foreach (KeyValuePair<string, object> entry in (Dictionary<string, object>)kit["houses"])
         {
             Dictionary<string, object> o = (Dictionary<string, object>)entry.Value; seed++;
@@ -102,6 +103,17 @@ public static partial class OldUptown
     {
         if (look == "post") { k.Box(s.Beam, -x, -y, -z, x, y, z, "td"); k.Box(s.Trim, -x - 0.2, -y, -z - 0.2, x + 0.2, -y + 0.7, z + 0.2, "d"); k.Box(CityKit.Brass, -x - 0.12, y - 1.1, -z - 0.12, x + 0.12, y - 0.8, z + 0.12); }
         else if (look == "block") { k.Box(mat ?? s.Wall, -x, -y, -z, x, y, z); k.Box(s.Trim, -x - 0.3, y - 1, -z - 0.3, x + 0.3, y + 0.2, z + 0.3); k.Box(s.Trim, -x - 0.2, -y, -z - 0.2, x + 0.2, -y + 0.6, z + 0.2); Windows(k, x, y, z); }
+        else if (look == "storey")
+        {
+            BoxOf(k, x, y, z, "block", mat, s); KitFrame f0 = k.F;
+            for (int side = 0; side < 4; side++)
+            {
+                double half = side % 2 == 0 ? x : z, out_ = side % 2 == 0 ? z : x, a = side * Math.PI / 2; if (half < 3) continue;
+                double[] w = f0.Turn(V(Math.Sin(a), 0, Math.Cos(a))), at = f0.Point(V(Math.Sin(a) * out_, -y, Math.Cos(a) * out_)); k.F = new KitFrame(at[0], at[1], at[2], f0.U, w); int n = (int)(half / 2.6);
+                for (double v = 1.6; v + 4.4 < y * 2; v += 6) for (int i = 0; i < n; i++) { double c = -half + half * 2 * (i + 0.5) / n; Pane(k, c - 1.1, c + 1.1, v, v + 3.4, 0, i % 3 == 1 ? "GlassDark" : "WindowLit_" + "ABC"[(i + side) % 3]); }
+            }
+            k.F = f0;
+        }
         else if (look == "counter") { k.Box(mat ?? "WoodDark", -x, -y, -z, x, y - 0.2, z, "dt"); k.Box("WoodLight", -x - 0.2, y - 0.2, -z - 0.2, x + 0.2, y, z + 0.2); k.Box(CityKit.Copper, -x - 0.05, -y, -z - 0.05, x + 0.05, -y + 0.35, z + 0.05, "dt"); }
         else if (look == "planter") { k.Box(mat ?? "BrickCream", -x, -y, -z, x, y, z, "d"); k.Box(s.Trim, -x - 0.15, y - 0.25, -z - 0.15, x + 0.15, y, z + 0.15); for (double u = -x + 0.9; u < x; u += 2.2) for (double w = -z + 0.9; w < z; w += 2.2) k.Bush(u, y - 0.2, w, 1.15, Flowers[k.Pick(4)]); }
         else if (look == "water") { k.Box(s.Trim, -x, -y, -z, x, y, z, "td"); k.Colour("#5fa9ad"); k.Face(CityKit.Paint, V(-x + 0.4, y - 0.25, z - 0.4), V(x - 0.4, y - 0.25, z - 0.4), V(x - 0.4, y - 0.25, -z + 0.4), V(-x + 0.4, y - 0.25, -z + 0.4)); foreach (double w in new double[] { -z, z - 0.4 }) k.Box(s.Trim, -x, y - 0.3, w, x, y, w + 0.4, "d"); foreach (double u in new double[] { -x, x - 0.4 }) k.Box(s.Trim, u, y - 0.3, -z, u + 0.4, y, z, "d"); }

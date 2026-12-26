@@ -56,11 +56,22 @@ function PlainTown.box(origin: BasePart): BasePart
 	return box
 end
 
+local ringsShown = false
+
+-- Every ring there is, and those that are still on their way to this client.
 local function revealRings()
-	for _, anchor in CollectionService:GetTagged("GravityAnchor") do
+	if ringsShown then
+		return
+	end
+	ringsShown = true
+	local function show(anchor: Instance)
 		if anchor:IsA("BasePart") and anchor.Transparency == 1 then
 			reveal(anchor, BRASS, Enum.Material.Metal)
 		end
+	end
+	CollectionService:GetInstanceAddedSignal("GravityAnchor"):Connect(show)
+	for _, anchor in CollectionService:GetTagged("GravityAnchor") do
+		show(anchor)
 	end
 end
 
@@ -121,7 +132,13 @@ function PlainTown.show()
 		return
 	end
 	shown = true
-	for _, part in workspace:WaitForChild("GT002Art"):GetDescendants() do
+	local art = workspace:WaitForChild("GT002Art")
+	art.DescendantAdded:Connect(function(part)
+		if part.Name == "Origin" or part.Name == "Collider" then -- the town may still be arriving
+			task.defer(revealModel, part.Parent)
+		end
+	end)
+	for _, part in art:GetDescendants() do
 		if part.Name == "Origin" then
 			revealModel(part.Parent :: Instance)
 		end

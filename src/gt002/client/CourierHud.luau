@@ -246,7 +246,7 @@ function CourierHud.start()
 	press.Name = "ScreenButton"
 	press.UIButton = button
 	press.Parent = interact
-	for index, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five, Enum.KeyCode.Six } do
+	for index, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five, Enum.KeyCode.Six, Enum.KeyCode.Seven, Enum.KeyCode.Eight, Enum.KeyCode.Nine } do
 		newAction(`BoardAction{index}`, { key }, function()
 			ContractBoard.press(index)
 		end)
