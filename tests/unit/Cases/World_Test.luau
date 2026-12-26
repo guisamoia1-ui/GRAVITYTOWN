@@ -6,6 +6,11 @@ return function(t: any)
 	local ZoneRules = require(GravityLab.ZoneRules)
 	local Strings = require(GravityLab.Strings)
 	local config = require(GravityLab.GravityConfig)
+	local registry = require(GravityLab.WorldRegistry)
+	local town = game.ReplicatedStorage:FindFirstChild("GravityTown")
+	if town and town:FindFirstChild("Atlas") then
+		require(town.Atlas).applyLimits() -- a place with wards has one volume for each part of them
+	end
 	local test, expect = t.test, t.expect
 
 	test("limits report each side, and a broken position counts as outside", function()
@@ -29,7 +34,7 @@ return function(t: any)
 			local id = anchor:GetAttribute("Id")
 			expect.equal(seen[id], nil)
 			seen[id] = true
-			expect.equal(ZoneRules.outOfBounds(anchor.Position, config.Bounds), nil)
+			expect.equal(registry.isOutside(anchor.Position), false)
 		end
 		for _, id in { "ANCHOR_START", "ANCHOR_HIGH", "ANCHOR_LOW" } do
 			expect.truthy(seen[id])

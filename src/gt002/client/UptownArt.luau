@@ -33,7 +33,7 @@ export type GroupInfo = {
 	near: boolean?, -- small things nobody misses from afar: no shadows, and LookControl shows them from near only
 }
 type AssetInfo = { groups: { [string]: GroupInfo }, attachments: { [string]: { number } } }
-type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number } }
+type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number }, wards: { [string]: number }, later: { string } }
 
 local ORIGIN_TAG = "UptownArtOrigin"
 local SLICE_SECONDS = 0.004 -- building may use this much of a frame
@@ -101,8 +101,9 @@ end
 local enterWork, leaveWork = newGate(PIECES_IN_WORK)
 local enterEditing, leaveEditing = newGate(EDITABLES_IN_WORK)
 
--- Builds a value once per name. Callers that arrive meanwhile wait for it; a failure is an error for each of them.
-local function once<T>(build: (string) -> T): (string) -> T
+-- Builds a value once per name. Callers that arrive meanwhile wait for it; a failure is an error for each of them. The
+-- second function forgets a value, so that it is built again when somebody asks.
+local function once<T>(build: (string) -> T): ((string) -> T, (string) -> T?)
 	local values: { [string]: T } = {}
 	local inWork: { [string]: boolean } = {}
 	return function(name)
@@ -117,6 +118,10 @@ local function once<T>(build: (string) -> T): (string) -> T
 			values[name] = result
 		end
 		return values[name]
+	end, function(name)
+		local value = values[name]
+		values[name] = nil
+		return value
 	end
 end
 
@@ -225,7 +230,7 @@ end
 
 -- The meshes of a model, each placed relative to the model's own origin. Built on first use; yields only until then.
 -- Clone them; never change them.
-local getMeshes = once(function(assetName: string): { MeshPart }
+local getMeshes, forgetMeshes = once(function(assetName: string): { MeshPart }
 	local info = index.assets[assetName]
 	assert(info, `unknown art asset "{assetName}"`)
 	assert(not blocked, "building meshes is switched off")
@@ -254,6 +259,32 @@ local getMeshes = once(function(assetName: string): { MeshPart }
 end)
 UptownArt.getMeshes = getMeshes
 
+-- The model is not needed for a while: its memory goes free. Clones of it that are still in the world keep working.
+function UptownArt.release(assetName: string)
+	for _, mesh in forgetMeshes(assetName) or {} do
+		mesh:Destroy()
+	end
+end
+
+-- What the build says about a model, or nil.
+function UptownArt.info(assetName: string): AssetInfo?
+	return index.assets[assetName]
+end
+
+-- The wards that have a pack to draw (WardArt).
+function UptownArt.wards(): { string }
+	local list = {}
+	for id in index.wards do
+		table.insert(list, id)
+	end
+	table.sort(list)
+	return list
+end
+
+function UptownArt.pack(wardId: string): any
+	return HttpService:JSONDecode((data:WaitForChild(`Ward.{wardId}`) :: StringValue).Value)
+end
+
 function UptownArt.has(assetName: string): boolean
 	return index.assets[assetName] ~= nil
 end
@@ -261,6 +292,13 @@ end
 -- Calls back for every mesh placed in the world, after it has its place.
 function UptownArt.onDrawn(handler: (MeshPart, GroupInfo) -> ())
 	table.insert(drawnHandlers, handler)
+end
+
+-- Tells the others about a mesh that somebody else placed.
+function UptownArt.announce(part: MeshPart, info: GroupInfo)
+	for _, handler in drawnHandlers do
+		handler(part, info)
+	end
 end
 
 -- True once every placement that was in the world when this client started is drawn.
@@ -335,7 +373,7 @@ function UptownArt.dress(origin: BasePart)
 	end
 end
 
-local function undress(origin: BasePart)
+function UptownArt.undress(origin: BasePart)
 	local parts = dressed[origin]
 	dressed[origin] = nil
 	for _, part in parts or {} do
@@ -344,7 +382,8 @@ local function undress(origin: BasePart)
 end
 
 local function tryDress(origin: Instance)
-	if origin:IsA("BasePart") and origin:IsDescendantOf(workspace) then
+	-- What stands in a ward beyond the founding block is drawn with that ward.
+	if origin:IsA("BasePart") and origin:IsDescendantOf(workspace) and origin:GetAttribute("Ward") == nil then
 		local plain = PlainTown.isShown()
 		local ok, message = true, nil :: any
 		if not plain then
@@ -379,7 +418,7 @@ function UptownArt.start()
 	local startedAt = os.clock()
 	CollectionService:GetInstanceAddedSignal(ORIGIN_TAG):Connect(tryDress)
 	CollectionService:GetInstanceRemovedSignal(ORIGIN_TAG):Connect(function(origin)
-		undress(origin :: BasePart)
+		UptownArt.undress(origin :: BasePart)
 	end)
 	task.spawn(function()
 		local waiting = 0
@@ -394,11 +433,14 @@ function UptownArt.start()
 		local start = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
 		local from = if start then start.Position else Vector3.zero
 		for _, origin in CollectionService:GetTagged(ORIGIN_TAG) do
-			if origin:IsA("BasePart") then
+			if origin:IsA("BasePart") and origin:GetAttribute("Ward") == nil then
 				table.insert(origins, origin)
 				distances[origin] = distanceTo(origin, from)
 				placed[origin:GetAttribute("Asset")] = true
 			end
+		end
+		for _, assetName in index.later do
+			placed[assetName] = true -- the wards' own models wait until somebody comes near
 		end
 		table.sort(origins, function(a, b)
 			return distances[a] < distances[b]

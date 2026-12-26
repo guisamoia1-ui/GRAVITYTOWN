@@ -2,13 +2,10 @@
 -- DeliveryConfig: the single source of contracts, terminals, rewards and equipment prices.
 -- Every number is a session hypothesis for GT-002 and GT-U01, not final balance.
 --
--- To add a district: place its terminals in src/gt002/art/districts/<district>.json and add its entries here.
--- Nothing else knows a contract, a terminal or a district by name.
+-- The founding block is written here. Every other ward brings its own counters and contracts (Wards/<ID>.luau); they are
+-- added below. Nothing else knows a contract, a terminal or a ward by name.
 
-export type CargoLook = {
-	asset: string, -- a model CargoArt can carry
-	labelKey: string?, -- text for a cargo without a printed destination
-}
+local Wards = require(script.Parent.Wards)
 
 export type Template = {
 	id: string,
@@ -20,7 +17,8 @@ export type Template = {
 	route: "LEVEL" | "UP" | "DOWN", -- the gravity phase that carries the courier there; LEVEL works in both
 	oncePerPhase: boolean, -- after a delivery, the next one appears when gravity flips
 	levelHints: { DOWN: string, UP: string }?, -- string keys: the open way in DOWN, the covered way in UP
-	cargo: CargoLook,
+	cargo: Wards.CargoLook,
+	license: string?, -- needed to accept it
 }
 
 export type Terminal = {
@@ -28,6 +26,7 @@ export type Terminal = {
 	district: string,
 	offers: { string }, -- template ids, in menu order
 	shop: { string }, -- upgrade ids
+	host: string?, -- who stands there and talks
 }
 
 export type Upgrade = {
@@ -99,11 +98,11 @@ DeliveryConfig.Templates = {
 } :: { [string]: Template }
 
 DeliveryConfig.Terminals = {
-	DISPATCH_GROUND = { id = "DISPATCH_GROUND", district = "OLD_UPTOWN", offers = { "LOCAL", "UPPER", "TOWER" }, shop = { "MK2" } },
-	MARA_GROUND = { id = "MARA_GROUND", district = "OLD_UPTOWN", offers = {}, shop = {} },
-	ROOF7_UPPER = { id = "ROOF7_UPPER", district = "OLD_UPTOWN", offers = { "RETURN" }, shop = {} },
-	TOWER_CLOCK = { id = "TOWER_CLOCK", district = "OLD_UPTOWN", offers = {}, shop = {} },
-	MARKET_PIP = { id = "MARKET_PIP", district = "OLD_UPTOWN", offers = { "PRODUCE" }, shop = {} },
+	DISPATCH_GROUND = { id = "DISPATCH_GROUND", district = "OLD_UPTOWN", offers = { "LOCAL", "UPPER", "TOWER" }, shop = { "MK2" }, host = "Clerk" },
+	MARA_GROUND = { id = "MARA_GROUND", district = "OLD_UPTOWN", offers = {}, shop = {}, host = "Mara" },
+	ROOF7_UPPER = { id = "ROOF7_UPPER", district = "OLD_UPTOWN", offers = { "RETURN" }, shop = {}, host = "Nico" },
+	TOWER_CLOCK = { id = "TOWER_CLOCK", district = "OLD_UPTOWN", offers = {}, shop = {}, host = "Keeper" },
+	MARKET_PIP = { id = "MARKET_PIP", district = "OLD_UPTOWN", offers = { "PRODUCE" }, shop = {}, host = "Pip" },
 } :: { [string]: Terminal }
 
 DeliveryConfig.Upgrades = {
@@ -128,5 +127,35 @@ DeliveryConfig.Interaction = {
 DeliveryConfig.RateLimit = { Burst = 10, PerSecond = 5 }
 
 DeliveryConfig.TerminalTag = "DeliveryTerminal"
+
+for _, ward in Wards.list do
+	for id, counter in ward.counters do
+		assert(DeliveryConfig.Terminals[id] == nil, `the counter {id} exists twice`)
+		DeliveryConfig.Terminals[id] = { id = id, district = ward.district, offers = table.clone(counter.offers or {}), shop = table.clone(counter.shop or {}), host = counter.host }
+	end
+	for id, contract in ward.contracts do
+		assert(DeliveryConfig.Templates[id] == nil, `the contract {id} exists twice`)
+		DeliveryConfig.Templates[id] = {
+			id = id,
+			district = ward.district,
+			origin = contract.origin,
+			destination = contract.destination,
+			credits = contract.credits,
+			reputation = contract.reputation,
+			route = contract.route or "LEVEL",
+			oncePerPhase = contract.oncePerPhase == true,
+			levelHints = contract.levelHints,
+			cargo = contract.cargo,
+			license = contract.license,
+		}
+	end
+end
+for _, ward in Wards.list do -- once every counter exists
+	for terminalId, offers in ward.extraOffers or {} do
+		for _, templateId in offers do
+			table.insert(DeliveryConfig.Terminals[terminalId].offers, templateId)
+		end
+	end
+end
 
 return DeliveryConfig

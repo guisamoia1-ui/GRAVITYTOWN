@@ -47,15 +47,19 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect 
 			marker.Visible = false
 			return
 		end
+		-- On a longer way the marker stands at the next corner and says how far the whole way is.
+		local way = view.way
+		local target = place
+		place = if way then way.point else place
 		local offset = place - view.position
-		if offset.Magnitude < HIDE_WITHIN then
+		if (target - view.position).Magnitude < HIDE_WITHIN then
 			marker.Visible = false
 			return
 		end
 		marker.Visible = true
 		name.Text = UptownStrings.get(view.pointKey)
 		local vertical = if offset.Y > LEVEL_DIFFERENCE then "  ▲" elseif offset.Y < -LEVEL_DIFFERENCE then "  ▼" else ""
-		distance.Text = `{math.round(offset.Magnitude)} studs{vertical}`
+		distance.Text = `{math.round(if way then way.left else offset.Magnitude)} studs{vertical}`
 
 		local size = gui.AbsoluteSize
 		local margin = if not ScreenFit.isCompact(size) then MARGIN elseif size.Y > size.X then TALL_MARGIN else SMALL_MARGIN

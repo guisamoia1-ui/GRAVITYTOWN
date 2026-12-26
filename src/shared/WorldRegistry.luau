@@ -1,11 +1,15 @@
 --!strict
 -- WorldRegistry: the tagged, fixed parts of the lab (anchors, stable zones, checkpoints) and loose bodies.
 -- Gameplay finds them by tag and by the "Id" attribute, never by the name of a decorative object.
+--
+-- A whole city has hundreds of them, so the simulation asks for those near a point (SpatialGrid). A list is only marked
+-- when the world changes and rebuilt when somebody asks for it: a joining client receives the world piece by piece.
 
 local CollectionService = game:GetService("CollectionService")
 
 local AnchorRules = require(script.Parent.AnchorRules)
 local GravityConfig = require(script.Parent.GravityConfig)
+local SpatialGrid = require(script.Parent.SpatialGrid)
 local ZoneRules = require(script.Parent.ZoneRules)
 
 export type Checkpoint = {
@@ -23,6 +27,19 @@ local zones: { ZoneRules.Zone } = {}
 local checkpoints: { Checkpoint } = {}
 local bodies: { BasePart } = {}
 local started = false
+local dirty: { [string]: () -> () } = {} -- lists to rebuild before the next question, by tag
+
+local anchorGrid: SpatialGrid.Grid<AnchorRules.Candidate> = {}
+local zoneGrid: SpatialGrid.Grid<ZoneRules.Zone> = {}
+local checkpointGrid: SpatialGrid.Grid<Checkpoint> = {}
+local limits: { ZoneRules.Zone }? = nil
+local limitGrid: SpatialGrid.Grid<ZoneRules.Zone> = {}
+
+local ANCHOR_REACH = Vector3.one * GravityConfig.Anchor.Range
+
+local function extentOf(zone: ZoneRules.Zone): (Vector3, Vector3)
+	return zone.cframe.Position, SpatialGrid.halfOf(zone.cframe, zone.size)
+end
 
 local function idOf(part: Instance): string
 	local id = part:GetAttribute("Id")
@@ -47,6 +64,9 @@ local function rebuildAnchors()
 	table.sort(anchors, function(a, b)
 		return a.id < b.id
 	end)
+	anchorGrid = SpatialGrid.build(anchors, function(anchor)
+		return anchor.position, ANCHOR_REACH
+	end)
 end
 
 local function rebuildZones()
@@ -56,6 +76,7 @@ local function rebuildZones()
 			table.insert(zones, { cframe = part.CFrame, size = part.Size })
 		end
 	end
+	zoneGrid = SpatialGrid.build(zones, extentOf)
 end
 
 local function rebuildCheckpoints()
@@ -77,6 +98,9 @@ local function rebuildCheckpoints()
 	table.sort(checkpoints, function(a, b)
 		return a.id < b.id
 	end)
+	checkpointGrid = SpatialGrid.build(checkpoints, function(checkpoint)
+		return extentOf(checkpoint.zone)
+	end)
 end
 
 local function rebuildBodies()
@@ -89,9 +113,20 @@ local function rebuildBodies()
 end
 
 local function track(tag: string, rebuild: () -> ())
-	CollectionService:GetInstanceAddedSignal(tag):Connect(rebuild)
-	CollectionService:GetInstanceRemovedSignal(tag):Connect(rebuild)
+	local function mark()
+		dirty[tag] = rebuild
+	end
+	CollectionService:GetInstanceAddedSignal(tag):Connect(mark)
+	CollectionService:GetInstanceRemovedSignal(tag):Connect(mark)
 	rebuild()
+end
+
+local function refresh(tag: string)
+	local rebuild = dirty[tag]
+	if rebuild then
+		dirty[tag] = nil
+		rebuild()
+	end
 end
 
 function WorldRegistry.start()
@@ -106,27 +141,65 @@ function WorldRegistry.start()
 end
 
 function WorldRegistry.getAnchors(): { AnchorRules.Candidate }
+	refresh(GravityConfig.Tags.Anchor)
 	return anchors
 end
 
+-- Those that may be in reach from `point`.
+function WorldRegistry.getAnchorsNear(point: Vector3): { AnchorRules.Candidate }
+	refresh(GravityConfig.Tags.Anchor)
+	return SpatialGrid.at(anchorGrid, point)
+end
+
 function WorldRegistry.getAnchor(id: string): AnchorRules.Candidate?
+	refresh(GravityConfig.Tags.Anchor)
 	return anchorsById[id]
 end
 
 function WorldRegistry.getStableZones(): { ZoneRules.Zone }
+	refresh(GravityConfig.Tags.StableZone)
 	return zones
 end
 
+-- Is gravity always DOWN here?
+function WorldRegistry.isStable(point: Vector3): boolean
+	refresh(GravityConfig.Tags.StableZone)
+	return ZoneRules.containsAny(SpatialGrid.at(zoneGrid, point), point)
+end
+
+-- Where a player may be: any of these volumes. nil is the single box of GravityConfig. A city gives one or more per ward
+-- and per crossing, so leaving one ward for the next is not leaving the world, and falling beside a bridge is.
+-- Both sides must be given the same volumes before anybody plays.
+function WorldRegistry.setLimits(volumes: { ZoneRules.Zone }?)
+	limits = volumes
+	limitGrid = SpatialGrid.build(volumes or {}, extentOf)
+end
+
+function WorldRegistry.isOutside(point: Vector3): boolean
+	if limits == nil then
+		return ZoneRules.outOfBounds(point, GravityConfig.Bounds) ~= nil
+	end
+	return point ~= point or not ZoneRules.containsAny(SpatialGrid.at(limitGrid, point), point)
+end
+
 function WorldRegistry.getCheckpoints(): { Checkpoint }
+	refresh(GravityConfig.Tags.Checkpoint)
 	return checkpoints
 end
 
+function WorldRegistry.getCheckpointsNear(point: Vector3): { Checkpoint }
+	refresh(GravityConfig.Tags.Checkpoint)
+	return SpatialGrid.at(checkpointGrid, point)
+end
+
 function WorldRegistry.getBodies(): { BasePart }
+	refresh(GravityConfig.Tags.Body)
 	return bodies
 end
 
 -- The checkpoint with this id, else the default one, else any.
 function WorldRegistry.resolveCheckpoint(id: string): Checkpoint?
+	refresh(GravityConfig.Tags.Checkpoint)
 	local fallback: Checkpoint? = checkpoints[1]
 	for _, checkpoint in checkpoints do
 		if checkpoint.id == id then

@@ -1,0 +1,177 @@
+--!strict
+-- The city as data: finding what is near, where a player may be, and the way to an address (GT-U02.A foundation).
+
+return function(t: any)
+	local CollectionService = game:GetService("CollectionService")
+	local GravityLab = game.ReplicatedStorage.GravityLab
+	local GravityTown = game.ReplicatedStorage.GravityTown
+	local Atlas = require(GravityTown.Atlas)
+	local CityMap = require(GravityTown.CityMap)
+	local DeliveryConfig = require(GravityTown.DeliveryConfig)
+	local GravityConfig = require(GravityLab.GravityConfig)
+	local SpatialGrid = require(GravityLab.SpatialGrid)
+	local Terminals = require(GravityTown.Terminals)
+	local Wayfinder = require(GravityTown.Wayfinder)
+	local WorldRegistry = require(GravityLab.WorldRegistry)
+	local ZoneRules = require(GravityLab.ZoneRules)
+	local test, expect = t.test, t.expect
+	WorldRegistry.start()
+	Atlas.applyLimits()
+
+	local function extentOf(zone: any): (Vector3, Vector3)
+		return zone.cframe.Position, SpatialGrid.halfOf(zone.cframe, zone.size)
+	end
+
+	test("asking the columns finds exactly what asking every box finds", function()
+		local random = Random.new(4)
+		local boxes = {}
+		for index = 1, 300 do
+			boxes[index] = {
+				cframe = CFrame.new(random:NextNumber(-900, 300), random:NextNumber(0, 500), random:NextNumber(-600, 500))
+					* CFrame.Angles(0, random:NextNumber(0, 6), random:NextNumber(-0.4, 0.4)),
+				size = Vector3.new(random:NextNumber(1, 160), random:NextNumber(1, 30), random:NextNumber(1, 60)),
+			}
+		end
+		local grid = SpatialGrid.build(boxes, extentOf)
+		local hits = 0
+		for _ = 1, 3000 do
+			local box = boxes[random:NextInteger(1, #boxes)]
+			local half = box.size * 0.6
+			local point = box.cframe * Vector3.new(random:NextNumber(-half.X, half.X), random:NextNumber(-half.Y, half.Y), random:NextNumber(-half.Z, half.Z))
+			local near = ZoneRules.containsAny(SpatialGrid.at(grid, point), point)
+			expect.equal(near, ZoneRules.containsAny(boxes, point))
+			hits += if near then 1 else 0
+		end
+		expect.truthy(hits > 500 and hits < 3000)
+	end)
+
+	test("without volumes the limits are those of the lab; with them, their union and nothing between them", function()
+		WorldRegistry.setLimits(nil)
+		expect.equal(WorldRegistry.isOutside(Vector3.new(0, 5, 0)), false)
+		expect.equal(WorldRegistry.isOutside(Vector3.new(GravityConfig.Bounds.HalfX + 1, 5, 0)), true)
+		WorldRegistry.setLimits({
+			{ cframe = CFrame.new(0, 0, 0), size = Vector3.new(20, 20, 20) },
+			{ cframe = CFrame.new(500, 200, 0) * CFrame.Angles(0, math.rad(45), 0), size = Vector3.new(40, 20, 4) },
+		})
+		expect.equal(WorldRegistry.isOutside(Vector3.new(9, 9, 9)), false)
+		expect.equal(WorldRegistry.isOutside(Vector3.new(250, 100, 0)), true) -- the open sky between two wards
+		expect.equal(WorldRegistry.isOutside(Vector3.new(512, 200, -12)), false)
+		expect.equal(WorldRegistry.isOutside(Vector3.new(512, 200, 12)), true) -- a turned volume counts by its own axes
+		expect.equal(WorldRegistry.isOutside(Vector3.new(0 / 0, 0, 0)), true)
+		Atlas.applyLimits()
+	end)
+
+	test("every counter, ring and checkpoint of the city is inside the limits, and the void below is not", function()
+		for _, tag in { DeliveryConfig.TerminalTag, GravityConfig.Tags.Anchor, GravityConfig.Tags.Checkpoint } do
+			for _, part in CollectionService:GetTagged(tag) do
+				if part:IsDescendantOf(workspace) and WorldRegistry.isOutside(part.Position + Vector3.new(0, 2, 0)) then
+					error(`{part:GetFullName()} is outside`)
+				end
+			end
+		end
+		for _, chart in Atlas.map.charts do
+			for _, volume in chart.limits do
+				local under = volume.cframe.Position - Vector3.new(0, volume.size.Y / 2 + 1, 0)
+				local covered = false
+				for _, other in Atlas.map.charts do
+					covered = covered or ZoneRules.containsAny(other.limits, under)
+				end
+				expect.equal(WorldRegistry.isOutside(under), not covered)
+			end
+		end
+	end)
+
+	test("there is a way between every two counters in both phases, and following it gets there", function()
+		local from = {}
+		for id in DeliveryConfig.Terminals do
+			local part = Terminals.getPart(id)
+			expect.truthy(part)
+			from[id] = (part :: BasePart).Position
+		end
+		for _, phase in { "DOWN", "UP" } do
+			for targetId, target in from do
+				for startId, start in from do
+					if startId == targetId then
+						continue
+					end
+					local current = phase
+					local way = Wayfinder.to(Atlas.map, target, phase) :: any
+					local at, steps, arrived = start + Vector3.new(0, 3, 0), 0, false
+					while steps < 1200 and not arrived do
+						local step = Wayfinder.step(Atlas.map, way, at)
+						if step == nil then
+							error(`{phase}: no way from {startId} to {targetId} at {at}`)
+						end
+						local goal = (step :: any).point + Vector3.new(0, 3, 0)
+						local gap = goal - at
+						if (step :: any).wait then -- under cover, until gravity turns
+							current = (step :: any).wait
+							way = Wayfinder.to(Atlas.map, target, current)
+						elseif (step :: any).leap then -- gravity does the rest: go on where the quick way ends
+							local edge = nil :: any
+							for _, chart in Atlas.map.charts do
+								for _, shortcut in chart.shortcuts do
+									if shortcut.phase == current and (shortcut.a - (step :: any).point).Magnitude < 0.1 then
+										edge = shortcut
+									end
+								end
+							end
+							at = edge.b + Vector3.new(0, 3, 0)
+						elseif gap.Magnitude < 4 then
+							at = goal
+							arrived = (step :: any).final
+						else
+							at += gap.Unit * 4
+						end
+						steps += 1
+					end
+					if not arrived then
+						error(`{phase}: following the way from {startId} to {targetId} never arrives, stopped at {at}`)
+					end
+				end
+			end
+		end
+	end)
+
+	test("the marker offers gravity's quick way only in the phase that carries", function()
+		local garden, dock = Vector3.new(-90.5, 3, 6), Vector3.new(-128, 93, 6)
+		local function first(from: Vector3, to: Vector3, phase: string): any
+			return Wayfinder.step(Atlas.map, Wayfinder.to(Atlas.map, to, phase) :: any, from)
+		end
+		expect.equal(first(garden, dock, "UP").leap, "UP")
+		expect.equal(first(garden, dock, "DOWN").leap, nil)
+		expect.equal(first(dock, garden, "DOWN").leap, "DOWN")
+		expect.equal(first(dock, garden, "UP").leap, nil)
+	end)
+
+	test("the ward somebody is in follows the ground, and the map tells the truth about what is open", function()
+		expect.equal(Atlas.wardAt(Vector3.new(0, 3, 0)), "CLOCKGATE")
+		expect.equal(Atlas.wardAt(Vector3.new(-1, 63, 6)), "CLOCKGATE")
+		expect.equal(Atlas.wardAt(Vector3.new(0, 3000, 0)), nil)
+		local open, all = CityMap.countOpen()
+		local charts = 0
+		for id in Atlas.map.charts do
+			charts += 1
+			expect.equal(CityMap.isOpen(id), true)
+		end
+		expect.equal(open, charts)
+		expect.equal(all, 16)
+	end)
+
+	test("the guide asks little of a frame", function()
+		local target = (Terminals.getPart("DISPATCH_GROUND") :: BasePart).Position
+		local began = os.clock()
+		for _ = 1, 20 do
+			Wayfinder.to(Atlas.map, target, "DOWN")
+		end
+		local plan = (os.clock() - began) / 20
+		local way = Wayfinder.to(Atlas.map, target, "DOWN") :: any
+		began = os.clock()
+		for _ = 1, 200 do
+			Wayfinder.step(Atlas.map, way, Vector3.new(-300, 100, -80))
+		end
+		local step = (os.clock() - began) / 200
+		print(string.format("[World_Test] plan %.2f ms, step %.3f ms, %d points", plan * 1000, step * 1000, #Atlas.map.points))
+		expect.truthy(plan < 0.012 and step < 0.002)
+	end)
+end

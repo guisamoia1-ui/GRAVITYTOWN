@@ -10,6 +10,21 @@ local WALL, METAL, WOOD, BRASS = Color3.fromRGB(205, 184, 148), Color3.fromRGB(3
 local PERSON, CARGO = Color3.fromRGB(181, 103, 58), Color3.fromRGB(185, 138, 85)
 local HOUSE_VOLUME = 700 -- cubic studs: from here on a box is a building
 
+-- The solids of the wards say what they are by their name.
+local NET, WATER = Color3.fromRGB(214, 190, 142), Color3.fromRGB(70, 130, 140)
+local WARD_LOOKS: { [string]: { color: Color3, material: Enum.Material, transparency: number? } } = {
+	FLOOR = { color = Color3.fromRGB(168, 150, 130), material = Enum.Material.Cobblestone },
+	RAMP = { color = Color3.fromRGB(150, 132, 112), material = Enum.Material.Cobblestone },
+	HOUSE = { color = WALL, material = Enum.Material.Brick },
+	WALL = { color = WALL, material = Enum.Material.Brick },
+	PIER = { color = Color3.fromRGB(143, 127, 116), material = Enum.Material.Limestone },
+	ROOF = { color = METAL, material = Enum.Material.Metal },
+	BOX = { color = WOOD, material = Enum.Material.Wood },
+	RAIL = { color = BRASS, material = Enum.Material.Metal, transparency = 0.35 },
+	NET = { color = NET, material = Enum.Material.Fabric, transparency = 0.78 },
+	WATER = { color = WATER, material = Enum.Material.Glass, transparency = 0.3 },
+}
+
 local PlainTown = {}
 
 local shown = false
@@ -66,6 +81,30 @@ local function revealModel(model: Instance)
 			reveal(part, WOOD, Enum.Material.Wood)
 		end
 	end
+end
+
+local wardsShown: { [string]: boolean } = {}
+
+-- A whole ward in plain boxes. Its colliders, signs, lamps and counters are ordinary parts and were there all the time.
+function PlainTown.showWard(wardId: string)
+	if wardsShown[wardId] then
+		return
+	end
+	wardsShown[wardId] = true
+	local ward = workspace:WaitForChild("UptownWards"):WaitForChild(wardId)
+	for _, part in ward:WaitForChild("Solid"):GetChildren() do
+		local look = WARD_LOOKS[part.Name]
+		if look and part:IsA("BasePart") then
+			reveal(part, look.color, look.material)
+			part.Transparency = look.transparency or 0
+		end
+	end
+	for _, model in ward:GetChildren() do
+		if model:FindFirstChild("Origin") then
+			revealModel(model)
+		end
+	end
+	revealRings()
 end
 
 -- One model could not be drawn: nobody may walk into something that is not there to see.

@@ -51,7 +51,13 @@ end
 
 local function update(eye: Vector3)
 	local look = Quality.getLook()
-	for _, entry in near do
+	for i = #near, 1, -1 do
+		local entry = near[i]
+		if entry.part.Parent == nil then -- its ward is not drawn any more
+			near[i] = near[#near]
+			near[#near] = nil
+			continue
+		end
 		local limit = look.detail + (if entry.shown then HYSTERESIS_STUDS else 0)
 		local shown = LookControl.distance(eye, entry.low, entry.high) < limit
 		if shown ~= entry.shown then
@@ -95,7 +101,11 @@ end
 local function applyShadows()
 	local shadows = Quality.getLook().shadows
 	for part in casters do
-		part.CastShadow = shadows
+		if part.Parent then
+			part.CastShadow = shadows
+		else
+			casters[part] = nil
+		end
 	end
 	applyLight()
 end
@@ -110,10 +120,12 @@ function LookControl.start()
 			part.CastShadow = Quality.getLook().shadows
 		end
 	end)
-	local art = workspace:WaitForChild("GT002Art")
-	for _, light in art:GetDescendants() do
-		if light:IsA("PointLight") then
-			table.insert(lamps, light)
+	for _, town in { "GT002Art", "UptownWards" } do
+		for _, light in workspace:WaitForChild(town):GetDescendants() do
+			if light:IsA("PointLight") then
+				light.Enabled = false
+				table.insert(lamps, light)
+			end
 		end
 	end
 	Quality.onChanged(applyShadows)

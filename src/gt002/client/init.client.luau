@@ -16,7 +16,9 @@ local UptownArt = require(script.UptownArt)
 local UptownLife = require(script.UptownLife)
 local UptownSignals = require(script.UptownSignals)
 local UptownSigns = require(script.UptownSigns)
+local WardArt = require(script.WardArt)
 
+require(game:GetService("ReplicatedStorage"):WaitForChild("GravityTown"):WaitForChild("Atlas")).applyLimits() -- the same volumes as on the server
 Courier.start()
 Quality.start()
 CourierHud.start()
@@ -30,6 +32,7 @@ UptownSignals.start()
 TowerClock.start()
 Townsfolk.start()
 UptownArt.start()
+WardArt.start()
 ShiftGuide.start()
 
 -- Drawing the town takes frame time that says nothing about showing it, so the measuring starts a little later.

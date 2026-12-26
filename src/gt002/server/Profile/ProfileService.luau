@@ -31,6 +31,8 @@ type Session = {
 	version: number, -- of the account, counted by `changed`
 	savedVersion: number, -- the last one the store confirmed
 	savedAt: number, -- os.clock() of the last attempt
+	failures: number, -- saves in a row that failed with all their retries
+	restUntil: number, -- after such a save the store is left alone for a while
 	autosaveAt: number,
 	closing: boolean,
 	onChange: () -> (),
@@ -98,10 +100,12 @@ local function save(session: Session, last: boolean): ProfileStore.Refusal?
 	session.autosaveAt = os.clock() + ProfileConfig.AutosaveSeconds
 	local refusal = store:save(handle, ProfileSchema.encode(account, handle.data), last)
 	if refusal == nil then
-		session.savedVersion = version
+		session.savedVersion, session.failures = version, 0
 		setStatus(session, "READY")
 	elseif refusal == "UNAVAILABLE" then
 		warn(`[Profile] a save failed and will be tried again: {store.lastError}`)
+		session.failures += 1
+		session.restUntil = os.clock() + ProfileStore.rest(session.failures)
 		setStatus(session, "RETRYING")
 	else
 		warn("[Profile] a profile was taken over by another server; this one stops writing it")
@@ -115,7 +119,8 @@ local function keepSaved(session: Session)
 	while session.handle and not session.closing do
 		local now = os.clock()
 		local dirty = session.version ~= session.savedVersion
-		if (dirty and now - session.savedAt >= ProfileConfig.MinSaveGapSeconds) or now >= session.autosaveAt then
+		local due = (dirty and now - session.savedAt >= ProfileConfig.MinSaveGapSeconds) or now >= session.autosaveAt
+		if due and now >= session.restUntil then
 			save(session, false)
 		end
 		task.wait(POLL_SECONDS)
@@ -163,6 +168,8 @@ function ProfileService.open(player: Player, onChange: () -> ())
 		version = 0,
 		savedVersion = 0,
 		savedAt = -math.huge,
+		failures = 0,
+		restUntil = -math.huge,
 		autosaveAt = math.huge,
 		closing = false,
 		onChange = onChange,

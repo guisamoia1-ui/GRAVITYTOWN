@@ -193,7 +193,7 @@ end
 type Action = (player: Player, session: Session, avatar: Avatar, id: string, account: Ledger.Account) -> string?
 local actions: { [string]: Action } = {}
 
-function actions.ACCEPT(player, session, avatar, templateId)
+function actions.ACCEPT(player, session, avatar, templateId, account)
 	local template = DeliveryConfig.Templates[templateId]
 	if template == nil then
 		return "UNKNOWN"
@@ -204,6 +204,8 @@ function actions.ACCEPT(player, session, avatar, templateId)
 	local terminal = if terminalId then DeliveryConfig.Terminals[terminalId] else nil
 	if terminal == nil or terminalId ~= template.origin or table.find(terminal.offers, templateId) == nil then
 		return "WRONG_PLACE"
+	elseif template.license and account.licenses[template.license] == nil then
+		return "NEEDS_LICENSE"
 	elseif template.oncePerPhase and session.deliveredInPhase[templateId] == currentPhase() then
 		return "NOT_YET"
 	end

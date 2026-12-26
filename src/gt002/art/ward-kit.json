@@ -1,0 +1,34 @@
+{
+  "about": "The house types of every ward but Clockgate. tools/art/WardArt.cs draws each type once, tools/art/WardPlan.cs places copies. wide: studs along the street. shop: bread, goods, clocks, fruit, flowers; without a shop a door colour makes it a home. Rule: at least 22 studs high, so that the net over a street always meets a wall.",
+  "houses": {
+    "UA": { "wide": 12, "wall": "BrickCream", "shop": "goods", "floors": 2, "bays": 3, "canvas": "CanvasStripeTeal", "balcony": 1, "flower": "#f0c35a" },
+    "UB": { "wide": 14, "wall": "BrickRed", "shop": "bread", "floors": 3, "bays": 4, "canvas": "CanvasStripeCopper", "shutters": true },
+    "UC": { "wide": 16, "wall": "PlasterCream", "shop": "clocks", "floors": 2, "bays": 4, "canvas": "CanvasStripeTeal", "roof": "garden", "balcony": 2, "flower": "#e58a5a" },
+    "UD": { "wide": 12, "wall": "PlasterOchre", "door": "#1f5f63", "floors": 4, "bays": 3, "shutters": true, "flower": "#d9567a" },
+    "UE": { "wide": 14, "wall": "BrickCream", "door": "#7a2f2a", "floors": 5, "bays": 3, "balcony": 3, "arched": false },
+    "UF": { "wide": 14, "wall": "BrickRed", "door": "#c08a3a", "floors": 4, "bays": 4, "roof": "garden", "flower": "#f3ead6" },
+    "UG": { "wide": 16, "wall": "PlasterTeal", "door": "#b5673a", "floors": 4, "bays": 4, "balcony": 2 },
+    "UH": { "wide": 26, "wall": "BrickRed", "shop": "goods", "floors": 2, "bays": 6, "canvas": "CanvasStripeTeal", "arched": true },
+
+    "TA": { "wide": 12, "wall": "BrickRed", "door": "#1f5f63", "floors": 4, "bays": 3, "shutters": true, "flower": "#e58a5a" },
+    "TB": { "wide": 14, "wall": "PlasterOchre", "door": "#7a2f2a", "floors": 4, "bays": 3, "balcony": 2, "flower": "#f3ead6" },
+    "TC": { "wide": 16, "wall": "BrickRed", "shop": "goods", "floors": 3, "bays": 4, "canvas": "CanvasStripeCopper" },
+    "TD": { "wide": 12, "wall": "PlasterCream", "door": "#3a4f7a", "floors": 5, "bays": 2, "arched": false, "flower": "#d9567a" },
+    "TE": { "wide": 14, "wall": "BrickCream", "shop": "fruit", "floors": 2, "bays": 3, "canvas": "CanvasStripeTeal", "roof": "garden" },
+
+    "GA": { "wide": 14, "wall": "PlasterTeal", "shop": "flowers", "floors": 2, "bays": 3, "canvas": "CanvasStripeTeal", "roof": "garden", "flower": "#f3ead6" },
+    "GB": { "wide": 16, "wall": "PlasterCream", "door": "#1f5f63", "floors": 4, "bays": 4, "roof": "garden", "balcony": 2, "flower": "#d9567a" },
+    "GC": { "wide": 12, "wall": "BrickCream", "shop": "clocks", "floors": 3, "bays": 3, "canvas": "CanvasStripeTeal", "balcony": 2, "roof": "garden", "flower": "#f0c35a" },
+    "GD": { "wide": 14, "wall": "PlasterTeal", "door": "#b5673a", "floors": 4, "bays": 3, "roof": "garden", "balcony": 3, "flower": "#e58a5a" },
+
+    "HA": { "wide": 16, "wall": "BrickCream", "shop": "goods", "floors": 2, "bays": 3, "canvas": "CanvasStripeCopper", "arched": false, "shutters": true },
+    "HB": { "wide": 14, "wall": "PlasterOchre", "door": "#2f4f6a", "floors": 4, "bays": 3, "arched": false, "shutters": true },
+    "HC": { "wide": 20, "wall": "BrickRed", "shop": "goods", "floors": 2, "bays": 5, "canvas": "CanvasStripeTeal", "arched": true },
+    "HD": { "wide": 12, "wall": "PlasterCream", "door": "#1f5f63", "floors": 4, "bays": 2, "arched": false, "balcony": 2 },
+
+    "CA": { "wide": 16, "wall": "WhiteStone", "door": "#1f5f63", "floors": 4, "bays": 4, "balcony": 2, "flower": "#f3ead6" },
+    "CB": { "wide": 20, "wall": "WhiteStone", "door": "#7a2f2a", "floors": 5, "bays": 5, "roof": "garden", "flower": "#f0c35a" },
+    "CC": { "wide": 14, "wall": "PlasterCream", "shop": "clocks", "floors": 3, "bays": 3, "canvas": "CanvasStripeTeal" },
+    "CD": { "wide": 24, "wall": "WhiteStone", "door": "#c08a3a", "floors": 4, "bays": 6, "balcony": 1, "flower": "#d9567a" }
+  }
+}

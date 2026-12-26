@@ -233,6 +233,8 @@
       "PlasterOchre": { "texture": "PlasterOchre", "material": "Plaster" },
       "Stone": { "color": "#cbb795", "material": "Limestone" },
       "StonePaving": { "texture": "StonePaving", "material": "Pavement" },
+      "WhiteStone": { "color": "#e9e1d2", "material": "Limestone" },
+      "MarblePaving": { "color": "#d9cfbf", "material": "Marble" },
       "EnamelTeal": { "texture": "EnamelTeal", "material": "Metal" },
       "IronDark": { "texture": "IronDark", "material": "Metal" },
       "CopperMetal": { "texture": "CopperMetal", "material": "Metal" },
