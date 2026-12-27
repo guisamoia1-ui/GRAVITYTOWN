@@ -3,7 +3,7 @@
 > O que **existe e funciona** na build mais nova. O planejamento dos 16 bairros continua na [topologia](UPTOWN_TOPOLOGY.md).
 > `OPEN` quer dizer: tem rua, colisão, rotas de ida e volta, checkpoint e trabalho pago, e passou na suíte `WARD`. Não quer dizer aprovado pelos criadores.
 
-**Build G: 7 de 16 bairros abertos.**
+**Build H: 10 de 16 bairros abertos.**
 
 | Bairro | Distrito | Estado | Trabalho que sai dele | Pessoas com nome |
 |---|---|---|---|---|
@@ -14,7 +14,10 @@
 | `KITE_GREEN` | Upper District | OPEN (build F) | Kite Paper, Wind Report (e Silk Line, que sai da Roofline) | Anselm, Verity |
 | `TRAMSHED` | Old Uptown | OPEN (build G) | Signal Lamps, Parcels for No. 7, A New Axle (e Morning Sort, que sai do Dispatch) | Wendell, Ada, Rufus, Lottie, Mr. Fenn |
 | `MILLRACE` | Old Uptown | OPEN (build G) | Broken Paddle, Flour Run (e Grain, que sai do mercado) | Osric, Thea, Hobb, Sissel |
-| os outros 9 | — | horizonte: silhueta, sem entrada falsa | — | — |
+| `GLASSHOUSE_TERRACES` | Hanging Gardens | OPEN (build H) | Winter Seed, Lamp Oil, Potted Herbs (e Seedlings, que sai da Roofline) | Philippa, Basil |
+| `APOTHECARY_WALK` | Hanging Gardens | OPEN (build H) | Tincture, Wind Cure | Quillon, Rosalind, Wick, Miss Orde |
+| `WATERSTAIR` | Hanging Gardens | OPEN (build H) | Water Book, Spring Water | Marlow, Isolde, Percy, Ned, Odile |
+| os outros 6 | — | horizonte: silhueta, sem entrada falsa | — | — |
 
 ## Contratos com a licença Certified Courier
 | Contrato | De → para | Paga | Regra |
@@ -41,12 +44,23 @@
 
 ## Missões
 Cada uma é paga uma vez e fica salva com o progresso.
+| The Sleeping Orchid | Philippa, Glasshouse Terraces | Verity, em Kite Green → entregar Winter Seed → Basil → Philippa | 160 Cr, 2 Rep |
+| An Inch Missing | Marlow, Waterstair | entregar Water Book → Isolde → Ned → Marlow | 90 Cr, 1 Rep |
+| Three Simples | Quillon, Apothecary Walk | Basil → Marlow → a jardineira de Kite Green → Quillon | 220 Cr, 2 Rep |
 
 | Missão | Quem pede | Passos | Paga |
 |---|---|---|---:|
 | The Late Eleven | Mr. Fenn, Tramshed | Ada → entregar Signal Lamps → Rufus → Mr. Fenn | 60 Cr, 1 Rep |
 | A Parcel Without an Address | Wendell, Tramshed | Osric, em Millrace → Ignace, em Chimney Row → Wendell | 180 Cr, 2 Rep |
 | The Quiet Wheel | Sissel, Millrace | Osric → entregar Broken Paddle → Sissel | 60 Cr, 1 Rep |
+| `SEEDLINGS` | Rooflight Station → Glasshouse One | 160 Cr, 2 Rep | — |
+| `WINTER_SEED` | Glasshouse One → The Seed Store | 90 Cr, 1 Rep | uma vez por fase |
+| `POTTED_HERBS` | The Seed Store → Quillon's Apothecary | 90 Cr, 1 Rep | uma vez por fase |
+| `TINCTURE` | Quillon's Apothecary → The Stillhouse | 70 Cr, 1 Rep | uma vez por fase |
+| `WIND_CURE` | The Stillhouse → The Wind House | 170 Cr, 2 Rep | — |
+| `LAMP_OIL` | Glasshouse One → The Lock Keeper | 150 Cr, 2 Rep | — |
+| `WATER_BOOK` | The Lock Keeper → The Head Warden | 90 Cr, 1 Rep | uma vez por fase |
+| `SPRING_WATER` | The Head Warden → The Stillhouse | 240 Cr, 2 Rep | — |
 
 ## Conexões
 | De | Para | Caminho coberto, nas duas fases | Atalho da gravidade |
@@ -64,7 +78,12 @@ Cada uma é paga uma vez e fica salva com o progresso.
 | Tramshed, galpões | Tramshed, sinais | escada coberta | Car Lift |
 | Clockgate, mercado | Millrace, cais | Mill Stair | — |
 | Millrace, cais | Millrace, canal de baixo | escada coberta | The Sluice |
-| Roofline, estação | Jardins e porto | portões fechados, com placa | — |
+| Roofline, estação | Glasshouse Terraces | escada do Vine Lift | Vine Lift |
+| Kite Green | Apothecary Walk | escada do Herb Lift | Herb Lift |
+| Glasshouse Terraces | Apothecary Walk | Herb Walk | — |
+| Glasshouse Terraces | Waterstair, bacias | Water Steps | — |
+| Glasshouse Terraces | Waterstair, crista | escadas cobertas | The Cascade |
+| Roofline, estação | Porto | portão fechado, com placa | — |
 
 ## Como um bairro novo entra
 1. A planta: `src/gt002/art/wards/<nome>.json`. Pisos, telhados, redes, casas, portões, checkpoints e pessoas.
