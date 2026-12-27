@@ -74,7 +74,6 @@ return {
 		["sign.to.glasshouse"] = "GLASSHOUSE TERRACES",
 		["sign.herb.up"] = "HERB LIFT  ·  UP ONLY",
 		["sign.herb.down"] = "HERB LIFT  ·  DOWN ONLY",
-		["sign.gate.capital"] = "SKY CAPITAL  ·  CLOSED",
 		["sign.gate.highline"] = "HIGH LINE  ·  CLOSED",
 
 		["speaker.Quillon"] = "QUILLON",

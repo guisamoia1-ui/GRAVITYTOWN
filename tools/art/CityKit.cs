@@ -378,7 +378,10 @@ public class CityKit
     public void FlowerBox(double u0, double u1, double v, double w, string flower)
     {
         Box(Wood, u0, v, w, u1, v + 0.5, w + 0.6, "b");
-        for (double u = u0 + 0.45; u < u1 - 0.2; u += 0.75) Bush(u, v + 0.35, w + 0.32, 0.42, flower);
+        int n = Math.Max(1, (int)Math.Round((u1 - u0 - 0.2) / 1.05)); // few and full: a street has hundreds of them
+        for (int i = 0; i < n; i++) Bush(u0 + 0.1 + (u1 - u0 - 0.2) * (i + 0.5) / n, v + 0.32, w + 0.32, 0.52, flower);
+        int dense = 0; for (double u = u0 + 0.45; u < u1 - 0.2; u += 0.75) dense++; // how many they were: the draws they took keep every other window as it was
+        for (int i = (dense - n) * (flower == null ? 9 : 17); i > 0; i--) Next();
     }
 
     // Railing in the facade plane: iron posts, a round copper hand rail.

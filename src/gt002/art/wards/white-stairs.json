@@ -1,0 +1,111 @@
+{
+  "id": "WHITE_STAIRS",
+  "district": "SKY_CAPITAL",
+  "about": "The way into the capital: two terraces of offices, one over the Gardens and one over the Harbor, and the square where their stairs meet. City axes: x east, z south, y the height of the city. REF-U01 (white and gold crown of the city), REF-001 A, REF-003 D.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "FROM_CLOISTER", -649, 240, -300, "+z", 7, 9],
+      ["gate", "CAPITAL_LIFT", "APOTHECARY_WALK", "WHITE_STAIRS", [-649, 240, -304], [-649, 240, -297], [-652.6, -645.4, 239.4, 249.4, -300.6, -299.4]],
+      ["hall", "CapitalSteps", "FROM_CLOISTER", "NORTH_FOOT", {}],
+      ["tower", "North", -656, -252, 260, 350, [[0, "-z", "NORTH_FOOT", 6, -649], [0, "+x", "NORTH_SHAFT", 9, -248], [12, "+z", "NORTH_TOP", 7, -659]], { "head": 12, "mat": "", "start": 0 }],
+      ["hall", "NorthLanding", "NORTH_TOP", "NORTH_GATE", { "lap": 0.4 }],
+      ["drop", "NorthShaft", -644, -616, 260, 362, -258, -228, [["-x", -252.5, -243.5, 259, 269], ["+z", -643, -617, 349, 363]], {}],
+      ["ring", -641, 260, -241], ["ring", -641, 260, -255], ["ring", -619, 350, -226.6], ["ring", -641, 350, -226.6],
+      ["shortcut", "UP", [-637, 260, -248], [-630, 350, -224]], ["shortcut", "DOWN", [-630, 350, -224], [-637, 260, -248]],
+      ["sign", "sign.capitallift.up", -644.6, 270.4, -248, 90, 8, 1.2], ["sign", "sign.capitallift.down", -630, 361, -227.2, 180, 12, 1.3],
+      ["deck", "NorthHead", 350, 20, [
+        ["cover", -674, -614, -228, -216, { "high": 12, "posts": "False" }]
+      ], { "piers": 170, "portals": [["NORTH_GATE", -659, -228, "-z", 7, 9], ["NORTH_HEAD_SHAFT", -630, -228, "-z", 26, 12], ["NORTH_STEPS", -660, -216, "+z", 7, 9]] }],
+      ["hall", "NorthSteps", "NORTH_STEPS", "REGISTRY_IN", { "look": "glass" }],
+
+      ["deck", "RegistryTerrace", 370, 22, [
+        ["open", -690, -630, -181, -111, { "rings": 30 }],
+        ["cover", -690, -682, -181, -111, {}],
+        ["cover", -638, -630, -181, -111, {}],
+        ["cover", -682, -638, -181, -174, {}],
+        ["cover", -682, -638, -150, -142, { "look": "glass" }],
+        ["row", -706, -690, -181, -161, { "dir": "+x", "types": ["CB"] }],
+        ["room", -706, -690, -161, -131, { "dir": "+x", "door": -146, "high": 12 }],
+        ["row", -706, -690, -131, -111, { "dir": "+x", "types": ["CB"] }],
+        ["row", -630, -614, -181, -111, { "dir": "-x", "types": ["CA", "CC", "CD", "CA"] }]
+      ], { "piers": 170, "portals": [["REGISTRY_IN", -660, -181, "-z", 7, 9], ["SQUARE_NORTH_STEPS", -685.4, -111, "+z", 7, 9]] }],
+      ["box", "Counter", -698.4, -696.6, 370, 373, -152, -140, { "look": "counter" }], ["terminal", "REGISTRY", -693.8, 370, -146],
+      ["prop", "SortShelf", -705, 370, -152, 90, {}], ["prop", "BookShelf", -705, 370, -139.6, 90, {}], ["prop", "Desk", -697, 370, -134, 0, {}], ["lantern", -695, 382, -152], ["lantern", -695, 382, -140],
+      ["person", "Septima", "CafeRegular", -701.4, 370, -146, -90, {}], ["sign", "sign.registry", -689.7, 381, -146, -90, 12, 1.4],
+      ["prop", "Statue", -660, 370, -128, 180, {}], ["prop", "FlowerBed", -668, 370, -160, 90, {}], ["prop", "FlowerBed", -652, 370, -160, 90, {}], ["prop", "PalmPot", -676, 370, -168, 0, { "scale": 0.8 }], ["prop", "PalmPot", -644, 370, -168, 0, { "scale": 0.8 }], ["prop", "PalmPot", -676, 370, -118, 0, { "scale": 0.8 }], ["prop", "PalmPot", -644, 370, -118, 0, { "scale": 0.8 }], ["prop", "Bench", -660, 370, -137, 0, {}],
+      ["lamp", -672, 370, -136], ["lamp", -648, 370, -136], ["lantern", -686, 380, -170], ["lantern", -686, 380, -128], ["lantern", -634, 380, -146], ["lantern", -660, 380, -146], ["lantern", -660, 380, -177], ["lantern", -644, 361, -222],
+      ["checkpoint", "CP_REGISTRY", -646, 370.1, -177.4, 8, 6], ["person", "Usher", "TownsfolkSimple", -634, 370, -158, 90, { "groups": ["Person2"] }],
+      ["sign", "sign.whitestairs", -660, 379.8, -180.6, 0, 9, 1.3], ["sign", "sign.to.square", -685.4, 380, -111.4, 0, 7, 1.1],
+
+      ["portal", "FROM_YARD", -718, 230, 270, "-x", 7, 9],
+      ["gate", "WHITE_LIFT", "RIGGERS_REST", "WHITE_STAIRS", [-714, 230, 270], [-721, 230, 270], [-718.6, -717.4, 229.4, 239.4, 266.4, 273.6]],
+      ["hall", "WhiteWalk", "FROM_YARD", "SOUTH_FOOT", {}],
+      ["tower", "South", -740, 263, 230, 350, [[0, "+x", "SOUTH_FOOT", 6, 270], [0, "+z", "SOUTH_SHAFT", 9, -744], [16, "-x", "SOUTH_TOP", 7, 260]], { "head": 12, "mat": "", "start": 1 }],
+      ["hall", "SouthLanding", "SOUTH_TOP", "SOUTH_GATE", { "lap": 0.4 }],
+      ["drop", "SouthShaft", -764, -734, 230, 362, 275, 303, [["-z", -748.5, -739.5, 229, 239], ["-x", 276, 302, 349, 363]], {}],
+      ["ring", -751, 230, 278], ["ring", -737, 230, 278], ["ring", -765.4, 350, 300], ["ring", -765.4, 350, 278],
+      ["shortcut", "UP", [-744, 230, 282], [-768, 350, 289]], ["shortcut", "DOWN", [-768, 350, 289], [-744, 230, 282]],
+      ["sign", "sign.whitelift.up", -744, 240.4, 274.4, 0, 8, 1.2], ["sign", "sign.whitelift.down", -764.8, 361, 289, 90, 12, 1.3],
+      ["deck", "SouthHead", 350, 20, [
+        ["cover", -776, -764, 245, 305, { "high": 12, "posts": "False" }]
+      ], { "piers": 170, "portals": [["SOUTH_GATE", -764, 260, "+x", 7, 9], ["SOUTH_HEAD_SHAFT", -764, 289, "+x", 26, 12], ["SOUTH_STEPS", -770, 245, "-z", 7, 9]] }],
+      ["hall", "SouthSteps", "SOUTH_STEPS", "LETTER_IN", { "look": "glass" }],
+
+      ["deck", "LetterTerrace", 370, 22, [
+        ["open", -800, -740, 140, 210, { "rings": 30 }],
+        ["cover", -800, -792, 140, 210, {}],
+        ["cover", -774, -766, 140, 210, { "look": "glass" }],
+        ["cover", -748, -740, 140, 210, {}],
+        ["cover", -766, -748, 171, 179, { "look": "glass" }],
+        ["cover", -792, -774, 171, 179, { "look": "glass" }],
+        ["row", -816, -800, 140, 210, { "dir": "+x", "types": ["CA", "CC", "CD", "CA"] }],
+        ["row", -740, -724, 140, 160, { "dir": "-x", "types": ["CB"] }],
+        ["room", -740, -724, 160, 190, { "dir": "-x", "door": 175, "high": 12 }],
+        ["row", -740, -724, 190, 210, { "dir": "-x", "types": ["CB"] }]
+      ], { "piers": 170, "portals": [["LETTER_IN", -770, 210, "+z", 7, 9], ["SQUARE_SOUTH_STEPS", -770, 140, "-z", 7, 9]] }],
+      ["box", "Counter", -733.4, -731.6, 370, 373, 169, 181, { "look": "counter" }], ["terminal", "LETTER_HALL", -736.2, 370, 175],
+      ["prop", "SortShelf", -725, 370, 169, -90, {}], ["prop", "SortShelf", -725, 370, 181, -90, {}], ["prop", "Desk", -733, 370, 187, 180, {}], ["lantern", -735, 382, 169], ["lantern", -735, 382, 181],
+      ["person", "Osgood", "Nico", -728.6, 370, 175, 90, {}], ["sign", "sign.letterhall", -740.3, 381, 175, 90, 12, 1.4],
+      ["prop", "Statue", -757, 370, 154, 0, {}], ["prop", "FlowerBed", -757, 370, 197, 90, {}], ["prop", "FlowerBed", -783, 370, 154, 90, {}], ["prop", "PalmPot", -783, 370, 196, 0, { "scale": 0.8 }], ["prop", "Bench", -760, 370, 187, 90, {}], ["prop", "Bench", -780, 370, 187, -90, {}],
+      ["lamp", -757, 370, 165], ["lamp", -783, 370, 165], ["lantern", -770, 380, 156], ["lantern", -770, 380, 196], ["lantern", -744, 380, 155], ["lantern", -744, 380, 198], ["lantern", -796, 380, 175], ["lantern", -770, 361, 262],
+      ["checkpoint", "CP_LETTER_HALL", -744, 370.1, 158, 6, 8], ["person", "Messenger", "TownsfolkSimple", -796.4, 370, 190, -90, { "groups": ["Person0"] }],
+      ["sign", "sign.whitestairs", -770, 379.8, 209.6, 180, 9, 1.3], ["sign", "sign.to.square", -770, 380, 140.4, 180, 7, 1.1],
+
+      ["hall", "SquareNorthSteps", "SQUARE_NORTH_STEPS", "SQUARE_NORTH", { "look": "glass" }], ["lantern", -685.4, 388, -86],
+      ["hall", "SquareSouthSteps", "SQUARE_SOUTH_STEPS", "SQUARE_SOUTH", { "look": "glass" }], ["lantern", -770, 388, 112],
+      ["deck", "Square", 390, 24, [
+        ["open", -790, -680, -60, 84, { "rings": 40 }],
+        ["cover", -790, -680, -60, -52, {}],
+        ["cover", -790, -680, 76, 84, {}],
+        ["cover", -688, -680, -60, 84, {}],
+        ["cover", -790, -782, -60, 84, {}],
+        ["cover", -782, -688, 8, 16, { "look": "glass" }],
+        ["row", -790, -690, -76, -60, { "dir": "+z", "types": ["CB", "CD", "CA", "CB", "CB"] }],
+        ["row", -790, -776, 84, 100, { "dir": "-z", "types": ["CC"] }],
+        ["row", -764, -680, 84, 100, { "dir": "-z", "types": ["CD", "CB", "CD", "CA"] }],
+        ["row", -680, -664, -60, -4, { "dir": "-x", "types": ["CD", "CA", "CA"] }],
+        ["room", -680, -664, -4, 28, { "dir": "-x", "door": 12, "high": 12 }],
+        ["row", -680, -664, 28, 84, { "dir": "-x", "types": ["CA", "CA", "CD"] }],
+        ["row", -806, -790, -60, -46, { "dir": "+x", "types": ["CC"] }],
+        ["row", -806, -790, -34, 52, { "dir": "+x", "types": ["CD", "CD", "CC", "CD"] }],
+        ["row", -806, -790, 64, 84, { "dir": "+x", "types": ["CB"] }]
+      ], { "piers": 170, "portals": [["SQUARE_NORTH", -685.4, -60, "-z", 7, 9], ["SQUARE_SOUTH", -770, 84, "+z", 7, 9], ["ARCHIVE_STEPS", -790, -40, "-x", 7, 9], ["OBSERVATORY_STEPS", -790, 58, "-x", 7, 9]] }],
+      ["box", "Counter", -673.4, -671.6, 390, 393, 6, 18, { "look": "counter" }], ["terminal", "CHANCERY", -676.2, 390, 12],
+      ["prop", "BookShelf", -665, 390, 4, -90, {}], ["prop", "BookShelf", -665, 390, 20, -90, {}], ["prop", "Desk", -673, 390, 25, 180, {}], ["prop", "PalmPot", -677, 390, 0, 0, { "scale": 0.7 }], ["lantern", -675, 402, 5], ["lantern", -675, 402, 19],
+      ["person", "Aurelia", "Mara", -668.6, 390, 12, 90, {}], ["sign", "sign.chancery", -680.3, 401, 12, 90, 12, 1.5],
+      ["prop", "Obelisk", -735, 390, 44, 0, {}], ["prop", "Fountain", -735, 390, -22, 0, { "scale": 1.1 }],
+      ["prop", "Column", -764, 390, 32, 0, {}], ["prop", "Column", -764, 390, 56, 0, {}], ["prop", "Column", -706, 390, 32, 0, {}], ["prop", "Column", -706, 390, 56, 0, {}], ["prop", "Statue", -764, 390, -34, 90, {}], ["prop", "Statue", -706, 390, -34, -90, {}], ["prop", "Statue", -764, 390, -8, 90, {}], ["prop", "Statue", -706, 390, -8, -90, {}],
+      ["prop", "FlowerBed", -748, 390, 62, 0, {}], ["prop", "FlowerBed", -722, 390, 62, 0, {}], ["prop", "PlantBed", -735, 390, -42, 0, {}], ["prop", "Tree", -752, 390, -40, 0, {}], ["prop", "Tree", -718, 390, -40, 60, {}], ["prop", "Bench", -752, 390, 3, 180, {}], ["prop", "Bench", -718, 390, 3, 180, {}], ["prop", "Bench", -735, 390, 67, 0, {}],
+      ["lamp", -750, 390, 30], ["lamp", -720, 390, 30], ["lamp", -750, 390, -8], ["lamp", -720, 390, -8], ["lamp", -775, 390, 66], ["lamp", -696, 390, 66], ["lamp", -775, 390, -46], ["lamp", -696, 390, -46],
+      ["lantern", -760, 400, 12], ["lantern", -710, 400, 12], ["lantern", -684, 400, -30], ["lantern", -684, 400, 50], ["lantern", -786, 400, -20], ["lantern", -786, 400, 30], ["lantern", -735, 400, -56], ["lantern", -735, 400, 80],
+      ["checkpoint", "CP_WHITE_STAIRS", -700, 390.1, -56, 8, 6], ["checkpoint", "CP_SQUARE_WEST", -786, 390.1, 74, 6, 8],
+      ["person", "Petitioner", "TownsfolkSimple", -683.6, 390, -24, 90, { "groups": ["Person3"] }], ["person", "Gardener2", "TownsfolkSimple", -735, 390, 79, 0, { "groups": ["Person1"] }],
+      ["sign", "sign.square", -685.4, 400, -59.6, 180, 8, 1.2], ["sign", "sign.square", -770, 400, 83.6, 0, 8, 1.2], ["sign", "sign.to.archive", -789.6, 400, -40, -90, 8, 1.2], ["sign", "sign.to.observatory", -789.6, 400, 58, -90, 9, 1.2],
+
+      ["gate", "ARCHIVE_STAIR", "WHITE_STAIRS", "ARCHIVE_HILL", [-786, 390, -40], [-793, 390, -40], [-790.6, -789.4, 389.4, 399.4, -43.6, -36.4]],
+      ["gate", "OBSERVATORY_STAIR", "WHITE_STAIRS", "OBSERVATORY_QUAY", [-786, 390, 58], [-793, 390, 58], [-790.6, -789.4, 389.4, 399.4, 54.4, 61.6]],
+      ["bounds", -660, -638, 230, 282, -302, -262], ["bounds", -680, -608, 250, 378, -268, -200], ["bounds", -712, -608, 356, 400, -222, -104], ["bounds", -696, -674, 360, 412, -116, -54],
+      ["bounds", -782, -716, 220, 378, 240, 312], ["bounds", -822, -718, 336, 400, 134, 252], ["bounds", -782, -758, 360, 412, 78, 146], ["bounds", -812, -658, 376, 424, -82, 106]
+    ] }
+  ]
+}

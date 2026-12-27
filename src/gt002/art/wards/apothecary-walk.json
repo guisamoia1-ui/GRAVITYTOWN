@@ -45,7 +45,7 @@
         ["row", -676, -660, -344, -312, { "dir": "+x", "types": ["GB", "GB"] }],
         ["row", -600, -584, -398, -342, { "dir": "-x", "types": ["GB", "GA", "GC", "GD"] }],
         ["row", -600, -584, -342, -312, { "dir": "-x", "types": ["GB", "GD"] }]
-      ], { "piers": -140, "portals": [["STREET_EAST", -576, -430, "+x", 7, 9], ["HERB_GATE", -595, -300, "+z", 7, 9], ["SHAFT_TOP", -624, -300, "+z", 26, 12]] }],
+      ], { "piers": -140, "portals": [["STREET_EAST", -576, -430, "+x", 7, 9], ["HERB_GATE", -595, -300, "+z", 7, 9], ["SHAFT_TOP", -624, -300, "+z", 26, 12], ["CAPITAL_GATE", -649, -300, "+z", 7, 9]] }],
       ["box", "Counter", -678, -666, 240, 243, -454, -452, { "look": "counter" }], ["terminal", "APOTHECARY", -672, 240, -449.8],
       ["prop", "JarShelf", -682, 240, -459.4, 0, {}], ["prop", "JarShelf", -661.6, 240, -459.4, 0, {}], ["prop", "Desk", -659.4, 240, -450.6, -90, {}], ["lantern", -678, 252, -450], ["lantern", -666, 252, -450],
       ["person", "Quillon", "CafeRegular", -672, 240, -457, 180, {}], ["sign", "sign.apothecary", -672, 251, -445.7, 180, 14, 1.5],
@@ -61,7 +61,8 @@
       ["lamp", -690, 240, -430], ["lamp", -736, 240, -430], ["lamp", -600, 240, -430], ["lamp", -646, 240, -372], ["lamp", -614, 240, -352], ["lamp", -630, 240, -342],
       ["lantern", -672, 250, -442], ["lantern", -720, 250, -442], ["lantern", -630, 250, -426], ["lantern", -582, 250, -430], ["lantern", -655, 250, -390], ["lantern", -655, 250, -330], ["lantern", -605, 250, -390], ["lantern", -605, 250, -330], ["lantern", -630, 254, -362], ["lantern", -624, 252, -306],
       ["checkpoint", "CP_APOTHECARY", -604, 240.1, -307, 8, 7], ["checkpoint", "CP_PHYSIC_STREET", -704, 240.1, -418, 8, 7],
-      ["prop", "GateClosed", -743, 240, -430, 90, {}], ["sign", "sign.gate.capital", -743.6, 252.6, -430, -90, 11, 1.4], ["prop", "GateClosed", -649, 240, -301, 180, {}], ["sign", "sign.gate.highline", -649, 252.4, -300.6, 0, 11, 1.4],
+      ["prop", "GateClosed", -743, 240, -430, 90, {}], ["sign", "sign.gate.highline", -743.6, 252.6, -430, -90, 11, 1.4], ["sign", "sign.to.capital", -649, 250, -300.4, 0, 7, 1.1],
+      ["gate", "CAPITAL_LIFT", "APOTHECARY_WALK", "WHITE_STAIRS", [-649, 240, -304], [-649, 240, -297], [-652.6, -645.4, 239.4, 249.4, -300.6, -299.4]],
       ["person", "Pestle", "TownsfolkSimple", -690, 240, -416, 160, { "groups": ["Person1"] }], ["person", "Convalescent", "TownsfolkSimple", -608, 240, -356, 90, { "groups": ["Person3"] }],
       ["sign", "sign.physic", -655, 250.8, -311.6, 180, 8, 1.2], ["sign", "sign.to.glasshouse", -576.4, 249.8, -430, 90, 9, 1.2],
 

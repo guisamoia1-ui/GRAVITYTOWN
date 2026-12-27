@@ -126,4 +126,16 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-27_GT-U04_3494ef7_v01_cloud-harbor.mp4`, 21.9 MB, SHA-256 `149c254d11fd06717b017251613673f8afadf6866c4c8023f10e2bff6ae70ff7`.
 - **Original:** the full-quality recording, the two unused takes and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-27 — GT-U05 v01 sky-capital
+- **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, quality on Auto. One continuous take of 4 min, 60 fps, no audio, no cuts, nothing sped up. Only the wait for the turn of gravity before the first step and the idle end were trimmed.
+- **Controls:** a script walked the streets the city's own guide shows, through the same actions as a player, and turned the camera. It cannot touch contracts, errands or physics, and it exists only in the recording copy of the place. This is not a manual playtest. The player list was hidden, so the account name is not public.
+- **Prepared for the take:** the recording copy gave the courier the `CERTIFIED` licence, skipped the first shift and placed the courier in Apothecary Walk before the take began. After that nothing was moved by script. Everything paid here was earned in the take.
+- **Timeline (about one second either way):** 0:10 takes the Calming Salts at the Stillhouse · 0:18 the Capital Lift, UP · 0:41 delivered at the Chancery, +230 · 1:01 takes the Catalogue Cards at the Index Room · 1:22 delivered at the Archive, +100 · 1:27 takes the Copied Charts · 1:53 delivered at the Observatory, +150 · 1:58 takes The True Hour · 2:46 the Capital Lift, DOWN · 2:54 the Herb Lift, DOWN · 3:56 delivered at the Clock Tower, +420, 900 Credits and 9 Rep.
+- **What it proves:** from the highest counter of Uptown to the square where the first shift begins, on foot, in 1 min 57 s, through four of the five districts.
+- **Not shown:** the White Lift, the Page Lift and the Meridian Lift, the other ten contracts, the three errands, a second client, touch, gamepad, a physical phone, a published experience.
+- **Seen in the footage:** when the route turns half around at a counter, the scripted camera passes over the avatar's head for less than a second. It comes from the recording script, not from the game.
+- **Build:** the code of commit `c4dfa43`, the same as the delivered build J.
+- **File:** `2026-12-27_GT-U05_c4dfa43_v01_sky-capital.mp4`, 23.5 MB, SHA-256 `74cf73c9e8fae62a165348288dbcd1c5d752fb9e0289495f7896b90c593c6b19`.
+- **Original:** the full-quality recording and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

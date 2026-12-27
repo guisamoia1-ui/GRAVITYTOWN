@@ -13,7 +13,8 @@ Nenhuma destas é apagada, renomeada ou refeita. Uma correção gera outra build
 | F | `GravityTown-GTU02B-preview.rbxlx` | GT-U02.B | `5ac392d` | `f00fcd6c21ee7b9709ab6264b778e7f2ff35a4bd0a65b72853b3c7bd367fb1be` | candidata local |
 | G | `GravityTown-GTU02C-preview.rbxlx` | GT-U02.C | `f1520f2` | `98382bfdc2c9c724d90497b2869c206dc9640c5b56d3fbae0fb1ca9b15c0dcca` | candidata local |
 | H | `GravityTown-GTU03-preview.rbxlx` | GT-U03 | `4031b4c` | `0f64deae6ba1933ac8180a642a33ee4b958db76a951e3f78722adf9da4f63954` | candidata local |
-| **I** | `GravityTown-GTU04-preview.rbxlx` | GT-U04 | `583d581` | `cb78cbab89706d2a46e2c8afe14d3b30d99eaeb86fc15953e3b9c4abfc058d4a` | candidata local |
+| I | `GravityTown-GTU04-preview.rbxlx` | GT-U04 | `583d581` | `cb78cbab89706d2a46e2c8afe14d3b30d99eaeb86fc15953e3b9c4abfc058d4a` | candidata local |
+| **J** | `GravityTown-GTU05-preview.rbxlx` | GT-U05 | `c4dfa43` | `d13ff1581d6b5892c8f4962eaf8c9966a55e665a53d58206475d568322c66ed5` | candidata local |
 
 ## Refazer uma build
 O resultado é idêntico, byte a byte, a partir do mesmo commit. Só precisa do Windows; não usa Rojo, Node ou Python.
@@ -28,3 +29,12 @@ Get-FileHash build/_check.rbxlx
 
 ## Voltar a uma versão
 Abra o arquivo da tabela no Studio, ou crie uma branch nova a partir do commit dela. Nunca é preciso reescrever o histórico.
+
+## Tamanho do repositório (27/12/2026)
+| Medida | Valor |
+|---|---:|
+| Árvore da branch da build J, tamanho lógico | 965 MB |
+| Objetos do Git no PC de trabalho | 591 MiB soltos e 85 MiB empacotados |
+| Maior arquivo | build J, 65,4 MB (limite do GitHub: 100 MB) |
+
+Passa do aviso interno de 500 MB da [política de arquivos](../development/REPOSITORY_ASSET_POLICY.md). Cada etapa soma de 70 a 90 MB. As builds de H a J passam de 25 MB porque carregam a arte da cidade dentro do arquivo. Nada foi migrado nem apagado: mudar o armazenamento exige autorização. Proposta: enviar as builds e os vídeos antigos como anexos de *releases* do próprio GitHub, com os mesmos hashes, e guardar no Git só o código e o manifesto.

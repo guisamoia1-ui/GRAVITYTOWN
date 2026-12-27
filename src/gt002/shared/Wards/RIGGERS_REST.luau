@@ -86,7 +86,6 @@ return {
 		["sign.topmast"] = "TOPMAST  ·  LOOKOUT",
 		["sign.crow.up"] = "CROW'S LIFT  ·  UP ONLY",
 		["sign.crow.down"] = "CROW'S LIFT  ·  DOWN ONLY",
-		["sign.gate.capital2"] = "SKY CAPITAL  ·  CLOSED",
 
 		["speaker.Tove"] = "TOVE",
 		["speaker.Aldo"] = "ALDO",

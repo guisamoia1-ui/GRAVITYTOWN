@@ -1,0 +1,62 @@
+{
+  "id": "OBSERVATORY_QUAY",
+  "district": "SKY_CAPITAL",
+  "about": "The highest quay of Uptown: the great telescope, the Observatory and a berth that looks at the whole city. City axes: x east, z south, y the height of the city. REF-U01 (gold crown), REF-003 D, REF-006 B.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "FROM_SQUARE", -790, 390, 58, "-x", 7, 9],
+      ["gate", "OBSERVATORY_STAIR", "WHITE_STAIRS", "OBSERVATORY_QUAY", [-786, 390, 58], [-793, 390, 58], [-790.6, -789.4, 389.4, 399.4, 54.4, 61.6]],
+      ["hall", "MeridianWalk", "FROM_SQUARE", "MERIDIAN_FOOT", {}],
+      ["tower", "Meridian", -840, 51, 390, 480, [[0, "+x", "MERIDIAN_FOOT", 6, 58], [0, "+z", "MERIDIAN_SHAFT", 9, -844], [12, "-x", "MERIDIAN_TOP", 7, 48]], { "head": 12, "mat": "", "start": 1 }],
+      ["hall", "MeridianLanding", "MERIDIAN_TOP", "HEAD_GATE", { "lap": 0.4 }],
+      ["drop", "MeridianShaft", -864, -834, 390, 492, 63, 91, [["-z", -848.5, -839.5, 389, 399], ["-x", 64, 90, 479, 493]], {}],
+      ["ring", -851, 390, 66], ["ring", -837, 390, 66], ["ring", -865.4, 480, 88], ["ring", -865.4, 480, 66],
+      ["shortcut", "UP", [-844, 390, 70], [-868, 480, 77]], ["shortcut", "DOWN", [-868, 480, 77], [-844, 390, 70]],
+      ["sign", "sign.meridian.up", -844, 400.4, 62.4, 0, 8, 1.2], ["sign", "sign.meridian.down", -864.8, 491, 77, 90, 12, 1.3],
+      ["deck", "MeridianHead", 480, 20, [
+        ["cover", -876, -864, 40, 94, { "high": 12, "posts": "False" }]
+      ], { "piers": 280, "portals": [["HEAD_GATE", -864, 48, "+x", 7, 9], ["HEAD_SHAFT", -864, 77, "+x", 26, 12], ["HEAD_OUT", -876, 82, "-x", 7, 9]] }],
+      ["lantern", -870, 491, 58], ["lantern", -870, 491, 90],
+      ["hall", "QuayWalk", "HEAD_OUT", "QUAY_IN", { "look": "glass" }], ["lantern", -885, 489, 82],
+
+      ["portal", "FROM_STORIES", -985, 430, -30, "+z", 7, 9],
+      ["gate", "STAR_STAIR", "ARCHIVE_HILL", "OBSERVATORY_QUAY", [-985, 430, -34], [-985, 430, -27], [-988.6, -981.4, 429.4, 439.4, -30.6, -29.4]],
+      ["hall", "StarSteps", "FROM_STORIES", "STAR_LANDING_IN", { "look": "glass" }],
+      ["deck", "StarLanding", 455, 14, [["cover", -991, -979, 12, 24, { "look": "glass" }]], { "piers": 250, "portals": [["STAR_LANDING_IN", -985, 12, "-z", 7, 9], ["STAR_LANDING_OUT", -985, 24, "+z", 7, 9]] }],
+      ["lantern", -985, 465, 18], ["checkpoint", "CP_STAR_LANDING", -988.4, 455.1, 18, 5, 8],
+      ["hall", "StarStepsTop", "STAR_LANDING_OUT", "QUAY_NORTH", { "look": "glass" }],
+
+      ["deck", "Quay", 480, 24, [
+        ["open", -1004, -894, 66, 160, { "rings": 40 }],
+        ["cover", -902, -894, 66, 160, {}],
+        ["cover", -1004, -894, 66, 74, {}],
+        ["cover", -1004, -996, 66, 160, {}],
+        ["cover", -996, -902, 110, 118, { "look": "glass" }],
+        ["row", -974, -894, 50, 66, { "dir": "+z", "types": ["CD", "CB", "CA", "CB"] }],
+        ["row", -894, -878, 92, 116, { "dir": "-x", "types": ["CD"] }],
+        ["room", -894, -878, 116, 146, { "dir": "-x", "door": 131, "high": 12 }],
+        ["row", -894, -878, 146, 160, { "dir": "-x", "types": ["CC"] }],
+        ["row", -1020, -1004, 66, 98, { "dir": "+x", "types": ["CA", "CA"] }],
+        ["room", -1028, -1004, 98, 130, { "dir": "+x", "door": 114, "high": 14 }],
+        ["row", -1020, -1004, 130, 160, { "dir": "+x", "types": ["CA", "CC"] }]
+      ], { "piers": 280, "portals": [["QUAY_IN", -894, 82, "+x", 7, 9], ["QUAY_NORTH", -985, 66, "-z", 7, 9]] }],
+      ["box", "Counter", -1012.4, -1010.6, 480, 483, 108, 120, { "look": "counter" }], ["terminal", "OBSERVATORY", -1007.8, 480, 114],
+      ["prop", "Orrery", -1021, 480, 123, 0, {}], ["prop", "BookShelf", -1027, 480, 110, 90, {}], ["prop", "BookShelf", -1027, 480, 118, 90, {}], ["prop", "Desk", -1020, 480, 102, 0, {}], ["lantern", -1009, 493, 107], ["lantern", -1009, 493, 121],
+      ["person", "Elspeth", "Mara", -1015.4, 480, 114, -90, {}], ["sign", "sign.observatory", -1003.7, 492, 114, -90, 13, 1.6], ["prop", "GreatDome", -1016, 496, 114, 0, { "scale": 0.8 }],
+      ["box", "Counter", -887.4, -885.6, 480, 483, 125, 137, { "look": "counter" }], ["terminal", "QUAY_OFFICE", -890.2, 480, 131],
+      ["prop", "SortShelf", -879, 480, 125, -90, {}], ["prop", "GoodsShelf", -879, 480, 137, -90, {}], ["prop", "Desk", -887, 480, 143, 180, {}], ["lantern", -889, 492, 125], ["lantern", -889, 492, 137],
+      ["person", "Percival", "CafeRegular", -882.6, 480, 131, 90, {}], ["sign", "sign.quayoffice", -894.3, 491, 131, 90, 12, 1.4],
+
+      ["prop", "Telescope", -950, 480, 140, 20, { "scale": 1.8 }], ["prop", "Obelisk", -950, 480, 92, 0, { "scale": 0.8 }],
+      ["prop", "Statue", -976, 480, 92, 90, {}], ["prop", "Statue", -922, 480, 92, -90, {}], ["prop", "FlowerBed", -970, 480, 104, 0, {}], ["prop", "FlowerBed", -928, 480, 104, 0, {}], ["prop", "PalmPot", -984, 480, 104, 0, { "scale": 0.8 }], ["prop", "PalmPot", -914, 480, 104, 0, { "scale": 0.8 }], ["prop", "Bench", -968, 480, 150, 0, {}], ["prop", "Bench", -932, 480, 150, 0, {}], ["prop", "Bench", -950, 480, 121, 180, {}], ["prop", "Bollard", -980, 480, 157, 0, {}], ["prop", "Bollard", -920, 480, 157, 0, {}], ["prop", "Crate", -912, 480, 150, 0, {}],
+      ["prop", "Airship", -950, 471, 178, 180, {}],
+      ["lamp", -964, 480, 128], ["lamp", -936, 480, 128], ["lamp", -964, 480, 82], ["lamp", -936, 480, 82], ["lamp", -986, 480, 150], ["lamp", -914, 480, 142],
+      ["lantern", -898, 490, 100], ["lantern", -898, 490, 152], ["lantern", -1000, 490, 90], ["lantern", -1000, 490, 144], ["lantern", -950, 490, 70], ["lantern", -950, 490, 114],
+      ["checkpoint", "CP_OBSERVATORY_QUAY", -906, 480.1, 70, 8, 6], ["checkpoint", "CP_OBSERVATORY", -1000, 480.1, 140, 6, 8],
+      ["person", "Stargazer", "TownsfolkSimple", -1000.4, 480, 152, -90, { "groups": ["Person0"] }], ["person", "Lamplighter", "TownsfolkSimple", -897.6, 480, 108, 90, { "groups": ["Person3"] }],
+      ["sign", "sign.observatoryquay", -894.4, 490, 82, -90, 9, 1.3], ["sign", "sign.observatoryquay", -985, 490, 66.4, 180, 9, 1.3],
+
+      ["bounds", -832, -788, 380, 404, 50, 66], ["bounds", -884, -826, 380, 508, 36, 98], ["bounds", -898, -874, 470, 494, 74, 90], ["bounds", -995, -975, 420, 494, -34, 70], ["bounds", -1034, -876, 466, 516, 48, 200]
+    ] }
+  ]
+}

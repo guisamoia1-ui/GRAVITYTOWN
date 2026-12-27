@@ -1,8 +1,9 @@
 # Estado do projeto
 
-**Baseline:** 2026-12-27 — v0.11.0-cloud-harbor (branch `feature/gt-u02e-cloud-harbor`)
-**Situação:** nove etapas prontas para a revisão dos criadores, nenhuma aprovada ainda. A fila autônoma E–J (D-AUTO-01) está em andamento.
-- **GT-U04, candidato local:** Cloud Harbor inteiro: Long Pier, Riggers' Rest e Bonded Stores, com dez contratos, três missões e duas ligações com o resto da cidade. [QA](development/qa/GT-U04-QA.md)
+**Baseline:** 2026-12-27 — v0.12.0-sky-capital (branch `feature/gt-u02f-sky-capital`)
+**Situação:** dez etapas prontas para a revisão dos criadores, nenhuma aprovada ainda. A fila autônoma E–J (D-AUTO-01) terminou os candidatos locais. O [preflight da GT-U06](development/qa/GT-U06-PREFLIGHT.md) mede o que falta para o U-GATE, que **não está aprovado**.
+- **GT-U05, candidato local:** Sky Capital inteira: White Stairs, Archive Hill e Observatory Quay, com quatorze contratos, três missões e o percurso que cruza os cinco distritos. Os 16 bairros estão abertos. [QA](development/qa/GT-U05-QA.md) · [PR 17](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/17)
+- **GT-U04, candidato local:** Cloud Harbor inteiro: Long Pier, Riggers' Rest e Bonded Stores, com dez contratos, três missões e duas ligações com o resto da cidade. [QA](development/qa/GT-U04-QA.md) · [PR 16](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/16)
 - **GT-U03, candidato local:** Hanging Gardens inteiro: Glasshouse Terraces, Apothecary Walk e Waterstair, com oito contratos, três missões e duas ligações com o Upper District. [QA](development/qa/GT-U03-QA.md) · [PR 15](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/15)
 - **GT-U02.C, candidato local:** Tramshed e Millrace, que completam Old Uptown: sete contratos, três missões com moradores e a primeira história que passa por três bairros. [QA](development/qa/GT-U02C-QA.md) · [PR 14](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/14)
 - **GT-U02.B, candidato local:** Tanner's Steps, Chimney Row e Kite Green, com nove contratos e a segunda rota até o Upper District. [QA](development/qa/GT-U02B-QA.md) · [PR 13](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/13)
@@ -12,7 +13,8 @@
 - **GT-U01, candidato:** o quarteirão fundador, com praça do relógio, mercado, galeria, mirante e cinco contratos. [QA](development/qa/GT-U01-QA.md) · [como jogar](development/GT-U01-RUNBOOK.md)
 - **GT-002.B:** o loop de entregas e a primeira rua. [QA](development/qa/GT-002B-QA.md) · [como jogar](development/GT-002-RUNBOOK.md)
 
-**Build atual (I):** `build/GravityTown-GTU04-preview.rbxlx`, SHA-256 `cb78cbab…`, código do commit `583d581`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
+**Build atual (J):** `build/GravityTown-GTU05-preview.rbxlx`, SHA-256 `d13ff158…`, código do commit `c4dfa43`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
+**Build I:** `build/GravityTown-GTU04-preview.rbxlx`, SHA-256 `cb78cbab…`, código do commit `583d581`. Não publicada. Preservada sem alteração.
 **Build H:** `build/GravityTown-GTU03-preview.rbxlx`, SHA-256 `0f64deae…`, código do commit `4031b4c`. Não publicada. Preservada sem alteração.
 **Build G:** `build/GravityTown-GTU02C-preview.rbxlx`, SHA-256 `98382bfd…`, código do commit `f1520f2`. Não publicada. Preservada sem alteração.
 **Build F:** `build/GravityTown-GTU02B-preview.rbxlx`, SHA-256 `f00fcd6c…`, código do commit `5ac392d`. Não publicada. Preservada sem alteração.
@@ -39,6 +41,7 @@
 | GT-003: facções e Downtown | PROPOSED — adiado até U-GATE | prompts/GT-003-DUAL-FACTIONS.md |
 | GT-004-U: primeiro turno e preparo para celular | IN_REVIEW, candidato — implementado e testado no Studio; faltam a revisão dos criadores e o celular físico | [PR 8](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/8), [QA](development/qa/GT-004U-QA.md), [runbook](development/GT-004U-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-004U-FIRST-SHIFT-MOBILE.md) |
 | GT-005: progresso salvo e preflight de mundo | IN_REVIEW, candidato — implementado e testado no Studio, com armazenamento em memória; faltam o Data Store real e a revisão dos criadores | [PR 10](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/10), [QA](development/qa/GT-005-QA.md), [runbook](development/GT-005-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md) |
+| GT-U05: Sky Capital e a integração local de Uptown | IN_REVIEW, candidato local — implementado e testado no Studio | [QA](development/qa/GT-U05-QA.md), [bairros e rotas](world/UPTOWN_WARDS.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-U04: Cloud Harbor | IN_REVIEW, candidato local — implementado e testado no Studio | [QA](development/qa/GT-U04-QA.md), [bairros e rotas](world/UPTOWN_WARDS.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-U03: Hanging Gardens | IN_REVIEW, candidato local — implementado e testado no Studio | [QA](development/qa/GT-U03-QA.md), [bairros e rotas](world/UPTOWN_WARDS.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-U02.C: Tramshed e Millrace | IN_REVIEW, candidato local — implementado e testado no Studio | [QA](development/qa/GT-U02C-QA.md), [bairros e rotas](world/UPTOWN_WARDS.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
@@ -52,11 +55,12 @@ Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e
 
 ## Próxima tarefa
 **Dos criadores:**
+0. Jogar a build J no Studio, uns 30 minutos, com o [guia](development/UPTOWN-ALPHA-RUNBOOK.md): é a primeira vez que Uptown existe inteira.
 1. Ligar "Enable Mesh / Image APIs" no place privado e entrar pelo celular na build C ([roteiro](development/GT-004U-RUNBOOK.md#teste-no-celular)).
 2. Dizer se a build D pode ser publicada no mesmo place privado: é o único jeito de testar o salvamento real.
 3. Responder às quatro perguntas da [topologia](world/UPTOWN_TOPOLOGY.md#8-o-que-os-criadores-precisam-decidir).
 
-**Do executor, na fila D-AUTO-01:** build J (Sky Capital e o preflight local da GT-U06).
+**Do executor:** a fila D-AUTO-01 terminou os candidatos locais. Aguarda a revisão dos criadores.
 
 ## Bloqueios e questões abertas
 - **Decisões para a revisão:** ativar "Enable Mesh / Image APIs" no place privado, que já existe? Só o dono pode, e sem isso a cidade publicada aparece na versão simples (GT-004U-P1).
