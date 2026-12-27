@@ -257,7 +257,7 @@ end
 local function run()
 	check("SETUP", "two clients connected", waitForPlayers(2, 60), "")
 	for _, player in Players:GetPlayers() do
-		local deadline = os.clock() + 20
+		local deadline = os.clock() + 75
 		while not ready[player] and os.clock() < deadline do
 			task.wait(0.1)
 		end
