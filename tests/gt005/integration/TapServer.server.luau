@@ -80,6 +80,11 @@ if args.load then
 	end)
 end
 
+local longest = 0 -- pause of the server since it was last asked
+RunService.Heartbeat:Connect(function(delta)
+	longest = math.max(longest, delta)
+end)
+
 local done = false
 report.OnServerInvoke = function(player: Player, kind: any, value: any): any
 	local root = rootOf(player)
@@ -88,6 +93,10 @@ report.OnServerInvoke = function(player: Player, kind: any, value: any): any
 		root.AssemblyLinearVelocity = Vector3.zero
 	elseif kind == "state" and root then
 		return root:GetAttribute("GT_State")
+	elseif kind == "pause" then
+		local was = longest
+		longest = 0
+		return was
 	elseif kind == "check" then
 		check(value.id, value.name, value.pass, value.detail)
 	elseif kind == "taps" then
