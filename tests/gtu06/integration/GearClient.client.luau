@@ -8,6 +8,7 @@ if not RunService:IsStudio() then
 	return
 end
 
+local HttpService = game:GetService("HttpService")
 local LogService = game:GetService("LogService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -31,7 +32,8 @@ local PlayerTraversal = require(GravityLab:WaitForChild("Simulation"):WaitForChi
 local Terminals = require(GravityTown:WaitForChild("Terminals"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local WorldRegistry = require(GravityLab:WaitForChild("WorldRegistry"))
-local request = GravityTown:WaitForChild("Net"):WaitForChild("Request") :: RemoteEvent
+local net = GravityTown:WaitForChild("Net")
+local request = net:WaitForChild("Request") :: RemoteEvent
 local report = folder:WaitForChild("Report") :: RemoteEvent
 local ask = folder:WaitForChild("Ask") :: RemoteFunction
 local player = Players.LocalPlayer
@@ -513,6 +515,39 @@ function roles.RIVAL()
 	check("F02", "numbers written by a client change nothing on the server", near(real.stats.AirControl, 1) and near(real.stats.RiseSpeedCap, 26) and near(real.stats.AnchorRange, 12), real.stats.AirControl)
 	check("F02", "and even this client keeps to the limits", GearStats.read(root()).AirControl <= 1.5 and GearStats.read(root()).RiseSpeedCap <= 30, "")
 	check("F02", "it still owns nothing", next(real.state.upgrades) == nil and next(real.state.loadout) == nil and real.state.credits == 0, real.state.credits)
+
+	-- The shelf of drawings gives nothing but drawings, once.
+	local art = net:WaitForChild("Art") :: RemoteEvent
+	local box = player.PlayerGui:WaitForChild("ArtShelf", 10)
+	local index = HttpService:JSONDecode((ReplicatedStorage.GT002ArtData.Index :: StringValue).Value)
+	local seenThere: { [string]: number } = {}
+	box.ChildAdded:Connect(function(child: Instance)
+		seenThere[child.Name] = (seenThere[child.Name] or 0) + 1
+	end)
+	for _, odd in { "Index", "GravityTownServer", "../Index", "", string.rep("A", 5000), 7, true, 0 / 0, {} } :: { any } do
+		art:FireServer("WANT", odd)
+		art:FireServer("GOT", odd)
+	end
+	local far = index.shelf[1] -- the shell of a ward that is not near
+	local asked = `{far}`
+	for _ = 1, 60 do
+		art:FireServer("WANT", asked)
+	end
+	waitUntil(10, function()
+		return seenThere[asked] ~= nil
+	end)
+	task.wait(1)
+	local names = {}
+	for name, count in seenThere do
+		if not table.find(index.shelf, name) or (name == asked and count > 1) then
+			table.insert(names, `{name} x{count}`)
+		end
+	end
+	check("F03", "the shelf gives a model once, however often it is asked, and nothing else", seenThere[asked] == 1 and #names == 0, table.concat(names, ", "))
+	art:FireServer("GOT", asked)
+	check("F03", "and takes it back when it has arrived", waitUntil(5, function()
+		return box:FindFirstChild(asked) == nil
+	end), asked)
 	cargo()
 	waitUntil(200, function()
 		return folder:GetAttribute("Dressed")

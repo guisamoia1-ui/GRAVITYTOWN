@@ -45,20 +45,24 @@ return function(t: any)
 	end)
 
 	test("every piece named in the index is in the place", function()
-		local function whole(name: string, pieces: number)
+		local shelf, onShelf = game:GetService("ServerStorage").GT002ArtShelf, {}
+		for _, assetName in index.shelf do
+			onShelf[assetName] = true
+		end
+		local function whole(name: string, pieces: number, from: Instance)
 			for i = 1, pieces do
-				expect.truthy(data:FindFirstChild(`{name}.{i}`))
+				expect.truthy(from:FindFirstChild(`{name}.{i}`))
 			end
-			expect.equal(data:FindFirstChild(`{name}.{pieces + 1}`), nil)
+			expect.equal(from:FindFirstChild(`{name}.{pieces + 1}`), nil)
 		end
 		for assetName, asset in index.assets do
 			for groupName, group in asset.groups do
-				whole(`m.{assetName}.{groupName}`, group.pieces)
+				whole(`m.{assetName}.{groupName}`, group.pieces, if onShelf[assetName] then shelf else data)
 				expect.truthy(group.texture == nil or index.textures[group.texture] ~= nil)
 			end
 		end
 		for name, pieces in index.textures do
-			whole(`t.{name}`, pieces)
+			whole(`t.{name}`, pieces, data)
 		end
 	end)
 

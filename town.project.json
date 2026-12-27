@@ -64,7 +64,8 @@
           "$className": "Folder",
           "Request": { "$className": "RemoteEvent" },
           "State": { "$className": "RemoteEvent" },
-          "Notice": { "$className": "RemoteEvent" }
+          "Notice": { "$className": "RemoteEvent" },
+          "Art": { "$className": "RemoteEvent" }
         }
       },
       "GT002ArtData": { "$path": "build/art/data" }
@@ -87,6 +88,7 @@
     },
     "ServerStorage": {
       "$className": "ServerStorage",
+      "GT002ArtShelf": { "$path": "build/art/shelf" },
       "GravityLabDev": {
         "$className": "Configuration",
         "$attributes": { "Enabled": false, "DownSeconds": 12, "UpSeconds": 12 }

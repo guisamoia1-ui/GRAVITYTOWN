@@ -19,6 +19,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local ArtDecoder = require(script.Parent.ArtDecoder)
+local ArtPost = require(script.Parent.ArtPost)
 local PlainGear = require(script.Parent.PlainGear)
 local PlainTown = require(script.Parent.PlainTown)
 
@@ -34,7 +35,7 @@ export type GroupInfo = {
 	near: boolean?, -- small things nobody misses from afar: no shadows, and LookControl shows them from near only
 }
 type AssetInfo = { groups: { [string]: GroupInfo }, attachments: { [string]: { number } } }
-type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number }, wards: { [string]: number }, later: { string } }
+type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number }, wards: { [string]: number }, later: { string }, shelf: { string } }
 
 local ORIGIN_TAG = "UptownArtOrigin"
 local SLICE_SECONDS = 0.004 -- building may use this much of a frame
@@ -56,6 +57,11 @@ local UptownArt = {}
 
 local data = ReplicatedStorage:WaitForChild("GT002ArtData")
 local index: Index = HttpService:JSONDecode((data:WaitForChild("Index") :: StringValue).Value)
+-- The models that the server keeps until this client asks for them (ArtShelf).
+local onShelf: { [string]: boolean } = {}
+for _, assetName in index.shelf do
+	onShelf[assetName] = true
+end
 local dressed: { [BasePart]: { Instance } } = {}
 -- To see and test the town of a client that is not allowed to build meshes: every build fails, as it would there.
 local blocked = ReplicatedStorage:WaitForChild("GravityTown"):GetAttribute("PlainTown") == true
@@ -130,10 +136,11 @@ local function vector(values: { number }): Vector3
 	return Vector3.new(values[1], values[2], values[3])
 end
 
-local function readBlob(name: string, pieces: number): buffer
+local function readBlob(name: string, pieces: number, parcel: { [string]: string }?): buffer
 	local text = table.create(pieces)
 	for i = 1, pieces do
-		text[i] = (data:WaitForChild(`{name}.{i}`) :: StringValue).Value
+		local piece = `{name}.{i}`
+		text[i] = if parcel then parcel[piece] else (data:WaitForChild(piece) :: StringValue).Value
 	end
 	return EncodingService:Base64Decode(buffer.fromstring(table.concat(text)))
 end
@@ -197,9 +204,9 @@ local function fillMesh(mesh: EditableMesh, source: ArtDecoder.Mesh)
 	end
 end
 
-local function buildPart(assetName: string, groupName: string, info: GroupInfo): MeshPart
+local function buildPart(assetName: string, groupName: string, info: GroupInfo, parcel: { [string]: string }?): MeshPart
 	breathe()
-	local source = ArtDecoder.mesh(readBlob(`m.{assetName}.{groupName}`, info.pieces))
+	local source = ArtDecoder.mesh(readBlob(`m.{assetName}.{groupName}`, info.pieces, parcel))
 	local content = store(function()
 		return AssetService:CreateEditableMesh()
 	end, function(mesh: EditableMesh)
@@ -235,6 +242,8 @@ local getMeshes, forgetMeshes = once(function(assetName: string): { MeshPart }
 	local info = index.assets[assetName]
 	assert(info, `unknown art asset "{assetName}"`)
 	assert(not blocked, "building meshes is switched off")
+	local parcel = if onShelf[assetName] then ArtPost.fetch(assetName) else nil
+	assert(parcel or not onShelf[assetName], `{assetName} did not arrive`)
 	-- The slow part is waiting for the engine to store each piece, so several pieces wait together.
 	local meshes: { MeshPart } = {}
 	local waiting, failure = 0, nil :: string?
@@ -242,7 +251,7 @@ local getMeshes, forgetMeshes = once(function(assetName: string): { MeshPart }
 		waiting += 1
 		task.spawn(function()
 			enterWork()
-			local ok, result = pcall(buildPart, assetName, groupName, group)
+			local ok, result = pcall(buildPart, assetName, groupName, group, parcel)
 			leaveWork()
 			if ok then
 				table.insert(meshes, result :: MeshPart)
@@ -259,6 +268,24 @@ local getMeshes, forgetMeshes = once(function(assetName: string): { MeshPart }
 	return meshes
 end)
 UptownArt.getMeshes = getMeshes
+
+-- Brings the data of these models here, without building anything. False when some of it does not come.
+function UptownArt.bring(assetNames: { string }): boolean
+	local waiting, complete = 0, true
+	for _, assetName in assetNames do
+		if onShelf[assetName] and not blocked then
+			waiting += 1
+			task.spawn(function()
+				complete = ArtPost.fetch(assetName) ~= nil and complete
+				waiting -= 1
+			end)
+		end
+	end
+	while waiting > 0 do
+		task.wait()
+	end
+	return complete
+end
 
 -- The model is not needed for a while: its memory goes free. Clones of it that are still in the world keep working.
 function UptownArt.release(assetName: string)

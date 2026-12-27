@@ -17,6 +17,7 @@ local Quality = require(script.Parent.Quality)
 local UptownArt = require(script.Parent.UptownArt)
 
 local CHECK_SECONDS = 0.25
+local FETCH_STUDS = 420 -- from here on its data is asked for, so that it is here before it is needed
 local PREPARE_STUDS = 260 -- from here on its models are built: more than four seconds of the quickest way in
 local SHOW_STUDS, HIDE_STUDS = 72, 90
 local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forgotten
@@ -36,6 +37,7 @@ type State = {
 	folder: Folder?,
 	far: { MeshPart },
 	small: { Small },
+	asked: boolean, -- its data is here or on its way
 }
 
 local WardArt = {}
@@ -95,9 +97,8 @@ local function originsOf(state: State): { BasePart }
 	return origins
 end
 
-local function prepare(state: State)
-	state.stage = "PREPARING"
-	local waiting, failure = 0, nil :: any
+-- Everything that this ward is drawn with.
+local function namesOf(state: State): { string }
 	local names = table.clone(state.pack.modules)
 	table.insert(names, 1, shellOf(state))
 	for _, origin in originsOf(state) do
@@ -106,6 +107,25 @@ local function prepare(state: State)
 			table.insert(names, asset)
 		end
 	end
+	return names
+end
+
+-- Asks for its data early. A ward whose data does not come keeps its silhouette and is asked for again.
+local function fetch(state: State)
+	state.asked = true
+	if not UptownArt.bring(namesOf(state)) then
+		state.asked = false
+	end
+end
+
+local function prepare(state: State)
+	state.stage = "PREPARING"
+	local names = namesOf(state)
+	if not UptownArt.bring(names) then
+		state.stage = "FAR"
+		return
+	end
+	local waiting, failure = 0, nil :: any
 	for _, name in names do
 		waiting += 1
 		task.spawn(function()
@@ -203,6 +223,7 @@ end
 -- Forgets the models of a ward that is far away, unless a nearer ward uses them too.
 local function release(state: State)
 	state.stage = "FAR"
+	state.asked = false
 	local kept: { [string]: boolean } = {}
 	for _, other in states do
 		if other.stage ~= "FAR" and other.stage ~= "PLAIN" then
@@ -245,6 +266,8 @@ local function update(eye: Vector3, avatar: Vector3)
 		local distance = math.min(distanceTo(state, eye), distanceTo(state, avatar))
 		if state.stage == "FAR" and distance < PREPARE_STUDS then
 			task.spawn(prepare, state)
+		elseif state.stage == "FAR" and distance < FETCH_STUDS and not state.asked then
+			task.spawn(fetch, state)
 		elseif state.stage == "READY" and distance < SHOW_STUDS then
 			task.spawn(place, state)
 		elseif state.stage == "READY" and distance > RELEASE_STUDS then
@@ -272,6 +295,7 @@ function WardArt.start()
 			folder = nil,
 			far = {},
 			small = {},
+			asked = false,
 		})
 	end
 	task.spawn(function()
