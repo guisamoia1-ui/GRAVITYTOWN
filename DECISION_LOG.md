@@ -172,3 +172,7 @@ O criador pediu máximo avanço enquanto ausente, por etapas encadeadas e sem ne
 | ID | Tipo | Decisão | Motivo | Consequência |
 |---|---|---|---|---|
 | D-078 | EXPERIMENTO | A fila D-AUTO-01 termina na build J. O preflight local da GT-U06 mede o que falta para o U-GATE, sem o aprovar. | Os 16 bairros existem; o que falta agora depende de gente, aparelhos e dados reais. | Economia, publicação e Downtown esperam a decisão dos criadores. |
+
+
+## D-K-01 — direção de produção pós-J / U06 (27/12/2026)
+Criador solicitou próxima etapa e referências de equipamentos. Após E–J existe mapa local 16 wards, 56 contratos, 12 quests, falta progressão. K0–K4 local: cinco ranks (CERTIFIED preservado), seis itens incluindo MK2, modalidades de carga, jornada integrada, compatibilidade/QA/escala. Preços, requisitos, stats e nomes tuning reversível. [Prompt](prompts/GT-U06-BUILD-K-FUNCTIONAL-COMPLETION.md) · [design](systems/GT-U06-PROGRESSION-AND-EQUIPMENT.md) · [REF-K01](references/boards/REF-K01-uptown-equipment.png). Playtest concentrado após K; U-GATE exige revisão/testes externos, Downtown bloqueado. Nenhum código implementado por este handoff, nenhuma publicação.

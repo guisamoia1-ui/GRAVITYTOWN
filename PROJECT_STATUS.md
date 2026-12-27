@@ -97,3 +97,7 @@ Consultar [revisão](development/GT-U01-MORNING-REVIEW.md) e [prompt GT-004-U Fi
 
 ## Handoff de direção D-AUTO-01 (26/12/2026 — planejamento, não mudança de runtime)
 Após D, o criador solicitou produção autônoma local, Functional Complete First. [Auditoria](development/GT-005-REVIEW-AUTONOMOUS-HANDOFF.md), [padrão](development/SCALABLE_PRODUCTION_STANDARD.md) e [fila E–J](prompts/GT-UPTOWN-AUTONOMOUS-FUNCTIONAL-ALPHA.md). Quando o criador enviar o prompt de execução, não é necessário aguardar autorização intermediária para cada candidato reversível local; gates D reais/U-GATE e publicação continuam pendentes conforme estado apurado, nada foi publicado por este handoff. As linhas de pausa por aprovação no histórico acima referem-se a integração, gate formal/publicação, não trabalho local isolado explicitamente delegado. Reconciliar status com commits posteriores, nunca rebaixar resultados já verificados.
+
+
+## Próximo candidato: GT-U06 / build K (27/12 — planejamento)
+J ainda é baseline de implementação. [Prompt K](prompts/GT-U06-BUILD-K-FUNCTIONAL-COMPLETION.md), [design](systems/GT-U06-PROGRESSION-AND-EQUIPMENT.md), [REF-K01](references/boards/REF-K01-uptown-equipment.png), [brief](references/REF-K01-EQUIPMENT-BRIEF.md). Criador deseja testar uma candidata integrada, não E–J individualmente. Executar K0–K4 após receber prompt. U-GATE não aprovado, J não publicada (última publicação registrada C), dados reais, rede, celular físico e jogador novo pendentes. Não representar o plano como K concluída; preservar versões e status posterior.

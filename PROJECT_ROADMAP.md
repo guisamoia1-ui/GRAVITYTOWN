@@ -25,3 +25,7 @@ GT006 (arte/VFX/áudio) integra passes em cada distrito, não esperar até todos
 
 ### D-AUTO-01 — sequência de candidatos Functional Alpha (sem alterar gates)
 [Prompt completo](prompts/GT-UPTOWN-AUTONOMOUS-FUNCTIONAL-ALPHA.md): E Roofline (GT-U02.A), F Tanner+Chimney+Kite (U02.B), G terminar Old Uptown, H Hanging Gardens (U03), I Cloud Harbor (U04), J Sky Capital (U05) e preflight U06. Execução local encadeada autorizada quando criador enviar prompt; preservar testes e builds. U-GATE e revisão real de Uptown seguem obrigatórios antes de Downtown. Status iniciais de plano, não entregas.
+
+
+### GT-U06 / K — Fechamento funcional
+Após J, K local: licenças, equipamentos, cargas, narrativa, UX e escala. [Prompt](prompts/GT-U06-BUILD-K-FUNCTIONAL-COMPLETION.md). Após candidata funcional + validações externas/revisão explícita, avaliar U-GATE. Downtown fase 3 continua bloqueado. Não antecipar veículos, combate, facção ou comércio real.
