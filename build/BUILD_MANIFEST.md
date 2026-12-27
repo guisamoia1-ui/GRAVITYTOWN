@@ -29,3 +29,12 @@ Get-FileHash build/_check.rbxlx
 
 ## Voltar a uma versão
 Abra o arquivo da tabela no Studio, ou crie uma branch nova a partir do commit dela. Nunca é preciso reescrever o histórico.
+
+## Tamanho do repositório (27/12/2026)
+| Medida | Valor |
+|---|---:|
+| Árvore da branch da build J, tamanho lógico | 965 MB |
+| Objetos do Git no PC de trabalho | 591 MiB soltos e 85 MiB empacotados |
+| Maior arquivo | build J, 65,4 MB (limite do GitHub: 100 MB) |
+
+Passa do aviso interno de 500 MB da [política de arquivos](../development/REPOSITORY_ASSET_POLICY.md). Cada etapa soma de 70 a 90 MB. As builds de H a J passam de 25 MB porque carregam a arte da cidade dentro do arquivo. Nada foi migrado nem apagado: mudar o armazenamento exige autorização. Proposta: enviar as builds e os vídeos antigos como anexos de *releases* do próprio GitHub, com os mesmos hashes, e guardar no Git só o código e o manifesto.
