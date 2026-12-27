@@ -227,6 +227,7 @@ local en: { [string]: string } = {
 	["objective.pickup.DISPATCH_GROUND"] = "Pick up the cargo at Dispatch",
 	["objective.pickup.ROOF7_UPPER"] = "Pick up the cargo at Roof 7",
 	["objective.deliver.MARA_GROUND"] = "Deliver to Mara",
+	["objective.deliver.MARKET_PIP"] = "Deliver to Pip",
 	["objective.deliver.ROOF7_UPPER"] = "Deliver to Roof 7",
 	["objective.deliver.DISPATCH_GROUND"] = "Deliver to Dispatch",
 

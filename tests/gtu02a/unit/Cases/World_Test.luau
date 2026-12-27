@@ -238,7 +238,7 @@ return function(t: any)
 		local lost, walked = {}, 0
 		local function walk(name: string, from: Vector3, target: Vector3, phase: string)
 			local way = Wayfinder.to(Atlas.map, target, phase) :: any
-			local at = from + HIP
+			local at, waited = from + HIP, false
 			for _ = 1, 2400 do
 				if ((at - target) * LEVEL).Magnitude < 2.4 and math.abs(at.Y - 3 - target.Y) < 3 then
 					return
@@ -247,6 +247,11 @@ return function(t: any)
 				local landing = landingOf(step, at, phase)
 				if landing then
 					at = landing + HIP
+					continue
+				end
+				if step.wait and not waited and ((step.point - at) * LEVEL).Magnitude < 1.5 then
+					waited, phase = true, step.wait -- one turn of gravity is worth waiting for; a second one is not
+					way = Wayfinder.to(Atlas.map, target, phase) :: any
 					continue
 				end
 				local toward = (step.ahead - at) * LEVEL

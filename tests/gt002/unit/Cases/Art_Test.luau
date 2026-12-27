@@ -150,6 +150,13 @@ return function(t: any)
 		expect.truthy(CameraWalls.distance(atLaunch, pastPillar, boxes) < 13)
 	end)
 
+	test("the avatar gives way to a camera that a wall holds behind it", function()
+		expect.equal(CameraWalls.fade(15), 0)
+		expect.equal(CameraWalls.fade(6), 0)
+		expect.equal(CameraWalls.fade(0.5), 1)
+		expect.truthy(CameraWalls.fade(4) > 0.3 and CameraWalls.fade(4) < 0.7)
+	end)
+
 	test("an unknown asset is an error, not an empty model", function()
 		expect.equal(UptownArt.has("Nope"), false)
 		expect.throws(function()

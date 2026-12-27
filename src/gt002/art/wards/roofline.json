@@ -73,7 +73,7 @@
       ["prop", "Bench", 145, 6, 0, 90, {}], ["prop", "StallFruit", 218, 6, 3, 0, {}], ["prop", "StallGoods", 154, 6, -3, 180, {}], ["prop", "Cart", 240, 6, -3, 15, {}],
       ["prop", "Bunting", 135, 25, 0, 90, {}], ["prop", "Bunting", 157, 25.5, 0, 90, {}], ["prop", "Bunting", 210, 25, 0, 90, {}], ["prop", "Bunting", 232, 25.5, 0, 90, {}],
       ["sign", "sign.ridge", 124.3, 15.4, 0, 90, 10, 1.4], ["sign", "sign.cooper", 164, 15.8, 11.8, 0, 7, 1.1], ["sign", "sign.laundry", 204, 15.8, -11.8, 180, 7, 1.1],
-      ["cover", "StallAwning", 213, 223, 6, 10, 3.9, 7, {}], ["person", "Sella", "Greengrocer", 218, 6, 5.5, 0, {}], ["person", "RidgeWalker1", "TownsfolkSimple", 133, 6, 7.7, 12, { "groups": ["Person1"] }], ["person", "RidgeWalker2", "TownsfolkSimple", 180, 6, -7.7, 192, { "groups": ["Person4"] }],
+      ["cover", "StallAwning", 213, 227, 6, 10, 3.9, 7, {}], ["person", "Sella", "Greengrocer", 224.4, 6, 5.2, 0, {}], ["person", "RidgeWalker1", "TownsfolkSimple", 133, 6, 7.7, 12, { "groups": ["Person1"] }], ["person", "RidgeWalker2", "TownsfolkSimple", 180, 6, -7.7, 192, { "groups": ["Person4"] }],
 
       ["floor", "Walk", 186, 192, 32, -34, 34, { "mat": "WoodDark" }], ["cover", "Walk", 186, 192, 32, 10, -34, 34, {}],
       ["wall", "WalkFoot", 186, 192, 28, 31, 12, 28, {}], ["wall", "WalkFoot", 186, 192, 28, 31, -28, -12, {}],

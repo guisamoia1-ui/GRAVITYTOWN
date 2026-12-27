@@ -5,14 +5,19 @@
 -- camera stops in front of it. It only comes closer: the direction the player chose, and so the way they walk, never
 -- changes.
 -- The boxes are tested here with plain maths, not with a raycast, so no other system can ever hit them.
+-- In a narrow stair the camera can end up right behind the avatar: it fades then, cargo and all, instead of filling the
+-- screen with a back. Only this client sees that.
 
 local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
+
+local LocalAvatar = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("LocalAvatar"))
 
 local TAG = "UptownWall"
 local MARGIN = 2 -- studs kept in front of a wall: shop signs and lamps stand out this far
 local CLOSEST = 0.5
 local RETURN_SPEED = 24 -- studs per second; coming closer is immediate, going back is not
+local GONE_STUDS, WHOLE_STUDS = 2.2, 6 -- from the camera to the avatar's head: not drawn below the first, solid above the second
 
 export type Box = { cframe: CFrame, half: Vector3 }
 
@@ -64,6 +69,29 @@ function CameraWalls.distance(focus: Vector3, offset: Vector3, boxes: { Box }): 
 	return math.clamp(nearest - MARGIN, CLOSEST, wanted)
 end
 
+-- How much of the avatar is left out when a wall holds the camera this close: 0 is solid, 1 is not drawn.
+function CameraWalls.fade(distance: number): number
+	return math.clamp((WHOLE_STUDS - distance) / (WHOLE_STUDS - GONE_STUDS), 0, 1)
+end
+
+local faded = 0 -- what the avatar shows now
+
+local function fadeAvatar(amount: number)
+	if amount == 0 and faded == 0 then
+		return -- the engine's own rule for the first person stays in charge
+	end
+	faded = amount
+	local root = LocalAvatar.getRoot()
+	local character = root and root.Parent
+	if character then
+		for _, part in character:GetDescendants() do
+			if part:IsA("BasePart") then
+				part.LocalTransparencyModifier = amount
+			end
+		end
+	end
+end
+
 function CameraWalls.start()
 	local boxes = CameraWalls.boxes()
 	local function refresh()
@@ -75,6 +103,7 @@ function CameraWalls.start()
 	RunService:BindToRenderStep("UptownCameraWalls", Enum.RenderPriority.Camera.Value + 1, function(deltaTime)
 		local camera = workspace.CurrentCamera
 		if camera == nil or camera.CameraType ~= Enum.CameraType.Custom then
+			fadeAvatar(0)
 			return
 		end
 		local focus = camera.Focus.Position
@@ -83,8 +112,10 @@ function CameraWalls.start()
 		held = math.min(CameraWalls.distance(focus, offset, boxes), held + RETURN_SPEED * deltaTime)
 		if held < wanted - 1e-3 then
 			camera.CFrame -= offset.Unit * (wanted - held)
+			fadeAvatar(CameraWalls.fade(held))
 		else
 			held = math.huge
+			fadeAvatar(0)
 		end
 	end)
 end
