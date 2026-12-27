@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.10.0-hanging-gardens — 2026-12-26 (GT-U03, candidato local; aguardando revisão dos criadores)
+**Added**
+- Hanging Gardens: Glasshouse Terraces, Apothecary Walk e Waterstair, com oito contratos.
+- Três missões: The Sleeping Orchid, An Inch Missing e Three Simples.
+- Vine Lift e Herb Lift: cada um é uma coluna da gravidade com uma escada coberta ao lado.
+- Peças novas para qualquer bairro: estufas, bacias, comportas, alambiques e canteiros.
+
+**Changed**
+- Os portões dos jardins, na Roofline e em Kite Green, abriram.
+
+**Fixed**
+- A câmera não fica mais atrás da parede dos fundos nas salas com balcão.
+- O guia não para mais no portão entre dois bairros.
+
+**Tests:** [relatório](development/qa/GT-U03-QA.md). As builds anteriores não mudaram.
+
 ## v0.9.0-old-uptown — 2026-12-26 (GT-U02.C, candidato local; aguardando revisão dos criadores)
 **Added**
 - Tramshed e Millrace: os quatro bairros de Old Uptown estão abertos, com sete contratos novos.
