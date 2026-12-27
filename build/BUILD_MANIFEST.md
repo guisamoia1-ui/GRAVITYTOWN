@@ -10,7 +10,8 @@ Nenhuma destas é apagada, renomeada ou refeita. Uma correção gera outra build
 | C | `GravityTown-GT004U-preview.rbxlx` | GT-004-U | `054eac8` | `04995e45d94d51c68f97f6a5eba239a1ce7593accd9d784aef979d6e0b544044` | em revisão, publicada em privado |
 | D | `GravityTown-GT005-preview.rbxlx` | GT-005 | `aa7bd86` | `6c6a7dba934a67a3b64a4eb19dfae959823588d82f5f5800aed1b64a36b07672` | em revisão |
 | E | `GravityTown-GTU02A-preview.rbxlx` | GT-U02.A | `d635b66` | `1a39bb7402adf3cec6f025a00d81c51ffd3553f300f3f42ae6adf8b5c8e22cc9` | candidata local |
-| **F** | `GravityTown-GTU02B-preview.rbxlx` | GT-U02.B | `5ac392d` | `f00fcd6c21ee7b9709ab6264b778e7f2ff35a4bd0a65b72853b3c7bd367fb1be` | candidata local |
+| F | `GravityTown-GTU02B-preview.rbxlx` | GT-U02.B | `5ac392d` | `f00fcd6c21ee7b9709ab6264b778e7f2ff35a4bd0a65b72853b3c7bd367fb1be` | candidata local |
+| **G** | `GravityTown-GTU02C-preview.rbxlx` | GT-U02.C | `f1520f2` | `98382bfdc2c9c724d90497b2869c206dc9640c5b56d3fbae0fb1ca9b15c0dcca` | candidata local |
 
 ## Refazer uma build
 O resultado é idêntico, byte a byte, a partir do mesmo commit. Só precisa do Windows; não usa Rojo, Node ou Python.
