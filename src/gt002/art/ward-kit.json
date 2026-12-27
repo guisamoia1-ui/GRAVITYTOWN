@@ -42,7 +42,7 @@
     "HD": { "wide": 12, "wall": "PlasterCream", "door": "#1f5f63", "floors": 4, "bays": 2, "arched": false, "balcony": 2 },
 
     "CA": { "wide": 16, "wall": "WhiteStone", "door": "#1f5f63", "floors": 4, "bays": 4, "balcony": 2, "flower": "#f3ead6" },
-    "CB": { "wide": 20, "wall": "WhiteStone", "door": "#7a2f2a", "floors": 5, "bays": 5, "roof": "garden", "flower": "#f0c35a" },
+    "CB": { "wide": 20, "wall": "WhiteStone", "door": "#7a2f2a", "floors": 5, "bays": 4, "arched": false, "roof": "garden", "flower": "#f0c35a" },
     "CC": { "wide": 14, "wall": "PlasterCream", "shop": "clocks", "floors": 3, "bays": 3, "canvas": "CanvasStripeTeal" },
     "CD": { "wide": 24, "wall": "WhiteStone", "door": "#c08a3a", "floors": 4, "bays": 6, "balcony": 1, "flower": "#d9567a" }
   }
