@@ -5,7 +5,7 @@
   "sections": [
     { "frame": [-146, 90, -24, 162], "do": [
       ["portal", "FROM_ROOFLINE", 262, 6, -28, "-z", 7, 9],
-      ["gate", "HARBOR_LINE", "ROOFLINE", "LONG_PIER", [262, 6, -24], [262, 6, -31], [258.4, 265.6, 5.4, 15.4, -28.6, -27.4]]
+      ["gate", "HARBOR_LINE", "ROOFLINE", "LONG_PIER", [262, 6, -22], [262, 6, -31], [258.4, 265.6, 5.4, 15.4, -28.6, -27.4]]
     ] },
     { "frame": [0, 0, 0, 0], "do": [
       ["hall", "HarborWalk", "FROM_ROOFLINE", "HARBOR_FOOT", { "look": "glass" }], ["lantern", -414, 107, -50],

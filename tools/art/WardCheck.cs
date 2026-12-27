@@ -159,8 +159,23 @@ public class WardCheck
                 for (int i = 0; i < route.Points.Count; i++) { int node = Node(route.Points[i], before, i + 1 < route.Points.Count ? route.Points[i + 1] : null); if (before >= 0 && node != before) { long key = (long)Math.Min(before, node) * 100000 + Math.Max(before, node); if (!edges.Contains(key)) { edges.Add(key); } } before = node; }
             }
         }
+        InsideLimits();
     }
 
+    // The guide looks for streets in the wards whose limits hold the courier: a street outside its own ward would be lost.
+    void InsideLimits()
+    {
+        foreach (long e in edges)
+        {
+            double[] a = nodes[(int)(e / 100000)], b = nodes[(int)(e % 100000)]; int steps = 1 + (int)(Math.Abs(a[0] - b[0]) + Math.Abs(a[2] - b[2])) / 3;
+            for (int t = 0; t <= steps; t++)
+            {
+                double[] body = { a[0] + (b[0] - a[0]) * t / steps, a[1] + (b[1] - a[1]) * t / steps + 3, a[2] + (b[2] - a[2]) * t / steps }; bool held = false;
+                foreach (WardPiece limit in plan.Bounds) { double[] q = limit.Local(body); held |= Math.Abs(q[0]) < limit.X && Math.Abs(q[1]) < limit.Y && Math.Abs(q[2]) < limit.Z; }
+                if (!held) { Problems.Add("a street leaves the limits of the ward at " + Text(body)); return; }
+            }
+        }
+    }
     // Somebody who looks at a counter from close by stands behind it, and is met on its other side.
     bool Host(WardPoint person)
     {

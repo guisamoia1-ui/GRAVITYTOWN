@@ -258,8 +258,14 @@ function Wayfinder.step(map: Map, way: Way, position: Vector3): Step?
 	if current == nil then
 		return nil
 	end
+	local edge = way.by[current]
+	-- Where two wards meet, two corners may lie half a step apart: whoever stands on the second one is past both.
+	while edge and not edge.leap and (edge.phase == nil or edge.phase == way.phase) and (map.points[edge.to] - feet).Magnitude < ON_STREET do
+		current = edge.to
+		edge = way.by[current]
+	end
 	local corner = map.points[current]
-	local here, edge = (corner - feet).Magnitude, way.by[current]
+	local here = (corner - feet).Magnitude
 	local off = ((place - feet) * LEVEL).Magnitude -- back to the street first: what lies ahead of there may be behind a wall
 	local step: Step = { point = corner, left = here + way.left[current], final = false, ahead = towards(place, corner, math.max(0, AHEAD - off)) }
 	if edge == nil then

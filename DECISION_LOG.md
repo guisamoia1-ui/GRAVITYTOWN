@@ -151,3 +151,9 @@ O criador pediu máximo avanço enquanto ausente, por etapas encadeadas e sem ne
 |---|---|---|---|---|
 | D-072 | EXPERIMENTO | De outro bairro, a mais de 100 studs, só se desenham paredes, telhados, janelas acesas e marcos. | Com quatro bairros abertos, 54 de 696 vistas passavam do orçamento. | Vale para qualquer bairro, sem lista por bairro. |
 | D-073 | EXPERIMENTO | Toda coluna de gravidade tem a rua do guia até a soleira. | O guia cortava caminho por dentro de casas. | O verificador falha se a soleira não for alcançada. |
+
+### Decisões de execução da build G (26/12/2026, reversíveis)
+| ID | Tipo | Decisão | Motivo | Consequência |
+|---|---|---|---|---|
+| D-074 | EXPERIMENTO | Missão é uma lista de passos no módulo do bairro: falar ou entregar. | Um sistema só serve a todos os bairros. | História nova não exige código. |
+| D-075 | EXPERIMENTO | O progresso da missão é um número por missão, com versão no nome. | Pagamento único e perfil antigo compatível. | Reescrever uma missão muda a versão e ela recomeça. |
