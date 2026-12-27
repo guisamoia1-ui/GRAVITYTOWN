@@ -64,13 +64,29 @@ function Quests.step(record: Record, id: string): (Wards.QuestStep?, number)
 	return quest.steps[index], index
 end
 
+-- The quests that come before this one.
+function Quests.before(id: string): { string }
+	local needs = Quests.List[id].needs
+	return if needs.quests then needs.quests elseif needs.quest then { needs.quest } else {}
+end
+
+-- The first of them that is not over, or nil.
+function Quests.missing(record: Record, id: string): string?
+	for _, other in Quests.before(id) do
+		if not Quests.isDone(record, other) then
+			return other
+		end
+	end
+	return nil
+end
+
 -- Can it be started now?
 function Quests.isOpen(record: Record, id: string): boolean
 	local quest = Quests.List[id]
 	local needs = quest.needs
 	return progress(record, quest) == 0
 		and (needs.license == nil or (record.licenses ~= nil and record.licenses[needs.license] ~= nil))
-		and (needs.quest == nil or Quests.isDone(record, needs.quest))
+		and Quests.missing(record, id) == nil
 		and (needs.delivered == nil or (record.delivered ~= nil and (record.delivered[needs.delivered] or 0) > 0))
 end
 

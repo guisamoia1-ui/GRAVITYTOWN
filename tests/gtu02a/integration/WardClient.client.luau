@@ -20,7 +20,10 @@ end
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local Atlas = require(GravityTown:WaitForChild("Atlas"))
+local CargoRules = require(GravityTown:WaitForChild("CargoRules"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
+local Gear = require(GravityTown:WaitForChild("Gear"))
+local Licenses = require(GravityTown:WaitForChild("Licenses"))
 local GravityState = require(GravityLab:WaitForChild("GravityState")) :: any
 local Quests = require(GravityTown:WaitForChild("Quests"))
 local Terminals = require(GravityTown:WaitForChild("Terminals"))
@@ -133,6 +136,12 @@ end
 local function contractOf(): any
 	local snapshot = Courier.getSnapshot()
 	return snapshot and snapshot.contract
+end
+-- What the open contract pays if it is handed over now, by the rules everybody can read.
+local function worthNow(template: any): number
+	local contract = contractOf()
+	local inTime = contract ~= nil and contract.expressUntil ~= nil and workspace:GetServerTimeNow() < contract.expressUntil
+	return (CargoRules.payout(template.credits, template.kind, contract and contract.condition or CargoRules.FULL, inTime))
 end
 local function waitStatus(status: string?): boolean
 	return waitUntil(2.5, function()
@@ -290,6 +299,137 @@ local function tour()
 	report:FireServer("done", "route")
 end
 
+-- A courier who starts with nothing and works up to the last licence as a person would: by the streets and gravity's quick
+-- ways, only with the requests of the board and the counters. Nothing is given by the server here. It says when each
+-- licence came, what was earned by then and, with `Gear`, when each piece of equipment could be paid.
+local WALK = 16 -- studs/s, to compare the ways to the counters
+local HANDLING = 6 -- seconds at both ends
+local function journey()
+	local map = Atlas.map
+	local startedAt = os.clock()
+	local buying = folder:GetAttribute("Gear") == true
+	local lastTry: { [string]: number } = {}
+	local before = ask:InvokeServer("truth").recoverCount
+	local function wayLength(from: Vector3, to: Vector3): number
+		local now = clock()
+		local step = Wayfinder.step(map, Wayfinder.to(map, to, if now then now.phase else "DOWN") :: any, from)
+		return if step then step.left else 1e6
+	end
+	local function record(): any
+		local snapshot = Courier.getSnapshot()
+		return { reputation = snapshot.reputation, delivered = snapshot.delivered, licenses = snapshot.licenses }
+	end
+	local function say(text: string)
+		local snapshot = Courier.getSnapshot()
+		report:FireServer("journey", string.format("%.1f min | %d Cr | %d Rep | %d deliveries | %s", (os.clock() - startedAt) / 60, snapshot.credits, snapshot.reputation, snapshot.deliveries, text))
+	end
+	-- The job that brings the next licence soonest: the ones it asks for first, then whatever pays most Reputation a minute.
+	local function choose(): string?
+		local best: string?, most = nil, -math.huge
+		local snapshot, at = record(), root().Position
+		local progress = Licenses.progress(snapshot)
+		for id, template in DeliveryConfig.Templates do
+			if template.license and snapshot.licenses[template.license] == nil then
+				continue
+			elseif lastTry[id] and os.clock() - lastTry[id] < 90 then
+				continue
+			end
+			local from, to = (Terminals.getPart(template.origin) :: BasePart).Position, (Terminals.getPart(template.destination) :: BasePart).Position
+			local seconds = (wayLength(at, from) + wayLength(from + HIP, to)) / WALK + HANDLING
+			local worth = template.reputation / seconds
+			if Licenses.wants(snapshot, id) then
+				worth += 3 / seconds
+			elseif progress and progress.reputation >= progress.needed then
+				worth *= 0.05 -- enough Reputation: only the different jobs count now
+			end
+			if worth > most then
+				best, most = id, worth
+			end
+		end
+		return best
+	end
+	local function go(terminalId: string, why: string): boolean
+		local seconds, how = travel((Terminals.getPart(terminalId) :: BasePart).Position, 400)
+		if seconds == nil then
+			check("J01", `gets to {terminalId} {why}`, false, how)
+			place((Terminals.getPart(terminalId) :: BasePart).Position + HIP) -- the rest still gets its turn; the check has failed
+		end
+		return seconds ~= nil
+	end
+	local function shop()
+		for _, id in Gear.Order do
+			local item, snapshot = Gear.List[id], Courier.getSnapshot()
+			if snapshot.upgrades[id] or snapshot.credits < item.price or (item.license and snapshot.licenses[item.license] == nil) then
+				continue
+			end
+			go(DeliveryConfig.sellerOf(id) :: string, `to buy {id}`)
+			waitUntil(2, function()
+				return stateOf() == "GROUNDED"
+			end)
+			request:FireServer("BUY", id)
+			local bought = waitUntil(2, function()
+				return Courier.getSnapshot().upgrades[id]
+			end)
+			check("J03", `{id} is bought at its counter with earned Credits`, bought, refusals[#refusals])
+			if not Gear.isWorn(Courier.getSnapshot().loadout, id) then
+				check("J03", `{id} is put on`, send("EQUIP", id) == "" and Gear.isWorn(Courier.getSnapshot().loadout, id), refusals[#refusals])
+			end
+			say(`BOUGHT {id}`)
+		end
+	end
+	place(Vector3.new(0.5, 3.2, -5))
+	before = ask:InvokeServer("truth").recoverCount
+	say("START")
+	local held = Licenses.current(Courier.getSnapshot().licenses)
+	local last = Licenses.Order[#Licenses.Order]
+	local after = 0 -- jobs done with the last licence in hand
+	while os.clock() - startedAt < 5400 and (held ~= last or after < 3) do
+		local id = choose()
+		if id == nil then
+			task.wait(1)
+			continue
+		end
+		local template = DeliveryConfig.Templates[id]
+		lastTry[id] = os.clock()
+		local from = os.clock()
+		go(template.origin, `for {id}`)
+		waitUntil(50, function() -- some orders come once in each phase
+			request:FireServer("ACCEPT", id)
+			return waitStatus("ACCEPTED")
+		end)
+		local contract = contractOf()
+		if contract == nil then
+			check("J02", `{id} is accepted`, false, refusals[#refusals])
+			continue
+		end
+		request:FireServer("PICK_UP", contract.id)
+		waitStatus("IN_TRANSIT")
+		local carriedFrom, credits = os.clock(), Courier.getSnapshot().credits
+		go(template.destination, `with {id}`)
+		local left = contractOf()
+		local condition = left and left.condition
+		request:FireServer("DELIVER", contract.id)
+		local paid = waitStatus(nil)
+		task.wait(0.4)
+		check("J02", `{id} is delivered and paid`, paid and Courier.getSnapshot().credits > credits, `{credits} -> {Courier.getSnapshot().credits}; {refusals[#refusals]}`)
+		say(string.format("%s: %.0f s to it, %.0f s with it, +%d Cr%s", id, carriedFrom - from, os.clock() - carriedFrom, Courier.getSnapshot().credits - credits, if condition then ` (condition {condition})` else ""))
+		after += if held == last then 1 else 0
+		local now = Licenses.current(Courier.getSnapshot().licenses)
+		if now ~= held then
+			held = now
+			say(`LICENCE {now}`)
+		end
+		if buying then
+			shop()
+		end
+	end
+	check("J01", "from nothing to the last licence, by work alone", held == last, held)
+	check("J01", "without falling out of the city once", ask:InvokeServer("truth").recoverCount == before, `{ask:InvokeServer("truth").recoverCount - before} recoveries`)
+	check("J03", if buying then "and with equipment that was paid for" else "and without ever buying anything", (next(Courier.getSnapshot().upgrades) ~= nil) == buying, "")
+	say("END")
+	report:FireServer("done", "route")
+end
+
 -- The quests a ward's people give. The ways between their steps are walked by the contracts above, so the courier is put
 -- beside whoever comes next; what counts here is that only the right step, at the right place, moves a quest.
 local function quests()
@@ -364,12 +504,13 @@ local function quests()
 					waitStatus("IN_TRANSIT")
 					task.wait(0.7)
 					place(to + HIP)
+					local worth = worthNow(template)
 					for _ = 1, 3 do
 						request:FireServer("DELIVER", held.id)
 					end
 					waitStatus(nil)
-					before += template.credits
-					report:FireServer("delivered", contractId)
+					before += worth
+					report:FireServer("delivered", contractId, worth)
 				end
 			end
 			check("W09", `{id}: step {index} counts once`, stepOf(id) == index + 1, tostring(stepOf(id)))
@@ -426,15 +567,19 @@ local function courier()
 			continue
 		end
 		task.wait(0.2)
+		local worth = worthNow(template)
+		if contractOf().condition then
+			report:FireServer("measure", `{id}.condition`, contractOf().condition)
+		end
 		local phaseId = ask:InvokeServer("phase") -- the server's, before the delivery: this clock runs a little ahead of it
 		for _ = 1, 4 do -- impatient fingers
 			request:FireServer("DELIVER", contractId)
 		end
 		local paid = waitStatus(nil)
 		task.wait(0.4)
-		check("W04", `{id} is paid once, whatever is sent`, paid and Courier.getSnapshot().credits == before + template.credits, `{before} -> {Courier.getSnapshot().credits}`)
+		check("W04", `{id} is paid once, whatever is sent`, paid and Courier.getSnapshot().credits == before + worth, `{before} -> {Courier.getSnapshot().credits}, worth {worth} of {template.credits}`)
 		if paid then
-			report:FireServer("delivered", id)
+			report:FireServer("delivered", id, worth)
 		end
 		if template.oncePerPhase then
 			place(from + HIP)
@@ -584,7 +729,7 @@ if role ~= "LATE" then
 	end
 	task.wait(0.5)
 end
-local part = if folder:GetAttribute("Touring") then tour elseif role == "COURIER" then courier elseif role == "WANDERER" then wanderer else late
+local part = if folder:GetAttribute("Journey") then journey elseif folder:GetAttribute("Touring") then tour elseif role == "COURIER" then courier elseif role == "WANDERER" then wanderer else late
 local ok, message = xpcall(part, debug.traceback)
 if not ok then
 	check("SETUP", "client script ran to the end", false, message)
