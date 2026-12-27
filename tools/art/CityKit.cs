@@ -218,6 +218,60 @@ public class CityKit
             }
     }
 
+    // A turned shape. `profile` holds { radius, height } pairs along the axis from `at`: up on the outside, over the rim, down
+    // on the inside. Smooth around, sharp between the pairs.
+    public void Lathe(string m, double[] at, double[] axis, int sides, params double[][] profile)
+    {
+        double[] d = Unit(axis), help = Math.Abs(d[1]) < 0.9 ? V(0, 1, 0) : V(1, 0, 0);
+        double[] s = Unit(V(help[1] * d[2] - help[2] * d[1], help[2] * d[0] - help[0] * d[2], help[0] * d[1] - help[1] * d[0]));
+        double[] t = V(d[1] * s[2] - d[2] * s[1], d[2] * s[0] - d[0] * s[2], d[0] * s[1] - d[1] * s[0]);
+        GltfMesh mesh = Mesh(m);
+        for (int j = 0; j + 1 < profile.Length; j++)
+        {
+            double r0 = profile[j][0], h0 = profile[j][1], r1 = profile[j + 1][0], h1 = profile[j + 1][1], out_ = h1 - h0, up = r0 - r1;
+            int first = mesh.Positions.Count;
+            for (int i = 0; i <= sides; i++)
+            {
+                double g = i * 2 * Math.PI / sides, x = Math.Cos(g), y = Math.Sin(g);
+                double[] o = V(s[0] * x + t[0] * y, s[1] * x + t[1] * y, s[2] * x + t[2] * y);
+                double[] n = Unit(V(o[0] * out_ + d[0] * up, o[1] * out_ + d[1] * up, o[2] * out_ + d[2] * up));
+                Add(mesh, V(at[0] + o[0] * r0 + d[0] * h0, at[1] + o[1] * r0 + d[1] * h0, at[2] + o[2] * r0 + d[2] * h0), n, (double)i / sides, 0);
+                Add(mesh, V(at[0] + o[0] * r1 + d[0] * h1, at[1] + o[1] * r1 + d[1] * h1, at[2] + o[2] * r1 + d[2] * h1), n, (double)i / sides, 1);
+            }
+            for (int i = 0; i < sides; i++)
+            {
+                int k = first + i * 2;
+                if (r0 > 1e-6) mesh.Triangles.Add(new int[] { k, k + 2, k + 1 });
+                if (r1 > 1e-6) mesh.Triangles.Add(new int[] { k + 1, k + 2, k + 3 });
+            }
+        }
+    }
+
+    // A bent bar along points, without gaps at the bends. `up` is a direction that is never along it; `high` and `wide` are the
+    // two radii of its section, along `up` and across.
+    public void Sweep(string m, double[][] points, double[] up, double high, double wide, int sides, bool closed)
+    {
+        GltfMesh mesh = Mesh(m); int count = points.Length, rings = closed ? count + 1 : count, first = mesh.Positions.Count;
+        for (int j = 0; j < rings; j++)
+        {
+            double[] p = points[j % count], a = points[closed ? (j + count - 1) % count : Math.Max(0, j - 1)], b = points[closed ? (j + 1) % count : Math.Min(count - 1, j + 1)];
+            double[] d = Unit(V(b[0] - a[0], b[1] - a[1], b[2] - a[2])); double along = up[0] * d[0] + up[1] * d[1] + up[2] * d[2];
+            double[] s = Unit(V(up[0] - d[0] * along, up[1] - d[1] * along, up[2] - d[2] * along)), t = V(d[1] * s[2] - d[2] * s[1], d[2] * s[0] - d[0] * s[2], d[0] * s[1] - d[1] * s[0]);
+            for (int i = 0; i <= sides; i++)
+            {
+                double g = (i + 0.5) * 2 * Math.PI / sides, x = Math.Cos(g), y = Math.Sin(g);
+                Add(mesh, V(p[0] + s[0] * x * high + t[0] * y * wide, p[1] + s[1] * x * high + t[1] * y * wide, p[2] + s[2] * x * high + t[2] * y * wide),
+                    Unit(V(s[0] * x / high + t[0] * y / wide, s[1] * x / high + t[1] * y / wide, s[2] * x / high + t[2] * y / wide)), (double)i / sides, j);
+            }
+        }
+        for (int j = 0; j + 1 < rings; j++)
+            for (int i = 0; i < sides; i++)
+            {
+                int k = first + j * (sides + 1) + i, n = k + sides + 1;
+                mesh.Triangles.Add(new int[] { k, k + 1, n }); mesh.Triangles.Add(new int[] { n, k + 1, n + 1 });
+            }
+    }
+
     // Part of a ring that stands in the facade plane: arches, clock rims. Angles in degrees, 0 = right, 90 = up.
     public void Ring(string m, double cu, double cv, double inner, double outer, double w0, double w1, double from, double to, int steps, double squash)
     {

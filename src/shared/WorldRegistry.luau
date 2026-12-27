@@ -8,6 +8,7 @@
 local CollectionService = game:GetService("CollectionService")
 
 local AnchorRules = require(script.Parent.AnchorRules)
+local GearStats = require(script.Parent.GearStats)
 local GravityConfig = require(script.Parent.GravityConfig)
 local SpatialGrid = require(script.Parent.SpatialGrid)
 local ZoneRules = require(script.Parent.ZoneRules)
@@ -35,7 +36,7 @@ local checkpointGrid: SpatialGrid.Grid<Checkpoint> = {}
 local limits: { ZoneRules.Zone }? = nil
 local limitGrid: SpatialGrid.Grid<ZoneRules.Zone> = {}
 
-local ANCHOR_REACH = Vector3.one * GravityConfig.Anchor.Range
+local ANCHOR_REACH = Vector3.one * GearStats.Limits.AnchorRange.max -- the longest line there is; each avatar has its own range
 
 local function extentOf(zone: ZoneRules.Zone): (Vector3, Vector3)
 	return zone.cframe.Position, SpatialGrid.halfOf(zone.cframe, zone.size)

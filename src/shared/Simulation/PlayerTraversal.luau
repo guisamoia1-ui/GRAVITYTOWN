@@ -11,6 +11,7 @@ local Players = game:GetService("Players")
 
 local AnchorRules = require(script.Parent.Parent.AnchorRules)
 local GravityClock = require(script.Parent.Parent.GravityClock)
+local GearStats = require(script.Parent.Parent.GearStats)
 local GravityConfig = require(script.Parent.Parent.GravityConfig)
 local GravityMotion = require(script.Parent.Parent.GravityMotion)
 local WorldRegistry = require(script.Parent.Parent.WorldRegistry)
@@ -42,25 +43,26 @@ function PlayerTraversal.hasLineOfSight(origin: Vector3, candidate: AnchorRules.
 	return hit == nil or hit.Instance == candidate.part
 end
 
-function PlayerTraversal.findAnchor(origin: Vector3): (AnchorRules.Candidate?, AnchorRules.RejectReason?)
-	return AnchorRules.select(origin, WorldRegistry.getAnchorsNear(origin), ANCHOR.Range, PlayerTraversal.hasLineOfSight)
+-- `range` is that of the avatar who asks (GearStats).
+function PlayerTraversal.findAnchor(origin: Vector3, range: number?): (AnchorRules.Candidate?, AnchorRules.RejectReason?)
+	return AnchorRules.select(origin, WorldRegistry.getAnchorsNear(origin), range or ANCHOR.Range, PlayerTraversal.hasLineOfSight)
 end
 
-local function release(state: State, now: number)
+local function release(state: State, now: number, cooldown: number)
 	state.State = "FREE"
 	state.AnchorId = ""
 	state.HoldPoint = Vector3.zero
 	state.AirVelocity = Vector3.zero
 	state.SeekUntil = 0
-	state.AnchorReadyAt = now + ANCHOR.CooldownSeconds
+	state.AnchorReadyAt = now + cooldown
 end
 
-local function startRecovery(state: State, root: BasePart, now: number)
+local function startRecovery(state: State, root: BasePart, now: number, cooldown: number)
 	local checkpoint = WorldRegistry.resolveCheckpoint(state.CheckpointId)
 	if checkpoint == nil then
 		return -- no checkpoint in the world: the engine's fall limit and respawn are the last resort
 	end
-	release(state, now)
+	release(state, now, cooldown)
 	state.State = "RECOVERING"
 	state.RecoverUntil = now + RECOVERY.HoldSeconds
 	state.RecoverReadyAt = now + RECOVERY.CooldownSeconds
@@ -82,12 +84,12 @@ local function updateCheckpoint(state: State, position: Vector3)
 	end
 end
 
-local function updateAnchoring(state: State, position: Vector3, pressed: boolean, now: number)
+local function updateAnchoring(state: State, position: Vector3, pressed: boolean, now: number, stats: GearStats.Stats)
 	if state.State == "ANCHORED" then
 		local anchor = WorldRegistry.getAnchor(state.AnchorId)
 		local lost = anchor == nil or (anchor.position - position).Magnitude > ANCHOR.BreakDistance
 		if pressed or lost then
-			release(state, now)
+			release(state, now, stats.AnchorCooldown)
 		end
 		return
 	end
@@ -99,7 +101,7 @@ local function updateAnchoring(state: State, position: Vector3, pressed: boolean
 		return
 	end
 
-	local anchor, reason = PlayerTraversal.findAnchor(position)
+	local anchor, reason = PlayerTraversal.findAnchor(position, stats.AnchorRange)
 	if anchor then
 		state.State = "ANCHORED"
 		state.AnchorId = anchor.id
@@ -107,7 +109,7 @@ local function updateAnchoring(state: State, position: Vector3, pressed: boolean
 		state.SeekUntil = 0
 	elseif now >= state.SeekUntil then
 		state.SeekUntil = 0
-		state.AnchorReadyAt = now + ANCHOR.CooldownSeconds
+		state.AnchorReadyAt = now + stats.AnchorCooldown
 		state.RejectReason = reason or "NO_TARGET"
 		state.RejectAt = now
 	end
@@ -116,15 +118,14 @@ end
 -- Air steering with limited acceleration. The Humanoid alone would jump to full speed almost at once. It still
 -- pulls towards the stick inside each step (measured: up to 3.4 studs/s right after a reversal). That does not
 -- build up, because the next step continues from AirVelocity and not from the pulled speed.
-local function steerInAir(state: State, humanoid: Humanoid, root: BasePart, deltaTime: number)
+local function steerInAir(state: State, humanoid: Humanoid, root: BasePart, deltaTime: number, stats: GearStats.Stats)
 	local velocity = root.AssemblyLinearVelocity
 	local actual = Vector3.new(velocity.X, 0, velocity.Z)
 	-- After a take-off or a collision, continue from the real speed.
 	local current = if (actual - state.AirVelocity).Magnitude > AIR_RESYNC_SPEED then actual else state.AirVelocity
 	local direction = humanoid.MoveDirection
-	local wanted = Vector3.new(direction.X, 0, direction.Z) * MOTION.AirSpeed
-	local control = root:GetAttribute(GravityMotion.AIR_CONTROL_ATTRIBUTE)
-	local acceleration = GravityMotion.airAcceleration(MOTION.AirAcceleration, control)
+	local wanted = Vector3.new(direction.X, 0, direction.Z) * stats.AirSpeed
+	local acceleration = GravityMotion.airAcceleration(MOTION.AirAcceleration, stats.AirControl, stats.CargoControl)
 	local steered = GravityMotion.approach(current, wanted, acceleration * deltaTime)
 	state.AirVelocity = steered
 	humanoid.WalkSpeed = steered.Magnitude
@@ -155,6 +156,7 @@ function PlayerTraversal.step(
 	end
 
 	local state = TraversalState.read(root)
+	local stats = GearStats.read(root)
 
 	local anchorHeld = PlayerInput.isHeld(player, PlayerInput.ANCHOR_ACTION)
 	local recoverHeld = PlayerInput.isHeld(player, PlayerInput.RECOVER_ACTION)
@@ -173,7 +175,7 @@ function PlayerTraversal.step(
 	if state.State ~= "RECOVERING" then
 		local outside = WorldRegistry.isOutside(root.Position)
 		if outside or (recoverPressed and now >= state.RecoverReadyAt) then
-			startRecovery(state, root, now)
+			startRecovery(state, root, now, stats.AnchorCooldown)
 		end
 	end
 	if state.State == "RECOVERING" then
@@ -186,7 +188,7 @@ function PlayerTraversal.step(
 	end
 
 	-- 2. Anchoring.
-	updateAnchoring(state, root.Position, anchorPressed, now)
+	updateAnchoring(state, root.Position, anchorPressed, now, stats)
 	if state.State == "ANCHORED" then
 		humanoid.WalkSpeed, humanoid.JumpPower = 0, 0 -- a jump would tug at the hold for a step
 		root.AssemblyLinearVelocity =
@@ -205,15 +207,15 @@ function PlayerTraversal.step(
 
 	if pulledUp then
 		state.State = "FREE"
-		steerInAir(state, humanoid, root, deltaTime)
-		local target = GravityMotion.nextVerticalSpeed(speed, "UP", ramp, deltaTime, workspace.Gravity, MOTION)
+		steerInAir(state, humanoid, root, deltaTime, stats)
+		local target = GravityMotion.nextVerticalSpeed(speed, "UP", ramp, deltaTime, workspace.Gravity, MOTION, stats.RiseSpeedCap)
 		if not airborne then
 			target = math.max(target, MOTION.LiftOffSpeed)
 		end
 		applyVertical(root, target, deltaTime)
 	elseif airborne then
 		state.State = "FREE"
-		steerInAir(state, humanoid, root, deltaTime)
+		steerInAir(state, humanoid, root, deltaTime, stats)
 		-- Where the pull did not change at the flip (stable zone, first phase) there is nothing to fade in.
 		local fallRamp = if stable or clock.phaseId == 1 then 1 else ramp
 		applyVertical(

@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GearStats = require(GravityLab.GearStats)
 local PlayerTraversal = require(GravityLab.Simulation.PlayerTraversal)
 local WorldRegistry = require(GravityLab.WorldRegistry)
 local LocalAvatar = require(script.Parent.LocalAvatar)
@@ -46,7 +47,7 @@ function AnchorHighlight.start()
 				part = if anchor then anchor.part else nil
 				highlight.FillColor = Color3.fromRGB(120, 230, 140)
 			elseif state.State ~= "RECOVERING" then
-				local anchor = PlayerTraversal.findAnchor(root.Position)
+				local anchor = PlayerTraversal.findAnchor(root.Position, GearStats.read(root).AnchorRange)
 				if anchor then
 					part = anchor.part
 					currentId = anchor.id

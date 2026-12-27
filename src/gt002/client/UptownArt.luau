@@ -19,6 +19,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local ArtDecoder = require(script.Parent.ArtDecoder)
+local PlainGear = require(script.Parent.PlainGear)
 local PlainTown = require(script.Parent.PlainTown)
 
 export type GroupInfo = {
@@ -322,7 +323,8 @@ function UptownArt.poseLock(meshes: { Instance }, state: string)
 end
 
 -- Hangs a model's meshes on its origin part: fixed in the world, or welded without weight to an avatar's rig.
--- The origin's attributes choose the model (Asset), some of its groups (Groups, optional) and its size (Scale, optional).
+-- The origin's attributes choose the model (Asset), some of its groups (Groups, optional) and its size (Scale, optional: a
+-- number, or a Vector3 for what is stretched to a limb).
 function UptownArt.dress(origin: BasePart)
 	local assetName = origin:GetAttribute("Asset")
 	if type(assetName) ~= "string" or dressed[origin] then
@@ -333,7 +335,7 @@ function UptownArt.dress(origin: BasePart)
 	local groups = origin:GetAttribute("Groups")
 	local wanted = if type(groups) == "string" then string.split(groups, ",") else nil
 	local scale = origin:GetAttribute("Scale")
-	local size = if type(scale) == "number" then scale else 1
+	local size = if typeof(scale) == "Vector3" then scale elseif type(scale) == "number" then Vector3.one * scale else Vector3.one
 	local meshes = getMeshes(assetName)
 	if dressed[origin] ~= parts or not origin:IsDescendantOf(workspace) then -- it left while the model was being built
 		return
@@ -373,6 +375,11 @@ function UptownArt.dress(origin: BasePart)
 	end
 end
 
+-- The meshes that hang on an origin now; empty until they are built.
+function UptownArt.partsOf(origin: BasePart): { Instance }
+	return dressed[origin] or {}
+end
+
 function UptownArt.undress(origin: BasePart)
 	local parts = dressed[origin]
 	dressed[origin] = nil
@@ -389,8 +396,13 @@ local function tryDress(origin: Instance)
 		if not plain then
 			ok, message = pcall(UptownArt.dress, origin)
 		end
-		if (plain or not ok) and not origin.Anchored and CARGO_ASSETS[origin:GetAttribute("Asset") :: any] then
-			dressed[origin] = { PlainTown.box(origin) }
+		if (plain or not ok) and not origin.Anchored then
+			local assetName = origin:GetAttribute("Asset") :: any
+			if CARGO_ASSETS[assetName] then
+				dressed[origin] = { PlainTown.box(origin) }
+			elseif PlainGear.has(assetName) then
+				dressed[origin] = PlainGear.hang(origin)
+			end
 		end
 		if not ok then
 			failures += 1

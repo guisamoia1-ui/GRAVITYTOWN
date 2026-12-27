@@ -10,8 +10,8 @@ export type Pull = "DOWN" | "UP"
 
 local GravityMotion = {}
 
-GravityMotion.AIR_CONTROL_ATTRIBUTE = "GT_AirControl" -- on the HumanoidRootPart, written only by the server
 GravityMotion.MAX_AIR_CONTROL = 1.5
+GravityMotion.MIN_CARGO_CONTROL = 0.5
 
 -- 0 at the flip, 1 once the new pull is at full strength.
 function GravityMotion.ramp(elapsed: number, rampSeconds: number): number
@@ -21,20 +21,22 @@ function GravityMotion.ramp(elapsed: number, rampSeconds: number): number
 	return math.clamp(elapsed / rampSeconds, 0, 1)
 end
 
--- The vertical speed the assembly should have after this step.
+-- The vertical speed the assembly should have after this step. `riseSpeedCap` is one avatar's own cap in UP (GearStats).
 function GravityMotion.nextVerticalSpeed(
 	current: number,
 	pull: Pull,
 	ramp: number,
 	deltaTime: number,
 	engineGravity: number,
-	config: GravityConfig.MotionConfig
+	config: GravityConfig.MotionConfig,
+	riseSpeedCap: number?
 ): number
 	if pull == "UP" then
-		if current > config.RiseSpeedCap then
-			return math.max(config.RiseSpeedCap, current - config.BrakeAcceleration * deltaTime)
+		local cap = riseSpeedCap or config.RiseSpeedCap
+		if current > cap then
+			return math.max(cap, current - config.BrakeAcceleration * deltaTime)
 		end
-		return math.min(config.RiseSpeedCap, current + config.RiseAcceleration * ramp * deltaTime)
+		return math.min(cap, current + config.RiseAcceleration * ramp * deltaTime)
 	end
 	if current < -config.FallSpeedCap then
 		return math.min(-config.FallSpeedCap, current + config.BrakeAcceleration * deltaTime)
@@ -42,13 +44,13 @@ function GravityMotion.nextVerticalSpeed(
 	return math.max(-config.FallSpeedCap, current - engineGravity * ramp * deltaTime)
 end
 
--- Air acceleration with an equipment bonus. `control` is a multiplier the server put on the avatar; anything else, or
--- anything out of range, counts as no bonus or the largest allowed one.
-function GravityMotion.airAcceleration(base: number, control: any): number
-	if type(control) ~= "number" or control ~= control then
-		return base
-	end
-	return base * math.clamp(control, 1, GravityMotion.MAX_AIR_CONTROL)
+-- Air acceleration with an equipment bonus and a cargo. `control` and `cargo` are multipliers the server put on the
+-- avatar; anything else, or anything out of range, counts as none or as the largest allowed one. The cargo comes after the
+-- clamp of the bonus: otherwise a strong controller would swallow it.
+function GravityMotion.airAcceleration(base: number, control: any, cargo: any): number
+	local bonus = if type(control) == "number" and control == control then math.clamp(control, 1, GravityMotion.MAX_AIR_CONTROL) else 1
+	local load = if type(cargo) == "number" and cargo == cargo then math.clamp(cargo, GravityMotion.MIN_CARGO_CONTROL, 1) else 1
+	return base * bonus * load
 end
 
 -- Moves a horizontal velocity towards `wanted` by at most `maxChange`.
