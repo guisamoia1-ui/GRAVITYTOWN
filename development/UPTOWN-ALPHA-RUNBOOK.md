@@ -20,7 +20,7 @@ Unitários, com o Play ligado, no console do **servidor**:
 ```lua
 for _, n in { "UnitTestGT002", "UnitTestGTU01", "UnitTestGT004U", "UnitTestGT005", "UnitTestGTU02A" } do local r = require(game.ServerStorage[n].Run)() print(n, r.passed, "/", r.run) end
 ```
-Os bairros com suíte: `ROOFLINE`, `TANNERS_STEPS`, `CHIMNEY_ROW`, `KITE_GREEN`, `TRAMSHED`, `MILLRACE`. Um bairro inteiro, com dois jogadores e um que entra tarde (2 a 3 minutos), com o Play **parado**, na barra de comandos:
+Os bairros com suíte: `ROOFLINE`, `TANNERS_STEPS`, `CHIMNEY_ROW`, `KITE_GREEN`, `TRAMSHED`, `MILLRACE`, `GLASSHOUSE_TERRACES`, `APOTHECARY_WALK`, `WATERSTAIR`, `LONG_PIER`, `RIGGERS_REST`, `BONDED_STORES`. Um bairro inteiro, com dois jogadores e um que entra tarde (2 a 3 minutos), com o Play **parado**, na barra de comandos:
 ```lua
 local r = game:GetService("StudioTestService"):ExecuteMultiplayerTestAsync(2, { suite = "WARD", ward = "ROOFLINE" }) print(r.total - r.failed, "/", r.total)
 -- a pé por todos os bairros abertos, um cliente, cerca de um minuto por bairro:

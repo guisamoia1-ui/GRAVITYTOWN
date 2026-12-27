@@ -1,5 +1,41 @@
 # Changelog
 
+## v0.11.0-cloud-harbor — 2026-12-27 (GT-U04, candidato local; aguardando revisão dos criadores)
+**Added**
+- Cloud Harbor: Long Pier, Riggers' Rest e Bonded Stores, com dez contratos.
+- Três missões: The Late Meridian, A Short Line e Unclaimed.
+- Harbor Line e Grain Hoist: cada um é uma coluna da gravidade com uma escada coberta ao lado. Crow's Lift sobe até o topo dos mastros.
+- Peças novas para qualquer bairro: dirigível atracado, guindaste, balança e aros de vela.
+
+**Fixed**
+- Entregadores atravessam uns aos outros: dois jogadores no mesmo balcão não se empurram mais (GT-004U-Q1).
+- Quando uma parede prende a câmera atrás do avatar, ele some aos poucos em vez de cobrir a tela (GT-U03-Q1).
+- Ao descer uma escada, a câmera ficava embaixo dela. Pisos e escadas dos bairros agora a seguram (GT-U04-C1).
+- Pip e a estação da Roofline têm texto para as entregas que chegam do porto.
+- Sella, da Roofline, saiu de trás da banca: o guia levava o jogador contra ela.
+
+**Changed**
+- O portão do porto, na Roofline, abriu, e Millrace ganhou uma segunda ligação.
+- A câmera testa só os volumes perto do avatar: no máximo 89 dos 1.185 da cidade. O custo por quadro caiu de 241 para 16 µs no PC de teste.
+
+**Tests:** [relatório](development/qa/GT-U04-QA.md). As builds anteriores não mudaram.
+
+## v0.10.0-hanging-gardens — 2026-12-26 (GT-U03, candidato local; aguardando revisão dos criadores)
+**Added**
+- Hanging Gardens: Glasshouse Terraces, Apothecary Walk e Waterstair, com oito contratos.
+- Três missões: The Sleeping Orchid, An Inch Missing e Three Simples.
+- Vine Lift e Herb Lift: cada um é uma coluna da gravidade com uma escada coberta ao lado.
+- Peças novas para qualquer bairro: estufas, bacias, comportas, alambiques e canteiros.
+
+**Changed**
+- Os portões dos jardins, na Roofline e em Kite Green, abriram.
+
+**Fixed**
+- A câmera não fica mais atrás da parede dos fundos nas salas com balcão.
+- O guia não para mais no portão entre dois bairros.
+
+**Tests:** [relatório](development/qa/GT-U03-QA.md). As builds anteriores não mudaram.
+
 ## v0.9.0-old-uptown — 2026-12-26 (GT-U02.C, candidato local; aguardando revisão dos criadores)
 **Added**
 - Tramshed e Millrace: os quatro bairros de Old Uptown estão abertos, com sete contratos novos.

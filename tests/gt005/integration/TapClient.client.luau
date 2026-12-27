@@ -85,24 +85,50 @@ if not args.load then
 	-- What the player sees: one quick tap holds the ring for good, another lets go, and a third goes back to safety
 	report:InvokeServer("place", RING)
 	task.wait(1)
+	report:InvokeServer("pause") -- forget the pauses until here
+	local unseen, longest = 0, 0
+	local watch = RunService.Heartbeat:Connect(function(delta)
+		longest = math.max(longest, delta)
+	end)
+	-- A tap this engine never registered is made again, as above; one that it registered must do its work.
+	local function ringTap()
+		for _ = 1, 3 do
+			local before = registered
+			tap(anchorBinding, 0)
+			task.wait(0.2)
+			if registered > before then
+				break
+			end
+			unseen += 1
+		end
+		task.wait(0.8)
+	end
 	if report:InvokeServer("state") == "ANCHORED" then
-		tap(anchorBinding, 0)
-		task.wait(1)
+		ringTap()
 	end
 	local held, freed = 0, 0
 	for _ = 1, 4 do
-		tap(anchorBinding, 0)
-		task.wait(1)
+		ringTap()
 		held += if report:InvokeServer("state") == "ANCHORED" and root():GetAttribute("GT_State") == "ANCHORED" then 1 else 0
-		tap(anchorBinding, 0)
-		task.wait(1)
+		ringTap()
 		freed += if report:InvokeServer("state") ~= "ANCHORED" and root():GetAttribute("GT_State") ~= "ANCHORED" then 1 else 0
 	end
-	check("a one-frame tap holds the ring, on both sides", held == 4, `{held} of 4`)
-	check("another one lets go, on both sides", freed == 4, `{freed} of 4`)
+	watch:Disconnect()
+	local pauses = string.format("%d over between two frames, longest pause %.2f s here, %.2f s on the server", unseen, longest, report:InvokeServer("pause"))
+	check("a one-frame tap holds the ring, on both sides", held == 4, `{held} of 4; {pauses}`)
+	check("another one lets go, on both sides", freed == 4, `{freed} of 4; {pauses}`)
 	local before = root():GetAttribute("GT_RecoverCount") :: number
-	tap(recoverBinding, 0)
-	task.wait(1)
-	check("a one-frame tap on Back to Safety works, once", root():GetAttribute("GT_RecoverCount") == before + 1, `{before} to {root():GetAttribute("GT_RecoverCount")}`)
+	local asked = 0
+	local recoverAction = player.GravityLabContext.RecoverAction :: InputAction
+	recoverAction.Pressed:Connect(function()
+		asked += 1
+	end)
+	local tries = 0
+	repeat
+		tries += 1
+		tap(recoverBinding, 0)
+		task.wait(1)
+	until asked > 0 or tries == 3
+	check("a one-frame tap on Back to Safety works, once", asked == 1 and root():GetAttribute("GT_RecoverCount") == before + 1, `{before} to {root():GetAttribute("GT_RecoverCount")}; {tries - asked} over between two frames`)
 end
 report:InvokeServer("done")

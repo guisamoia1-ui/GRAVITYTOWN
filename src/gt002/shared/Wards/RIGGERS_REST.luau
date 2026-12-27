@@ -94,6 +94,7 @@ return {
 
 		["say.receive.NEW_ROPE"] = "Three strands, laid left. Brannoch still knows what he's doing.",
 		["say.receive.TOP_LINE"] = "Lovely. That's the one that keeps the lantern on, and me.",
+		["say.receive.STORM_CARD"] = "West wind by Friday, says the lookout. I'll hold the late cars.",
 		["say.receive.HOT_SUPPER"] = "Is it still warm? You absolute hero. Look, the soup knows which way is down.",
 
 		["say.tove.talk1"] = "A good splice is stronger than the rope. A bad one is a story somebody else tells.",

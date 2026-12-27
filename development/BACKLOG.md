@@ -57,7 +57,7 @@ Pendências abertas pelo GT-001:
 | GT-004U-V1 | P3 | **Corrigido** no GT-005: o quadro de contratos mede os botões reais da tela e não cobre `HOLD ON`. |
 | GT-004U-V2 | P3 | **Corrigido** no GT-005: a etiqueta do destino desvia dos botões. |
 | GT-004U-V3 | P3 | **Corrigido** no GT-005: a cena de chegada podia tomar a câmera de quem já tinha andado e parado perto do ponto de chegada, e o primeiro toque só servia para fechá-la. |
-| GT-004U-Q1 | P3 | **Em observação:** uma rodada da suíte `GT004U` (31/37) em que o jogador que pula o turno não obteve o primeiro contrato. Causa não provada; 4 rodadas seguidas limpas depois. O relatório da suíte agora diz o passo. |
+| GT-004U-Q1 | P2 | **Corrigido** na build I: entregadores não colidem mais entre si. Causa: o segundo jogador chegava em cima do primeiro e apertava o botão do balcão enquanto caía. A suíte `CROWD` prova a correção: 6 de 9 sem ela, 9 de 9 com ela. As builds C a H, já congeladas, têm o defeito. |
 | GT-005-T1 | P1 | Data Store real: NOT RUN. Precisa da build D publicada no place privado, com autorização. [Roteiro](GT-005-RUNBOOK.md#antes-do-primeiro-teste-com-dados-reais). |
 | GT-005-T2 | P1 | A mesma conta em dois aparelhos ao mesmo tempo: só simulado. |
 | GT-005-Q1 | P3 | Com rede ruim simulada, as suítes `GT001` (`G13`) e `GT005` esperam menos do que os 59 s que o servidor leva para notar uma conexão caída. Ajustar os prazos das suítes. [Medida](qa/GT-005-QA.md#3-persistência). |
@@ -66,6 +66,9 @@ Pendências abertas pelo GT-001:
 | GT-U02A-R1 | P2 | O dirigível do horizonte passa a menos de 30 studs dos telhados de Roofline. Mudar a rota no GT-U02.A. |
 | GT-U02A-C1 | P2 | Na build F, 4 de 696 vistas passam do orçamento, todas da ponta oeste do quarteirão fundador (302 desenhos, 433,9 mil triângulos). Reduzir a malha antiga do quarteirão. [Medidas](qa/GT-U02B-QA.md#4-custo-de-desenho). |
 | GT-U02B-Q1 | P3 | A suíte `GT005` falhou uma vez em oito: o convidado do P02 terminou com 0 Credits. Sem causa provada; o teste agora registra onde ele parou. |
+| GT-U03-C1 | P2 | **Corrigido** na build H: em salas com balcão, a câmera podia ficar atrás da parede dos fundos e a tela virava parede. As builds E, F e G, já congeladas, têm o defeito. |
+| GT-U03-Q1 | P3 | **Corrigido** na build I: quando uma parede prende a câmera perto do avatar, ele some aos poucos e volta inteiro depois. |
+| GT-U04-C1 | P2 | **Corrigido** na build I: ao descer uma escada aberta, a câmera ficava embaixo dela por uns 3 s. Pisos e escadas dos bairros agora a seguram. As builds E a H, já congeladas, têm o defeito. |
 | GT-U02A-C2 | P2 | A cidade leva 6 a 7 s para ser desenhada no PC de teste; medir em celular e, se preciso, montar o quarteirão também por partes. |
 
 ## Subtarefas GT-002

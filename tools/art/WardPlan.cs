@@ -590,7 +590,8 @@ public class WardPlan
         foreach (WardPiece p in Pieces)
         {
             if (!p.Solid) continue;
-            bool wall = (p.Kind == "HOUSE" || p.Kind == "WALL" || p.Kind == "BOX") && p.Y >= 3.5 && Math.Max(p.X, p.Z) >= 2 && Math.Min(p.X, p.Z) >= 0.4 || p.Kind == "ROOF" && p.Look != "riser";
+            bool wall = (p.Kind == "HOUSE" || p.Kind == "WALL" || p.Kind == "BOX") && p.Y >= 3.5 && Math.Max(p.X, p.Z) >= 2 && Math.Min(p.X, p.Z) > 0.35 || p.Kind == "ROOF" && p.Look != "riser"
+                || p.Kind == "RAMP" || p.Kind == "FLOOR"; // going down a stair, the camera would end up under it
             Part(solid, p.Kind, p.F, Twice(p), SolidLook + (wall ? ",\"Tags\":[\"UptownWall\"]" : ""), null, null);
         }
         foreach (WardPoint p in Points)

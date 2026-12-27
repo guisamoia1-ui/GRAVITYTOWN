@@ -104,4 +104,26 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-26_GT-U02C_d819bc9_v01_old-uptown.mp4`, SHA-256 `8aa76331885afd0e9eb99bd61c577d8d19fcf8a1cd5868c0182cf86ebc4fec09`.
 - **Original:** the full-quality recording (430 MB) and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-26 — GT-U03 v01 hanging-gardens
+- **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, quality on Auto. One continuous take of 2 min 54 s, 60 fps, no audio, no cuts, nothing sped up. Only the walk from the plaza to the first counter and the idle end were trimmed.
+- **Controls:** a script walked the streets the city's own guide shows, through the same actions as a player, and turned the camera. It cannot touch contracts, errands or physics, and it exists only in the recording copy of the place. This is not a manual playtest. The player list was hidden, so the account name is not public.
+- **Prepared for the take:** the recording copy gave the courier the `CERTIFIED` licence and skipped the first shift. Everything paid here was earned in the take.
+- **Timeline (about one second either way):** 0:07 takes Seedlings at Rooflight Station · 0:18 gravity turns UP and the Vine Lift carries the courier to the terrace · 0:30 delivered at Glasshouse One, +160 · 0:31 Philippa asks about her orchid, The Sleeping Orchid begins · 0:38 takes Lamp Oil · 0:58 the stairs to Waterstair · 1:07 delivered at the Lock Keeper's, +150 · 1:08 Marlow, An Inch Missing begins · 1:16 takes the Water Book · 1:18 gravity turns DOWN · 1:30 delivered at the Head Warden's, +90 · 1:38 takes Spring Water · 1:43 steps into The Cascade · 2:11 delivered at the Stillhouse, +240 · 2:16 takes the Cure for Wind · 2:18 gravity turns UP · 2:47 delivered at the Wind House, +170, 810 Credits and 9 Rep.
+- **Not shown:** the Herb Lift shaft, Potted Herbs, Winter Seed, Tincture, the end of the three errands, a second client, touch, gamepad, a physical phone, a published experience.
+- **Seen in the footage:** in the stair towers the avatar covers the camera for half a second at each landing (GT-U03-Q1). A first take was discarded: its script did not talk to the people who speak before they open the board, so two contracts were never taken. That take also showed the camera behind the back wall of the Lock Keeper's room, corrected before this one.
+- **Build:** the code of commit `4031b4c`, the same as the delivered build H.
+- **File:** `2026-12-26_GT-U03_4031b4c_v01_hanging-gardens.mp4`, 22.3 MB, SHA-256 `6bb691ec115a4d1bbad87e36c6b661d5cc41ff5db363998df196b9a74a0ca928`.
+- **Original:** the full-quality recording and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
+
+## 2026-12-27 — GT-U04 v01 cloud-harbor
+- **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, quality on Auto. One continuous take of 3 min 32 s, 60 fps, no audio, no cuts, nothing sped up. Only the walk from the plaza to the first counter and the idle end were trimmed.
+- **Controls:** a script walked the streets the city's own guide shows, through the same actions as a player, and turned the camera. It cannot touch contracts, errands or physics, and it exists only in the recording copy of the place. This is not a manual playtest. The player list was hidden, so the account name is not public.
+- **Prepared for the take:** the recording copy gave the courier the `CERTIFIED` licence and skipped the first shift. Everything paid here was earned in the take.
+- **Timeline (about one second either way):** 0:01 takes the Ballast Book in Roofline · 0:22 the Harbor Line, UP, to Long Pier · 0:43 delivered at the Harbor Office, +190 · 0:55 takes Hot Supper · 1:28 delivered at the Topmast, +140 · 1:34 the Crow's Lift, DOWN · 1:42 down the Rigger Stair · 1:50 Corliss, The Late Meridian begins · 1:57 takes the Manifest · 2:07 delivered at the Counting House, +90 · 2:12 takes the Sealed Crate · 2:21 delivered at Warehouse Nine, +80 · 2:22 Ingram, Unclaimed begins · 2:29 takes the Tea Chest · 2:59 gravity turns DOWN and the Grain Hoist drops 214 studs to Millrace · 3:25 delivered to Pip in the market, +290, 790 Credits and 9 Rep.
+- **Not shown:** Cast-off Orders, New Rope, Top Line, Storm Card, Flour for the Fleet, the end of the three errands, a second client, touch, gamepad, a physical phone, a published experience.
+- **Seen in the footage:** two earlier takes were set aside and kept. The first stood 36 s at the hoist waiting for the turn. The second showed the camera under the stair on the way down (GT-U04-C1), corrected before this one.
+- **Build:** the code of commit `3494ef7`. The delivered build I has the same game code; only a test suite changed after the take.
+- **File:** `2026-12-27_GT-U04_3494ef7_v01_cloud-harbor.mp4`, 21.9 MB, SHA-256 `149c254d11fd06717b017251613673f8afadf6866c4c8023f10e2bff6ae70ff7`.
+- **Original:** the full-quality recording, the two unused takes and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.
