@@ -426,6 +426,7 @@ local function courier()
 			continue
 		end
 		task.wait(0.2)
+		local phaseId = clock().phaseId -- before the delivery: a turn right after it already brings the next order
 		for _ = 1, 4 do -- impatient fingers
 			request:FireServer("DELIVER", contractId)
 		end
@@ -436,7 +437,6 @@ local function courier()
 			report:FireServer("delivered", id)
 		end
 		if template.oncePerPhase then
-			local phaseId = clock().phaseId
 			place(from + HIP)
 			local reason = send("ACCEPT", id)
 			if clock().phaseId == phaseId then
@@ -478,8 +478,8 @@ local function wanderer()
 			return false
 		end)
 		stop()
-		-- Down on a floor, or up against a roof or a net: at rest within a few seconds either way.
-		local rested = waitUntil(6, function()
+		-- Down on a floor, or up against a roof or a net: at rest within a few seconds, or ten in the tallest shaft of the city.
+		local rested = waitUntil(14, function()
 			return math.abs(root().AssemblyLinearVelocity.Y) < 1.5 and not WorldRegistry.isOutside(root().Position)
 		end)
 		turned += if clock().phaseId ~= phaseId then 1 else 0
