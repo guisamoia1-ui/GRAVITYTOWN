@@ -64,11 +64,17 @@ Pendências abertas pelo GT-001:
 | GT-005-L1 | P3 | No registro do servidor, o aviso de perfil ilegível pode repetir o texto de um erro anterior. Não muda o que o jogador vê. |
 | GT-005-D1 | P2 | Decisão dos criadores: o progresso do teste é descartado no lançamento (previsto) ou migra? |
 | GT-U02A-R1 | P2 | O dirigível do horizonte passa a menos de 30 studs dos telhados de Roofline. Mudar a rota no GT-U02.A. |
-| GT-U02A-C1 | P2 | Na build F, 4 de 696 vistas passam do orçamento, todas da ponta oeste do quarteirão fundador (302 desenhos, 433,9 mil triângulos). Reduzir a malha antiga do quarteirão. [Medidas](qa/GT-U02B-QA.md#4-custo-de-desenho). |
+| GT-U02A-C1 | P2 | Na build J, 4 de 2.552 vistas passam do orçamento, todas dentro do quarteirão fundador (até 315 desenhos ou 428,9 mil triângulos). Reduzir a malha antiga do quarteirão. [Medidas](qa/GT-U02B-QA.md#4-custo-de-desenho). |
 | GT-U02B-Q1 | P3 | A suíte `GT005` falhou uma vez em oito: o convidado do P02 terminou com 0 Credits. Sem causa provada; o teste agora registra onde ele parou. |
 | GT-U03-C1 | P2 | **Corrigido** na build H: em salas com balcão, a câmera podia ficar atrás da parede dos fundos e a tela virava parede. As builds E, F e G, já congeladas, têm o defeito. |
 | GT-U03-Q1 | P3 | **Corrigido** na build I: quando uma parede prende a câmera perto do avatar, ele some aos poucos e volta inteiro depois. |
 | GT-U04-C1 | P2 | **Corrigido** na build I: ao descer uma escada aberta, a câmera ficava embaixo dela por uns 3 s. Pisos e escadas dos bairros agora a seguram. As builds E a H, já congeladas, têm o defeito. |
+| GT-U05-V1 | P3 | **Corrigido** na build J: a parede acima de cada loja tinha duas fileiras de janelas desencontradas. As builds F a I, já congeladas, têm o defeito. |
+| GT-U05-V2 | P3 | Quando o destino fica atrás da câmera, a etiqueta dele pode encostar na caixa de fala. |
+| GT-U06-N1 | P1 | Antes de publicar uma build nova: cada jogador recebe a arte dos 16 bairros ao entrar (58,6 MB, uns 20 MB comprimidos). Medir o tempo de entrada em celular; a saída definitiva é enviar os modelos como assets, com autorização. |
+| GT-U06-E1 | P2 | O dinheiro não tem destino depois do Mk II, único item à venda. Decisão de economia dos criadores. [Medidas](qa/GT-U06-PREFLIGHT.md#3-progressão). |
+| GT-U06-L1 | P2 | Só existe uma licença além da inicial, e todo o trabalho dos 15 bairros abre junto. Decisão dos criadores. |
+| GT-U06-W1 | P3 | Tramshed tem uma entrada só. A High Line pode ser a segunda, quando for aprovada. |
 | GT-U02A-C2 | P2 | A cidade leva 6 a 7 s para ser desenhada no PC de teste; medir em celular e, se preciso, montar o quarteirão também por partes. |
 
 ## Subtarefas GT-002
@@ -102,9 +108,9 @@ Não iniciar Downtown antes da validação da cidade superior conforme [masterpl
 | GT-U01 | Old UPtown quarteirão fundador interligado e first shift. **IN_REVIEW:** candidato entregue em 2026-12-26 ([QA](qa/GT-U01-QA.md)); o primeiro turno guiado chegou no [GT-004-U](qa/GT-004U-QA.md) | GT002 gate |
 | GT-U02 | Upper District: ruas/terraços/rotas/novos clientes | GT-U01 + GT004-U + GT005 + sistemas necessários |
 | GT-U03 | Hanging Gardens: bairro verde, contratos especializados | GT-U02 + GT007 quando necessário |
-| GT-U04 | Cloud Harbor: cais, peso, infraestrutura/coop quando aprovado | GT-U03 + GT008/009 quando necessários |
-| GT-U05 | Sky Capital: capital, licenças e capítulo | GT-U04 |
-| GT-U06 | Gate UPtown: 5 distritos, loop, save, mobile, rede e aprovação MISTERS | GT-U05 + QA dos sistemas usados |
+| GT-U04 | Cloud Harbor: cais, peso, infraestrutura/coop quando aprovado. **IN_REVIEW**, candidato local ([QA](qa/GT-U04-QA.md)) | GT-U03 + GT008/009 quando necessários |
+| GT-U05 | Sky Capital: capital, licenças e capítulo. **IN_REVIEW**, candidato local ([QA](qa/GT-U05-QA.md)) | GT-U04 |
+| GT-U06 | Gate UPtown: 5 distritos, loop, save, mobile, rede e aprovação MISTERS. [Preflight local](qa/GT-U06-PREFLIGHT.md) feito; **gate não aprovado** | GT-U05 + QA dos sistemas usados |
 
 GT012 narrativa local superior pode ser faseada sem produzir Downtown; restante futuro. Arte, design e performance avaliados por distrito, não só no fim. A visão final de duas facções permanece. O próximo prompt é [GT-002.B UPtown First](../prompts/GT-002B-UPTOWN-FIRST.md).
 

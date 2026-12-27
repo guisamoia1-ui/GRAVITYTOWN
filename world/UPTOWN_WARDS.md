@@ -3,7 +3,7 @@
 > O que **existe e funciona** na build mais nova. O planejamento dos 16 bairros continua na [topologia](UPTOWN_TOPOLOGY.md).
 > `OPEN` quer dizer: tem rua, colisão, rotas de ida e volta, checkpoint e trabalho pago, e passou na suíte `WARD`. Não quer dizer aprovado pelos criadores.
 
-**Build I: 13 de 16 bairros abertos.**
+**Build J: 16 de 16 bairros abertos.**
 
 | Bairro | Distrito | Estado | Trabalho que sai dele | Pessoas com nome |
 |---|---|---|---|---|
@@ -20,7 +20,10 @@
 | `LONG_PIER` | Cloud Harbor | OPEN (build I) | Cast-off Orders, Manifest, Hot Supper (e Ballast Book, que sai da Roofline) | Corliss, Dorrit, Halloran, Pike, Mrs. Ashby |
 | `RIGGERS_REST` | Cloud Harbor | OPEN (build I) | Top Line, Storm Card (e New Rope, que sai da Roofline) | Tove, Aldo, Old Beryl, Fitch |
 | `BONDED_STORES` | Cloud Harbor | OPEN (build I) | Sealed Crate, Tea Chest (e Flour for the Fleet, que sai de Millrace) | Fennimore, Ingram, Tallow, Big June |
-| os outros 3 | — | horizonte: silhueta, sem entrada falsa | — | — |
+| `WHITE_STAIRS` | Sky Capital | OPEN (build J) | Petition, Morning Letters, Sky Letter, Duty Returns, Sealed Summons (e Calming Salts e Banner Rope, que chegam de fora) | Septima, Osgood, Aurelia, Usher Blythe, Toby, Mr. Vanterpool, Moss |
+| `ARCHIVE_HILL` | Sky Capital | OPEN (build J) | Catalogue Cards, Copied Charts (e Closed Files) | Thaddeus, Cordelia, Miss Pell, Magnus, Wim, Brother Ink |
+| `OBSERVATORY_QUAY` | Sky Capital | OPEN (build J) | Night Log, Star Tables, The True Hour (e Lens Case, que sai do porto) | Elspeth, Percival, Ivo, Gwen |
+| nenhum outro | — | horizonte: silhueta, sem entrada falsa | — | — |
 
 ## Contratos com a licença Certified Courier
 | Contrato | De → para | Paga | Regra |
@@ -53,6 +56,9 @@ Cada uma é paga uma vez e fica salva com o progresso.
 | The Late Meridian | Corliss, Long Pier | Halloran → Aldo, em Riggers' Rest → Verity, em Kite Green → Corliss | 200 Cr, 2 Rep |
 | A Short Line | Fitch, Riggers' Rest | Tove → entregar Top Line → Fitch | 70 Cr, 1 Rep |
 | Unclaimed | Ingram, Bonded Stores | Fennimore → Dorrit, em Long Pier → Ingram | 100 Cr, 1 Rep |
+| Three Seals | Osgood, White Stairs | entregar Morning Letters → entregar Petition → Aurelia → Osgood | 160 Cr, 2 Rep |
+| The Old Hours | Cordelia, Archive Hill | Magnus → Elspeth → Wendell, em Tramshed → Ignace, em Chimney Row → Cordelia | 320 Cr, 3 Rep |
+| The Whole City | Elspeth, Observatory Quay | Wren, na Roofline → Osric, em Millrace → Basil, nos jardins → Corliss, no porto → Mara, na praça → Elspeth | 500 Cr, 4 Rep |
 
 | Missão | Quem pede | Passos | Paga |
 |---|---|---|---:|
@@ -77,6 +83,20 @@ Cada uma é paga uma vez e fica salva com o progresso.
 | `HARBOR_FLOUR` | Osric's Mill → The Counting House | 230 Cr, 2 Rep | — |
 | `SEALED_CRATE` | The Counting House → Warehouse Nine | 80 Cr, 1 Rep | uma vez por fase |
 | `TEA_CHEST` | Warehouse Nine → Pip's Produce | 290 Cr, 3 Rep | — |
+| `CALMING_SALTS` | The Stillhouse → The Chancery | 230 Cr, 2 Rep | — |
+| `BANNER_ROPE` | Tove's Splice Loft → The Letter Hall | 200 Cr, 2 Rep | — |
+| `PETITION` | The Registry → The Chancery | 100 Cr, 1 Rep | uma vez por fase |
+| `MORNING_LETTERS` | The Letter Hall → The Registry | 130 Cr, 1 Rep | uma vez por fase |
+| `SKY_LETTER` | The Letter Hall → The Observatory | 210 Cr, 2 Rep | — |
+| `DUTY_RETURNS` | The Chancery → The Counting House | 280 Cr, 3 Rep | — |
+| `SUMMONS` | The Chancery → Dispatch | 360 Cr, 3 Rep | — |
+| `CLOSED_FILES` | The Registry → The Index Room | 140 Cr, 2 Rep | — |
+| `CATALOGUE_CARDS` | The Index Room → The Archive | 100 Cr, 1 Rep | uma vez por fase |
+| `COPIED_CHARTS` | The Archive → The Observatory | 150 Cr, 2 Rep | — |
+| `LENS_CASE` | The Harbor Office → The Observatory | 340 Cr, 3 Rep | — |
+| `NIGHT_LOG` | The Quay Office → The Observatory | 80 Cr, 1 Rep | uma vez por fase |
+| `STAR_TABLES` | The Observatory → The Index Room | 150 Cr, 2 Rep | — |
+| `TRUE_HOUR` | The Observatory → Clock Tower | 420 Cr, 4 Rep | — |
 
 ## Conexões
 | De | Para | Caminho coberto, nas duas fases | Atalho da gravidade |
@@ -103,6 +123,13 @@ Cada uma é paga uma vez e fica salva com o progresso.
 | Long Pier | Riggers' Rest | Rigger Stair | — |
 | Riggers' Rest, baixo | Riggers' Rest, topo | escada coberta | Crow's Lift |
 | Long Pier | Bonded Stores | Bonded Stair | — |
+| Apothecary Walk | White Stairs | escada do Capital Lift | Capital Lift |
+| Riggers' Rest | White Stairs | escada do White Lift | White Lift |
+| White Stairs | Archive Hill | Archive Stair | — |
+| Archive Hill, baixo | Archive Hill, alto | escada coberta | Page Lift |
+| White Stairs | Observatory Quay | Observatory Stair | — |
+| Archive Hill | Observatory Quay | Star Stair | — |
+| Observatory Quay, cais | Observatory Quay, cúpula | escada coberta | Meridian Lift |
 | Millrace | Bonded Stores | escada do Grain Hoist | Grain Hoist |
 
 ## Como um bairro novo entra

@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.12.0-sky-capital — 2026-12-27 (GT-U05, candidato local; aguardando revisão dos criadores)
+**Added**
+- Sky Capital: White Stairs, Archive Hill e Observatory Quay, com quatorze contratos.
+- Três missões: Three Seals, The Old Hours e The Whole City, o circuito que cruza os cinco distritos.
+- Capital Lift, White Lift, Page Lift e Meridian Lift, cada um com uma escada coberta ao lado.
+- Teste que visita os 16 bairros a pé pelo mapa e confere entrada, volta, checkpoint e trabalho.
+
+**Fixed**
+- As janelas acima de cada loja eram desenhadas duas vezes, em posições diferentes, desde a build F (GT-U05-V1).
+- Quatro contratos não tinham fala de quem recebe. O teste unitário que os acusou já existia.
+
+**Changed**
+- Jardineiras com menos plantas, mais cheias: até 11% menos triângulos nas ruas do quarteirão fundador, com as fachadas iguais.
+- Os portões da capital, em Apothecary Walk e em Riggers' Rest, abriram.
+
+**Tests:** [relatório](development/qa/GT-U05-QA.md). As builds anteriores não mudaram.
+
 ## v0.11.0-cloud-harbor — 2026-12-27 (GT-U04, candidato local; aguardando revisão dos criadores)
 **Added**
 - Cloud Harbor: Long Pier, Riggers' Rest e Bonded Stores, com dez contratos.

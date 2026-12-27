@@ -167,3 +167,8 @@ O criador pediu máximo avanço enquanto ausente, por etapas encadeadas e sem ne
 | ID | Tipo | Decisão | Motivo | Consequência |
 |---|---|---|---|---|
 | D-077 | EXPERIMENTO | Entregadores não colidem entre si; continuam colidindo com a cidade e com a carga física. | Dois jogadores no mesmo balcão, porta ou escada se empurravam, e quem chegava por cima caía. | Ninguém bloqueia uma passagem. Não há como empurrar outro jogador. |
+
+### Decisões de execução da build J (27/12/2026, reversíveis)
+| ID | Tipo | Decisão | Motivo | Consequência |
+|---|---|---|---|---|
+| D-078 | EXPERIMENTO | A fila D-AUTO-01 termina na build J. O preflight local da GT-U06 mede o que falta para o U-GATE, sem o aprovar. | Os 16 bairros existem; o que falta agora depende de gente, aparelhos e dados reais. | Economia, publicação e Downtown esperam a decisão dos criadores. |
