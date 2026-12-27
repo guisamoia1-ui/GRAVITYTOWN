@@ -73,6 +73,7 @@ end
 
 local moveBinding = scripted(player:WaitForChild("InputContexts"):WaitForChild("CharacterContext"):WaitForChild("MoveAction"))
 local interactBinding = scripted(GravityTown:WaitForChild("CourierContext"):WaitForChild("InteractAction"))
+local recoverBinding = scripted((player :: any).GravityLabContext:WaitForChild("RecoverAction"))
 
 local function root(): BasePart
 	local character = player.Character or player.CharacterAdded:Wait()
@@ -233,7 +234,61 @@ local function travel(target: Vector3, limit: number): (number?, string)
 	return nil, string.format("still at (%.0f, %.0f, %.0f) %s after %.0f s", at.X, at.Y - 3, at.Z, stateOf(), limit)
 end
 
+-- Presses BACK TO SAFETY and says how far from `checkpoint` that ends.
+local function backToSafety(checkpoint: Vector3): number
+	press(recoverBinding)
+	waitUntil(5, function()
+		return ((root().Position - checkpoint) * Vector3.new(1, 0, 1)).Magnitude < 8 and stateOf() == "GROUNDED"
+	end)
+	return (root().Position - HIP - checkpoint).Magnitude
+end
+
 -- Roles ----------------------------------------------------------------------------------------------------
+
+-- Visits every ward that is open, by the streets and by gravity's quick ways, and returns to where a courier begins.
+local function tour()
+	local places: { [string]: Vector3 } = {}
+	for _, checkpoint in WorldRegistry.getCheckpoints() do
+		local id = Atlas.wardAt(checkpoint.part.Position + HIP)
+		if id and id ~= "CLOCKGATE" and places[id] == nil then
+			places[id] = checkpoint.part.Position
+		end
+	end
+	local home = Vector3.new(0.5, 0, -5)
+	place(home + HIP)
+	local before, visited, from = ask:InvokeServer("truth").recoverCount, 1, "CLOCKGATE"
+	while next(places) do
+		local nearest: string?, least = nil, math.huge
+		for id, point in places do
+			local step = Wayfinder.step(Atlas.map, Wayfinder.to(Atlas.map, point, "DOWN") :: any, root().Position)
+			local left = if step then step.left else 1e6
+			if left < least or (left == least and nearest and id < nearest) then
+				nearest, least = id, left
+			end
+		end
+		local id = nearest :: string
+		local point = places[id]
+		places[id] = nil
+		local seconds, how = travel(point, 300)
+		local count = ask:InvokeServer("truth").recoverCount
+		check("T01", `{id} is reached from {from} without a recovery`, seconds ~= nil and count == before, if seconds then string.format("%.0f s for %.0f studs, %s", seconds, least, how) else how)
+		if seconds == nil then
+			place(point + HIP) -- the rest of the city still gets its turn
+		else
+			visited += 1
+		end
+		check("T01", `{id}: that is where the map says one is, and it is drawn`, Atlas.wardAt(root().Position) == id and waitUntil(10, function()
+			return WardArt.isShown(id)
+		end), tostring(Atlas.wardAt(root().Position)))
+		local gap = backToSafety(point)
+		check("T02", `{id}: back to safety stays in the ward`, gap < 9 and Atlas.wardAt(root().Position) == id, string.format("%.0f studs from its checkpoint", gap))
+		before, from = ask:InvokeServer("truth").recoverCount, id
+	end
+	local seconds, how = travel(home, 300)
+	check("T01", `and back to Clockgate from {from}`, seconds ~= nil and ask:InvokeServer("truth").recoverCount == before, if seconds then string.format("%.0f s, %s", seconds, how) else how)
+	report:FireServer("measure", "visited", visited)
+	report:FireServer("done", "route")
+end
 
 -- The quests a ward's people give. The ways between their steps are walked by the contracts above, so the courier is put
 -- beside whoever comes next; what counts here is that only the right step, at the right place, moves a quest.
@@ -472,6 +527,23 @@ local function late()
 		end
 	end
 	check("W07", "and its people", #missing == 0, `{people} people; missing {table.concat(missing, ", ")}`)
+	-- from its farthest corner, back to where one is safe
+	local farthest, reach = point, 0
+	for _, node in chart.nodes do
+		if (node - point).Magnitude > reach then
+			farthest, reach = node, (node - point).Magnitude
+		end
+	end
+	place(point + HIP)
+	place(farthest + HIP + Vector3.new(0, 0.3, 0))
+	local taken = point -- another checkpoint of the ward may stand on that corner
+	for _, checkpoint in WorldRegistry.getCheckpoints() do
+		if (checkpoint.part.Position - farthest).Magnitude < 14 then
+			taken = checkpoint.part.Position
+		end
+	end
+	local gap = backToSafety(taken)
+	check("W07", `back to safety leads from {math.round(reach)} studs away to the ward's own checkpoint`, gap < 9, string.format("%.0f studs from it", gap))
 	-- far away its drawing goes, its floors stay
 	ask:InvokeServer("place", Vector3.new(0.5, 3.2, -5))
 	task.wait(1.5)
@@ -508,7 +580,8 @@ if role ~= "LATE" then
 	end
 	task.wait(0.5)
 end
-local ok, message = xpcall(if role == "COURIER" then courier elseif role == "WANDERER" then wanderer else late, debug.traceback)
+local part = if folder:GetAttribute("Touring") then tour elseif role == "COURIER" then courier elseif role == "WANDERER" then wanderer else late
+local ok, message = xpcall(part, debug.traceback)
 if not ok then
 	check("SETUP", "client script ran to the end", false, message)
 	report:FireServer("done", "route")
