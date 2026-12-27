@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.13.0-uptown-progression — 2026-12-27 (GT-U06 / build K, candidato local; aguardando revisão dos criadores)
+**Added**
+- Cinco licenças, de Rookie Courier a Capital Courier. Elas abrem trabalho, nunca ruas, e nenhuma depende de compra.
+- Seis equipamentos originais, vestidos no corpo e comprados com Credits em seis balcões: Mk II, Linekeeper Harness, Mk III, Fragile Cargo Cradle, Freight Harness e Windrunner Core.
+- Carga frágil, pesada e expressa, decididas no servidor.
+- The Courier's Ledger: painel com as licenças e as oito páginas da história, um título gratuito e a missão The Last Page.
+- Painel EQUIPMENT com o modelo de verdade, efeito, contrapartida e o caminho até quem vende.
+- Suítes `GTU06`, `JOURNEY` e `ROUTES`.
+
+**Fixed**
+- Três placas de bairros diferentes dividiam o mesmo texto desde a build F: a torre do relógio dizia WHITE SQUARE, e a padaria do quarteirão fundador, IGNACE. A montagem agora recusa textos repetidos, inexistentes ou sem valor.
+
+**Changed**
+- O guia espera a gravidade uma vez só no caminho entre bairros e nunca aponta através das casas para quem está na rua na hora da virada.
+- A arte dos bairros é enviada quando alguém se aproxima, e não mais a todos na entrada.
+- O perfil passou à versão 2. Contas da build J entram sem perder nada e sem pagar de novo.
+- O Mk II, antes sempre ligado depois da compra, agora é vestido no pulso.
+
+**Tests:** [relatório](development/qa/GT-U06-QA.md). As builds anteriores não mudaram.
+
+
 ## v0.12.0-sky-capital — 2026-12-27 (GT-U05, candidato local; aguardando revisão dos criadores)
 **Added**
 - Sky Capital: White Stairs, Archive Hill e Observatory Quay, com quatorze contratos.

@@ -1,0 +1,112 @@
+COURIER | 0.0 min | 0 Cr | 0 Rep | 0 deliveries | START
+WANDERER | 0.0 min | 0 Cr | 0 Rep | 0 deliveries | START
+COURIER | 0.0 min | 100 Cr | 1 Rep | 1 deliveries | LOCAL: 1 s to it, 1 s with it, +100 Cr
+WANDERER | 0.0 min | 100 Cr | 1 Rep | 1 deliveries | LOCAL: 1 s to it, 1 s with it, +100 Cr
+WANDERER | 0.5 min | 240 Cr | 3 Rep | 2 deliveries | UPPER: 1 s to it, 24 s with it, +140 Cr
+COURIER | 0.5 min | 240 Cr | 3 Rep | 2 deliveries | UPPER: 1 s to it, 24 s with it, +140 Cr
+WANDERER | 0.6 min | 380 Cr | 5 Rep | 3 deliveries | RETURN: 1 s to it, 5 s with it, +140 Cr
+COURIER | 0.6 min | 380 Cr | 5 Rep | 3 deliveries | RETURN: 1 s to it, 5 s with it, +140 Cr
+COURIER | 0.6 min | 80 Cr | 5 Rep | 3 deliveries | BOUGHT MK2
+WANDERER | 0.7 min | 500 Cr | 6 Rep | 4 deliveries | TOWER: 1 s to it, 5 s with it, +120 Cr
+COURIER | 0.7 min | 200 Cr | 6 Rep | 4 deliveries | TOWER: 1 s to it, 5 s with it, +120 Cr
+WANDERER | 0.9 min | 620 Cr | 7 Rep | 5 deliveries | PRODUCE: 3 s to it, 13 s with it, +120 Cr
+WANDERER | 0.9 min | 620 Cr | 7 Rep | 5 deliveries | LICENCE CERTIFIED
+COURIER | 0.9 min | 320 Cr | 7 Rep | 5 deliveries | PRODUCE: 3 s to it, 12 s with it, +120 Cr
+COURIER | 0.9 min | 320 Cr | 7 Rep | 5 deliveries | LICENCE CERTIFIED
+WANDERER | 1.5 min | 800 Cr | 9 Rep | 6 deliveries | ROPE_LOFT: 1 s to it, 33 s with it, +180 Cr
+COURIER | 1.5 min | 500 Cr | 9 Rep | 6 deliveries | ROPE_LOFT: 1 s to it, 33 s with it, +180 Cr
+WANDERER | 1.9 min | 930 Cr | 11 Rep | 7 deliveries | SILK_LINE: 1 s to it, 21 s with it, +130 Cr
+COURIER | 1.9 min | 630 Cr | 11 Rep | 7 deliveries | SILK_LINE: 1 s to it, 21 s with it, +130 Cr
+COURIER | 2.3 min | 740 Cr | 12 Rep | 8 deliveries | WIND_REPORT: 7 s to it, 19 s with it, +110 Cr
+WANDERER | 2.3 min | 1040 Cr | 12 Rep | 8 deliveries | WIND_REPORT: 7 s to it, 19 s with it, +110 Cr
+COURIER | 2.6 min | 90 Cr | 12 Rep | 8 deliveries | BOUGHT LINEKEEPER
+WANDERER | 2.8 min | 1220 Cr | 14 Rep | 9 deliveries | EMPTY_SPOOLS: 1 s to it, 31 s with it, +180 Cr
+WANDERER | 2.9 min | 1320 Cr | 15 Rep | 10 deliveries | LOCAL: 1 s to it, 1 s with it, +100 Cr
+WANDERER | 3.0 min | 1440 Cr | 16 Rep | 11 deliveries | TOWER: 1 s to it, 8 s with it, +120 Cr
+WANDERER | 3.3 min | 1520 Cr | 17 Rep | 12 deliveries | GRAIN: 5 s to it, 9 s with it, +80 Cr
+WANDERER | 3.5 min | 1600 Cr | 18 Rep | 13 deliveries | BROKEN_PADDLE: 1 s to it, 11 s with it, +80 Cr
+WANDERER | 3.5 min | 1600 Cr | 18 Rep | 13 deliveries | LICENCE GARDEN_RUNNER
+COURIER | 3.9 min | 230 Cr | 14 Rep | 9 deliveries | RETURN: 72 s to it, 7 s with it, +140 Cr
+COURIER | 3.9 min | 330 Cr | 15 Rep | 10 deliveries | LOCAL: 1 s to it, 1 s with it, +100 Cr
+COURIER | 4.0 min | 450 Cr | 16 Rep | 11 deliveries | TOWER: 1 s to it, 6 s with it, +120 Cr
+COURIER | 4.2 min | 570 Cr | 17 Rep | 12 deliveries | PRODUCE: 3 s to it, 7 s with it, +120 Cr
+COURIER | 4.6 min | 710 Cr | 19 Rep | 13 deliveries | UPPER: 2 s to it, 24 s with it, +140 Cr
+COURIER | 4.6 min | 710 Cr | 19 Rep | 13 deliveries | LICENCE GARDEN_RUNNER
+COURIER | 4.7 min | 850 Cr | 21 Rep | 14 deliveries | RETURN: 1 s to it, 5 s with it, +140 Cr
+COURIER | 4.9 min | 930 Cr | 22 Rep | 15 deliveries | MORNING_SORT: 1 s to it, 10 s with it, +80 Cr
+WANDERER | 4.9 min | 1760 Cr | 20 Rep | 14 deliveries | SEEDLINGS: 55 s to it, 32 s with it, +160 Cr (condition 100)
+WANDERER | 5.3 min | 1850 Cr | 21 Rep | 15 deliveries | WINTER_SEED: 1 s to it, 19 s with it, +90 Cr
+WANDERER | 5.6 min | 1940 Cr | 22 Rep | 16 deliveries | POTTED_HERBS: 1 s to it, 18 s with it, +90 Cr (condition 100)
+WANDERER | 5.7 min | 2010 Cr | 23 Rep | 17 deliveries | TINCTURE: 1 s to it, 10 s with it, +70 Cr
+WANDERER | 6.0 min | 2180 Cr | 25 Rep | 18 deliveries | WIND_CURE: 1 s to it, 16 s with it, +170 Cr
+COURIER | 6.1 min | 1090 Cr | 24 Rep | 16 deliveries | SEEDLINGS: 39 s to it, 32 s with it, +160 Cr (condition 100)
+WANDERER | 6.3 min | 2250 Cr | 26 Rep | 19 deliveries | KITE_PAPER: 7 s to it, 7 s with it, +70 Cr
+COURIER | 6.4 min | 1180 Cr | 25 Rep | 17 deliveries | WINTER_SEED: 1 s to it, 19 s with it, +90 Cr
+WANDERER | 6.6 min | 2360 Cr | 27 Rep | 20 deliveries | WIND_REPORT: 1 s to it, 19 s with it, +110 Cr
+COURIER | 6.7 min | 80 Cr | 25 Rep | 17 deliveries | BOUGHT MK3
+COURIER | 6.9 min | 150 Cr | 26 Rep | 18 deliveries | TINCTURE: 1 s to it, 10 s with it, +70 Cr
+WANDERER | 7.3 min | 2540 Cr | 29 Rep | 21 deliveries | EMPTY_SPOOLS: 1 s to it, 43 s with it, +180 Cr
+WANDERER | 7.3 min | 2640 Cr | 30 Rep | 22 deliveries | LOCAL: 1 s to it, 1 s with it, +100 Cr
+COURIER | 7.4 min | 320 Cr | 28 Rep | 19 deliveries | WIND_CURE: 1 s to it, 30 s with it, +170 Cr
+WANDERER | 7.5 min | 2760 Cr | 31 Rep | 23 deliveries | TOWER: 1 s to it, 8 s with it, +120 Cr
+COURIER | 7.7 min | 390 Cr | 29 Rep | 20 deliveries | KITE_PAPER: 7 s to it, 7 s with it, +70 Cr
+WANDERER | 7.7 min | 2840 Cr | 32 Rep | 24 deliveries | GRAIN: 5 s to it, 9 s with it, +80 Cr
+WANDERER | 7.9 min | 2920 Cr | 33 Rep | 25 deliveries | BROKEN_PADDLE: 1 s to it, 11 s with it, +80 Cr
+COURIER | 8.5 min | 550 Cr | 31 Rep | 21 deliveries | SEEDLINGS: 20 s to it, 32 s with it, +160 Cr (condition 100)
+WANDERER | 8.6 min | 3060 Cr | 35 Rep | 26 deliveries | RETURN: 38 s to it, 5 s with it, +140 Cr
+COURIER | 9.0 min | 700 Cr | 33 Rep | 22 deliveries | LAMP_OIL: 1 s to it, 28 s with it, +150 Cr
+COURIER | 9.3 min | 790 Cr | 34 Rep | 23 deliveries | WATER_BOOK: 1 s to it, 14 s with it, +90 Cr
+WANDERER | 9.8 min | 3200 Cr | 37 Rep | 27 deliveries | UPPER: 1 s to it, 67 s with it, +140 Cr
+COURIER | 9.9 min | 1030 Cr | 36 Rep | 24 deliveries | SPRING_WATER: 1 s to it, 39 s with it, +240 Cr
+COURIER | 10.2 min | 1200 Cr | 38 Rep | 25 deliveries | WIND_CURE: 1 s to it, 16 s with it, +170 Cr
+COURIER | 10.2 min | 1200 Cr | 38 Rep | 25 deliveries | LICENCE HARBOR_COURIER
+WANDERER | 10.9 min | 3360 Cr | 39 Rep | 28 deliveries | SEEDLINGS: 32 s to it, 32 s with it, +160 Cr (condition 100)
+WANDERER | 10.9 min | 3360 Cr | 39 Rep | 28 deliveries | LICENCE HARBOR_COURIER
+COURIER | 11.3 min | 1290 Cr | 39 Rep | 26 deliveries | MANIFEST: 57 s to it, 9 s with it, +90 Cr
+WANDERER | 11.3 min | 3510 Cr | 41 Rep | 29 deliveries | LAMP_OIL: 1 s to it, 28 s with it, +150 Cr
+COURIER | 11.5 min | 1370 Cr | 40 Rep | 27 deliveries | SEALED_CRATE: 1 s to it, 8 s with it, +80 Cr
+WANDERER | 11.6 min | 3600 Cr | 42 Rep | 30 deliveries | WATER_BOOK: 1 s to it, 14 s with it, +90 Cr
+WANDERER | 12.2 min | 3840 Cr | 44 Rep | 31 deliveries | SPRING_WATER: 1 s to it, 38 s with it, +240 Cr
+WANDERER | 12.5 min | 4010 Cr | 46 Rep | 32 deliveries | WIND_CURE: 1 s to it, 16 s with it, +170 Cr
+COURIER | 12.9 min | 70 Cr | 40 Rep | 27 deliveries | BOUGHT FRAGILE_CRADLE
+WANDERER | 13.4 min | 4100 Cr | 47 Rep | 33 deliveries | MANIFEST: 46 s to it, 9 s with it, +90 Cr
+WANDERER | 13.6 min | 4180 Cr | 48 Rep | 34 deliveries | SEALED_CRATE: 1 s to it, 8 s with it, +80 Cr
+WANDERER | 14.0 min | 4260 Cr | 49 Rep | 35 deliveries | CAST_OFF: 16 s to it, 10 s with it, +80 Cr
+COURIER | 14.8 min | 260 Cr | 42 Rep | 28 deliveries | BALLAST_BOOK: 61 s to it, 51 s with it, +190 Cr
+WANDERER | 14.9 min | 4400 Cr | 51 Rep | 36 deliveries | HOT_SUPPER: 17 s to it, 32 s with it, +140 Cr
+COURIER | 15.0 min | 340 Cr | 43 Rep | 29 deliveries | CAST_OFF: 1 s to it, 10 s with it, +80 Cr
+WANDERER | 15.2 min | 4480 Cr | 52 Rep | 37 deliveries | TOP_LINE: 13 s to it, 9 s with it, +80 Cr
+COURIER | 15.6 min | 480 Cr | 45 Rep | 30 deliveries | HOT_SUPPER: 17 s to it, 24 s with it, +140 Cr
+WANDERER | 16.0 min | 4710 Cr | 54 Rep | 38 deliveries | STORM_CARD: 1 s to it, 49 s with it, +230 Cr
+COURIER | 16.1 min | 560 Cr | 46 Rep | 31 deliveries | TOP_LINE: 13 s to it, 13 s with it, +80 Cr
+WANDERER | 16.5 min | 4890 Cr | 56 Rep | 39 deliveries | EMPTY_SPOOLS: 1 s to it, 28 s with it, +180 Cr
+WANDERER | 16.6 min | 4990 Cr | 57 Rep | 40 deliveries | LOCAL: 1 s to it, 1 s with it, +100 Cr
+WANDERER | 16.7 min | 5110 Cr | 58 Rep | 41 deliveries | TOWER: 1 s to it, 6 s with it, +120 Cr
+COURIER | 16.8 min | 790 Cr | 48 Rep | 32 deliveries | STORM_CARD: 1 s to it, 40 s with it, +230 Cr
+COURIER | 17.5 min | 970 Cr | 50 Rep | 33 deliveries | EMPTY_SPOOLS: 1 s to it, 43 s with it, +180 Cr
+COURIER | 17.5 min | 1070 Cr | 51 Rep | 34 deliveries | LOCAL: 1 s to it, 1 s with it, +100 Cr
+COURIER | 17.7 min | 1190 Cr | 52 Rep | 35 deliveries | TOWER: 1 s to it, 8 s with it, +120 Cr
+WANDERER | 17.9 min | 5250 Cr | 60 Rep | 42 deliveries | RETURN: 67 s to it, 6 s with it, +140 Cr
+COURIER | 17.9 min | 1270 Cr | 53 Rep | 36 deliveries | GRAIN: 5 s to it, 9 s with it, +80 Cr
+COURIER | 18.1 min | 1350 Cr | 54 Rep | 37 deliveries | BROKEN_PADDLE: 1 s to it, 10 s with it, +80 Cr
+WANDERER | 18.3 min | 5390 Cr | 62 Rep | 43 deliveries | UPPER: 1 s to it, 24 s with it, +140 Cr
+WANDERER | 18.4 min | 5530 Cr | 64 Rep | 44 deliveries | RETURN: 1 s to it, 5 s with it, +140 Cr
+WANDERER | 18.4 min | 5630 Cr | 65 Rep | 45 deliveries | LOCAL: 1 s to it, 1 s with it, +100 Cr
+WANDERER | 18.4 min | 5630 Cr | 65 Rep | 45 deliveries | LICENCE CAPITAL_COURIER
+WANDERER | 18.5 min | 5750 Cr | 66 Rep | 46 deliveries | TOWER: 1 s to it, 6 s with it, +120 Cr
+WANDERER | 18.7 min | 5870 Cr | 67 Rep | 47 deliveries | PRODUCE: 3 s to it, 7 s with it, +120 Cr
+WANDERER | 18.9 min | 5950 Cr | 68 Rep | 48 deliveries | MORNING_SORT: 2 s to it, 10 s with it, +80 Cr
+WANDERER | 18.9 min | 5950 Cr | 68 Rep | 48 deliveries | END
+COURIER | 19.9 min | 1490 Cr | 56 Rep | 38 deliveries | RETURN: 101 s to it, 7 s with it, +140 Cr
+COURIER | 19.9 min | 1590 Cr | 57 Rep | 39 deliveries | LOCAL: 1 s to it, 1 s with it, +100 Cr
+COURIER | 20.0 min | 1710 Cr | 58 Rep | 40 deliveries | TOWER: 1 s to it, 6 s with it, +120 Cr
+COURIER | 20.5 min | 1850 Cr | 60 Rep | 41 deliveries | RETURN: 19 s to it, 5 s with it, +140 Cr
+COURIER | 21.3 min | 50 Cr | 60 Rep | 41 deliveries | BOUGHT FREIGHT_HARNESS
+COURIER | 22.1 min | 190 Cr | 62 Rep | 42 deliveries | HOT_SUPPER: 15 s to it, 32 s with it, +140 Cr
+COURIER | 22.8 min | 420 Cr | 64 Rep | 43 deliveries | STORM_CARD: 1 s to it, 40 s with it, +230 Cr
+COURIER | 23.2 min | 580 Cr | 66 Rep | 44 deliveries | SEEDLINGS: 1 s to it, 20 s with it, +160 Cr (condition 100)
+COURIER | 23.2 min | 580 Cr | 66 Rep | 44 deliveries | LICENCE CAPITAL_COURIER
+COURIER | 23.6 min | 730 Cr | 68 Rep | 45 deliveries | LAMP_OIL: 1 s to it, 28 s with it, +150 Cr
+COURIER | 23.9 min | 820 Cr | 69 Rep | 46 deliveries | WATER_BOOK: 1 s to it, 14 s with it, +90 Cr
+COURIER | 24.4 min | 1060 Cr | 71 Rep | 47 deliveries | SPRING_WATER: 1 s to it, 32 s with it, +240 Cr
+COURIER | 24.4 min | 1060 Cr | 71 Rep | 47 deliveries | END

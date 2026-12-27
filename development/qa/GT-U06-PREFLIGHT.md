@@ -13,7 +13,7 @@ As seções 1 a 6 são a medida da **build J** e ficam como histórico. Esta se�
 | Tipos de carga | 1 | normal, frágil, pesada e expressa |
 | Missões | 12 | 13 e um capítulo de oito páginas |
 | Dados de arte na entrada | 57,7 MB para todos | 23,8 MB; o resto por aproximação |
-| Tempo até a última licença, por roteiro | não existia | @@LAST@@ |
+| Tempo até a última licença, por roteiro | não existia | 18,4 min sem comprar nada · 23,2 min comprando |
 
 **O que continua sem teste, igual à J:** celular físico e 30 FPS · Data Store real · internet entre máquinas · jogador novo sem instrução · revisão dos criadores. São esses os itens que decidem o U-GATE; nenhum deles pode ser resolvido por mais código local.
 
