@@ -5,7 +5,7 @@
     Needs only Windows PowerShell 5.1.
 
 .DESCRIPTION
-    Two steps: tools/build-art.ps1 (original models and drawn architecture -> data) and tools/build-place.ps1
+    Checks the texts (tools/check-strings.ps1), then two steps: tools/build-art.ps1 (original models and drawn architecture -> data) and tools/build-place.ps1
     (town.project.json -> place file).
 
     The approved and frozen builds are never written by this script:
@@ -33,5 +33,6 @@ function Invoke-Step([string]$script, [string[]]$arguments) {
     & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot $script) @arguments
     if ($LASTEXITCODE -ne 0) { throw "$script failed" }
 }
+Invoke-Step 'check-strings.ps1' @()
 Invoke-Step 'build-art.ps1' @()
 Invoke-Step 'build-place.ps1' @('-Project', 'town.project.json', '-Output', $Output)

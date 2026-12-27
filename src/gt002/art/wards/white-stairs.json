@@ -100,7 +100,7 @@
       ["lantern", -760, 400, 12], ["lantern", -710, 400, 12], ["lantern", -684, 400, -30], ["lantern", -684, 400, 50], ["lantern", -786, 400, -20], ["lantern", -786, 400, 30], ["lantern", -735, 400, -56], ["lantern", -735, 400, 80],
       ["checkpoint", "CP_WHITE_STAIRS", -700, 390.1, -56, 8, 6], ["checkpoint", "CP_SQUARE_WEST", -786, 390.1, 74, 6, 8],
       ["person", "Petitioner", "TownsfolkSimple", -683.6, 390, -24, 90, { "groups": ["Person3"] }], ["person", "Gardener2", "TownsfolkSimple", -735, 390, 79, 0, { "groups": ["Person1"] }],
-      ["sign", "sign.square", -685.4, 400, -59.6, 180, 8, 1.2], ["sign", "sign.square", -770, 400, 83.6, 0, 8, 1.2], ["sign", "sign.to.archive", -789.6, 400, -40, -90, 8, 1.2], ["sign", "sign.to.observatory", -789.6, 400, 58, -90, 9, 1.2],
+      ["sign", "sign.whitesquare", -685.4, 400, -59.6, 180, 8, 1.2], ["sign", "sign.whitesquare", -770, 400, 83.6, 0, 8, 1.2], ["sign", "sign.to.archive", -789.6, 400, -40, -90, 8, 1.2], ["sign", "sign.to.observatory", -789.6, 400, 58, -90, 9, 1.2],
 
       ["gate", "ARCHIVE_STAIR", "WHITE_STAIRS", "ARCHIVE_HILL", [-786, 390, -40], [-793, 390, -40], [-790.6, -789.4, 389.4, 399.4, -43.6, -36.4]],
       ["gate", "OBSERVATORY_STAIR", "WHITE_STAIRS", "OBSERVATORY_QUAY", [-786, 390, 58], [-793, 390, 58], [-790.6, -789.4, 389.4, 399.4, 54.4, 61.6]],

@@ -17,7 +17,7 @@ Dê **Play** e jogue como quem nunca viu o jogo.
 Pare o Play. Para não esperar uma hora, cole isto na **barra de comandos**, ainda em modo de edição, e dê Play de novo. É só para este teste: feche o arquivo **sem salvar** no fim.
 
 ```lua
-local s = Instance.new("Script") s.Name = "PlaytestStart" s.Source = [[local PS = require(script.Parent:WaitForChild("GravityTownServer"):WaitForChild("Profile"):WaitForChild("ProfileService")) local L = require(game.ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Licenses")) local function give(p) local a repeat task.wait(0.2) a = PS.getAccount(p) until a a.credits, a.reputation, a.shiftSkipped = 9000, 70, true for i = 2, #L.Order do a.licenses[L.Order[i]] = os.time() end PS.changed(p) end game.Players.PlayerAdded:Connect(give) for _, p in game.Players:GetPlayers() do task.spawn(give, p) end]] s.Parent = game.ServerScriptService
+local s = Instance.new("Script") s.Name = "PlaytestStart" s.Source = [=[local PS = require(script.Parent:WaitForChild("GravityTownServer"):WaitForChild("Profile"):WaitForChild("ProfileService")) local L = require(game.ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Licenses")) local function give(p) local a repeat task.wait(0.2) a = PS.getAccount(p) until a a.credits, a.reputation, a.shiftSkipped = 9000, 70, true for i = 2, #L.Order do a.licenses[L.Order[i]] = os.time() end PS.changed(p) end game.Players.PlayerAdded:Connect(give) for _, p in game.Players:GetPlayers() do task.spawn(give, p) end]=] s.Parent = game.ServerScriptService
 ```
 
 Você começa com as cinco licenças e 9.000 Credits, sem nenhum equipamento. Em ≡ › **EQUIPMENT** escolha uma peça e use **SHOW ME THE WAY**: o guia leva até quem vende.

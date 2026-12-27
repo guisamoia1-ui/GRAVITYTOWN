@@ -61,7 +61,7 @@ local function licenseLines(): (string, string)
 	local held = Licenses.current(licenses)
 	local title = UptownStrings.get(`license.{held}`)
 	if Chapter.isComplete(snapshot) then
-		title = UptownStrings.get("menu.title", { license = title, title = UptownStrings.get(Chapter.TITLE) })
+		title = UptownStrings.get("menu.courier", { license = title, title = UptownStrings.get(Chapter.TITLE) })
 	end
 	local progress = Licenses.progress({ reputation = snapshot.reputation, delivered = delivered, licenses = licenses })
 	if progress then

@@ -28,7 +28,7 @@
       ["prop", "Bench", 384, 32, 30, 0, {}], ["prop", "Bench", 384, 32, 10, 180, {}], ["prop", "Fountain", 390, 32, -4, 0, {}],
       ["prop", "Kite", 366, 53, -20, 20, {}], ["prop", "Kite", 402, 52, 44, -30, {}], ["prop", "Kite", 424, 54, -8, 60, {}], ["prop", "Kite", 356, 52, 30, 90, {}], ["prop", "WindmillSmall", 412, 32, 46, 90, {}],
       ["checkpoint", "CP_KITE_GREEN", 334, 32.1, 6, 6, 8], ["person", "Gardener", "TownsfolkSimple", 446.6, 32, 40, 90, { "groups": ["Person2"] }], ["person", "KiteChild", "TownsfolkSimple", 334, 32, 34, -90, { "groups": ["Person1"] }],
-      ["sign", "sign.kitegreen", 330.4, 40.2, 20, 90, 7, 1.2], ["sign", "sign.rise", 449.6, 40.8, 2, 90, 7, 1.2],
+      ["sign", "sign.kitegreen", 330.4, 40.2, 20, 90, 7, 1.2], ["sign", "sign.windmill", 449.6, 40.8, 2, 90, 7, 1.2],
 
       ["floor", "UpdraftFoot", 466, 500, 32, -40, -28, {}],
       ["drop", "Updraft", 466, 500, 32, 62, -40, -28, [["-x", -40, -28, 31, 42], ["+x", -40, -28, 49, 61]], { "ground": true }],
@@ -48,7 +48,7 @@
       ["person", "Verity", "CafeRegular", 536.6, 50, 2, 90, {}], ["sign", "sign.windhouse", 525.7, 60.6, 2, 90, 10, 1.4],
       ["prop", "WindmillSmall", 520, 50, 26, 90, { "scale": 1.15 }], ["prop", "WindmillSmall", 520, 50, -22, 90, { "scale": 1.15 }], ["prop", "Windsock", 532, 50, 28, 0, {}], ["prop", "Telescope", 532, 50, -28, 200, {}], ["prop", "Tree", 514, 50, 14, 0, {}], ["prop", "FlowerBed", 516, 50, -10, 90, {}],
       ["lamp", 512, 50, -20], ["lamp", 512, 50, 22], ["ring", 514, 50, 8.6], ["ring", 514, 50, -4.6],
-      ["checkpoint", "CP_WINDMILL_RISE", 504, 50.1, 20, 6, 8], ["sign", "sign.rise", 500.4, 58.2, 2, 90, 7, 1.2],
+      ["checkpoint", "CP_WINDMILL_RISE", 504, 50.1, 20, 6, 8], ["sign", "sign.windmill", 500.4, 58.2, 2, 90, 7, 1.2],
 
       ["gate", "HERB_LIFT", "KITE_GREEN", "APOTHECARY_WALK", [504, 50, 32], [504, 50, 39], [500.4, 507.6, 49.4, 59.4, 35.4, 36.6]], ["sign", "sign.to.apothecary", 504, 59.8, 35.6, 0, 7, 1.1],
       ["bounds", 272, 340, -6, 60, -8, 62], ["bounds", 322, 474, 18, 80, -48, 68], ["bounds", 460, 552, 18, 94, -48, 46]

@@ -40,7 +40,7 @@ local function recordOf(view: Courier.View): any
 end
 
 local function mark(done: boolean, text: string): string
-	return if done then `<font color="rgb(140,226,158)">■ {text}</font>` else `□ {text}`
+	return if done then `<font color="rgb(140,226,158)">■\u{A0}{text}</font>` else `□\u{A0}{text}`
 end
 
 local function names(marks: { { id: string, done: boolean } }): string

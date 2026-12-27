@@ -64,7 +64,7 @@ return {
 		["sign.to.chimney"] = "CHIMNEY ROW",
 		["sign.chimney"] = "CHIMNEY ROW",
 		["sign.stack"] = "STACK WALK",
-		["sign.bakery"] = "IGNACE  ·  BAKER",
+		["sign.ignace"] = "IGNACE  ·  BAKER",
 		["sign.smithy"] = "PETRA  ·  SMITH",
 		["sign.flue.up"] = "THE FLUE  ·  UP ONLY",
 		["sign.flue.down"] = "THE FLUE  ·  DOWN ONLY",

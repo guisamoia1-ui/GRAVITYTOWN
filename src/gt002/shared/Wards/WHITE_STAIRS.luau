@@ -149,7 +149,7 @@ return {
 		["sign.registry"] = "THE REGISTRY",
 		["sign.letterhall"] = "THE LETTER HALL",
 		["sign.chancery"] = "THE CHANCERY",
-		["sign.square"] = "WHITE SQUARE",
+		["sign.whitesquare"] = "WHITE SQUARE",
 		["sign.to.square"] = "WHITE SQUARE",
 		["sign.to.archive"] = "ARCHIVE HILL",
 		["sign.to.observatory"] = "OBSERVATORY",
