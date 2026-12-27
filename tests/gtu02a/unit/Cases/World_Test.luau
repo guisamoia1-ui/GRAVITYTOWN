@@ -353,6 +353,34 @@ return function(t: any)
 		end
 	end)
 
+	test("whoever stands at a counter never sees the back of a wall", function()
+		local CameraWalls = require(game.StarterPlayer.StarterPlayerScripts.GravityTownClient.CameraWalls)
+		local held, thick, bad = CameraWalls.boxes(), {}, {}
+		for _, ward in (workspace :: any).UptownWards:GetChildren() do
+			for _, part in ward.Solid:GetChildren() do
+				local size = part.Size
+				if (part.Name == "WALL" or part.Name == "HOUSE") and size.Y >= 7 and math.min(size.X, size.Z) >= 0.7 then
+					table.insert(thick, { cframe = part.CFrame, half = size / 2 })
+				end
+			end
+		end
+		expect.truthy(#thick > 100)
+		for id in DeliveryConfig.Terminals do
+			local focus = (Terminals.getPart(id) :: BasePart).Position + Vector3.new(0, 4.2, 0)
+			for turn = 0, 15 do
+				local offset = CFrame.Angles(0, turn * math.pi / 8, 0):VectorToWorldSpace(Vector3.new(0, 0.2, 1)).Unit * 16
+				local place, wall = CameraWalls.distance(focus, offset, held), CameraWalls.distance(focus, offset, thick)
+				if place > wall + 0.01 then
+					table.insert(bad, string.format("%s at %d degrees: camera %.1f away, wall in front of %.1f", id, turn * 22.5, place, wall))
+				end
+			end
+			task.wait()
+		end
+		if #bad > 0 then
+			error(`{#bad}: {table.concat(bad, "; ", 1, math.min(12, #bad))}`)
+		end
+	end)
+
 	test("the marker offers gravity's quick way only in the phase that carries", function()
 		local garden, dock = Vector3.new(-90.5, 3, 6), Vector3.new(-128, 93, 6)
 		local function first(from: Vector3, to: Vector3, phase: string): any
