@@ -73,7 +73,7 @@ end
 
 local moveBinding = scripted(player:WaitForChild("InputContexts"):WaitForChild("CharacterContext"):WaitForChild("MoveAction"))
 local interactBinding = scripted(GravityTown:WaitForChild("CourierContext"):WaitForChild("InteractAction"))
-local recoverBinding = scripted((player :: any).GravityLabContext:WaitForChild("RecoverAction"))
+local recoverBinding = scripted(player:WaitForChild("GravityLabContext"):WaitForChild("RecoverAction"))
 
 local function root(): BasePart
 	local character = player.Character or player.CharacterAdded:Wait()
