@@ -43,3 +43,7 @@ Atualização v1.1: para objetos/cidade vistos nas fitas originais UPtown, [VHS_
 
 ## D-SCALE-01 e D-AUTO-01 — Functional Complete First
 Leia [padrão escalável](development/SCALABLE_PRODUCTION_STANDARD.md), [política de assets](development/REPOSITORY_ASSET_POLICY.md) e [fila autônoma Uptown](prompts/GT-UPTOWN-AUTONOMOUS-FUNCTIONAL-ALPHA.md). Priorize loop completo, continuidade, extensibilidade/IDs/config, dados, multiplayer e UX essencial; refinamentos P2/P3 em lotes. Quando o criador enviar o prompt, produza candidatos locais sucessivos sem aguardar revisão estética; validação de release e autorizações externas permanecem obrigatórias. Não crie conteúdo Downtown antes de U-GATE. Vídeos reais no chat primeiro, preservação histórica e registro; ver archive/log. Nunca sobrescrever status mais recente.
+
+
+## D-K-01 — candidato K
+Próximo escopo após J: [prompt](prompts/GT-U06-BUILD-K-FUNCTIONAL-COMPLETION.md), [design](systems/GT-U06-PROGRESSION-AND-EQUIPMENT.md), [REF-K01](references/boards/REF-K01-uptown-equipment.png). Nenhuma aprovação de U-GATE, publicação, Downtown ou Robux. Progressão tranca trabalho, não rua; gear opcional de Credits; testes externos não inferidos. Preservar J e arquivo audiovisual.

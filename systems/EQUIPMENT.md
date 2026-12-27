@@ -22,3 +22,7 @@ Equipamentos são extensão da habilidade gravitacional, não somente números. 
 
 ## Build inicial
 GT-001: âncora básica (gancho dummy/simples só se pré-requisito), força regulável, sem loja. GT-002: gancho de navegação e caixa, primeira melhoria de controle/alcance. GT-003: variantes e reputação. Depois expandir, nunca criar catálogo inteiro antes de movimentação.
+
+
+## Build K — primeira extensão
+[Especificação executável](GT-U06-PROGRESSION-AND-EQUIPMENT.md) e [prancha original REF-K01](../references/boards/REF-K01-uptown-equipment.png) com [brief por painel](../references/REF-K01-EQUIPMENT-BRIEF.md). MK2 + cinco itens funcionais via Credits opcionais; não antecipar o restante do catálogo, Robux ou combate.

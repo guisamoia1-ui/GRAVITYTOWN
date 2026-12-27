@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "concept_reference_baseline",
   "project": "GRAVITYTOWN",
   "origin": "Pranchas originais geradas para este projeto por IA; aprovadas como direção de referência inicial para revisão dos criadores, não assets 3D nem especificações funcionais. Não copiar obras existentes.",
@@ -135,6 +135,32 @@
       ],
       "sha": "d30f37f45945da8301de40b31b5cfc0ab4a0c500",
       "read_before_asset_creation": true
+    },
+    {
+      "id": "REF-K01-uptown-equipment",
+      "path": "references/boards/REF-K01-uptown-equipment.png",
+      "title": "Build K — seis equipamentos de Uptown",
+      "phase": "GT-U06 / candidate K",
+      "panel_order": [
+        "01 top_left",
+        "02 top_middle",
+        "03 top_right",
+        "04 bottom_left",
+        "05 bottom_middle",
+        "06 bottom_right"
+      ],
+      "panels": [
+        "Gravity Controller Mk II",
+        "Linekeeper Harness",
+        "Gravity Controller Mk III",
+        "Fragile Cargo Cradle",
+        "Freight Harness",
+        "Windrunner Core"
+      ],
+      "sha": "7719e2ad56f4a0217f4b69d79d020bbab1f50275",
+      "origin": "IA original para MISTERS Studio em 27/12/2026, não asset implementado",
+      "read_before_asset_creation": true,
+      "brief": "references/REF-K01-EQUIPMENT-BRIEF.md"
     }
   ],
   "vhs_reference_catalog": "references/VHS_UPTOWN_CANON.md",

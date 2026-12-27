@@ -133,3 +133,7 @@ Tarefas previstas: GT-007, GT-009, GT-010 após gates.
 
 ## REF-U01 — UPtown Metropolis / masterplan
 [Imagem panorâmica original](boards/REF-U01-uptown-metropolis.png), 26/12/2026, IA para MISTERS Studio. Conceito de visão artística, NÃO screenshot, resultado de Roblox, topologia literal ou autorização de features. Primeiro plano: avatar/mercado/arcada, corrimão e pedra; meio: estação, quiosques, caminhos; fundo: skyline vertical em camadas (jardins, porto, capital), haze e torre-relógio. Use [masterplan](../world/UPTOWN_MASTERPLAN.md) para orçamento e aplicação por etapa. GT002.B somente hero strip de Old UPtown, Roof 7 e vista futura leve; demais regiões depois, Downtown bloqueado até U-GATE. Fitas originais permanecem referência primária.
+
+
+## REF-K01 — equipamentos de Uptown (build K)
+[Prancha original 3×2, seis painéis](boards/REF-K01-uptown-equipment.png) · [brief por painel com IDs e referências](REF-K01-EQUIPMENT-BRIEF.md). 01 MK2, 02 Linekeeper, 03 MK3, 04 Fragile Cradle, 05 Freight Harness, 06 Windrunner. Conceito original IA, não modelos prontos. Painel 06 exige montagem compacta no peito/lateral. Usar junto de REF-004/005/008/009/006, VHS e assets próprios.

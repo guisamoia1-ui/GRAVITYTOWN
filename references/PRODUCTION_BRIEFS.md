@@ -55,3 +55,7 @@ Refs REF-008 A–D, REF-009 A–D, REF-004 A/B.
 
 ## G. HUD e sinalização
 Refs REF-001 D (relógios analógicos), REF-008 A/B (placas/rotas e cor de segurança), REF-004/009 (dial), systems/PLAYER_EXPERIENCE.md. Direção: painel discreto com tipografia clara, iconografia de seta/carga/gancho, espaço para tempo/fase e objetivo sem esconder mundo. Não copiar interface existente; projeto de UI visual dedicado será adicionado quando houver build e layout real. Testar mobile, contraste, dimensões de toque, movimento reduzido e opção a sinais sonoros. 
+
+
+## Build K — lote funcional de equipamento
+Ler [prancha REF-K01](boards/REF-K01-uptown-equipment.png) e [brief de seis painéis](REF-K01-EQUIPMENT-BRIEF.md). Cada peça encaixe único e função real na [especificação K](../systems/GT-U06-PROGRESSION-AND-EQUIPMENT.md), R15 e fallback medido, não criar props genéricos ou publicar/importar terceiros.
