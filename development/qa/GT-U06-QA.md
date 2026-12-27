@@ -81,3 +81,21 @@ Suíte `ROUTES`: dois clientes, um sem comprar nada e outro com todos os equipam
 - **O equipamento quase não muda o tempo destas rotas**, porque o guia já escolhe o melhor caminho e as subidas são curtas. Ele muda o controle, o alcance e o que se perde numa queda. Os criadores precisam sentir se isso basta.
 - Duas linhas da suíte ficaram sem número: em DOWN parado para sempre, o guia manda esperar a virada no pé do Grain Hoist, porque a espera é mais curta do que a volta coberta. No jogo a virada vem em até 60 s. A volta coberta existe e foi medida no mapa.
 
+## K4. História, interface e entrega da arte
+**The Courier's Ledger.** O capítulo junta o que a cidade já tinha: oito páginas, do primeiro turno a The Last Page. Cada página cheia ganha uma frase; no fim vem o título gratuito **Uptown Courier**. A única missão nova passa por Elspeth, Cordelia e Mara. Ela deixa uma pista original: três recibos da noite anterior à primeira virada, carimbados UP ONLY, e um pacote para uma rua que não existe.
+
+**Interface.** O menu ganhou EQUIPMENT e LEDGER. Os dois painéis têm um desenho próprio para celular em pé. O quadro de contratos mostra o tipo de carga, o bônus expresso e o prazo **antes** de aceitar. O cartão mostra a condição da carga e o tempo que resta.
+
+**Arte por aproximação (GT-U06-N1).** Tamanho dos dados dentro do arquivo, não tráfego de rede:
+
+| | Build J | Build K |
+|---|---:|---:|
+| Enviado a todos na entrada | 57,7 MB (uns 20,6 MB comprimidos) | **23,8 MB** (uns 8,7 MB) |
+| Enviado só a quem se aproxima | — | 35,3 MB no total, de 2,5 a 5,9 MB por bairro |
+
+- O servidor só entrega nomes de uma lista fixa, um de cada vez, com cota por pessoa. Pedidos inventados, repetidos ou malformados não recebem nada.
+- Pisos, paredes, redes, argolas, balcões e checkpoints **não** dependem disso: estão sempre no lugar.
+- **Defeito encontrado e corrigido:** na primeira versão, tudo ia de uma vez, e depois de um salto pela cidade as mensagens do jogo esperavam atrás de 12 MB de desenhos; uma resposta passou de 2,5 s. Agora as peças saem em ritmo constante, o bairro mais próximo primeiro. Medido: no pior caso, a resposta leva 51 ms durante a mesma entrega.
+- O preço: quem é **teleportado** para outro distrito vê a silhueta por uns 6 s. Andando ou voando, o bairro chega antes da pessoa.
+- Tudo isso foi medido neste PC. **Nada aqui prova** tempo de entrada em rede móvel nem 30 FPS em celular.
+

@@ -1,7 +1,23 @@
 # GT-U06 — preflight local de Uptown integrada
 
-**Data:** 2026-12-27 · **Build:** J, candidata local ([QA](GT-U05-QA.md) · [manifesto](../../build/BUILD_MANIFEST.md))
+**Data:** 2026-12-27 · **Builds:** J, medida aqui, e K, que veio depois ([QA da J](GT-U05-QA.md) · [QA da K](GT-U06-QA.md) · [manifesto](../../build/BUILD_MANIFEST.md))
 **O U-GATE não está aprovado.** Este documento mede o que falta. Só os criadores podem aprovar, e Downtown continua bloqueado.
+
+## 0. O que a build K mudou (27/12/2026)
+As seções 1 a 6 são a medida da **build J** e ficam como histórico. Esta seção diz o que mudou com a [build K](GT-U06-QA.md). **O U-GATE continua sem aprovação.**
+
+| Assunto | Build J | Build K |
+|---|---|---|
+| Licenças | 2 | **5**, por distrito; travam trabalho, nunca ruas |
+| Itens à venda | 1, por 300 Cr | **6**, 7.950 Cr ao todo, em seis balcões |
+| Tipos de carga | 1 | normal, frágil, pesada e expressa |
+| Missões | 12 | 13 e um capítulo de oito páginas |
+| Dados de arte na entrada | 57,7 MB para todos | 23,8 MB; o resto por aproximação |
+| Tempo até a última licença, por roteiro | não existia | @@LAST@@ |
+
+**O que continua sem teste, igual à J:** celular físico e 30 FPS · Data Store real · internet entre máquinas · jogador novo sem instrução · revisão dos criadores. São esses os itens que decidem o U-GATE; nenhum deles pode ser resolvido por mais código local.
+
+**Ordem sugerida agora:** jogar a K com o [roteiro de 30 a 45 minutos](../GT-U06-RUNBOOK.md) → decidir ajustes → autorizar, ou não, uma publicação privada → celular e dados reais no mesmo dia → avaliar o U-GATE.
 
 ## 1. A cidade em números
 | | |

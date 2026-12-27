@@ -7,7 +7,7 @@
 -- Two to four minutes, by the length of the ward's work.
 --   StudioTestService:ExecuteMultiplayerTestAsync(1, { suite = "TOUR" })
 -- One courier walks from Dispatch to every ward that is open, one after the other, and back. About a minute for each ward.
---   StudioTestService:ExecuteMultiplayerTestAsync(1, { suite = "JOURNEY", gear = "BOTH" }) -- one buys, the other never does; true or false with one client
+--   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "JOURNEY", gear = "BOTH" }) -- one buys, the other never does; with one client, gear = true or false
 --   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "ROUTES" }) -- the special cargo, DOWN and UP, bare and with all equipment
 -- One courier starts with nothing and works up to the last licence under the real clock, buying equipment on the way or
 -- (gear = false) never. Nothing is granted. Half an hour or more; the diary is in the result, line by line.

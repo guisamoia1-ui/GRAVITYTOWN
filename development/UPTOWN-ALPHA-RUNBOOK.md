@@ -2,6 +2,7 @@
 
 > Candidatas locais da fila E–J. **Nenhuma está publicada**; o place privado continua com a build C. As builds e os hashes estão no [manifesto](../build/BUILD_MANIFEST.md).
 > No Studio o progresso fica só na memória daquela sessão e some ao parar o Play.
+> **Para a build K** use o [roteiro de 30 a 45 minutos](GT-U06-RUNBOOK.md): licenças, equipamentos, cargas e história. Este guia continua valendo para as ruas e os bairros.
 
 ## Jogar
 1. Abra a build mais nova do manifesto no Studio e dê **Play**.
