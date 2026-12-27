@@ -68,6 +68,7 @@ Pendências abertas pelo GT-001:
 | GT-U02B-Q1 | P3 | A suíte `GT005` falhou uma vez em oito: o convidado do P02 terminou com 0 Credits. Sem causa provada; o teste agora registra onde ele parou. |
 | GT-U03-C1 | P2 | **Corrigido** na build H: em salas com balcão, a câmera podia ficar atrás da parede dos fundos e a tela virava parede. As builds E, F e G, já congeladas, têm o defeito. |
 | GT-U03-Q1 | P3 | **Corrigido** na build I: quando uma parede prende a câmera perto do avatar, ele some aos poucos e volta inteiro depois. |
+| GT-U04-C1 | P2 | **Corrigido** na build I: ao descer uma escada aberta, a câmera ficava embaixo dela por uns 3 s. Pisos e escadas dos bairros agora a seguram. As builds E a H, já congeladas, têm o defeito. |
 | GT-U02A-C2 | P2 | A cidade leva 6 a 7 s para ser desenhada no PC de teste; medir em celular e, se preciso, montar o quarteirão também por partes. |
 
 ## Subtarefas GT-002
