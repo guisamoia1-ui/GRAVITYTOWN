@@ -1,0 +1,75 @@
+{
+  "id": "WATERSTAIR",
+  "district": "HANGING_GARDENS",
+  "about": "The canal keepers' stair: three basins, each with its gate, and the highest quick way of the gardens, a shaft beside the falls down to the Nursery. City axes: x east, z south, y the height of the city.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "FROM_NURSERY", -500, 222, -465, "-z", 7, 9],
+      ["gate", "WATER_STEPS", "GLASSHOUSE_TERRACES", "WATERSTAIR", [-500, 222, -461], [-500, 222, -468], [-503.6, -496.4, 221.4, 231.4, -465.6, -464.4]],
+      ["hall", "WaterSteps", "FROM_NURSERY", "LOWER_IN", { "level": 2 }],
+      ["deck", "LowerBasin", 242, 22, [
+        ["open", -544, -456, -560, -500, {}],
+        ["cover", -544, -504, -509, -500, {}], ["cover", -496, -456, -509, -500, {}],
+        ["cover", -504, -496, -560, -500, { "look": "glass" }],
+        ["cover", -544, -456, -560, -550, {}],
+        ["row", -544, -514, -576, -560, { "dir": "+z", "types": ["GB", "GA"] }],
+        ["room", -514, -484, -576, -560, { "dir": "+z", "door": -500, "high": 12 }],
+        ["row", -484, -456, -576, -560, { "dir": "+z", "types": ["GA", "GD"] }]
+      ], { "piers": -140, "portals": [["LOWER_IN", -500, -500, "+z", 7, 9], ["SECOND_STEPS", -456, -555, "+x", 7, 9]] }],
+      ["box", "Counter", -506, -494, 242, 245, -568, -566, { "look": "counter" }], ["terminal", "LOCK_KEEPER", -500, 242, -563.8],
+      ["prop", "Winch", -510, 242, -571, 0, {}], ["prop", "GoodsShelf", -489, 242, -573.4, 0, {}], ["lantern", -500, 254, -564],
+      ["person", "Marlow", "CafeRegular", -500, 242, -571, 180, {}], ["sign", "sign.lockkeeper", -500, 253, -559.7, 180, 11, 1.4],
+      ["box", "BasinWest", -538, -510, 242, 243.6, -544, -516, { "look": "block" }], ["box", "BasinWestWater", -536.8, -511.2, 243.6, 243.8, -542.8, -517.2, { "look": "water" }],
+      ["box", "BasinEast", -490, -464, 242, 243.6, -544, -516, { "look": "block" }], ["box", "BasinEastWater", -488.8, -465.2, 243.6, 243.8, -542.8, -517.2, { "look": "water" }],
+      ["prop", "WaterGate", -524, 242, -546, 0, {}], ["prop", "WaterGate", -477, 242, -546, 0, {}], ["prop", "Waterfall", -524, 242, -499.6, 0, {}], ["prop", "Waterfall", -477, 242, -499.6, 0, {}],
+      ["ring", -541, 242, -530], ["ring", -507, 242, -530], ["ring", -493, 242, -530], ["ring", -459, 242, -530],
+      ["lamp", -541, 242, -546], ["lamp", -459, 242, -512], ["prop", "Bench", -507.4, 242, -522, 90, {}], ["prop", "Planter", -507, 242, -540, 90, {}],
+      ["lantern", -500, 252, -520], ["lantern", -500, 252, -540], ["lantern", -470, 252, -555], ["lantern", -530, 252, -504.6],
+      ["checkpoint", "CP_WATERSTAIR", -486, 242.1, -504.5, 8, 7], ["person", "Angler2", "TownsfolkSimple", -535, 242, -507, 0, { "groups": ["Person3"] }],
+      ["sign", "sign.waterstair", -500, 252.2, -500.4, 0, 9, 1.3], ["sign", "sign.second", -456.4, 251.8, -555, 90, 7, 1.1],
+
+      ["hall", "SecondSteps", "SECOND_STEPS", "SECOND_IN", { "look": "glass" }],
+      ["deck", "SecondBasin", 262, 22, [
+        ["open", -416, -364, -592, -530, {}],
+        ["cover", -416, -406, -592, -530, {}],
+        ["cover", -416, -364, -540, -530, {}],
+        ["row", -416, -388, -608, -592, { "dir": "+z", "types": ["GC", "GB"] }],
+        ["row", -388, -364, -608, -592, { "dir": "+z", "types": ["GC", "GC"] }]
+      ], { "piers": -140, "portals": [["SECOND_IN", -416, -548.6, "-x", 7, 9], ["CREST_STEPS", -390.4, -530, "+z", 7, 9]] }],
+      ["box", "Basin", -400, -370, 262, 263.6, -580, -550, { "look": "block" }], ["box", "BasinWater", -398.8, -371.2, 263.6, 263.8, -578.8, -551.2, { "look": "water" }],
+      ["prop", "WaterGate", -385, 262, -583, 0, {}], ["prop", "Waterfall", -416.4, 262, -578, -90, {}], ["prop", "Fountain", -385, 263.6, -565, 0, { "scale": 0.8 }],
+      ["ring", -403, 262, -560], ["ring", -403, 262, -578], ["ring", -367, 262, -565], ["prop", "Bench", -385, 262, -546, 0, {}], ["prop", "Planter", -402, 262, -546, 0, {}], ["prop", "Bush", -368, 262, -545, 0, {}], ["prop", "Bush", -368, 262, -588, 0, {}],
+      ["lamp", -403, 262, -588], ["lamp", -367, 262, -548], ["lantern", -411, 272, -555], ["lantern", -411, 272, -580], ["lantern", -380, 272, -535],
+      ["person", "Sluicer", "TownsfolkSimple", -414, 262, -570, -90, { "groups": ["Person0"] }], ["sign", "sign.crest", -392, 271.6, -530.4, 0, 7, 1.1],
+
+      ["hall", "CrestSteps", "CREST_STEPS", "CREST_IN", { "look": "glass" }],
+      ["deck", "Crest", 282, 22, [
+        ["open", -432, -344, -490, -436, {}],
+        ["cover", -432, -344, -490, -480, {}],
+        ["cover", -376, -344, -450, -436, { "high": 12, "posts": "False" }],
+        ["cover", -396, -388, -480, -450, { "look": "glass" }],
+        ["cover", -396, -376, -450, -442, { "look": "glass" }],
+        ["cover", -408, -396, -474, -454, {}],
+        ["room", -432, -408, -478, -450, { "dir": "+x", "door": -464, "high": 12 }]
+      ], { "portals": [["CREST_IN", -393.5, -490, "-z", 7, 9], ["CASCADE_TOP", -355, -436, "+z", 20, 12]] }],
+      ["box", "Counter", -420, -418, 282, 285, -470, -458, { "look": "counter" }], ["terminal", "HEAD_WARDEN", -415.8, 282, -464],
+      ["prop", "Desk", -429, 282, -473, 90, {}], ["prop", "BookShelf", -430.4, 282, -455.6, 90, {}], ["lantern", -416, 294, -464],
+      ["person", "Isolde", "TownsfolkSimple", -424, 282, -464, -90, { "groups": ["Person2"] }], ["sign", "sign.headwarden", -407.7, 293, -464, -90, 11, 1.4],
+      ["box", "Head", -384, -350, 282, 283.6, -476, -456, { "look": "block" }], ["box", "HeadWater", -382.8, -351.2, 283.6, 283.8, -474.8, -457.2, { "look": "water" }],
+      ["prop", "WaterGate", -367, 282, -478, 0, {}], ["prop", "Waterfall", -343.6, 282, -466, 90, {}], ["prop", "Telescope", -424, 282, -442, 200, {}], ["prop", "Bench", -402, 282, -443, 0, {}], ["prop", "Windsock", -412, 282, -443, 0, {}],
+      ["ring", -386, 282, -466], ["ring", -348, 282, -466], ["ring", -367.6, 282, -438.6], ["ring", -349, 282, -438.6],
+      ["lamp", -401, 282, -447], ["lamp", -347, 282, -453], ["lantern", -392, 292, -465], ["lantern", -360, 294, -443], ["lantern", -410, 292, -485],
+      ["checkpoint", "CP_CREST", -424, 282.1, -485, 8, 7], ["person", "Painter", "TownsfolkSimple", -352, 282, -482.4, 160, { "groups": ["Person4"] }],
+
+      ["floor", "CascadeFoot", -374, -344, 222, -436, -417, {}],
+      ["cover", "CascadeLobby", -374, -366, 222, 11, -436, -417, {}], ["wall", "CascadeLobby", -374, -366, 222, 233, -436.6, -436, {}], ["wall", "CascadeLobby", -374, -366, 222, 233, -417, -416.4, {}], ["wall", "CascadeLobby", -374.2, -373.6, 222, 233, -423, -417, {}],
+      ["drop", "Cascade", -366, -344, 222, 294, -436, -417, [["-x", -436, -417, 221, 233], ["-z", -365, -345, 281, 295]], { "ground": true }],
+      ["ring", -363, 222, -419.4],
+      ["shortcut", "UP", [-361, 222, -428], [-355, 282, -440]], ["shortcut", "DOWN", [-355, 282, -440], [-361, 222, -428]],
+      ["gate", "CASCADE", "GLASSHOUSE_TERRACES", "WATERSTAIR", [-379, 222, -429.5], [-370, 222, -429.5], [-374.6, -373.4, 221.4, 233.4, -436.4, -422.6], { "leap": true }],
+      ["sign", "sign.cascade.up", -374.6, 231.4, -429.5, 90, 9, 1.2], ["sign", "sign.cascade.down", -355, 293, -436.6, 0, 12, 1.3],
+
+      ["bounds", -552, -448, 228, 268, -584, -464], ["bounds", -508, -492, 212, 252, -506, -464], ["bounds", -458, -414, 232, 276, -564, -546], ["bounds", -424, -356, 248, 288, -616, -488], ["bounds", -440, -336, 268, 308, -498, -428], ["bounds", -376, -336, 214, 298, -440, -412]
+    ] }
+  ]
+}

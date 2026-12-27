@@ -42,7 +42,7 @@
         ["cover", 500, 508, -40, 36, {}],
         ["cover", 508, 526, -2, 6, { "look": "glass" }],
         ["room", 526, 544, -10, 14, { "dir": "-x", "door": 2, "high": 12 }]
-      ], { "piers": -230, "portals": [["RISE_IN", 500, 2, "-x", 7, 9], ["UPDRAFT_TOP", 500, -34, "-x", 11, 10]] }],
+      ], { "piers": -230, "portals": [["RISE_IN", 500, 2, "-x", 7, 9], ["UPDRAFT_TOP", 500, -34, "-x", 11, 10], ["HERB_STEPS", 504, 36, "+z", 7, 9]] }],
       ["box", "Counter", 532, 534, 50, 53, -3, 7, { "look": "counter" }], ["terminal", "WIND_HOUSE", 529.8, 50, 2],
       ["prop", "Desk", 540.6, 50, 9, 90, {}], ["prop", "BookShelf", 541.4, 50, -4, -90, {}], ["lantern", 531, 62, -4], ["lantern", 531, 62, 9],
       ["person", "Verity", "CafeRegular", 536.6, 50, 2, 90, {}], ["sign", "sign.windhouse", 525.7, 60.6, 2, 90, 10, 1.4],
@@ -50,6 +50,7 @@
       ["lamp", 512, 50, -20], ["lamp", 512, 50, 22], ["ring", 514, 50, 8.6], ["ring", 514, 50, -4.6],
       ["checkpoint", "CP_WINDMILL_RISE", 504, 50.1, 20, 6, 8], ["sign", "sign.rise", 500.4, 58.2, 2, 90, 7, 1.2],
 
+      ["gate", "HERB_LIFT", "KITE_GREEN", "APOTHECARY_WALK", [504, 50, 32], [504, 50, 39], [500.4, 507.6, 49.4, 59.4, 35.4, 36.6]], ["sign", "sign.to.apothecary", 504, 59.8, 35.6, 0, 7, 1.1],
       ["bounds", 272, 340, -6, 60, -8, 62], ["bounds", 322, 474, 18, 80, -48, 68], ["bounds", 460, 552, 18, 94, -48, 46]
     ] }
   ]

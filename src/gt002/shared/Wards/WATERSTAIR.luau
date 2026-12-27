@@ -1,0 +1,113 @@
+--!strict
+-- Waterstair: the keepers of the canals. Three basins one above the other, and the falls between them and the Nursery.
+
+return {
+	id = "WATERSTAIR",
+	district = "HANGING_GARDENS",
+	counters = {
+		LOCK_KEEPER = { offers = { "WATER_BOOK" }, host = "Marlow" },
+		HEAD_WARDEN = { offers = { "SPRING_WATER" }, host = "Isolde" },
+	},
+	contracts = {
+		LAMP_OIL = {
+			origin = "GLASSHOUSE_ONE",
+			destination = "LOCK_KEEPER",
+			credits = 150,
+			reputation = 2,
+			license = "CERTIFIED",
+			levelHints = { DOWN = "hint.oil", UP = "hint.oil" },
+			cargo = { asset = "CrateMedium", labelKey = "cargo.lockkeeper" },
+		},
+		WATER_BOOK = {
+			origin = "LOCK_KEEPER",
+			destination = "HEAD_WARDEN",
+			credits = 90,
+			reputation = 1,
+			oncePerPhase = true,
+			license = "CERTIFIED",
+			levelHints = { DOWN = "hint.book", UP = "hint.book" },
+			cargo = { asset = "CrateMedium", labelKey = "cargo.headwarden" },
+		},
+		SPRING_WATER = {
+			origin = "HEAD_WARDEN",
+			destination = "STILLHOUSE",
+			credits = 240,
+			reputation = 2,
+			license = "CERTIFIED",
+			levelHints = { DOWN = "hint.spring.down", UP = "hint.spring.up" },
+			cargo = { asset = "CrateMedium", labelKey = "cargo.stillhouse" },
+		},
+	},
+	quests = {
+		DRY_BASIN = {
+			giver = "Marlow",
+			needs = { license = "CERTIFIED" },
+			steps = { { deliver = "WATER_BOOK" }, { talk = "Isolde" }, { talk = "Sluicer" }, { talk = "Marlow" } },
+			credits = 90,
+			reputation = 1,
+		},
+	},
+	folk = { Angler2 = 2, Sluicer = 2, Painter = 2 },
+	text = {
+		["ward.WATERSTAIR"] = "Waterstair",
+		["ward.WATERSTAIR.about"] = "Three basins, one above the other, and the falls",
+
+		["terminal.LOCK_KEEPER"] = "The Lock Keeper",
+		["terminal.HEAD_WARDEN"] = "The Head Warden",
+
+		["contract.LAMP_OIL"] = "Lamp Oil",
+		["contract.LAMP_OIL.about"] = "For the lamps along the lowest basin.",
+		["contract.WATER_BOOK"] = "The Water Book",
+		["contract.WATER_BOOK.about"] = "Every inch of the week, up to the Head Warden.",
+		["contract.SPRING_WATER"] = "Spring Water",
+		["contract.SPRING_WATER.about"] = "From the highest basin to the still on Apothecary Walk.",
+		["cargo.lockkeeper"] = "LOCK KEEPER",
+		["cargo.headwarden"] = "HEAD WARDEN",
+		["cargo.stillhouse"] = "STILLHOUSE",
+
+		["hint.oil"] = "Up to the Nursery, along the walk, then the stair behind the glass.",
+		["hint.book"] = "Along the houses, then two glass stairs, one after the other.",
+		["hint.spring.down"] = "Gravity is DOWN: the Cascade drops you to the Nursery. Then west over the glass bridge.",
+		["hint.spring.up"] = "Down both stairs, through the Nursery and west over the glass bridge.",
+
+		["quest.DRY_BASIN"] = "An Inch Missing",
+		["quest.DRY_BASIN.todo.1"] = "Take the Water Book from Marlow's counter to the Head Warden.",
+		["quest.DRY_BASIN.todo.2"] = "Ask Isolde where the inch went.",
+		["quest.DRY_BASIN.todo.3"] = "Find Ned at the second basin.",
+		["quest.DRY_BASIN.todo.4"] = "Tell Marlow.",
+		["quest.DRY_BASIN.say.0"] = "My basin loses an inch every day. An inch! Water doesn't walk. Take the book up and let her see.",
+		["quest.DRY_BASIN.say.2"] = "The top basin is full to the mark. So it goes missing in the middle. Ned minds the middle.",
+		["quest.DRY_BASIN.say.3"] = "Ah. That would be the birds. They drink on UP, when it hangs. I leave the gate open an inch for them.",
+		["quest.DRY_BASIN.say.4"] = "Birds. An inch for the birds. Well. I'll write it in the book, then: one inch, birds.",
+
+		["sign.waterstair"] = "WATERSTAIR",
+		["sign.lockkeeper"] = "LOCK KEEPER",
+		["sign.second"] = "SECOND BASIN",
+		["sign.crest"] = "THE CREST",
+		["sign.headwarden"] = "HEAD WARDEN",
+		["sign.cascade.up"] = "THE CASCADE  ·  UP ONLY",
+		["sign.cascade.down"] = "THE CASCADE  ·  DOWN ONLY",
+
+		["speaker.Marlow"] = "MARLOW",
+		["speaker.Isolde"] = "ISOLDE",
+		["speaker.Angler2"] = "PERCY",
+		["speaker.Sluicer"] = "NED",
+		["speaker.Painter"] = "ODILE",
+
+		["say.receive.LAMP_OIL"] = "Good. A dark basin looks shallower than it is.",
+		["say.receive.WATER_BOOK"] = "Marlow's hand. Every drop has a number and every number is cross.",
+
+		["say.marlow.talk1"] = "Water goes down on DOWN. On UP it thinks about it.",
+		["say.marlow.talk2"] = "Three gates, three keys, one of me.",
+		["say.marlow.talk3"] = "The mill below lives off what I let go. They never say thank you. Water does.",
+		["say.isolde.talk1"] = "This is the highest water in the gardens. What's above it is the Capital, and they drink ours.",
+		["say.isolde.talk2"] = "The Cascade is safe. The net at the end has caught better couriers than you.",
+		["say.isolde.talk3"] = "On a still day you can see all three basins hold their breath before the flip.",
+		["say.angler2.talk1"] = "My cousin fishes at the mill. He gets my fish a day later.",
+		["say.angler2.talk2"] = "On UP they come to me.",
+		["say.sluicer.talk1"] = "Second basin, second key, second breakfast.",
+		["say.sluicer.talk2"] = "If you hear a drip, that's the clock pipe. If you hear nothing, run.",
+		["say.painter.talk1"] = "I've painted the falls forty times. They've never once sat still.",
+		["say.painter.talk2"] = "Green, blue, brass, white. The city goes up like a paintbox.",
+	},
+}

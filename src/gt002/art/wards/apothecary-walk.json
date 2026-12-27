@@ -1,0 +1,71 @@
+{
+  "id": "APOTHECARY_WALK",
+  "district": "HANGING_GARDENS",
+  "about": "Apothecaries and their physic garden, the third terrace of the gardens. It is where the second way up arrives: the Herb Lift from Windmill Rise on Kite Green. City axes: x east, z south, y the height of the city.",
+  "sections": [
+    { "frame": [-146, 90, -24, 162], "do": [
+      ["portal", "FROM_RISE", 504, 50, 36, "+z", 7, 9],
+      ["gate", "HERB_LIFT", "KITE_GREEN", "APOTHECARY_WALK", [504, 50, 32], [504, 50, 39], [500.4, 507.6, 49.4, 59.4, 35.4, 36.6]]
+    ] },
+    { "frame": [0, 0, 0, 0], "do": [
+      ["hall", "HerbSteps", "FROM_RISE", "HERB_FOOT", {}],
+      ["tower", "Herb", -598, -276, 150, 240, [[0, "+z", "HERB_FOOT", 6, -605], [0, "-x", "HERB_SHAFT", 9, -280], [12, "-z", "HERB_TOP", 7, -595]], { "head": 12, "mat": "", "start": 2 }],
+      ["hall", "HerbLanding", "HERB_TOP", "HERB_GATE", { "lap": 0.4 }],
+      ["drop", "HerbShaft", -638, -610, 150, 252, -300, -270, [["+x", -284.5, -275.5, 149, 159], ["-z", -637, -611, 239, 253]], {}],
+      ["ring", -613, 150, -287], ["ring", -613, 150, -273], ["ring", -635, 240, -300.7], ["ring", -613, 240, -300.7],
+      ["shortcut", "UP", [-617, 150, -280], [-624, 240, -304]], ["shortcut", "DOWN", [-624, 240, -304], [-617, 150, -280]],
+      ["sign", "sign.herb.up", -609.4, 160.4, -280, -90, 8, 1.2], ["sign", "sign.herb.down", -624, 251, -300.8, 0, 12, 1.3],
+      ["pier", "HerbLeg", -608, -588, -140, 149, -286, -266, {}],
+      ["prop", "IvyWall", -585.7, 220, -276, 90, {}], ["prop", "IvyWall", -598, 200, -263.7, 0, {}],
+
+      ["gate", "HERB_WALK", "GLASSHOUSE_TERRACES", "APOTHECARY_WALK", [-516, 222, -430], [-523, 222, -430], [-520.6, -519.4, 221.4, 231.4, -433.6, -426.4]],
+      ["portal", "FROM_NURSERY", -520, 222, -430, "-x", 7, 9],
+      ["hall", "HerbWalk", "FROM_NURSERY", "STREET_EAST", { "look": "glass" }],
+      ["deck", "Walk", 240, 22, [
+        ["open", -744, -576, -446, -414, {}],
+        ["cover", -744, -588, -446, -438, {}],
+        ["cover", -744, -650, -422, -414, {}],
+        ["cover", -588, -576, -446, -414, {}],
+        ["cover", -636, -624, -438, -414, { "look": "glass" }],
+        ["row", -744, -688, -462, -446, { "dir": "+z", "types": ["GB", "GA", "GC", "GD"] }],
+        ["room", -688, -656, -462, -446, { "dir": "+z", "door": -672, "high": 12 }],
+        ["row", -656, -576, -462, -446, { "dir": "+z", "types": ["GA", "GD", "GC", "GC", "GA", "GD"] }],
+        ["row", -744, -660, -414, -398, { "dir": "-z", "types": ["GA", "GD", "GB", "GC", "GA", "GD"] }],
+        ["row", -600, -576, -414, -398, { "dir": "-z", "types": ["GC", "GC"] }],
+        ["open", -660, -600, -414, -312, { "mat": "Foliage" }],
+        ["cover", -660, -650, -414, -312, {}],
+        ["cover", -610, -600, -414, -312, {}],
+        ["cover", -650, -610, -414, -406, { "look": "glass" }],
+        ["cover", -642, -618, -378, -346, { "look": "glass", "high": 14 }],
+        ["cover", -650, -642, -366, -358, { "look": "glass" }],
+        ["cover", -618, -610, -366, -358, { "look": "glass" }],
+        ["cover", -660, -584, -312, -300, { "high": 12, "posts": "False" }],
+        ["row", -676, -660, -398, -372, { "dir": "+x", "types": ["GA", "GC"] }],
+        ["room", -684, -660, -372, -344, { "dir": "+x", "door": -358, "high": 12 }],
+        ["row", -676, -660, -344, -312, { "dir": "+x", "types": ["GB", "GB"] }],
+        ["row", -600, -584, -398, -342, { "dir": "-x", "types": ["GB", "GA", "GC", "GD"] }],
+        ["row", -600, -584, -342, -312, { "dir": "-x", "types": ["GB", "GD"] }]
+      ], { "piers": -140, "portals": [["STREET_EAST", -576, -430, "+x", 7, 9], ["HERB_GATE", -595, -300, "+z", 7, 9], ["SHAFT_TOP", -624, -300, "+z", 26, 12]] }],
+      ["box", "Counter", -678, -666, 240, 243, -454, -452, { "look": "counter" }], ["terminal", "APOTHECARY", -672, 240, -449.8],
+      ["prop", "JarShelf", -682, 240, -459.4, 0, {}], ["prop", "JarShelf", -661.6, 240, -459.4, 0, {}], ["prop", "Desk", -659.4, 240, -450.6, -90, {}], ["lantern", -678, 252, -450], ["lantern", -666, 252, -450],
+      ["person", "Quillon", "CafeRegular", -672, 240, -457, 180, {}], ["sign", "sign.apothecary", -672, 251, -445.7, 180, 14, 1.5],
+      ["box", "Counter", -670, -668, 240, 243, -364, -352, { "look": "counter" }], ["terminal", "STILLHOUSE", -665.8, 240, -358],
+      ["prop", "Still", -678, 240, -367, 90, {}], ["prop", "Still", -678, 240, -349.6, 90, {}], ["prop", "JarShelf", -673, 240, -345.4, 180, {}], ["prop", "Barrels", -664.6, 240, -369.6, 0, {}], ["lantern", -666, 252, -358],
+      ["person", "Rosalind", "Greengrocer", -673, 240, -358, -90, {}], ["sign", "sign.stillhouse", -659.7, 251, -358, -90, 11, 1.4],
+
+      ["prop", "VegBed", -645.4, 240, -396, 90, {}], ["prop", "VegBed", -645.4, 240, -385, 90, {}], ["prop", "VegBed", -614.6, 240, -396, 90, {}], ["prop", "VegBed", -614.6, 240, -385, 90, {}],
+      ["prop", "PlantBed", -636, 240, -392, 0, {}], ["prop", "PlantBed", -624, 240, -392, 0, {}], ["prop", "FlowerBed", -630, 240, -399, 0, {}], ["prop", "PlantBed", -636, 240, -332, 0, {}], ["prop", "PlantBed", -624, 240, -332, 0, {}], ["prop", "FlowerBed", -630, 240, -324, 0, {}],
+      ["prop", "VegBed", -645.4, 240, -340, 90, {}], ["prop", "VegBed", -614.6, 240, -340, 90, {}], ["prop", "Fountain", -630, 240, -362, 0, { "scale": 0.8 }], ["prop", "PalmPot", -639, 240, -374.6, 0, { "scale": 0.8 }], ["prop", "PalmPot", -621, 240, -374.6, 0, { "scale": 0.8 }], ["prop", "PalmPot", -639, 240, -349.4, 0, { "scale": 0.8 }], ["prop", "PalmPot", -621, 240, -349.4, 0, { "scale": 0.8 }],
+      ["prop", "Tree", -645, 240, -320, 0, {}], ["prop", "Tree", -615, 240, -320, 50, {}], ["prop", "StallFlowers", -700, 240, -429.6, 0, {}], ["prop", "StallGoods", -716, 240, -430.4, 180, {}], ["prop", "Cart", -650, 240, -430, 20, {}], ["prop", "Bench", -640, 240, -431, 90, {}], ["prop", "Planter", -606, 240, -430, 0, {}], ["prop", "Planter", -728, 240, -430, 0, {}],
+      ["ring", -708, 240, -436.4], ["ring", -664, 240, -436.4], ["ring", -612, 240, -436.4], ["ring", -647, 240, -404], ["ring", -613, 240, -372], ["ring", -647, 240, -348], ["ring", -613, 240, -330],
+      ["lamp", -690, 240, -430], ["lamp", -736, 240, -430], ["lamp", -600, 240, -430], ["lamp", -646, 240, -372], ["lamp", -614, 240, -352], ["lamp", -630, 240, -342],
+      ["lantern", -672, 250, -442], ["lantern", -720, 250, -442], ["lantern", -630, 250, -426], ["lantern", -582, 250, -430], ["lantern", -655, 250, -390], ["lantern", -655, 250, -330], ["lantern", -605, 250, -390], ["lantern", -605, 250, -330], ["lantern", -630, 254, -362], ["lantern", -624, 252, -306],
+      ["checkpoint", "CP_APOTHECARY", -604, 240.1, -307, 8, 7], ["checkpoint", "CP_PHYSIC_STREET", -704, 240.1, -418, 8, 7],
+      ["prop", "GateClosed", -743, 240, -430, 90, {}], ["sign", "sign.gate.capital", -743.6, 252.6, -430, -90, 11, 1.4], ["prop", "GateClosed", -649, 240, -301, 180, {}], ["sign", "sign.gate.highline", -649, 252.4, -300.6, 0, 11, 1.4],
+      ["person", "Pestle", "TownsfolkSimple", -690, 240, -416, 160, { "groups": ["Person1"] }], ["person", "Convalescent", "TownsfolkSimple", -608, 240, -356, 90, { "groups": ["Person3"] }],
+      ["sign", "sign.physic", -655, 250.8, -311.6, 180, 8, 1.2], ["sign", "sign.to.glasshouse", -576.4, 249.8, -430, 90, 9, 1.2],
+
+      ["bounds", -624, -590, 126, 172, -272, -206], ["bounds", -646, -582, 140, 266, -308, -260], ["bounds", -582, -516, 212, 256, -438, -422], ["bounds", -752, -568, 226, 268, -470, -390], ["bounds", -692, -576, 226, 268, -400, -292]
+    ] }
+  ]
+}

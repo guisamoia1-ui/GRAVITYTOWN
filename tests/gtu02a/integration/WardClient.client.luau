@@ -395,6 +395,7 @@ local function courier()
 			continue
 		end
 		local from, to = (Terminals.getPart(template.origin) :: BasePart).Position, (Terminals.getPart(template.destination) :: BasePart).Position
+		place(to + HIP) -- the work before this one may have ended at the very counter that offers it
 		check("W01", `{id} is refused from far away`, send("ACCEPT", id) ~= "" and contractOf() == nil, refusals[#refusals])
 		place(from + HIP)
 		if template.license and not licensed then

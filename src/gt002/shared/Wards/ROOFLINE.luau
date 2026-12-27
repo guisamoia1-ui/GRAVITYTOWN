@@ -80,7 +80,6 @@ return {
 		["sign.walk"] = "WEATHERVANE WALK",
 		["sign.number3"] = "No. 3",
 		["sign.netloft"] = "NET LOFT",
-		["sign.gate.gardens"] = "HANGING GARDENS\nNOT OPEN YET",
 		["sign.gate.harbor"] = "CLOUD HARBOR\nNOT OPEN YET",
 		["sign.station"] = "ROOFLIGHT STATION",
 
@@ -105,7 +104,7 @@ return {
 		["say.brannoch.talk1"] = "See the net over the square? Eleven days, four of us.",
 		["say.brannoch.talk2"] = "A net is mostly holes. The rope between them is the work.",
 		["say.brannoch.talk3"] = "Fall into one of ours and you owe us a wave.",
-		["say.wren.talk1"] = "Gardens on the right, Harbor on the left. Both shut until the lifts are signed off.",
+		["say.wren.talk1"] = "Gardens on the right, open at last. Harbor on the left, shut until its lift is signed off.",
 		["say.wren.talk2"] = "From up here you can hear the clock tower and see it a moment later.",
 		["say.wren.talk3"] = "Quickest way down? Off the end of the dock, when it's DOWN.",
 		["say.halden.talk1"] = "On UP you rise, on DOWN you drop. In between you use my stairs.",

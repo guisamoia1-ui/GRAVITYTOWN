@@ -157,3 +157,8 @@ O criador pediu máximo avanço enquanto ausente, por etapas encadeadas e sem ne
 |---|---|---|---|---|
 | D-074 | EXPERIMENTO | Missão é uma lista de passos no módulo do bairro: falar ou entregar. | Um sistema só serve a todos os bairros. | História nova não exige código. |
 | D-075 | EXPERIMENTO | O progresso da missão é um número por missão, com versão no nome. | Pagamento único e perfil antigo compatível. | Reescrever uma missão muda a versão e ela recomeça. |
+
+### Decisões de execução da build H (26/12/2026, reversíveis)
+| ID | Tipo | Decisão | Motivo | Consequência |
+|---|---|---|---|---|
+| D-076 | EXPERIMENTO | Todo morador com quem se pode falar é um endereço do guia, como um balcão. | Uma missão pode mandar o jogador a qualquer pessoa. | O verificador de plantas recusa um morador sem rua até ele. |
