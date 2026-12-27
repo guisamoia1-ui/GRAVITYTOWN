@@ -161,6 +161,8 @@ return {
 		["speaker.Petitioner"] = "MR. VANTERPOOL",
 		["speaker.Gardener2"] = "MOSS",
 
+		["say.receive.DUTY_RETURNS"] = "The capital's sums. They add up, which is more than I can say for the capital.",
+		["say.receive.SUMMONS"] = "A summons? For us? ...Oh. It's an invitation. They've sealed an invitation.",
 		["say.receive.CALMING_SALTS"] = "At last. The Chancery has been in session since Tuesday. It is not getting calmer.",
 		["say.receive.BANNER_ROPE"] = "For the long banner. It flies up for half the day and nobody up here has noticed.",
 		["say.receive.PETITION"] = "A petition with a stamp on it! Do sit. No, there are no chairs. It keeps things short.",

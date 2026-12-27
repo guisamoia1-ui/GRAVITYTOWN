@@ -113,6 +113,8 @@ return {
 
 		["say.receive.LENS_CASE"] = "Not a scratch. Do you know how far that came? Yes. I suppose you do.",
 		["say.receive.NIGHT_LOG"] = "Clear until midnight, he writes, and then he draws a small cloud. He's a poet, that man.",
+		["say.receive.STAR_TABLES"] = "Tables of stars. I file them under S, and then I look up.",
+		["say.receive.TRUE_HOUR"] = "The true hour, from the top of the city. Hm! She was four seconds slow. Don't tell the square.",
 		["say.receive.SKY_LETTER"] = "A letter! With a stamp! Percival, somebody knows where we live.",
 		["say.receive.COPIED_CHARTS"] = "The old sky, in fresh ink. It has moved a little since. So have we.",
 

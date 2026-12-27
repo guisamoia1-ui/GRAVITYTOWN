@@ -120,10 +120,10 @@ public static partial class OldUptown
     static void BoxOf(CityKit k, double x, double y, double z, string look, string mat, Style s)
     {
         if (look == "post") { k.Box(s.Beam, -x, -y, -z, x, y, z, "td"); k.Box(s.Trim, -x - 0.2, -y, -z - 0.2, x + 0.2, -y + 0.7, z + 0.2, "d"); k.Box(CityKit.Brass, -x - 0.12, y - 1.1, -z - 0.12, x + 0.12, y - 0.8, z + 0.12); }
-        else if (look == "block") { k.Box(mat ?? s.Wall, -x, -y, -z, x, y, z); k.Box(s.Trim, -x - 0.3, y - 1, -z - 0.3, x + 0.3, y + 0.2, z + 0.3); k.Box(s.Trim, -x - 0.2, -y, -z - 0.2, x + 0.2, -y + 0.6, z + 0.2); Windows(k, x, y, z); }
+        else if (look == "block" || look == "blank") { k.Box(mat ?? s.Wall, -x, -y, -z, x, y, z); k.Box(s.Trim, -x - 0.3, y - 1, -z - 0.3, x + 0.3, y + 0.2, z + 0.3); k.Box(s.Trim, -x - 0.2, -y, -z - 0.2, x + 0.2, -y + 0.6, z + 0.2); if (look == "block") Windows(k, x, y, z); }
         else if (look == "storey")
         {
-            BoxOf(k, x, y, z, "block", mat, s); KitFrame f0 = k.F;
+            BoxOf(k, x, y, z, "blank", mat, s); KitFrame f0 = k.F; // the only windows are the ones below
             for (int side = 0; side < 4; side++)
             {
                 double half = side % 2 == 0 ? x : z, out_ = side % 2 == 0 ? z : x, a = side * Math.PI / 2; if (half < 3) continue;

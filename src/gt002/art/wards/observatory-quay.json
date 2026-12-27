@@ -23,7 +23,7 @@
       ["gate", "STAR_STAIR", "ARCHIVE_HILL", "OBSERVATORY_QUAY", [-985, 430, -34], [-985, 430, -27], [-988.6, -981.4, 429.4, 439.4, -30.6, -29.4]],
       ["hall", "StarSteps", "FROM_STORIES", "STAR_LANDING_IN", { "look": "glass" }],
       ["deck", "StarLanding", 455, 14, [["cover", -991, -979, 12, 24, { "look": "glass" }]], { "piers": 250, "portals": [["STAR_LANDING_IN", -985, 12, "-z", 7, 9], ["STAR_LANDING_OUT", -985, 24, "+z", 7, 9]] }],
-      ["lantern", -985, 465, 18], ["checkpoint", "CP_STAR_LANDING", -988, 455.1, 18, 5, 8],
+      ["lantern", -985, 465, 18], ["checkpoint", "CP_STAR_LANDING", -988.4, 455.1, 18, 5, 8],
       ["hall", "StarStepsTop", "STAR_LANDING_OUT", "QUAY_NORTH", { "look": "glass" }],
 
       ["deck", "Quay", 480, 24, [
