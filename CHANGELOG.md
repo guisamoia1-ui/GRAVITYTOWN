@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.9.0-old-uptown — 2026-12-26 (GT-U02.C, candidato local; aguardando revisão dos criadores)
+**Added**
+- Tramshed e Millrace: os quatro bairros de Old Uptown estão abertos, com sete contratos novos.
+- Sistema de missões por dados: conversa, condição, passos, pagamento único e progresso salvo.
+- Três missões: The Late Eleven, A Parcel Without an Address e The Quiet Wheel.
+- Atalhos da gravidade: o elevador dos bondes e The Sluice.
+
+**Changed**
+- O perfil salvo guarda o passo de cada missão. Um perfil antigo continua válido.
+- A borda leste do poço e a ponta do mercado do quarteirão fundador ganharam portas para os bairros novos.
+
+**Tests:** [relatório](development/qa/GT-U02C-QA.md). As builds anteriores não mudaram.
+
 ## v0.8.0-upper-district — 2026-12-26 (GT-U02.B, candidato local; aguardando revisão dos criadores)
 **Added**
 - Tanner's Steps, Chimney Row e Kite Green: ruas, casas, balcões, moradores, checkpoints e nove contratos, só com plantas e conteúdo.
