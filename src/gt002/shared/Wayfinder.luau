@@ -18,11 +18,13 @@ export type Map = {
 	wards: { string }, -- of each point
 	byWard: { [string]: { number } },
 	incoming: { { Edge } },
+	roofed: { [number]: boolean }, -- the points on a street that both phases hold
 	streets: { [string]: { Stretch } }, -- what can be walked, both directions, by ward
 	gates: { Gate },
 }
 -- For every point: how far the target is and which edge leads there.
-export type Way = { target: Vector3, phase: string, last: number, left: { number }, by: { Edge? } }
+-- `cover` and `coverBy` are the same for whoever is out on a street that belongs to the other phase: along it to the next roof.
+export type Way = { target: Vector3, phase: string, last: number, left: { number }, by: { Edge? }, cover: { number }, coverBy: { Edge? } }
 export type Step = {
 	point: Vector3, -- where to go now
 	left: number, -- studs to the target along the way
@@ -42,6 +44,7 @@ local AHEAD = 4 -- studs
 local ON_STREET = 1.5 -- studs from the middle of a street: closer than this one is on it, and past its corner
 local RISE = 4 -- studs: a street that starts or ends on a slope runs this much above or below the floor
 local STRAY_COST = 12 -- of a stud away from the street, against one along it: the next street may be behind the houses
+local OPEN_COST = 5 -- of a stud on a street that this phase does not hold, against one under cover: out of it by the short way
 local FEET = Vector3.new(0, 3, 0) -- from the floor to the centre of an avatar
 local SAME_POINT = 0.5
 local TIE = 0.01 -- studs
@@ -81,7 +84,7 @@ local function nearest(map: Map, wardIds: { string }, point: Vector3): number?
 end
 
 function Wayfinder.new(charts: { [string]: Chart }): Map
-	local map: Map = { charts = charts, points = {}, wards = {}, byWard = {}, incoming = {}, streets = {}, gates = {} }
+	local map: Map = { charts = charts, points = {}, wards = {}, byWard = {}, incoming = {}, roofed = {}, streets = {}, gates = {} }
 	local function add(wardId: string, point: Vector3): number
 		for _, index in map.byWard[wardId] do -- quick ways may start where another one ends
 			if (map.points[index] - point).Magnitude < SAME_POINT then
@@ -96,6 +99,9 @@ function Wayfinder.new(charts: { [string]: Chart }): Map
 	local function link(from: number, to: number, phase: string?, leap: boolean)
 		local cost = (map.points[from] - map.points[to]).Magnitude * (if leap then LEAP_COST else 1)
 		table.insert(map.incoming[to], { from = from, to = to, cost = cost, phase = phase, leap = leap })
+		if phase == nil and not leap then
+			map.roofed[to] = true
+		end
 	end
 	local function both(a: number?, b: number?, phase: string?)
 		if a and b and a ~= b then
@@ -183,7 +189,9 @@ local function wardsAt(map: Map, point: Vector3): { string }
 	return found
 end
 
--- The ways to `target` from every point, for one phase of gravity.
+-- The ways to `target` from every point, for one phase of gravity. Gravity is waited for once: what follows in one piece in
+-- the other phase, street after street across the square, is all open by then and costs nothing more. If this phase is needed
+-- right after that, it has to come round again.
 function Wayfinder.to(map: Map, target: Vector3, phase: string): Way?
 	local last = nearest(map, wardsAt(map, target), target)
 	if last == nil then
@@ -196,41 +204,64 @@ function Wayfinder.to(map: Map, target: Vector3, phase: string): Way?
 		local to = line[at]
 		at += 1
 		for _, edge in map.incoming[to] do
-			local through = left[to] + edge.cost + (if edge.phase == nil or edge.phase == phase then 0 else WAIT_COST)
+			local turns = 0
+			if edge.phase ~= nil and edge.phase ~= phase then
+				local on = by[to]
+				local after = if on then on.phase else nil
+				turns = if after == nil then 1 elseif after == phase then 2 else 0
+			end
+			local through = left[to] + edge.cost + turns * WAIT_COST
 			if through < left[edge.from] - 1e-3 then
 				left[edge.from], by[edge.from] = through, edge
 				table.insert(line, edge.from)
 			end
 		end
 	end
-	return { target = target, phase = phase, last = last, left = left, by = by }
+	local cover, coverBy = table.create(#map.points, math.huge), {} :: { Edge? }
+	line, at = {}, 1
+	for index in map.roofed do
+		cover[index] = left[index]
+		table.insert(line, index)
+	end
+	while line[at] do
+		local to = line[at]
+		at += 1
+		for _, edge in map.incoming[to] do
+			local through = cover[to] + edge.cost * OPEN_COST
+			if not edge.leap and edge.phase ~= nil and edge.phase ~= phase and not map.roofed[edge.from] and through < cover[edge.from] - 1e-3 then
+				cover[edge.from], coverBy[edge.from] = through, edge
+				table.insert(line, edge.from)
+			end
+		end
+	end
+	return { target = target, phase = phase, last = last, left = left, by = by, cover = cover, coverBy = coverBy }
 end
 
 -- The corner to walk to first, and the place on its street that is closest to `feet`. Of all the streets around, the one with
 -- the least to go: back to the street, along it, and on. Every step towards the corner makes that less by as much as any
--- other choice could gain, so the marker does not swing to and fro.
-local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector3): (number?, Vector3)
+-- other choice could gain, so the marker does not swing to and fro. The third answer is true for whoever is out on a street of
+-- the other phase, when gravity is about to turn or has turned: that street leads to the next roof, a straight line may not.
+local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector3): (number?, Vector3, boolean)
 	local best: number?, least, rest = nil, math.huge, 0
-	local place = feet
+	local place, open = feet, false
 	local function look(streets: { Stretch })
 		for _, stretch in streets do
-			if stretch.phase == nil or stretch.phase == way.phase then
-				local from, to = map.points[stretch.a], map.points[stretch.b]
-				-- Measured on the ground plan: on a stair, whoever is above the line is not further along it.
-				local along = (to - from) * LEVEL
-				local share = math.clamp((feet - from):Dot(along) / math.max(along:Dot(along), 1e-6), 0, 1)
-				local back = from:Lerp(to, share)
-				local off = back - feet
-				local gap = (off * LEVEL).Magnitude + STOREY * math.max(0, math.abs(off.Y) - RISE)
-				local stray = STRAY_COST * math.max(0, gap - ON_STREET)
-				for _, index in { stretch.a, stretch.b } do
-					local on = (map.points[index] - back).Magnitude
-					local total = stray + on + way.left[index]
-					-- Where a street ends at a door, its end and what lies behind the door cost the same: the end comes first.
-					if total < least - TIE or (total < least + TIE and on < rest) then
-						best, least, rest = index, total, on
-						place = back
-					end
+			local out = stretch.phase ~= nil and stretch.phase ~= way.phase
+			local from, to = map.points[stretch.a], map.points[stretch.b]
+			-- Measured on the ground plan: on a stair, whoever is above the line is not further along it.
+			local along = (to - from) * LEVEL
+			local share = math.clamp((feet - from):Dot(along) / math.max(along:Dot(along), 1e-6), 0, 1)
+			local back = from:Lerp(to, share)
+			local off = back - feet
+			local gap = (off * LEVEL).Magnitude + STOREY * math.max(0, math.abs(off.Y) - RISE)
+			local stray = STRAY_COST * math.max(0, gap - ON_STREET)
+			for _, index in { stretch.a, stretch.b } do
+				local on = (map.points[index] - back).Magnitude
+				local total = if out then stray + on * OPEN_COST + way.cover[index] else stray + on + way.left[index]
+				-- Where a street ends at a door, its end and what lies behind the door cost the same: the end comes first.
+				if total < least - TIE or (total < least + TIE and on < rest) then
+					best, least, rest = index, total, on
+					place, open = back, out
 				end
 			end
 		end
@@ -243,7 +274,7 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 			look(streets)
 		end
 	end
-	return best, place
+	return best, place, open
 end
 
 local function towards(from: Vector3, to: Vector3, lead: number): Vector3
@@ -254,9 +285,28 @@ end
 -- What to walk to now, for an avatar whose centre is at `position`. nil when no way is known from here.
 function Wayfinder.step(map: Map, way: Way, position: Vector3): Step?
 	local feet = position - FEET
-	local current, place = firstCorner(map, way, wardsAt(map, position), feet)
+	local current, place, open = firstCorner(map, way, wardsAt(map, position), feet)
 	if current == nil then
 		return nil
+	end
+	if open then
+		local street = way.coverBy[current]
+		while street and (map.points[current] - feet).Magnitude < ON_STREET do
+			current = street.to
+			street = way.coverBy[current]
+		end
+		if street or (map.points[current] - feet).Magnitude >= ON_STREET then
+			local corner, left = map.points[current], (map.points[current] - feet).Magnitude
+			local lead = math.max(0, AHEAD - ((place - feet) * LEVEL).Magnitude)
+			local ahead = if left < ON_STREET then corner else towards(place, corner, lead)
+			local last = current
+			while street do
+				left += street.cost
+				last = street.to
+				street = way.coverBy[last]
+			end
+			return { point = corner, left = left + way.left[last], final = false, ahead = ahead }
+		end
 	end
 	local edge = way.by[current]
 	-- Where two wards meet, two corners may lie half a step apart: whoever stands on the second one is past both.

@@ -331,7 +331,17 @@ local function journey()
 		report:FireServer("journey", string.format("%.1f min | %d Cr | %d Rep | %d deliveries | %s", (os.clock() - startedAt) / 60, snapshot.credits, snapshot.reputation, snapshot.deliveries, text))
 	end
 	-- The job that brings the next licence soonest: the ones it asks for first, then whatever pays most Reputation a minute.
+	local jobs = (folder:WaitForChild("Jobs") :: StringValue).Value
+	local listed = if jobs == "" then nil else string.split(jobs, ",")
+	local turn = 0
+	if listed then
+		ask:InvokeServer("everything", false) -- the licences: these jobs may be of any rank
+	end
 	local function choose(): string?
+		if listed then
+			turn += 1
+			return listed[(turn - 1) % #listed + 1]
+		end
 		local best: string?, most = nil, -math.huge
 		local snapshot, at = record(), root().Position
 		local progress = Licenses.progress(snapshot)
@@ -390,7 +400,7 @@ local function journey()
 	local held = Licenses.current(Courier.getSnapshot().licenses)
 	local last = Licenses.Order[#Licenses.Order]
 	local after = 0 -- jobs done with the last licence in hand
-	while os.clock() - startedAt < 5400 and (held ~= last or after < 3) do
+	while os.clock() - startedAt < (folder:GetAttribute("Minutes") :: number) * 60 and (listed or held ~= last or after < 3) do
 		local id = choose()
 		if id == nil then
 			task.wait(1)
@@ -430,7 +440,9 @@ local function journey()
 			shop()
 		end
 	end
-	check("J01", "from nothing to the last licence, by work alone", held == last, held)
+	if listed == nil then
+		check("J01", "from nothing to the last licence, by work alone", held == last, held)
+	end
 	check("J01", "without falling out of the city once", ask:InvokeServer("truth").recoverCount == before, `{ask:InvokeServer("truth").recoverCount - before} recoveries`)
 	check("J03", if buying then "and with equipment that was paid for" else "and without ever buying anything", (next(Courier.getSnapshot().upgrades) ~= nil) == buying, "")
 	say("END")

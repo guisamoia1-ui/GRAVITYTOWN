@@ -68,6 +68,11 @@ local folder = Instance.new("Folder")
 folder.Name = "WardTest"
 folder:SetAttribute("Ward", wardId)
 folder:SetAttribute("Only", args.only or "")
+local jobs = Instance.new("StringValue") -- JOURNEY: only these contracts, one after the other, for `minutes`; an attribute holds 50 letters at most
+jobs.Name = "Jobs"
+jobs.Value = args.jobs or ""
+jobs.Parent = folder
+folder:SetAttribute("Minutes", args.minutes or 90)
 folder:SetAttribute("Touring", touring)
 folder:SetAttribute("Journey", journey)
 folder:SetAttribute("Routes", routes)
@@ -156,6 +161,36 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 	return nil
 end
 
+-- Where everybody was in the seconds before each recovery: a journey that ends well may still have holes.
+local trails: { [string]: { string } } = { COURIER = {}, WANDERER = {}, LATE = {} }
+local recoveries: { [string]: number } = {}
+local lastStep = 0
+RunService.PostSimulation:Connect(function()
+	local step = os.clock() - lastStep > 0.25
+	lastStep = if step then os.clock() else lastStep
+	for role, player in byRole do
+		local root, trail = rootOf(player), trails[role]
+		if root == nil then
+			continue
+		end
+		local count = root:GetAttribute("GT_RecoverCount") or 0
+		if count > (recoveries[role] or 0) then
+			local text = `RECOVERED {role} after {table.concat(trail, " ")}`
+			table.insert(diary, text)
+			print(`[JOURNEY] {text}`)
+			table.clear(trail)
+		end
+		recoveries[role] = count
+		if step then
+			local at, state = root.Position, GravityState.resolve(time()) :: any
+			table.insert(trail, string.format("(%.0f,%.0f,%.0f)%s%s", at.X, at.Y - 3, at.Z, string.sub(state.phaseId, 1, 1), string.sub(tostring(root:GetAttribute("GT_State")), 1, 1)))
+			if #trail > 40 then
+				table.remove(trail, 1)
+			end
+		end
+	end
+end)
+
 -- Every balance the server ever had, so that a double payment cannot hide.
 local balances: { [string]: { number } } = { COURIER = {}, WANDERER = {}, LATE = {} }
 RunService.PostSimulation:Connect(function()
@@ -216,7 +251,7 @@ local function run()
 		end
 		return
 	end
-	if not journey then
+	if not journey or args.half then -- a journey runs under the real clock unless it is told otherwise
 		dev:SetAttribute("DownSeconds", half)
 		dev:SetAttribute("UpSeconds", half)
 		dev:SetAttribute("Enabled", true)
