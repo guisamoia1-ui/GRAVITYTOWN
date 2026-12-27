@@ -3,4 +3,5 @@
 -- gravity, anchoring and recovery stay in the Lab's own services.
 
 require(game:GetService("ReplicatedStorage"):WaitForChild("GravityTown").Atlas).applyLimits() -- where a player may be: the union of the wards
+require(script.Crowd).start()
 require(script.CourierService).start()

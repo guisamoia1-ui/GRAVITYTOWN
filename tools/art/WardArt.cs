@@ -256,6 +256,33 @@ public static partial class OldUptown
     static void Spire(CityKit k, double x, double y, double z, double half, double tall) { double[][] c = { V(x - half, y, z + half), V(x + half, y, z + half), V(x + half, y, z - half), V(x - half, y, z - half) }; double[] top = V(x, y + tall, z); for (int i = 0; i < 4; i++) k.Face("RoofMetal", c[i], c[(i + 1) % 4], top); k.Bar(CityKit.Brass, V(x, y + tall - 0.6, z), V(x, y + tall + 4, z), 0.22); k.Ball(CityKit.Brass, x, y + tall + 0.4, z, 0.5, 0.5, 0.5, 8, 6); }
     static void VaneOn(CityKit k, double x, double y, double z, double s) { k.Bar(CityKit.Iron, V(x, y, z), V(x, y + 4 * s, z), 0.16 * s); k.Bar(CityKit.Brass, V(x - 2 * s, y + 3 * s, z), V(x + 2 * s, y + 3 * s, z), 0.14 * s); k.Face(CityKit.Brass, V(x + 2.6 * s, y + 3 * s, z + 0.03), V(x + 1.7 * s, y + 3.6 * s, z + 0.03), V(x + 1.7 * s, y + 2.4 * s, z + 0.03)); k.Face(CityKit.Brass, V(x + 1.7 * s, y + 3.6 * s, z - 0.03), V(x + 2.6 * s, y + 3 * s, z - 0.03), V(x + 1.7 * s, y + 2.4 * s, z - 0.03)); k.Box(CityKit.Brass, x - 2.6 * s, y + 2.5 * s, z - 0.04, x - 1.5 * s, y + 3.7 * s, z + 0.04); }
 
+    static void Hoop(CityKit k, string m, double x, double y, double z, double r, double size) { for (int i = 0; i < 20; i++) { double a = i * Math.PI / 10, b = (i + 1) * Math.PI / 10; k.Bar(m, V(x + Math.Cos(a) * r, y, z + Math.Sin(a) * r), V(x + Math.Cos(b) * r, y, z + Math.Sin(b) * r), size); } }
+
+    // REF-006 B: a courier airship at its berth. Bow at -x, the pier at +z; its freight deck is level with a floor at y = 9.
+    static void Airship(CityKit k)
+    {
+        const double cy = 20, half = 23, r = 7.5; Func<double, double> at = delegate(double u) { return r * Math.Sqrt(Math.Max(0, 1 - u * u / (half * half))); };
+        k.Colour("#efe0c2"); k.Ball(CityKit.Paint, 0, cy, 0, half, r, r, 20, 14);
+        for (int gore = 0; gore < 10; gore++) for (int part = 0; part < 8; part++)
+            {
+                bool green = part == 0 || (part == 2 && gore % 5 < 2) || (part == 5 && gore % 5 == 3) || (part == 4 && gore % 5 == 1); if (!green) continue;
+                double u0 = -20 + part * 5.0, u1 = u0 + 5; k.Colour("#2f5d49");
+                for (int s = 0; s < 2; s++) { double a = (gore + s * 0.5) * Math.PI / 5, b = (gore + s * 0.5 + 0.5) * Math.PI / 5, p = at(u0) * 1.012, q = at(u1) * 1.012; k.Face(CityKit.Paint, V(u0, cy + Math.Sin(a) * p, Math.Cos(a) * p), V(u1, cy + Math.Sin(a) * q, Math.Cos(a) * q), V(u1, cy + Math.Sin(b) * q, Math.Cos(b) * q), V(u0, cy + Math.Sin(b) * p, Math.Cos(b) * p)); }
+            }
+        foreach (double u in new double[] { -20, -15, -10, -5, 0, 5, 10, 15 }) k.Tube(CityKit.Copper, V(u - 0.16, cy, 0), V(u + 0.16, cy, 0), at(u) * 1.03, at(u) * 1.03, 20, false);
+        k.Tube(CityKit.Copper, V(-24.2, cy, 0), V(-20.6, cy, 0), 0.4, at(-20.6) * 1.05, 14, true);
+        foreach (double g in new double[] { 0, 90, 180, 270 }) { double c = Math.Cos(g * Math.PI / 180), s = Math.Sin(g * Math.PI / 180); double[] a = V(14, cy + s * 4.6, c * 4.6), b = V(22, cy + s * 1.4, c * 1.4), d = V(24, cy + s * 7.4, c * 7.4), e = V(18, cy + s * 8.4, c * 8.4); k.Colour("#2f5d49"); k.Face(CityKit.Paint, a, b, d, e); k.Face(CityKit.Paint, e, d, b, a); k.Bar(CityKit.Copper, a, e, 0.26); k.Bar(CityKit.Copper, e, d, 0.26); k.Bar(CityKit.Copper, d, b, 0.2); }
+        // the cabin in front, the freight deck behind it
+        k.Box(CityKit.Wood, -13, 5.6, -2.6, 13, 8.8, 2.6); k.Box(CityKit.Copper, -13.3, 8.6, -2.8, 13.3, 9, 2.8); k.Box(CityKit.Copper, -12, 5.1, -1.6, 12, 5.6, 1.6);
+        k.Box(CityKit.Petrol, -13, 9, -2.5, -4, 12.4, 2.5); k.Box(CityKit.Copper, -13.4, 12.4, -2.9, -3.6, 12.9, 2.9); k.Tube(CityKit.Petrol, V(-13, 5.6, 0), V(-13, 12.4, 0), 2.5, 2.5, 14, true); k.Tube(CityKit.Copper, V(-13, 12.4, 0), V(-13, 12.9, 0), 2.9, 2.9, 14, true);
+        for (int i = 0; i < 3; i++) foreach (double w in new double[] { -2.56, 2.5 }) k.Box(CityKit.Glow, -11.6 + i * 2.6, 9.7, w, -9.8 + i * 2.6, 11.6, w + 0.06); foreach (double w in new double[] { -1.1, 0.2 }) k.Box(CityKit.Glow, -15.56, 9.7, w, -15.4, 11.6, w + 0.9);
+        foreach (double w in new double[] { -2.6, 2.6 }) { for (int i = 0; i < 6; i++) k.Bar(CityKit.Brass, V(-2.6 + i * 3, 9, w), V(-2.6 + i * 3, 11.2, w), 0.18); k.Bar(CityKit.Brass, V(-3.6, 11.2, w), V(12.6, 11.2, w), 0.2); k.Bar(CityKit.Brass, V(-3.6, 10.1, w), V(12.6, 10.1, w), 0.12); }
+        for (int i = 0; i < 4; i++) k.Box(i % 2 == 0 ? CityKit.Wood : "WoodLight", -2 + i * 3.6, 9, -1.6 + (i % 2) * 0.7, 0.6 + i * 3.6, 11.4 - (i % 3) * 0.5, 0.9 + (i % 2) * 0.7);
+        foreach (double u in new double[] { -11, -4, 4, 12 }) foreach (double w in new double[] { -2.5, 2.5 }) k.Bar(CityKit.Iron, V(u, 9, w), V(u * 1.05, cy - 3.4, w * 2.4), 0.14);
+        k.Colour("#c9a05a"); foreach (double u in new double[] { -13, 13 }) k.Bar(CityKit.Paint, V(u * 0.95, 8.8, 2.6), V(u, 10.6, 16.4), 0.16); k.Tube(CityKit.Glow, V(-15.8, 7.4, 0), V(-15.8, 8.6, 0), 0.4, 0.4, 8, true); k.Bar(CityKit.Brass, V(-15.8, 8.6, 0), V(-15.0, 9.2, 0), 0.16);
+        k.Tube(CityKit.Brass, V(13, 7, 0), V(14, 7, 0), 0.4, 0.4, 8, true); foreach (double g in new double[] { 0, 60, 120 }) { double c = Math.Cos(g * Math.PI / 180) * 2, s = Math.Sin(g * Math.PI / 180) * 2; k.Bar(CityKit.Wood, V(13.8, 7 - s, -c), V(13.8, 7 + s, c), 0.3); }
+    }
+
     static void Thing(CityKit k, string name)
     {
         switch (name)
@@ -330,6 +357,18 @@ public static partial class OldUptown
             case "Lashed": Crate(k, -1.8, 0, 0, 1.4, 0); Crate(k, 1.4, 0, 0, 1.3, 4); Crate(k, -0.4, 2.5, 0, 1.1, -8); k.Colour("#d8b878"); foreach (double u in new double[] { -1.8, 1.4 }) k.Bar(CityKit.Paint, V(u, 0, 1.7), V(-0.2, 4.6, 0), 0.12); break;
             case "NetHang": for (int i = 0; i < 9; i++) { k.Bar(CityKit.Brass, V(-4 + i, 0, 0), V(-4 + i, -7 + Math.Abs(i - 4) * 0.5, 0), 0.06); if (i < 7) k.Bar(CityKit.Brass, V(-4, -i, 0), V(4, -i, 0), 0.06); } for (int i = 0; i < 4; i++) { k.Colour("#c9553a"); k.Ball(CityKit.Paint, -3 + i * 2, -6, 0.1, 0.4, 0.4, 0.4, 7, 5); } break;
             // Sky Capital
+            case "Airship": Airship(k); break;
+            case "SkyLift":
+                Hoop(k, CityKit.Brass, 0, 0.06, 1.8, 4.6, 0.12);
+                foreach (double u in new double[] { -1.5, 1.5 }) { k.Box(CityKit.Petrol, u - 0.5, 0, -5.4, u + 0.5, 17, -4.2); k.Box(CityKit.Brass, u - 0.7, 0, -5.6, u + 0.7, 1.4, -4.0); k.Box(CityKit.Brass, u - 0.6, 15.6, -5.5, u + 0.6, 16.4, -4.1); }
+                for (int i = 0; i < 3; i++) k.Bar(CityKit.Petrol, V(-1.2, 3 + i * 4.2, -4.8), V(1.2, 6.6 + i * 4.2, -4.8), 0.24);
+                k.Box(CityKit.Petrol, -0.6, 16, -5.4, 0.6, 17.4, 6); k.Tube(CityKit.Iron, V(-1.6, 2.4, -3.2), V(1.6, 2.4, -3.2), 0.9, 0.9, 12, true); k.Box(CityKit.Petrol, -2.2, 0, -4, 2.2, 1.6, -2.4);
+                Hoop(k, CityKit.Petrol, 0, 15.6, 1.8, 5.2, 0.45); Hoop(k, CityKit.Brass, 0, 16.15, 1.8, 5.2, 0.14);
+                k.Tube(CityKit.Brass, V(0, 13.4, 1.8), V(0, 16, 1.8), 0.6, 0.6, 10, true); foreach (double u in new double[] { -2.3, 2.3 }) foreach (double w in new double[] { -1.7, 1.7 }) { k.Bar(CityKit.Iron, V(0, 13.4, 1.8), V(u, 10.2, 1.8 + w), 0.1); k.Box(CityKit.Brass, u - 0.2, 6, 1.8 + w - 0.2, u + 0.2, 10.4, 1.8 + w + 0.2); }
+                k.Box(CityKit.Petrol, -2.3, 6, 0.1, 2.3, 8.6, 3.5); k.Box(CityKit.Wood, -1.9, 8.6, 0.5, 0.2, 10.4, 2.6); k.Box(CityKit.Wood, 0.4, 8.6, 0.9, 1.9, 9.8, 3.1); k.Box(CityKit.Brass, -2.45, 8.4, -0.05, 2.45, 8.75, 3.65); break;
+            case "Scales":
+                k.Box(CityKit.Iron, -2.3, 0, -1.7, 2.3, 0.6, 1.7); k.Box(CityKit.Brass, -2.1, 0.6, -1.2, 2.1, 0.7, 1.5); k.Box(CityKit.Petrol, -0.4, 0.6, -1.7, 0.4, 4.2, -1.1);
+                k.Tube(CityKit.Brass, V(0, 5, -1.7), V(0, 5, -1.0), 1.2, 1.2, 16, true); k.Colour("#f3ead6"); k.Tube(CityKit.Paint, V(0, 5, -1.02), V(0, 5, -0.96), 1.0, 1.0, 16, true); k.Bar(CityKit.Iron, V(0, 5, -0.93), V(0.5, 5.7, -0.93), 0.08); break;
             case "Column": k.Box("WhiteStone", -1.3, 0, -1.3, 1.3, 0.8, 1.3, "d"); k.Tube("WhiteStone", V(0, 0.8, 0), V(0, 13, 0), 0.95, 0.8, 14, false); k.Tube(CityKit.Brass, V(0, 1.0, 0), V(0, 1.3, 0), 1.05, 1.05, 14, false); k.Box("WhiteStone", -1.2, 13, -1.2, 1.2, 14, 1.2); break;
             case "Statue": k.Box("WhiteStone", -2.2, 0, -2.2, 2.2, 3.4, 2.2, "d"); k.Box(CityKit.Brass, -2.35, 3.2, -2.35, 2.35, 3.6, 2.35); k.Tube(CityKit.Copper, V(0, 3.6, 0), V(0, 8, 0), 1.2, 0.75, 10, false); k.Ball(CityKit.Copper, 0, 9, 0, 0.75, 0.9, 0.75, 10, 7); k.Bar(CityKit.Copper, V(0.7, 7.6, 0), V(2.0, 10.8, 0.4), 0.45); k.Bar(CityKit.Copper, V(-0.7, 7.6, 0), V(-1.3, 5.4, 0.9), 0.45); k.Box(CityKit.Brass, 1.4, 10.6, -0.4, 2.8, 11.6, 1.0); break;
             case "Obelisk": k.Box("WhiteStone", -3, 0, -3, 3, 2, 3, "d"); double[][] o = { V(-1.6, 2, 1.6), V(1.6, 2, 1.6), V(1.6, 2, -1.6), V(-1.6, 2, -1.6) }; for (int i = 0; i < 4; i++) { double[] a = o[i], b = o[(i + 1) % 4]; k.Face("WhiteStone", a, b, V(b[0] * 0.55, 30, b[2] * 0.55), V(a[0] * 0.55, 30, a[2] * 0.55)); k.Face(CityKit.Brass, V(a[0] * 0.55, 30, a[2] * 0.55), V(b[0] * 0.55, 30, b[2] * 0.55), V(0, 33, 0)); } break;

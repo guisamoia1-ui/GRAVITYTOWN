@@ -319,8 +319,11 @@ local function holder()
 		at = root().Position
 	end
 	anchorBinding:Fire(false)
-	task.wait(0.1)
-	if stateOf() == "ANCHORED" then
+	for _ = 1, 4 do -- a press within the cooldown of the last grab does nothing, as it should
+		task.wait(ANCHOR.CooldownSeconds + 0.1)
+		if stateOf() ~= "ANCHORED" then
+			break
+		end
 		press()
 	end
 	local limit = 2 * math.ceil(2.5 / ANCHOR.CooldownSeconds) + 4

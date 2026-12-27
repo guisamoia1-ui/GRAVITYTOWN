@@ -32,6 +32,7 @@ local Server = ServerScriptService:WaitForChild("GravityTownServer")
 local CourierService = require(Server:WaitForChild("CourierService"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local ProfileService = require(Server:WaitForChild("Profile"):WaitForChild("ProfileService"))
+local GravityState = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("GravityState"))
 local Quests = require(GravityTown:WaitForChild("Quests"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
 local dev = ServerStorage:WaitForChild("GravityLabDev")
@@ -97,6 +98,8 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 			recoverCount = root:GetAttribute("GT_RecoverCount"),
 			courier = CourierService.getSnapshot(player),
 		}
+	elseif request == "phase" then
+		return (GravityState.resolve(time()) :: any).phaseId
 	elseif request == "quest" then -- what this quest asks for before it opens
 		local account, quest = ProfileService.getAccount(player), Quests.List[value]
 		if account and quest then

@@ -238,7 +238,7 @@ return function(t: any)
 		local lost, walked = {}, 0
 		local function walk(name: string, from: Vector3, target: Vector3, phase: string)
 			local way = Wayfinder.to(Atlas.map, target, phase) :: any
-			local at = from + HIP
+			local at, waited = from + HIP, false
 			for _ = 1, 2400 do
 				if ((at - target) * LEVEL).Magnitude < 2.4 and math.abs(at.Y - 3 - target.Y) < 3 then
 					return
@@ -247,6 +247,11 @@ return function(t: any)
 				local landing = landingOf(step, at, phase)
 				if landing then
 					at = landing + HIP
+					continue
+				end
+				if step.wait and not waited and ((step.point - at) * LEVEL).Magnitude < 1.5 then
+					waited, phase = true, step.wait -- one turn of gravity is worth waiting for; a second one is not
+					way = Wayfinder.to(Atlas.map, target, phase) :: any
 					continue
 				end
 				local toward = (step.ahead - at) * LEVEL
@@ -379,6 +384,62 @@ return function(t: any)
 		if #bad > 0 then
 			error(`{#bad}: {table.concat(bad, "; ", 1, math.min(12, #bad))}`)
 		end
+	end)
+
+	test("going down a stair, the camera never ends up under it", function()
+		local CameraWalls = require(game.StarterPlayer.StarterPlayerScripts.GravityTownClient.CameraWalls)
+		local city, under, ramps, bad, held = CameraWalls.city(CameraWalls.boxes()), {}, {}, {}, 0
+		for _, ward in (workspace :: any).UptownWards:GetChildren() do
+			for _, part in ward.Solid:GetChildren() do
+				if part.Name == "RAMP" or part.Name == "FLOOR" then
+					table.insert(under, { cframe = part.CFrame, half = part.Size / 2 })
+					if part.Name == "RAMP" then
+						table.insert(ramps, part)
+					end
+				end
+			end
+		end
+		expect.truthy(#ramps > 40)
+		for index, part in ramps do
+			local up = part.CFrame.UpVector
+			local uphill = -(up * Vector3.new(1, 0, 1)).Unit
+			for _, pitch in { 0.1, 0.25 } do -- the camera follows from behind, a little above the head
+				local focus = part.Position + up * part.Size.Y / 2 + Vector3.new(0, 4.6, 0)
+				local offset = (uphill + Vector3.new(0, pitch, 0)).Unit * 16
+				local place, floor = CameraWalls.distance(focus, offset, CameraWalls.around(city, focus, 16)), CameraWalls.distance(focus, offset, under)
+				held += if floor < 16 then 1 else 0
+				if place > floor + 0.01 then
+					table.insert(bad, `{part:GetFullName()} at {part.Position}: camera {place} away, the stair is at {floor}`)
+				end
+			end
+			if index % 20 == 0 then
+				task.wait()
+			end
+		end
+		expect.truthy(held > #ramps / 2)
+		if #bad > 0 then
+			error(`{#bad} of {#ramps * 2}: {table.concat(bad, "; ", 1, math.min(8, #bad))}`)
+		end
+	end)
+
+	test("the camera asks only the boxes around the avatar, and they say what all of them say", function()
+		local CameraWalls = require(game.StarterPlayer.StarterPlayerScripts.GravityTownClient.CameraWalls)
+		local boxes = CameraWalls.boxes()
+		local city, most = CameraWalls.city(boxes), 0
+		local random = Random.new(7)
+		for id in DeliveryConfig.Terminals do
+			local focus = (Terminals.getPart(id) :: BasePart).Position + Vector3.new(0, 4.6, 0)
+			for _ = 1, 12 do
+				local offset = random:NextUnitVector() * 16
+				local near = CameraWalls.around(city, focus, 16)
+				most = math.max(most, #near)
+				expect.near(CameraWalls.distance(focus, offset, near), CameraWalls.distance(focus, offset, boxes), 1e-6)
+			end
+			task.wait()
+		end
+		expect.equal(CameraWalls.around(city, Vector3.zero, 60), boxes)
+		print(`[World_Test] the camera asks {most} of {#boxes} boxes at most`)
+		expect.truthy(most < #boxes / 3)
 	end)
 
 	test("the marker offers gravity's quick way only in the phase that carries", function()

@@ -426,6 +426,7 @@ local function courier()
 			continue
 		end
 		task.wait(0.2)
+		local phaseId = ask:InvokeServer("phase") -- the server's, before the delivery: this clock runs a little ahead of it
 		for _ = 1, 4 do -- impatient fingers
 			request:FireServer("DELIVER", contractId)
 		end
@@ -436,11 +437,10 @@ local function courier()
 			report:FireServer("delivered", id)
 		end
 		if template.oncePerPhase then
-			local phaseId = clock().phaseId
 			place(from + HIP)
 			local reason = send("ACCEPT", id)
-			if clock().phaseId == phaseId then
-				check("W04", `{id} waits for the next turn of gravity`, reason == "NOT_YET" and contractOf() == nil, reason)
+			if ask:InvokeServer("phase") == phaseId then -- else gravity has turned, and the next order is there already
+				check("W04", `{id} waits for the next turn of gravity`, reason == "NOT_YET" and contractOf() == nil, `{reason} in phase {phaseId}`)
 			elseif contractOf() then
 				request:FireServer("CANCEL", contractOf().id)
 				waitStatus(nil)
@@ -478,8 +478,8 @@ local function wanderer()
 			return false
 		end)
 		stop()
-		-- Down on a floor, or up against a roof or a net: at rest within a few seconds either way.
-		local rested = waitUntil(6, function()
+		-- Down on a floor, or up against a roof or a net: at rest within a few seconds, or ten in the tallest shaft of the city.
+		local rested = waitUntil(14, function()
 			return math.abs(root().AssemblyLinearVelocity.Y) < 1.5 and not WorldRegistry.isOutside(root().Position)
 		end)
 		turned += if clock().phaseId ~= phaseId then 1 else 0
@@ -495,12 +495,15 @@ end
 
 local function late()
 	local target = nil :: Vector3?
-	for _, checkpoint in WorldRegistry.getCheckpoints() do
-		if Atlas.wardAt(checkpoint.part.Position + HIP) == wardId then
-			target = checkpoint.part.Position
-			break
+	waitUntil(10, function() -- whoever has just joined may not have the whole world yet
+		for _, checkpoint in WorldRegistry.getCheckpoints() do
+			if Atlas.wardAt(checkpoint.part.Position + HIP) == wardId then
+				target = checkpoint.part.Position
+				break
+			end
 		end
-	end
+		return target
+	end)
 	local point = target :: Vector3
 	ask:InvokeServer("place", point + HIP + Vector3.new(0, 1, 0))
 	local lowest, watched = math.huge, os.clock()

@@ -45,7 +45,8 @@
         ["row", -204, -160, 164, 180, { "types": ["UE", "UC", "TB"] }],
         ["room", -160, -136, 164, 182, { "door": -148, "high": 12 }],
         ["row", -136, -116, 164, 180, { "types": ["HC"] }]
-      ], { "piers": -140, "portals": [["RACE_IN", -129, 128, "-z", 7, 9], ["SLUICE_FOOT", -195, 112, "-z", 14, 10]] }],
+      ], { "piers": -140, "portals": [["RACE_IN", -129, 128, "-z", 7, 9], ["SLUICE_FOOT", -195, 112, "-z", 14, 10], ["HOIST_LOBBY", -204, 160, "-x", 7, 9]] }],
+      ["gate", "GRAIN_HOIST", "MILLRACE", "BONDED_STORES", [-200, -34, 160], [-207, -34, 160], [-204.6, -203.4, -34.6, -24.6, 156.4, 163.6], { "leap": true }], ["sign", "sign.grainhoist.up", -203.4, -24.6, 160, -90, 8, 1.2],
       ["box", "Canal", -204, -116, -34, -33.94, 142, 150, { "look": "water" }],
       ["prop", "Waterwheel", -217, -31, 146, 0, {}], ["prop", "Waterfall", -205, -34, 146, -90, {}],
       ["box", "Counter", -152, -144, -34, -31, 170.6, 172.4, { "look": "counter" }], ["terminal", "WHEELWRIGHT", -148, -34, 168],

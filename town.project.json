@@ -81,7 +81,8 @@
       "UptownShiftTestServer": { "$path": "tests/gt004u/integration/ShiftServer.server.luau" },
       "UptownSaveTestServer": { "$path": "tests/gt005/integration/SaveServer.server.luau" },
       "ShortTapTestServer": { "$path": "tests/gt005/integration/TapServer.server.luau" },
-      "UptownWardTestServer": { "$path": "tests/gtu02a/integration/WardServer.server.luau" }
+      "UptownWardTestServer": { "$path": "tests/gtu02a/integration/WardServer.server.luau" },
+      "UptownCrowdTestServer": { "$path": "tests/gtu02a/integration/CrowdServer.server.luau" }
     },
     "ServerStorage": {
       "$className": "ServerStorage",
@@ -110,6 +111,7 @@
         "UptownSaveTestClient": { "$path": "tests/gt005/integration/SaveClient.client.luau" },
         "ShortTapTestClient": { "$path": "tests/gt005/integration/TapClient.client.luau" },
         "UptownWardTestClient": { "$path": "tests/gtu02a/integration/WardClient.client.luau" },
+        "UptownCrowdTestClient": { "$path": "tests/gtu02a/integration/CrowdClient.client.luau" },
         "UptownViewCost": { "$path": "tests/gtu02a/integration/ViewCost.client.luau" }
       }
     }

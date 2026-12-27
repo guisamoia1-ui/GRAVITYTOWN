@@ -1,0 +1,62 @@
+{
+  "id": "RIGGERS_REST",
+  "district": "CLOUD_HARBOR",
+  "about": "Where the harbour's cables and masts are mended: a yard of masts, the Splice Loft, and the Topmast above it. City axes: x east, z south, y the height of the city. REF-006 A and D, REF-008 A.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "FROM_QUAY", -548, 190, 238, "-x", 7, 9],
+      ["gate", "RIGGER_STAIR", "LONG_PIER", "RIGGERS_REST", [-544, 190, 238], [-551, 190, 238], [-548.6, -547.4, 189.4, 199.4, 234.4, 241.6]],
+      ["hall", "RiggerStair", "FROM_QUAY", "YARD_IN", {}], ["lantern", -581, 219, 238],
+      ["deck", "Yard", 230, 22, [
+        ["open", -702, -614, 226, 314, { "rings": 26 }],
+        ["cover", -702, -614, 226, 233, {}],
+        ["cover", -622, -614, 226, 314, { "posts": "False" }],
+        ["cover", -702, -694, 226, 314, {}],
+        ["cover", -702, -614, 306, 314, {}],
+        ["cover", -694, -622, 250, 258, { "look": "glass" }],
+        ["row", -702, -614, 210, 226, { "dir": "+z", "types": ["HC", "HA", "HB", "HD", "HD", "HB"] }],
+        ["row", -702, -672, 314, 330, { "dir": "-z", "types": ["HA", "HB"] }],
+        ["room", -672, -644, 314, 330, { "dir": "-z", "door": -658, "high": 12 }],
+        ["row", -644, -614, 314, 330, { "dir": "-z", "types": ["HB", "HA"] }],
+        ["row", -718, -702, 226, 266, { "dir": "+x", "types": ["HC", "HC"] }],
+        ["cover", -718, -702, 266, 274, {}],
+        ["row", -718, -702, 274, 314, { "dir": "+x", "types": ["HD", "HB", "HB"] }]
+      ], { "piers": -140, "portals": [["YARD_IN", -614, 238, "+x", 7, 9], ["CROW_FOOT", -614, 260, "+x", 14, 10], ["CROW_GATE", -614, 296, "+x", 7, 9]] }],
+      ["posts", "Yard", -621.9, -614.1, 230, 240, 243, 251, 8], ["posts", "Yard", -621.9, -614.1, 230, 240, 269, 291, 11], ["posts", "Yard", -621.9, -614.1, 230, 240, 301, 313.9, 12],
+
+      ["box", "Counter", -664, -652, 230, 233, 320.6, 322.4, { "look": "counter" }], ["terminal", "SPLICE_LOFT", -658, 230, 318],
+      ["prop", "RopeShelf", -666.6, 230, 329, 180, {}], ["prop", "RopeShelf", -657.6, 230, 329, 180, {}], ["prop", "Spools", -648, 230, 327, 0, {}], ["prop", "WindlassHead", -669, 230, 321, 90, {}], ["lantern", -664, 242, 319], ["lantern", -652, 242, 319],
+      ["person", "Tove", "Greengrocer", -658, 230, 325.4, 0, {}], ["sign", "sign.spliceloft", -658, 241, 313.7, 0, 12, 1.4],
+
+      ["prop", "Mast", -676, 230, 282, 0, {}], ["prop", "Mast", -658, 230, 288, 90, { "scale": 1.15 }], ["prop", "Mast", -640, 230, 282, 0, {}], ["prop", "Mast", -676, 230, 240, 90, {}], ["prop", "Mast", -640, 230, 240, 90, {}],
+      ["prop", "Spools", -668, 230, 296, 0, {}], ["prop", "Spools", -648, 230, 298, 90, {}], ["prop", "Winch", -686, 230, 296, 90, {}], ["prop", "Lashed", -630, 230, 268, 90, {}], ["prop", "Cart", -652, 230, 268, 10, {}], ["prop", "KiteFrame", -688, 230, 272, 90, {}], ["prop", "CrateStack", -628, 230, 300, 0, {}], ["prop", "Bench", -658, 230, 263, 0, {}], ["prop", "Clothesline", -660, 230, 241, 0, {}],
+      ["prop", "Bunting", -658, 250, 245, 90, {}], ["prop", "Bunting", -658, 250, 280, 90, {}],
+      ["lamp", -684, 230, 262], ["lamp", -632, 230, 246], ["lamp", -632, 230, 290], ["lamp", -684, 230, 302], ["lamp", -658, 230, 278],
+      ["lantern", -618, 240, 246], ["lantern", -618, 240, 280], ["lantern", -618, 240, 308], ["lantern", -658, 240, 254], ["lantern", -698, 240, 246], ["lantern", -698, 240, 290], ["lantern", -658, 240, 310], ["lantern", -658, 240, 229.6], ["lantern", -710, 240, 270],
+      ["checkpoint", "CP_RIGGERS_REST", -626, 230.1, 229.5, 8, 6], ["person", "Splicer", "TownsfolkSimple", -690, 230, 311.4, 0, { "groups": ["Person1"] }], ["person", "Climber", "TownsfolkSimple", -699.4, 230, 255, -90, { "groups": ["Person3"] }],
+      ["prop", "GateClosed", -716.6, 230, 270, 90, {}], ["sign", "sign.gate.capital2", -717.4, 241.4, 270, -90, 11, 1.4], ["sign", "sign.riggers", -613.6, 240.2, 238, 90, 8, 1.2], ["sign", "sign.to.topmast", -622.4, 240.6, 296, 90, 7, 1.1],
+
+      ["floor", "CrowFoot", -614, -594, 230, 252, 268, {}],
+      ["drop", "CrowsLift", -614, -594, 230, 272, 252, 268, [["-x", 253, 267, 229, 240], ["+x", 253, 267, 259, 271]], { "ground": true }],
+      ["ring", -616, 230, 254.4], ["ring", -616, 230, 265.6], ["ring", -592, 260, 254.4], ["ring", -592, 260, 265.6],
+      ["shortcut", "UP", [-609, 230, 260], [-589, 260, 260]], ["shortcut", "DOWN", [-589, 260, 260], [-609, 230, 260]],
+      ["sign", "sign.crow.up", -614.4, 240.8, 260, 90, 11, 1.2], ["sign", "sign.crow.down", -593.6, 270.6, 260, -90, 11, 1.2],
+
+      ["hall", "CrowWalk", "CROW_GATE", "CROW_STAIR", { "lap": 0.4 }],
+      ["tower", "Crow", -590, 300, 230, 260, [[0, "-x", "CROW_STAIR", 7, 296], [4, "-z", "CROW_TOP", 7, -587]], { "head": 11, "mat": "", "start": 2 }],
+      ["hall", "CrowLanding", "CROW_TOP", "CROW_IN", { "lap": 0.4 }],
+      ["deck", "Topmast", 260, 20, [
+        ["open", -594, -554, 240, 280, { "mat": "WoodDark" }],
+        ["cover", -594, -580, 240, 280, { "high": 12, "posts": "False", "mat": "WoodDark" }],
+        ["cover", -580, -572, 257, 265, { "look": "glass", "mat": "WoodDark" }],
+        ["room", -572, -554, 250, 272, { "dir": "-x", "door": 261, "high": 12 }]
+      ], { "portals": [["CROW_TOP_SHAFT", -594, 260, "-x", 14, 11], ["CROW_IN", -587, 280, "+z", 7, 9]] }],
+      ["box", "Counter", -565.6, -563.8, 260, 263, 256, 266, { "look": "counter" }], ["terminal", "TOPMAST", -568.2, 260, 261],
+      ["prop", "Desk", -556.6, 260, 268, -90, {}], ["prop", "Telescope", -575, 260, 244, 200, {}], ["prop", "Windsock", -564, 260, 244.4, 0, {}], ["prop", "RooflightHead", -563, 280, 261, 0, {}], ["prop", "Bench", -562, 260, 276.6, 180, {}], ["lantern", -566, 272, 255], ["lantern", -587, 272, 246], ["lantern", -587, 272, 274],
+      ["person", "Aldo", "CafeRegular", -560.4, 260, 261, 90, {}], ["sign", "sign.topmast", -572.3, 270.8, 261, 90, 10, 1.4],
+      ["checkpoint", "CP_TOPMAST", -587, 260.1, 245, 8, 7], ["ring", -577, 260, 251], ["ring", -577, 260, 271],
+
+      ["bounds", -622, -546, 180, 246, 230, 246], ["bounds", -726, -606, 216, 260, 202, 338], ["bounds", -618, -546, 222, 292, 232, 316]
+    ] }
+  ]
+}

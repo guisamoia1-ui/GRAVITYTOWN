@@ -1,0 +1,112 @@
+--!strict
+-- Riggers' Rest: whoever mends the cables, masts and nets that the rest of the city hangs from.
+
+return {
+	id = "RIGGERS_REST",
+	district = "CLOUD_HARBOR",
+	counters = {
+		SPLICE_LOFT = { offers = { "TOP_LINE" }, host = "Tove" },
+		TOPMAST = { offers = { "STORM_CARD" }, host = "Aldo" },
+	},
+	extraOffers = { NET_LOFT = { "NEW_ROPE" } },
+	contracts = {
+		NEW_ROPE = {
+			origin = "NET_LOFT",
+			destination = "SPLICE_LOFT",
+			credits = 240,
+			reputation = 2,
+			license = "CERTIFIED",
+			levelHints = { DOWN = "hint.newrope.down", UP = "hint.newrope.up" },
+			cargo = { asset = "CrateMedium", labelKey = "cargo.splice" },
+		},
+		TOP_LINE = {
+			origin = "SPLICE_LOFT",
+			destination = "TOPMAST",
+			credits = 80,
+			reputation = 1,
+			oncePerPhase = true,
+			license = "CERTIFIED",
+			levelHints = { DOWN = "hint.topline.down", UP = "hint.topline.up" },
+			cargo = { asset = "CrateMedium", labelKey = "cargo.topmast" },
+		},
+		STORM_CARD = {
+			origin = "TOPMAST",
+			destination = "ROOFLIGHT",
+			credits = 230,
+			reputation = 2,
+			license = "CERTIFIED",
+			levelHints = { DOWN = "hint.storm.down", UP = "hint.storm.up" },
+			cargo = { asset = "CrateMedium", labelKey = "cargo.station" },
+		},
+	},
+	quests = {
+		SHORT_SHEET = {
+			giver = "Climber",
+			needs = { license = "CERTIFIED" },
+			steps = { { talk = "Tove" }, { deliver = "TOP_LINE" }, { talk = "Climber" } },
+			credits = 70,
+			reputation = 1,
+		},
+	},
+	folk = { Splicer = 2, Climber = 2 },
+	text = {
+		["ward.RIGGERS_REST"] = "Riggers' Rest",
+		["ward.RIGGERS_REST.about"] = "Masts, cables and the people who climb them",
+
+		["terminal.SPLICE_LOFT"] = "Tove's Splice Loft",
+		["terminal.TOPMAST"] = "The Topmast",
+
+		["contract.NEW_ROPE"] = "New Rope",
+		["contract.NEW_ROPE.about"] = "From the net loft to the riggers of the Harbor.",
+		["contract.TOP_LINE"] = "Top Line",
+		["contract.TOP_LINE.about"] = "One coil, thirty studs straight up.",
+		["contract.STORM_CARD"] = "Storm Card",
+		["contract.STORM_CARD.about"] = "What the lookout saw, for the station below.",
+		["cargo.splice"] = "SPLICE LOFT",
+
+		["hint.newrope.down"] = "The Harbor Line from the station, along the pier, and the stair at the west end of the quay.",
+		["hint.newrope.up"] = "Gravity is UP: the shaft beside the Harbor Line, then the pier and the west stair.",
+		["hint.topline.down"] = "Across the yard, the little tower on the east side.",
+		["hint.topline.up"] = "Gravity is UP: the Crow's Lift, on the east side of the yard.",
+		["hint.storm.down"] = "Gravity is DOWN: the Crow's Lift, then the shaft of the Harbor Line.",
+		["hint.storm.up"] = "Down the towers: first the Topmast, then the Harbor Line at the end of the pier.",
+
+		["quest.SHORT_SHEET"] = "A Short Line",
+		["quest.SHORT_SHEET.todo.1"] = "Ask Tove at the Splice Loft for a longer line.",
+		["quest.SHORT_SHEET.todo.2"] = "Take the Top Line from the Splice Loft to the Topmast.",
+		["quest.SHORT_SHEET.todo.3"] = "Tell Fitch in the yard.",
+		["quest.SHORT_SHEET.say.0"] = "Know what's worse than a frayed line? One that ends two studs early. Ask me how I know.",
+		["quest.SHORT_SHEET.say.0.2"] = "Tove won't cut me another until somebody says it's needed. Would you say it?",
+		["quest.SHORT_SHEET.say.1"] = "Two studs short? He measured it on DOWN. They always measure on DOWN. Take this coil to the top.",
+		["quest.SHORT_SHEET.say.3"] = "It reaches? It reaches! I'm going up. Slowly. On the stairs.",
+
+		["sign.riggers"] = "RIGGERS' REST",
+		["sign.spliceloft"] = "TOVE  ·  SPLICE LOFT",
+		["sign.to.topmast"] = "TOPMAST",
+		["sign.topmast"] = "TOPMAST  ·  LOOKOUT",
+		["sign.crow.up"] = "CROW'S LIFT  ·  UP ONLY",
+		["sign.crow.down"] = "CROW'S LIFT  ·  DOWN ONLY",
+		["sign.gate.capital2"] = "SKY CAPITAL  ·  CLOSED",
+
+		["speaker.Tove"] = "TOVE",
+		["speaker.Aldo"] = "ALDO",
+		["speaker.Splicer"] = "OLD BERYL",
+		["speaker.Climber"] = "FITCH",
+
+		["say.receive.NEW_ROPE"] = "Three strands, laid left. Brannoch still knows what he's doing.",
+		["say.receive.TOP_LINE"] = "Lovely. That's the one that keeps the lantern on, and me.",
+		["say.receive.STORM_CARD"] = "West wind by Friday, says the lookout. I'll hold the late cars.",
+		["say.receive.HOT_SUPPER"] = "Is it still warm? You absolute hero. Look, the soup knows which way is down.",
+
+		["say.tove.talk1"] = "A good splice is stronger than the rope. A bad one is a story somebody else tells.",
+		["say.tove.talk2"] = "Every net you ever landed in came through this room.",
+		["say.tove.talk3"] = "We check the cables on UP. That's when they tell the truth.",
+		["say.aldo.talk1"] = "From here you see the turn coming. All the washing in the city leans at once.",
+		["say.aldo.talk2"] = "I count lanterns. When the count's wrong, I ring. It's a good job. Quiet.",
+		["say.aldo.talk3"] = "Those white towers? That's the Capital. They can see us too. They never wave.",
+		["say.splicer.talk1"] = "I've spliced since before the first lift. My hands do it. I just watch.",
+		["say.splicer.talk2"] = "Don't thank the net, dear. Thank whoever checked it.",
+		["say.climber.talk1"] = "First rule of the yard: one hand for the mast, one for yourself.",
+		["say.climber.talk2"] = "On UP I climb down to go up. Don't think about it too long.",
+	},
+}

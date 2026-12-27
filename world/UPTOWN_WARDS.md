@@ -3,7 +3,7 @@
 > O que **existe e funciona** na build mais nova. O planejamento dos 16 bairros continua na [topologia](UPTOWN_TOPOLOGY.md).
 > `OPEN` quer dizer: tem rua, colisão, rotas de ida e volta, checkpoint e trabalho pago, e passou na suíte `WARD`. Não quer dizer aprovado pelos criadores.
 
-**Build H: 10 de 16 bairros abertos.**
+**Build I: 13 de 16 bairros abertos.**
 
 | Bairro | Distrito | Estado | Trabalho que sai dele | Pessoas com nome |
 |---|---|---|---|---|
@@ -17,7 +17,10 @@
 | `GLASSHOUSE_TERRACES` | Hanging Gardens | OPEN (build H) | Winter Seed, Lamp Oil, Potted Herbs (e Seedlings, que sai da Roofline) | Philippa, Basil |
 | `APOTHECARY_WALK` | Hanging Gardens | OPEN (build H) | Tincture, Wind Cure | Quillon, Rosalind, Wick, Miss Orde |
 | `WATERSTAIR` | Hanging Gardens | OPEN (build H) | Water Book, Spring Water | Marlow, Isolde, Percy, Ned, Odile |
-| os outros 6 | — | horizonte: silhueta, sem entrada falsa | — | — |
+| `LONG_PIER` | Cloud Harbor | OPEN (build I) | Cast-off Orders, Manifest, Hot Supper (e Ballast Book, que sai da Roofline) | Corliss, Dorrit, Halloran, Pike, Mrs. Ashby |
+| `RIGGERS_REST` | Cloud Harbor | OPEN (build I) | Top Line, Storm Card (e New Rope, que sai da Roofline) | Tove, Aldo, Old Beryl, Fitch |
+| `BONDED_STORES` | Cloud Harbor | OPEN (build I) | Sealed Crate, Tea Chest (e Flour for the Fleet, que sai de Millrace) | Fennimore, Ingram, Tallow, Big June |
+| os outros 3 | — | horizonte: silhueta, sem entrada falsa | — | — |
 
 ## Contratos com a licença Certified Courier
 | Contrato | De → para | Paga | Regra |
@@ -47,6 +50,9 @@ Cada uma é paga uma vez e fica salva com o progresso.
 | The Sleeping Orchid | Philippa, Glasshouse Terraces | Verity, em Kite Green → entregar Winter Seed → Basil → Philippa | 160 Cr, 2 Rep |
 | An Inch Missing | Marlow, Waterstair | entregar Water Book → Isolde → Ned → Marlow | 90 Cr, 1 Rep |
 | Three Simples | Quillon, Apothecary Walk | Basil → Marlow → a jardineira de Kite Green → Quillon | 220 Cr, 2 Rep |
+| The Late Meridian | Corliss, Long Pier | Halloran → Aldo, em Riggers' Rest → Verity, em Kite Green → Corliss | 200 Cr, 2 Rep |
+| A Short Line | Fitch, Riggers' Rest | Tove → entregar Top Line → Fitch | 70 Cr, 1 Rep |
+| Unclaimed | Ingram, Bonded Stores | Fennimore → Dorrit, em Long Pier → Ingram | 100 Cr, 1 Rep |
 
 | Missão | Quem pede | Passos | Paga |
 |---|---|---|---:|
@@ -61,6 +67,16 @@ Cada uma é paga uma vez e fica salva com o progresso.
 | `LAMP_OIL` | Glasshouse One → The Lock Keeper | 150 Cr, 2 Rep | — |
 | `WATER_BOOK` | The Lock Keeper → The Head Warden | 90 Cr, 1 Rep | uma vez por fase |
 | `SPRING_WATER` | The Head Warden → The Stillhouse | 240 Cr, 2 Rep | — |
+| `BALLAST_BOOK` | Halyard & Daughter → The Harbor Office | 190 Cr, 2 Rep | — |
+| `CAST_OFF` | The Harbor Office → Berth Two | 80 Cr, 1 Rep | uma vez por fase |
+| `MANIFEST` | The Harbor Office → The Counting House | 90 Cr, 1 Rep | uma vez por fase |
+| `HOT_SUPPER` | The Slack Line, Crew Mess → The Topmast | 140 Cr, 2 Rep | — |
+| `NEW_ROPE` | Net Loft → Tove's Splice Loft | 240 Cr, 2 Rep | — |
+| `TOP_LINE` | Tove's Splice Loft → The Topmast | 80 Cr, 1 Rep | uma vez por fase |
+| `STORM_CARD` | The Topmast → Rooflight Station | 230 Cr, 2 Rep | — |
+| `HARBOR_FLOUR` | Osric's Mill → The Counting House | 230 Cr, 2 Rep | — |
+| `SEALED_CRATE` | The Counting House → Warehouse Nine | 80 Cr, 1 Rep | uma vez por fase |
+| `TEA_CHEST` | Warehouse Nine → Pip's Produce | 290 Cr, 3 Rep | — |
 
 ## Conexões
 | De | Para | Caminho coberto, nas duas fases | Atalho da gravidade |
@@ -83,7 +99,11 @@ Cada uma é paga uma vez e fica salva com o progresso.
 | Glasshouse Terraces | Apothecary Walk | Herb Walk | — |
 | Glasshouse Terraces | Waterstair, bacias | Water Steps | — |
 | Glasshouse Terraces | Waterstair, crista | escadas cobertas | The Cascade |
-| Roofline, estação | Porto | portão fechado, com placa | — |
+| Roofline, estação | Long Pier | escada da Harbor Line | Harbor Line |
+| Long Pier | Riggers' Rest | Rigger Stair | — |
+| Riggers' Rest, baixo | Riggers' Rest, topo | escada coberta | Crow's Lift |
+| Long Pier | Bonded Stores | Bonded Stair | — |
+| Millrace | Bonded Stores | escada do Grain Hoist | Grain Hoist |
 
 ## Como um bairro novo entra
 1. A planta: `src/gt002/art/wards/<nome>.json`. Pisos, telhados, redes, casas, portões, checkpoints e pessoas.
