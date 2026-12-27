@@ -28,12 +28,27 @@ export type Counter = {
 	host: string?, -- who stands there: the name of a PERSON of the plan
 }
 
+-- One step of a quest: a talk with a person of the town, or a contract delivered while the step is open.
+export type QuestStep = { talk: string?, deliver: string? }
+export type QuestNeeds = { license: string?, quest: string?, delivered: string? }
+-- Its words are quest.<ID> (the title), quest.<ID>.todo.<step>, and what is said: quest.<ID>.say.<step>, where step 0 is
+-- the giver's opening; a second line of the same person has the same key with .2.
+export type Quest = {
+	giver: string,
+	version: number?, -- 1 when left out
+	needs: QuestNeeds?,
+	steps: { QuestStep },
+	credits: number,
+	reputation: number,
+}
+
 export type Ward = {
 	id: string,
 	district: string,
 	counters: { [string]: Counter },
 	contracts: { [string]: Contract },
 	extraOffers: { [string]: { string } }?, -- contracts of this ward that a counter of another ward hands out
+	quests: { [string]: Quest }?,
 	folk: { [string]: number }?, -- people without a counter, and how many lines they have
 	text: { [string]: string },
 }

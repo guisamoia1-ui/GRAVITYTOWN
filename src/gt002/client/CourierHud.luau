@@ -229,6 +229,11 @@ function CourierHud.start()
 			say("", UptownStrings.get("toast.bought", { upgrade = UptownStrings.get(`upgrade.{data.upgradeId}`) }), true)
 		elseif kind == "LICENSE" then
 			say(UptownStrings.get("toast.license"), UptownStrings.get(`license.{data.licenseId}`), true)
+		elseif kind == "QUEST" and data.done then
+			local reward = UptownStrings.get("reward", { credits = tostring(data.credits), reputation = tostring(data.reputation) })
+			say(UptownStrings.get("toast.quest.done", { quest = UptownStrings.get(`quest.{data.questId}`) }), "+" .. reward, true)
+		elseif kind == "QUEST" and data.step == 0 then
+			say(UptownStrings.get("toast.quest"), UptownStrings.get(`quest.{data.questId}`), true, TOAST_SECONDS.bad)
 		elseif kind == "ENDED" then
 			say("", UptownStrings.get(`ended.{data.reason}`), false)
 		elseif kind == "REFUSED" then

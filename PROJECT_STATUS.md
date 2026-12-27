@@ -1,15 +1,17 @@
 # Estado do projeto
 
-**Baseline:** 2026-12-26 — v0.8.0-upper-district (branch `feature/gt-u02b-upper-district`)
-**Situação:** seis etapas prontas para a revisão dos criadores, nenhuma aprovada ainda. A fila autônoma E–J (D-AUTO-01) está em andamento.
-- **GT-U02.B, candidato local:** Tanner's Steps, Chimney Row e Kite Green, com nove contratos e a segunda rota até o Upper District. [QA](development/qa/GT-U02B-QA.md)
+**Baseline:** 2026-12-26 — v0.9.0-old-uptown (branch `feature/gt-u02c-old-uptown`)
+**Situação:** sete etapas prontas para a revisão dos criadores, nenhuma aprovada ainda. A fila autônoma E–J (D-AUTO-01) está em andamento.
+- **GT-U02.C, candidato local:** Tramshed e Millrace, que completam Old Uptown: sete contratos, três missões com moradores e a primeira história que passa por três bairros. [QA](development/qa/GT-U02C-QA.md)
+- **GT-U02.B, candidato local:** Tanner's Steps, Chimney Row e Kite Green, com nove contratos e a segunda rota até o Upper District. [QA](development/qa/GT-U02B-QA.md) · [PR 13](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/13)
 - **GT-U02.A, candidato local:** Roofline, o primeiro bairro fora do quarteirão fundador, com três contratos. [QA](development/qa/GT-U02A-QA.md) · [PR 12](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/12) · [como testar](development/UPTOWN-ALPHA-RUNBOOK.md) · [bairros e rotas](world/UPTOWN_WARDS.md)
 - **GT-005, candidato:** progresso salvo, primeira licença, testes estáveis e o plano medido do próximo bairro. [QA](development/qa/GT-005-QA.md) · [como testar](development/GT-005-RUNBOOK.md) · [mapa dos distritos](world/UPTOWN_TOPOLOGY.md) · [primeira travessia](development/GT-U02A-CROSSING-PLAN.md)
 - **GT-004-U, candidato:** o primeiro turno guiado em Old UPtown, a cidade revista e os níveis gráficos para celular. [QA](development/qa/GT-004U-QA.md) · [como jogar](development/GT-004U-RUNBOOK.md)
 - **GT-U01, candidato:** o quarteirão fundador, com praça do relógio, mercado, galeria, mirante e cinco contratos. [QA](development/qa/GT-U01-QA.md) · [como jogar](development/GT-U01-RUNBOOK.md)
 - **GT-002.B:** o loop de entregas e a primeira rua. [QA](development/qa/GT-002B-QA.md) · [como jogar](development/GT-002-RUNBOOK.md)
 
-**Build atual (F):** `build/GravityTown-GTU02B-preview.rbxlx`, SHA-256 `f00fcd6c…`, código do commit `5ac392d`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
+**Build atual (G):** `build/GravityTown-GTU02C-preview.rbxlx`, SHA-256 `98382bfd…`, código do commit `f1520f2`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
+**Build F:** `build/GravityTown-GTU02B-preview.rbxlx`, SHA-256 `f00fcd6c…`, código do commit `5ac392d`. Não publicada. Preservada sem alteração.
 **Build E:** `build/GravityTown-GTU02A-preview.rbxlx`, SHA-256 `1a39bb74…`, código do commit `d635b66`. Não publicada. Preservada sem alteração.
 **Build D:** `build/GravityTown-GT005-preview.rbxlx`, SHA-256 `6c6a7dba…`, código do commit `aa7bd86`. Não publicada. Preservada sem alteração.
 **Build publicada em privado (C):** `build/GravityTown-GT004U-preview.rbxlx`, SHA-256 `04995e45…`, código do commit `054eac8`. Preservada sem alteração.
@@ -33,6 +35,7 @@
 | GT-003: facções e Downtown | PROPOSED — adiado até U-GATE | prompts/GT-003-DUAL-FACTIONS.md |
 | GT-004-U: primeiro turno e preparo para celular | IN_REVIEW, candidato — implementado e testado no Studio; faltam a revisão dos criadores e o celular físico | [PR 8](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/8), [QA](development/qa/GT-004U-QA.md), [runbook](development/GT-004U-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-004U-FIRST-SHIFT-MOBILE.md) |
 | GT-005: progresso salvo e preflight de mundo | IN_REVIEW, candidato — implementado e testado no Studio, com armazenamento em memória; faltam o Data Store real e a revisão dos criadores | [PR 10](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/10), [QA](development/qa/GT-005-QA.md), [runbook](development/GT-005-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md) |
+| GT-U02.C: Tramshed e Millrace | IN_REVIEW, candidato local — implementado e testado no Studio | [QA](development/qa/GT-U02C-QA.md), [bairros e rotas](world/UPTOWN_WARDS.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-U02.B: Tanner's Steps, Chimney Row e Kite Green | IN_REVIEW, candidato local — implementado e testado no Studio | [QA](development/qa/GT-U02B-QA.md), [bairros e rotas](world/UPTOWN_WARDS.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-U02.A: travessia e Roofline | IN_REVIEW, candidato local — implementado e testado no Studio | [QA](development/qa/GT-U02A-QA.md), [bairros e rotas](world/UPTOWN_WARDS.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [plano](development/GT-U02A-CROSSING-PLAN.md) |
 | Monetização comercial | PROPOSED | Fora do protótipo |
@@ -47,7 +50,7 @@ Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e
 2. Dizer se a build D pode ser publicada no mesmo place privado: é o único jeito de testar o salvamento real.
 3. Responder às quatro perguntas da [topologia](world/UPTOWN_TOPOLOGY.md#8-o-que-os-criadores-precisam-decidir).
 
-**Do executor, na fila D-AUTO-01:** build G (Tramshed e Millrace), depois H a J.
+**Do executor, na fila D-AUTO-01:** build H (Hanging Gardens), depois I e J.
 
 ## Bloqueios e questões abertas
 - **Decisões para a revisão:** ativar "Enable Mesh / Image APIs" no place privado, que já existe? Só o dono pode, e sem isso a cidade publicada aparece na versão simples (GT-004U-P1).

@@ -93,4 +93,15 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-26_GT-U02B_5ac392d_v01_second-way-up.mp4`, SHA-256 `7455d04a027a7c24e5b350dfcee0e0189e8339bff6dde8a45c3b550bc2ff217f`.
 - **Original:** the full-quality recording (500 MB) and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-26 — GT-U02.C v01 old-uptown
+- **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, quality on Auto. One continuous take of 2 min 17 s, 1372×772, 60 fps, no audio, no cuts, nothing sped up. Only the idle end was trimmed.
+- **Controls:** a script walked the streets the city's own guide shows, through the same actions as a player, and turned the camera. It cannot touch contracts, errands or physics, and it exists only in the recording copy of the place. This is not a manual playtest. The player list was hidden, so the account name is not public.
+- **Prepared for the take:** the recording copy gave the courier the `CERTIFIED` licence and skipped the first shift. Everything paid here was earned in the take.
+- **Timeline:** 0:09 takes Morning Sort at Dispatch · 0:19 delivered in the Tramshed, +80 · 0:25 Mr. Fenn asks about the late tram, The Late Eleven begins · 0:33 Ada · 0:46 takes Signal Lamps · 0:56 gravity turns UP · 0:58 delivered at the Signal Box, +80 · 0:59 Rufus · 1:17 Mr. Fenn, the errand pays +60 and 1 Rep · 1:28 takes A New Axle · 1:45 Millrace · 1:56 gravity turns DOWN · 2:06 delivered at Thea's, +220, 440 Credits and 5 Rep.
+- **Not shown:** the Car Lift, The Sluice, the other two errands, a second client, touch, gamepad, a physical phone, a published experience.
+- **Seen in the footage:** the marker cuts the name `Thea, Wheelwright` after the first word. It was corrected after this take. In small rooms the camera is pushed against a wall for a moment, because the script turns there.
+- **Build:** the code of commit `d819bc9`. The delivered build G (`f1520f2`) differs from it only in the width of that marker and in its tests.
+- **File:** `2026-12-26_GT-U02C_d819bc9_v01_old-uptown.mp4`, SHA-256 `8aa76331885afd0e9eb99bd61c577d8d19fcf8a1cd5868c0182cf86ebc4fec09`.
+- **Original:** the full-quality recording (430 MB) and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

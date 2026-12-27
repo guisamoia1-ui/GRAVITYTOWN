@@ -22,6 +22,7 @@ local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local ContractRules = require(GravityTown.ContractRules)
 local DeliveryConfig = require(GravityTown.DeliveryConfig)
 local FirstShift = require(GravityTown.FirstShift)
+local Quests = require(GravityTown.Quests)
 local Terminals = require(GravityTown.Terminals)
 local UptownStrings = require(GravityTown.UptownStrings)
 local CargoArt = require(script.Parent.CargoArt)
@@ -42,6 +43,7 @@ type Session = {
 
 local APPEARANCE_PATIENCE = 5
 local MAX_ID_LENGTH = 64
+local TALK_STUDS = 9.5 -- the client offers a talk from 6.5; it sees its own avatar a moment earlier
 
 local CourierService = {}
 
@@ -90,6 +92,7 @@ function CourierService.getSnapshot(player: Player): any
 		delivered = table.clone(account.delivered),
 		licenses = table.clone(account.licenses),
 		lessons = table.clone(account.lessons),
+		flags = table.clone(account.flags),
 		shiftSkipped = account.shiftSkipped,
 		deliveredInPhase = table.clone(session.deliveredInPhase),
 		contract = if contract
@@ -231,6 +234,35 @@ local function grantLicenses(player: Player, account: Ledger.Account)
 	end
 end
 
+-- Opens a quest or closes the step it is on, and tells its owner.
+local function advanceQuest(player: Player, account: Ledger.Account, questId: string)
+	local quest = Quests.List[questId]
+	local done = Ledger.advance(account, questId)
+	notify(player, "QUEST", {
+		questId = questId,
+		step = account.flags[quest.key] - 1, -- the one that was closed; 0 is the start
+		done = done,
+		credits = if done then quest.credits else 0,
+		reputation = if done then quest.reputation else 0,
+	})
+end
+
+function actions.TALK(player, _, avatar, person, account)
+	local questId = Quests.matterOf(account, person)
+	if questId == nil then
+		return "UNKNOWN"
+	end
+	local place, terminalId = Quests.whereIs(person), Terminals.at(avatar.root.Position, true)
+	local near = place ~= nil and (place + Vector3.new(0, 3, 0) - avatar.root.Position).Magnitude <= TALK_STUDS
+	if not near and not (terminalId and DeliveryConfig.Terminals[terminalId].host == person) then
+		return "WRONG_PLACE"
+	end
+	advanceQuest(player, account, questId)
+	grantLicenses(player, account)
+	ProfileService.changed(player)
+	return nil
+end
+
 function actions.PICK_UP(player, session, avatar, contractId, account)
 	local contract, refusal = ownContract(session, account, contractId)
 	if contract == nil then
@@ -258,6 +290,9 @@ function actions.DELIVER(player, session, avatar, contractId, account)
 	dropRig(session)
 	if receipt then
 		notify(player, "RECEIPT", receipt :: any)
+		for _, questId in Quests.waitingFor(account, receipt.templateId) do
+			advanceQuest(player, account, questId)
+		end
 	end
 	grantLicenses(player, account)
 	ProfileService.changed(player)

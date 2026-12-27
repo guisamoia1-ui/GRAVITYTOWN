@@ -70,6 +70,7 @@ function ProfileSchema.isValid(data: any): boolean
 		and mapOf(data.lastPaid, isTime)
 		and mapOf(data.licenses, isTime)
 		and mapOf(data.lessons, isTrue)
+		and (data.flags == nil or mapOf(data.flags, isCount)) -- since GT-U02.C; an older profile has none
 end
 
 -- One step each: [n] turns the data of version n into version n + 1.
@@ -142,6 +143,7 @@ function ProfileSchema.decode(data: any): Ledger.Account
 	account.lastPaid = table.clone(data.lastPaid)
 	account.licenses = table.clone(data.licenses)
 	account.lessons = table.clone(data.lessons)
+	account.flags = table.clone(data.flags or {})
 	account.shiftSkipped = data.shiftSkipped
 	for _, receipt in data.receipts do
 		Ledger.remember(account, table.clone(receipt))
@@ -161,6 +163,7 @@ function ProfileSchema.encode(account: Ledger.Account, base: any): any
 	data.lastPaid = table.clone(account.lastPaid)
 	data.licenses = table.clone(account.licenses)
 	data.lessons = table.clone(account.lessons)
+	data.flags = table.clone(account.flags)
 	data.shiftSkipped = account.shiftSkipped
 	data.receipts = {}
 	for _, contractId in account.history do

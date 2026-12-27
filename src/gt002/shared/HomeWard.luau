@@ -30,6 +30,9 @@ local places = {
 	laneCorner = P(11, 0, -25.8),
 	laneEntry = P(10.4, 0, -29.2), -- between that column and the first post of the lane
 	laneFoot = P(8, 0, -34),
+	shaftCorner = P(20, 0, -27),
+	shaftWest = P(21, 0, -21),
+	shaftEast = P(47, 0, -21),
 	towerNorth = P(-72, 0, -27),
 	tower = P(-72, 0, -16),
 	towerSide = P(-69.8, 0, -14.5), -- beside the counter, not through it
@@ -38,6 +41,7 @@ local places = {
 	marketWest = P(-82, 0, 29.4),
 	marketFront = P(-74.2, 0, 29.4),
 	market = P(-70, 0, 31.4),
+	marketEnd = P(-85.4, 0, 31),
 	roof7 = P(-1, 60, 6.8),
 	deck = P(-16, 60, 0),
 	deckWest = P(-18.6, 60, -12),
@@ -75,6 +79,10 @@ HomeWard.ways = {
 	{ "gardenMarket", "marketWest" },
 	{ "marketWest", "marketFront" },
 	{ "marketFront", "market" },
+	{ "marketWest", "marketEnd" },
+	{ "laneCorner", "shaftCorner" },
+	{ "shaftCorner", "shaftWest" },
+	{ "shaftWest", "shaftEast" },
 	{ "upper", "bridge" },
 	{ "bridge", "lookout" },
 	{ "arrival", "street", "DOWN" },

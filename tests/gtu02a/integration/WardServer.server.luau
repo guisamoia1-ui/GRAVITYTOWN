@@ -5,6 +5,8 @@
 -- gravity turns every `half` seconds (25 unless given). WANDERER is put on the floors of the ward one after the other and pushes
 -- outwards, through the same turns. LATE joins at the end, straight into the ward.
 -- Two to four minutes, by the length of the ward's work.
+--   StudioTestService:ExecuteMultiplayerTestAsync(1, { suite = "TOUR" })
+-- One courier walks from Dispatch to every ward that is open, one after the other, and back. About a minute for each ward.
 
 local RunService = game:GetService("RunService")
 if not RunService:IsStudio() then
@@ -15,7 +17,7 @@ local StudioTestService = game:GetService("StudioTestService")
 local okArgs, args = pcall(function()
 	return StudioTestService:GetTestArgs()
 end)
-if not okArgs or type(args) ~= "table" or args.suite ~= "WARD" then
+if not okArgs or type(args) ~= "table" or (args.suite ~= "WARD" and args.suite ~= "TOUR") then
 	return
 end
 
@@ -30,12 +32,14 @@ local Server = ServerScriptService:WaitForChild("GravityTownServer")
 local CourierService = require(Server:WaitForChild("CourierService"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local ProfileService = require(Server:WaitForChild("Profile"):WaitForChild("ProfileService"))
+local Quests = require(GravityTown:WaitForChild("Quests"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
 local dev = ServerStorage:WaitForChild("GravityLabDev")
 
 local wardId = args.ward or "ROOFLINE"
 local ward = assert(Wards.byId[wardId], `no ward {wardId}`)
 local half = args.half or 25
+local touring = args.suite == "TOUR"
 local ROLES = { "COURIER", "WANDERER", "LATE" }
 
 local checks: { { id: string, name: string, pass: boolean, detail: string } } = {}
@@ -54,6 +58,7 @@ local folder = Instance.new("Folder")
 folder.Name = "WardTest"
 folder:SetAttribute("Ward", wardId)
 folder:SetAttribute("Only", args.only or "")
+folder:SetAttribute("Touring", touring)
 local report = Instance.new("RemoteEvent")
 report.Name = "Report"
 report.Parent = folder
@@ -92,6 +97,18 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 			recoverCount = root:GetAttribute("GT_RecoverCount"),
 			courier = CourierService.getSnapshot(player),
 		}
+	elseif request == "quest" then -- what this quest asks for before it opens
+		local account, quest = ProfileService.getAccount(player), Quests.List[value]
+		if account and quest then
+			if quest.needs.delivered then
+				account.delivered[quest.needs.delivered] = math.max(1, account.delivered[quest.needs.delivered] or 0)
+			end
+			if quest.needs.quest then
+				local before = Quests.List[quest.needs.quest]
+				account.flags[before.key] = #before.steps + 1
+			end
+		end
+		return true
 	elseif request == "license" then
 		local account = ProfileService.getAccount(player)
 		if account then
@@ -142,23 +159,35 @@ local function waitFor(key: string, seconds: number)
 	end
 end
 
+local delivered: { string } = {} -- contracts and quests, in the order they were paid
+
 local function run()
 	waitFor("COURIER/ready", 60)
-	waitFor("WANDERER/ready", 30)
+	if not touring then
+		waitFor("WANDERER/ready", 30)
+	end
 	task.wait(1)
 	dev:SetAttribute("DownSeconds", half)
 	dev:SetAttribute("UpSeconds", half)
 	dev:SetAttribute("Enabled", true)
 	task.wait()
 	folder:SetAttribute("Started", true)
+	if touring then
+		waitFor("COURIER/route", 1800)
+		check("T03", "nobody is paid for walking", table.concat(balances.COURIER, " ") == "0", table.concat(balances.COURIER, " "))
+		return
+	end
 	waitFor("COURIER/route", 420)
 	waitFor("WANDERER/route", 200)
 	local expected = { "0" }
 	local sum = 0
-	for _, id in string.split(folder:GetAttribute("Done") or "", ",") do
+	for _, id in delivered do
 		local template = DeliveryConfig.Templates[id]
 		if template then
 			sum += template.credits
+			table.insert(expected, tostring(sum))
+		elseif Quests.List[id] then
+			sum += Quests.List[id].credits
 			table.insert(expected, tostring(sum))
 		end
 	end
@@ -170,8 +199,7 @@ end
 
 report.OnServerEvent:Connect(function(player, kind, id)
 	if kind == "delivered" and player:GetAttribute("TestRole") == "COURIER" then
-		local list = folder:GetAttribute("Done") or ""
-		folder:SetAttribute("Done", if list == "" then id else `{list},{id}`)
+		table.insert(delivered, id)
 	end
 end)
 

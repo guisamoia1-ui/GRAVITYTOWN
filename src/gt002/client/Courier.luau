@@ -14,6 +14,7 @@ local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local Objective = require(GravityTown:WaitForChild("Objective"))
 local FirstShift = require(GravityTown:WaitForChild("FirstShift"))
+local Quests = require(GravityTown:WaitForChild("Quests"))
 local Terminals = require(GravityTown:WaitForChild("Terminals"))
 local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
@@ -57,6 +58,8 @@ local save: Save = { status = "LOADING", saved = false, durable = false }
 local noticeHandlers: { (kind: string, data: any) -> () } = {}
 local guide: Guide? = nil
 local lead: string? = nil -- a ward chosen on the map
+local errand: string? = nil -- the quest that moved last
+local errandPaused = false
 local ways: { [string]: Wayfinder.Way } = {} -- to the last targets, by target and phase
 local waysKept = 0
 
@@ -97,6 +100,15 @@ end
 
 function Courier.getLead(): string?
 	return lead
+end
+
+-- The quest the displays follow, if one is running, and whether the courier has put it aside.
+function Courier.getErrand(): (string?, boolean)
+	return if snapshot then Quests.running(snapshot, errand) else nil, errandPaused
+end
+
+function Courier.pauseErrand(value: boolean)
+	errandPaused = value
 end
 
 -- Where somebody who walks into a ward arrives first.
@@ -183,6 +195,17 @@ function Courier.view(): View?
 		target, point = `ward/{lead}`, entranceOf(lead)
 		pointKey, titleKey, hintKey = `ward.{lead}`, "map.lead", "map.lead.hint"
 	end
+	local questId = Courier.getErrand()
+	if questId and guidance == nil and lead == nil and snapshot.contract == nil and not errandPaused then
+		local step, index = Quests.step(snapshot, questId)
+		if step and step.talk then
+			target, point, pointKey = `folk/{step.talk}`, Quests.whereIs(step.talk), `speaker.{step.talk}`
+		elseif step and step.deliver then
+			target = DeliveryConfig.Templates[step.deliver].origin
+			point, pointKey = positionOf(target), `terminal.{target}`
+		end
+		titleKey, hintKey = `quest.{questId}`, `quest.{questId}.todo.{index}`
+	end
 	local way = if point then wayTo(target, point, position, clock.phase, clock.remaining) else nil
 	if way and way.leap == clock.phase then
 		hintKey = `hint.way.{way.leap}`
@@ -212,6 +235,9 @@ function Courier.start()
 		save = saveState or save
 	end);
 	(net:WaitForChild("Notice") :: RemoteEvent).OnClientEvent:Connect(function(kind, data)
+		if kind == "QUEST" then
+			errand, errandPaused = if data.done then nil else data.questId, false
+		end
 		for _, handler in noticeHandlers do
 			task.spawn(handler, kind, data)
 		end

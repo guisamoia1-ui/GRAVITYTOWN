@@ -22,6 +22,20 @@ return function(t: any)
 		return zone.cframe.Position, SpatialGrid.halfOf(zone.cframe, zone.size)
 	end
 
+	-- Where gravity's quick way puts somebody who stands at its start, or nil anywhere else.
+	local function landingOf(step: any, at: Vector3, phase: string): Vector3?
+		if step.leap and ((step.point - at) * Vector3.new(1, 0, 1)).Magnitude < 1.5 then
+			for _, chart in Atlas.map.charts :: any do
+				for _, shortcut in chart.shortcuts do
+					if shortcut.phase == phase and (shortcut.a - step.point).Magnitude < 1 then
+						return shortcut.b
+					end
+				end
+			end
+		end
+		return nil
+	end
+
 	test("asking the columns finds exactly what asking every box finds", function()
 		local random = Random.new(4)
 		local boxes = {}
@@ -230,16 +244,7 @@ return function(t: any)
 					return
 				end
 				local step = Wayfinder.step(Atlas.map, way, at) :: any
-				local landing: Vector3? = nil
-				if step.leap and ((step.point - at) * LEVEL).Magnitude < 1.5 then
-					for _, chart in Atlas.map.charts :: any do
-						for _, shortcut in chart.shortcuts do
-							if shortcut.phase == phase and (shortcut.a - step.point).Magnitude < 1 then
-								landing = shortcut.b
-							end
-						end
-					end
-				end
+				local landing = landingOf(step, at, phase)
 				if landing then
 					at = landing + HIP
 					continue
@@ -272,6 +277,79 @@ return function(t: any)
 		print(`[World_Test] walked {walked} studs on paper`)
 		if #lost > 0 then
 			error(table.concat(lost, "; "))
+		end
+	end)
+
+	-- People stand beside the streets, not on them: to them and away from them, the guide must not lead into a wall.
+	test("the guide leads to everybody one can talk to, and from there back to the street", function()
+		local HIP, LEVEL = Vector3.new(0, 3, 0), Vector3.new(1, 0, 1)
+		local avatars = {}
+		for _, player in game.Players:GetPlayers() do
+			table.insert(avatars, player.Character :: any)
+		end
+		local solid, floors = OverlapParams.new(), RaycastParams.new()
+		solid.RespectCanCollide, floors.RespectCanCollide = true, true
+		solid.FilterDescendantsInstances, floors.FilterDescendantsInstances = avatars, avatars
+		local asked, bad = 0, {}
+		-- Walks until `near` studs from `target` and returns where that is, or nil and what was in the way.
+		local function walk(at: Vector3, target: Vector3, near: number, most: number): (Vector3?, string?)
+			local way = Wayfinder.to(Atlas.map, target, "DOWN") :: any
+			for _ = 1, most do
+				if ((at - target) * LEVEL).Magnitude <= near and math.abs(at.Y - 3 - target.Y) < 3 then
+					return at, nil
+				end
+				local step = Wayfinder.step(Atlas.map, way, at) :: any
+				local landing = landingOf(step, at, "DOWN")
+				if landing then
+					at = landing + HIP
+					continue
+				end
+				local toward = (step.ahead - at) * LEVEL
+				if toward.Magnitude < 0.05 then
+					return nil, `stands still at {at}`
+				end
+				at += toward.Unit * math.min(1, toward.Magnitude)
+				local floor = workspace:Raycast(at, Vector3.new(0, -9, 0), floors)
+				if floor == nil then
+					return nil, `no floor at {at}`
+				end
+				at = Vector3.new(at.X, floor.Position.Y + 3, at.Z)
+				for _, part in workspace:GetPartBoundsInBox(CFrame.new(at + Vector3.new(0, 0.7, 0)), Vector3.new(1, 2.4, 1), solid) do
+					if part.Name ~= "FLOOR" and part.Name ~= "RAMP" and math.max(part.Size.X, part.Size.Z) > 3 then -- a post is walked round, a wall is not
+						return nil, `{part:GetFullName()} at {at}`
+					end
+				end
+			end
+			return at, nil
+		end
+		for _, origin in CollectionService:GetTagged("UptownFolk") do
+			local name, feet = (origin.Parent :: Instance).Name, (origin :: BasePart).Position
+			local ward = Atlas.wardAt(feet + HIP)
+			local hosts = false
+			for _, terminal in DeliveryConfig.Terminals :: any do
+				hosts = hosts or terminal.host == name
+			end
+			if hosts or not origin:IsDescendantOf(workspace) or ward == "CLOCKGATE" then
+				continue -- behind a counter one is met at the counter; the founding block has no guide of its own to its people
+			end
+			for address in DeliveryConfig.Terminals do
+				local counter = (Terminals.getPart(address) :: BasePart).Position
+				if Atlas.wardAt(counter + Vector3.new(0, 1, 0)) == ward then
+					asked += 1
+					local there, wall = walk(counter + HIP, feet, 5.5, 600)
+					if there then
+						_, wall = walk(there, counter, 2.4, 40)
+					end
+					if wall then
+						table.insert(bad, `{ward}: {address} and {name}: {wall}`)
+					end
+				end
+			end
+			task.wait()
+		end
+		expect.truthy(asked > 20)
+		if #bad > 0 then
+			error(`{#bad} of {asked}: {table.concat(bad, "; ", 1, math.min(10, #bad))}`)
 		end
 	end)
 
