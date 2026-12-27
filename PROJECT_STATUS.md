@@ -2,7 +2,7 @@
 
 **Baseline:** 2026-12-27 — v0.12.0-sky-capital (branch `feature/gt-u02f-sky-capital`)
 **Situação:** dez etapas prontas para a revisão dos criadores, nenhuma aprovada ainda. A fila autônoma E–J (D-AUTO-01) terminou os candidatos locais. O [preflight da GT-U06](development/qa/GT-U06-PREFLIGHT.md) mede o que falta para o U-GATE, que **não está aprovado**.
-- **GT-U05, candidato local:** Sky Capital inteira: White Stairs, Archive Hill e Observatory Quay, com quatorze contratos, três missões e o percurso que cruza os cinco distritos. Os 16 bairros estão abertos. [QA](development/qa/GT-U05-QA.md)
+- **GT-U05, candidato local:** Sky Capital inteira: White Stairs, Archive Hill e Observatory Quay, com quatorze contratos, três missões e o percurso que cruza os cinco distritos. Os 16 bairros estão abertos. [QA](development/qa/GT-U05-QA.md) · [PR 17](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/17)
 - **GT-U04, candidato local:** Cloud Harbor inteiro: Long Pier, Riggers' Rest e Bonded Stores, com dez contratos, três missões e duas ligações com o resto da cidade. [QA](development/qa/GT-U04-QA.md) · [PR 16](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/16)
 - **GT-U03, candidato local:** Hanging Gardens inteiro: Glasshouse Terraces, Apothecary Walk e Waterstair, com oito contratos, três missões e duas ligações com o Upper District. [QA](development/qa/GT-U03-QA.md) · [PR 15](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/15)
 - **GT-U02.C, candidato local:** Tramshed e Millrace, que completam Old Uptown: sete contratos, três missões com moradores e a primeira história que passa por três bairros. [QA](development/qa/GT-U02C-QA.md) · [PR 14](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/14)

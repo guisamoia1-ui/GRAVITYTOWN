@@ -26,6 +26,8 @@
 |---|---|
 | Unitários | 165 de 165 |
 | `WARD WHITE_STAIRS` · `WARD ARCHIVE_HILL` · `WARD OBSERVATORY_QUAY` | 68 de 68 · 43 de 43 · 50 de 50 |
+| Os outros 12 bairros com suíte `WARD`, repetidos no arquivo final | Roofline 32 de 32 · Tanner's Steps 33 de 33 · Chimney Row 32 de 32 · Kite Green 32 de 32 · Tramshed 59 de 59 · Millrace 43 de 43 · Glasshouse Terraces 44 de 44 · Apothecary Walk 36 de 36 · Waterstair 42 de 42 · Long Pier 49 de 49 · Riggers' Rest 41 de 41 · Bonded Stores 41 de 41 |
+| `CROWD`, dois jogadores no mesmo lugar | 9 de 9 |
 | `TOUR`, todos os bairros abertos a pé | 47 de 47: os 16 bairros visitados em 511 s, sem recuperação |
 | `GT005` · `GT004U` · `GTU01` | 35 de 35 · 37 de 37 · 26 de 26 |
 | `GT002LOOP` · `GT002ART` · `GT001` · `TAPS` | 52 de 52 · 29 de 29 · 46 de 46 · 8 de 8 |
