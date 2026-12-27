@@ -64,7 +64,8 @@
           "$className": "Folder",
           "Request": { "$className": "RemoteEvent" },
           "State": { "$className": "RemoteEvent" },
-          "Notice": { "$className": "RemoteEvent" }
+          "Notice": { "$className": "RemoteEvent" },
+          "Art": { "$className": "RemoteEvent" }
         }
       },
       "GT002ArtData": { "$path": "build/art/data" }
@@ -82,10 +83,12 @@
       "UptownSaveTestServer": { "$path": "tests/gt005/integration/SaveServer.server.luau" },
       "ShortTapTestServer": { "$path": "tests/gt005/integration/TapServer.server.luau" },
       "UptownWardTestServer": { "$path": "tests/gtu02a/integration/WardServer.server.luau" },
-      "UptownCrowdTestServer": { "$path": "tests/gtu02a/integration/CrowdServer.server.luau" }
+      "UptownCrowdTestServer": { "$path": "tests/gtu02a/integration/CrowdServer.server.luau" },
+      "UptownGearTestServer": { "$path": "tests/gtu06/integration/GearServer.server.luau" }
     },
     "ServerStorage": {
       "$className": "ServerStorage",
+      "GT002ArtShelf": { "$path": "build/art/shelf" },
       "GravityLabDev": {
         "$className": "Configuration",
         "$attributes": { "Enabled": false, "DownSeconds": 12, "UpSeconds": 12 }
@@ -95,7 +98,8 @@
       "UnitTestGTU01": { "$path": "tests/gtu01/unit" },
       "UnitTestGT004U": { "$path": "tests/gt004u/unit" },
       "UnitTestGT005": { "$path": "tests/gt005/unit" },
-      "UnitTestGTU02A": { "$path": "tests/gtu02a/unit" }
+      "UnitTestGTU02A": { "$path": "tests/gtu02a/unit" },
+      "UnitTestGTU06": { "$path": "tests/gtu06/unit" }
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",
@@ -112,6 +116,7 @@
         "ShortTapTestClient": { "$path": "tests/gt005/integration/TapClient.client.luau" },
         "UptownWardTestClient": { "$path": "tests/gtu02a/integration/WardClient.client.luau" },
         "UptownCrowdTestClient": { "$path": "tests/gtu02a/integration/CrowdClient.client.luau" },
+        "UptownGearTestClient": { "$path": "tests/gtu06/integration/GearClient.client.luau" },
         "UptownViewCost": { "$path": "tests/gtu02a/integration/ViewCost.client.luau" }
       }
     }

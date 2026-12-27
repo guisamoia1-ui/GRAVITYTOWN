@@ -138,4 +138,23 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-27_GT-U05_c4dfa43_v01_sky-capital.mp4`, 23.5 MB, SHA-256 `74cf73c9e8fae62a165348288dbcd1c5d752fb9e0289495f7896b90c593c6b19`.
 - **Original:** the full-quality recording and the scripts that repeat the route are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-27 — GT-U06 / build K v01 uptown-progression
+- **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, quality on Auto. Edited from four takes (three for the equipment, one for the flour), 3 min 22 s, 1372×772, no audio, no music, no filters. The archived copy has 30 fps; the original has 60.
+- **Controls:** a script played through the same actions as a person and turned the camera. It exists only in the recording copies of the place. This is not a manual playtest. The player list was hidden, so the account name is not public.
+- **Prepared for the takes:** the recording copy gave Credits, licences and, after the shop, the ownership of the six pieces; it also placed the courier at the start of each shot. Buying, equipping, holding, falling, rising, carrying and being paid went through the game's own rules. **This video does not prove the progression.** The proof is the fresh journey, without any preparation, in the [QA report](qa/GT-U06-QA.md).
+- **Timeline:** 0:00 buys the Gravity Controller Mk II at Dispatch · 0:09 buys the Linekeeper Harness at Halyard & Daughter · 0:20 the six pieces, one by one · 0:45 four slots worn together · 0:51 the same ring, 13 studs away, without and with the Linekeeper · 0:54 holding on through the turn · 1:06 the same input with nothing, Mk II and Mk III: 16.5, 17.3 and 17.7 studs in the first second · 1:13 the same fall with seedlings: condition 85, or 92 in the Cradle, paid 152 and 156 · 1:24 heavy flour without and with the Freight Harness: 16.5 and 17.4 studs · 1:35 the turn to UP without and with the Windrunner: 60.9 and 67.9 studs in 2.6 s · 1:45 Flour for the Fleet from Millrace to the Counting House, uncut, +230 · 2:26 Sky Letter, express, uncut, delivered inside its 50 s, +252 · 3:12 the Courier's Ledger.
+- **Slowed down:** three short pieces are shown a second time at half speed, and say so on screen. Nothing is sped up.
+- **Not shown:** The True Hour, The Last Page, the first shift, a second client, touch, gamepad, a physical phone, a published experience.
+- **Seen in the footage:** at two counters the camera is pushed close to the avatar, which turns see-through. It comes from where the script placed the courier. The differences between Mk II and Mk III are small in one second; they add up on a long manoeuvre.
+- **Build:** the code of commit `db39ad6`, the same as the delivered build K.
+- **File:** `2026-12-27_GT-U06_db39ad6_v01_uptown-progression.mp4`, 24.3 MB, SHA-256 `2e3f490f63151e4228956bcfe7f8dc2733081a7035d8dcd197e3f1bee401d70b`.
+- **Original:** the four takes, the 60 fps edit and the scripts that repeat them are kept outside the repository, on the PC that recorded them.
+
+## 2026-12-27 — GT-U06 / build K v01 compare-build-J
+- **Capture:** two real Studio takes, one per build, next to each other: the same courier script, route, camera, phase of gravity and PC. 30 s, 1920×540, 60 fps, no audio, no cuts, nothing sped up.
+- **Left, build J** (frozen file, SHA-256 `d13ff158…`): Mk II, the only piece that existed. **Right, build K:** Mk III, Linekeeper, Freight Harness and Windrunner, with the flour now heavy.
+- **What it shows:** both leave Osric's Mill at the same moment and reach the foot of the Grain Hoist after 15.7 s. The rise takes 8.0 s in J and 6.9 s in K; K delivers one second earlier. Both are paid 230 Credits.
+- **Prepared for the takes:** Credits, licences and the ownership of the pieces.
+- **File:** `2026-12-27_GT-U06_db39ad6_v01_compare-build-J.mp4`, 23.3 MB, SHA-256 `b7f33a3e426c89c2ca06f98ff58b51c60d5099803681b4940cb1b4b399dc73e7`.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

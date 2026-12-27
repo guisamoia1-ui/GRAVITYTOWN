@@ -10,13 +10,14 @@ export type Snapshot = {
 	reputation: number,
 	deliveries: number,
 	upgrades: { [string]: boolean },
+	loadout: { [string]: string }?, -- the equipment worn, by slot (Gear)
 	deliveredInPhase: { [string]: number },
 	delivered: { [string]: number }?, -- times each contract was ever paid
 	lessons: { [string]: boolean }?,
 	licenses: { [string]: number }?,
 	flags: { [string]: number }?, -- how far each quest is (Quests)
 	shiftSkipped: boolean?,
-	contract: { id: string, templateId: string, status: ContractRules.Status }?,
+	contract: { id: string, templateId: string, status: ContractRules.Status, condition: number?, expressUntil: number? }?, -- the last one on the clock of GetServerTimeNow
 }
 
 export type Situation = {

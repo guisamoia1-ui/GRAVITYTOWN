@@ -12,6 +12,7 @@ local UserInputService = game:GetService("UserInputService")
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityClock = require(GravityLab:WaitForChild("GravityClock"))
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local PlayerInput = require(GravityLab:WaitForChild("Simulation"):WaitForChild("PlayerInput"))
 local Strings = require(GravityLab:WaitForChild("Strings"))
@@ -24,6 +25,8 @@ local CityPlan = require(script.Parent.CityPlan)
 local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
 local Dialogue = require(script.Parent.Dialogue)
+local GearPanel = require(script.Parent.GearPanel)
+local LedgerPanel = require(script.Parent.LedgerPanel)
 local ShiftGuide = require(script.Parent.ShiftGuide)
 local TownMenu = require(script.Parent.TownMenu)
 local UiKit = require(script.Parent.UiKit)
@@ -76,6 +79,12 @@ function CourierHud.interact()
 		return
 	elseif CityPlan.isOpen() then
 		CityPlan.close()
+		return
+	elseif GearPanel.isOpen() then
+		GearPanel.close()
+		return
+	elseif LedgerPanel.isOpen() then
+		LedgerPanel.close()
 		return
 	end
 	if ShiftGuide.act(view.action) then
@@ -224,9 +233,17 @@ function CourierHud.start()
 	Courier.onNotice(function(kind, data)
 		if kind == "RECEIPT" then
 			local reward = UptownStrings.get("reward", { credits = tostring(data.credits), reputation = tostring(data.reputation) })
+			if data.condition and data.condition < 100 then
+				reward ..= "  ·  " .. UptownStrings.get("toast.condition", { condition = tostring(data.condition) })
+			end
+			if data.bonus and data.bonus > 0 then
+				reward ..= "  ·  " .. UptownStrings.get("toast.express", { bonus = tostring(data.bonus) })
+			end
 			say(UptownStrings.get("toast.receipt"), "+" .. reward, true)
 		elseif kind == "BOUGHT" then
-			say("", UptownStrings.get("toast.bought", { upgrade = UptownStrings.get(`upgrade.{data.upgradeId}`) }), true)
+			say("", UptownStrings.get(if data.worn then "toast.bought" else "toast.bought.kept", { gear = UptownStrings.get(`gear.{data.gearId}`) }), true)
+		elseif kind == "HURT" then
+			say("", UptownStrings.get("toast.hurt", { condition = tostring(data.condition) }), false)
 		elseif kind == "LICENSE" then
 			say(UptownStrings.get("toast.license"), UptownStrings.get(`license.{data.licenseId}`), true)
 		elseif kind == "QUEST" and data.done then
@@ -262,6 +279,14 @@ function CourierHud.start()
 	ContractBoard.create(gui)
 	local placePlan = CityPlan.create(gui)
 	TownMenu.onMap = CityPlan.toggle
+	local placeGear = GearPanel.create(gui)
+	TownMenu.onGear = GearPanel.toggle
+	local placeLedger = LedgerPanel.create(gui)
+	TownMenu.onLedger = LedgerPanel.toggle
+	ContractBoard.onGear(function(gearId)
+		ContractBoard.close()
+		GearPanel.open(gearId)
+	end)
 	local boardScale = Instance.new("UIScale")
 	boardScale.Parent = gui:FindFirstChild("ContractBoard")
 
@@ -371,9 +396,11 @@ function CourierHud.start()
 		local view = Courier.view()
 		announceWard(view)
 		placePlan(fit, view)
+		placeGear(fit, view)
+		placeLedger(fit, view)
 		local save = Courier.getSave()
 		local loading = Courier.getSnapshot() == nil and os.clock() - startedAt > LOADING_NOTICE_SECONDS and SyncGate.isOpen()
-		local looking, boardOpen = Vista.isPlaying(), ContractBoard.isOpen() or CityPlan.isOpen()
+		local looking, boardOpen = Vista.isPlaying(), ContractBoard.isOpen() or CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen()
 		-- On a phone the board takes the place of the card and of the messages, and the menu that of the card.
 		local roomForCard = not looking and not (fit.compact and boardOpen)
 		card.Visible = (view ~= nil or loading) and roomForCard and not (fit.compact and TownMenu.isOpen())
@@ -433,6 +460,20 @@ function CourierHud.start()
 			local key = if contract.status == "ACCEPTED" then "cargo.waiting" elseif locked then "cargo.LOCKED" else "cargo.OPEN"
 			cargo.Text = (if locked then "■  " else "□  ") .. UptownStrings.get(key) -- shape as well as colour
 			cargo.TextColor3 = if locked then C.greenText elseif contract.status == "ACCEPTED" then C.muted else C.redText
+			local template = DeliveryConfig.Templates[contract.templateId]
+			if template.kind ~= "NORMAL" then
+				cargo.Text ..= "  ·  " .. UptownStrings.get(`cargo.kind.{template.kind}`)
+			end
+			if contract.condition then
+				cargo.Text ..= "  ·  " .. UptownStrings.get("cargo.condition", { condition = tostring(contract.condition) })
+				if contract.condition < 100 then
+					cargo.TextColor3 = if contract.condition > 40 then C.gold else C.redText
+				end
+			end
+			if contract.expressUntil then
+				local left = contract.expressUntil - workspace:GetServerTimeNow()
+				cargo.Text ..= "  ·  " .. (if left > 0 then UptownStrings.get("cargo.express", { time = GravityClock.formatCountdown(left) }) else UptownStrings.get("cargo.express.late"))
+			end
 		end
 		-- A new contract closes the board: the next thing to press is PICK UP.
 		local id = if contract then contract.id else ""

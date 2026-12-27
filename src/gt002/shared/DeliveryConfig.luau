@@ -1,10 +1,12 @@
 --!strict
--- DeliveryConfig: the single source of contracts, terminals, rewards and equipment prices.
+-- DeliveryConfig: the single source of contracts, terminals and rewards. Equipment is in Gear.
 -- Every number is a session hypothesis for GT-002 and GT-U01, not final balance.
 --
 -- The founding block is written here. Every other ward brings its own counters and contracts (Wards/<ID>.luau); they are
 -- added below. Nothing else knows a contract, a terminal or a ward by name.
 
+local CargoRules = require(script.Parent.CargoRules)
+local Gear = require(script.Parent.Gear)
 local Wards = require(script.Parent.Wards)
 
 export type Template = {
@@ -19,20 +21,17 @@ export type Template = {
 	levelHints: { DOWN: string, UP: string }?, -- string keys: the open way in DOWN, the covered way in UP
 	cargo: Wards.CargoLook,
 	license: string?, -- needed to accept it
+	kind: CargoRules.Kind,
+	express: number?, -- seconds from the pickup for the bonus
 }
 
 export type Terminal = {
 	id: string,
 	district: string,
 	offers: { string }, -- template ids, in menu order
-	shop: { string }, -- upgrade ids
+	shop: { string }, -- ids of Gear.List
+	ward: string?, -- where it stands; nil in the founding block
 	host: string?, -- who stands there and talks
-}
-
-export type Upgrade = {
-	id: string,
-	price: number,
-	airControl: number, -- multiplier of GravityConfig.Motion.AirAcceleration
 }
 
 local DeliveryConfig = {}
@@ -48,6 +47,7 @@ DeliveryConfig.Templates = {
 		route = "LEVEL",
 		oncePerPhase = true,
 		cargo = { asset = "CrateMedium", labelKey = "cargo.mara" },
+		kind = "NORMAL",
 	},
 	UPPER = {
 		id = "UPPER",
@@ -59,6 +59,7 @@ DeliveryConfig.Templates = {
 		route = "UP",
 		oncePerPhase = false,
 		cargo = { asset = "CargoBoxRoof7" }, -- its label is printed on the model
+		kind = "NORMAL",
 	},
 	RETURN = {
 		id = "RETURN",
@@ -70,6 +71,7 @@ DeliveryConfig.Templates = {
 		route = "DOWN",
 		oncePerPhase = false,
 		cargo = { asset = "CrateMedium", labelKey = "cargo.dispatch" },
+		kind = "NORMAL",
 	},
 	TOWER = {
 		id = "TOWER",
@@ -82,6 +84,7 @@ DeliveryConfig.Templates = {
 		oncePerPhase = true,
 		levelHints = { DOWN = "hint.tower.down", UP = "hint.tower.up" },
 		cargo = { asset = "CrateMedium", labelKey = "cargo.tower" },
+		kind = "NORMAL",
 	},
 	PRODUCE = {
 		id = "PRODUCE",
@@ -94,6 +97,7 @@ DeliveryConfig.Templates = {
 		oncePerPhase = true,
 		levelHints = { DOWN = "hint.produce.down", UP = "hint.produce.up" },
 		cargo = { asset = "CrateMedium", labelKey = "cargo.mara" },
+		kind = "NORMAL",
 	},
 } :: { [string]: Template }
 
@@ -105,9 +109,7 @@ DeliveryConfig.Terminals = {
 	MARKET_PIP = { id = "MARKET_PIP", district = "OLD_UPTOWN", offers = { "PRODUCE" }, shop = {}, host = "Pip" },
 } :: { [string]: Terminal }
 
-DeliveryConfig.Upgrades = {
-	MK2 = { id = "MK2", price = 300, airControl = 1.15 },
-} :: { [string]: Upgrade }
+DeliveryConfig.Upgrades = Gear.List -- its name since GT-002
 
 -- Where a courier without any delivery is sent.
 DeliveryConfig.FirstTerminal = "DISPATCH_GROUND"
@@ -131,7 +133,7 @@ DeliveryConfig.TerminalTag = "DeliveryTerminal"
 for _, ward in Wards.list do
 	for id, counter in ward.counters do
 		assert(DeliveryConfig.Terminals[id] == nil, `the counter {id} exists twice`)
-		DeliveryConfig.Terminals[id] = { id = id, district = ward.district, offers = table.clone(counter.offers or {}), shop = table.clone(counter.shop or {}), host = counter.host }
+		DeliveryConfig.Terminals[id] = { id = id, district = ward.district, ward = ward.id, offers = table.clone(counter.offers or {}), shop = table.clone(counter.shop or {}), host = counter.host }
 	end
 	for id, contract in ward.contracts do
 		assert(DeliveryConfig.Templates[id] == nil, `the contract {id} exists twice`)
@@ -147,6 +149,8 @@ for _, ward in Wards.list do
 			levelHints = contract.levelHints,
 			cargo = contract.cargo,
 			license = contract.license,
+			kind = contract.kind or "NORMAL",
+			express = contract.express,
 		}
 	end
 end
@@ -156,6 +160,16 @@ for _, ward in Wards.list do -- once every counter exists
 			table.insert(DeliveryConfig.Terminals[terminalId].offers, templateId)
 		end
 	end
+end
+
+-- The counter that sells a piece of equipment, or nil.
+function DeliveryConfig.sellerOf(gearId: string): string?
+	for id, terminal in DeliveryConfig.Terminals do
+		if table.find(terminal.shop, gearId) then
+			return id
+		end
+	end
+	return nil
 end
 
 return DeliveryConfig

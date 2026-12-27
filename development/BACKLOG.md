@@ -71,9 +71,12 @@ Pendências abertas pelo GT-001:
 | GT-U04-C1 | P2 | **Corrigido** na build I: ao descer uma escada aberta, a câmera ficava embaixo dela por uns 3 s. Pisos e escadas dos bairros agora a seguram. As builds E a H, já congeladas, têm o defeito. |
 | GT-U05-V1 | P3 | **Corrigido** na build J: a parede acima de cada loja tinha duas fileiras de janelas desencontradas. As builds F a I, já congeladas, têm o defeito. |
 | GT-U05-V2 | P3 | Quando o destino fica atrás da câmera, a etiqueta dele pode encostar na caixa de fala. |
-| GT-U06-N1 | P1 | Antes de publicar uma build nova: cada jogador recebe a arte dos 16 bairros ao entrar (58,6 MB, uns 20 MB comprimidos). Medir o tempo de entrada em celular; a saída definitiva é enviar os modelos como assets, com autorização. |
-| GT-U06-E1 | P2 | O dinheiro não tem destino depois do Mk II, único item à venda. Decisão de economia dos criadores. [Medidas](qa/GT-U06-PREFLIGHT.md#3-progressão). |
-| GT-U06-L1 | P2 | Só existe uma licença além da inicial, e todo o trabalho dos 15 bairros abre junto. Decisão dos criadores. |
+| GT-U06-N1 | P1 | **Reduzido** na build K: quem entra recebe 23,8 MB de arte em vez de 57,7 MB; os outros 35,3 MB só vão para quem se aproxima de cada bairro. Falta medir em celular e em rede real, que ninguém mediu ainda. A saída definitiva continua sendo enviar os modelos como assets, com autorização. |
+| GT-U06-E1 | P2 | **Implementado** na build K, em revisão: seis equipamentos, 7.950 Credits ao todo. Falta os criadores dizerem se os preços são justos. [Medidas](qa/GT-U06-QA.md). |
+| GT-U06-L1 | P2 | **Implementado** na build K, em revisão: cinco licenças, por distrito. |
+| GT-U06-G1 | P2 | O equipamento quase não encurta as rotas de hoje: até 1 s em 37. Ele muda controle, alcance e perda na queda. Decidir com o jogo na mão se basta ou se as próximas rotas devem pedir mais dele. [Medidas](qa/GT-U06-QA.md#rotas-das-cargas-especiais). |
+| GT-U06-V1 | P3 | O mapa da cidade, com o celular em pé, continua pequeno (escala perto de 0,5), como na build J. Os painéis novos têm um desenho próprio para essa posição. |
+| GT-U06-T1 | P1 | Celular físico, 30 FPS, Data Store real, internet entre máquinas e jogador novo: NOT RUN na build K. |
 | GT-U06-W1 | P3 | Tramshed tem uma entrada só. A High Line pode ser a segunda, quando for aprovada. |
 | GT-U02A-C2 | P2 | A cidade leva 6 a 7 s para ser desenhada no PC de teste; medir em celular e, se preciso, montar o quarteirão também por partes. |
 
@@ -125,3 +128,7 @@ GT-005 IN_REVIEW desde 26/12: [prompt](../prompts/GT-005-PERSISTENCE-WORLD-PREFL
 
 ## Fila D-AUTO-01 (proposta de execução local; status inicial, não DONE)
 Dependências e aceites: [prompt/fila](../prompts/GT-UPTOWN-AUTONOMOUS-FUNCTIONAL-ALPHA.md). E Roofline / F Tanner+Chimney+Kite / G Tramshed+Millrace / H Gardens / I Harbor / J Capital e preflight U06: PROPOSED até o executor iniciar, sem reclassificar marcos já existentes. Preflight D: risco de crash/save e rede degradada, UX de primeiro turno, fallback mesh, T1/T2 e aparelho físico pendentes conforme QA; não bloquear trabalho independente, não liberar U-GATE. P2/P3 em passes planejados. Vídeos e checkpoints obrigatórios por entrega, sem inventar ou sobrescrever.
+
+
+## GT-U06 / K (27/12 — **IN_REVIEW**: K0 a K4 implementados; [QA](qa/GT-U06-QA.md))
+Registro da proposta: K0 preflight, K1 ranks, K2 gear, K3 modalidades, K4 jornada/UX/perf/QA. [Design](../systems/GT-U06-PROGRESSION-AND-EQUIPMENT.md), [prompt](../prompts/GT-U06-BUILD-K-FUNCTIONAL-COMPLETION.md), [REF-K01](../references/boards/REF-K01-uptown-equipment.png). Mobile físico, DataStore real, Mesh APIs, rede real/entrada e jogador novo pendentes. Sem gate aprovado; checkpoint e vídeo; preservar J.

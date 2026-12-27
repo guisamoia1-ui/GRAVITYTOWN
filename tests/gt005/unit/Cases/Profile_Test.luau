@@ -126,7 +126,7 @@ return function(t: any)
 	end)
 
 	test("a profile of a newer version is left alone", function()
-		local got, problem = ProfileSchema.read({ schema = 2, revision = 1, savedAt = 0, data = { anything = true } })
+		local got, problem = ProfileSchema.read({ schema = ProfileSchema.VERSION + 1, revision = 1, savedAt = 0, data = { anything = true } })
 		expect.equal(got, nil)
 		expect.equal(problem, "NEWER")
 	end)

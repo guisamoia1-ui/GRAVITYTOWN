@@ -16,16 +16,21 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
-local GravityMotion = require(GravityLab.GravityMotion)
+local GearStats = require(GravityLab.GearStats)
 local GravityState = require(GravityLab.GravityState)
+local WorldRegistry = require(GravityLab.WorldRegistry)
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local CargoRules = require(GravityTown.CargoRules)
 local ContractRules = require(GravityTown.ContractRules)
 local DeliveryConfig = require(GravityTown.DeliveryConfig)
 local FirstShift = require(GravityTown.FirstShift)
+local Gear = require(GravityTown.Gear)
 local Quests = require(GravityTown.Quests)
 local Terminals = require(GravityTown.Terminals)
 local UptownStrings = require(GravityTown.UptownStrings)
 local CargoArt = require(script.Parent.CargoArt)
+local GearArt = require(script.Parent.GearArt)
+local LandingWatch = require(script.Parent.LandingWatch)
 local Ledger = require(script.Parent.Ledger)
 local ProfileService = require(script.Parent.Profile.ProfileService)
 
@@ -36,6 +41,7 @@ type Session = {
 	avatar: Avatar?, -- the avatar that accepted the contract
 	recoverCount: number, -- its recoveries at that moment
 	rig: Model?,
+	watch: LandingWatch.Watch?, -- of a fragile cargo on the way
 	deliveredInPhase: { [string]: number }, -- template id -> gravity phase of its last delivery
 	tokens: number,
 	tokensAt: number,
@@ -89,6 +95,7 @@ function CourierService.getSnapshot(player: Player): any
 		reputation = account.reputation,
 		deliveries = account.deliveries,
 		upgrades = table.clone(account.upgrades),
+		loadout = table.clone(account.loadout),
 		delivered = table.clone(account.delivered),
 		licenses = table.clone(account.licenses),
 		lessons = table.clone(account.lessons),
@@ -96,7 +103,13 @@ function CourierService.getSnapshot(player: Player): any
 		shiftSkipped = account.shiftSkipped,
 		deliveredInPhase = table.clone(session.deliveredInPhase),
 		contract = if contract
-			then { id = contract.id, templateId = contract.template.id, status = contract.status }
+			then {
+				id = contract.id,
+				templateId = contract.template.id,
+				status = contract.status,
+				condition = if contract.template.kind == "FRAGILE" then contract.condition else nil,
+				expressUntil = if contract.expressUntil > 0 then contract.expressUntil - time() + workspace:GetServerTimeNow() else nil,
+			}
 			else nil,
 	}
 end
@@ -127,34 +140,29 @@ local function wearCargo(session: Session, contract: ContractRules.Contract, ava
 	end
 	local look = contract.template.cargo
 	local label = if look.labelKey then UptownStrings.get(look.labelKey) else nil
-	local rig = CargoArt.newCarry(look.asset, torso.Size, label)
+	local account = session.account
+	local rig = CargoArt.newCarry(look.asset, torso.Size, label, contract.template.kind, if account then account.loadout.CARGO else nil)
 	CargoArt.attach(torso, rig)
 	session.rig = rig
 end
 
--- The bonus itself: read by the predicted simulation on both sides.
-local function applyAirControl(player: Player, session: Session)
-	local avatar, account = avatarOf(player), session.account
+-- What equipment and cargo do to the motion of the avatar: read by the predicted simulation on both sides (GearStats).
+-- Called whenever the avatar, the loadout or the cargo changed; it always writes every number, so nothing can be left over.
+local function applyMotion(player: Player, session: Session)
+	local avatar, account, contract = avatarOf(player), session.account, session.contract
 	if avatar == nil or account == nil then
 		return
 	end
-	local control = 1
-	for id in account.upgrades do
-		local upgrade = DeliveryConfig.Upgrades[id] -- a profile may hold something this version does not know
-		control = if upgrade then math.max(control, upgrade.airControl) else control
-	end
-	avatar.root:SetAttribute(GravityMotion.AIR_CONTROL_ATTRIBUTE, control)
+	local heavy = contract ~= nil and contract.template.kind == "HEAVY" and ContractRules.hasCargo(contract)
+	GearStats.write(avatar.root, Gear.stats(account.loadout, if heavy then CargoRules.HEAVY_CONTROL else nil))
 end
 
-local function wearUpgrades(player: Player, session: Session)
-	applyAirControl(player, session)
-	local avatar, account = avatarOf(player), session.account
-	if avatar == nil or account == nil then
-		return
-	end
-	local arm = avatar.character:FindFirstChild("RightLowerArm") or avatar.character:FindFirstChild("Right Arm")
-	if account.upgrades.MK2 and arm and arm:IsA("BasePart") and not avatar.character:FindFirstChild("GravityControllerMkII") then
-		CargoArt.attach(arm, CargoArt.newWristController(arm.Size), CFrame.new(0, -arm.Size.Y * 0.2, 0))
+local function wearGear(player: Player, session: Session)
+	applyMotion(player, session)
+	local avatar, account, contract = avatarOf(player), session.account, session.contract
+	if avatar and account then
+		local carried = if contract and ContractRules.hasCargo(contract) then contract.template.kind else nil
+		GearArt.dress(avatar.character, account.loadout, carried)
 	end
 end
 
@@ -165,8 +173,9 @@ local function endContract(player: Player, session: Session, status: "FAILED" | 
 	if contract == nil or not ContractRules.close(contract, status, reason, time()) then
 		return
 	end
-	session.contract, session.avatar = nil, nil
+	session.contract, session.avatar, session.watch = nil, nil, nil
 	dropRig(session)
+	wearGear(player, session)
 	notify(player, "ENDED", { reason = reason, templateId = contract.template.id })
 	sendState(player)
 end
@@ -271,6 +280,10 @@ function actions.PICK_UP(player, session, avatar, contractId, account)
 	local reason = ContractRules.pickUp(contract, Terminals.at(avatar.root.Position, true), time())
 	if reason == nil then
 		wearCargo(session, contract, avatar)
+		wearGear(player, session)
+		if contract.template.kind == "FRAGILE" then
+			session.watch = LandingWatch.new()
+		end
 	end
 	return reason
 end
@@ -285,9 +298,10 @@ function actions.DELIVER(player, session, avatar, contractId, account)
 		return reason
 	end
 	local receipt = Ledger.pay(account, contract)
-	session.contract, session.avatar = nil, nil
+	session.contract, session.avatar, session.watch = nil, nil, nil
 	session.deliveredInPhase[contract.template.id] = currentPhase()
 	dropRig(session)
+	wearGear(player, session)
 	if receipt then
 		notify(player, "RECEIPT", receipt :: any)
 		for _, questId in Quests.waitingFor(account, receipt.templateId) do
@@ -308,18 +322,52 @@ function actions.CANCEL(player, session, _, contractId, account)
 	return nil
 end
 
-function actions.BUY(player, session, avatar, upgradeId, account)
+-- May this courier change what they wear? Only standing on a floor, without a contract, at a counter or where gravity
+-- never turns: nobody changes a harness in the air, and nobody makes a cargo lighter on the way.
+local function fittingRefusal(session: Session, avatar: Avatar): string?
+	if session.contract then
+		return "GEAR_BUSY"
+	elseif avatar.root:GetAttribute("GT_State") ~= "GROUNDED" then
+		return "GEAR_AIR"
+	elseif not WorldRegistry.isStable(avatar.root.Position) and Terminals.at(avatar.root.Position, true) == nil then
+		return "GEAR_PLACE"
+	end
+	return nil
+end
+
+function actions.BUY(player, session, avatar, gearId, account)
 	local terminalId = Terminals.at(avatar.root.Position, true)
-	if DeliveryConfig.Upgrades[upgradeId] == nil then
+	local item = Gear.List[gearId]
+	if item == nil then
 		return "UNKNOWN"
-	elseif terminalId == nil or table.find(DeliveryConfig.Terminals[terminalId].shop, upgradeId) == nil then
+	elseif terminalId == nil or table.find(DeliveryConfig.Terminals[terminalId].shop, gearId) == nil then
 		return "WRONG_PLACE"
 	end
-	local reason = Ledger.buy(account, upgradeId)
+	local reason = Ledger.buy(account, gearId)
+	if reason == nil then
+		-- Into an empty slot it goes at once, as the Mk II always did. A slot that is taken is the courier's choice.
+		local worn = account.loadout[item.slot] == nil and fittingRefusal(session, avatar) == nil and Ledger.equip(account, gearId) == nil
+		ProfileService.changed(player)
+		wearGear(player, session)
+		notify(player, "BOUGHT", { gearId = gearId, worn = worn })
+	end
+	return reason
+end
+
+function actions.EQUIP(player, session, avatar, gearId, account)
+	local reason: string? = fittingRefusal(session, avatar) or Ledger.equip(account, gearId)
 	if reason == nil then
 		ProfileService.changed(player)
-		wearUpgrades(player, session)
-		notify(player, "BOUGHT", { upgradeId = upgradeId })
+		wearGear(player, session)
+	end
+	return reason
+end
+
+function actions.UNEQUIP(player, session, avatar, gearId, account)
+	local reason: string? = fittingRefusal(session, avatar) or Ledger.unequip(account, gearId)
+	if reason == nil then
+		ProfileService.changed(player)
+		wearGear(player, session)
 	end
 	return reason
 end
@@ -394,6 +442,23 @@ local function watchLessons(player: Player, session: Session)
 	end
 end
 
+-- A fragile cargo feels hard landings, as the server saw them (LandingWatch).
+local function watchLanding(player: Player, session: Session)
+	local contract, watch, avatar, account = session.contract, session.watch, session.avatar, session.account
+	if contract == nil or watch == nil or avatar == nil or account == nil then
+		return
+	end
+	local speed = LandingWatch.step(watch, avatar.root)
+	local lost = if speed then ContractRules.land(contract, speed, Gear.impact(account.loadout), time()) else nil
+	if lost then
+		notify(player, "HURT", { lost = lost, condition = contract.condition })
+		if session.rig then
+			CargoArt.setCondition(session.rig, contract.condition)
+		end
+		sendState(player)
+	end
+end
+
 -- Lifecycle ----------------------------------------------------------------------------------------------------
 
 local function onCharacter(player: Player, character: Model)
@@ -402,14 +467,14 @@ local function onCharacter(player: Player, character: Model)
 		return
 	end
 	character:WaitForChild("HumanoidRootPart", 10)
-	applyAirControl(player, session)
+	applyMotion(player, session)
 	-- The avatar's own body arrives a moment later and changes the size of its limbs.
 	local deadline = os.clock() + APPEARANCE_PATIENCE
 	while not player:HasAppearanceLoaded() and os.clock() < deadline and player.Character == character do
 		task.wait(0.1)
 	end
 	if sessions[player] == session and player.Character == character then
-		wearUpgrades(player, session)
+		wearGear(player, session)
 	end
 end
 
@@ -435,7 +500,7 @@ local function onProfile(player: Player)
 	if session.account == nil and account then
 		session.account = account
 		session.deliveredInPhase = deliveredSinceFlip(account)
-		wearUpgrades(player, session)
+		wearGear(player, session)
 		grantLicenses(player, account) -- the requirements may have changed since the last visit
 	end
 	sendState(player)
@@ -451,6 +516,7 @@ local function open(player: Player)
 		avatar = nil,
 		recoverCount = 0,
 		rig = nil,
+		watch = nil,
 		deliveredInPhase = {},
 		tokens = DeliveryConfig.RateLimit.Burst,
 		tokensAt = os.clock(),
@@ -490,6 +556,7 @@ function CourierService.start()
 		for player, session in sessions do
 			reconcile(player, session)
 			watchLessons(player, session)
+			watchLanding(player, session)
 		end
 	end)
 end

@@ -65,7 +65,7 @@ return {
 
 		["sign.to.kites"] = "KITE GREEN",
 		["sign.kitegreen"] = "KITE GREEN",
-		["sign.rise"] = "WINDMILL RISE",
+		["sign.windmill"] = "WINDMILL RISE",
 		["sign.kiteloft"] = "ANSELM  ·  KITES",
 		["sign.windhouse"] = "THE WIND HOUSE",
 		["sign.updraft.up"] = "UPDRAFT  ·  UP ONLY",

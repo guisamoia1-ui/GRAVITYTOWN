@@ -6,7 +6,7 @@ return {
 	district = "HANGING_GARDENS",
 	counters = {
 		GLASSHOUSE_ONE = { offers = { "WINTER_SEED", "LAMP_OIL" }, host = "Philippa" },
-		SEED_STORE = { offers = { "POTTED_HERBS" }, host = "Basil" },
+		SEED_STORE = { offers = { "POTTED_HERBS" }, shop = { "FRAGILE_CRADLE" }, host = "Basil" },
 	},
 	extraOffers = { ROOFLIGHT = { "SEEDLINGS" } },
 	contracts = {
@@ -15,7 +15,8 @@ return {
 			destination = "GLASSHOUSE_ONE",
 			credits = 160,
 			reputation = 2,
-			license = "CERTIFIED",
+			license = "GARDEN_RUNNER",
+			kind = "FRAGILE",
 			levelHints = { DOWN = "hint.seedlings.down", UP = "hint.seedlings.up" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.glasshouse" },
 		},
@@ -25,7 +26,7 @@ return {
 			credits = 90,
 			reputation = 1,
 			oncePerPhase = true,
-			license = "CERTIFIED",
+			license = "GARDEN_RUNNER",
 			levelHints = { DOWN = "hint.seed", UP = "hint.seed" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.seedstore" },
 		},
@@ -35,7 +36,8 @@ return {
 			credits = 90,
 			reputation = 1,
 			oncePerPhase = true,
-			license = "CERTIFIED",
+			license = "GARDEN_RUNNER",
+			kind = "FRAGILE",
 			levelHints = { DOWN = "hint.herbs", UP = "hint.herbs" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.apothecary" },
 		},
@@ -43,7 +45,7 @@ return {
 	quests = {
 		SLEEPING_ORCHID = {
 			giver = "Philippa",
-			needs = { license = "CERTIFIED", delivered = "SEEDLINGS" },
+			needs = { license = "GARDEN_RUNNER", delivered = "SEEDLINGS" },
 			steps = { { talk = "Verity" }, { deliver = "WINTER_SEED" }, { talk = "Basil" }, { talk = "Philippa" } },
 			credits = 160,
 			reputation = 2,

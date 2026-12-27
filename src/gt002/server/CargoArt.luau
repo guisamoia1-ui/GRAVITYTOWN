@@ -1,5 +1,5 @@
 --!strict
--- CargoArt: the visual rigs that travel with an avatar: the cargo on a simple harness, its lock and the Mk II wrist.
+-- CargoArt: the cargo that travels with an avatar, on a simple harness or in the equipment made for it, with its lock.
 --
 -- Visual only. Every part is massless, unanchored and without collision, touch or queries, and hangs from the rig's
 -- Origin by welds; attaching a rig adds one weld to the avatar and destroying it leaves nothing behind.
@@ -7,6 +7,8 @@
 -- The server makes the light parts and marks where the models go; each client hangs the meshes there (UptownArt).
 
 local CollectionService = game:GetService("CollectionService")
+
+local GearArt = require(script.Parent.GearArt)
 
 export type LockState = "OFF" | "OPEN" | "LOCKED"
 
@@ -20,6 +22,16 @@ local INK_COLOR = Color3.fromRGB(42, 39, 35)
 
 local ORIGIN_TAG = "UptownArtOrigin"
 local LOCK_SCALE = 0.5
+
+-- How a box sits on a harness: its model, its size, and where its destination is written.
+type Box = { asset: string, wide: number, high: number, deep: number, plate: Vector2, at: Vector2 }
+local BOXES: { [string]: Box } = {
+	CargoBoxRoof7 = { asset = "CargoBoxRoof7", wide = 1.29, high = 0.98, deep = 1.29, plate = Vector2.new(1.05, 0.55), at = Vector2.zero },
+	CrateMedium = { asset = "CrateMedium", wide = 1.5, high = 1.25, deep = 1.5, plate = Vector2.new(1.05, 0.55), at = Vector2.zero },
+	FRAGILE = { asset = "CrateFragile", wide = 1.32, high = 0.84, deep = 1.06, plate = Vector2.new(0.72, 0.36), at = Vector2.new(-0.18, 0) },
+	HEAVY = { asset = "CrateHeavy", wide = 1.3, high = 1.12, deep = 0.94, plate = Vector2.new(0.8, 0.28), at = Vector2.new(0, -0.34) },
+}
+local GOOD, WORN, POOR = Color3.fromRGB(111, 170, 98), AMBER_COLOR, Color3.fromRGB(190, 62, 40)
 
 local CargoArt = {}
 
@@ -88,8 +100,32 @@ function CargoArt.setLockState(model: Model, state: LockState)
 	model:SetAttribute("LockState", state)
 end
 
-local function addLabel(origin: BasePart, text: string, offset: CFrame)
-	local plate = newPart("Label", Vector3.new(1.05, 0.55, 0.04), CREAM_COLOR, Enum.Material.SmoothPlastic)
+-- The strip on a fragile cargo: as long and as green as what is left of it.
+function CargoArt.setCondition(model: Model, condition: number)
+	local strip, origin = model:FindFirstChild("Condition"), model.PrimaryPart
+	local weld = origin and origin:FindFirstChild("ConditionWeld")
+	if strip and strip:IsA("BasePart") and weld and weld:IsA("Weld") then
+		local share = math.clamp(condition / 100, 0.02, 1)
+		local full = strip:GetAttribute("Full") :: number
+		strip.Size = Vector3.new(full * share, strip.Size.Y, strip.Size.Z)
+		strip.Color = if condition > 70 then GOOD elseif condition > 40 then WORN else POOR
+		local middle = strip:GetAttribute("Middle") :: CFrame
+		weld.C0 = middle * CFrame.new(full * (1 - share) / 2, 0, 0)
+	end
+end
+
+local function addCondition(model: Model, origin: BasePart, offset: CFrame, long: number)
+	hang(origin, newPart("ConditionBack", Vector3.new(long + 0.06, 0.12, 0.03), INK_COLOR, Enum.Material.SmoothPlastic), offset)
+	local strip = newPart("Condition", Vector3.new(long, 0.07, 0.03), GOOD, Enum.Material.Neon)
+	local middle = offset * CFrame.new(0, 0, -0.012)
+	strip:SetAttribute("Full", long)
+	strip:SetAttribute("Middle", middle)
+	hang(origin, strip, middle)
+	CargoArt.setCondition(model, 100)
+end
+
+local function addLabel(origin: BasePart, text: string, offset: CFrame, size: Vector2)
+	local plate = newPart("Label", Vector3.new(size.X, size.Y, 0.04), CREAM_COLOR, Enum.Material.SmoothPlastic)
 	local gui = Instance.new("SurfaceGui")
 	gui.Face = Enum.NormalId.Front
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
@@ -110,23 +146,50 @@ local function addLabel(origin: BasePart, text: string, offset: CFrame)
 end
 
 -- A cargo to carry on the back. assetName is "CargoBoxRoof7", whose label is printed on it, or "CrateMedium", which
--- takes its destination from `label`. torsoSize fits the straps to the avatar. Starts OPEN.
-function CargoArt.newCarry(assetName: string, torsoSize: Vector3, label: string?): Model
+-- takes its destination from `label`; a fragile or a heavy cargo has its own crate instead. torsoSize fits the straps to the
+-- avatar. `gear` is what the courier wears on the back: what was made for a kind of cargo carries it, and GearArt hides
+-- what was not. Starts OPEN.
+function CargoArt.newCarry(assetName: string, torsoSize: Vector3, label: string?, kind: string?, gear: string?): Model
 	local model, origin = newRig("CarriedCargo")
-	local boxDepth = if assetName == "CrateMedium" then 1.5 else 1.29
-	local boxHeight = if assetName == "CrateMedium" then 1.25 else 0.98
-	local back = torsoSize.Z / 2
-	local box = CFrame.new(0, 0.05, back + 0.12 + boxDepth / 2)
-	hangAsset(origin, assetName, box, 1)
+	local back, turned = torsoSize.Z / 2, CFrame.Angles(0, math.pi, 0)
+	if kind == "FRAGILE" and gear == "FRAGILE_CRADLE" then
+		-- Under the dome of the Cradle, on its cushion (GearArt has the same numbers).
+		local fit = GearArt.fit(torsoSize, GearArt.TORSO)
+		hangAsset(origin, "ParcelFragile", CFrame.new(Vector3.new(0, -0.27, 1) * fit), 1.15)
+		hangAsset(origin, "CargoLock", CFrame.new(Vector3.new(0, 0.86, 0.98) * fit) * turned, LOCK_SCALE)
+		if label then
+			addLabel(origin, label, CFrame.new(Vector3.new(0, -0.5, 1.4) * fit) * turned, Vector2.new(0.52, 0.17))
+		end
+		addCondition(model, origin, CFrame.new(Vector3.new(0, 0.44, 1.23) * fit) * turned, 0.4)
+		CargoArt.setLockState(model, "OPEN")
+		return model
+	end
+	local size = BOXES[if kind and BOXES[kind] then kind else assetName] or BOXES.CrateMedium
+	local framed = gear == "FREIGHT_HARNESS" and kind ~= nil and kind ~= "FRAGILE"
+	local scale, box = 1, CFrame.new(0, 0.05, back + 0.12 + size.deep / 2)
+	if framed then -- on the tray of the frame, against its rungs
+		local fit = GearArt.fit(torsoSize, GearArt.TORSO)
+		scale = math.min(1, 1.02 / size.high, 1.2 / size.wide)
+		box = CFrame.new(0, -0.36 * fit.Y + size.high * scale / 2, 0.68 * fit.Z + size.deep * scale / 2)
+	end
+	hangAsset(origin, size.asset, box, scale)
 	if label then
-		addLabel(origin, label, box * CFrame.new(0, 0, boxDepth / 2 + 0.03) * CFrame.Angles(0, math.pi, 0))
+		addLabel(origin, label, box * CFrame.new(-size.at.X * scale, size.at.Y * scale, size.deep * scale / 2 + 0.03) * turned, size.plate * scale)
+	end
+	if kind == "FRAGILE" then
+		addCondition(model, origin, box * CFrame.new(-size.at.X, -size.high / 2 + 0.1, size.deep / 2 + 0.04) * turned, 0.7)
 	end
 
 	-- Lock and carabiner sit on top of the box. The display faces backwards, to the player's own camera.
-	local top = boxHeight / 2
-	local lockBase = box * CFrame.new(0.34, top + 0.18, 0.34) * CFrame.Angles(0, math.pi, 0)
+	local top = size.high * scale / 2
+	local lockBase = box * CFrame.new(0.34, top + 0.18, math.min(0.34, size.deep * scale / 2 - 0.14)) * turned
 	hangAsset(origin, "CargoLock", lockBase, LOCK_SCALE)
 	hangAsset(origin, "CarabinerSmall", box * CFrame.new(-0.3, top + 0.22, 0) * CFrame.Angles(0, math.pi / 2, 0), 0.75)
+
+	if framed then
+		CargoArt.setLockState(model, "OPEN")
+		return model
+	end
 
 	-- Harness: a board on the back, two shoulder straps and a chest strap.
 	local x = torsoSize.X * 0.27
@@ -139,28 +202,6 @@ function CargoArt.newCarry(assetName: string, torsoSize: Vector3, label: string?
 	hang(origin, newPart("ChestStrap", Vector3.new(x * 2 + 0.2, 0.16, 0.05), STRAP_COLOR, Enum.Material.Fabric), CFrame.new(0, torsoSize.Y * 0.12, -back - 0.06))
 	hang(origin, newPart("Buckle", Vector3.new(0.26, 0.24, 0.05), BRASS_COLOR, Enum.Material.Metal), CFrame.new(0, torsoSize.Y * 0.12, -back - 0.1))
 	CargoArt.setLockState(model, "OPEN")
-	return model
-end
-
--- Gravity Controller Mk II (REF-009 D, REF-004 D): leather band, brass bezel, amber dial, petrol plates.
--- An original made of simple parts: the library has no model for it. armSize fits the band to the lower arm.
-function CargoArt.newWristController(armSize: Vector3): Model
-	local model, origin = newRig("GravityControllerMkII")
-	local wide, deep = armSize.X + 0.1, armSize.Z + 0.1
-	hang(origin, newPart("Band", Vector3.new(wide, 0.42, deep), LEATHER_COLOR, Enum.Material.Leather), CFrame.identity)
-	hang(origin, newPart("BandEdgeTop", Vector3.new(wide + 0.04, 0.07, deep + 0.04), BRASS_COLOR, Enum.Material.Metal), CFrame.new(0, 0.2, 0))
-	hang(origin, newPart("BandEdgeBottom", Vector3.new(wide + 0.04, 0.07, deep + 0.04), BRASS_COLOR, Enum.Material.Metal), CFrame.new(0, -0.2, 0))
-	-- The dial faces outwards (+X of the right arm). Cylinders lie along X already.
-	local face = wide / 2
-	hang(origin, newPart("Bezel", Vector3.new(0.16, 0.62, 0.62), BRASS_COLOR, Enum.Material.Metal, Enum.PartType.Cylinder), CFrame.new(face + 0.07, 0, 0))
-	hang(origin, newPart("Dial", Vector3.new(0.05, 0.46, 0.46), CREAM_COLOR, Enum.Material.SmoothPlastic, Enum.PartType.Cylinder), CFrame.new(face + 0.14, 0, 0))
-	hang(origin, newPart("DialLight", Vector3.new(0.06, 0.18, 0.18), AMBER_COLOR, Enum.Material.Neon, Enum.PartType.Cylinder), CFrame.new(face + 0.15, 0, 0))
-	hang(origin, newPart("Needle", Vector3.new(0.02, 0.2, 0.035), INK_COLOR, Enum.Material.Metal), CFrame.new(face + 0.185, 0.1, 0) * CFrame.Angles(math.rad(35), 0, 0) * CFrame.new(0, 0.05, 0))
-	for _, side in { -1, 1 } do
-		local name = if side < 0 then "Front" else "Back"
-		hang(origin, newPart("Plate" .. name, Vector3.new(0.09, 0.36, 0.17), PETROL_COLOR, Enum.Material.Metal), CFrame.new(face + 0.05, 0, side * 0.4))
-		hang(origin, newPart("Tube" .. name, Vector3.new(0.3, 0.09, 0.09), AMBER_COLOR, Enum.Material.Neon, Enum.PartType.Cylinder), CFrame.new(face + 0.12, 0, side * 0.4) * CFrame.Angles(0, 0, math.pi / 2))
-	end
 	return model
 end
 

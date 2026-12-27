@@ -319,8 +319,8 @@ function roles.VETERAN()
 		return licences[1] == "CERTIFIED"
 	end) and Courier.getSnapshot().licenses.CERTIFIED ~= nil, `{table.concat(licences, ",")}; {describe()}`)
 	TownMenu.toggle()
-	check("L01", "which is honest about where it leads", drive(1, function()
-		return menu("License") == UptownStrings.get("license.CERTIFIED") and menu("NextLicense") == UptownStrings.get(if #require(ReplicatedStorage.GravityTown.Wards).list > 0 then "license.CERTIFIED.open" else "license.CERTIFIED.soon")
+	check("L01", "and the menu names the next one, with what it still takes", drive(1, function()
+		return menu("License") == UptownStrings.get("license.CERTIFIED") and string.find(menu("NextLicense"), UptownStrings.get("license.GARDEN_RUNNER"), 1, true) ~= nil and string.find(menu("NextLicense"), "7/18", 1, true) ~= nil
 	end), `{menu("License")}: {menu("NextLicense")}`)
 	TownMenu.toggle()
 	goTo(0.5, -5)

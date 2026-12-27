@@ -8,7 +8,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local Chapter = require(GravityTown:WaitForChild("Chapter"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
+local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local Licenses = require(GravityTown:WaitForChild("Licenses"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Courier = require(script.Parent.Courier)
@@ -21,11 +23,16 @@ local C = UiKit.Colors
 local WIDTH, ROW = 250, 44
 local CLOCK = Vector2.new(150, 72) -- half the width of the clock plate at the top centre, and its lower edge
 local SURE_SECONDS = 3
+local OPEN_NAMES = 4
 
 local TownMenu = {}
 
 -- Replaced by the HUD: opens the map of the city.
 TownMenu.onMap = function() end
+-- Replaced by the HUD: opens the equipment.
+TownMenu.onGear = function() end
+-- Replaced by the HUD: opens the courier's ledger.
+TownMenu.onLedger = function() end
 
 local panel: Frame
 local askedAt = -math.huge
@@ -53,11 +60,42 @@ local function licenseLines(): (string, string)
 	local licenses, delivered = snapshot.licenses or {}, snapshot.delivered or {}
 	local held = Licenses.current(licenses)
 	local title = UptownStrings.get(`license.{held}`)
+	if Chapter.isComplete(snapshot) then
+		title = UptownStrings.get("menu.courier", { license = title, title = UptownStrings.get(Chapter.TITLE) })
+	end
 	local progress = Licenses.progress({ reputation = snapshot.reputation, delivered = delivered, licenses = licenses })
 	if progress then
 		local parts = { UptownStrings.get("license.reputation", { have = tostring(progress.reputation), need = tostring(progress.needed) }) }
+		local function mark(entry: { id: string, done: boolean }): string
+			return (if entry.done then "■ " else "□ ") .. UptownStrings.get(`contract.{entry.id}`)
+		end
 		for _, contract in progress.contracts do
-			table.insert(parts, (if contract.done then "■ " else "□ ") .. UptownStrings.get(`contract.{contract.id}`))
+			table.insert(parts, mark(contract))
+		end
+		local choice, including = progress.choice, progress.including
+		if choice and choice.have < choice.count then
+			-- What is still open, nearest first in the list; a few names are enough to know where to look.
+			local heading = UptownStrings.get("license.choice", { have = tostring(choice.have), count = tostring(choice.count) })
+			local open = {}
+			for _, contract in choice.contracts do
+				if not contract.done then
+					table.insert(open, UptownStrings.get(`contract.{contract.id}`))
+				end
+			end
+			local names = table.concat(open, ", ", 1, math.min(#open, OPEN_NAMES))
+			if #open > OPEN_NAMES then
+				names ..= UptownStrings.get("license.more", { count = tostring(#open - OPEN_NAMES) })
+			end
+			table.insert(parts, "□ " .. heading .. " " .. names)
+		end
+		if including and not including.done then
+			local kind = DeliveryConfig.Templates[including.contracts[1].id].kind
+			local names = {}
+			for _, contract in including.contracts do
+				table.insert(names, UptownStrings.get(`contract.{contract.id}`))
+			end
+			local heading = UptownStrings.get("license.including", { kind = UptownStrings.get(`cargo.kind.{kind}`) })
+			table.insert(parts, "□ " .. heading .. " " .. table.concat(names, UptownStrings.get("license.or")))
 		end
 		return title, UptownStrings.get("license.next", { license = UptownStrings.get(`license.{progress.id}`) }) .. "\n" .. table.concat(parts, "\n")
 	end
@@ -115,6 +153,8 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	panel.AutomaticSize = Enum.AutomaticSize.Y
 	panel.Size = UDim2.fromOffset(WIDTH, 0)
 	UiKit.pad(panel, 8, 8)
+	local squeeze = Instance.new("UIScale") -- a low screen shows all of it, a little smaller
+	squeeze.Parent = panel
 	UiKit.stack(panel, 6)
 	local license = UiKit.text(panel, "License", 14, true, C.gold)
 	local nextLicense = UiKit.text(panel, "NextLicense", 12, false)
@@ -124,18 +164,38 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		label.Size = UDim2.new(1, 0, 0, 0)
 		label.AutomaticSize = Enum.AutomaticSize.Y
 	end
-	local map = UiKit.button(panel, "Map", 14)
-	map.Text = UptownStrings.get("menu.map")
+	local places = Instance.new("Frame") -- three pages in one row: on a phone every row counts
+	places.Name = "Places"
+	places.BackgroundTransparency = 1
+	places.Parent = panel
+	local map = UiKit.button(places, "Map", 12)
+	map.Text = UptownStrings.get("menu.map.short")
+	local gear = UiKit.button(places, "Gear", 12)
+	gear.Text = UptownStrings.get("menu.equipment")
+	local ledger = UiKit.button(places, "Ledger", 12)
+	ledger.Text = UptownStrings.get("menu.ledger")
+	for _, entry in { { map, 0, 0.24 }, { gear, 0.24, 0.43 }, { ledger, 0.67, 0.33 } } :: { any } do
+		entry[1].Position = UDim2.fromScale(entry[2], 0)
+		entry[1].Size = UDim2.new(entry[3], if entry[2] + entry[3] < 1 then -4 else 0, 1, 0)
+	end
 	local shift = UiKit.button(panel, "Shift", 14)
 	local errand = UiKit.button(panel, "Errand", 13)
 	local visuals = UiKit.button(panel, "Visuals", 14)
-	for order, row in { map, errand, shift, visuals } do
+	for order, row in { places, errand, shift, visuals } :: { GuiObject } do
 		row.LayoutOrder = 10 + order
 		row.Size = UDim2.new(1, 0, 0, ROW)
 	end
 	map.Activated:Connect(function()
 		TownMenu.close()
 		TownMenu.onMap()
+	end)
+	gear.Activated:Connect(function()
+		TownMenu.close()
+		TownMenu.onGear()
+	end)
+	ledger.Activated:Connect(function()
+		TownMenu.close()
+		TownMenu.onLedger()
 	end)
 	shift.Activated:Connect(toggleShift)
 	errand.Activated:Connect(function()
@@ -153,6 +213,8 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		local at, width = ScreenFit.menu(gui.AbsoluteSize, compact, WIDTH, Vector2.new(left, top), side, CLOCK)
 		panel.Position = UDim2.fromOffset(at.X, at.Y)
 		panel.Size = UDim2.fromOffset(width, 0)
+		local natural = panel.AbsoluteSize.Y / squeeze.Scale
+		squeeze.Scale = math.clamp((gui.AbsoluteSize.Y - at.Y - 4) / math.max(1, natural), 0.7, 1)
 		license.Text, nextLicense.Text = licenseLines()
 		nextLicense.Visible = nextLicense.Text ~= ""
 		saving.Text = saveLine()
@@ -164,6 +226,7 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		local status, count, total = ShiftGuide.status()
 		local key = if status == "ACTIVE" and os.clock() - askedAt < SURE_SECONDS then "menu.shift.sure" else `menu.shift.{status}`
 		shift.Text = UptownStrings.get(key, { count = tostring(count), total = tostring(total) })
+		shift.Visible = status ~= "DONE"
 		shift.Active, shift.AutoButtonColor = status ~= "DONE", status ~= "DONE"
 		visuals.Text = UptownStrings.get("menu.visuals", { level = UptownStrings.get(`quality.{Quality.getChoice()}`) })
 	end

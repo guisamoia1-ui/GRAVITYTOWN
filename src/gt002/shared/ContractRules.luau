@@ -6,6 +6,7 @@
 --
 -- The three last states are final: nothing changes a contract after that.
 
+local CargoRules = require(script.Parent.CargoRules)
 local DeliveryConfig = require(script.Parent.DeliveryConfig)
 
 export type Status = "ACCEPTED" | "PICKED_UP" | "IN_TRANSIT" | "DELIVERED" | "FAILED" | "CANCELLED"
@@ -19,6 +20,9 @@ export type Contract = {
 	locksAt: number, -- when the lock closes; 0 before the pickup
 	endedAt: number,
 	reason: string, -- why it FAILED, or ""
+	condition: number, -- of a fragile cargo, 100 to 0
+	hitAt: number, -- when it was last hurt
+	expressUntil: number, -- deliver until then for the bonus; 0 without one
 }
 
 export type Refusal = "NO_CONTRACT" | "WRONG_CONTRACT" | "NOT_READY" | "WRONG_PLACE" | "ALREADY_DONE"
@@ -35,6 +39,9 @@ function ContractRules.new(id: string, template: DeliveryConfig.Template, now: n
 		locksAt = 0,
 		endedAt = 0,
 		reason = "",
+		condition = CargoRules.FULL,
+		hitAt = -math.huge,
+		expressUntil = 0,
 	}
 end
 
@@ -57,6 +64,9 @@ function ContractRules.pickUp(contract: Contract, terminalId: string?, now: numb
 	end
 	contract.status = "PICKED_UP"
 	contract.locksAt = now + DeliveryConfig.Interaction.LockSeconds
+	if contract.template.express then
+		contract.expressUntil = now + contract.template.express
+	end
 	return nil
 end
 
@@ -67,6 +77,25 @@ function ContractRules.settle(contract: Contract, now: number): boolean
 		return true
 	end
 	return false
+end
+
+-- A landing at this speed against the floor. Returns what it took from the cargo, or nil when it was not hurt. `factor` is
+-- what the equipment lets through.
+function ContractRules.land(contract: Contract, speed: number, factor: number, now: number): number?
+	if contract.template.kind ~= "FRAGILE" or not ContractRules.hasCargo(contract) then
+		return nil
+	elseif not CargoRules.isHard(speed) or now - contract.hitAt < CargoRules.IMPACT_PAUSE_SECONDS then
+		return nil
+	end
+	local before = contract.condition
+	contract.condition = math.max(0, before - CargoRules.loss(factor))
+	contract.hitAt = now
+	return before - contract.condition
+end
+
+-- Was it delivered in time for the bonus?
+function ContractRules.inTime(contract: Contract): boolean
+	return contract.status == "DELIVERED" and contract.expressUntil > 0 and contract.endedAt <= contract.expressUntil
 end
 
 -- nil when it was delivered. Exactly one call per contract can return nil.

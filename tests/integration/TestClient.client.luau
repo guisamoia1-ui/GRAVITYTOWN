@@ -62,6 +62,21 @@ RunService.PreRender:Connect(function()
 	end
 end)
 
+-- The neighbouring wards are built in the first seconds after somebody joins, and each large model costs a long frame. That is
+-- measured elsewhere; a key held for three frames and speeds taken between two samples need a client that has finished.
+local CALM_SECONDS, LONG_FRAME, PATIENCE_SECONDS = 4, 0.025, 60
+local function settle()
+	local startedAt, calmSince, last = os.clock(), os.clock(), os.clock()
+	while os.clock() - calmSince < CALM_SECONDS and os.clock() - startedAt < PATIENCE_SECONDS do
+		RunService.Heartbeat:Wait()
+		local now = os.clock()
+		if now - last > LONG_FRAME or (ReplicatedStorage:FindFirstChild("GravityTown") and workspace:FindFirstChild("WardDress") == nil) then
+			calmSince = now
+		end
+		last = now
+	end
+end
+
 -- Pilot ----------------------------------------------------------------------------------------------------
 
 local function scripted(action: Instance): any
@@ -453,6 +468,7 @@ if player:GetAttribute("TestRole") ~= "LATE" then
 	while not SyncGate.isOpen() do
 		task.wait()
 	end
+	settle()
 	report:FireServer("ready")
 end
 while player:GetAttribute("TestRole") == nil do

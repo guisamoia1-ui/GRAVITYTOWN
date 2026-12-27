@@ -3,7 +3,8 @@
 -- Play in Studio, writes
 --     game.ReplicatedStorage:SetAttribute("ViewCost", "ALL")        -- or some wards: "ROOFLINE,KITE_GREEN"
 -- Then it looks in eight directions from every street corner of those wards and leaves one line per ward in
--- ReplicatedStorage.ViewCost, and DONE. The camera travels alone: nothing moves the avatar.
+-- ReplicatedStorage.ViewCost, and DONE. The camera travels alone: nothing moves the avatar. A ward is looked at when it and
+-- its neighbours are drawn, not while their models are still on the way; if they never come, the line says so.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -18,12 +19,16 @@ local Atlas = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild
 local MAX_DRAWS, MAX_TRIANGLES = 300, 400000 -- the budget of a joint view, in the prompt of the functional alpha
 local EYE = Vector3.new(0, 8, 0)
 local APART_STUDS = 20
+local SHOW_STUDS = 72 -- closer than this a ward is drawn in full (WardArt)
+local PATIENCE_SECONDS = 30
 
 while ReplicatedStorage:GetAttribute("ViewCost") == nil do
 	ReplicatedStorage:GetAttributeChangedSignal("ViewCost"):Wait()
 end
 
 local charts = Atlas.map.charts
+local player = game:GetService("Players").LocalPlayer
+local WardArt = require(player:WaitForChild("PlayerScripts"):WaitForChild("GravityTownClient"):WaitForChild("WardArt")) :: any
 local asked = tostring(ReplicatedStorage:GetAttribute("ViewCost"))
 local wards: { string } = {}
 if asked == "ALL" then
@@ -47,7 +52,21 @@ local function look(eye: Vector3, heading: number)
 	camera.Focus = CFrame.new(eye - Vector3.new(0, 5, 0)) -- where the avatar would be
 end
 
-local all, allOver = 0, 0
+local function isDrawn(eye: Vector3): boolean
+	for id, chart in charts do
+		if id ~= "CLOCKGATE" and not WardArt.isShown(id) then
+			for _, volume in chart.limits do
+				local at, half = volume.cframe:PointToObjectSpace(eye), volume.size / 2
+				if (at - at:Max(-half):Min(half)).Magnitude < SHOW_STUDS then
+					return false
+				end
+			end
+		end
+	end
+	return true
+end
+
+local all, allOver, late = 0, 0, 0
 for _, id in wards do
 	local corners: { Vector3 } = {}
 	for _, node in charts[id].nodes do
@@ -69,6 +88,11 @@ for _, id in wards do
 			look(eye, heading)
 			if heading == 0 then
 				task.wait(0.6) -- what is drawn follows the distance four times a second
+				local since = os.clock()
+				while not isDrawn(eye) and os.clock() - since < PATIENCE_SECONDS do
+					task.wait(0.1)
+				end
+				late += if isDrawn(eye) then 0 else 1
 			end
 			for _ = 1, 6 do
 				RunService.RenderStepped:Wait()
@@ -108,4 +132,4 @@ for _, id in wards do
 		)
 	)
 end
-store:SetAttribute("DONE", `{all} views, {allOver} over`)
+store:SetAttribute("DONE", `{all} views, {allOver} over, {late} corners looked at before everything near was drawn`)

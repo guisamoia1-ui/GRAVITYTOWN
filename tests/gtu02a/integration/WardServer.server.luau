@@ -7,6 +7,10 @@
 -- Two to four minutes, by the length of the ward's work.
 --   StudioTestService:ExecuteMultiplayerTestAsync(1, { suite = "TOUR" })
 -- One courier walks from Dispatch to every ward that is open, one after the other, and back. About a minute for each ward.
+--   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "JOURNEY", gear = "BOTH" }) -- one buys, the other never does; with one client, gear = true or false
+--   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "ROUTES" }) -- the special cargo, DOWN and UP, bare and with all equipment
+-- One courier starts with nothing and works up to the last licence under the real clock, buying equipment on the way or
+-- (gear = false) never. Nothing is granted. Half an hour or more; the diary is in the result, line by line.
 
 local RunService = game:GetService("RunService")
 if not RunService:IsStudio() then
@@ -17,7 +21,7 @@ local StudioTestService = game:GetService("StudioTestService")
 local okArgs, args = pcall(function()
 	return StudioTestService:GetTestArgs()
 end)
-if not okArgs or type(args) ~= "table" or (args.suite ~= "WARD" and args.suite ~= "TOUR") then
+if not okArgs or type(args) ~= "table" or (args.suite ~= "WARD" and args.suite ~= "TOUR" and args.suite ~= "JOURNEY" and args.suite ~= "ROUTES") then
 	return
 end
 
@@ -33,6 +37,8 @@ local CourierService = require(Server:WaitForChild("CourierService"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local ProfileService = require(Server:WaitForChild("Profile"):WaitForChild("ProfileService"))
 local GravityState = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("GravityState"))
+local Gear = require(GravityTown:WaitForChild("Gear"))
+local Licenses = require(GravityTown:WaitForChild("Licenses"))
 local Quests = require(GravityTown:WaitForChild("Quests"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
 local dev = ServerStorage:WaitForChild("GravityLabDev")
@@ -40,12 +46,15 @@ local dev = ServerStorage:WaitForChild("GravityLabDev")
 local wardId = args.ward or "ROOFLINE"
 local ward = assert(Wards.byId[wardId], `no ward {wardId}`)
 local half = args.half or 25
-local touring = args.suite == "TOUR"
+local journey = args.suite == "JOURNEY"
+local routes = args.suite == "ROUTES"
+local touring = args.suite == "TOUR" or journey
 local ROLES = { "COURIER", "WANDERER", "LATE" }
 
 local checks: { { id: string, name: string, pass: boolean, detail: string } } = {}
 local problems: { string } = {}
 local measures: { [string]: any } = {}
+local diary: { string } = {}
 local function check(id: string, name: string, pass: boolean, detail: string?)
 	table.insert(checks, { id = id, name = name, pass = pass, detail = detail or "" })
 end
@@ -59,7 +68,15 @@ local folder = Instance.new("Folder")
 folder.Name = "WardTest"
 folder:SetAttribute("Ward", wardId)
 folder:SetAttribute("Only", args.only or "")
+local jobs = Instance.new("StringValue") -- JOURNEY: only these contracts, one after the other, for `minutes`; an attribute holds 50 letters at most
+jobs.Name = "Jobs"
+jobs.Value = args.jobs or ""
+jobs.Parent = folder
+folder:SetAttribute("Minutes", args.minutes or 90)
 folder:SetAttribute("Touring", touring)
+folder:SetAttribute("Journey", journey)
+folder:SetAttribute("Routes", routes)
+folder:SetAttribute("Gear", if args.gear == "BOTH" then "BOTH" else args.gear == true) -- BOTH: the first client buys, the second never does
 local report = Instance.new("RemoteEvent")
 report.Name = "Report"
 report.Parent = folder
@@ -75,6 +92,9 @@ report.OnServerEvent:Connect(function(player, kind, a, b, c, d)
 		check(a, `{role}: {b}`, c == true, tostring(d))
 	elseif kind == "done" then
 		done[`{role}/{a}`] = true
+	elseif kind == "journey" then
+		table.insert(diary, `{role} | {a}`)
+		print(`[JOURNEY] {role} | {a}`)
 	elseif kind == "measure" then
 		measures[a] = b
 	elseif kind == "problem" then
@@ -98,6 +118,17 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 			recoverCount = root:GetAttribute("GT_RecoverCount"),
 			courier = CourierService.getSnapshot(player),
 		}
+	elseif request == "everything" then -- all licences, and all equipment for whoever asks for it
+		local account = ProfileService.getAccount(player)
+		if account then
+			for _, id in Licenses.Order do
+				account.licenses[id] = os.time()
+			end
+			for _, id in if value then Gear.Order else {} do
+				account.upgrades[id] = true
+			end
+			ProfileService.changed(player)
+		end
 	elseif request == "phase" then
 		return (GravityState.resolve(time()) :: any).phaseId
 	elseif request == "quest" then -- what this quest asks for before it opens
@@ -106,8 +137,8 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 			if quest.needs.delivered then
 				account.delivered[quest.needs.delivered] = math.max(1, account.delivered[quest.needs.delivered] or 0)
 			end
-			if quest.needs.quest then
-				local before = Quests.List[quest.needs.quest]
+			for _, other in Quests.before(value) do
+				local before = Quests.List[other]
 				account.flags[before.key] = #before.steps + 1
 			end
 		end
@@ -115,10 +146,13 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 	elseif request == "license" then
 		local account = ProfileService.getAccount(player)
 		if account then
+			-- The rank this ward's work asks for, with every rank below it: nobody can hold one without the others (GT-U06).
+			local highest = 0
 			for _, contract in ward.contracts do
-				if contract.license then
-					account.licenses[contract.license] = os.time()
-				end
+				highest = math.max(highest, if contract.license then table.find(Licenses.Order, contract.license) :: number else 0)
+			end
+			for index = 1, highest do
+				account.licenses[Licenses.Order[index]] = os.time()
 			end
 			ProfileService.changed(player)
 			return true
@@ -126,6 +160,36 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 	end
 	return nil
 end
+
+-- Where everybody was in the seconds before each recovery: a journey that ends well may still have holes.
+local trails: { [string]: { string } } = { COURIER = {}, WANDERER = {}, LATE = {} }
+local recoveries: { [string]: number } = {}
+local lastStep = 0
+RunService.PostSimulation:Connect(function()
+	local step = os.clock() - lastStep > 0.25
+	lastStep = if step then os.clock() else lastStep
+	for role, player in byRole do
+		local root, trail = rootOf(player), trails[role]
+		if root == nil then
+			continue
+		end
+		local count = root:GetAttribute("GT_RecoverCount") or 0
+		if count > (recoveries[role] or 0) then
+			local text = `RECOVERED {role} after {table.concat(trail, " ")}`
+			table.insert(diary, text)
+			print(`[JOURNEY] {text}`)
+			table.clear(trail)
+		end
+		recoveries[role] = count
+		if step then
+			local at, state = root.Position, GravityState.resolve(time()) :: any
+			table.insert(trail, string.format("(%.0f,%.0f,%.0f)%s%s", at.X, at.Y - 3, at.Z, string.sub(state.phaseId, 1, 1), string.sub(tostring(root:GetAttribute("GT_State")), 1, 1)))
+			if #trail > 40 then
+				table.remove(trail, 1)
+			end
+		end
+	end
+end)
 
 -- Every balance the server ever had, so that a double payment cannot hide.
 local balances: { [string]: { number } } = { COURIER = {}, WANDERER = {}, LATE = {} }
@@ -162,19 +226,45 @@ local function waitFor(key: string, seconds: number)
 	end
 end
 
-local delivered: { string } = {} -- contracts and quests, in the order they were paid
+local delivered: { { id: string, worth: number } } = {} -- contracts and quests, in the order they were paid
 
 local function run()
 	waitFor("COURIER/ready", 60)
-	if not touring then
+	if not touring or args.gear == "BOTH" then
 		waitFor("WANDERER/ready", 30)
 	end
 	task.wait(1)
-	dev:SetAttribute("DownSeconds", half)
-	dev:SetAttribute("UpSeconds", half)
-	dev:SetAttribute("Enabled", true)
+	if routes then
+		dev:SetAttribute("DownSeconds", 3000)
+		dev:SetAttribute("UpSeconds", 3000)
+		dev:SetAttribute("Enabled", true)
+		task.wait(0.5)
+		folder:SetAttribute("Started", true)
+		for _, phase in { "DOWN", "UP" } do
+			if phase == "UP" then
+				dev:SetAttribute("DownSeconds", 2)
+				task.wait(4)
+			end
+			folder:SetAttribute("Phase", phase)
+			waitFor(`COURIER/{phase}`, 900)
+			waitFor(`WANDERER/{phase}`, 300)
+		end
+		return
+	end
+	if not journey or args.half then -- a journey runs under the real clock unless it is told otherwise
+		dev:SetAttribute("DownSeconds", half)
+		dev:SetAttribute("UpSeconds", half)
+		dev:SetAttribute("Enabled", true)
+	end
 	task.wait()
 	folder:SetAttribute("Started", true)
+	if journey then
+		waitFor("COURIER/route", 5600)
+		if args.gear == "BOTH" then
+			waitFor("WANDERER/route", 1800)
+		end
+		return
+	end
 	if touring then
 		waitFor("COURIER/route", 1800)
 		check("T03", "nobody is paid for walking", table.concat(balances.COURIER, " ") == "0", table.concat(balances.COURIER, " "))
@@ -184,15 +274,9 @@ local function run()
 	waitFor("WANDERER/route", 200)
 	local expected = { "0" }
 	local sum = 0
-	for _, id in delivered do
-		local template = DeliveryConfig.Templates[id]
-		if template then
-			sum += template.credits
-			table.insert(expected, tostring(sum))
-		elseif Quests.List[id] then
-			sum += Quests.List[id].credits
-			table.insert(expected, tostring(sum))
-		end
+	for _, entry in delivered do
+		sum += entry.worth
+		table.insert(expected, tostring(sum))
 	end
 	check("W05", "COURIER was paid once for each delivery, and nothing else", table.concat(balances.COURIER, " ") == table.concat(expected, " "), `{table.concat(balances.COURIER, " ")}, expected {table.concat(expected, " ")}`)
 	check("W05", "WANDERER, who carried nothing, was paid nothing", table.concat(balances.WANDERER, " ") == "0", table.concat(balances.WANDERER, " "))
@@ -200,9 +284,9 @@ local function run()
 	waitFor("LATE/route", 80)
 end
 
-report.OnServerEvent:Connect(function(player, kind, id)
+report.OnServerEvent:Connect(function(player, kind, id, worth)
 	if kind == "delivered" and player:GetAttribute("TestRole") == "COURIER" then
-		table.insert(delivered, id)
+		table.insert(delivered, { id = id, worth = worth or Quests.List[id].credits })
 	end
 end)
 
@@ -215,5 +299,5 @@ task.spawn(function()
 	for _, entry in checks do
 		failed += if entry.pass then 0 else 1
 	end
-	StudioTestService:EndTest({ total = #checks, failed = failed, checks = checks, problems = problems, measures = measures })
+	StudioTestService:EndTest({ total = #checks, failed = failed, checks = checks, problems = problems, measures = measures, diary = diary })
 end)

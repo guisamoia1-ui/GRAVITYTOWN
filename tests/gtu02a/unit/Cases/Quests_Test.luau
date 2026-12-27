@@ -48,7 +48,9 @@ return function(t: any)
 			need(`quest.{id}.say.0`)
 			expect.truthy(quest.credits % 10 == 0 and quest.credits > 0 and quest.reputation >= 1)
 			expect.truthy(quest.needs.license == nil or Licenses.List[quest.needs.license :: string])
-			expect.truthy(quest.needs.quest == nil or (Quests.List[quest.needs.quest :: string] and quest.needs.quest ~= id))
+			for _, other in Quests.before(id) do
+				expect.truthy(Quests.List[other] and other ~= id)
+			end
 			expect.truthy(quest.needs.delivered == nil or DeliveryConfig.Templates[quest.needs.delivered :: string])
 			local from = Quests.whereIs(quest.giver) :: Vector3
 			expect.truthy(from and canTalk[quest.giver])
@@ -87,9 +89,9 @@ return function(t: any)
 				expect.equal(Quests.isOpen(account, id), false)
 				account.delivered[quest.needs.delivered] = 1
 			end
-			if quest.needs.quest then
+			for _, other in Quests.before(id) do
 				expect.equal(Quests.isOpen(account, id), false)
-				local before = Quests.List[quest.needs.quest]
+				local before = Quests.List[other]
 				account.flags[before.key] = #before.steps + 1
 			end
 			expect.equal(Quests.isOpen(account, id), true)
