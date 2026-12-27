@@ -5,7 +5,7 @@ return {
 	id = "ROOFLINE",
 	district = "UPPER_DISTRICT",
 	counters = {
-		HALYARD = { offers = { "NUMBER_THREE" }, host = "Halyard" },
+		HALYARD = { offers = { "NUMBER_THREE" }, shop = { "LINEKEEPER" }, host = "Halyard" },
 		NUMBER_THREE = { host = "Ottilie" },
 		NET_LOFT = { host = "Brannoch" },
 		ROOFLIGHT = { offers = { "EMPTY_SPOOLS" }, host = "Wren" },

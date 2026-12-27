@@ -6,7 +6,7 @@ return {
 	district = "CLOUD_HARBOR",
 	counters = {
 		COUNTING_HOUSE = { offers = { "SEALED_CRATE" }, host = "Fennimore" },
-		WAREHOUSE_NINE = { offers = { "TEA_CHEST" }, host = "Ingram" },
+		WAREHOUSE_NINE = { offers = { "TEA_CHEST" }, shop = { "FREIGHT_HARNESS" }, host = "Ingram" },
 	},
 	extraOffers = { MILL = { "HARBOR_FLOUR" } },
 	contracts = {
@@ -15,7 +15,8 @@ return {
 			destination = "COUNTING_HOUSE",
 			credits = 230,
 			reputation = 2,
-			license = "CERTIFIED",
+			license = "HARBOR_COURIER",
+			kind = "HEAVY",
 			levelHints = { DOWN = "hint.harborflour.down", UP = "hint.harborflour.up" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.customs" },
 		},
@@ -25,7 +26,8 @@ return {
 			credits = 80,
 			reputation = 1,
 			oncePerPhase = true,
-			license = "CERTIFIED",
+			license = "HARBOR_COURIER",
+			kind = "HEAVY",
 			levelHints = { DOWN = "hint.sealed", UP = "hint.sealed" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.store9" },
 		},
@@ -35,7 +37,7 @@ return {
 			destination = "MARKET_PIP",
 			credits = 290,
 			reputation = 3,
-			license = "CERTIFIED",
+			license = "HARBOR_COURIER",
 			levelHints = { DOWN = "hint.tea.down", UP = "hint.tea.up" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.market" },
 		},
@@ -43,7 +45,7 @@ return {
 	quests = {
 		UNCLAIMED = {
 			giver = "Ingram",
-			needs = { license = "CERTIFIED", delivered = "SEALED_CRATE" },
+			needs = { license = "HARBOR_COURIER", delivered = "SEALED_CRATE" },
 			steps = { { talk = "Fennimore" }, { talk = "Dorrit" }, { talk = "Ingram" } },
 			credits = 100,
 			reputation = 1,

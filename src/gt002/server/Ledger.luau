@@ -5,16 +5,19 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local CargoRules = require(GravityTown.CargoRules)
 local ContractRules = require(GravityTown.ContractRules)
-local DeliveryConfig = require(GravityTown.DeliveryConfig)
+local Gear = require(GravityTown.Gear)
 local Licenses = require(GravityTown.Licenses)
 local Quests = require(GravityTown.Quests)
 
-export type Receipt = { contractId: string, templateId: string, credits: number, reputation: number }
+-- `credits` is what was really paid. The last two say why, where the kind of cargo asked for it.
+export type Receipt = { contractId: string, templateId: string, credits: number, reputation: number, condition: number?, bonus: number? }
 export type Account = {
 	credits: number,
 	reputation: number, -- with Uptown
-	upgrades: { [string]: boolean },
+	upgrades: { [string]: boolean }, -- the equipment this courier owns (Gear)
+	loadout: Gear.Loadout, -- and what of it is worn, by slot
 	receipts: { [string]: Receipt }, -- by contract id: the proof that a contract was already paid
 	history: { string }, -- contract ids of those receipts, oldest first
 	deliveries: number,
@@ -40,6 +43,7 @@ function Ledger.new(): Account
 		credits = 0,
 		reputation = 0,
 		upgrades = {},
+		loadout = {},
 		receipts = {},
 		history = {},
 		deliveries = 0,
@@ -60,20 +64,24 @@ function Ledger.remember(account: Account, receipt: Receipt)
 	end
 end
 
--- Pays a DELIVERED contract once. nil if it is not delivered or was already paid.
+-- Pays a DELIVERED contract once. The price is worked out here and nowhere else, from the template and what the server saw
+-- on the way (CargoRules). nil if it is not delivered or was already paid.
 function Ledger.pay(account: Account, contract: ContractRules.Contract): Receipt?
 	if contract.status ~= "DELIVERED" or account.receipts[contract.id] then
 		return nil
 	end
 	local template = contract.template
-	local receipt = {
+	local credits, bonus = CargoRules.payout(template.credits, template.kind, contract.condition, ContractRules.inTime(contract))
+	local receipt: Receipt = {
 		contractId = contract.id,
 		templateId = template.id,
-		credits = template.credits,
+		credits = credits,
 		reputation = template.reputation,
+		condition = if template.kind == "FRAGILE" then contract.condition else nil,
+		bonus = if template.express then bonus else nil,
 	}
 	Ledger.remember(account, receipt)
-	account.credits = math.min(Ledger.MAX_CREDITS, account.credits + template.credits)
+	account.credits = math.min(Ledger.MAX_CREDITS, account.credits + credits)
 	account.reputation = math.min(Ledger.MAX_REPUTATION, account.reputation + template.reputation)
 	account.deliveries = math.min(Ledger.MAX_COUNT, account.deliveries + 1)
 	account.delivered[template.id] = math.min(Ledger.MAX_COUNT, (account.delivered[template.id] or 0) + 1)
@@ -98,18 +106,46 @@ function Ledger.advance(account: Account, questId: string): boolean
 	return true
 end
 
--- nil when it was bought.
-function Ledger.buy(account: Account, upgradeId: string): ("UNKNOWN" | "OWNED" | "NOT_ENOUGH")?
-	local upgrade = DeliveryConfig.Upgrades[upgradeId]
-	if upgrade == nil then
+-- Buys a piece of equipment. nil when it was bought: once, and never charged again. Wearing it is another matter.
+function Ledger.buy(account: Account, gearId: string): ("UNKNOWN" | "OWNED" | "NEEDS_LICENSE" | "NOT_ENOUGH")?
+	local item = Gear.List[gearId]
+	if item == nil then
 		return "UNKNOWN"
-	elseif account.upgrades[upgradeId] then
+	elseif account.upgrades[gearId] then
 		return "OWNED"
-	elseif account.credits < upgrade.price then
+	elseif item.license and account.licenses[item.license] == nil then
+		return "NEEDS_LICENSE"
+	elseif account.credits < item.price then
 		return "NOT_ENOUGH"
 	end
-	account.credits -= upgrade.price
-	account.upgrades[upgradeId] = true
+	account.credits -= item.price
+	account.upgrades[gearId] = true
+	return nil
+end
+
+-- Puts a piece into its slot, in place of whatever is there. nil when it is worn now.
+function Ledger.equip(account: Account, gearId: string): ("UNKNOWN" | "NOT_OWNED" | "WORN")?
+	local item = Gear.List[gearId]
+	if item == nil then
+		return "UNKNOWN"
+	elseif not account.upgrades[gearId] then
+		return "NOT_OWNED"
+	elseif account.loadout[item.slot] == gearId then
+		return "WORN"
+	end
+	account.loadout[item.slot] = gearId
+	return nil
+end
+
+-- nil when it was taken off.
+function Ledger.unequip(account: Account, gearId: string): ("UNKNOWN" | "NOT_WORN")?
+	local item = Gear.List[gearId]
+	if item == nil then
+		return "UNKNOWN"
+	elseif account.loadout[item.slot] ~= gearId then
+		return "NOT_WORN"
+	end
+	account.loadout[item.slot] = nil
 	return nil
 end
 

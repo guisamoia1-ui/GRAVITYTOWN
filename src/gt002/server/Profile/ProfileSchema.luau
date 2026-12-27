@@ -3,7 +3,12 @@
 --
 -- Reading never repairs. A profile that is broken or comes from a newer version of the game is refused as it is, so
 -- that nothing writes over it. Fields and ids this version does not know are carried along untouched.
+--
+--   0  GT-002 to GT-004-U: the account as it was in memory, never saved in a published game
+--   1  GT-005 to GT-U05: what is owned was worn
+--   2  GT-U06: `upgrades` is what is owned, `loadout` what of it is worn, by slot
 
+local Gear = require(game:GetService("ReplicatedStorage"):WaitForChild("GravityTown"):WaitForChild("Gear"))
 local Ledger = require(script.Parent.Parent.Ledger)
 
 export type Lock = { id: string, server: string, at: number }
@@ -12,7 +17,7 @@ export type Problem = "UNREADABLE" | "NEWER"
 
 local ProfileSchema = {}
 
-ProfileSchema.VERSION = 1
+ProfileSchema.VERSION = 2
 ProfileSchema.FACTION = "UPTOWN" -- reputation is kept by faction; only this one exists
 
 local MAX_TIME = 2 ^ 40
@@ -78,7 +83,8 @@ local migrations: { [number]: (any) -> any } = {
 	-- 0 is the session account of GT-002 to GT-004-U, written as it was: one number of reputation, deliveries without
 	-- their contracts. It was never saved in a published game; tools and tests may still hold one.
 	[0] = function(old)
-		return {
+		local new = table.clone(old) -- and whatever else a test or a tool put there
+		for field, value in {
 			credits = old.credits,
 			reputation = { [ProfileSchema.FACTION] = old.reputation },
 			upgrades = old.upgrades,
@@ -89,7 +95,16 @@ local migrations: { [number]: (any) -> any } = {
 			lessons = {},
 			shiftSkipped = false,
 			receipts = {},
-		}
+		} :: { [string]: any } do
+			new[field] = value
+		end
+		return new
+	end,
+	-- The Mk II was worn from the moment it was bought. Whoever owns it still wears it, and pays nothing again.
+	[1] = function(old)
+		local new = table.clone(old)
+		new.loadout = if old.upgrades.MK2 then { CONTROL = "MK2" } else {}
+		return new
 	end,
 }
 
@@ -139,6 +154,7 @@ function ProfileSchema.decode(data: any): Ledger.Account
 	account.reputation = data.reputation[ProfileSchema.FACTION] or 0
 	account.deliveries = data.deliveries
 	account.upgrades = table.clone(data.upgrades)
+	account.loadout = Gear.sanitize(data.loadout, account.upgrades) -- a loadout that makes no sense is only taken off
 	account.delivered = table.clone(data.delivered)
 	account.lastPaid = table.clone(data.lastPaid)
 	account.licenses = table.clone(data.licenses)
@@ -159,6 +175,10 @@ function ProfileSchema.encode(account: Ledger.Account, base: any): any
 	data.credits = account.credits
 	data.deliveries = account.deliveries
 	data.upgrades = table.clone(account.upgrades)
+	data.loadout = if type(data.loadout) == "table" then table.clone(data.loadout) else {} -- a slot this version does not know stays
+	for _, slot in Gear.Slots do
+		data.loadout[slot] = account.loadout[slot]
+	end
 	data.delivered = table.clone(account.delivered)
 	data.lastPaid = table.clone(account.lastPaid)
 	data.licenses = table.clone(account.licenses)

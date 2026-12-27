@@ -5,7 +5,7 @@ return {
 	id = "APOTHECARY_WALK",
 	district = "HANGING_GARDENS",
 	counters = {
-		APOTHECARY = { offers = { "TINCTURE" }, host = "Quillon" },
+		APOTHECARY = { offers = { "TINCTURE" }, shop = { "MK3" }, host = "Quillon" },
 		STILLHOUSE = { offers = { "WIND_CURE" }, host = "Rosalind" },
 	},
 	contracts = {
@@ -15,7 +15,7 @@ return {
 			credits = 70,
 			reputation = 1,
 			oncePerPhase = true,
-			license = "CERTIFIED",
+			license = "GARDEN_RUNNER",
 			levelHints = { DOWN = "hint.tincture", UP = "hint.tincture" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.stillhouse" },
 		},
@@ -24,7 +24,7 @@ return {
 			destination = "WIND_HOUSE",
 			credits = 170,
 			reputation = 2,
-			license = "CERTIFIED",
+			license = "GARDEN_RUNNER",
 			levelHints = { DOWN = "hint.cure.down", UP = "hint.cure.up" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.wind" },
 		},
@@ -33,7 +33,7 @@ return {
 		-- Three simples from three wards, as every remedy of the Walk begins.
 		THREE_SIMPLES = {
 			giver = "Quillon",
-			needs = { license = "CERTIFIED" },
+			needs = { license = "GARDEN_RUNNER" },
 			steps = { { talk = "Basil" }, { talk = "Marlow" }, { talk = "Gardener" }, { talk = "Quillon" } },
 			credits = 220,
 			reputation = 2,

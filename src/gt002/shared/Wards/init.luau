@@ -20,17 +20,19 @@ export type Contract = {
 	levelHints: { DOWN: string, UP: string }?,
 	cargo: CargoLook,
 	license: string?, -- needed to accept it. Streets are free; only work asks for a licence
+	kind: ("NORMAL" | "FRAGILE" | "HEAVY")?, -- how the cargo behaves (CargoRules); NORMAL when left out
+	express: number?, -- seconds from the pickup for the express bonus
 }
 
 export type Counter = {
 	offers: { string }?,
-	shop: { string }?,
+	shop: { string }?, -- pieces of the catalogue (Gear) that are sold here
 	host: string?, -- who stands there: the name of a PERSON of the plan
 }
 
 -- One step of a quest: a talk with a person of the town, or a contract delivered while the step is open.
 export type QuestStep = { talk: string?, deliver: string? }
-export type QuestNeeds = { license: string?, quest: string?, delivered: string? }
+export type QuestNeeds = { license: string?, quest: string?, quests: { string }?, delivered: string? } -- `quests` is for more than one
 -- Its words are quest.<ID> (the title), quest.<ID>.todo.<step>, and what is said: quest.<ID>.say.<step>, where step 0 is
 -- the giver's opening; a second line of the same person has the same key with .2.
 export type Quest = {

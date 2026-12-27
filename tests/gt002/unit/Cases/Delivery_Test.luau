@@ -103,7 +103,8 @@ return function(t: any)
 		expect.equal(GravityMotion.airAcceleration(60, 0.2), 60)
 		expect.equal(GravityMotion.airAcceleration(60, 1e9), 60 * GravityMotion.MAX_AIR_CONTROL)
 		for _, upgrade in DeliveryConfig.Upgrades do
-			expect.truthy(upgrade.airControl > 1 and upgrade.airControl <= GravityMotion.MAX_AIR_CONTROL)
+			local control = upgrade.motion.AirControl
+			expect.truthy(control == nil or control > 1 and control <= GravityMotion.MAX_AIR_CONTROL)
 		end
 	end)
 
@@ -130,7 +131,7 @@ return function(t: any)
 			expect.equal(found, 1)
 		end
 		for id in DeliveryConfig.Upgrades do
-			expect.truthy(UptownStrings.has(`upgrade.{id}`) and UptownStrings.has(`upgrade.{id}.about`))
+			expect.truthy(UptownStrings.has(`gear.{id}`) and UptownStrings.has(`gear.{id}.about`))
 		end
 	end)
 

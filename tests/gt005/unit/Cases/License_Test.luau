@@ -41,7 +41,7 @@ return function(t: any)
 		expect.equal(#Licenses.earned(record(7, { LOCAL = 1, UPPER = 1, RETURN = 1 }, held)), 0)
 		expect.equal(Licenses.current(held), "CERTIFIED")
 		expect.equal(Licenses.current({}), "ROOKIE")
-		expect.equal(Licenses.progress(record(0, {}, held)), nil)
+		expect.equal((Licenses.progress(record(0, {}, held)) :: any).id, "GARDEN_RUNNER") -- GT-U06; the whole ladder is tested there
 	end)
 
 	test("the next licence says exactly what is missing", function()
