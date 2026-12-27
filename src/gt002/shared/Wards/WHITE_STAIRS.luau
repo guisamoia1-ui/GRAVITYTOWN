@@ -54,7 +54,7 @@ return {
 			destination = "OBSERVATORY",
 			credits = 210,
 			reputation = 2,
-			express = 55,
+			express = 50,
 			license = "CAPITAL_COURIER",
 			levelHints = { DOWN = "hint.skyletter.down", UP = "hint.skyletter.up" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.observatory" },

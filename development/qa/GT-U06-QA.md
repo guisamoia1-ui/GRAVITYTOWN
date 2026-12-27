@@ -25,3 +25,59 @@ A soma das integrações do GT-U05 confere: 645 + 47 + 9 + 233 = 934.
 - contrato pago uma vez e compra feita uma vez, mesmo com pedidos repetidos.
 
 Nenhum P0 ou P1 local novo. **NOT RUN:** Data Store real, internet entre máquinas, celular físico, jogador novo.
+
+## K1. Licenças
+Cinco licenças, dadas só pelo servidor, em ordem, depois de uma entrega, de uma missão ou ao carregar o perfil. Elas abrem **trabalho**, nunca ruas.
+
+| Licença | Pede | Seguindo só o livro, sai depois de |
+|---|---|---|
+| Rookie Courier | — | início |
+| Certified Courier | 7 Rep · Local, Upper e Return | 5 entregas · 620 Cr ganhos |
+| Garden Runner | 18 Rep · 3 trabalhos de Old Uptown ou do Upper District | 17 entregas · 1.860 Cr |
+| Harbor Courier | 38 Rep · 4 trabalhos dos jardins, um deles frágil | 28 entregas · 3.480 Cr |
+| Capital Courier | 65 Rep · 4 trabalhos do porto, um deles pesado | 44 entregas · 6.000 Cr |
+
+- Os unitários percorrem o grafo inteiro: não há ciclo, tudo é alcançável e **nenhuma licença depende de compra**.
+- Pular o primeiro turno não tira nenhuma licença e não trava ninguém.
+- Uma conta da build J é reconhecida ao entrar: recebe as licenças que já mereceu, mantém o Mk II e não paga de novo.
+
+## K2. Equipamentos
+Preços e números são **experimentais**. Tudo se compra só com Credits, no balcão de verdade, e nenhum trabalho exige equipamento.
+
+| Equipamento | Lugar | Cr | Licença e balcão | O que muda | O que custa | Triângulos |
+|---|---|---:|---|---|---|---:|
+| Gravity Controller Mk II | pulso | 300 | Rookie · Dispatch | controle no ar ×1,15 | não soma com o Mk III | 806 |
+| Linekeeper Harness | cintura | 650 | Certified · Halyard & Daughter | alcance da argola 12 → 15 studs, com cabo | recarga 0,35 → 0,65 s | 1.573 |
+| Gravity Controller Mk III | pulso | 1.100 | Garden Runner · Quillon's Apothecary | controle no ar ×1,30 | ocupa o lugar do Mk II | 1.194 |
+| Fragile Cargo Cradle | costas | 1.300 | Garden Runner · The Seed Store | uma queda forte tira metade | não leva carga pesada | 2.200 |
+| Freight Harness | costas | 1.800 | Harbor Courier · Warehouse Nine | controle com carga pesada 0,75 → 0,90 | não protege carga frágil | 1.722 com o fardo |
+| Windrunner Core | peito | 2.800 | Capital Courier · The Observatory | sobe a 30 studs/s em UP, em vez de 26 | 18 studs/s para os lados, em vez de 20 | 1.618 com os anéis |
+
+O conjunto mais pesado tem uns 6.600 triângulos, para um limite de 8.000. Possuir e vestir são coisas separadas, e só se troca de equipamento no chão, sem encomenda e em lugar seguro.
+
+**Medido no jogo:** subida de 31,2 studs/s com o Windrunner e 27,2 sem ele. Partindo do repouso, 15 studs/s para o lado em 0,217 s com o Mk III e em 0,267 s sem nada. Os valores de subida ficam pouco acima dos limites porque o avatar ainda está freando até eles.
+
+## K3. Cargas
+| Tipo | Onde | Regra, decidida no servidor |
+|---|---|---|
+| Normal | os outros 50 contratos | igual à build J |
+| Frágil | Seedlings, Potted Herbs | condição 100; −15 por batida a 28 studs/s ou mais, −8 com o Cradle (metade, em pontos inteiros). O pagamento cai até 30%; a reputação não |
+| Pesada | Harbor Flour, Sealed Crate | controle no ar ×0,75, ou ×0,90 com o Freight Harness |
+| Expressa | Sky Letter, The True Hour | +20% de Credits dentro do prazo, contado da retirada; fora dele, paga o normal. Nenhuma licença depende disso |
+
+### Rotas das cargas especiais
+Suíte `ROUTES`: dois clientes, um sem comprar nada e outro com todos os equipamentos, com a gravidade parada em cada fase. Segundos com a carga nas costas, seguindo o guia.
+
+| Contrato | Só pelo caminho coberto | Fase que tem atalho, sem nada | Com equipamento |
+|---|---:|---:|---:|
+| Seedlings | 31,8 s (DOWN) | 19,2 s (UP), condição 85 | 18,7 s, condição 92 |
+| Potted Herbs | 17,3 s | não há atalho | 17,2 s |
+| Flour for the Fleet (`HARBOR_FLOUR`) | 1.447 studs, uns 90 s, calculado | 37,5 s (UP) | 36,4 s |
+| Sealed Crate | 8,0 s | não há atalho | 8,0 s |
+| Sky Letter | 41,1 s (DOWN) | 28,2 s (UP) | 27,8 s |
+| The True Hour | 142,0 s (UP) | 100,0 s (DOWN) | 100,2 s |
+
+- **Prazos expressos** fixados depois da medida: Sky Letter 50 s e The True Hour 150 s. O caminho coberto cabe nos dois, sem folga para erros; o atalho dá folga. Quem perde o prazo recebe o normal.
+- **O equipamento quase não muda o tempo destas rotas**, porque o guia já escolhe o melhor caminho e as subidas são curtas. Ele muda o controle, o alcance e o que se perde numa queda. Os criadores precisam sentir se isso basta.
+- Duas linhas da suíte ficaram sem número: em DOWN parado para sempre, o guia manda esperar a virada no pé do Grain Hoist, porque a espera é mais curta do que a volta coberta. No jogo a virada vem em até 60 s. A volta coberta existe e foi medida no mapa.
+

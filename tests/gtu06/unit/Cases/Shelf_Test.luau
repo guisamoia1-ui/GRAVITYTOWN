@@ -45,6 +45,15 @@ return function(t: any)
 		expect.equal(ArtShelf.refill(5, -10), 5)
 	end)
 
+	test("the drawings go out at a steady pace, and a quiet hour is not saved up for a flood", function()
+		local pace = ArtShelf.PACE_BYTES
+		expect.equal(ArtShelf.clearAfter(0, 100, pace), 101)
+		expect.equal(ArtShelf.clearAfter(103, 100, pace), 104)
+		for _, piece in shelf:GetChildren() do
+			expect.truthy(#piece.Value / pace < 0.25) -- the longest a message of the game waits behind one piece
+		end
+	end)
+
 	test("the richest ward fits the budget and the cache at once", function()
 		local bytes: { [string]: number } = {}
 		for _, piece in shelf:GetChildren() do

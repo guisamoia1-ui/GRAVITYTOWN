@@ -266,6 +266,7 @@ local function tour()
 	local home = Vector3.new(0.5, 0, -5)
 	place(home + HIP)
 	local before, visited, from = ask:InvokeServer("truth").recoverCount, 1, "CLOCKGATE"
+	local slowest = 0 -- seconds that somebody who walks in had to wait for a ward's drawing
 	while next(places) do
 		local nearest: string?, least = nil, math.huge
 		for id, point in places do
@@ -286,9 +287,13 @@ local function tour()
 		else
 			visited += 1
 		end
-		check("T01", `{id}: that is where the map says one is, and it is drawn`, Atlas.wardAt(root().Position) == id and waitUntil(10, function()
+		local arrived = os.clock()
+		local drawn = waitUntil(10, function()
 			return WardArt.isShown(id)
-		end), tostring(Atlas.wardAt(root().Position)))
+		end)
+		local waited = os.clock() - arrived
+		slowest = math.max(slowest, if seconds then waited else 0)
+		check("T01", `{id}: that is where the map says one is, and it was drawn before the courier was there`, Atlas.wardAt(root().Position) == id and drawn and (seconds == nil or waited < 0.5), string.format("%s, %.1f s", tostring(Atlas.wardAt(root().Position)), waited))
 		local gap = backToSafety(point)
 		check("T02", `{id}: back to safety stays in the ward`, gap < 9 and Atlas.wardAt(root().Position) == id, string.format("%.0f studs from its checkpoint", gap))
 		before, from = ask:InvokeServer("truth").recoverCount, id
@@ -296,6 +301,7 @@ local function tour()
 	local seconds, how = travel(home, 300)
 	check("T01", `and back to Clockgate from {from}`, seconds ~= nil and ask:InvokeServer("truth").recoverCount == before, if seconds then string.format("%.0f s, %s", seconds, how) else how)
 	report:FireServer("measure", "visited", visited)
+	report:FireServer("measure", "slowestToShow", slowest)
 	report:FireServer("done", "route")
 end
 
@@ -307,7 +313,8 @@ local HANDLING = 6 -- seconds at both ends
 local function journey()
 	local map = Atlas.map
 	local startedAt = os.clock()
-	local buying = folder:GetAttribute("Gear") == true
+	local gear = folder:GetAttribute("Gear")
+	local buying = gear == true or (gear == "BOTH" and player:GetAttribute("TestRole") == "COURIER")
 	local lastTry: { [string]: number } = {}
 	local before = ask:InvokeServer("truth").recoverCount
 	local function wayLength(from: Vector3, to: Vector3): number
@@ -432,6 +439,57 @@ end
 
 -- The quests a ward's people give. The ways between their steps are walked by the contracts above, so the courier is put
 -- beside whoever comes next; what counts here is that only the right step, at the right place, moves a quest.
+-- What the special cargo costs in time, in each phase held still, with nothing bought and with all equipment. In the phase
+-- that has no quick way the avatar walks the covered one, so the pair says what gravity is worth.
+local ROUTES = { "SEEDLINGS", "POTTED_HERBS", "HARBOR_FLOUR", "SEALED_CRATE", "SKY_LETTER", "TRUE_HOUR" }
+local function routes()
+	local geared = player:GetAttribute("TestRole") == "WANDERER"
+	ask:InvokeServer("everything", geared)
+	task.wait(0.5)
+	for _, phase in { "DOWN", "UP" } do
+		waitUntil(700, function()
+			local now = clock()
+			return folder:GetAttribute("Phase") == phase and now and now.phase == phase
+		end)
+		for _, id in ROUTES do
+			local template = DeliveryConfig.Templates[id]
+			place((Terminals.getPart(template.origin) :: BasePart).Position + HIP)
+			waitUntil(3, function()
+				return stateOf() == "GROUNDED"
+			end)
+			task.wait(0.3)
+			if geared then
+				for _, wanted in { "MK3", "LINEKEEPER", "WINDRUNNER", if template.kind == "HEAVY" then "FREIGHT_HARNESS" else "FRAGILE_CRADLE" } do
+					if not Gear.isWorn(Courier.getSnapshot().loadout, wanted) then
+						send("EQUIP", wanted)
+					end
+				end
+			end
+			request:FireServer("ACCEPT", id)
+			waitStatus("ACCEPTED")
+			local contract = contractOf()
+			if contract == nil then
+				check("R01", `{id} is accepted`, false, refusals[#refusals])
+				continue
+			end
+			request:FireServer("PICK_UP", contract.id)
+			waitStatus("IN_TRANSIT")
+			local seconds, how = travel((Terminals.getPart(template.destination) :: BasePart).Position, 300)
+			local now = contractOf()
+			check("R01", `{id} in {phase}, {if geared then "all equipment" else "nothing bought"}`, seconds ~= nil and now ~= nil, how)
+			if seconds and now then
+				report:FireServer("measure", `{id}.{phase}.{if geared then "geared" else "bare"}`, string.format("%.1f s, condition %d", seconds, now.condition or 100))
+			end
+			request:FireServer("DELIVER", contract.id)
+			if not waitStatus(nil) then
+				request:FireServer("CANCEL", contract.id)
+				waitStatus(nil)
+			end
+		end
+		report:FireServer("done", phase)
+	end
+end
+
 local function quests()
 	local function stepOf(id: string): number
 		request:FireServer("SYNC")
@@ -453,11 +511,18 @@ local function quests()
 			end
 		end
 	end
+	local ids = {}
 	for _, id in Quests.Order do
-		local quest = Quests.List[id]
-		if quest.ward ~= wardId then
-			continue
+		if Quests.List[id].ward == wardId then
+			table.insert(ids, id)
 		end
+	end
+	table.sort(ids, function(a, b) -- one that asks for another of this ward comes after it, or its preparation would finish the other
+		local first, second = #Quests.before(a), #Quests.before(b)
+		return if first == second then a < b else first < second
+	end)
+	for _, id in ids do
+		local quest = Quests.List[id]
 		ask:InvokeServer("quest", id)
 		request:FireServer("SYNC")
 		place(Vector3.new(0.5, 3.2, -5))
@@ -540,7 +605,7 @@ local function courier()
 		check("W01", `{id} is refused from far away`, send("ACCEPT", id) ~= "" and contractOf() == nil, refusals[#refusals])
 		place(from + HIP)
 		if template.license and not licensed then
-			check("W01", `{id} is refused without its licence`, send("ACCEPT", id) == "NEEDS_LICENSE" and contractOf() == nil, refusals[#refusals])
+			check("W01", `{id} is refused without its licence`, send("ACCEPT", id) == "NEEDS_LICENSE" and contractOf() == nil, `{refusals[#refusals]}, {math.round((ask:InvokeServer("truth").position - from - HIP).Magnitude)} studs from the counter`)
 			ask:InvokeServer("license")
 			request:FireServer("SYNC")
 			licensed = true
@@ -708,9 +773,14 @@ local function late()
 	local solids = #workspace.UptownWards[wardId].Solid:GetChildren()
 	check("W08", "but its floors, rings and counters stay", solids > 50 and Terminals.getPart(next(ward.counters) :: string) ~= nil, `{solids} solids`)
 	ask:InvokeServer("place", point + HIP)
-	check("W08", "and it is drawn again for whoever returns", waitUntil(6, function()
+	local returned = os.clock() -- thrown here from the other end of the city: its drawing may have to be sent again, at a steady pace
+	check("W08", "and it is drawn again for whoever returns", waitUntil(12, function()
 		return dress ~= nil and dress:FindFirstChild(wardId) ~= nil and WardArt.isShown(wardId)
 	end), "")
+	waitUntil(40, function()
+		return WardArt.isShown(wardId)
+	end)
+	report:FireServer("measure", "secondsToShowAgain", os.clock() - returned)
 	report:FireServer("done", "route")
 end
 
@@ -729,7 +799,7 @@ if role ~= "LATE" then
 	end
 	task.wait(0.5)
 end
-local part = if folder:GetAttribute("Journey") then journey elseif folder:GetAttribute("Touring") then tour elseif role == "COURIER" then courier elseif role == "WANDERER" then wanderer else late
+local part = if folder:GetAttribute("Routes") then routes elseif folder:GetAttribute("Journey") then journey elseif folder:GetAttribute("Touring") then tour elseif role == "COURIER" then courier elseif role == "WANDERER" then wanderer else late
 local ok, message = xpcall(part, debug.traceback)
 if not ok then
 	check("SETUP", "client script ran to the end", false, message)

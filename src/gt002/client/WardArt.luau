@@ -262,8 +262,16 @@ end
 
 local function update(eye: Vector3, avatar: Vector3)
 	local here = Atlas.wardAt(avatar)
+	local far: { [State]: number } = {}
 	for _, state in states do
-		local distance = math.min(distanceTo(state, eye), distanceTo(state, avatar))
+		far[state] = math.min(distanceTo(state, eye), distanceTo(state, avatar))
+	end
+	local nearest = table.clone(states) -- the data comes in the order in which it was asked for
+	table.sort(nearest, function(a, b)
+		return far[a] < far[b]
+	end)
+	for _, state in nearest do
+		local distance = far[state]
 		if state.stage == "FAR" and distance < PREPARE_STUDS then
 			task.spawn(prepare, state)
 		elseif state.stage == "FAR" and distance < FETCH_STUDS and not state.asked then

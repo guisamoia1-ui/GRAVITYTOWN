@@ -7,7 +7,8 @@
 -- Two to four minutes, by the length of the ward's work.
 --   StudioTestService:ExecuteMultiplayerTestAsync(1, { suite = "TOUR" })
 -- One courier walks from Dispatch to every ward that is open, one after the other, and back. About a minute for each ward.
---   StudioTestService:ExecuteMultiplayerTestAsync(1, { suite = "JOURNEY", gear = true })
+--   StudioTestService:ExecuteMultiplayerTestAsync(1, { suite = "JOURNEY", gear = "BOTH" }) -- one buys, the other never does; true or false with one client
+--   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "ROUTES" }) -- the special cargo, DOWN and UP, bare and with all equipment
 -- One courier starts with nothing and works up to the last licence under the real clock, buying equipment on the way or
 -- (gear = false) never. Nothing is granted. Half an hour or more; the diary is in the result, line by line.
 
@@ -20,7 +21,7 @@ local StudioTestService = game:GetService("StudioTestService")
 local okArgs, args = pcall(function()
 	return StudioTestService:GetTestArgs()
 end)
-if not okArgs or type(args) ~= "table" or (args.suite ~= "WARD" and args.suite ~= "TOUR" and args.suite ~= "JOURNEY") then
+if not okArgs or type(args) ~= "table" or (args.suite ~= "WARD" and args.suite ~= "TOUR" and args.suite ~= "JOURNEY" and args.suite ~= "ROUTES") then
 	return
 end
 
@@ -36,6 +37,7 @@ local CourierService = require(Server:WaitForChild("CourierService"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local ProfileService = require(Server:WaitForChild("Profile"):WaitForChild("ProfileService"))
 local GravityState = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("GravityState"))
+local Gear = require(GravityTown:WaitForChild("Gear"))
 local Licenses = require(GravityTown:WaitForChild("Licenses"))
 local Quests = require(GravityTown:WaitForChild("Quests"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
@@ -45,6 +47,7 @@ local wardId = args.ward or "ROOFLINE"
 local ward = assert(Wards.byId[wardId], `no ward {wardId}`)
 local half = args.half or 25
 local journey = args.suite == "JOURNEY"
+local routes = args.suite == "ROUTES"
 local touring = args.suite == "TOUR" or journey
 local ROLES = { "COURIER", "WANDERER", "LATE" }
 
@@ -67,7 +70,8 @@ folder:SetAttribute("Ward", wardId)
 folder:SetAttribute("Only", args.only or "")
 folder:SetAttribute("Touring", touring)
 folder:SetAttribute("Journey", journey)
-folder:SetAttribute("Gear", args.gear == true)
+folder:SetAttribute("Routes", routes)
+folder:SetAttribute("Gear", if args.gear == "BOTH" then "BOTH" else args.gear == true) -- BOTH: the first client buys, the second never does
 local report = Instance.new("RemoteEvent")
 report.Name = "Report"
 report.Parent = folder
@@ -84,8 +88,8 @@ report.OnServerEvent:Connect(function(player, kind, a, b, c, d)
 	elseif kind == "done" then
 		done[`{role}/{a}`] = true
 	elseif kind == "journey" then
-		table.insert(diary, a)
-		print(`[JOURNEY] {a}`)
+		table.insert(diary, `{role} | {a}`)
+		print(`[JOURNEY] {role} | {a}`)
 	elseif kind == "measure" then
 		measures[a] = b
 	elseif kind == "problem" then
@@ -109,6 +113,17 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 			recoverCount = root:GetAttribute("GT_RecoverCount"),
 			courier = CourierService.getSnapshot(player),
 		}
+	elseif request == "everything" then -- all licences, and all equipment for whoever asks for it
+		local account = ProfileService.getAccount(player)
+		if account then
+			for _, id in Licenses.Order do
+				account.licenses[id] = os.time()
+			end
+			for _, id in if value then Gear.Order else {} do
+				account.upgrades[id] = true
+			end
+			ProfileService.changed(player)
+		end
 	elseif request == "phase" then
 		return (GravityState.resolve(time()) :: any).phaseId
 	elseif request == "quest" then -- what this quest asks for before it opens
@@ -180,10 +195,27 @@ local delivered: { { id: string, worth: number } } = {} -- contracts and quests,
 
 local function run()
 	waitFor("COURIER/ready", 60)
-	if not touring then
+	if not touring or args.gear == "BOTH" then
 		waitFor("WANDERER/ready", 30)
 	end
 	task.wait(1)
+	if routes then
+		dev:SetAttribute("DownSeconds", 3000)
+		dev:SetAttribute("UpSeconds", 3000)
+		dev:SetAttribute("Enabled", true)
+		task.wait(0.5)
+		folder:SetAttribute("Started", true)
+		for _, phase in { "DOWN", "UP" } do
+			if phase == "UP" then
+				dev:SetAttribute("DownSeconds", 2)
+				task.wait(4)
+			end
+			folder:SetAttribute("Phase", phase)
+			waitFor(`COURIER/{phase}`, 900)
+			waitFor(`WANDERER/{phase}`, 300)
+		end
+		return
+	end
 	if not journey then
 		dev:SetAttribute("DownSeconds", half)
 		dev:SetAttribute("UpSeconds", half)
@@ -193,6 +225,9 @@ local function run()
 	folder:SetAttribute("Started", true)
 	if journey then
 		waitFor("COURIER/route", 5600)
+		if args.gear == "BOTH" then
+			waitFor("WANDERER/route", 1800)
+		end
 		return
 	end
 	if touring then

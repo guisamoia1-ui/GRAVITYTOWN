@@ -12,7 +12,7 @@ type Parcel = { text: { [string]: string }, bytes: number, usedAt: number }
 local ArtPost = {}
 
 ArtPost.CACHE_BYTES = 24e6
-local ASK_AGAIN_SECONDS = 5
+local ASK_AGAIN_SECONDS = 1.5
 local PATIENCE_SECONDS = 60
 
 local parcels: { [string]: Parcel } = {}
