@@ -7,10 +7,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local CargoRules = require(GravityTown:WaitForChild("CargoRules"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
+local Gear = require(GravityTown:WaitForChild("Gear"))
+local Licenses = require(GravityTown:WaitForChild("Licenses"))
 local Objective = require(GravityTown:WaitForChild("Objective"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Courier = require(script.Parent.Courier)
+local GearPreview = require(script.Parent.GearPreview)
 local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
@@ -31,6 +35,9 @@ local mostRows = 1
 for _, terminal in DeliveryConfig.Terminals do
 	mostRows = math.clamp(#terminal.offers + #terminal.shop, mostRows, VISIBLE_ROWS)
 end
+
+-- Replaced by the HUD: shows everything about one piece of equipment.
+local showGear = function(_: string) end
 
 local ContractBoard = { WIDTH = WIDTH, OFFSET_Y = OFFSET_Y, TALLEST = FRAME + mostRows * ROW + (mostRows - 1) * GAP }
 
@@ -75,6 +82,7 @@ local function newRow(order: number, name: string, about: string, value: string)
 	button.AnchorPoint = Vector2.new(1, 0.5)
 	button.Position = UDim2.new(1, -10, 0.5, 0)
 	button.Size = UDim2.fromOffset(134, 60) -- 44 px on a phone 360 px high
+	button.TextWrapped = true -- the name of a licence may need two lines
 	frame.Parent = list
 	return frame, button
 end
@@ -91,7 +99,18 @@ end
 local function addContract(index: number, templateId: string)
 	local template = DeliveryConfig.Templates[templateId]
 	local reward = UptownStrings.get("reward", { credits = tostring(template.credits), reputation = tostring(template.reputation) })
-	local frame, button = newRow(index, UptownStrings.get(`contract.{templateId}`), UptownStrings.get(`contract.{templateId}.about`), reward)
+	local terms = { reward }
+	if template.kind ~= "NORMAL" then
+		table.insert(terms, UptownStrings.get(if template.kind == "FRAGILE" then "reward.fragile" else "reward.heavy"))
+	end
+	if template.express then
+		local bonus = math.floor(template.credits * CargoRules.EXPRESS_BONUS)
+		table.insert(terms, UptownStrings.get("reward.express", { bonus = tostring(bonus), time = string.format("%d:%02d", template.express // 60, template.express % 60) }))
+	end
+	local heading = UptownStrings.get(`contract.{templateId}`)
+	local frame, button = newRow(index, heading, UptownStrings.get(`contract.{templateId}.about`), table.concat(terms, "  ·  "))
+	local value = frame:FindFirstChild("Value") :: TextLabel
+	value.TextSize = if #terms > 1 then 12 else 14
 	local edge = Instance.new("UIStroke")
 	edge.Color = C.gold
 	edge.Thickness = 2
@@ -103,11 +122,15 @@ local function addContract(index: number, templateId: string)
 			Courier.request("ACCEPT", templateId)
 		end
 	end, function(view)
+		local snapshot = view.snapshot
+		local wanted = Licenses.wants({ reputation = snapshot.reputation, delivered = snapshot.delivered or {}, licenses = snapshot.licenses or {} }, templateId);
+		(frame:FindFirstChild("Heading") :: TextLabel).Text = if wanted then heading .. "  ◆" else heading
 		local state = Objective.offerState(view.snapshot, templateId, view.situation.phaseId)
 		if state == "OPEN" then
 			setButton(button, hint(index) .. UptownStrings.get("menu.accept"), true)
 		elseif state == "NEEDS_LICENSE" then
-			setButton(button, UptownStrings.get("menu.license"), false)
+			local license = UptownStrings.get(`license.{template.license}.short`)
+			setButton(button, UptownStrings.get("menu.license", { license = license }), false)
 		elseif state == "NOT_YET" then
 			setButton(button, UptownStrings.get("menu.not_yet"), false)
 		else
@@ -132,22 +155,45 @@ local function addActive(index: number, contractId: string, templateId: string)
 	end)
 end
 
-local function addUpgrade(index: number, upgradeId: string)
-	local upgrade = DeliveryConfig.Upgrades[upgradeId]
-	local price = UptownStrings.get("wallet.credits", { credits = tostring(upgrade.price) })
-	local frame, button = newRow(50 + index, UptownStrings.get(`upgrade.{upgradeId}`), UptownStrings.get(`upgrade.{upgradeId}.about`), price)
+local function addGear(index: number, gearId: string)
+	local item = Gear.List[gearId]
+	local price = UptownStrings.get("wallet.credits", { credits = tostring(item.price) })
+	local frame, button = newRow(50 + index, UptownStrings.get(`gear.{gearId}`), UptownStrings.get(`gear.{gearId}.about`), price)
+	-- Its picture, which also opens the page that says everything about it.
+	local picture = UiKit.button(frame, "Picture", 11)
+	picture.Position = UDim2.fromOffset(6, 6)
+	picture.Size = UDim2.fromOffset(ROW - 12, ROW - 12)
+	picture.BackgroundColor3 = Color3.fromRGB(226, 214, 200)
+	picture.Activated:Connect(function()
+		showGear(gearId)
+	end)
+	GearPreview.create(picture)(gearId)
+	for _, name in { "Heading", "About", "Value" } do
+		local label = frame:FindFirstChild(name) :: TextLabel
+		label.Position += UDim2.fromOffset(ROW - 10, 0)
+		label.Size -= UDim2.fromOffset(ROW - 10, 0)
+		label.TextTruncate = Enum.TextTruncate.AtEnd
+		label.TextWrapped = name ~= "About"
+	end
 	addRow(frame, button, function()
 		if button.Active then
-			Courier.request("BUY", upgradeId)
+			Courier.request(if (button:GetAttribute("Owned")) then "EQUIP" else "BUY", gearId)
 		end
 	end, function(view)
-		local missing = upgrade.price - view.snapshot.credits
-		if view.snapshot.upgrades[upgradeId] then
+		local snapshot = view.snapshot
+		local missing = item.price - snapshot.credits
+		local owned = snapshot.upgrades[gearId] == true
+		button:SetAttribute("Owned", owned)
+		if owned and Gear.isWorn(snapshot.loadout, gearId) then
 			setButton(button, UptownStrings.get("menu.owned"), false)
+		elseif owned then
+			setButton(button, hint(index) .. UptownStrings.get("gear.equip"), true)
+		elseif item.license and not (snapshot.licenses and snapshot.licenses[item.license]) then
+			setButton(button, UptownStrings.get("menu.license", { license = UptownStrings.get(`license.{item.license}.short`) }), false)
 		elseif missing > 0 then
 			setButton(button, UptownStrings.get("menu.short", { missing = tostring(missing) }), false)
 		else
-			setButton(button, hint(index) .. UptownStrings.get("menu.buy", { price = tostring(upgrade.price) }), true, C.copper)
+			setButton(button, hint(index) .. UptownStrings.get("menu.buy", { price = tostring(item.price) }), true, C.copper)
 		end
 	end)
 end
@@ -177,8 +223,8 @@ local function fill(view: Courier.View, terminalId: string)
 			end
 		end
 	end
-	for _, upgradeId in terminal.shop do
-		addUpgrade(#rows + 1, upgradeId)
+	for _, gearId in terminal.shop do
+		addGear(#rows + 1, gearId)
 	end
 	for _, templateId in if contract then {} else terminal.offers do
 		if DeliveryConfig.Templates[templateId].license then
@@ -245,6 +291,10 @@ end
 -- Moves the board from the centre, in pixels. On a phone the clock is not above it, so it stands in the middle.
 function ContractBoard.setShift(shift: Vector2, compact: boolean?)
 	panel.Position = UDim2.new(0.5, shift.X, 0.5, shift.Y + (if compact then 0 else OFFSET_Y))
+end
+
+function ContractBoard.onGear(handler: (string) -> ())
+	showGear = handler
 end
 
 function ContractBoard.create(gui: ScreenGui)
