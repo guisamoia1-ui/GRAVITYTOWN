@@ -16,7 +16,7 @@
       build/GravityTown-GT005-preview.rbxlx   GT-005, build D. Its sources are the commit aa7bd86.
       build/GravityTown-GTU02A-preview.rbxlx  GT-U02.A, build E. Its sources are the commit d635b66.
       build/GravityTown-GTU02B-preview.rbxlx  GT-U02.B, build F. Its sources are the commit 5ac392d.
-      build/GravityTown-GTU02C-preview.rbxlx  GT-U02.C, build G. Its sources are the commit 53c25ec.
+      build/GravityTown-GTU02C-preview.rbxlx  GT-U02.C, build G. Its sources are the commit f1520f2.
 
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-town.ps1
