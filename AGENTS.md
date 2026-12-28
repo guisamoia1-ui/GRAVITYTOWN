@@ -47,3 +47,7 @@ Leia [padrão escalável](development/SCALABLE_PRODUCTION_STANDARD.md), [políti
 
 ## D-K-01 — candidato K
 Próximo escopo após J: [prompt](prompts/GT-U06-BUILD-K-FUNCTIONAL-COMPLETION.md), [design](systems/GT-U06-PROGRESSION-AND-EQUIPMENT.md), [REF-K01](references/boards/REF-K01-uptown-equipment.png). Nenhuma aprovação de U-GATE, publicação, Downtown ou Robux. Progressão tranca trabalho, não rua; gear opcional de Credits; testes externos não inferidos. Preservar J e arquivo audiovisual.
+
+
+## Handoff 28/12 — direção pós-K: Build L e fases 3–5 (planejamento)
+**Build K revisada documentalmente** ([revisão](development/GT-U06-K-DIRECTION-REVIEW.md)). [Prompt de execução L](prompts/GT-U07-BUILD-L-UPTOWN-GATE.md) e [fila de produção M–T+](development/PHASES-3-5-PRODUCTION_PLAN.md) são o despacho corrente da direção após K. L é uma candidata curta de estabilidade e fechamento de Uptown; não uma expansão estética. Ao receber o prompt do criador, reconciliar docs com a branch de execução mais recente. Candidata local K não equivale a U-GATE aprovado. Validar rede, aparelho físico e storage em ambiente privado autorizado e obter aprovação explícita antes de construir Downtown. Fase 3 M–P, fase 4 Q–S e fase 5 T+ são planejamento; não declarar implementados. Preservar conteúdo/arquivos anteriores e não tocar main, publicar ou alterar permissões/dados sem autorização específica.
