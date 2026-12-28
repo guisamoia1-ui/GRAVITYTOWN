@@ -8,6 +8,7 @@ if not RunService:IsStudio() then
 end
 
 local CollectionService = game:GetService("CollectionService")
+local Stats = game:GetService("Stats")
 local LogService = game:GetService("LogService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -41,6 +42,7 @@ local SyncGate = require(lab:WaitForChild("SyncGate")) :: any
 local DisplayClock = require(lab:WaitForChild("DisplayClock")) :: any
 local Courier = require(town:WaitForChild("Courier")) :: any
 local UptownArt = require(town:WaitForChild("UptownArt")) :: any
+local ArtPost = require(town:WaitForChild("ArtPost")) :: any
 local WardArt = require(town:WaitForChild("WardArt")) :: any
 
 local wardId = folder:GetAttribute("Ward") :: string
@@ -154,12 +156,13 @@ end
 -- cover where the way on belongs to the other phase. Returns the seconds it took, or nil and where it got stuck.
 local TURN_SECONDS = 6
 local FLIGHT_SECONDS = 45 -- a quick way may end under a net, until gravity turns again
-local function travel(target: Vector3, limit: number): (number?, string)
-	local map = Atlas.map
+local function travel(target: Vector3, limit: number, streets: any): (number?, string, number)
+	local map = streets or Atlas.map
 	local startedAt = os.clock()
 	local lastMoved, lastPosition = os.clock(), root().Position
 	local way: any, planned = nil, ""
 	local guideWorst, guideLast = 0, nil :: number?
+	local phases, turns = "", -1
 	local slowest, frames = 0, 0 -- the longest frame, and the frames since the avatar last moved
 	while os.clock() - startedAt < limit do
 		local slept = task.wait()
@@ -170,9 +173,12 @@ local function travel(target: Vector3, limit: number): (number?, string)
 		end
 		if ((at - target) * Vector3.new(1, 0, 1)).Magnitude < 2.4 and math.abs(at.Y - 3 - target.Y) < 3 then
 			stop()
-			return os.clock() - startedAt, string.format("marker never more than %.0f studs worse", guideWorst)
+			return os.clock() - startedAt, string.format("marker never more than %.0f studs worse", guideWorst), turns
 		end
 		local phase = now.phase
+		if now.phase ~= phases then
+			phases, turns = now.phase, turns + 1
+		end
 		if now.remaining < TURN_SECONDS then
 			phase = if phase == "UP" then "DOWN" else "UP"
 		end
@@ -182,7 +188,7 @@ local function travel(target: Vector3, limit: number): (number?, string)
 		end
 		local step = Wayfinder.step(map, way, at)
 		if step == nil then
-			return nil, `no way from {at}`
+			return nil, `no way from {at}`, turns
 		end
 		if guideLast and stateOf() == "GROUNDED" then
 			guideWorst = math.max(guideWorst, step.left - guideLast)
@@ -235,12 +241,12 @@ local function travel(target: Vector3, limit: number): (number?, string)
 			local toward = (goal - at) * Vector3.new(1, 0, 1)
 			local wall = workspace:Blockcast(CFrame.new(at), Vector3.new(2, 3, 1), if toward.Magnitude > 0.1 then toward.Unit * 4 else Vector3.zAxis, params)
 			local corner = step.point
-			return nil, string.format("stuck at (%.1f, %.1f, %.1f), next (%.1f, %.1f, %.1f) of the corner (%.0f, %.0f, %.0f), %s, before %s; %s", at.X, at.Y - 3, at.Z, goal.X, goal.Y, goal.Z, corner.X, corner.Y, corner.Z, phase, if wall then wall.Instance:GetFullName() else "nothing", told)
+			return nil, string.format("stuck at (%.1f, %.1f, %.1f), next (%.1f, %.1f, %.1f) of the corner (%.0f, %.0f, %.0f), %s, before %s; %s", at.X, at.Y - 3, at.Z, goal.X, goal.Y, goal.Z, corner.X, corner.Y, corner.Z, phase, if wall then wall.Instance:GetFullName() else "nothing", told), turns
 		end
 	end
 	stop()
 	local at = root().Position
-	return nil, string.format("still at (%.0f, %.0f, %.0f) %s after %.0f s", at.X, at.Y - 3, at.Z, stateOf(), limit)
+	return nil, string.format("still at (%.0f, %.0f, %.0f) %s after %.0f s", at.X, at.Y - 3, at.Z, stateOf(), limit), turns
 end
 
 -- Presses BACK TO SAFETY and says how far from `checkpoint` that ends.
@@ -267,6 +273,13 @@ local function tour()
 	place(home + HIP)
 	local before, visited, from = ask:InvokeServer("truth").recoverCount, 1, "CLOCKGATE"
 	local slowest = 0 -- seconds that somebody who walks in had to wait for a ward's drawing
+	-- What the trip costs this client in memory: at each ward, and at home again once the far wards are forgotten
+	local memory: { string } = {}
+	local function weigh(where: string)
+		local cached, inCache = ArtPost.count()
+		table.insert(memory, string.format("%s %.0f MB, %.1f MB received, %.1f MB in the cache", where, Stats:GetTotalMemoryUsageMb(), cached / 1e6, inCache / 1e6))
+	end
+	weigh("start")
 	while next(places) do
 		local nearest: string?, least = nil, math.huge
 		for id, point in places do
@@ -296,10 +309,14 @@ local function tour()
 		check("T01", `{id}: that is where the map says one is, and it was drawn before the courier was there`, Atlas.wardAt(root().Position) == id and drawn and (seconds == nil or waited < 0.5), string.format("%s, %.1f s", tostring(Atlas.wardAt(root().Position)), waited))
 		local gap = backToSafety(point)
 		check("T02", `{id}: back to safety stays in the ward`, gap < 9 and Atlas.wardAt(root().Position) == id, string.format("%.0f studs from its checkpoint", gap))
+		weigh(id)
 		before, from = ask:InvokeServer("truth").recoverCount, id
 	end
 	local seconds, how = travel(home, 300)
 	check("T01", `and back to Clockgate from {from}`, seconds ~= nil and ask:InvokeServer("truth").recoverCount == before, if seconds then string.format("%.0f s, %s", seconds, how) else how)
+	task.wait(8)
+	weigh("home")
+	report:FireServer("measure", "memory", table.concat(memory, "; "))
 	report:FireServer("measure", "visited", visited)
 	report:FireServer("measure", "slowestToShow", slowest)
 	report:FireServer("done", "route")
@@ -500,6 +517,116 @@ local function routes()
 		end
 		report:FireServer("done", phase)
 	end
+end
+
+-- The same streets without a single quick way or a street that only one phase holds.
+local function covered(): any
+	local charts = {}
+	for id, whole in Atlas.map.charts :: any do
+		local bare = table.clone(whole)
+		bare.shortcuts, bare.phases, bare.edges = {}, nil, {}
+		for index = 1, #whole.edges, 2 do
+			if whole.phases == nil or (whole.phases[(index + 1) // 2] or "") == "" then
+				table.insert(bare.edges, whole.edges[index])
+				table.insert(bare.edges, whole.edges[index + 1])
+			end
+		end
+		charts[id] = bare
+	end
+	return Wayfinder.new(charts)
+end
+
+-- ROUTES with cycle = true: the real clock, once as the guide says and once under cover all the way, from the start of each phase
+local function cycle()
+	local geared = player:GetAttribute("TestRole") == "WANDERER"
+	ask:InvokeServer("everything", geared)
+	task.wait(0.5)
+	local id = folder:GetAttribute("Only") :: string
+	local template = DeliveryConfig.Templates[id]
+	local from, to = (Terminals.getPart(template.origin) :: BasePart).Position, (Terminals.getPart(template.destination) :: BasePart).Position
+	for _, plan in { { "DOWN", "guide" }, { "UP", "guide" }, { "DOWN", "covered" }, { "UP", "covered" } } do
+		place(from + HIP)
+		waitUntil(3, function()
+			return stateOf() == "GROUNDED"
+		end)
+		if geared then
+			for _, wanted in { "MK3", "LINEKEEPER", "WINDRUNNER", if template.kind == "HEAVY" then "FREIGHT_HARNESS" else "FRAGILE_CRADLE" } do
+				if not Gear.isWorn(Courier.getSnapshot().loadout, wanted) then
+					send("EQUIP", wanted)
+				end
+			end
+		end
+		request:FireServer("ACCEPT", id)
+		waitStatus("ACCEPTED")
+		local contract = contractOf()
+		request:FireServer("PICK_UP", contract.id)
+		waitStatus("IN_TRANSIT")
+		waitUntil(130, function()
+			local now = clock()
+			return now and now.phase == plan[1] and now.remaining > 58
+		end)
+		local seconds, how, turns = travel(to, 300, if plan[2] == "covered" then covered() else nil)
+		local now = contractOf()
+		check("R02", `{id} from the start of {plan[1]}, {plan[2]}, {if geared then "all equipment" else "nothing bought"}`, seconds ~= nil and now ~= nil, how)
+		if seconds and now then
+			report:FireServer("measure", `{id}.{plan[1]}.{plan[2]}.{if geared then "geared" else "bare"}`, string.format("%.1f s through %d turns, condition %d", seconds, turns, now.condition or 100))
+		end
+		request:FireServer("DELIVER", contract.id)
+		check("R02", "and is paid there", waitStatus(nil), refusals[#refusals])
+	end
+	report:FireServer("done", "route")
+end
+
+-- LINKS: over every gate between two wards with each kind of cargo in hand, while gravity turns every `half` seconds
+local function links()
+	local first = player:GetAttribute("TestRole") == "COURIER"
+	ask:InvokeServer("everything", false)
+	task.wait(0.5)
+	local bare = covered()
+	-- Of the points of a ward, the one about this far from the gate, under cover all the way.
+	local function about(ward_: string, gate: Vector3, studs: number): Vector3
+		local way = Wayfinder.to(bare, gate, "DOWN")
+		local best, gap = gate, math.huge
+		for _, index in bare.byWard[ward_] do
+			local off = math.abs(way.left[index] - studs)
+			if bare.roofed[index] and off < gap then
+				best, gap = bare.points[index], off
+			end
+		end
+		return best
+	end
+	for turn, id in if first then { "LOCAL", "SEALED_CRATE" } else { "POTTED_HERBS", "SKY_LETTER" } do
+		local template = DeliveryConfig.Templates[id]
+		place((Terminals.getPart(template.origin) :: BasePart).Position + HIP)
+		waitUntil(3, function()
+			return stateOf() == "GROUNDED"
+		end)
+		request:FireServer("ACCEPT", id)
+		waitStatus("ACCEPTED")
+		local contract = contractOf()
+		request:FireServer("PICK_UP", contract and contract.id)
+		check("L01", `{id} is carried`, waitStatus("IN_TRANSIT"), refusals[#refusals])
+		for _, gate in Atlas.map.gates do
+			local a, b = about(gate.from, gate.a, 45), about(gate.to, gate.b, 45)
+			if turn == 2 then
+				a, b = b, a
+			end
+			place(a + HIP + Vector3.new(0, 0.2, 0))
+			local before = ask:InvokeServer("truth").recoverCount
+			local seconds, how, turns = travel(b, 150)
+			local truth, now = ask:InvokeServer("truth"), contractOf()
+			local kept = now ~= nil and now.status == "IN_TRANSIT" and truth.recoverCount == before
+			check("L02", `{gate.id} {if turn == 2 then "back" else "there"} with {template.kind or "NORMAL"}`, seconds ~= nil and kept, `{how}; cargo {now and now.status}, {truth.recoverCount - before} recoveries`)
+			report:FireServer("measure", `{gate.id}.{template.kind or "NORMAL"}`, string.format("%.0f s, %d turns, condition %d, %s", seconds or -1, turns, now and now.condition or 100, how))
+			if now == nil or now.status ~= "IN_TRANSIT" then
+				check("L02", `{gate.id}: the cargo is still in hand`, false)
+				break
+			end
+		end
+		request:FireServer("CANCEL", contract and contract.id)
+		waitStatus(nil)
+	end
+	report:FireServer("done", "route")
 end
 
 local function quests()
@@ -811,7 +938,7 @@ if role ~= "LATE" then
 	end
 	task.wait(0.5)
 end
-local part = if folder:GetAttribute("Routes") then routes elseif folder:GetAttribute("Journey") then journey elseif folder:GetAttribute("Touring") then tour elseif role == "COURIER" then courier elseif role == "WANDERER" then wanderer else late
+local part = if folder:GetAttribute("Links") then links elseif folder:GetAttribute("Cycle") then cycle elseif folder:GetAttribute("Routes") then routes elseif folder:GetAttribute("Journey") then journey elseif folder:GetAttribute("Touring") then tour elseif role == "COURIER" then courier elseif role == "WANDERER" then wanderer else late
 local ok, message = xpcall(part, debug.traceback)
 if not ok then
 	check("SETUP", "client script ran to the end", false, message)

@@ -237,10 +237,13 @@ local function ownContract(session: Session, account: Ledger.Account, contractId
 	return nil, if contract then "WRONG_CONTRACT" else "NO_CONTRACT"
 end
 
-local function grantLicenses(player: Player, account: Ledger.Account)
-	for _, id in Ledger.license(account) do
+-- Returns whether there was one to grant.
+local function grantLicenses(player: Player, account: Ledger.Account): boolean
+	local granted = Ledger.license(account)
+	for _, id in granted do
 		notify(player, "LICENSE", { licenseId = id })
 	end
+	return granted[1] ~= nil
 end
 
 -- Opens a quest or closes the step it is on, and tells its owner.
@@ -268,7 +271,7 @@ function actions.TALK(player, _, avatar, person, account)
 	end
 	advanceQuest(player, account, questId)
 	grantLicenses(player, account)
-	ProfileService.changed(player)
+	ProfileService.changed(player, true)
 	return nil
 end
 
@@ -309,7 +312,7 @@ function actions.DELIVER(player, session, avatar, contractId, account)
 		end
 	end
 	grantLicenses(player, account)
-	ProfileService.changed(player)
+	ProfileService.changed(player, true)
 	return nil
 end
 
@@ -347,7 +350,7 @@ function actions.BUY(player, session, avatar, gearId, account)
 	if reason == nil then
 		-- Into an empty slot it goes at once, as the Mk II always did. A slot that is taken is the courier's choice.
 		local worn = account.loadout[item.slot] == nil and fittingRefusal(session, avatar) == nil and Ledger.equip(account, gearId) == nil
-		ProfileService.changed(player)
+		ProfileService.changed(player, true)
 		wearGear(player, session)
 		notify(player, "BOUGHT", { gearId = gearId, worn = worn })
 	end
@@ -501,7 +504,9 @@ local function onProfile(player: Player)
 		session.account = account
 		session.deliveredInPhase = deliveredSinceFlip(account)
 		wearGear(player, session)
-		grantLicenses(player, account) -- the requirements may have changed since the last visit
+		if grantLicenses(player, account) then -- the requirements may have changed since the last visit
+			ProfileService.changed(player, true)
+		end
 	end
 	sendState(player)
 end

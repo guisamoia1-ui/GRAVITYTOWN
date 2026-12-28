@@ -9,6 +9,8 @@
 -- One courier walks from Dispatch to every ward that is open, one after the other, and back. About a minute for each ward.
 --   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "JOURNEY", gear = "BOTH" }) -- one buys, the other never does; with one client, gear = true or false
 --   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "ROUTES" }) -- the special cargo, DOWN and UP, bare and with all equipment
+--   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "ROUTES", cycle = true, only = "HARBOR_FLOUR" }) -- one of them under the real clock, by the guide and under cover
+--   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "LINKS" }) -- every gate between two wards with each kind of cargo, while gravity turns
 -- One courier starts with nothing and works up to the last licence under the real clock, buying equipment on the way or
 -- (gear = false) never. Nothing is granted. Half an hour or more; the diary is in the result, line by line.
 
@@ -21,7 +23,7 @@ local StudioTestService = game:GetService("StudioTestService")
 local okArgs, args = pcall(function()
 	return StudioTestService:GetTestArgs()
 end)
-if not okArgs or type(args) ~= "table" or (args.suite ~= "WARD" and args.suite ~= "TOUR" and args.suite ~= "JOURNEY" and args.suite ~= "ROUTES") then
+if not okArgs or type(args) ~= "table" or (args.suite ~= "WARD" and args.suite ~= "TOUR" and args.suite ~= "JOURNEY" and args.suite ~= "ROUTES" and args.suite ~= "LINKS") then
 	return
 end
 
@@ -48,6 +50,7 @@ local ward = assert(Wards.byId[wardId], `no ward {wardId}`)
 local half = args.half or 25
 local journey = args.suite == "JOURNEY"
 local routes = args.suite == "ROUTES"
+local links = args.suite == "LINKS"
 local touring = args.suite == "TOUR" or journey
 local ROLES = { "COURIER", "WANDERER", "LATE" }
 
@@ -76,6 +79,8 @@ folder:SetAttribute("Minutes", args.minutes or 90)
 folder:SetAttribute("Touring", touring)
 folder:SetAttribute("Journey", journey)
 folder:SetAttribute("Routes", routes)
+folder:SetAttribute("Cycle", routes and args.cycle == true)
+folder:SetAttribute("Links", links)
 folder:SetAttribute("Gear", if args.gear == "BOTH" then "BOTH" else args.gear == true) -- BOTH: the first client buys, the second never does
 local report = Instance.new("RemoteEvent")
 report.Name = "Report"
@@ -234,6 +239,17 @@ local function run()
 		waitFor("WANDERER/ready", 30)
 	end
 	task.wait(1)
+	if links or (routes and args.cycle) then
+		if links then
+			dev:SetAttribute("DownSeconds", half)
+			dev:SetAttribute("UpSeconds", half)
+			dev:SetAttribute("Enabled", true)
+		end
+		folder:SetAttribute("Started", true)
+		waitFor("COURIER/route", 2400)
+		waitFor("WANDERER/route", 900)
+		return
+	end
 	if routes then
 		dev:SetAttribute("DownSeconds", 3000)
 		dev:SetAttribute("UpSeconds", 3000)

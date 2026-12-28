@@ -3,37 +3,55 @@
 -- one street. Only drawings are on the shelf: floors, walls, rings, counters, signs and people are parts of the place and
 -- are always there, whatever this module does.
 --
--- A client may name nothing but a model of the shelf, gets each one once until it says that it has it, and spends a budget
--- of bytes that fills up again with time. The pieces go out one after the other at a steady pace, so that the game's own
--- messages never wait behind them. What it gets are clones in a container that only this player receives.
+-- What a client may do is name a model. Everything else is decided here (GT-U07):
+--   * only the drawings of wards near the avatar are given, by the position the server knows, the nearest ward first;
+--   * each player has a budget of bytes that fills up again with time. It belongs to the account, so leaving and coming back
+--     does not fill it;
+--   * the pieces go out one after the other at a steady pace, for each player and for the whole server, so that the game's own
+--     messages never wait behind them;
+--   * whoever never says that a model arrived gets no more than UNREAD_BYTES of copies, which are thrown away after a while.
+-- What a client gets are clones in a container that only this player receives.
 
+local CollectionService = game:GetService("CollectionService")
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
-type Model = { pieces: { StringValue }, bytes: number }
+local Atlas = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Atlas"))
+
+type Model = { pieces: { { value: StringValue, bytes: number } }, bytes: number, wards: { string } }
+type Allowance = { bytes: number, at: number }
 type Customer = {
+	player: Player,
 	box: ScreenGui,
-	given: { [string]: Folder },
-	queue: { string }, -- what it asked for and still waits for, in that order
+	given: { [string]: Folder }, -- waiting to go out, on the way, or there and not yet acknowledged
+	queue: { string }, -- of those, what waits
+	unread: number, -- bytes of those that went out
 	sending: boolean,
 	clearAt: number,
-	budget: number,
-	at: number,
+	asks: Allowance, -- requests, not bytes
 }
 
 local ArtShelf = {}
 
 ArtShelf.BOX = "ArtShelf" -- the container in PlayerGui
+ArtShelf.NEAR_STUDS = 560 -- the client asks from 420 studs of its camera; the server sees the avatar a moment later
 ArtShelf.BUDGET_BYTES = 40e6 -- the whole shelf once, so that nobody who crosses the city in seconds waits for the budget
 ArtShelf.BYTES_PER_SECOND = 1e6
+ArtShelf.UNREAD_BYTES = 8e6 -- copies that one client may leave unacknowledged
 ArtShelf.KEEP_SECONDS = 90 -- a client that never says GOT does not hold the copies for ever
 ArtShelf.PACE_BYTES = 1.5e6 -- a second to one player. All at once, the game's own messages would have to wait behind the drawings
+ArtShelf.SERVER_PACE_BYTES = 8e6 -- a second to all players together: five who join at once still get the full pace
+ArtShelf.ASKS = NumberRange.new(40, 300) -- requests a second, and at once: a client names all models of the wards around it
 local BREATH_SECONDS = 0.05
 local LONGEST_NAME = 60
 
 local models: { [string]: Model } = {}
 local customers: { [Player]: Customer } = {}
+local allowances: { [number]: Allowance } = {} -- by user id
+local serverClearAt = 0
+local sent = 0 -- for the measurements
 
 -- What is left to spend after `seconds` without spending. Pure.
 function ArtShelf.refill(budget: number, seconds: number): number
@@ -50,53 +68,150 @@ function ArtShelf.has(name: any): boolean
 end
 
 -- When the wire is clear again after `bytes` more, if it is clear at `clearAt`. Pure.
-function ArtShelf.clearAfter(clearAt: number, now: number, bytes: number): number
-	return math.max(clearAt, now) + bytes / ArtShelf.PACE_BYTES
+function ArtShelf.clearAfter(clearAt: number, now: number, bytes: number, pace: number?): number
+	return math.max(clearAt, now) + bytes / (pace or ArtShelf.PACE_BYTES)
 end
 
+-- The wards that are drawn with this model.
+function ArtShelf.wardsOf(name: string): { string }
+	return if models[name] then table.clone(models[name].wards) else {}
+end
+
+-- How far this point is from the nearest ward that is drawn with the model.
+function ArtShelf.distance(name: string, point: Vector3): number
+	local best = math.huge
+	for _, ward in models[name].wards do
+		best = math.min(best, Atlas.distanceTo(ward, point))
+	end
+	return best
+end
+
+-- Bytes sent since the server started, and bytes of copies that lie with this player unacknowledged.
+function ArtShelf.count(player: Player?): (number, number)
+	local customer = player and customers[player]
+	return sent, if customer then customer.unread else 0
+end
+
+local function positionOf(player: Player): Vector3?
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	return if root and root:IsA("BasePart") then root.Position else nil
+end
+
+-- Takes so many bytes from the budget of this account. false, and nothing taken, when there are not enough left.
+function ArtShelf.spend(userId: number, bytes: number): boolean
+	local now = os.clock()
+	local allowance = allowances[userId]
+	if allowance == nil then
+		allowance = { bytes = ArtShelf.BUDGET_BYTES, at = now }
+		allowances[userId] = allowance
+	end
+	allowance.bytes, allowance.at = ArtShelf.refill(allowance.bytes, now - allowance.at), now
+	if allowance.bytes < bytes then
+		return false
+	end
+	allowance.bytes -= bytes
+	return true
+end
+
+-- Whoever left long ago has a full budget again: nothing to remember.
+function ArtShelf.forgetFull(now: number)
+	for userId, allowance in allowances do
+		if ArtShelf.refill(allowance.bytes, now - allowance.at) >= ArtShelf.BUDGET_BYTES then
+			allowances[userId] = nil
+		end
+	end
+end
+
+local function takeBack(customer: Customer, name: string)
+	local folder = customer.given[name]
+	if folder then
+		customer.given[name] = nil
+		local waiting = table.find(customer.queue, name)
+		if waiting then
+			table.remove(customer.queue, waiting)
+		else
+			customer.unread -= models[name].bytes
+		end
+		folder:Destroy()
+	end
+end
+
+-- One model, piece by piece, no faster than this player's and the whole server's pace.
 local function send(customer: Customer, name: string)
-	local model = models[name]
-	local folder = Instance.new("Folder")
-	folder.Name = name
-	folder:SetAttribute("Pieces", #model.pieces)
-	folder.Parent = customer.box
-	customer.given[name] = folder
+	local model, folder = models[name], customer.given[name]
+	customer.unread += model.bytes
 	for _, piece in model.pieces do
 		if folder.Parent == nil then
 			break -- its player has left
 		end
-		piece:Clone().Parent = folder
-		local now = os.clock()
-		customer.clearAt = ArtShelf.clearAfter(customer.clearAt, now, #piece.Value)
-		if customer.clearAt - now > BREATH_SECONDS then -- small pieces go together
-			task.wait(customer.clearAt - now)
+		piece.value:Clone().Parent = folder
+		local now, bytes = os.clock(), piece.bytes
+		sent += bytes
+		customer.clearAt = ArtShelf.clearAfter(customer.clearAt, now, bytes)
+		serverClearAt = ArtShelf.clearAfter(serverClearAt, now, bytes, ArtShelf.SERVER_PACE_BYTES)
+		local rest = math.max(customer.clearAt, serverClearAt) - now
+		if rest > BREATH_SECONDS then -- small pieces go together
+			task.wait(rest)
 		end
 	end
 	task.delay(ArtShelf.KEEP_SECONDS, function()
 		if customer.given[name] == folder then
-			customer.given[name] = nil
-			folder:Destroy()
+			takeBack(customer, name)
 		end
 	end)
 end
 
-local function put(customer: Customer, name: string)
-	local model = models[name]
-	local now = os.clock()
-	customer.budget, customer.at = ArtShelf.refill(customer.budget, now - customer.at), now
-	if customer.given[name] or table.find(customer.queue, name) or customer.budget < model.bytes then
-		return -- it asks again
+-- Of what waits, the place in the queue of the ward that is nearest now: whoever moved on does not wait for the street they
+-- left.
+local function nextOf(customer: Customer): number
+	local at = positionOf(customer.player)
+	local best, bestDistance = 1, math.huge
+	for index, name in if at then customer.queue else {} do
+		local distance = ArtShelf.distance(name, at :: Vector3)
+		if distance < bestDistance then
+			best, bestDistance = index, distance
+		end
 	end
-	customer.budget -= model.bytes
+	return best
+end
+
+local function put(customer: Customer, name: string)
+	local model, at = models[name], positionOf(customer.player)
+	if customer.given[name] or at == nil or ArtShelf.distance(name, at) > ArtShelf.NEAR_STUDS then
+		return -- it is on its way, or it has no business there; a client that comes near asks again
+	end
+	if not ArtShelf.spend(customer.player.UserId, model.bytes) then
+		return
+	end
+	local folder = Instance.new("Folder") -- it also tells the client that its request was heard
+	folder.Name = name
+	folder:SetAttribute("Pieces", #model.pieces)
+	folder.Parent = customer.box
+	customer.given[name] = folder
 	table.insert(customer.queue, name)
 	if customer.sending then
 		return
 	end
 	customer.sending = true
 	while customer.queue[1] and customer.box.Parent do
-		send(customer, table.remove(customer.queue, 1) :: string)
+		local index = nextOf(customer)
+		if customer.unread > 0 and customer.unread + models[customer.queue[index]].bytes > ArtShelf.UNREAD_BYTES then
+			task.wait(BREATH_SECONDS)
+		else
+			send(customer, table.remove(customer.queue, index) :: string)
+		end
 	end
 	customer.sending = false
+end
+
+local function mayAsk(customer: Customer): boolean
+	local asks, now = customer.asks, os.clock()
+	asks.bytes, asks.at = math.min(ArtShelf.ASKS.Max, asks.bytes + (now - asks.at) * ArtShelf.ASKS.Min), now
+	if asks.bytes < 1 then
+		return false
+	end
+	asks.bytes -= 1
+	return true
 end
 
 local function open(player: Player)
@@ -104,34 +219,69 @@ local function open(player: Player)
 	if gui == nil or customers[player] or player.Parent == nil then
 		return
 	end
+	ArtShelf.forgetFull(os.clock())
 	local box = Instance.new("ScreenGui")
 	box.Name = ArtShelf.BOX
 	box.Enabled = false
 	box.ResetOnSpawn = false
 	box.Parent = gui
-	customers[player] = { box = box, given = {}, queue = {}, sending = false, clearAt = 0, budget = ArtShelf.BUDGET_BYTES, at = os.clock() }
+	customers[player] = {
+		player = player, box = box, given = {}, queue = {}, unread = 0, sending = false, clearAt = 0,
+		asks = { bytes = ArtShelf.ASKS.Max, at = os.clock() },
+	}
 end
 
-function ArtShelf.start()
+-- Which wards are drawn with which model: the same lists that the client draws from.
+local function readWards()
+	local data = ReplicatedStorage:WaitForChild("GT002ArtData")
+	local index = HttpService:JSONDecode((data:WaitForChild("Index") :: StringValue).Value)
+	local function add(name: any, ward: string)
+		local model = models[name]
+		if model and not table.find(model.wards, ward) then
+			table.insert(model.wards, ward)
+		end
+	end
+	for ward in index.wards do
+		add(`Shell{ward}`, ward)
+		for _, name in HttpService:JSONDecode((data:WaitForChild(`Ward.{ward}`) :: StringValue).Value).modules do
+			add(name, ward)
+		end
+	end
+	for _, origin in CollectionService:GetTagged("UptownArtOrigin") do
+		local ward = origin:GetAttribute("Ward")
+		if type(ward) == "string" then
+			add(origin:GetAttribute("Asset"), ward)
+		end
+	end
+end
+
+-- Reads what is on the shelf and which ward it belongs to.
+function ArtShelf.load()
+	table.clear(models)
 	for _, piece in ServerStorage:WaitForChild("GT002ArtShelf"):GetChildren() do
 		local name = ArtShelf.modelOf(piece.Name)
 		if name and piece:IsA("StringValue") then
-			local model = models[name] or { pieces = {}, bytes = 0 }
-			table.insert(model.pieces, piece)
-			model.bytes += #piece.Value
+			local model = models[name] or { pieces = {}, bytes = 0, wards = {} }
+			local bytes = #piece.Value
+			table.insert(model.pieces, { value = piece, bytes = bytes })
+			model.bytes += bytes
 			models[name] = model
 		end
 	end
+	readWards()
+end
+
+function ArtShelf.start()
+	ArtShelf.load()
 	local request = ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Net"):WaitForChild("Art") :: RemoteEvent
 	request.OnServerEvent:Connect(function(player: Player, action: any, name: any)
 		local customer = customers[player]
-		if customer == nil or not ArtShelf.has(name) then
+		if customer == nil or not ArtShelf.has(name) or not mayAsk(customer) then
 			return
 		elseif action == "WANT" then
 			put(customer, name)
-		elseif action == "GOT" and customer.given[name] then
-			customer.given[name]:Destroy()
-			customer.given[name] = nil
+		elseif action == "GOT" then
+			takeBack(customer, name)
 		end
 	end)
 	Players.PlayerAdded:Connect(open)

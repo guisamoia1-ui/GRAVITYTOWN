@@ -18,6 +18,7 @@ local PlayerInput = require(GravityLab:WaitForChild("Simulation"):WaitForChild("
 local Strings = require(GravityLab:WaitForChild("Strings"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local ScreenFit = require(lab:WaitForChild("ScreenFit"))
+local KeyTap = require(lab:WaitForChild("KeyTap"))
 local SyncGate = require(lab:WaitForChild("SyncGate"))
 local Atlas = require(GravityTown:WaitForChild("Atlas"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
@@ -59,7 +60,7 @@ local function newAction(name: string, keys: { Enum.KeyCode }, handler: () -> ()
 		binding.KeyCode = key
 		binding.Parent = action
 	end
-	action.Pressed:Connect(handler)
+	KeyTap.onPressed(action, handler)
 	action.Parent = context
 	return action
 end

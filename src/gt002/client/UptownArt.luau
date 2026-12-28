@@ -20,6 +20,8 @@ local RunService = game:GetService("RunService")
 
 local ArtDecoder = require(script.Parent.ArtDecoder)
 local ArtPost = require(script.Parent.ArtPost)
+local MeshFiller = require(script.Parent.MeshFiller)
+local SyncGate = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("SyncGate"))
 local PlainGear = require(script.Parent.PlainGear)
 local PlainTown = require(script.Parent.PlainTown)
 
@@ -38,7 +40,9 @@ type AssetInfo = { groups: { [string]: GroupInfo }, attachments: { [string]: { n
 type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number }, wards: { [string]: number }, later: { string }, shelf: { string } }
 
 local ORIGIN_TAG = "UptownArtOrigin"
-local SLICE_SECONDS = 0.004 -- building may use this much of a frame
+local SLICE_SHARE = 0.25 -- building may use this much of each frame: as much of a second on a slow device as on a quick one
+local SLICE_SECONDS = NumberRange.new(0.004, 0.01) -- and never less or more than this
+local SLICE_BEFORE_CONTROL = 0.014 -- while the player's controls are still off (SyncGate) nobody feels a longer frame
 local EDITABLE_PATIENCE_SECONDS = 10
 local PIECES_IN_WORK = 12 -- decoded pieces held in memory at the same time
 local EDITABLES_IN_WORK = 3
@@ -69,22 +73,28 @@ local ready = false
 local failures = 0
 local drawnHandlers: { (MeshPart, GroupInfo) -> () } = {}
 
--- Time slicing: heavy steps call breathe(), which lets the frame go once building has used its share of it.
-local frame, sliceFrame, sliceStartedAt = 0, -1, 0
-RunService.Heartbeat:Connect(function()
+-- Time slicing: heavy steps call breathe(), which lets the frame go once building has used its share of it. A step between
+-- two calls must be short, whatever the size of the model: the frame waits for it.
+local frame, sliceFrame, sliceStartedAt, slice = 0, -1, 0, SLICE_SECONDS.Min
+local usualFrame = 1 / 60
+RunService.Heartbeat:Connect(function(deltaTime)
 	frame += 1
+	usualFrame += (math.min(deltaTime, 0.1) - usualFrame) * 0.05
+	slice = if SyncGate.isOpen() then math.clamp(usualFrame * SLICE_SHARE, SLICE_SECONDS.Min, SLICE_SECONDS.Max) else SLICE_BEFORE_CONTROL
 end)
 local function breathe()
 	while true do
 		if sliceFrame ~= frame then
 			sliceFrame, sliceStartedAt = frame, os.clock()
 		end
-		if os.clock() - sliceStartedAt < SLICE_SECONDS then
+		if os.clock() - sliceStartedAt < slice then
 			return
 		end
 		task.wait()
 	end
 end
+
+UptownArt.breathe = breathe -- placing a ward shares the same part of the frame: the two together never take twice as much
 
 -- Lets `width` callers through at a time, in the order in which they came. Returns enter and leave.
 local function newGate(width: number): (() -> (), () -> ())
@@ -136,13 +146,25 @@ local function vector(values: { number }): Vector3
 	return Vector3.new(values[1], values[2], values[3])
 end
 
+-- Each piece is a whole number of Base64 groups (tools/build-art.ps1), so the pieces are decoded one by one.
 local function readBlob(name: string, pieces: number, parcel: { [string]: string }?): buffer
-	local text = table.create(pieces)
+	local parts, size = table.create(pieces), 0
 	for i = 1, pieces do
 		local piece = `{name}.{i}`
-		text[i] = if parcel then parcel[piece] else (data:WaitForChild(piece) :: StringValue).Value
+		local text = if parcel then parcel[piece] else (data:WaitForChild(piece) :: StringValue).Value
+		parts[i] = EncodingService:Base64Decode(buffer.fromstring(text))
+		size += buffer.len(parts[i])
+		breathe()
 	end
-	return EncodingService:Base64Decode(buffer.fromstring(table.concat(text)))
+	if pieces == 1 then
+		return parts[1]
+	end
+	local whole, at = buffer.create(size), 0
+	for _, part in parts do
+		buffer.copy(whole, at, part)
+		at += buffer.len(part)
+	end
+	return whole
 end
 
 -- Fills an editable object and keeps only the stored result of it. Clients have a strict memory budget for editable
@@ -181,36 +203,13 @@ local getTexture = once(function(name: string): Content
 	end)
 end)
 
-local function fillMesh(mesh: EditableMesh, source: ArtDecoder.Mesh)
-	local vertexIds = mesh:BatchAdd(Enum.MeshAttribute.Vertex, source.positions)
-	local normalIds = mesh:BatchAdd(Enum.MeshAttribute.Normal, source.normals)
-	local uvIds = mesh:BatchAdd(Enum.MeshAttribute.UV, source.uvs)
-	local colorIds = if source.colors
-		then (mesh :: any):BatchAdd(Enum.MeshAttribute.Color, source.colors, source.alphas)
-		else nil
-
-	local function corners(ids: { number }): { { number } }
-		local result = table.create(#source.triangles)
-		for i, triangle in source.triangles do
-			result[i] = { ids[triangle[1]], ids[triangle[2]], ids[triangle[3]] }
-		end
-		return result
-	end
-	local faceIds = mesh:BatchAdd(Enum.MeshAttribute.Face, corners(vertexIds))
-	mesh:BatchSetFaceAttributes(faceIds, corners(normalIds))
-	mesh:BatchSetFaceAttributes(faceIds, corners(uvIds))
-	if colorIds then
-		mesh:BatchSetFaceAttributes(faceIds, corners(colorIds))
-	end
-end
-
 local function buildPart(assetName: string, groupName: string, info: GroupInfo, parcel: { [string]: string }?): MeshPart
 	breathe()
-	local source = ArtDecoder.mesh(readBlob(`m.{assetName}.{groupName}`, info.pieces, parcel))
+	local source = ArtDecoder.mesh(readBlob(`m.{assetName}.{groupName}`, info.pieces, parcel), breathe)
 	local content = store(function()
 		return AssetService:CreateEditableMesh()
 	end, function(mesh: EditableMesh)
-		fillMesh(mesh, source)
+		MeshFiller.fill(mesh, source, breathe)
 	end)
 	local part = AssetService:CreateMeshPartAsync(content, {
 		CollisionFidelity = Enum.CollisionFidelity.Box,

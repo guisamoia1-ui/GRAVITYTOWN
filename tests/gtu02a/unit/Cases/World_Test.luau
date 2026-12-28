@@ -104,12 +104,13 @@ return function(t: any)
 		end
 		for _, phase in { "DOWN", "UP" } do
 			for targetId, target in from do
+				local ways = { DOWN = Wayfinder.to(Atlas.map, target, "DOWN"), UP = Wayfinder.to(Atlas.map, target, "UP") } :: any
 				for startId, start in from do
 					if startId == targetId then
 						continue
 					end
 					local current = phase
-					local way = Wayfinder.to(Atlas.map, target, phase) :: any
+					local way = ways[phase]
 					local at, steps, arrived = start + Vector3.new(0, 3, 0), 0, false
 					while steps < 1200 and not arrived do
 						local step = Wayfinder.step(Atlas.map, way, at)
@@ -121,7 +122,7 @@ return function(t: any)
 						local there = ((step :: any).point + Vector3.new(0, 3, 0) - at).Magnitude < 4
 						if (step :: any).wait and there then -- under cover, until gravity turns
 							current = (step :: any).wait
-							way = Wayfinder.to(Atlas.map, target, current)
+							way = ways[current]
 						elseif (step :: any).leap and there then -- gravity does the rest: go on where the quick way ends
 							local edge = nil :: any
 							for _, chart in Atlas.map.charts do
@@ -144,6 +145,7 @@ return function(t: any)
 						error(`{phase}: following the way from {startId} to {targetId} never arrives, stopped at {at}`)
 					end
 				end
+				task.wait()
 			end
 		end
 	end)

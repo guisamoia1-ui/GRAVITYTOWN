@@ -21,7 +21,6 @@ local FETCH_STUDS = 420 -- from here on its data is asked for, so that it is her
 local PREPARE_STUDS = 260 -- from here on its models are built: more than four seconds of the quickest way in
 local SHOW_STUDS, HIDE_STUDS = 72, 90
 local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forgotten
-local SLICE_SECONDS = 0.003 -- placing may use this much of a frame
 local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street furniture is drawn; houses always are
 local HYSTERESIS_STUDS = 10
 local HOUSE = "^House"
@@ -32,7 +31,6 @@ type Small = { parts: { BasePart }, groups: { [string]: any }, position: Vector3
 type State = {
 	id: string,
 	pack: Pack,
-	volumes: { { cframe: CFrame, size: Vector3 } },
 	stage: "FAR" | "PREPARING" | "READY" | "PLACING" | "SHOWN" | "PLAIN",
 	folder: Folder?,
 	far: { MeshPart },
@@ -44,16 +42,6 @@ local WardArt = {}
 
 local states: { State } = {}
 local shownHandlers: { (wardId: string, shown: boolean) -> () } = {}
-
-local function distanceTo(state: State, point: Vector3): number
-	local best = math.huge
-	for _, volume in state.volumes do
-		local at = volume.cframe:PointToObjectSpace(point)
-		local half = volume.size / 2
-		best = math.min(best, (at - at:Max(-half):Min(half)).Magnitude)
-	end
-	return best
-end
 
 -- Is this ward drawn in full now?
 function WardArt.isShown(wardId: string): boolean
@@ -169,7 +157,6 @@ local function place(state: State)
 	folder.Name = state.id
 	folder.Parent = workspace:WaitForChild("WardDress")
 	state.folder = folder
-	local startedAt = os.clock()
 	local ok, message = pcall(function()
 		put(shellOf(state), CFrame.identity, Vector3.one, folder, false)
 		for _, entry in state.pack.place do
@@ -181,13 +168,11 @@ local function place(state: State)
 			if small then
 				table.insert(state.small, { parts = parts, groups = (UptownArt.info(name) :: any).groups, position = frame.Position, shown = true })
 			end
-			if os.clock() - startedAt > SLICE_SECONDS then
-				task.wait()
-				startedAt = os.clock()
-			end
+			UptownArt.breathe()
 		end
 		for _, origin in originsOf(state) do
 			UptownArt.dress(origin)
+			UptownArt.breathe()
 		end
 	end)
 	if not ok then
@@ -264,7 +249,7 @@ local function update(eye: Vector3, avatar: Vector3)
 	local here = Atlas.wardAt(avatar)
 	local far: { [State]: number } = {}
 	for _, state in states do
-		far[state] = math.min(distanceTo(state, eye), distanceTo(state, avatar))
+		far[state] = math.min(Atlas.distanceTo(state.id, eye), Atlas.distanceTo(state.id, avatar))
 	end
 	local nearest = table.clone(states) -- the data comes in the order in which it was asked for
 	table.sort(nearest, function(a, b)
@@ -298,7 +283,6 @@ function WardArt.start()
 		table.insert(states, {
 			id = id,
 			pack = UptownArt.pack(id),
-			volumes = Atlas.map.charts[id].limits,
 			stage = "FAR" :: any,
 			folder = nil,
 			far = {},

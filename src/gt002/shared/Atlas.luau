@@ -54,6 +54,16 @@ function Atlas.wardAt(point: Vector3): string?
 	return Wayfinder.wardAt(Atlas.map, point)
 end
 
+-- How far a point is from the space of a ward, 0 inside. Pure.
+function Atlas.distanceTo(wardId: string, point: Vector3): number
+	local best = math.huge
+	for _, volume in charts[wardId].limits do
+		local at, half = volume.cframe:PointToObjectSpace(point), volume.size / 2
+		best = math.min(best, (at - at:Max(-half):Min(half)).Magnitude)
+	end
+	return best
+end
+
 -- Call it on both sides before anybody plays.
 function Atlas.applyLimits()
 	local volumes = {}

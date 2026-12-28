@@ -516,7 +516,9 @@ function roles.RIVAL()
 	check("F02", "and even this client keeps to the limits", GearStats.read(root()).AirControl <= 1.5 and GearStats.read(root()).RiseSpeedCap <= 30, "")
 	check("F02", "it still owns nothing", next(real.state.upgrades) == nil and next(real.state.loadout) == nil and real.state.credits == 0, real.state.credits)
 
-	-- The shelf of drawings gives nothing but drawings, once.
+	-- The shelf of drawings gives nothing but drawings, once, and only of places that are near (GT-U07).
+	atCounter("MILL")
+	task.wait(1)
 	local art = net:WaitForChild("Art") :: RemoteEvent
 	local box = player.PlayerGui:WaitForChild("ArtShelf", 10)
 	local index = HttpService:JSONDecode((ReplicatedStorage.GT002ArtData.Index :: StringValue).Value)
@@ -528,8 +530,14 @@ function roles.RIVAL()
 		art:FireServer("WANT", odd)
 		art:FireServer("GOT", odd)
 	end
-	local far = index.shelf[1] -- the shell of a ward that is not near
-	local asked = `{far}`
+	-- Near enough for the server, and just too far for this client to be asking by itself
+	local asked, abroad = "ShellRIGGERS_REST", {}
+	for ward in index.wards do
+		if Atlas.distanceTo(ward, root().Position) > 600 then
+			abroad[`Shell{ward}`] = true
+			art:FireServer("WANT", `Shell{ward}`)
+		end
+	end
 	for _ = 1, 60 do
 		art:FireServer("WANT", asked)
 	end
@@ -537,7 +545,13 @@ function roles.RIVAL()
 		return seenThere[asked] ~= nil
 	end)
 	task.wait(1)
-	local names = {}
+	local names, taken = {}, {}
+	for name in abroad do
+		if seenThere[name] then
+			table.insert(taken, name)
+		end
+	end
+	check("F03", "a ward at the other end of the city is not given, whoever asks", next(abroad) ~= nil and #taken == 0, table.concat(taken, ", "))
 	for name, count in seenThere do
 		if not table.find(index.shelf, name) or (name == asked and count > 1) then
 			table.insert(names, `{name} x{count}`)

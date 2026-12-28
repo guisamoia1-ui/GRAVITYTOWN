@@ -12,6 +12,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local PlayerInput = require(GravityLab.Simulation.PlayerInput)
+local KeyTap = require(script.Parent.KeyTap)
 
 local SHORTEST = 0.1 -- even when the answer is quicker than this
 local LONGEST = 0.6 -- a press the server has not seen by now is given up, so it never acts long after the tap
@@ -25,7 +26,7 @@ local function attach(player: Player, context: Instance, name: string)
 	binding.Type = Enum.InputBindingType.Scriptable
 	binding.Parent = context:WaitForChild(PlayerInput.latchName(name))
 	local up = false
-	action.Pressed:Connect(function()
+	KeyTap.onPressed(action, function()
 		if up then
 			return
 		end

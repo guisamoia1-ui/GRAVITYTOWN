@@ -241,9 +241,11 @@ end
 -- the least to go: back to the street, along it, and on. Every step towards the corner makes that less by as much as any
 -- other choice could gain, so the marker does not swing to and fro. The third answer is true for whoever is out on a street of
 -- the other phase, when gravity is about to turn or has turned: that street leads to the next roof, a straight line may not.
+-- Whoever is under cover is never sent out on such a street, however short it is: they wait for the turn where they are.
 local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector3): (number?, Vector3, boolean)
-	local best: number?, least, rest = nil, math.huge, 0
-	local place, open = feet, false
+	local best: number?, least, rest = nil, math.huge, 0 -- over streets that hold now
+	local place, covered = feet, false
+	local exit: number?, exitLeast, exitRest, exitPlace = nil, math.huge, 0, feet -- over streets that do not
 	local function look(streets: { Stretch })
 		for _, stretch in streets do
 			local out = stretch.phase ~= nil and stretch.phase ~= way.phase
@@ -255,13 +257,17 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 			local off = back - feet
 			local gap = (off * LEVEL).Magnitude + STOREY * math.max(0, math.abs(off.Y) - RISE)
 			local stray = STRAY_COST * math.max(0, gap - ON_STREET)
+			covered = covered or (not out and gap < ON_STREET)
 			for _, index in { stretch.a, stretch.b } do
 				local on = (map.points[index] - back).Magnitude
 				local total = if out then stray + on * OPEN_COST + way.cover[index] else stray + on + way.left[index]
 				-- Where a street ends at a door, its end and what lies behind the door cost the same: the end comes first.
-				if total < least - TIE or (total < least + TIE and on < rest) then
-					best, least, rest = index, total, on
-					place, open = back, out
+				if out then
+					if total < exitLeast - TIE or (total < exitLeast + TIE and on < exitRest) then
+						exit, exitLeast, exitRest, exitPlace = index, total, on, back
+					end
+				elseif total < least - TIE or (total < least + TIE and on < rest) then
+					best, least, rest, place = index, total, on, back
 				end
 			end
 		end
@@ -269,12 +275,15 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 	for _, wardId in wardIds do
 		look(map.streets[wardId])
 	end
-	if best == nil then
+	if best == nil and exit == nil then
 		for _, streets in map.streets do
 			look(streets)
 		end
 	end
-	return best, place, open
+	if not covered and (exitLeast < least - TIE or (exitLeast < least + TIE and exitRest < rest)) then
+		return exit, exitPlace, true
+	end
+	return best, place, false
 end
 
 local function towards(from: Vector3, to: Vector3, lead: number): Vector3

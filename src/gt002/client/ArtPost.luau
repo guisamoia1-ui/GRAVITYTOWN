@@ -45,6 +45,13 @@ local function boxOf(): Instance?
 	return gui and gui:FindFirstChild("ArtShelf")
 end
 
+-- The server puts up the folder of a model as soon as it has accepted the request. Until then it is asked again: this
+-- avatar may not have been near enough yet, in the server's eyes.
+local function isHeard(name: string): boolean
+	local box = boxOf()
+	return box ~= nil and box:FindFirstChild(name) ~= nil
+end
+
 -- All pieces of a model that has arrived whole, or nil.
 local function open(name: string): Parcel?
 	local box = boxOf()
@@ -76,7 +83,7 @@ function ArtPost.fetch(name: string): { [string]: string }?
 	local startedAt, askedAt = os.clock(), -math.huge
 	local parcel: Parcel? = nil
 	while parcel == nil and os.clock() - startedAt < PATIENCE_SECONDS do
-		if os.clock() - askedAt > ASK_AGAIN_SECONDS then
+		if os.clock() - askedAt > ASK_AGAIN_SECONDS and not isHeard(name) then
 			askedAt = os.clock()
 			asked += 1
 			request:FireServer("WANT", name)

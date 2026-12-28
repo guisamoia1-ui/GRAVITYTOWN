@@ -43,10 +43,11 @@ local places = {
 	market = P(-70, 0, 31.4),
 	marketEnd = P(-85.4, 0, 31),
 	roof7 = P(-1, 60, 6.8),
+	roofEdge = P(-9, 60, 3.2), -- as far as the cafe's own gravity reaches (GT-U07-R1)
 	deck = P(-16, 60, 0),
 	deckWest = P(-18.6, 60, -12),
 	deckNorth = P(-19.5, 60, -17),
-	upper = P(-47, 60, -16),
+	upper = P(-52.5, 60, -16), -- under the bridge's awning, which begins at -49.8: one waits for the turn here (GT-U07-R1)
 	bridge = P(-57, 60, -16),
 	lookout = P(-75, 60, -16),
 }
@@ -83,6 +84,7 @@ HomeWard.ways = {
 	{ "laneCorner", "shaftCorner" },
 	{ "shaftCorner", "shaftWest" },
 	{ "shaftWest", "shaftEast" },
+	{ "roof7", "roofEdge" },
 	{ "upper", "bridge" },
 	{ "bridge", "lookout" },
 	{ "arrival", "street", "DOWN" },
@@ -94,7 +96,7 @@ HomeWard.ways = {
 	{ "square", "garden", "DOWN" },
 	{ "square", "clock", "DOWN" },
 	{ "square", "marketFront", "DOWN" },
-	{ "roof7", "deck", "DOWN" },
+	{ "roofEdge", "deck", "DOWN" },
 	{ "deck", "deckWest", "DOWN" },
 	{ "deckWest", "deckNorth", "DOWN" },
 	{ "deckNorth", "upper", "DOWN" },
@@ -102,7 +104,7 @@ HomeWard.ways = {
 
 -- Quick ways that gravity itself makes, one direction each.
 HomeWard.shortcuts = {
-	{ phase = "UP", a = places.launch, b = places.deck },
+	{ phase = "UP", a = places.launch, b = places.roofEdge },
 	{ phase = "DOWN", a = places.deck, b = places.launch },
 }
 

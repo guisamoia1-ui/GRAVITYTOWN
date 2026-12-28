@@ -5,7 +5,7 @@
 --
 --   LOADING   the profile is on its way; nothing can be earned or spent yet
 --   WAITING   another server is still closing this profile
---   READY     loaded; every change is saved within a few seconds
+--   READY     loaded; what was earned or bought is saved within about a second, the rest within a few
 --   RETRYING  loaded, but the last save failed; it is tried again, and nothing in the account is lost meanwhile
 --   GUEST     it could not be read: the player works from zero with an account that is never written anywhere
 --   LOST      another server took the profile over: this one stops earning and never writes again
@@ -31,6 +31,8 @@ type Session = {
 	version: number, -- of the account, counted by `changed`
 	savedVersion: number, -- the last one the store confirmed
 	savedAt: number, -- os.clock() of the last attempt
+	urgent: boolean, -- since that attempt something was earned, bought or granted
+	quick: number, -- saves that may follow each other quickly
 	failures: number, -- saves in a row that failed with all their retries
 	restUntil: number, -- after such a save the store is left alone for a while
 	autosaveAt: number,
@@ -38,7 +40,7 @@ type Session = {
 	onChange: () -> (),
 }
 
-local POLL_SECONDS = 0.25
+local POLL_SECONDS = 0.1
 local CLOSE_ROUNDS = 6 -- of ProfileConfig.Attempts requests each
 
 local ProfileService = {}
@@ -77,12 +79,23 @@ function ProfileService.getState(player: Player): { status: Status, saved: boole
 	}
 end
 
--- Call it after every change of an account.
-function ProfileService.changed(player: Player)
+-- Call it after every change of an account. `urgent`: something was earned, bought or granted.
+function ProfileService.changed(player: Player, urgent: boolean?)
 	local session = sessions[player]
 	if session then
 		session.version += 1
+		session.urgent = session.urgent or urgent == true
 	end
+end
+
+-- Whether a changed account is saved now, so many seconds after the last attempt. Pure.
+function ProfileService.isDue(seconds: number, urgent: boolean, quick: number): boolean
+	return seconds >= ProfileConfig.MinSaveGapSeconds or (urgent and quick >= 1 and seconds >= ProfileConfig.QuickGapSeconds)
+end
+
+-- How many quick saves are left after a save, so many seconds after the one before. Pure.
+function ProfileService.quickAfter(quick: number, seconds: number): number
+	return math.max(0, math.min(ProfileConfig.QuickSaves, quick + seconds / ProfileConfig.MinSaveGapSeconds) - 1)
 end
 
 local function setStatus(session: Session, status: Status)
@@ -96,7 +109,8 @@ local function save(session: Session, last: boolean): ProfileStore.Refusal?
 		return "LOST"
 	end
 	local version = session.version
-	session.savedAt = os.clock()
+	session.quick = ProfileService.quickAfter(session.quick, os.clock() - session.savedAt)
+	session.savedAt, session.urgent = os.clock(), false
 	session.autosaveAt = os.clock() + ProfileConfig.AutosaveSeconds
 	local refusal = store:save(handle, ProfileSchema.encode(account, handle.data), last)
 	if refusal == nil then
@@ -119,7 +133,7 @@ local function keepSaved(session: Session)
 	while session.handle and not session.closing do
 		local now = os.clock()
 		local dirty = session.version ~= session.savedVersion
-		local due = (dirty and now - session.savedAt >= ProfileConfig.MinSaveGapSeconds) or now >= session.autosaveAt
+		local due = (dirty and ProfileService.isDue(now - session.savedAt, session.urgent, session.quick)) or now >= session.autosaveAt
 		if due and now >= session.restUntil then
 			save(session, false)
 		end
@@ -168,6 +182,8 @@ function ProfileService.open(player: Player, onChange: () -> ())
 		version = 0,
 		savedVersion = 0,
 		savedAt = -math.huge,
+		urgent = false,
+		quick = ProfileConfig.QuickSaves,
 		failures = 0,
 		restUntil = -math.huge,
 		autosaveAt = math.huge,

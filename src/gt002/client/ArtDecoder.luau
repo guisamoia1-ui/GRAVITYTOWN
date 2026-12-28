@@ -14,6 +14,7 @@ export type Mesh = {
 
 local MESH_HEADER_BYTES = 52
 local VERTEX_BYTES = 16
+local AT_ONCE = 512 -- vertices or triangles between two calls of `breathe`
 
 local ArtDecoder = {}
 
@@ -21,8 +22,9 @@ local function checkTag(data: buffer, tag: string)
 	assert(buffer.readstring(data, 0, 4) == tag, `not a {tag} blob`)
 end
 
--- Positions come out centred on the mesh's own box, which is where a MeshPart keeps its centre.
-function ArtDecoder.mesh(data: buffer): Mesh
+-- Positions come out centred on the mesh's own box, which is where a MeshPart keeps its centre. `breathe` is called every few
+-- hundred vertices and may yield.
+function ArtDecoder.mesh(data: buffer, breathe: (() -> ())?): Mesh
 	checkTag(data, "GTM1")
 	local vertexCount = buffer.readu16(data, 4)
 	local triangleCount = buffer.readu16(data, 6)
@@ -49,6 +51,9 @@ function ArtDecoder.mesh(data: buffer): Mesh
 			uvY + buffer.readu16(data, at + 14) / 65535 * uvHeight
 		)
 		at += VERTEX_BYTES
+		if breathe and i % AT_ONCE == 0 then
+			breathe()
+		end
 	end
 
 	local colors: { Color3 }?, alphas: { number }? = nil, nil
@@ -69,6 +74,9 @@ function ArtDecoder.mesh(data: buffer): Mesh
 			buffer.readu16(data, at + 4) + 1,
 		}
 		at += 6
+		if breathe and i % AT_ONCE == 0 then
+			breathe()
+		end
 	end
 	return { positions = positions, normals = normals, uvs = uvs, colors = colors, alphas = alphas, triangles = triangles }
 end
