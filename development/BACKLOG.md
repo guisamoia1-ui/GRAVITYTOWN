@@ -132,3 +132,44 @@ Dependências e aceites: [prompt/fila](../prompts/GT-UPTOWN-AUTONOMOUS-FUNCTIONA
 
 ## GT-U06 / K (27/12 — **IN_REVIEW**: K0 a K4 implementados; [QA](qa/GT-U06-QA.md))
 Registro da proposta: K0 preflight, K1 ranks, K2 gear, K3 modalidades, K4 jornada/UX/perf/QA. [Design](../systems/GT-U06-PROGRESSION-AND-EQUIPMENT.md), [prompt](../prompts/GT-U06-BUILD-K-FUNCTIONAL-COMPLETION.md), [REF-K01](../references/boards/REF-K01-uptown-equipment.png). Mobile físico, DataStore real, Mesh APIs, rede real/entrada e jogador novo pendentes. Sem gate aprovado; checkpoint e vídeo; preservar J.
+
+
+## GT-U07 / L (28/12 — estabilidade, segurança, desempenho e salvamento; [QA](qa/GT-U07-QA.md))
+| ID | Prioridade | Pendência |
+|---|---|---|
+| GT-U07-E1 | P1 | **Corrigido** na build L: a montagem de uma malha grande prendia um quadro por até 33 ms com o jogador já andando. Agora a maior porção leva menos de 2 ms neste PC. |
+| GT-U07-E2 | P1 | **Corrigido** na build L: toques mais curtos que um quadro sumiam sem aviso. A tecla real foi provada. O botão na tela usa o mesmo caminho, mas **não** foi provado com um toque desses: a ferramenta não consegue clicar tão rápido. Conferir no celular. |
+| GT-U07-E3 | P3 | Dois engasgos vêm do Studio e não do jogo: um de 2 a 5 s ao entrar e um perto de 0,2 s aos 14 s. Eles aparecem igual no arquivo antigo do GravityLab, que não tem cidade. Medir de novo no jogo publicado. |
+| GT-U07-N1 | P1 | **Corrigido** na build L: numa rede com 220 ms de atraso, oscilação e perda, uma ação esperava até 16 s atrás da arte na build K. Agora o pior caso medido é 0,83 s, e uma ida e volta sem espera já leva 0,32 s. Conferir em rede móvel de verdade. |
+| GT-U07-N2 | P1 | **Corrigido** na build L: com a rede ruim, o servidor recusava quem chegava correndo ao balcão e apertava logo. Um jogador novo perdia o primeiro aperto. Existia desde a build A. |
+| GT-U07-N3 | P1 | **Corrigido** na build L, antes da entrega: um modelo que chegava depois de 60 s não era confirmado, e a arte seguinte parava por até 90 s. |
+| GT-U07-N4 | P3 | **Corrigido** na build L: o quadro de contratos abria e fechava se o botão fosse apertado no mesmo quadro em que a entrega terminava. |
+| GT-U07-N5 | P2 | Numa conexão muito lenta, perto de 2 Mbit/s, uma ação ainda pode esperar cerca de 1,2 s atrás de uma janela de arte. É conta, não medição. Diminuir a janela só depois de medir em rede móvel. |
+| GT-U07-E4 | P2 | O servidor para por até 0,45 s quando alguém entra, medido no Studio com três clientes no mesmo PC. As paradas de perto de 1 s são da abertura do próprio servidor, sem ninguém dentro. Medir no jogo publicado. |
+| GT-U07-C1 | P3 | Enquanto a arte é montada, o cliente lê por um quadro uma subida até 2,5 studs/s acima do teto de 26 (3 de 13 rodadas da `GT001`; nenhuma em 7 na build K). O servidor nunca passa do teto. Medir no jogo publicado antes de mexer. |
+| GT-U07-R1 | P1 | **Corrigido** na build L: com a gravidade para cima, o guia fazia esperar a virada em dois lugares abertos. Na saída da ponte da Windlass Gallery, a pessoa caía para cima e perdia a carga; do Roof 7, quem ia para outro bairro era levado para fora do telhado. Agora os dois pontos de espera ficam sob cobertura, e o guia nunca tira de uma cobertura quem está nela. Existia desde a build E. |
+| GT-U07-S1 | P2 | A janela de perda depois de um pagamento é de cerca de 1 s mais o pedido (D-087). Um recibo durável, em outra chave, tiraria quase tudo dela e custaria o dobro de gravações. Só vale a pena antes de existir dinheiro real. |
+| GT-U07-M1 | P2 | Depois de atravessar a cidade inteira, a memória fica uns 75 MB acima da entrada e não volta. Medir em celular antes de mexer. |
+| GT-U07-T1 | P1 | Oito jogadores ao mesmo tempo: NOT RUN. Este PC aguenta três clientes, e só três foram medidos. |
+
+### Rotas especiais por equipamento (propostas; não entram na L)
+O equipamento quase não encurta as rotas de hoje (GT-U06-G1). A resposta é desenhar rotas que peçam mais dele, sem mudar preços nem números. Três regras valem para todas:
+1. O caminho coberto continua existindo. Ninguém precisa da peça para trabalhar.
+2. A rota tem de poupar pelo menos um quinto do tempo, ou da condição da carga, **medido** com e sem a peça.
+3. Errar leva a uma rede ou a um telhado, nunca ao vazio.
+
+| Peça | Rota proposta | O que ela pede |
+|---|---|---|
+| Mk II | Fita de argolas em curva entre Kite Green e a Wind House | corrigir a deriva no meio da subida |
+| Mk II | Janela alta de Middle Steps, em Tanner's Steps, pelo Hoistway | sair do poço para o lado antes do topo |
+| Linekeeper | Três argolas a 13–15 studs ao lado do Crow's Lift, em Riggers' Rest | alcance de 15 studs: a argola comum exige descer e esperar |
+| Linekeeper | Cabo entre Cooper's Cut e a Roofline, por cima da rua | duas trocas de argola sem tocar o chão, com a recarga mais longa |
+| Linekeeper | Beiral por trás da Cascade, em Waterstair | segurar durante a virada, de lado, com água caindo |
+| Mk III | Passagem estreita entre as estufas de Glasshouse Terraces | duas curvas fechadas em UP |
+| Mk III | Volta por fora da cúpula do Observatory Quay | manter o arco com vento de lado, quando houver vento aprovado |
+| Fragile Cradle | Descida em degraus do Vine Lift com Seedlings | três pousos seguidos: sem a peça, −45 de condição; com ela, −24 |
+| Fragile Cradle | Atalho em queda de White Stairs para Apothecary Walk | uma queda longa que hoje não vale o risco |
+| Freight Harness | Sealed Crate pelo topo dos armazéns de Bonded Stores | curva com carga pesada, que sem a peça passa do alvo |
+| Freight Harness | Farinha pelo Grain Hoist com saída no meio | sair do poço para o lado com 0,90 em vez de 0,75 de controle |
+| Windrunner | Meridian Lift até a cúpula, com relógio de tempo | subir 30 studs/s e errar menos para os lados |
+| Windrunner | The True Hour em UP: do observatório à torre do relógio por três poços | a subida mais rápida compensa a volta maior |

@@ -1,7 +1,9 @@
 # Estado do projeto
 
-**Baseline:** 2026-12-27 — v0.13.0-uptown-progression (branch `feature/gt-u06-build-k`)
-**Situação:** onze etapas prontas para a revisão dos criadores, nenhuma aprovada ainda. A fila autônoma E–J (D-AUTO-01) terminou os candidatos locais. O [preflight da GT-U06](development/qa/GT-U06-PREFLIGHT.md) mede o que falta para o U-GATE, que **não está aprovado**.
+**Baseline:** 2026-12-28 — v0.14.0-uptown-gate-candidate (branch `feature/gt-u07-build-l`)
+**Situação:** a build L é a candidata única ao **U-GATE, que não está aprovado**. A direção revisou a K em 28/12 ([revisão](development/GT-U06-K-DIRECTION-REVIEW.md)) e pediu uma etapa curta de estabilidade antes do playtest. As etapas anteriores continuam em revisão, e não precisam de teste manual uma a uma.
+- **GT-U07 / build L, candidata ao U-GATE, local:** Uptown mais estável, segura e rápida para salvar, sem conteúdo novo: toques curtos deixam de sumir, uma rede ruim não deixa mais o jogo esperando atrás da arte nem recusa quem chega correndo ao balcão, pagamento gravado em cerca de 1 s, arte entregue só a quem está perto. [QA](development/qa/GT-U07-QA.md) · [playtest único, 25 a 35 min](development/GT-U07-GATE-PLAYTEST.md)
+- **Downtown, só no papel:** [topologia com 12 bairros](world/DOWNTOWN_TOPOLOGY.md) · [licenças, contratos e capítulo](systems/GT-D-PROGRESSION-PLAN.md) · [como entra sem duplicar código](systems/GT-U07-PHASE-3-PREFLIGHT.md). Nada disso está no jogo.
 - **GT-U06 / build K, candidato local:** Uptown com para onde ir: cinco licenças, seis equipamentos vestidos no corpo, cargas frágil, pesada e expressa, e um capítulo do começo ao fim. A arte dos bairros agora chega só a quem se aproxima. [QA](development/qa/GT-U06-QA.md) · [roteiro de teste](development/GT-U06-RUNBOOK.md) · [PR 19](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/19)
 - **GT-U05, candidato local:** Sky Capital inteira: White Stairs, Archive Hill e Observatory Quay, com quatorze contratos, três missões e o percurso que cruza os cinco distritos. Os 16 bairros estão abertos. [QA](development/qa/GT-U05-QA.md) · [PR 17](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/17)
 - **GT-U04, candidato local:** Cloud Harbor inteiro: Long Pier, Riggers' Rest e Bonded Stores, com dez contratos, três missões e duas ligações com o resto da cidade. [QA](development/qa/GT-U04-QA.md) · [PR 16](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/16)
@@ -14,7 +16,8 @@
 - **GT-U01, candidato:** o quarteirão fundador, com praça do relógio, mercado, galeria, mirante e cinco contratos. [QA](development/qa/GT-U01-QA.md) · [como jogar](development/GT-U01-RUNBOOK.md)
 - **GT-002.B:** o loop de entregas e a primeira rua. [QA](development/qa/GT-002B-QA.md) · [como jogar](development/GT-002-RUNBOOK.md)
 
-**Build atual (K):** `build/GravityTown-GTU06-preview.rbxlx`, SHA-256 `0b3f1762…`, código do commit `db39ad6`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
+**Build atual (L):** `build/GravityTown-GTU07-preview.rbxlx`, SHA-256 `67f197a5…`, código do commit `07199fb`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
+**Build K:** `build/GravityTown-GTU06-preview.rbxlx`, SHA-256 `0b3f1762…`, código do commit `db39ad6`. Não publicada. Preservada sem alteração.
 **Build J:** `build/GravityTown-GTU05-preview.rbxlx`, SHA-256 `d13ff158…`, código do commit `c4dfa43`. Não publicada. Preservada sem alteração.
 **Build I:** `build/GravityTown-GTU04-preview.rbxlx`, SHA-256 `cb78cbab…`, código do commit `583d581`. Não publicada. Preservada sem alteração.
 **Build H:** `build/GravityTown-GTU03-preview.rbxlx`, SHA-256 `0f64deae…`, código do commit `4031b4c`. Não publicada. Preservada sem alteração.
@@ -40,9 +43,10 @@
 | GT-002: entrega básica e evolução | IN_REVIEW — implementado e testado no Studio; falta a revisão dos criadores | [QA](development/qa/GT-002B-QA.md), [runbook](development/GT-002-RUNBOOK.md), [prompt](prompts/GT-002B-UPTOWN-FIRST.md) |
 | GT-U01: quarteirão fundador de Old UPtown | IN_REVIEW, candidato — implementado e testado no Studio; falta a revisão dos criadores | [QA](development/qa/GT-U01-QA.md), [runbook](development/GT-U01-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [PR 7](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/7) |
 | UPtown grande (GT-U02–U06) | IN_REVIEW — construída localmente, U-GATE pendente | [masterplan](world/UPTOWN_MASTERPLAN.md), [roadmap](PROJECT_ROADMAP.md) |
-| GT-003: facções e Downtown | PROPOSED — adiado até U-GATE | prompts/GT-003-DUAL-FACTIONS.md |
+| GT-003: facções e Downtown | PROPOSED — bloqueado até o U-GATE; desenho e plantas prontos no papel | [topologia](world/DOWNTOWN_TOPOLOGY.md), [progressão](systems/GT-D-PROGRESSION-PLAN.md), [preflight](systems/GT-U07-PHASE-3-PREFLIGHT.md) |
 | GT-004-U: primeiro turno e preparo para celular | IN_REVIEW, candidato — implementado e testado no Studio; faltam a revisão dos criadores e o celular físico | [PR 8](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/8), [QA](development/qa/GT-004U-QA.md), [runbook](development/GT-004U-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-004U-FIRST-SHIFT-MOBILE.md) |
 | GT-005: progresso salvo e preflight de mundo | IN_REVIEW, candidato — implementado e testado no Studio, com armazenamento em memória; faltam o Data Store real e a revisão dos criadores | [PR 10](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/10), [QA](development/qa/GT-005-QA.md), [runbook](development/GT-005-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md) |
+| GT-U07 / build L: estabilidade, segurança, desempenho e salvamento | IN_REVIEW, candidata ao U-GATE — implementada e testada no Studio; o U-GATE continua fechado | [QA](development/qa/GT-U07-QA.md), [playtest](development/GT-U07-GATE-PLAYTEST.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-U06 / build K: progressão, equipamentos, cargas e história | IN_REVIEW, candidato local — implementado e testado no Studio; o U-GATE continua fechado | [QA](development/qa/GT-U06-QA.md), [roteiro](development/GT-U06-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-U05: Sky Capital e a integração local de Uptown | IN_REVIEW, candidato local — implementado e testado no Studio | [QA](development/qa/GT-U05-QA.md), [bairros e rotas](world/UPTOWN_WARDS.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-U04: Cloud Harbor | IN_REVIEW, candidato local — implementado e testado no Studio | [QA](development/qa/GT-U04-QA.md), [bairros e rotas](world/UPTOWN_WARDS.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
@@ -57,13 +61,13 @@
 Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e torná-la jogável primeiro; então descer para Downtown. Sem mudança de escopo do GT002.B: três contratos, primeira melhoria e hero strip; consulte [novo prompt](prompts/GT-002B-UPTOWN-FIRST.md) e [visão de metrópole](world/UPTOWN_MASTERPLAN.md). GT003 fica após U-GATE. O adiamento do celular físico foi autorizado depois (D-035). Publicação, upload e merge continuam exigindo decisão específica.
 
 ## Próxima tarefa
-**Dos criadores:**
-0. Jogar a build K no Studio, de 30 a 45 minutos, com o [roteiro](development/GT-U06-RUNBOOK.md), e decidir se ela segue para o U-GATE.
-1. Ligar "Enable Mesh / Image APIs" no place privado e entrar pelo celular na build C ([roteiro](development/GT-004U-RUNBOOK.md#teste-no-celular)).
-2. Dizer se a build D pode ser publicada no mesmo place privado: é o único jeito de testar o salvamento real.
-3. Responder às quatro perguntas da [topologia](world/UPTOWN_TOPOLOGY.md#8-o-que-os-criadores-precisam-decidir).
+**Dos criadores, nesta ordem:**
+1. Autorizar, ou não, que a build L substitua a C no place privado que já existe. É o que destrava celular, internet e salvamento reais.
+2. Se autorizarem: o dono liga "Enable Mesh / Image APIs" no painel do Roblox.
+3. Fazer o [playtest único](development/GT-U07-GATE-PLAYTEST.md), de 25 a 35 minutos. Os testes das builds E a K não precisam ser repetidos.
+4. Dizer por escrito se o U-GATE está aprovado e responder às [quatro perguntas de Downtown](world/DOWNTOWN_TOPOLOGY.md#8-o-que-os-criadores-precisam-decidir).
 
-**Do executor:** a build K está pronta. Aguarda a revisão dos criadores; Downtown não começa antes do U-GATE.
+**Do executor:** a build L está pronta. Enquanto o U-GATE não for aprovado, só documentos de Downtown avançam.
 
 ## Direção pós-K — 28/12/2026 (plano, não mudança de runtime)
 - [Revisão K](development/GT-U06-K-DIRECTION-REVIEW.md): fase 2 funcional local na reta final; aprov. U-GATE ainda pendente. P0/P1 reais não são adiados para fase 5; estética secundária vai para Beta.
@@ -75,9 +79,9 @@ Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e
 - **Decisões para a revisão:** ativar "Enable Mesh / Image APIs" no place privado, que já existe? Só o dono pode, e sem isso a cidade publicada aparece na versão simples (GT-004U-P1).
 - P1 GT-001-T1: celular físico **NOT RUN**, adiado para o primeiro playtest privado completo (D-035). O GT-004-U cortou de 36% a 41% dos desenhos nas vistas mais pesadas, mas só um aparelho real confirma os 30 FPS.
 - P1 GT-002-T1: experiência publicada e internet real NOT RUN. O place privado está no ar desde 26/12; falta alguém entrar por ele.
-- P2 GT-001-T2: gamepad físico NOT RUN. P3 GT-001-B1: reduzido no GT-005; um toque curto só se perde se o servidor travar muito e sem parar.
+- P2 GT-001-T2: gamepad físico NOT RUN. P3 GT-001-B1: reduzido no GT-005 e na build L; um toque curto só se perde se o servidor travar por mais de meio segundo.
 - P2 GT-002-UX1: espera de até 45 s em Roof 7 para quem sobe logo na virada.
-- P1 GT-005-T1: o salvamento só foi testado com a memória do Studio. O Data Store real depende de publicar a build D em privado.
+- P1 GT-005-T1: o salvamento só foi testado com a memória do Studio. O Data Store real depende de publicar a build L em privado; ela usa um armazém só de teste, `CourierProfiles_Test1`.
 - Ritmo 60/60 e diversão/ganhos/min ainda hipóteses. Evitar espera passiva: rota local acessível em ambas fases, planejamento e objetivos de retorno. Medir no GT-002.
 - Fluxo confirmado no PR #2: código versionado em src/, place gerado com tools/build-place.ps1; Rojo não validado. Não alterar apenas o gerado.
 - Nomes provisórios, repositório público, proteger dados e segredos. Não publicar experiência ou monetização sem autorização.

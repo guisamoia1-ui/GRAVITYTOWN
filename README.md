@@ -19,9 +19,10 @@
 | [development/BACKLOG.md](development/BACKLOG.md) | Tarefas ordenadas com dependências |
 | [prompts/GT-001-PROTOTYPE.md](prompts/GT-001-PROTOTYPE.md) | Primeiro prompt de implementação |
 | [development/GT-001-RUNBOOK.md](development/GT-001-RUNBOOK.md) | Abrir, jogar e testar o protótipo Gravity Lab |
-| [development/GT-002-RUNBOOK.md](development/GT-002-RUNBOOK.md) | **Abrir e jogar a build atual**, Old UPtown |
+| [development/GT-U07-GATE-PLAYTEST.md](development/GT-U07-GATE-PLAYTEST.md) | **Jogar a build atual (L)**, Uptown inteira |
 | [development/qa/GT-001-QA.md](development/qa/GT-001-QA.md) | Resultados de teste do protótipo |
-| [development/qa/GT-002B-QA.md](development/qa/GT-002B-QA.md) | Resultados de teste da build atual |
+| [development/qa/GT-U07-QA.md](development/qa/GT-U07-QA.md) | Resultados de teste da build atual |
+| [build/BUILD_MANIFEST.md](build/BUILD_MANIFEST.md) | Todas as builds, com hash e como refazer |
 | [development/TESTING.md](development/TESTING.md) | Testes e evidências obrigatórias |
 | [development/TECHNICAL_ARCHITECTURE.md](development/TECHNICAL_ARCHITECTURE.md) | Arquitetura proposta e limites técnicos |
 
@@ -35,6 +36,7 @@
 - [UI, tutorial e acessibilidade](systems/PLAYER_EXPERIENCE.md)
 - [Mapa vertical e distritos](world/DISTRICTS.md)
 - [Uptown jogável: mapa e conexões dos 16 bairros](world/UPTOWN_TOPOLOGY.md)
+- [Downtown, projeto: mapa e conexões dos 12 bairros](world/DOWNTOWN_TOPOLOGY.md)
 - [Direção artística e narrativa audiovisual](world/ART_DIRECTION.md)
 
 ## Fluxo oficial
@@ -45,7 +47,7 @@
 4. Atualizar documentação e status; abrir PR para revisão.
 5. Somente após verificação e integração, marcar como concluído.
 
-A branch main é a fonte oficial do projeto. Uma conversa isolada não é a memória permanente do jogo. A build jogável atual é o primeiro trecho de Old UPtown (GT-002.B), testada no Studio e à espera da revisão dos criadores. Repositório público: não incluir segredos, credenciais, dados pessoais, vídeos-fonte privados ou material não autorizado.
+A branch main é a fonte oficial do projeto. Uma conversa isolada não é a memória permanente do jogo. A build jogável atual é a L (GT-U07): Uptown inteira, com 16 bairros, testada no Studio e à espera do U-GATE. Downtown existe só como projeto. Repositório público: não incluir segredos, credenciais, dados pessoais, vídeos-fonte privados ou material não autorizado.
 
 ## Biblioteca oficial de referências visuais
 

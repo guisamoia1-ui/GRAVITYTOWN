@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.14.0-uptown-gate-candidate — 2026-12-28 (GT-U07 / build L, candidata ao U-GATE; aguardando os criadores)
+Etapa de estabilidade. Nenhum bairro, contrato, equipamento, preço ou licença mudou.
+
+**Fixed**
+- Numa rede lenta ou que perde pacotes, o que o jogador fazia ficava na fila atrás da arte dos bairros: até 16 s na build K, na rede ruim simulada. Agora o servidor só manda a próxima peça quando as anteriores chegaram (GT-U07-N1).
+- Quem chegava correndo a um balcão e apertava o botão podia ser recusado, porque o servidor vê o personagem um pouco depois. Agora o pedido espera até 0,6 s por ele (GT-U07-N2).
+- Um modelo que chegava tarde demais ficava parado e segurava a arte seguinte por até 90 s (GT-U07-N3).
+- O quadro de contratos podia abrir e fechar na hora, se o botão fosse apertado no instante do pagamento (GT-U07-N4).
+- Um toque mais curto que um quadro podia sumir enquanto a cidade era montada. Agora o jogo ouve a própria tecla e o toque vale (GT-U07-E2).
+- A montagem de uma malha grande prendia um quadro inteiro com o jogador já andando. Agora ela é feita em porções curtas (GT-U07-E1).
+- Uma licença reconhecida ao entrar só era gravada na próxima mudança da conta. Agora é gravada na hora.
+- Com a gravidade para cima, o guia podia fazer esperar em lugar aberto, na ponte da Windlass Gallery e no Roof 7. A pessoa caía e perdia a carga. Agora se espera sempre sob cobertura (GT-U07-R1).
+
+**Changed**
+- Pagamentos, compras, licenças e missões são gravados cerca de 1 s depois. Antes, podiam esperar uns 6 s.
+- A arte dos bairros só é entregue a quem está perto deles, pela posição que o servidor conhece, com cota por conta e ritmo máximo por jogador e por servidor.
+- Montar e colocar a cidade dividem a mesma fatia de cada quadro. A fatia acompanha a velocidade do aparelho.
+
+**Added**
+- Suítes `ENTRY` (os primeiros 30 s de até três jogadores), `EARLY` (pedidos feitos correndo) e `LINKS` (os 22 portões com os quatro tipos de carga), a rede ruim simulada em oito suítes, e o modo de ciclo real da `ROUTES`.
+- Testes que provam, com dados fictícios, que um bairro de outro distrito, uma segunda escada de licenças e um perfil da próxima versão cabem sem código novo.
+- [Playtest único do U-GATE](development/GT-U07-GATE-PLAYTEST.md).
+- Planejamento de Downtown, só documentos: [topologia](world/DOWNTOWN_TOPOLOGY.md), [progressão e história](systems/GT-D-PROGRESSION-PLAN.md), [preflight da fase 3](systems/GT-U07-PHASE-3-PREFLIGHT.md), e um verificador das plantas (`tools/check-downtown-plan.ps1`).
+
+**Tests:** [relatório](development/qa/GT-U07-QA.md). As builds anteriores não mudaram.
+
+
 ## v0.13.0-uptown-progression — 2026-12-27 (GT-U06 / build K, candidato local; aguardando revisão dos criadores)
 **Added**
 - Cinco licenças, de Rookie Courier a Capital Courier. Elas abrem trabalho, nunca ruas, e nenhuma depende de compra.

@@ -157,4 +157,27 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **Prepared for the takes:** Credits, licences and the ownership of the pieces.
 - **File:** `2026-12-27_GT-U06_db39ad6_v01_compare-build-J.mp4`, 23.3 MB, SHA-256 `b7f33a3e426c89c2ca06f98ff58b51c60d5099803681b4940cb1b4b399dc73e7`.
 
+## 2026-12-28 — GT-U07 / build L v01 first-shift-uncut
+- **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, quality on Auto. **One take, no cuts**, 2 min 19 s, 1372×772, no audio, no music, no filters, nothing sped up or slowed down. Only what came before the first frame of the avatar and the idle end were trimmed. The archived copy has 30 fps; the original has 60.
+- **Prepared for the take: nothing.** An empty account in the Studio's memory. No Credits, licence, cargo or place was given, and no server script was in the recording copy.
+- **Controls:** a script played through the same actions as a person and turned the camera; it knows the way and does not read. This is not a manual playtest, and these are not the times of a new player. The player list was hidden, so the account name is not public.
+- **Timeline (film time):** 0:00 the avatar appears while the town is still a silhouette · 0:01 it obeys · 0:05 first delivery paid, +100 · 0:13 second, +120 · 0:15 first ring held · 0:28 third, +120, 340 Credits · 0:34 buys the Gravity Controller Mk II at Dispatch and wears it · 0:40 takes the box for Roof 7 · 0:54 holds the rail before the turn · 1:00 gravity turns UP · 1:03 lets go · 1:08 lands on Roof 7, +140 · 1:09 looks at the city · 1:19 The Courier's Ledger · 1:24 the map · 1:29 to 2:00 waits for DOWN on the roof · 2:03 back on the street · 2:05 fifth delivery, +140, and the `CERTIFIED` licence · 2:09 the licences in the Ledger.
+- **What it compares with:** the first shift of build C (`2026-12-26_GT-004U_…_first-shift.mp4`): the same five deliveries, the same plaza.
+- **Seen in the footage:** in the first two seconds the plaza goes from silhouette to finished art; the courier is already working. The half minute on Roof 7 is the known wait of whoever climbs right at the turn (GT-002-UX1).
+- **Not shown:** the other 15 wards, special cargo, a second client, touch, gamepad, a physical phone, a published experience.
+- **Build:** build L as it stood at commit `3e61673`, plus the recording script. **It is not the delivered file.** The delivered build L (`07199fb`) came later the same day and adds four fixes for slow networks (GT-U07-N1 to N4). They change nothing that can be seen in this film, which was recorded on one PC without network delay.
+- **File:** `2026-12-28_GT-U07_3e61673_v01_first-shift-uncut.mp4`, 23.2 MB, SHA-256 `42b3b5c9b7b1c8092336596c6e17a67e87cadd900de39b49339429c01aec5d31`.
+- **Original:** the full-quality take, two earlier takes and the script that repeats them are kept outside the repository, on the PC that recorded them. The first take was set aside because the script lost its way in the air; that led to GT-U07-R1.
+
+## 2026-12-28 — GT-U07 / builds J, K and L v01 compare-builds-J-K
+- **Capture:** real Studio 0.751 playtests, one client each, three separate takes shown side by side: J on the left, K in the middle, L on the right. 30 s, 2160×540, 60 fps, no audio, no cuts, nothing sped up or slowed down. The J and K takes are the ones of 27/12; the L take was recorded on 28/12 with the same script, route, camera, gravity phase and PC.
+- **Route:** `Flour for the Fleet`, from Osric's Mill to the Counting House by the Grain Hoist.
+- **Prepared for the take:** Credits, licences and equipment were given by a script in the recording copy, never in the build. **J wears the Mk II only, because the rest did not exist yet. K and L wear the Mk III, the Linekeeper, the Freight Harness and the Windrunner.** The three are therefore not the same courier.
+- **Controls:** a script, not a person.
+- **From accepting the contract to arriving:** J 38.9 s, K 37.9 s, L 38.1 s. All three paid 230 Credits. K and L are the same within the spread of one take: L was not meant to be faster here.
+- **What it shows:** L plays and looks like K. This milestone was about stability, and most of it cannot be seen.
+- **Build of the L take:** commit `3e61673`, as in the film above, not the delivered file.
+- **File:** `2026-12-28_GT-U07_3e61673_v01_compare-builds-J-K.mp4`, 20.9 MB, SHA-256 `a47ebd55ad5ff790026e07c5bdd13bf258291b2aa0706c496353fa7a8041b76d`.
+- **Original:** the full-quality takes, the route, the preparation and the editing script are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.
