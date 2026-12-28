@@ -57,12 +57,12 @@ function Courier.view(): View?
 	local position = root.Position
 	local heights: { [string]: number } = {}
 	local nearestBoard, nearest = "", math.huge
-	for id, terminal in DeliveryConfig.Terminals do
+	for id in DeliveryConfig.Terminals do
 		local part = Terminals.getPart(id)
 		if part then
 			heights[id] = part.Position.Y
 			local distance = (part.Position - position).Magnitude
-			if #terminal.offers > 0 and distance < nearest then
+			if distance < nearest and Objective.hasOpenOffer(snapshot, id, clock.phaseId) then
 				nearestBoard, nearest = id, distance
 			end
 		end

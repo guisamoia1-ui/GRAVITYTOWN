@@ -128,11 +128,72 @@
         "ClipIn": { "nodes": ["SignClipInBefore"], "texture": "atlas", "material": "SmoothPlastic", "centered": true }
       },
       "left out": "CLIP FIRST THEN CARGO, LISTEN FOR THE CLICK, LOCK BEFORE..., PREPARE and RECOVERY HOOK: extra steps or features GT-002 does not have"
+    },
+    "Mara": {
+      "glb": "assets/uptown/characters/Mara/Mara.glb", "atlasSize": 512,
+      "groups": {
+        "Body": { "nodes": ["LowerTorso", "UpperTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot"], "texture": "atlas", "material": "Fabric" },
+        "Head": { "nodes": ["Head"], "texture": "atlas", "material": "SmoothPlastic", "pivot": [0,3.439,0] },
+        "Eyes": { "nodes": ["Head_Glow"], "color": "#ffffff", "material": "SmoothPlastic", "pivot": [0,3.439,0] },
+        "Arm": { "nodes": ["RightUpperArm", "RightLowerArm", "RightHand"], "texture": "atlas", "material": "Fabric", "pivot": [0.9198,3.173,0] }
+      }
+    },
+    "Nico": {
+      "glb": "assets/uptown/characters/Nico/Nico.glb", "atlasSize": 512,
+      "groups": {
+        "Body": { "nodes": ["LowerTorso", "UpperTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot"], "texture": "atlas", "material": "Fabric" },
+        "Head": { "nodes": ["Head"], "texture": "atlas", "material": "SmoothPlastic", "pivot": [0,3.62,0] },
+        "Eyes": { "nodes": ["Head_Glow"], "color": "#ffffff", "material": "SmoothPlastic", "pivot": [0,3.62,0] },
+        "Arm": { "nodes": ["RightUpperArm", "RightLowerArm", "RightHand"], "texture": "atlas", "material": "Fabric", "pivot": [1.0094,3.34,0] }
+      }
+    },
+    "Greengrocer": {
+      "glb": "assets/uptown/characters/Greengrocer/Greengrocer.glb", "atlasSize": 512,
+      "groups": {
+        "Body": { "nodes": ["LowerTorso", "UpperTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot"], "texture": "atlas", "material": "Fabric" },
+        "Head": { "nodes": ["Head"], "texture": "atlas", "material": "SmoothPlastic", "pivot": [0,3.7286,0] },
+        "Eyes": { "nodes": ["Head_Glow"], "color": "#ffffff", "material": "SmoothPlastic", "pivot": [0,3.7286,0] },
+        "Arm": { "nodes": ["RightUpperArm", "RightLowerArm", "RightHand"], "texture": "atlas", "material": "Fabric", "pivot": [1.167,3.4402,0] }
+      }
+    },
+    "CafeRegular": {
+      "glb": "assets/uptown/characters/CafeRegular/CafeRegular.glb", "atlasSize": 512,
+      "groups": {
+        "Body": { "nodes": ["LowerTorso", "UpperTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot"], "texture": "atlas", "material": "Fabric" },
+        "Head": { "nodes": ["Head"], "texture": "atlas", "material": "SmoothPlastic", "pivot": [0,3.62,0] },
+        "Eyes": { "nodes": ["Head_Glow"], "color": "#ffffff", "material": "SmoothPlastic", "pivot": [0,3.62,0] },
+        "Arm": { "nodes": ["RightUpperArm", "RightLowerArm", "RightHand"], "texture": "atlas", "material": "Fabric", "pivot": [1.0918,3.34,0] }
+      }
+    },
+    "TownsfolkSimple": {
+      "glb": "assets/uptown/characters/TownsfolkSimple/TownsfolkSimple.glb", "atlasSize": 512,
+      "groups": {
+        "Person0": { "nodes": ["Person0"], "texture": "atlas", "material": "Fabric", "centered": true },
+        "Person1": { "nodes": ["Person1"], "texture": "atlas", "material": "Fabric", "centered": true },
+        "Person2": { "nodes": ["Person2"], "texture": "atlas", "material": "Fabric", "centered": true },
+        "Person3": { "nodes": ["Person3"], "texture": "atlas", "material": "Fabric", "centered": true },
+        "Person4": { "nodes": ["Person4"], "texture": "atlas", "material": "Fabric", "centered": true }
+      }
+    },
+    "CorgiCourier": {
+      "glb": "assets/uptown/characters/CorgiCourier/CorgiCourier.glb", "atlasSize": 256,
+      "groups": {
+        "Body": { "nodes": ["Body", "FrontLeftLeg", "FrontRightLeg", "BackLeftLeg", "BackRightLeg"], "texture": "atlas", "material": "Fabric" },
+        "Tail": { "nodes": ["Tail"], "texture": "atlas", "material": "Fabric", "pivot": [0,0.65,0.78] }
+      }
+    },
+    "DockBell": {
+      "glb": "assets/uptown/props/DockBell/DockBell.glb", "atlasSize": 256,
+      "groups": {
+        "Bell": { "nodes": ["Bell"], "texture": "atlas", "material": "Metal", "pivot": [0, 1.5, 0] },
+        "Clapper": { "nodes": ["Clapper"], "texture": "atlas", "material": "Metal", "pivot": [0, 1.5, 0] }
+      }
     }
   },
   "kit": {
-    "about": "Architecture drawn by tools/art/CityKit.cs and composed in tools/art/OldUptown.cs, with the tiling materials of the library. How each material looks:",
-    "compositions": ["StreetNorth", "StreetSouth", "StreetFloor", "Ironwork", "HangingHouses", "UpperStreet", "BackAlleys", "LowerDock", "SkylineTown", "SkylineCapital"],
+    "about": "Architecture drawn by tools/art/CityKit.cs and composed in tools/art/OldUptown.cs and ClockgateWard.cs, with the tiling materials of the library. How each material looks:",
+    "compositions": ["StreetNorth", "StreetSouth", "StreetFloor", "Ironwork", "HangingHouses", "UpperStreet", "BackAlleys", "LowerDock", "SkylineTown", "SkylineCapital",
+      "SquareFloor", "Belvedere", "ClockTower", "TowerBridge", "SquareNorth", "SquareSouth", "MarketHall", "GlassArcade", "TinkerRow", "ShaftRow", "SquareNet", "SquareLife", "YardLife", "SkylineAirship"],
     "materials": {
       "BrickRed": { "texture": "BrickRed", "material": "Brick" },
       "BrickCream": { "texture": "BrickCream", "material": "Brick" },
@@ -156,6 +217,7 @@
       "WindowLit_C": { "texture": "WindowLit_C", "material": "Neon" },
       "GlassDark": { "color": "#33464a", "material": "Glass" },
       "Glass": { "color": "#dff0e4", "material": "SmoothPlastic", "transparency": 0.82 },
+      "GlassBelow": { "color": "#7fcdbb", "material": "SmoothPlastic", "transparency": 0.62 },
       "Glow": { "color": "#d6702c", "material": "Neon" },
       "SkyGlow": { "color": "#b8743a", "material": "Neon" },
       "Paint": { "material": "SmoothPlastic" },

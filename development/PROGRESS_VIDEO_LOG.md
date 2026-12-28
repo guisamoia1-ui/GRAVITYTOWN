@@ -7,6 +7,7 @@ The creator reported a successful hands-on test of gravity inversion and holding
 | 2026-12-25 | GT-001 / build not supplied | Pending first actual MP4 | Creator reports gravity and anchoring worked | User report only; full GT-001 gate not yet verified |
 | 2026-12-25 | GT-001 / commit `ce93fd0`, `build/GravityLab.rbxlx` SHA-256 `742e16f2…` | [v01 gravity-test](../progress-videos/2026-12-25_GT-001_ce93fd0_v01_gravity-test.mp4) | Walk and jump, countdown, hold through the flip, let go and rise, air control, upper dock, second anchor, return to DOWN, landing | Reviewed visually; core mechanics approved, technical gate still pending. [Review](GT-001-VIDEO-REVIEW.md) |
 | 2026-12-26 | GT-002.B / commit `80eed8f`, `build/GravityTown-GT002.rbxlx` SHA-256 `9cd8954a…` | [v01 delivery-loop](../progress-videos/2026-12-26_GT-002_80eed8f_v01_delivery-loop.mp4) | Three contracts, cargo and lock, recovery without reward, hold through the flip, Mk II before and after, the street and Roof 7 | Sent to the creators first; their review is pending |
+| 2026-12-26 | GT-U01 candidate / commit `89699bc`, `build/GravityTown-GTU01-preview.rbxlx` SHA-256 `621f3602…` | [v01 old-uptown-block](../progress-videos/2026-12-26_GT-U01_89699bc_v01_old-uptown-block.mp4) | The founding block: clock square, market, covered way in UP, Roof 7, bridge and lookout, Tinker Row, the net over the square | Sent to the creators first; their review is pending |
 | 2026-12-26 | GT-002.B / same build | [v01 two-couriers](../progress-videos/2026-12-26_GT-002_80eed8f_v01_two-couriers.mp4) | Two clients at once: own cargo, same anchor, own payout | Sent to the creators first; their review is pending |
 
 ## 2026-12-25 — GT-001 v01 gravity-test
@@ -37,5 +38,13 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **Seen:** each takes its own Upper contract, both hold the same anchor through the flip, both land on Roof 7 and each is paid 140 Credits and 2 Rep. The server ended the session with exactly those balances.
 - **Controls:** script-driven, as above.
 - **Originals:** the full-quality recordings of both videos (553 MB and 179 MB) and the scripts that repeat the routes are kept outside the repository, on the PC that recorded them.
+
+## 2026-12-26 — GT-U01 v01 old-uptown-block
+- **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle. One continuous take of 2 min 42 s, 1478×832, 60 fps, no audio, no cuts, nothing sped up. Only the idle start and end were trimmed.
+- **Controls:** a script played through the same actions as a player and turned the camera. It cannot touch Credits, contracts or physics, and it exists only in the recording copy of the place. This is not a manual playtest. The player list was hidden, so the account name is not public.
+- **Timeline:** 0:07 picks up Local · 0:10 delivered · 0:15 picks up Clock Parts · 0:19 the street and the tower · 0:26 delivered at the tower · 0:28 flip to UP, on the garden walk · 0:34 picks up Fresh Fruit at the market · 0:48 delivered to Mara in UP without leaving the roofs · 0:52 buys the Mk II · 0:54 picks up Upper · 0:59 lands on Roof 7 · 1:05 picks up Return, then the skyline · 1:28 flip to DOWN · 1:32 crosses the bridge · 1:36 the lookout · 1:46 back in the street through the opening · 1:48 Return delivered · 1:54 Tinker Row · 2:00 north terrace · 2:06 market · 2:24 holds a ring of the square · 2:28 flip to UP · 2:32 lets go · 2:35 the net holds the courier.
+- **Not shown:** a second client, touch, gamepad, a physical phone, a published experience, Back to Safety.
+- **Comparison with GT-002.B:** same four cameras in both builds. [Side by side](qa/gtu01/gt002b-vs-gtu01.jpg).
+- **Original:** the full-quality recording (608 MB) and the script that repeats the route are kept outside the repository, on the PC that recorded them. Three earlier takes were rehearsals: the camera problem they showed at the lookout was fixed before this one.
 
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

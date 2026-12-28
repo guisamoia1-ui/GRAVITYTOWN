@@ -85,3 +85,14 @@ Direção expressa dos criadores: maximizar UPtown e torná-la jogável antes de
 | D-042 | EXPERIMENTO | A câmera para antes de fachadas, toldos, pilares e portão, por cálculo próprio. | A câmera do Roblox ignora paredes invisíveis e entrava nas lojas. | Só aproxima. A direção escolhida pelo jogador não muda. |
 
 A interpretação da D-037 e o ritmo de ganho (Mk II em cerca de 2 min no melhor caso, contra a hipótese de 5–10) pedem a opinião dos criadores.
+
+## Decisões técnicas do GT-U01 (2026-12-26, Claude, a validar pelos criadores na revisão)
+
+| ID | Estado | Decisão | Alternativas e motivo | Impacto |
+|---|---|---|---|---|
+| D-043 | EXPERIMENTO | O quarteirão cresce em volta da geometria do laboratório, sem alterá-la. | Refazer o térreo daria mais liberdade, mas invalidaria a física já testada. | As suítes do GT-001 e do GT-002 continuam valendo no mesmo place. |
+| D-044 | EXPERIMENTO | **Coberto é seguro.** Toda zona estável tem um telhado sólido, e toda área aberta termina em uma rede. | Zonas invisíveis confundem: o jogador não teria como saber onde a gravidade o levaria. | Regra de leitura para os próximos bairros. Há teste automático dos dois lados. |
+| D-045 | EXPERIMENTO | Dois contratos locais, Clock Parts e Fresh Fruit: 120 Credits, 1 Rep, uma vez por fase. | Eram os dois destinos extras permitidos no plano. Sem o limite por fase, renderiam mais que as rotas verticais. | Dão o que fazer durante a espera (D-026), mas o Mk II cai para 51 s no melhor caso. |
+| D-046 | EXPERIMENTO | Moradores são cenário: respiram, olham e acenam. Sem diálogo, rota ou IA. | Rigs completos custam caro e não são deste marco. | Ficam sempre sob telhado, com um volume fixo que impede atravessá-los. |
+| D-047 | EXPERIMENTO | O ponteiro da torre dá uma volta por fase de gravidade, não por hora do dia. | Um relógio comum seria só enfeite. | A mesma leitura do HUD, à distância e sem texto. |
+| D-048 | EXPERIMENTO | Uma build nova para cada marco. O script de construção recusa os nomes congelados. | Sobrescrever apagaria a comparação e o ponto de retorno. | O GT-002.B se reconstrói pela tag `gt-002b-checkpoint-a`. |

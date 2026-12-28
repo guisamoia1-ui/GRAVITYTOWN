@@ -1,10 +1,12 @@
 --!strict
 -- UptownLife: small signs that somebody lives here. Steam leaves the chimneys and Mara's coffee machine, and it obeys
 -- the city's gravity: it always climbs away from the ground that is "down" right now, so it rises in DOWN and sinks in
--- UP. Decoration only: it reads the same clock as the HUD and changes nothing.
+-- UP. An airship goes round the town, far beyond the edge of play. Decoration only: it reads the same clock as the HUD
+-- and changes nothing.
 
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityState = require(GravityLab:WaitForChild("GravityState"))
@@ -12,6 +14,9 @@ local DisplayClock = require(script.Parent.Parent:WaitForChild("GravityLabClient
 
 local TAG = "UptownVent"
 local CHECK_SECONDS = 0.5
+local AIRSHIP_TAG = "UptownAirship"
+local AIRSHIP_CENTER = Vector3.new(-20, 0, 0)
+local AIRSHIP_LAP_SECONDS = 420
 local LIFT = { DOWN = Vector3.new(0.5, 1.2, 0.2), UP = Vector3.new(0.5, -3.2, 0.2) }
 
 local UptownLife = {}
@@ -46,7 +51,41 @@ local function addSteam(vent: Instance)
 	emitters[vent] = steam
 end
 
+-- Flies the airship's meshes on a circle, nose first. Its origin part says how far, how high and from where it starts.
+local function flyAirship(origin: BasePart)
+	local from = origin.Position - AIRSHIP_CENTER
+	local radius, height, startAngle = Vector3.new(from.X, 0, from.Z).Magnitude, origin.Position.Y, math.atan2(from.Z, from.X)
+	RunService.RenderStepped:Connect(function()
+		local holder = origin.Parent
+		if holder == nil then
+			return
+		end
+		local now = workspace:GetServerTimeNow() % AIRSHIP_LAP_SECONDS
+		local angle = startAngle + now / AIRSHIP_LAP_SECONDS * 2 * math.pi
+		local bob = 1.5 * math.sin(now * 2 * math.pi / 14)
+		local place = AIRSHIP_CENTER + Vector3.new(math.cos(angle) * radius, height + bob, math.sin(angle) * radius)
+		local ahead = Vector3.new(-math.sin(angle), 0, math.cos(angle))
+		local frame = CFrame.lookAlong(place, ahead) * CFrame.Angles(0, -math.pi / 2, 0) -- the model's tail is at +X
+		for _, part in holder:GetChildren() do
+			if part:IsA("MeshPart") then
+				local rest = part:GetAttribute("Rest")
+				if rest == nil then
+					rest = origin.CFrame:ToObjectSpace(part.CFrame)
+					part:SetAttribute("Rest", rest)
+				end
+				part.CFrame = frame * (rest :: CFrame)
+			end
+		end
+	end)
+end
+
 function UptownLife.start()
+	for _, origin in CollectionService:GetTagged(AIRSHIP_TAG) do
+		flyAirship(origin :: BasePart)
+	end
+	CollectionService:GetInstanceAddedSignal(AIRSHIP_TAG):Connect(function(origin)
+		flyAirship(origin :: BasePart)
+	end)
 	CollectionService:GetInstanceAddedSignal(TAG):Connect(addSteam)
 	CollectionService:GetInstanceRemovedSignal(TAG):Connect(function(vent)
 		emitters[vent] = nil

@@ -62,7 +62,8 @@ local anchorBinding = scripted(player:WaitForChild("GravityLabContext"):WaitForC
 local recoverBinding = scripted(player.GravityLabContext:WaitForChild("RecoverAction"))
 local courierContext = GravityTown:WaitForChild("CourierContext")
 local interactBinding = scripted(courierContext:WaitForChild("InteractAction"))
-local rowBindings = { scripted(courierContext:WaitForChild("BoardAction1")), scripted(courierContext:WaitForChild("BoardAction2")), scripted(courierContext:WaitForChild("BoardAction3")) }
+local rowBindings = { scripted(courierContext:WaitForChild("BoardAction1")), scripted(courierContext:WaitForChild("BoardAction2")), scripted(courierContext:WaitForChild("BoardAction3")), scripted(courierContext:WaitForChild("BoardAction4")) }
+local MK2_ROW = 4 -- after the contracts; it was 3 until GT-U01 added one
 
 local function root(): BasePart
 	local character = player.Character or player.CharacterAdded:Wait()
@@ -255,13 +256,13 @@ local function courier()
 	-- Mk II, bought from the board, twice
 	press(interactBinding)
 	task.wait(0.25)
-	press(rowBindings[3])
+	press(rowBindings[MK2_ROW])
 	drive(1.5, function()
 		return Courier.getSnapshot().upgrades.MK2 == true
 	end)
 	report:FireServer("measure", "secondsToUpgrade", time() - startedAt)
-	press(rowBindings[3])
-	press(rowBindings[3])
+	press(rowBindings[MK2_ROW])
+	press(rowBindings[MK2_ROW])
 	check("D07", "buying again by hand is refused", send("BUY", "MK2") == "OWNED", refusalSince(0))
 	local mine = truth()
 	check("D11", "Mk II bought once: 80 Credits left, one wrist, the bonus is on", mine.state.credits == 80 and mine.wrists == 1 and mine.airControl == 1.15,

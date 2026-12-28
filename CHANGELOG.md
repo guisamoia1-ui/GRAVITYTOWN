@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.4.0-clockgate-square — 2026-12-26 (GT-U01, candidato; aguardando revisão dos criadores)
+**Added**
+- Quarteirão fundador de Old UPtown: praça com a torre do relógio, mercado, galeria de vidro, Tinker Row, terraço norte, jardim coberto e pátio de carga.
+- Ponte coberta de Roof 7 ao mirante da torre.
+- Caminho todo coberto entre os balcões do térreo, seguro em UP e em DOWN.
+- Dois contratos locais: Clock Parts e Fresh Fruit, 120 Credits e 1 Rep cada.
+- Quatro âncoras na praça, uma rede sobre ela e um checkpoint na torre.
+- Quinze moradores e um corgi, sem diálogo; torre cujo ponteiro mostra o tempo até a virada; sino que balança nos 10 segundos finais.
+- Suíte `GTU01` (26 verificações) e 16 testes unitários.
+
+**Changed**
+- `gt002.project.json` virou `town.project.json`, e `tools/build-gt002.ps1` virou `tools/build-town.ps1`, que não escreve sobre builds congeladas.
+- A cidade é montada a partir do jogador para fora.
+- O quadro de contratos se ajusta à altura da tela.
+- Dois testes antigos ajustados ao novo quadro e à terceira placa ([detalhe](development/qa/GT-U01-QA.md)).
+
+**Known issues**
+- Celular físico, gamepad e experiência publicada não testados. A cena tem cerca do dobro da geometria do GT-002.B.
+- O Mk II sai em 51 s no melhor caso.
+
+**Tests:** [relatório](development/qa/GT-U01-QA.md). `build/GravityLab.rbxlx` e `build/GravityTown-GT002.rbxlx` não mudaram.
+
 ## v0.3.0-old-uptown — 2026-12-26 (GT-002.B, aguardando revisão dos criadores)
 **Added**
 - Três contratos jogáveis: Local, Upper e Return, com carga visível, trava, Credits e Reputação de sessão.

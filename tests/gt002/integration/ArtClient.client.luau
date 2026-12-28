@@ -126,7 +126,7 @@ local function checkBoards()
 			frames += 1
 		end
 	end
-	check("A05", "both boards said what the HUD said, through a flip", boards == 2 and flips >= 1 and wrong == 0 and seen.UP and seen.DOWN, `{frames} frames, {boards} boards, {flips} flips, {wrong} differences {sample}`)
+	check("A05", "all three boards (street, Roof 7, tower) said what the HUD said, through a flip", boards == 3 and flips >= 1 and wrong == 0 and seen.UP and seen.DOWN, `{frames} frames, {boards} boards, {flips} flips, {wrong} differences {sample}`)
 	report:FireServer("done", "boards")
 end
 

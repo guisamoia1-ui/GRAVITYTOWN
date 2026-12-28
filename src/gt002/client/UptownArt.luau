@@ -35,6 +35,8 @@ type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [st
 local ORIGIN_TAG = "UptownArtOrigin"
 local SLICE_SECONDS = 0.004 -- building may use this much of a frame
 local EDITABLE_PATIENCE_SECONDS = 10
+local PIECES_IN_WORK = 12 -- decoded pieces held in memory at the same time
+local EDITABLES_IN_WORK = 3
 
 local LOCK_ASSET = "CargoLock"
 local DRUM_ANGLE = { OFF = 0, OPEN = 0, LOCKED = 180 } -- degrees about X, from the model's manifest
@@ -69,6 +71,28 @@ local function breathe()
 	end
 end
 
+-- Lets `width` callers through at a time, in the order in which they came. Returns enter and leave.
+local function newGate(width: number): (() -> (), () -> ())
+	local inside, line = 0, {} :: { thread }
+	return function()
+		if inside < width then
+			inside += 1
+		else
+			table.insert(line, coroutine.running())
+			coroutine.yield()
+		end
+	end, function()
+		local following = table.remove(line, 1)
+		if following then
+			task.defer(following) -- it takes this caller's place
+		else
+			inside -= 1
+		end
+	end
+end
+local enterWork, leaveWork = newGate(PIECES_IN_WORK)
+local enterEditing, leaveEditing = newGate(EDITABLES_IN_WORK)
+
 -- Builds a value once per name. Callers that arrive meanwhile wait for it; a failure is an error for each of them.
 local function once<T>(build: (string) -> T): (string) -> T
 	local values: { [string]: T } = {}
@@ -101,13 +125,9 @@ local function readBlob(name: string, pieces: number): buffer
 end
 
 -- Fills an editable object and keeps only the stored result of it. Clients have a strict memory budget for editable
--- objects, so there is one at a time, and a refusal is tried again: something else may be using the budget.
-local editing = false
+-- objects, so there are few at a time, and a refusal is tried again: something else may be using the budget.
 local function store(create: () -> any, fill: (any) -> ()): Content
-	while editing do
-		task.wait()
-	end
-	editing = true
+	enterEditing()
 	local object: any
 	local ok, result = pcall(function()
 		local deadline = os.clock() + EDITABLE_PATIENCE_SECONDS
@@ -126,7 +146,7 @@ local function store(create: () -> any, fill: (any) -> ()): Content
 	if object then
 		object:Destroy()
 	end
-	editing = false
+	leaveEditing()
 	assert(ok, result)
 	return result :: Content
 end
@@ -200,13 +220,15 @@ end
 local getMeshes = once(function(assetName: string): { MeshPart }
 	local info = index.assets[assetName]
 	assert(info, `unknown art asset "{assetName}"`)
-	-- The slow part is waiting for the engine to store each piece, so all pieces wait together.
+	-- The slow part is waiting for the engine to store each piece, so several pieces wait together.
 	local meshes: { MeshPart } = {}
 	local waiting, failure = 0, nil :: string?
 	for groupName, group in info.groups do
 		waiting += 1
 		task.spawn(function()
+			enterWork()
 			local ok, result = pcall(buildPart, assetName, groupName, group)
+			leaveWork()
 			if ok then
 				table.insert(meshes, result :: MeshPart)
 			else
@@ -311,7 +333,20 @@ local function tryDress(origin: Instance)
 	end
 end
 
--- Dresses every origin in the world, now and from now on, and builds the models that only avatars carry in advance.
+-- How far a placed model stands from a point. Whole streets are one model with its origin at 0, so the middle of its
+-- nearest piece counts, not the origin; the horizon comes after everything else.
+local function distanceTo(origin: BasePart, from: Vector3): number
+	local info = index.assets[origin:GetAttribute("Asset") :: any]
+	local nearest = math.huge
+	for _, group in if info then info.groups else {} do
+		local distance = (origin.CFrame:PointToWorldSpace(vector(group.center)) - from).Magnitude
+		nearest = math.min(nearest, if group.far then 10000 + distance else distance)
+	end
+	return nearest
+end
+
+-- Dresses every origin in the world, now and from now on. The models that only avatars carry come first: they are small
+-- and the first contract needs them within seconds. Then the world, from where the courier starts outwards.
 function UptownArt.start()
 	local startedAt = os.clock()
 	CollectionService:GetInstanceAddedSignal(ORIGIN_TAG):Connect(tryDress)
@@ -327,13 +362,28 @@ function UptownArt.start()
 				waiting -= 1
 			end)
 		end
+		local origins, distances, placed = {}, {}, {}
+		local start = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
+		local from = if start then start.Position else Vector3.zero
 		for _, origin in CollectionService:GetTagged(ORIGIN_TAG) do
-			together(tryDress, origin)
+			if origin:IsA("BasePart") then
+				table.insert(origins, origin)
+				distances[origin] = distanceTo(origin, from)
+				placed[origin:GetAttribute("Asset")] = true
+			end
 		end
+		table.sort(origins, function(a, b)
+			return distances[a] < distances[b]
+		end)
 		for assetName in index.assets do
-			together(function(name)
-				pcall(getMeshes, name) -- whoever needs the model reports the failure
-			end, assetName)
+			if not placed[assetName] then
+				together(function(name)
+					pcall(getMeshes, name) -- whoever needs the model reports the failure
+				end, assetName)
+			end
+		end
+		for _, origin in origins do
+			together(tryDress, origin)
 		end
 		while waiting > 0 do
 			task.wait()
