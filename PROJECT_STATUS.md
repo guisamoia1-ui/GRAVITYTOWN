@@ -39,7 +39,7 @@
 | Biblioteca original UPtown (assets) | 12 modelos obrigatórios e recortes opcionais em jogo; o restante só como biblioteca | [catálogo](assets/uptown/ASSET_CATALOG.md), [extração](assets/uptown/EXTRACTION_REPORT.md) — 136 GLBs, 82 READY/54 ADAPT, 38 materiais |
 | GT-002: entrega básica e evolução | IN_REVIEW — implementado e testado no Studio; falta a revisão dos criadores | [QA](development/qa/GT-002B-QA.md), [runbook](development/GT-002-RUNBOOK.md), [prompt](prompts/GT-002B-UPTOWN-FIRST.md) |
 | GT-U01: quarteirão fundador de Old UPtown | IN_REVIEW, candidato — implementado e testado no Studio; falta a revisão dos criadores | [QA](development/qa/GT-U01-QA.md), [runbook](development/GT-U01-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [PR 7](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/7) |
-| UPtown grande (GT-U02–U06) | PROPOSED | [masterplan](world/UPTOWN_MASTERPLAN.md), [roadmap](PROJECT_ROADMAP.md) |
+| UPtown grande (GT-U02–U06) | IN_REVIEW — construída localmente, U-GATE pendente | [masterplan](world/UPTOWN_MASTERPLAN.md), [roadmap](PROJECT_ROADMAP.md) |
 | GT-003: facções e Downtown | PROPOSED — adiado até U-GATE | prompts/GT-003-DUAL-FACTIONS.md |
 | GT-004-U: primeiro turno e preparo para celular | IN_REVIEW, candidato — implementado e testado no Studio; faltam a revisão dos criadores e o celular físico | [PR 8](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/8), [QA](development/qa/GT-004U-QA.md), [runbook](development/GT-004U-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-004U-FIRST-SHIFT-MOBILE.md) |
 | GT-005: progresso salvo e preflight de mundo | IN_REVIEW, candidato — implementado e testado no Studio, com armazenamento em memória; faltam o Data Store real e a revisão dos criadores | [PR 10](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/10), [QA](development/qa/GT-005-QA.md), [runbook](development/GT-005-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-005-PERSISTENCE-WORLD-PREFLIGHT.md) |
@@ -65,6 +65,12 @@ Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e
 
 **Do executor:** a build K está pronta. Aguarda a revisão dos criadores; Downtown não começa antes do U-GATE.
 
+## Direção pós-K — 28/12/2026 (plano, não mudança de runtime)
+- [Revisão K](development/GT-U06-K-DIRECTION-REVIEW.md): fase 2 funcional local na reta final; aprov. U-GATE ainda pendente. P0/P1 reais não são adiados para fase 5; estética secundária vai para Beta.
+- Próximo despacho: [L / GT-U07](prompts/GT-U07-BUILD-L-UPTOWN-GATE.md), hardening e candidata para validação consolidada. Não repetir playtest E–K. Autorizações de publish privado/settings/cloud e aprovação U-GATE são separadas.
+- [Plano de produção M–T+](development/PHASES-3-5-PRODUCTION_PLAN.md), até fase 5: Downtown M–P; integração Q–S; Beta T+. Tudo planejado, não runtime. Masterplan inferior de 4 distritos, 12 wards, equipamentos próprios, referência por tarefa e narrativa conectada. Downtown não inicia antes do U-GATE.
+- Árvore K ~1,084 GB lógica (não tamanho de pack), 14 MP4. Manter arquivo e fontes; otimização sem eliminação de histórico.
+ 
 ## Bloqueios e questões abertas
 - **Decisões para a revisão:** ativar "Enable Mesh / Image APIs" no place privado, que já existe? Só o dono pode, e sem isso a cidade publicada aparece na versão simples (GT-004U-P1).
 - P1 GT-001-T1: celular físico **NOT RUN**, adiado para o primeiro playtest privado completo (D-035). O GT-004-U cortou de 36% a 41% dos desenhos nas vistas mais pesadas, mas só um aparelho real confirma os 30 FPS.
@@ -104,3 +110,7 @@ Após D, o criador solicitou produção autônoma local, Functional Complete Fir
 
 ## GT-U06 / build K (27/12 — planejamento, executado no mesmo dia)
 Registro do planejamento; o resultado está no [QA](development/qa/GT-U06-QA.md). [Prompt K](prompts/GT-U06-BUILD-K-FUNCTIONAL-COMPLETION.md), [design](systems/GT-U06-PROGRESSION-AND-EQUIPMENT.md), [REF-K01](references/boards/REF-K01-uptown-equipment.png), [brief](references/REF-K01-EQUIPMENT-BRIEF.md). Criador deseja testar uma candidata integrada, não E–J individualmente. Executar K0–K4 após receber prompt. U-GATE não aprovado, J não publicada (última publicação registrada C), dados reais, rede, celular físico e jogador novo pendentes. Não representar o plano como K concluída; preservar versões e status posterior.
+
+
+## Handoff 28/12 — direção pós-K: Build L e fases 3–5 (planejamento)
+**Build K revisada documentalmente** ([revisão](development/GT-U06-K-DIRECTION-REVIEW.md)). [Prompt de execução L](prompts/GT-U07-BUILD-L-UPTOWN-GATE.md) e [fila de produção M–T+](development/PHASES-3-5-PRODUCTION_PLAN.md) são o despacho corrente da direção após K. L é uma candidata curta de estabilidade e fechamento de Uptown; não uma expansão estética. Ao receber o prompt do criador, reconciliar docs com a branch de execução mais recente. Candidata local K não equivale a U-GATE aprovado. Validar rede, aparelho físico e storage em ambiente privado autorizado e obter aprovação explícita antes de construir Downtown. Fase 3 M–P, fase 4 Q–S e fase 5 T+ são planejamento; não declarar implementados. Preservar conteúdo/arquivos anteriores e não tocar main, publicar ou alterar permissões/dados sem autorização específica.

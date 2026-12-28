@@ -29,3 +29,7 @@ GT006 (arte/VFX/áudio) integra passes em cada distrito, não esperar até todos
 
 ### GT-U06 / K — Fechamento funcional
 Após J, K local: licenças, equipamentos, cargas, narrativa, UX e escala. [Prompt](prompts/GT-U06-BUILD-K-FUNCTIONAL-COMPLETION.md). Após candidata funcional + validações externas/revisão explícita, avaliar U-GATE. Downtown fase 3 continua bloqueado. Não antecipar veículos, combate, facção ou comércio real.
+
+
+## Handoff 28/12 — direção pós-K: Build L e fases 3–5 (planejamento)
+**Build K revisada documentalmente** ([revisão](development/GT-U06-K-DIRECTION-REVIEW.md)). [Prompt de execução L](prompts/GT-U07-BUILD-L-UPTOWN-GATE.md) e [fila de produção M–T+](development/PHASES-3-5-PRODUCTION_PLAN.md) são o despacho corrente da direção após K. L é uma candidata curta de estabilidade e fechamento de Uptown; não uma expansão estética. Ao receber o prompt do criador, reconciliar docs com a branch de execução mais recente. Candidata local K não equivale a U-GATE aprovado. Validar rede, aparelho físico e storage em ambiente privado autorizado e obter aprovação explícita antes de construir Downtown. Fase 3 M–P, fase 4 Q–S e fase 5 T+ são planejamento; não declarar implementados. Preservar conteúdo/arquivos anteriores e não tocar main, publicar ou alterar permissões/dados sem autorização específica.
