@@ -40,3 +40,6 @@ Toda tarefa de asset/cenário/personagem/equipamento deve incluir ID/caminho/qua
 
 
 Atualização v1.1: para objetos/cidade vistos nas fitas originais UPtown, [VHS_UPTOWN_CANON.md](references/VHS_UPTOWN_CANON.md) é referência primária. Use ID VHS/timecode e abra o still, além de pranchas complementares por quadrante. Filme é ficção, não evidência técnica. Priorizar segurança/legibilidade/performance, auditando fonte original quando disponível. Não ampliar gates nem republicar vídeos completos sem autorização.
+
+## Padrão de produção escalável (D-SCALE-01, obrigatório)
+Leia [Functional Complete First](development/SCALABLE_PRODUCTION_STANDARD.md) e [política GitHub/arquivos pesados](development/REPOSITORY_ASSET_POLICY.md). Cada entrega deve fechar seu loop mínimo real e demonstrar extensão do domínio (config/IDs/registro estável + regressão). Criar serviços comuns extensíveis para Uptown/Downtown; não reescrever núcleo por distrito nem fingir feature. Agrupar polimento P2/P3 não impeditivo, privilegiar o mundo funcional amplo e coerente, manter QA/dados/segurança/desempenho e qualidade visual essencial em cada etapa. Não fazer promessas de zero bugs. Monitorar mídia e builds, preservar masters/hashes e histórico, nunca reescrever ou excluir sem autorização específica.
