@@ -122,8 +122,18 @@ for _, player in Players:GetPlayers() do
 end
 folder.Parent = ReplicatedStorage
 
+-- How much longer a route may take when a player's network is slow. Nothing on a normal one.
+local function slow(): number
+	for _, player in Players:GetPlayers() do
+		if player:GetNetworkPing() > 0.08 then
+			return 40
+		end
+	end
+	return 0
+end
+
 local function waitFor(key: string, seconds: number)
-	local deadline = os.clock() + seconds
+	local deadline = os.clock() + seconds + slow()
 	while not done[key] do
 		if os.clock() > deadline then
 			check("SETUP", `"{key}" in time`, false, `within {seconds} s`)
@@ -133,7 +143,7 @@ local function waitFor(key: string, seconds: number)
 	end
 end
 local function waitGone(role: string)
-	local deadline = os.clock() + 15
+	local deadline = os.clock() + 15 + slow()
 	while byRole[role] and byRole[role].Parent and os.clock() < deadline do
 		task.wait(0.05)
 	end

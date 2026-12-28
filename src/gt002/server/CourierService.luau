@@ -35,6 +35,7 @@ local Ledger = require(script.Parent.Ledger)
 local ProfileService = require(script.Parent.Profile.ProfileService)
 
 type Avatar = { character: Model, root: BasePart, humanoid: Humanoid }
+type Request = { action: string, id: string, giveUpAt: number }
 type Session = {
 	account: Ledger.Account?, -- nil until the profile is loaded
 	contract: ContractRules.Contract?,
@@ -45,11 +46,14 @@ type Session = {
 	deliveredInPhase: { [string]: number }, -- template id -> gravity phase of its last delivery
 	tokens: number,
 	tokensAt: number,
+	early: { Request }, -- came before their avatar did, in the order they came
 }
 
 local APPEARANCE_PATIENCE = 5
 local MAX_ID_LENGTH = 64
 local TALK_STUDS = 9.5 -- the client offers a talk from 6.5; it sees its own avatar a moment earlier
+local EARLY_SECONDS = 0.6 -- how long a request waits for an avatar that is on its way
+local ON_THE_WAY = 2 -- studs a second
 
 local CourierService = {}
 
@@ -386,6 +390,42 @@ local function takeToken(session: Session): boolean
 	return true
 end
 
+-- Carries out a request, or refuses it, and tells its player. False when it has to wait.
+--
+-- The server sees an avatar later than its owner does, by some studs on a slow network. Whoever runs up to a counter and
+-- presses at once would be refused there (GT-U07-N2). So a request that comes from an avatar on the move, and is only
+-- refused for its place, waits for it a moment. Nothing is taken on trust: it is decided by the same rules, once the
+-- server itself sees the avatar at the counter.
+local function answer(player: Player, session: Session, request: Request): boolean
+	reconcile(player, session)
+	local avatar, account = avatarOf(player), session.account
+	local refusal: string?
+	if account == nil then
+		refusal = "LOADING"
+	elseif request.action ~= "CANCEL" and ProfileService.getState(player).status == "LOST" then
+		refusal = "ELSEWHERE" -- another server has this courier's profile: nothing may be earned twice
+	elseif avatar and avatar.root:GetAttribute("GT_State") ~= "RECOVERING" then
+		refusal = actions[request.action](player, session, avatar, request.id, account)
+		if refusal == "WRONG_PLACE" and os.clock() < request.giveUpAt and avatar.root.AssemblyLinearVelocity.Magnitude > ON_THE_WAY then
+			return false
+		end
+	else
+		refusal = "NOT_READY"
+	end
+	if refusal then
+		notify(player, "REFUSED", { action = request.action, reason = refusal })
+	end
+	sendState(player)
+	return true
+end
+
+-- Runs every step.
+local function answerEarly(player: Player, session: Session)
+	while session.early[1] and answer(player, session, session.early[1]) do
+		table.remove(session.early, 1)
+	end
+end
+
 local function onRequest(player: Player, action: unknown, id: unknown)
 	local session = sessions[player]
 	if session == nil or not takeToken(session) or type(action) ~= "string" then
@@ -405,26 +445,13 @@ local function onRequest(player: Player, action: unknown, id: unknown)
 		end
 		return
 	end
-	local handler = actions[action]
-	if handler == nil or type(id) ~= "string" or #id > MAX_ID_LENGTH then
+	if actions[action] == nil or type(id) ~= "string" or #id > MAX_ID_LENGTH then
 		return
 	end
-	reconcile(player, session)
-	local avatar = avatarOf(player)
-	local refusal: string?
-	if account == nil then
-		refusal = "LOADING"
-	elseif action ~= "CANCEL" and ProfileService.getState(player).status == "LOST" then
-		refusal = "ELSEWHERE" -- another server has this courier's profile: nothing may be earned twice
-	elseif avatar and avatar.root:GetAttribute("GT_State") ~= "RECOVERING" then
-		refusal = handler(player, session, avatar, id, account)
-	else
-		refusal = "NOT_READY"
+	local request = { action = action, id = id, giveUpAt = os.clock() + EARLY_SECONDS }
+	if session.early[1] or not answer(player, session, request) then
+		table.insert(session.early, request)
 	end
-	if refusal then
-		notify(player, "REFUSED", { action = action, reason = refusal })
-	end
-	sendState(player)
 end
 
 -- The one lesson of the first shift that the server can see for itself: holding a ring through the turn, or in good time
@@ -525,6 +552,7 @@ local function open(player: Player)
 		deliveredInPhase = {},
 		tokens = DeliveryConfig.RateLimit.Burst,
 		tokensAt = os.clock(),
+		early = {},
 	}
 	ProfileService.open(player, function()
 		onProfile(player)
@@ -560,6 +588,7 @@ function CourierService.start()
 	RunService.PostSimulation:Connect(function()
 		for player, session in sessions do
 			reconcile(player, session)
+			answerEarly(player, session)
 			watchLessons(player, session)
 			watchLanding(player, session)
 		end

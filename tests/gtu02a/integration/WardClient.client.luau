@@ -127,10 +127,16 @@ local function place(point: Vector3)
 	end)
 	task.wait(0.35)
 end
+-- How much longer an answer may take on a slow network. Nothing on a normal one: there the limits stay as they were.
+local function slow(): number
+	local ping = game:GetService("Players").LocalPlayer:GetNetworkPing()
+	return if ping > 0.08 then 1.2 else 0
+end
+
 local function send(action: any, id: any): string
 	local since = #refusals
 	request:FireServer(action, id)
-	waitUntil(0.8, function()
+	waitUntil(0.8 + slow(), function()
 		return #refusals > since
 	end)
 	return refusals[since + 1] or ""
@@ -146,7 +152,7 @@ local function worthNow(template: any): number
 	return (CargoRules.payout(template.credits, template.kind, contract and contract.condition or CargoRules.FULL, inTime))
 end
 local function waitStatus(status: string?): boolean
-	return waitUntil(2.5, function()
+	return waitUntil(2.5 + slow(), function()
 		local contract = contractOf()
 		return (if contract then contract.status else nil) == status
 	end)

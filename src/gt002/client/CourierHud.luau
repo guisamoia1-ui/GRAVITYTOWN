@@ -65,6 +65,12 @@ local function newAction(name: string, keys: { Enum.KeyCode }, handler: () -> ()
 	return action
 end
 
+local lastContract = "" -- the one the board was last seen with
+
+local function idOf(contract: any): string
+	return if contract then contract.id else ""
+end
+
 -- What the action button does now. The key, the button on the screen and a gamepad all end up here.
 function CourierHud.interact()
 	local view = Courier.view()
@@ -93,6 +99,7 @@ function CourierHud.interact()
 	end
 	local contract = view.snapshot.contract
 	if view.action == "OPEN_BOARD" and view.situation.terminalId then
+		lastContract = idOf(contract) -- it may have ended in this very frame: that is no reason to close the board again
 		ContractBoard.open(view.situation.terminalId)
 	elseif contract and (view.action == "PICK_UP" or view.action == "DELIVER") then
 		Courier.request(view.action, contract.id)
@@ -297,7 +304,6 @@ function CourierHud.start()
 	-- again when it corrects the client, which would press F twice. These keys only work the interface.
 	context.Parent = GravityTown
 
-	local lastContract = ""
 	local ward: string?, wardSince, wardShown = nil, 0, "CLOCKGATE" -- everybody starts there and knows it
 	local unsavedSince: number? = nil
 	local startedAt = os.clock()
@@ -477,9 +483,8 @@ function CourierHud.start()
 			end
 		end
 		-- A new contract closes the board: the next thing to press is PICK UP.
-		local id = if contract then contract.id else ""
-		if id ~= lastContract then
-			lastContract = id
+		if idOf(contract) ~= lastContract then
+			lastContract = idOf(contract)
 			ContractBoard.close()
 		end
 

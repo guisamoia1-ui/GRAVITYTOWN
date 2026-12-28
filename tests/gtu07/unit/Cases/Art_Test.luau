@@ -138,6 +138,24 @@ return function(t: any)
 		expect.truthy(ArtShelf.NEAR_STUDS > 420 + 100)
 	end)
 
+	test("GT-U07-N1 the next piece leaves when the ones before it have arrived, and nothing a client says opens the window wider", function()
+		local window = ArtShelf.WINDOW_BYTES
+		expect.truthy(window < ArtShelf.PACE_BYTES / 4)
+		expect.equal(ArtShelf.mayGo(0, 0, 10 * window), true) -- alone, whatever its size
+		expect.equal(ArtShelf.mayGo(window, 0, 1), false)
+		expect.equal(ArtShelf.mayGo(window, 1, 1), true)
+		expect.equal(ArtShelf.hear(100, 40, 70), 70)
+		expect.equal(ArtShelf.hear(100, 40, 1e12), 100) -- no further than what was sent
+		expect.equal(ArtShelf.hear(100, 40, math.huge), 100)
+		expect.equal(ArtShelf.hear(100, 40, 10), 40) -- and never back
+		for _, odd in { 0 / 0, "70", true, {}, -math.huge } :: { any } do
+			expect.equal(ArtShelf.hear(100, 40, odd), 40)
+		end
+		for _, piece in shelf:GetChildren() do
+			expect.truthy(#piece.Value <= window) -- no single piece is longer than what may be on its way
+		end
+	end)
+
 	test("one message of the drawings is short on the server's wire too, and five players at once keep their pace", function()
 		expect.truthy(ArtShelf.SERVER_PACE_BYTES >= 5 * ArtShelf.PACE_BYTES)
 		expect.equal(ArtShelf.clearAfter(10, 10, ArtShelf.SERVER_PACE_BYTES, ArtShelf.SERVER_PACE_BYTES), 11)

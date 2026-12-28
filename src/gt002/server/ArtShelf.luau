@@ -7,8 +7,10 @@
 --   * only the drawings of wards near the avatar are given, by the position the server knows, the nearest ward first;
 --   * each player has a budget of bytes that fills up again with time. It belongs to the account, so leaving and coming back
 --     does not fill it;
---   * the pieces go out one after the other at a steady pace, for each player and for the whole server, so that the game's own
---     messages never wait behind them;
+--   * the pieces go out one after the other at a steady pace, for each player and for the whole server;
+--   * no more than WINDOW_BYTES are on their way to a player at once. On a slow or lossy network everything else that the
+--     game says waits behind what is on its way, so the next piece leaves when the client says that the ones before it have
+--     arrived (GT-U07-N1). The connection sets its own pace this way, whatever it is;
 --   * whoever never says that a model arrived gets no more than UNREAD_BYTES of copies, which are thrown away after a while.
 -- What a client gets are clones in a container that only this player receives.
 
@@ -28,6 +30,8 @@ type Customer = {
 	given: { [string]: Folder }, -- waiting to go out, on the way, or there and not yet acknowledged
 	queue: { string }, -- of those, what waits
 	unread: number, -- bytes of those that went out
+	out: number, -- bytes sent to this player, all in all
+	arrived: number, -- how far into those its client says to have come
 	sending: boolean,
 	clearAt: number,
 	asks: Allowance, -- requests, not bytes
@@ -40,6 +44,7 @@ ArtShelf.NEAR_STUDS = 560 -- the client asks from 420 studs of its camera; the s
 ArtShelf.BUDGET_BYTES = 40e6 -- the whole shelf once, so that nobody who crosses the city in seconds waits for the budget
 ArtShelf.BYTES_PER_SECOND = 1e6
 ArtShelf.UNREAD_BYTES = 8e6 -- copies that one client may leave unacknowledged
+ArtShelf.WINDOW_BYTES = 300e3 -- on their way to one player at once
 ArtShelf.KEEP_SECONDS = 90 -- a client that never says GOT does not hold the copies for ever
 ArtShelf.PACE_BYTES = 1.5e6 -- a second to one player. All at once, the game's own messages would have to wait behind the drawings
 ArtShelf.SERVER_PACE_BYTES = 8e6 -- a second to all players together: five who join at once still get the full pace
@@ -70,6 +75,16 @@ end
 -- When the wire is clear again after `bytes` more, if it is clear at `clearAt`. Pure.
 function ArtShelf.clearAfter(clearAt: number, now: number, bytes: number, pace: number?): number
 	return math.max(clearAt, now) + bytes / (pace or ArtShelf.PACE_BYTES)
+end
+
+-- Whether `bytes` more may leave now. A piece larger than the window goes alone. Pure.
+function ArtShelf.mayGo(out: number, arrived: number, bytes: number): boolean
+	return arrived >= out or out - arrived + bytes <= ArtShelf.WINDOW_BYTES
+end
+
+-- How far a client has come, by what it says now: never back, and never further than what was sent. Pure.
+function ArtShelf.hear(out: number, arrived: number, said: any): number
+	return if type(said) == "number" and said == said then math.clamp(said, arrived, out) else arrived
 end
 
 -- The wards that are drawn with this model.
@@ -141,12 +156,19 @@ local function send(customer: Customer, name: string)
 	local model, folder = models[name], customer.given[name]
 	customer.unread += model.bytes
 	for _, piece in model.pieces do
+		local bytes = piece.bytes
+		while folder.Parent and not ArtShelf.mayGo(customer.out, customer.arrived, bytes) do
+			task.wait()
+		end
 		if folder.Parent == nil then
 			break -- its player has left
 		end
-		piece.value:Clone().Parent = folder
-		local now, bytes = os.clock(), piece.bytes
+		customer.out += bytes
 		sent += bytes
+		local copy = piece.value:Clone()
+		copy:SetAttribute("Upto", customer.out) -- the client says this number when the piece is there
+		copy.Parent = folder
+		local now = os.clock()
 		customer.clearAt = ArtShelf.clearAfter(customer.clearAt, now, bytes)
 		serverClearAt = ArtShelf.clearAfter(serverClearAt, now, bytes, ArtShelf.SERVER_PACE_BYTES)
 		local rest = math.max(customer.clearAt, serverClearAt) - now
@@ -226,7 +248,7 @@ local function open(player: Player)
 	box.ResetOnSpawn = false
 	box.Parent = gui
 	customers[player] = {
-		player = player, box = box, given = {}, queue = {}, unread = 0, sending = false, clearAt = 0,
+		player = player, box = box, given = {}, queue = {}, unread = 0, out = 0, arrived = 0, sending = false, clearAt = 0,
 		asks = { bytes = ArtShelf.ASKS.Max, at = os.clock() },
 	}
 end
@@ -276,6 +298,10 @@ function ArtShelf.start()
 	local request = ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Net"):WaitForChild("Art") :: RemoteEvent
 	request.OnServerEvent:Connect(function(player: Player, action: any, name: any)
 		local customer = customers[player]
+		if customer and action == "HERE" then
+			customer.arrived = ArtShelf.hear(customer.out, customer.arrived, name)
+			return
+		end
 		if customer == nil or not ArtShelf.has(name) or not mayAsk(customer) then
 			return
 		elseif action == "WANT" then

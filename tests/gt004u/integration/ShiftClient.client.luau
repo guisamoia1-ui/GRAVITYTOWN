@@ -157,8 +157,14 @@ local function contractOf(): any
 	return snapshot and snapshot.contract
 end
 
+-- How much longer an answer may take on a slow network. Nothing on a normal one: there the limits stay as they were.
+local function slow(): number
+	local ping = game:GetService("Players").LocalPlayer:GetNetworkPing()
+	return if ping > 0.08 then 1.2 else 0
+end
+
 local function waitStatus(status: string?, seconds: number?): boolean
-	return drive(seconds or 2, function()
+	return drive((seconds or 2) + slow(), function()
 		local contract = contractOf()
 		return (if contract then contract.status else nil) == status
 	end)
@@ -183,7 +189,7 @@ end
 local function send(action: any, id: any): string
 	local since = #refusals
 	request:FireServer(action, id)
-	drive(0.6, function()
+	drive(0.6 + slow(), function()
 		return #refusals > since
 	end)
 	return refusals[since + 1] or ""
@@ -196,15 +202,21 @@ local function takeContract(row: number, templateId: string): boolean
 	local opened = drive(1, function()
 		return ContractBoard.isOpen()
 	end)
-	lastTake = `{before}, board opened {opened}, refused {refusals[#refusals]}`
+	lastTake = `{before}, board opened {opened}`
 	task.wait(0.1)
+	local since = #refusals
 	press(rowBindings[row])
-	if not waitStatus("ACCEPTED") or contractOf().templateId ~= templateId then
+	local accepted = waitStatus("ACCEPTED")
+	lastTake ..= `, accepted {accepted}, refused {refusals[since + 1]}`
+	if not accepted or contractOf().templateId ~= templateId then
 		return false
 	end
 	task.wait(0.1)
+	since = #refusals
 	press(interactBinding)
-	return waitStatus("IN_TRANSIT", 2.5)
+	local taken = waitStatus("IN_TRANSIT", 2.5)
+	lastTake ..= `; board open {ContractBoard.isOpen()}, taken {taken}, refused {refusals[since + 1]}`
+	return taken
 end
 
 local function deliver(): boolean

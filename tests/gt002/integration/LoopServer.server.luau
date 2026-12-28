@@ -199,7 +199,8 @@ local function run()
 	waitFor("LATE/route", 50)
 	local rival = byRole.RIVAL
 	folder:SetAttribute("RivalMayLeave", true)
-	local deadline = os.clock() + 15
+	-- Under simulated delay the goodbye dies with the client's process, and the server only notices the silence.
+	local deadline = os.clock() + (if rival and rival:GetNetworkPing() > 0.08 then 60 else 15)
 	while rival and rival.Parent and os.clock() < deadline do
 		task.wait(0.1)
 	end

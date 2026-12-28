@@ -131,8 +131,14 @@ local function contractOf(): any
 	return snapshot and snapshot.contract
 end
 
+-- How much longer an answer may take on a slow network. Nothing on a normal one: there the limits stay as they were.
+local function slow(): number
+	local ping = game:GetService("Players").LocalPlayer:GetNetworkPing()
+	return if ping > 0.08 then 1.2 else 0
+end
+
 local function waitStatus(status: string?, seconds: number?): boolean
-	return drive(seconds or 2, function()
+	return drive((seconds or 2) + slow(), function()
 		local contract = contractOf()
 		return (if contract then contract.status else nil) == status
 	end)
@@ -147,25 +153,37 @@ end
 local function send(action: any, id: any): string
 	local since = #refusals
 	request:FireServer(action, id)
-	drive(0.6, function()
+	drive(0.6 + slow(), function()
 		return #refusals > since
 	end)
 	return refusals[since + 1] or ""
 end
 
+local lastTake = "" -- how far taking a contract got, for the report
 local function takeContract(row: number, templateId: string): boolean
+	local since, at = #refusals, root().Position
 	press(interactBinding)
-	drive(1, function()
+	local opened = drive(1, function()
 		return ContractBoard.isOpen()
 	end)
 	task.wait(0.1)
 	press(rowBindings[row])
-	if not waitStatus("ACCEPTED") or contractOf().templateId ~= templateId then
+	local accepted = waitStatus("ACCEPTED")
+	lastTake = `took {templateId} at {at}: board opened {opened}, accepted {accepted} after {lastDrive}, refused {refusals[since + 1]}`
+	if not accepted or contractOf().templateId ~= templateId then
 		return false
 	end
 	task.wait(0.1)
 	press(interactBinding)
-	return waitStatus("IN_TRANSIT", 2.5)
+	local taken = waitStatus("IN_TRANSIT", 2.5)
+	lastTake ..= `, in transit {taken}`
+	return taken
+end
+
+-- The last report must be out before this client is gone; on a slow network that takes a moment.
+local function leave()
+	task.wait(slow() / 2)
+	StudioTestService:LeaveTest()
 end
 
 local function deliver(): boolean
@@ -210,7 +228,7 @@ function roles.COURIER()
 	goTo(0.5, -5)
 	takeContract(1, "LOCAL")
 	goTo(0, 5)
-	check("P01", "delivered and paid", deliver() and credits() == 100, describe())
+	check("P01", "delivered and paid", deliver() and credits() == 100, `{describe()}; {lastTake}`)
 	check("P01", "\"saved\" appears", saved(8), describe())
 	local record = ask:InvokeServer("stored")
 	check("P01", "and by then the store really has it", record.data.credits == 100 and record.data.delivered.LOCAL == 1 and record.session ~= nil, `{record.data.credits} Credits, revision {record.revision}`)
@@ -230,7 +248,7 @@ function roles.COURIER()
 	local paid = waitStatus(nil)
 	check("P02", "paid at once although the store is failing", paid and credits() == 220, describe())
 	report:FireServer("done", "route")
-	StudioTestService:LeaveTest() -- the same moment: nothing on this client waits for the save
+	leave() -- the same moment: nothing on this client waits for the save
 end
 
 function roles.RETURNED()
@@ -334,7 +352,7 @@ function roles.VETERAN()
 	task.wait(1.5) -- the request limit fills up again
 	check("P01", "takes a cargo it will not deliver", takeContract(2, "UPPER"), `{contractOf() and contractOf().status}`)
 	report:FireServer("done", "route")
-	StudioTestService:LeaveTest()
+	leave()
 end
 
 function roles.VETERAN2()
@@ -364,7 +382,7 @@ function roles.DAMAGED()
 	goTo(0, 5)
 	check("P02", "a guest can work, and nothing ever claims to be saved", deliver() and credits() == 100 and not Courier.getSave().saved, describe())
 	report:FireServer("done", "route")
-	StudioTestService:LeaveTest()
+	leave()
 end
 
 root()

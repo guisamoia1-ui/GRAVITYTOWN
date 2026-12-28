@@ -136,8 +136,14 @@ local function contractOf(): any
 	return snapshot and snapshot.contract
 end
 
+-- How much longer an answer may take on a slow network. Nothing on a normal one: there the limits stay as they were.
+local function slow(): number
+	local ping = game:GetService("Players").LocalPlayer:GetNetworkPing()
+	return if ping > 0.08 then 1.2 else 0
+end
+
 local function waitStatus(status: string?, seconds: number?): boolean
-	return drive(seconds or 2, function()
+	return drive((seconds or 2) + slow(), function()
 		local contract = contractOf()
 		return (if contract then contract.status else nil) == status
 	end)
@@ -161,7 +167,7 @@ end
 local function send(action: any, id: any): string
 	local since = #notices
 	request:FireServer(action, id)
-	drive(0.5, function()
+	drive(0.5 + slow(), function()
 		return refusalSince(since) ~= ""
 	end)
 	return refusalSince(since)
@@ -173,15 +179,19 @@ local function hud(name: string): string
 	return if label and label.Visible then label.Text else ""
 end
 
+local lastTake = "" -- how far taking a contract got, for the report
 -- Opens the board here, takes the offer in this row and picks the cargo up, all with key presses.
 local function takeContract(row: number, templateId: string): boolean
+	local since, button = #notices, player.PlayerGui.CourierHud.InteractButton.Text
 	press(interactBinding)
-	drive(1, function()
+	local opened = drive(1, function()
 		return ContractBoard.isOpen()
 	end)
 	task.wait(0.1)
 	press(rowBindings[row])
-	if not waitStatus("ACCEPTED") or contractOf().templateId ~= templateId then
+	local accepted = waitStatus("ACCEPTED")
+	lastTake = `button {button}, board opened {opened}, accepted {accepted}, refused {refusalSince(since)}`
+	if not accepted or contractOf().templateId ~= templateId then
 		return false
 	end
 	task.wait(0.1)
@@ -242,7 +252,7 @@ local function courier()
 	check("D09", "UPPER delivered on Roof 7", deliver() and Courier.getSnapshot().credits == 240 and Courier.getSnapshot().reputation == 3, hud("Wallet"))
 
 	-- RETURN: drop back when DOWN
-	check("D10", "takes RETURN at Roof 7", takeContract(1, "RETURN"), `{contractOf() and contractOf().status}`)
+	check("D10", "takes RETURN at Roof 7", takeContract(1, "RETURN"), `{contractOf() and contractOf().status}, {lastTake}`)
 	waitUntil(phaseStart(3) + 0.1)
 	drive(9, function()
 		local y = root().Position.Y

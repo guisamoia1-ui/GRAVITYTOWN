@@ -119,10 +119,17 @@ local function waitUntil(seconds: number, ready: () -> any): boolean
 	end
 	return false
 end
+-- How much longer an answer may take on a slow network. Nothing on a normal one: there the limits stay as they were.
+local function slow(): number
+	local ping = game:GetService("Players").LocalPlayer:GetNetworkPing()
+	return if ping > 0.08 then 1.2 else 0
+end
+
 local function place(point: Vector3)
 	ask:InvokeServer("place", point)
+	local near = 6 + slow() * 12 -- a falling avatar is seen here some studs later
 	waitUntil(2, function()
-		return (root().Position - point).Magnitude < 6
+		return (root().Position - point).Magnitude < near
 	end)
 	task.wait(0.35)
 end
@@ -145,7 +152,7 @@ end
 local function send(action: any, id: any): string
 	local since = #refusals
 	request:FireServer(action, id)
-	waitUntil(0.8, function()
+	waitUntil(0.8 + slow(), function()
 		return #refusals > since
 	end)
 	return refusals[since + 1] or ""
@@ -155,7 +162,7 @@ local function contractOf(): any
 	return snapshot and snapshot.contract
 end
 local function waitStatus(status: string?): boolean
-	return waitUntil(2.5, function()
+	return waitUntil(2.5 + slow(), function()
 		local contract = contractOf()
 		return (if contract then contract.status else nil) == status
 	end)
@@ -522,6 +529,9 @@ function roles.RIVAL()
 	local art = net:WaitForChild("Art") :: RemoteEvent
 	local box = player.PlayerGui:WaitForChild("ArtShelf", 10)
 	local index = HttpService:JSONDecode((ReplicatedStorage.GT002ArtData.Index :: StringValue).Value)
+	waitUntil(5 + slow() * 50, function() -- what this client asked for on its way here has come
+		return #box:GetChildren() == 0
+	end)
 	local seenThere: { [string]: number } = {}
 	box.ChildAdded:Connect(function(child: Instance)
 		seenThere[child.Name] = (seenThere[child.Name] or 0) + 1
@@ -541,7 +551,7 @@ function roles.RIVAL()
 	for _ = 1, 60 do
 		art:FireServer("WANT", asked)
 	end
-	waitUntil(10, function()
+	waitUntil(10 + slow() * 40, function() -- there the nearer wards come first, one window at a time
 		return seenThere[asked] ~= nil
 	end)
 	task.wait(1)
@@ -557,7 +567,7 @@ function roles.RIVAL()
 			table.insert(names, `{name} x{count}`)
 		end
 	end
-	check("F03", "the shelf gives a model once, however often it is asked, and nothing else", seenThere[asked] == 1 and #names == 0, table.concat(names, ", "))
+	check("F03", "the shelf gives a model once, however often it is asked, and nothing else", seenThere[asked] == 1 and #names == 0, `{seenThere[asked]} of {asked} {table.concat(names, ", ")}`)
 	art:FireServer("GOT", asked)
 	check("F03", "and takes it back when it has arrived", waitUntil(5, function()
 		return box:FindFirstChild(asked) == nil
@@ -566,13 +576,14 @@ function roles.RIVAL()
 	waitUntil(200, function()
 		return folder:GetAttribute("Dressed")
 	end)
-	local other: Player? = nil
-	for _, somebody in Players:GetPlayers() do
-		other = if somebody ~= player then somebody else other
-	end
 	atCounter("DISPATCH_GROUND")
-	check("G05", "sees what COURIER wears", other and waitUntil(6, function()
-		return modelOf(other :: Player, "MK3") and modelOf(other :: Player, "LINEKEEPER") and modelOf(other :: Player, "WINDRUNNER") and modelOf(other :: Player, "FREIGHT_HARNESS")
+	check("G05", "sees what COURIER wears", waitUntil(6 + slow() * 5, function()
+		for _, somebody in Players:GetPlayers() do -- LATE may be here already
+			if somebody ~= player and modelOf(somebody, "MK3") and modelOf(somebody, "LINEKEEPER") and modelOf(somebody, "WINDRUNNER") and modelOf(somebody, "FREIGHT_HARNESS") then
+				return true
+			end
+		end
+		return false
 	end), "")
 	report:FireServer("done", "route")
 end

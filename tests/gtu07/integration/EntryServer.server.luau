@@ -30,6 +30,7 @@ type Tap = { kind: string, at: number, since: number, registered: boolean, worst
 
 local ARRIVES_WITHIN = 0.62 -- the client gives a press up after 0.6 s
 local LONGEST_ANSWER = 0.5 -- seconds that a message of the game may take there and back while the drawings travel
+local LONGEST_ANSWER_SLOW = 1.2 -- the same on a slow network, where one lost packet alone costs two trips more
 local FIRST_STEP = 12 -- seconds after joining: the clock needs up to 8 of them (SyncGate)
 
 local checks: { { id: string, name: string, pass: boolean, detail: string } } = {}
@@ -132,7 +133,8 @@ report.OnServerInvoke = function(player: Player, kind: any, value: any): any
 		measures[name] = value
 		check("E01", `{name}: the avatar walks soon after joining`, entry.movedAt ~= nil and (entry.movedAt :: number) < FIRST_STEP, string.format("%.1f s", entry.movedAt or -1))
 		check("E02", `{name}: every press that the engine saw reaches the server`, #lost == 0, `{#taps - #unseen - #lost} of {#taps - #unseen}; {table.concat(lost, "; ")}`)
-		check("E03", `{name}: the game's messages do not wait behind the drawings`, value.answerWorst < LONGEST_ANSWER, string.format("median %.0f ms, worst %.0f ms", value.answerMedian * 1000, value.answerWorst * 1000))
+		local longest = if player:GetNetworkPing() > 0.08 then LONGEST_ANSWER_SLOW else LONGEST_ANSWER
+		check("E03", `{name}: the game's messages do not wait behind the drawings`, value.answerWorst < longest, string.format("median %.0f ms, worst %.0f ms", value.answerMedian * 1000, value.answerWorst * 1000))
 		check("E04", `{name}: a contract can be taken and carried while the town is still being drawn`, value.carriedAt ~= nil, string.format("carried %.1f s after joining, plaza drawn at %.1f s", value.carriedAt or -1, value.drawnAt or -1))
 		entry.done = true
 	elseif kind == "counter" then
