@@ -3,7 +3,7 @@
 > O que **existe e funciona** na build mais nova. O planejamento dos 16 bairros continua na [topologia](UPTOWN_TOPOLOGY.md).
 > `OPEN` quer dizer: tem rua, colisão, rotas de ida e volta, checkpoint e trabalho pago, e passou na suíte `WARD`. Não quer dizer aprovado pelos criadores.
 
-**Build K: 16 de 16 bairros abertos,** os mesmos da build J. O que mudou foi o trabalho: licenças, cargas e a missão The Last Page.
+**Build L: 16 de 16 bairros abertos,** com os mesmos trabalhos da build K. Os 22 portões entre eles são percorridos pela suíte `LINKS` com carga normal, frágil, pesada e expressa.
 
 | Bairro | Distrito | Estado | Trabalho que sai dele | Pessoas com nome |
 |---|---|---|---|---|
