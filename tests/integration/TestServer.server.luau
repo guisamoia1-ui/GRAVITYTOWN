@@ -340,7 +340,11 @@ local function run()
 		end
 		local anchoredBeforeLeaving = false
 		-- Under simulated delay the goodbye dies with the client's process, and the server only notices the silence.
-		local deadline = os.clock() + (if late and late:GetNetworkPing() > 0.08 then 60 else 20)
+		local patience = 20
+		for _, player in Players:GetPlayers() do
+			patience = if player:GetNetworkPing() > 0.08 then 60 else patience
+		end
+		local deadline = os.clock() + patience
 		while os.clock() < deadline and late and late.Parent do
 			local root = rootOf(late)
 			if root and root:GetAttribute("GT_State") == "ANCHORED" then

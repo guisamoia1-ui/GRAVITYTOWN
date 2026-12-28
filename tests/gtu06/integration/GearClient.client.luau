@@ -529,7 +529,7 @@ function roles.RIVAL()
 	local art = net:WaitForChild("Art") :: RemoteEvent
 	local box = player.PlayerGui:WaitForChild("ArtShelf", 10)
 	local index = HttpService:JSONDecode((ReplicatedStorage.GT002ArtData.Index :: StringValue).Value)
-	waitUntil(5 + slow() * 50, function() -- what this client asked for on its way here has come
+	waitUntil(45 + slow() * 40, function() -- what this client asked for on its way here has come: about 22 s of drawings
 		return #box:GetChildren() == 0
 	end)
 	local seenThere: { [string]: number } = {}
