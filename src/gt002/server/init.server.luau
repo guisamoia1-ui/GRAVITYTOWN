@@ -6,3 +6,4 @@ require(game:GetService("ReplicatedStorage"):WaitForChild("GravityTown").Atlas).
 require(script.ArtShelf).start()
 require(script.Crowd).start()
 require(script.CourierService).start()
+require(script.Field).start()

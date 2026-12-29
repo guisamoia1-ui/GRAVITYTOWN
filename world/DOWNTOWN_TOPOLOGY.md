@@ -26,7 +26,7 @@ Uptown cresce para oeste e para cima. Downtown começa a leste, 300 studs abaixo
 3. Todo poço tem rede ou piso de parada em cima e embaixo, corrimão na borda, placa com a fase e uma escada coberta ao lado.
 4. Uma área segura com checkpoint, pelo menos dois endereços com trabalho e um marco que se reconhece de longe.
 5. Nenhum poço passa de um terço de uma fase subindo. O maior do plano, The Drain, tem 230 studs: 8,8 s.
-6. Porta fechada se diz fechada: The Divide em Dropgate, os trilhos e The Abyss têm placa e luz apagada, nunca um marcador do guia.
+6. Porta fechada se diz fechada: os trilhos e The Abyss têm placa e luz apagada, nunca um marcador do guia. The Divide, em Dropgate, **abriu na build Q** ([sistemas](../systems/GT-W-WORLD-SYSTEMS.md)).
 
 ## 3. Ligações
 Estimativas pelas medidas de Uptown: 16 studs/s a pé, três studs de escada coberta para cada stud de altura, queda a 60 e subida a 26. **Não são tempos medidos.** Cada uma será medida em blocos cinza antes de receber arte.
@@ -127,7 +127,7 @@ Cada bairro é uma planta em `src/gt002/art/wards/` e um arquivo de dados em `sr
 | Echo Archive | 925, −760, 120 | as estantes de cartas devolvidas |
 
 **Diferenças do papel**
-- The Divide, em Dropgate, e The Abyss, em Lantern Ward, são portões fechados, com placa. Nenhum marcador do guia aponta para eles.
+- The Abyss, em Lantern Ward, é um portão fechado, com placa. Nenhum marcador do guia aponta para ele. The Divide, em Dropgate, também era até a build P; **desde a Q ele abre** e leva ao Lift Exchange.
 - Os trens são peças paradas. Nenhum anda, e nenhum texto promete que andem.
 - As águas de Lantern Ward são tiras fixas, sem efeito que se mexa.
 - As rotas de desafio de cada equipamento não foram feitas (GT-D-G1 no backlog).

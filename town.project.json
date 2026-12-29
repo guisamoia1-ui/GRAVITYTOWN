@@ -92,7 +92,8 @@
       "UptownEntryTestServer": { "$path": "tests/gtu07/integration/EntryServer.server.luau" },
       "UptownEarlyTestServer": { "$path": "tests/gtu07/integration/EarlyServer.server.luau" },
       "SidesTestServer": { "$path": "tests/gtd/integration/SidesServer.server.luau" },
-      "WorldTestServer": { "$path": "tests/gtw/integration/WorldServer.server.luau" }
+      "WorldTestServer": { "$path": "tests/gtw/integration/WorldServer.server.luau" },
+        "WorldTestHands": { "$path": "tests/gtw/integration/WorldHands.luau" }
     },
     "ServerStorage": {
       "$className": "ServerStorage",
@@ -109,7 +110,8 @@
       "UnitTestGTU02A": { "$path": "tests/gtu02a/unit" },
       "UnitTestGTU06": { "$path": "tests/gtu06/unit" },
       "UnitTestGTU07": { "$path": "tests/gtu07/unit" },
-      "UnitTestGTD": { "$path": "tests/gtd/unit" }
+      "UnitTestGTD": { "$path": "tests/gtd/unit" },
+      "UnitTestGTW": { "$path": "tests/gtw/unit" }
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",

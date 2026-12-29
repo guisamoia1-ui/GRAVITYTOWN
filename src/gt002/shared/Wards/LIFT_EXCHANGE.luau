@@ -28,7 +28,7 @@ return {
 			cargo = { asset = "CrateMedium", labelKey = "cargo.gauge" },
 		},
 	},
-	folk = { Loader = 2, Plimm = 2 },
+	folk = { Loader = 2, Plimm = 2, Tansy = 3 },
 	text = {
 		["ward.LIFT_EXCHANGE"] = "Lift Exchange",
 		["ward.LIFT_EXCHANGE.about"] = "Neutral ground: where the crossing touches the bottom",
@@ -52,10 +52,14 @@ return {
 		["sign.lift.low"] = "FREIGHT LIFT",
 		["sign.exchangedrop.up"] = "EXCHANGE DROP  ·  UP ONLY",
 		["sign.to.span.up"] = "INSPECTION BRIDGE",
+		["sign.to.salvage"] = "SALVAGE YARD",
+		["sign.yard.safe"] = "SAFE HERE  ·  TOOLS ON LOAN",
+		["sign.yard.limit"] = "RECLAIMER AT WORK  ·  IT TAKES CARGO, NOT COURIERS",
 		["sign.to.downtown"] = "DOWNTOWN  ·  DROPGATE",
 
 		["speaker.Greta"] = "GRETA",
 		["speaker.Brannock"] = "BRANNOCK",
+		["speaker.Tansy"] = "TANSY",
 		["speaker.Loader"] = "BIG TOBY",
 		["speaker.Plimm"] = "MR. PLIMM",
 
@@ -69,6 +73,9 @@ return {
 		["say.brannock.talk1"] = "My father ran this engine, and his mother. We've never once agreed which end is the top.",
 		["say.brannock.talk2"] = "A lift doesn't care who's on it. It cares how many.",
 		["say.brannock.talk3"] = "Hear that? No? That's how it ought to sound.",
+		["say.tansy.talk1"] = "It was built to bring lost things back. Nobody told it when to stop.",
+		["say.tansy.talk2"] = "Shield when the lamp goes red. Or go up with everything else, it never looks up.",
+		["say.tansy.talk3"] = "It took my hat once. Put it on a shelf, very neatly. Number and all.",
 		["say.loader.talk1"] = "Lift with the knees. When it's UP, lift with the hat.",
 		["say.loader.talk2"] = "Everything heavy in the city's been through these two hands. It says thank you in the morning, my back.",
 		["say.plimm.talk1"] = "One up, one down. One up, one down. Don't talk to me. One up...",

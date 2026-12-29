@@ -11,6 +11,9 @@
 -- are never saved: whoever leaves with a cargo has lost the contract, and everybody starts at the arrival of their side.
 --
 -- A new courier has no side yet: no account, no avatar and nothing to earn until one of the two was chosen and stored.
+--
+-- Work that is not a contract of a counter (server/Field) comes in through register, hook, addState, resume and award: it
+-- goes through the same requests with the same checks, and what it pays is written here like everything else.
 
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -26,6 +29,7 @@ local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local CargoRules = require(GravityTown.CargoRules)
 local ContractRules = require(GravityTown.ContractRules)
 local DeliveryConfig = require(GravityTown.DeliveryConfig)
+local FieldConfig = require(GravityTown.FieldConfig)
 local FirstShift = require(GravityTown.FirstShift)
 local Gear = require(GravityTown.Gear)
 local Objective = require(GravityTown.Objective)
@@ -40,7 +44,7 @@ local LandingWatch = require(script.Parent.LandingWatch)
 local Ledger = require(script.Parent.Ledger)
 local ProfileService = require(script.Parent.Profile.ProfileService)
 
-type Avatar = { character: Model, root: BasePart, humanoid: Humanoid }
+export type Avatar = { character: Model, root: BasePart, humanoid: Humanoid }
 type Request = { action: string, id: string, giveUpAt: number }
 type Session = {
 	account: Ledger.Account?, -- nil until the profile is loaded and has a side
@@ -70,6 +74,27 @@ local stateEvent = net:WaitForChild("State") :: RemoteEvent
 local noticeEvent = net:WaitForChild("Notice") :: RemoteEvent
 
 local sessions: { [Player]: Session } = {}
+
+-- What the work in the field adds (server/Field).
+type Hooks = {
+	busy: { (player: Player) -> string? }, -- why this courier can take no contract and change no gear now
+	motion: { (player: Player) -> ("HEAVY" | "PLAIN")? }, -- what they carry in the field weighs; PLAIN: nobody's gear counts
+	ended: { (player: Player, contract: ContractRules.Contract, status: string, reason: string) -> () },
+	delivered: { (player: Player, contract: ContractRules.Contract) -> () },
+	left: { (player: Player) -> () },
+}
+local hooks: Hooks = { busy = {}, motion = {}, ended = {}, delivered = {}, left = {} }
+local fieldStates: { [string]: (player: Player) -> any } = {}
+
+local function busyWith(player: Player): string?
+	for _, ask in hooks.busy do
+		local reason = ask(player)
+		if reason then
+			return reason
+		end
+	end
+	return nil
+end
 
 -- The living avatar of a player, or nil.
 local function avatarOf(player: Player): Avatar?
@@ -101,7 +126,12 @@ function CourierService.getSnapshot(player: Player): any
 		return nil
 	end
 	local contract = session.contract
+	local field: { [string]: any } = {}
+	for name, ask in fieldStates do
+		field[name] = ask(player)
+	end
 	return {
+		field = field,
 		faction = account.faction,
 		credits = account.credits,
 		reputation = account.reputation,
@@ -167,8 +197,12 @@ local function applyMotion(player: Player, session: Session)
 	if avatar == nil or account == nil then
 		return
 	end
-	local heavy = contract ~= nil and contract.template.kind == "HEAVY" and ContractRules.hasCargo(contract)
-	GearStats.write(avatar.root, Gear.stats(account.loadout, if heavy then CargoRules.HEAVY_CONTROL else nil))
+	local heavy, plain = contract ~= nil and contract.template.kind == "HEAVY" and ContractRules.hasCargo(contract), false
+	for _, ask in hooks.motion do
+		local motion = ask(player)
+		heavy, plain = heavy or motion == "HEAVY", plain or motion == "PLAIN"
+	end
+	GearStats.write(avatar.root, Gear.stats(if plain then {} else account.loadout, if heavy then CargoRules.HEAVY_CONTROL else nil))
 end
 
 local function wearGear(player: Player, session: Session)
@@ -191,6 +225,9 @@ local function endContract(player: Player, session: Session, status: "FAILED" | 
 	dropRig(session)
 	wearGear(player, session)
 	notify(player, "ENDED", { reason = reason, templateId = contract.template.id })
+	for _, tell in hooks.ended do
+		tell(player, contract, status, reason)
+	end
 	sendState(player)
 end
 
@@ -225,6 +262,8 @@ function actions.ACCEPT(player, session, avatar, templateId, account)
 		return "UNKNOWN"
 	elseif session.contract then
 		return "BUSY"
+	elseif busyWith(player) then
+		return busyWith(player)
 	end
 	local terminalId = Terminals.at(avatar.root.Position, true)
 	local terminal = if terminalId then DeliveryConfig.Terminals[terminalId] else nil
@@ -352,6 +391,9 @@ function actions.DELIVER(player, session, avatar, contractId, account)
 	end
 	grantLicenses(player, account)
 	ProfileService.changed(player, true)
+	for _, tell in hooks.delivered do
+		tell(player, contract)
+	end
 	return nil
 end
 
@@ -366,8 +408,8 @@ end
 
 -- May this courier change what they wear? Only standing on a floor, without a contract, at a counter or where gravity
 -- never turns: nobody changes a harness in the air, and nobody makes a cargo lighter on the way.
-local function fittingRefusal(session: Session, avatar: Avatar): string?
-	if session.contract then
+local function fittingRefusal(player: Player, session: Session, avatar: Avatar): string?
+	if session.contract or busyWith(player) then
 		return "GEAR_BUSY"
 	elseif avatar.root:GetAttribute("GT_State") ~= "GROUNDED" then
 		return "GEAR_AIR"
@@ -388,7 +430,7 @@ function actions.BUY(player, session, avatar, gearId, account)
 	local reason = Ledger.buy(account, gearId)
 	if reason == nil then
 		-- Into an empty slot it goes at once, as the Mk II always did. A slot that is taken is the courier's choice.
-		local worn = account.loadout[item.slot] == nil and fittingRefusal(session, avatar) == nil and Ledger.equip(account, gearId) == nil
+		local worn = account.loadout[item.slot] == nil and fittingRefusal(player, session, avatar) == nil and Ledger.equip(account, gearId) == nil
 		ProfileService.changed(player, true)
 		wearGear(player, session)
 		notify(player, "BOUGHT", { gearId = gearId, worn = worn })
@@ -397,7 +439,7 @@ function actions.BUY(player, session, avatar, gearId, account)
 end
 
 function actions.EQUIP(player, session, avatar, gearId, account)
-	local reason: string? = fittingRefusal(session, avatar) or Ledger.equip(account, gearId)
+	local reason: string? = fittingRefusal(player, session, avatar) or Ledger.equip(account, gearId)
 	if reason == nil then
 		ProfileService.changed(player)
 		wearGear(player, session)
@@ -406,7 +448,7 @@ function actions.EQUIP(player, session, avatar, gearId, account)
 end
 
 function actions.UNEQUIP(player, session, avatar, gearId, account)
-	local reason: string? = fittingRefusal(session, avatar) or Ledger.unequip(account, gearId)
+	local reason: string? = fittingRefusal(player, session, avatar) or Ledger.unequip(account, gearId)
 	if reason == nil then
 		ProfileService.changed(player)
 		wearGear(player, session)
@@ -656,9 +698,108 @@ local function close(player: Player)
 			ContractRules.close(session.contract, "CANCELLED", "LEFT", time())
 		end
 		dropRig(session)
+		for _, tell in hooks.left do
+			tell(player)
+		end
 		Arrival.forget(player)
 		ProfileService.close(player)
 	end
+end
+
+-- The work in the field ---------------------------------------------------------------------------------------
+
+-- A request of the field. It is answered like any other: living avatar, known account, rate limit, one at a time.
+function CourierService.register(name: string, action: (player: Player, avatar: Avatar, id: string, account: Ledger.Account) -> string?)
+	assert(actions[name] == nil, `the action {name} exists twice`)
+	actions[name] = function(player, _, avatar, id, account)
+		return action(player, avatar, id, account)
+	end
+end
+
+function CourierService.hook(name: string, handler: any)
+	table.insert((hooks :: any)[name], handler)
+end
+
+-- `ask` says what the snapshot of a courier tells about this part of the field; nil is nothing.
+function CourierService.addState(name: string, ask: (player: Player) -> any)
+	fieldStates[name] = ask
+end
+
+CourierService.avatarOf = avatarOf
+CourierService.tell = notify
+CourierService.refresh = sendState
+
+function CourierService.accountOf(player: Player): Ledger.Account?
+	local session = sessions[player]
+	return if session and session.account and ProfileService.getState(player).status ~= "LOST" then session.account else nil
+end
+
+-- Could this courier take on something now? With an account and an avatar, and nothing in hand.
+function CourierService.isFree(player: Player): boolean
+	local session = sessions[player]
+	return session ~= nil and CourierService.accountOf(player) ~= nil and session.contract == nil and avatarOf(player) ~= nil and busyWith(player) == nil
+end
+
+-- Has this courier the cargo of a contract with them?
+function CourierService.carries(player: Player): boolean
+	local session = sessions[player]
+	return session ~= nil and session.contract ~= nil and ContractRules.hasCargo(session.contract)
+end
+
+-- Dresses an avatar and sets its motion again, after something of the field changed them.
+function CourierService.dress(player: Player)
+	local session = sessions[player]
+	if session then
+		wearGear(player, session)
+	end
+end
+
+-- Gives a contract that was lost on the way back to its owner, on the way again. It is a new contract with its own id, so
+-- the old one stays closed for good; it pays its share and no bonus. Returns the id.
+function CourierService.resume(player: Player, templateId: string, condition: number, share: number): string?
+	local session, avatar = sessions[player], avatarOf(player)
+	local template = DeliveryConfig.Templates[templateId]
+	if session == nil or avatar == nil or template == nil or not CourierService.isFree(player) then
+		return nil
+	end
+	local contract = ContractRules.resumed(HttpService:GenerateGUID(false), template, condition, share, time())
+	session.contract, session.avatar, session.recoverCount = contract, avatar, recoveriesOf(avatar)
+	session.watch = if template.kind == "FRAGILE" then LandingWatch.new() else nil
+	wearCargo(session, contract, avatar)
+	if session.rig then
+		CargoArt.setLockState(session.rig, "LOCKED")
+		CargoArt.setCondition(session.rig, contract.condition)
+	end
+	wearGear(player, session)
+	sendState(player)
+	return contract.id
+end
+
+-- Is this courier paid for this kind of work again?
+function CourierService.mayEarn(player: Player, kind: string): boolean
+	local account = CourierService.accountOf(player)
+	return account ~= nil and Ledger.mayEarn(account, FieldConfig.Awards[kind], os.time())
+end
+
+-- A piece of field work is done: pays it, one occurrence once, whoever asks and however often. `startedAt` is when it
+-- began, in Unix seconds. Returns whether it was paid. A quest that waits for it goes on either way: it pays by itself.
+function CourierService.award(player: Player, kind: string, occurrence: string, startedAt: number): boolean
+	local account = CourierService.accountOf(player)
+	local receipt = if account then Ledger.award(account, FieldConfig.Awards[kind], kind, occurrence, startedAt, os.time()) else nil
+	if account == nil then
+		return false
+	elseif receipt then
+		notify(player, "RECEIPT", receipt :: any)
+	end
+	for _, name in FieldConfig.Awards[kind].counts do
+		for _, questId in Quests.waitingFor(account, name) do
+			advanceQuest(player, account, questId)
+		end
+	end
+	grantLicenses(player, account)
+	ProfileService.changed(player, true)
+	sendState(player)
+	return receipt ~= nil
 end
 
 function CourierService.start()

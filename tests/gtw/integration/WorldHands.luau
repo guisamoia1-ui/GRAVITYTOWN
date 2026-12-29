@@ -1,0 +1,94 @@
+--!strict
+-- WorldHands: what the scenes of builds R and S ask of the server, beyond WorldServer. It looks and never helps: work is
+-- done by the requests of the game, and only a clock that would take minutes is set forward here.
+
+local CollectionService = game:GetService("CollectionService")
+local ServerScriptService = game:GetService("ServerScriptService")
+
+local town = ServerScriptService:WaitForChild("GravityTownServer")
+local field = town:WaitForChild("Field")
+local FreightLift = require(field:WaitForChild("FreightLift")) :: any
+local SalvageYard = require(field:WaitForChild("SalvageYard")) :: any
+local ProfileService = require(town:WaitForChild("Profile"):WaitForChild("ProfileService"))
+local CourierService = require(town:WaitForChild("CourierService")) :: any
+local Ledger = require(town:WaitForChild("Ledger")) :: any
+local shared = game:GetService("ReplicatedStorage"):WaitForChild("GravityTown")
+local FieldConfig = require(shared.FieldConfig)
+local Quests = require(shared.Quests)
+
+return function(answers: { [string]: (player: Player, value: any) -> any }, _: any, byRole: { [string]: Player })
+	function answers.lift()
+		local state, dock = FreightLift.state()
+		return { state = state, dock = dock }
+	end
+	function answers.machine()
+		local at, mode = SalvageYard.machineAt()
+		return { at = at, mode = mode }
+	end
+	-- What is left in the world of the work in the field: things, and what hangs on avatars.
+	function answers.leftovers()
+		local things, hung = {}, 0
+		for _, part in CollectionService:GetTagged(FieldConfig.PROP_TAG) do
+			table.insert(things, tostring(part:GetAttribute("Asset")))
+		end
+		table.sort(things)
+		for _, player in byRole do
+			for _, thing in if player.Character then player.Character:GetChildren() else {} do
+				hung += if thing:IsA("Model") then 1 else 0
+			end
+		end
+		return { things = table.concat(things, " "), hung = hung }
+	end
+	-- As if the time since the last payment of this kind had passed.
+	function answers.rested(player, kind)
+		local account = ProfileService.getAccount(player)
+		if account then
+			for _, name in FieldConfig.Awards[kind].counts do
+				account.lastPaid[name] = nil
+			end
+		end
+	end
+	function answers.counts(player)
+		local account = ProfileService.getAccount(player)
+		return account and account.delivered
+	end
+	-- A piece of gear that was bought long ago, worn since then.
+	function answers.wear(player, gearId)
+		local account = ProfileService.getAccount(player)
+		account.upgrades[gearId] = true
+		Ledger.equip(account, gearId)
+		CourierService.dress(player)
+		CourierService.refresh(player)
+	end
+	function answers.gear(player)
+		local account = ProfileService.getAccount(player)
+		return { loadout = account.loadout, upgrades = account.upgrades }
+	end
+	-- Everything a quest waits for, done long ago.
+	function answers.before(player, questId)
+		local account = ProfileService.getAccount(player)
+		for _, other in Quests.before(questId) do
+			account.flags[Quests.List[other].key] = #Quests.List[other].steps + 1
+		end
+		CourierService.refresh(player)
+	end
+	-- Bytes of attributes that the root of this avatar could still take: what is predicted may hold 1024.
+	function answers.room(player)
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		local low, high = 0, 1100
+		while root and low < high do
+			local middle = (low + high + 1) // 2
+			if pcall(root.SetAttribute, root, "TestRoom", string.rep("a", middle)) then
+				low = middle
+			else
+				high = middle - 1
+			end
+			root:SetAttribute("TestRoom", nil)
+		end
+		return low
+	end
+	function answers.control(player)
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		return root and root:GetAttributes()
+	end
+end

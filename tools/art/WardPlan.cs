@@ -541,6 +541,10 @@ public class WardPlan
             case "room": Room((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), (string)a[7], D(a[8]), o); break;
             case "prop": Module((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), o); break;
             case "live": Module((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), o); Modules[Modules.Count - 1].Live = true; { WardPoint p = Point("LIVE", (string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), o); p.Look = Modules[Modules.Count - 1].Name; } break;
+            // a model that is drawn here only when the game puts one somewhere (FieldArt.luau)
+            case "bring": Module((string)a[1], 0, 0, 0, 0, null); Modules[Modules.Count - 1].Live = true; Modules[Modules.Count - 1].Name = (string)a[1]; break;
+            // a place of the work in the field: found by its id, never by what stands there (Spots.luau)
+            case "spot": Point("SPOT", (string)a[1], D(a[2]), D(a[3]), D(a[4]), a.Length > 5 && !(a[5] is Dictionary<string, object>) ? D(a[5]) : 0, null); break;
             // solid only for couriers of the other side: `side` may pass (server/Border.luau)
             case "border": { WardPiece p = Box("BORDER", (string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), D(a[7]), null); Pieces.Remove(p); Borders.Add(p); break; }
             case "ring": Ring(D(a[1]), D(a[2]), D(a[3])); break;
@@ -613,6 +617,7 @@ public class WardPlan
             KitFrame f = KitFrame.Facing(p.P[0], p.P[1], p.P[2], p.Yaw, false); double[] dot = { 0.2, 0.2, 0.2 };
             if (p.Kind == "SIGN") Part(signs, "Sign", f, p.S, (Below ? PlateBelow : Plate) + ",\"Tags\":[\"UptownSign\"]", "\"TextKey\":" + Q(p.Id), null);
             else if (p.Kind == "TERMINAL") Part(terminals, p.Id, f, new double[] { 1, 0.2, 1 }, Ghost + ",\"Tags\":[\"DeliveryTerminal\"]", "\"Id\":" + Q(p.Id), null);
+            else if (p.Kind == "SPOT") Part(terminals, p.Id, f, dot, Ghost + ",\"Tags\":[\"FieldSpot\"]", "\"Id\":" + Q(p.Id), null);
             else if (p.Kind == "LIVE") Part(folders, p.Id, f, dot, Ghost + ",\"Tags\":[\"LiveProp\"]", "\"Model\":" + Q(p.Look) + ",\"Ward\":" + Q(Id), null);
             else if (p.Kind == "VENT") Part(vents, "Vent", f, dot, Ghost + ",\"Tags\":[\"UptownVent\"]", "\"Scale\":" + N(p.S[0]), null);
             else if (p.Kind == "LIGHT") Part(lights, "Light", f, dot, Ghost, null, "{\"name\":\"PointLight\",\"className\":\"PointLight\",\"properties\":{\"Color\":[1,0.698,0.369],\"Range\":" + N(p.S[0]) + ",\"Brightness\":" + N(p.S[1]) + ",\"Shadows\":false}}");

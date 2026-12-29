@@ -5,11 +5,13 @@
 --   GROUNDED    on a floor with gravity DOWN (a stable zone is always DOWN)
 --   FREE        in the air, or pulled UP
 --   ANCHORED    held at an anchor until the player lets go
+--   RIDING      held at a seat of a carriage until it has arrived (Carriage)
 --   RECOVERING  just returned to a checkpoint: held still for a moment, then control comes back
 
 local Players = game:GetService("Players")
 
 local AnchorRules = require(script.Parent.Parent.AnchorRules)
+local Carriage = require(script.Parent.Parent.Carriage)
 local GravityClock = require(script.Parent.Parent.GravityClock)
 local GearStats = require(script.Parent.Parent.GearStats)
 local GravityConfig = require(script.Parent.Parent.GravityConfig)
@@ -194,7 +196,18 @@ function PlayerTraversal.step(
 		state.State = "FREE"
 	end
 
-	-- 2. Anchoring.
+	-- 2. A ride. Only the server gives a seat, and it ends by itself.
+	local seat = Carriage.seatOf(root, now)
+	if seat then
+		release(state, now, 0)
+		state.State = "RIDING"
+		humanoid.WalkSpeed, humanoid.JumpPower = 0, 0
+		root.AssemblyLinearVelocity = GravityMotion.holdVelocity(root.Position, seat, deltaTime, workspace.Gravity, ANCHOR)
+		TraversalState.write(root, state)
+		return
+	end
+
+	-- 3. Anchoring.
 	updateAnchoring(state, root.Position, anchorPressed, now, stats)
 	if state.State == "ANCHORED" then
 		humanoid.WalkSpeed, humanoid.JumpPower = 0, 0 -- a jump would tug at the hold for a step
@@ -204,7 +217,7 @@ function PlayerTraversal.step(
 		return
 	end
 
-	-- 3. Loose or walking.
+	-- 4. Loose or walking.
 	humanoid.JumpPower = MOTION.JumpPower
 	local ramp = GravityMotion.ramp(clock.elapsed, MOTION.TransitionRampSeconds)
 	local speed = root.AssemblyLinearVelocity.Y

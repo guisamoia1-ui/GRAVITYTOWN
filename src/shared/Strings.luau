@@ -20,6 +20,7 @@ local en: { [string]: string } = {
 	["state.free"] = "Loose",
 	["state.grounded"] = "Grounded",
 	["state.recovering"] = "Back to safety...",
+	["state.riding"] = "Riding the lift",
 	["state.syncing"] = "Getting ready...",
 
 	["reject.NO_TARGET"] = "No anchor in reach",

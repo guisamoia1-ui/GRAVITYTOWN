@@ -53,8 +53,9 @@
       ["prop", "Bench", 340, 0, -6, -90, {}], ["prop", "Bench", 340, 0, -20, -90, {}], ["prop", "Telescope", 342, 0, 6, 90, {}], ["prop", "Planter", 312, 0, 5.6, 0, {}], ["prop", "Planter", 332, 0, 5.6, 0, {}], ["prop", "CrateStack", 211, 0, -18, 30, {}], ["prop", "Barrels", 304, 0, -19.6, 0, {}], ["prop", "Sacks", 218, 0, 13.6, 180, {}],
       ["lantern", 222, 10, 10], ["lantern", 250, 10, 10], ["lantern", 280, 10, 10], ["lantern", 306, 10, 10], ["lantern", 226, 10, -17], ["lantern", 252, 10, -20], ["lantern", 296, 10, -17], ["lantern", 211, 10, -4], ["lantern", 256, 10, -4], ["lantern", 341, 10, -14], ["lantern", 341, 10, 8], ["lantern", 322, 10, 12],
       ["checkpoint", "CP_BRIDGE_MARKET", 240, 0.1, 9, 8, 6], ["checkpoint", "CP_MARKET_PLAZA", 322, 0.1, 12, 8, 6], ["sign", "sign.divide.safe", 322, 8.6, 8.2, 180, 9, 1.2],
-      ["person", "Trader", "TownsfolkSimple", 232, 0, -17, 20, { "groups": ["Person2"] }], ["person", "Runner", "TownsfolkSimple", 286, 0, 9, 200, { "groups": ["Person4"] }], ["person", "Watcher", "TownsfolkSimple", 340.6, 0, 1, 90, { "groups": ["Person1"] }],
+      ["person", "Aldwyn", "Nico", 256, 0, -20, 25, {}], ["person", "Renske", "Mara", 290, 0, -20, -25, {}], ["person", "Trader", "TownsfolkSimple", 232, 0, -17, 20, { "groups": ["Person2"] }], ["person", "Runner", "TownsfolkSimple", 286, 0, 9, 200, { "groups": ["Person4"] }], ["person", "Watcher", "TownsfolkSimple", 340.6, 0, 1, 90, { "groups": ["Person1"] }],
       ["prop", "WatchTower", 203, -8, -28, 0, {}], ["prop", "WatchTower", 203, -8, 22, 0, {}],
+      ["bring", "GreatCargo"], ["bring", "LiftCar"], ["bring", "GateClosed"], ["spot", "STEADY_LIFT", 220, 0, 11], ["prop", "SteadyPost", 220, 0, 11, 0, {}], ["spot", "STEADY_PLAZA", 311, 0, 12], ["prop", "SteadyPost", 311, 0, 12, 0, {}],
       ["vent", 236, 22, -34, 1], ["vent", 300, 1, -39, 1],
 
       ["bounds", 206, 350, -14, 28, -44, 18], ["bounds", 223, 253, -14, 128, 15, 52], ["bounds", 243, 261, -14, 128, -46, -27]

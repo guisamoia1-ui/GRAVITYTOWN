@@ -33,12 +33,13 @@
         ["room", 190, 218, -32, -14, { "dir": "+z", "door": 204, "high": 12, "wide": 8 }],
         ["cover", 190, 218, 14, 22, {}],
         ["void", 194, 208, 0, 14, {}]
-      ], { "piers": -130, "portals": [["WEST_STAIR", 150, 37, "-x", 7, 9], ["DROPGATE_SIDE", 232, 22, "+x", 7, 9], ["EXCHANGE_DROP_FOOT", 177, 50, "+z", 14, 10], ["LIFT_FOOT", 201, 14, "-z", 10, 10]] }],
+      ], { "piers": -130, "portals": [["YARD_DOOR", 157, -32, "-z", 7, 9], ["WEST_STAIR", 150, 37, "-x", 7, 9], ["DROPGATE_SIDE", 232, 22, "+x", 7, 9], ["EXCHANGE_DROP_FOOT", 177, 50, "+z", 14, 10], ["LIFT_FOOT", 201, 14, "-z", 10, 10]] }],
 
       ["floor", "LiftPit", 194, 208, -1.2, 0, 14, { "mat": "LowIron" }],
       ["drop", "LiftShaft", 194, 208, 22, 224, 0, 14, [["+x", 2, 12, 209, 220]], { "ground": true }],
       ["gate", "FREIGHT_LIFT", "BRIDGE_MARKET", "LIFT_EXCHANGE", [212, 210, 7], [201, 0, 18], [207, 208.2, 209.4, 219.4, 2, 12], { "leap": true }],
-      ["prop", "LiftFrame", 201, 22, 7, 0, {}], ["box", "LiftGateLow", 196, 206, 0, 7, 13.8, 14.2, { "look": "bare" }], ["box", "LiftGateHigh", 207.8, 208.2, 210, 217, 2, 12, { "look": "bare" }], ["prop", "GateClosed", 201, 0, 14, 0, {}], ["prop", "GateClosed", 208, 210, 7, 90, {}], ["prop", "LiftFrame", 201, 62.4, 7, 0, {}], ["prop", "LiftFrame", 201, 102.8, 7, 0, {}], ["prop", "LiftFrame", 201, 143.2, 7, 0, {}], ["prop", "LiftFrame", 201, 183.6, 7, 0, {}], ["prop", "LiftWheel", 201, 225, 7, 0, {}],
+      ["zone", "LiftLow", 194, 208, -1, 13.6, 0, 14], ["zone", "LiftHigh", 194, 208, 209, 223.4, 0, 14], ["bring", "LiftCar"], ["bring", "GateClosed"], ["spot", "LIFT_LOW", 201, 0, 18], ["spot", "LIFT_HIGH", 212, 210, 7],
+      ["prop", "LiftFrame", 201, 22, 7, 0, {}], ["prop", "LiftFrame", 201, 62.4, 7, 0, {}], ["prop", "LiftFrame", 201, 102.8, 7, 0, {}], ["prop", "LiftFrame", 201, 143.2, 7, 0, {}], ["prop", "LiftFrame", 201, 183.6, 7, 0, {}], ["prop", "LiftWheel", 201, 225, 7, 0, {}],
       ["sign", "sign.lift.low", 201, 11.2, 14.4, 0, 10, 1.2],
 
       ["prop", "HazardEdge", 177, 0, 49.6, 0, {}], ["sign", "sign.exchangedrop.up", 177, 11.2, 49.2, 0, 12, 1.2],
@@ -51,10 +52,32 @@
       ["lantern", 157, 10, -20], ["lantern", 157, 10, 8], ["lantern", 157, 10, 37], ["lantern", 177, 10, 43], ["lantern", 201, 10, 44], ["lantern", 225, 10, 44], ["lantern", 225, 10, 22], ["lantern", 225, 10, -2], ["lantern", 201, 10, 18], ["lantern", 190, 10, -10],
       ["checkpoint", "CP_EXCHANGE_WEST", 157, 0.1, 26, 8, 6], ["checkpoint", "CP_EXCHANGE_EAST", 225, 0.1, 34, 8, 6],
       ["person", "Loader", "TownsfolkSimple", 222, 0, 8, -90, { "groups": ["Person1"] }], ["person", "Plimm", "TownsfolkSimple", 160, 0, -8, 90, { "groups": ["Person0"] }],
+      ["bring", "GreatCargo"], ["spot", "GREAT_BAY", 184, 0, -9], ["spot", "STEADY_EXCHANGE", 160, 0, 44], ["prop", "SteadyPost", 160, 0, 44, 0, {}],
+
+      ["portal", "YARD_EDGE", 157, 0, -44, "+z", 7, 9], ["hall", "YardWalk", "YARD_DOOR", "YARD_EDGE", {}], ["lantern", 157, 9.6, -38], ["sign", "sign.to.salvage", 157, 10.8, -31.4, 180, 10, 1.2],
+      ["deck", "Yard", 0, 24, [
+        ["cover", 146, 186, -56, -44, {}],
+        ["cover", 122, 194, -66, -56, {}],
+        ["cover", 122, 134, -108, -66, {}],
+        ["cover", 182, 194, -108, -66, {}],
+        ["cover", 122, 194, -118, -108, {}],
+        ["open", 134, 182, -108, -66, { "lamps": 21, "rings": 16 }]
+      ], { "piers": -90, "portals": [["YARD_LOBBY", 157, -44, "+z", 7, 9]] }],
+      ["prop", "HazardEdge", 154, 0, -56.4, 0, {}], ["prop", "HazardEdge", 178, 0, -56.4, 0, {}], ["sign", "sign.yard.safe", 166, 8.8, -44.6, 0, 12, 1.4], ["sign", "sign.yard.limit", 166, 11.4, -55.6, 0, 20, 1.6],
+      ["checkpoint", "CP_SALVAGE_YARD", 180, 0.1, -50, 8, 6], ["spot", "YARD_DESK", 150, 0, -49.6], ["person", "Tansy", "Greengrocer", 148, 0, -53, 30, {}],
+      ["prop", "ManifestStand", 167, 0, -50, 0, {}], ["spot", "STAND_NEUTRAL", 167, 0, -50], ["prop", "StandUptown", 126, 0, -61, 90, {}], ["spot", "STAND_UPTOWN", 128, 0, -61], ["prop", "StandDowntown", 190, 0, -61, -90, {}], ["spot", "STAND_DOWNTOWN", 188, 0, -61],
+      ["spot", "RACK_1", 128, 0, -112], ["spot", "RACK_2", 146, 0, -112], ["spot", "RACK_3", 170, 0, -112], ["spot", "RACK_4", 188, 0, -112],
+      ["prop", "GoodsShelf", 128, 0, -116.6, 0, {}], ["prop", "GoodsShelf", 146, 0, -116.6, 0, {}], ["prop", "GoodsShelf", 170, 0, -116.6, 0, {}], ["prop", "GoodsShelf", 188, 0, -116.6, 0, {}],
+      ["spot", "PAGE_1", 146, 0, -74], ["spot", "PAGE_2", 170, 0, -74], ["spot", "PAGE_3", 146, 0, -100], ["spot", "PAGE_4", 170, 0, -100], ["spot", "PAGE_5", 158, 0, -87], ["spot", "PAGE_6", 158, 0, -104],
+      ["spot", "WATCH_1", 141, 0, -73], ["spot", "WATCH_2", 175, 0, -73], ["spot", "WATCH_3", 175, 0, -101], ["spot", "WATCH_4", 141, 0, -101],
+      ["prop", "RopeDrum", 126, 0, -80, 90, {}], ["prop", "RopeDrum", 190, 0, -92, -90, {}], ["prop", "CrateStack", 126, 0, -94, 20, {}], ["prop", "CrateStack", 190, 0, -78, -15, {}], ["prop", "Winch", 158, 0, -116, 0, {}],
+      ["lantern", 152, 11, -50], ["lantern", 180, 11, -50], ["lantern", 128, 11, -61], ["lantern", 158, 11, -61], ["lantern", 188, 11, -61], ["lantern", 128, 11, -87], ["lantern", 188, 11, -87], ["lantern", 137, 11, -113], ["lantern", 158, 11, -113], ["lantern", 179, 11, -113],
+      ["bring", "Reclaimer"], ["bring", "ShieldDisc"], ["bring", "TetherWand"], ["bring", "Manifest"],
+
       ["vent", 208, 14, -33, 1.2], ["vent", 162, -1, 52, 1],
 
       ["cliff", 200, 237, -110, 75, -74, -44, {}], ["cliff", 206, 238, -110, -20, -44, 60, {}], ["cliff", 212, 237, 46, 78, -44, 72, {}],
-      ["bounds", 146, 244, -14, 26, -34, 52], ["bounds", 114, 152, -14, 124, 22, 52], ["bounds", 168, 186, -14, 124, 48, 66], ["bounds", 192, 210, -14, 228, -2, 16]
+      ["bounds", 146, 244, -14, 26, -34, 52], ["bounds", 114, 152, -14, 124, 22, 52], ["bounds", 168, 186, -14, 124, 48, 66], ["bounds", 192, 210, -14, 228, -2, 16], ["bounds", 118, 198, -14, 30, -122, -30]
     ] }
   ]
 }

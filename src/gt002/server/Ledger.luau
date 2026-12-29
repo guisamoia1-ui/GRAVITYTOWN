@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local CargoRules = require(GravityTown.CargoRules)
+local FieldConfig = require(GravityTown.FieldConfig)
 local ContractRules = require(GravityTown.ContractRules)
 local Gear = require(GravityTown.Gear)
 local Licenses = require(GravityTown.Licenses)
@@ -74,6 +75,7 @@ function Ledger.pay(account: Account, contract: ContractRules.Contract): Receipt
 	end
 	local template = contract.template
 	local credits, bonus = CargoRules.payout(template.credits, template.kind, contract.condition, ContractRules.inTime(contract))
+	credits = math.floor(credits * contract.share)
 	local receipt: Receipt = {
 		contractId = contract.id,
 		templateId = template.id,
@@ -88,6 +90,32 @@ function Ledger.pay(account: Account, contract: ContractRules.Contract): Receipt
 	account.deliveries = math.min(Ledger.MAX_COUNT, account.deliveries + 1)
 	account.delivered[template.id] = math.min(Ledger.MAX_COUNT, (account.delivered[template.id] or 0) + 1)
 	account.lastPaid[template.id] = os.time()
+	return receipt
+end
+
+-- Would work of this kind that starts now be paid? The time of the last payment is kept with the profile, so neither
+-- leaving nor another server starts it again.
+function Ledger.mayEarn(account: Account, award: FieldConfig.Award, now: number): boolean
+	local last = account.lastPaid[award.counts[1]]
+	return last == nil or now >= last + award.cooldown or now < last - award.cooldown -- the last: a clock that was set back
+end
+
+-- Pays one occurrence of field work once, and not more often than its cooldown allows. Two things stand against a second
+-- time: the receipt, and that nothing which began before the last payment of its kind is ever paid. The second one is
+-- enough by itself, also long after the receipt was forgotten (HISTORY).
+function Ledger.award(account: Account, award: FieldConfig.Award, kind: string, occurrence: string, startedAt: number, now: number): Receipt?
+	local id, last = `{kind}/{occurrence}`, account.lastPaid[award.counts[1]]
+	if account.receipts[id] or (last ~= nil and startedAt <= last) or not Ledger.mayEarn(account, award, now) then
+		return nil
+	end
+	local receipt: Receipt = { contractId = id, templateId = kind, credits = award.credits, reputation = award.reputation }
+	Ledger.remember(account, receipt)
+	account.credits = math.min(Ledger.MAX_CREDITS, account.credits + award.credits)
+	account.reputation = math.min(Ledger.MAX_REPUTATION, account.reputation + award.reputation)
+	for _, name in award.counts do
+		account.delivered[name] = math.min(Ledger.MAX_COUNT, (account.delivered[name] or 0) + 1)
+		account.lastPaid[name] = now
+	end
 	return receipt
 end
 

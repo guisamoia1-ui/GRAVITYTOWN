@@ -21,6 +21,7 @@ local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local DisplayClock = require(lab:WaitForChild("DisplayClock"))
 local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
+local FieldGuide = require(script.Parent.FieldGuide)
 local Side = require(script.Parent.Side)
 
 export type View = {
@@ -28,7 +29,7 @@ export type View = {
 	situation: Objective.Situation,
 	position: Vector3,
 	remaining: number, -- seconds to the next flip
-	action: Objective.Action?,
+	action: string?, -- an Objective.Action, or a request of the field
 	target: string,
 	point: Vector3?, -- where the target is
 	way: Wayfinder.Step?, -- the next corner on the way there; nil where one simply walks towards it
@@ -37,6 +38,9 @@ export type View = {
 	hintKey: string,
 	recommend: string?, -- the contract the guide wants to be taken
 	guidance: FirstShift.Guidance?, -- set while the first shift leads
+	advice: FieldGuide.Advice?, -- of the work in the field
+	prompt: FieldGuide.Request?, -- what `action` asks the server for, when it is one of the field
+	words: { [string]: string }?, -- for the title and the hint
 }
 
 -- How safe the progress is, from the server. `saved` is only true when the store confirmed the last change.
@@ -184,9 +188,14 @@ function Courier.view(): View?
 	}
 	local guidance = if guide then guide.guide(snapshot, situation) else nil
 	local objective = guidance or Objective.current(snapshot, situation)
-	local action = if guidance and guidance.action then guidance.action else Objective.action(snapshot, terminalId)
+	local action: string? = if guidance and guidance.action then guidance.action else Objective.action(snapshot, terminalId)
 	if guide then
-		action = guide.action(snapshot, situation, action)
+		action = guide.action(snapshot, situation, action :: any)
+	end
+	local advice, words = FieldGuide.read(snapshot, position, situation.ward), nil :: { [string]: string }?
+	local prompt = if advice and action ~= "PICK_UP" and action ~= "DELIVER" and not (advice.weak and action == "OPEN_BOARD") then advice.prompt else nil
+	if prompt then
+		action = prompt.action
 	end
 	local target, titleKey, hintKey = objective.target, objective.titleKey, objective.hintKey
 	local point = positionOf(target)
@@ -205,8 +214,19 @@ function Courier.view(): View?
 		elseif step and step.deliver then
 			target = DeliveryConfig.Templates[step.deliver].origin
 			point, pointKey = positionOf(target), `terminal.{target}`
+		elseif step and step.field then
+			local place = FieldGuide.placeOf(step.field)
+			if place then
+				target, point, pointKey = place.target, place.point, place.pointKey
+			end
 		end
 		titleKey, hintKey = `quest.{questId}`, `quest.{questId}.todo.{index}`
+	end
+	-- Work in the field that has begun leads, unless a contract is in hand. The first shift waits meanwhile.
+	if advice and advice.lead and snapshot.contract == nil then
+		local first = advice.lead
+		guidance = nil
+		target, point, pointKey, titleKey, hintKey, words = first.target, first.point, first.pointKey, first.titleKey, first.hintKey, first.words
 	end
 	local way = if point then wayTo(target, point, position, clock.phase, clock.remaining) else nil
 	if way and way.leap == clock.phase then
@@ -228,6 +248,9 @@ function Courier.view(): View?
 		hintKey = hintKey,
 		recommend = if guidance then guidance.recommend else nil,
 		guidance = guidance,
+		advice = advice,
+		prompt = prompt,
+		words = words,
 	}
 end
 

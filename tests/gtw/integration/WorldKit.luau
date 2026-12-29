@@ -28,8 +28,10 @@ T.Courier = Courier
 T.player = player
 T.town = town
 T.refusals = {} :: { string }
+T.answers = {} :: { { action: string, reason: string } }
+T.states = 0
 T.receipts = {} :: { any }
-T.notices = {} :: { { kind: string, data: any } }
+T.notices = {} :: { { kind: string, data: any, at: number } }
 
 -- A stick that only this suite moves.
 local moveBinding: any = Instance.new("InputBinding")
@@ -60,10 +62,14 @@ LogService.MessageOut:Connect(function(message, kind)
 		report:FireServer("problem", message)
 	end
 end)
+(request.Parent :: any).State.OnClientEvent:Connect(function()
+	T.states += 1
+end)
 Courier.onNotice(function(kind: string, data: any)
-	table.insert(T.notices, { kind = kind, data = data })
+	table.insert(T.notices, { kind = kind, data = data, at = os.clock() })
 	if kind == "REFUSED" then
 		table.insert(T.refusals, data.reason)
+		table.insert(T.answers, { action = data.action, reason = data.reason })
 	elseif kind == "RECEIPT" then
 		table.insert(T.receipts, data)
 	end
@@ -129,6 +135,26 @@ function T.place(point: Vector3): boolean
 		return T.motion() == "GROUNDED"
 	end)
 end
+-- Dies, and waits for the new avatar to stand.
+function T.die(): boolean
+	local old = player.Character
+	T.ask("die")
+	return T.until_(15, function()
+		local new = player.Character
+		local humanoid = if new and new ~= old then new:FindFirstChildOfClass("Humanoid") else nil
+		return humanoid ~= nil and humanoid.Health > 0 and (new :: Model):FindFirstChild("HumanoidRootPart") ~= nil and T.motion() == "GROUNDED"
+	end)
+end
+-- When the field last said this to this courier.
+function T.told(key: string): number?
+	for index = #T.notices, 1, -1 do
+		local notice = T.notices[index]
+		if notice.kind == "FIELD" and notice.data.key == key then
+			return notice.at
+		end
+	end
+	return nil
+end
 function T.at(terminal: string): Vector3
 	T.until_(20, function() -- the world arrives piece by piece
 		return Terminals.getPart(terminal) ~= nil
@@ -149,13 +175,26 @@ function T.walk(point: Vector3, seconds: number, near: number?): boolean
 	return reached
 end
 
+-- The refusal of this very request, or "". Every answer ends with a state, and a refusal comes before it: a state that
+-- belongs to something else is told apart by waiting a moment longer.
 function T.send(action: string, id: any): string
-	local since = #T.refusals
+	local since, states = #T.answers, T.states
 	request:FireServer(action, id)
-	T.until_(0.9, function()
-		return #T.refusals > since
+	local function refusal(): string?
+		for index = since + 1, #T.answers do
+			if T.answers[index].action == action then
+				return T.answers[index].reason
+			end
+		end
+		return nil
+	end
+	T.until_(4, function()
+		return refusal() ~= nil or T.states > states
 	end)
-	return T.refusals[since + 1] or ""
+	T.until_(0.5, function()
+		return refusal() ~= nil
+	end)
+	return refusal() or ""
 end
 function T.fire(action: string, id: any?)
 	request:FireServer(action, id)

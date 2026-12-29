@@ -19,6 +19,7 @@ export type Snapshot = {
 	licenses: { [string]: number }?,
 	flags: { [string]: number }?, -- how far each quest is (Quests)
 	shiftSkipped: boolean?,
+	field: any?, -- what the work in the field says about this courier (server/Field), read by FieldGuide
 	contract: { id: string, templateId: string, status: ContractRules.Status, condition: number?, expressUntil: number? }?, -- the last one on the clock of GetServerTimeNow
 }
 

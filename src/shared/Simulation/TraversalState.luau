@@ -2,7 +2,7 @@
 -- TraversalState: one avatar's movement state, stored in attributes on its HumanoidRootPart so that it
 -- replicates and rolls back. A new character starts with none, so death and respawn leave nothing behind.
 
-export type MovementState = "GROUNDED" | "FREE" | "ANCHORED" | "RECOVERING"
+export type MovementState = "GROUNDED" | "FREE" | "ANCHORED" | "RIDING" | "RECOVERING"
 
 export type State = {
 	State: string,

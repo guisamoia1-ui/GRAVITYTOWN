@@ -23,6 +23,7 @@ export type Contract = {
 	condition: number, -- of a fragile cargo, 100 to 0
 	hitAt: number, -- when it was last hurt
 	expressUntil: number, -- deliver until then for the bonus; 0 without one
+	share: number, -- of its pay; less than 1 when it was lost and found (Rescue)
 }
 
 export type Refusal = "NO_CONTRACT" | "WRONG_CONTRACT" | "NOT_READY" | "WRONG_PLACE" | "ALREADY_DONE"
@@ -42,7 +43,17 @@ function ContractRules.new(id: string, template: DeliveryConfig.Template, now: n
 		condition = CargoRules.FULL,
 		hitAt = -math.huge,
 		expressUntil = 0,
+		share = 1,
 	}
+end
+
+-- A cargo that was lost on the way and found again: a new contract that is already on the way, without a bonus.
+function ContractRules.resumed(id: string, template: DeliveryConfig.Template, condition: number, share: number, now: number): Contract
+	local contract = ContractRules.new(id, template, now)
+	contract.status = "IN_TRANSIT"
+	contract.condition = condition
+	contract.share = math.clamp(share, 0, 1)
+	return contract
 end
 
 function ContractRules.isOpen(contract: Contract): boolean

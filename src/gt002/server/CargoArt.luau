@@ -205,6 +205,13 @@ function CargoArt.newCarry(assetName: string, torsoSize: Vector3, label: string?
 	return model
 end
 
+-- One model on an avatar, and nothing else (server/Field).
+function CargoArt.newHung(assetName: string, scale: number): Model
+	local model, origin = newRig(assetName)
+	hangAsset(origin, assetName, CFrame.identity, scale)
+	return model
+end
+
 -- Puts a rig on a limb. The model must not be parented yet; destroying it later removes the weld with it.
 function CargoArt.attach(limb: BasePart, model: Model, offset: CFrame?)
 	local origin = model.PrimaryPart

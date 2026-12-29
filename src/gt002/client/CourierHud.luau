@@ -27,6 +27,7 @@ local CityPlan = require(script.Parent.CityPlan)
 local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
 local Dialogue = require(script.Parent.Dialogue)
+local FieldHud = require(script.Parent.FieldHud)
 local GearPanel = require(script.Parent.GearPanel)
 local LedgerPanel = require(script.Parent.LedgerPanel)
 local ShiftGuide = require(script.Parent.ShiftGuide)
@@ -96,7 +97,10 @@ function CourierHud.interact()
 		LedgerPanel.close()
 		return
 	end
-	if ShiftGuide.act(view.action) then
+	if view.prompt then
+		Courier.request(view.prompt.action, view.prompt.id)
+		return
+	elseif ShiftGuide.act(view.action :: any) then
 		return
 	end
 	local contract = view.snapshot.contract
@@ -256,6 +260,8 @@ function CourierHud.start()
 			say(UptownStrings.get("toast.quest.done", { quest = UptownStrings.get(`quest.{data.questId}`) }), "+" .. reward, true)
 		elseif kind == "QUEST" and data.step == 0 then
 			say(UptownStrings.get("toast.quest"), UptownStrings.get(`quest.{data.questId}`), true, TOAST_SECONDS.bad)
+		elseif kind == "FIELD" then
+			say("", UptownStrings.get(`toast.{data.key}`, { name = data.name or "" }), true, data.long and TOAST_SECONDS.long or TOAST_SECONDS.good)
 		elseif kind == "ENDED" then
 			say("", UptownStrings.get(`ended.{data.reason}`), false)
 		elseif kind == "REFUSED" then
@@ -280,6 +286,8 @@ function CourierHud.start()
 	end
 
 	newAction("MenuAction", { Enum.KeyCode.M, Enum.KeyCode.DPadUp }, TownMenu.toggle)
+
+	local showField = FieldHud.create(gui, newAction)
 
 	ContractBoard.create(gui)
 	TownMenu.onMap = CityPlan.toggle
@@ -424,6 +432,11 @@ function CourierHud.start()
 		showWaypoint(if boardOpen or looking then nil else view, covered)
 		showToast(deltaTime)
 		local cardBottom = card.AbsolutePosition.Y - gui.AbsolutePosition.Y + card.AbsoluteSize.Y
+		-- On a phone the plate of the field stands under the card, and a message under that where it is held upright.
+		local fieldBottom = showField(view, fit, if card.Visible then cardBottom else ScreenFit.CARD.Y, not looking and not boardOpen and not TownMenu.isOpen())
+		if fit.compact and fit.portrait then
+			cardBottom = math.max(cardBottom, fieldBottom)
+		end
 		if fit.compact then
 			local area = ScreenFit.messageArea(fit, cardBottom)
 			toast.Position = UDim2.fromOffset((area.Min.X + area.Max.X) / 2, area.Min.Y)
@@ -460,9 +473,13 @@ function CourierHud.start()
 		wallet.Text = UptownStrings.get("wallet.credits", { credits = tostring(snapshot.credits) })
 			.. "   ·   "
 			.. UptownStrings.get("wallet.reputation", { reputation = tostring(snapshot.reputation) })
-		objective.Text = UptownStrings.get(view.titleKey, { place = UptownStrings.get(view.pointKey) })
 		local words = controlNames()
 		words.time = GravityClock.formatCountdown(view.remaining)
+		words.place = UptownStrings.get(view.pointKey)
+		for name, value in view.words or {} do
+			words[name] = value
+		end
+		objective.Text = UptownStrings.get(view.titleKey, words)
 		hint.Text = UptownStrings.get(view.hintKey, words)
 		if contract == nil then
 			cargo.Visible = false
