@@ -5,11 +5,14 @@
 -- It never changes the clock, money, cargo or gravity. A delivery step is done when the server's own state says that
 -- the contract was delivered, so it can be done in any order, before the step comes up or while the shift is skipped.
 -- Two players are always independent: nothing here is shared or sent to the server.
+--
+-- This one is Uptown's. FirstShift.of(faction) gives the shift of a courier's own side, with the same functions.
 
 local DeliveryConfig = require(script.Parent.DeliveryConfig)
+local LowerShift = require(script.Parent.LowerShift)
 local Objective = require(script.Parent.Objective)
 
-export type StepId = "LOCAL" | "TOWER" | "CLOCK" | "CLIP" | "PRODUCE" | "UPPER" | "RETURN" | "DONE"
+export type StepId = string -- one of Steps, or DONE
 
 -- What this player has seen in this session. Lives on the client and is never saved. Whoever comes back is recognised by
 -- what the server saved: deliveries it paid and the lesson it saw.
@@ -18,7 +21,7 @@ export type Memory = {
 	read: boolean, -- looked up at the clock with the keeper
 	gripped: boolean, -- held a ring with a lot of DOWN left: enough practice, no idle waiting
 	hung: boolean, -- held on while gravity turned UP
-	roofSeen: boolean, -- looked out from Roof 7
+	roofSeen: boolean, -- looked out from Roof 7, or down the first shaft
 }
 
 export type Guidance = {
@@ -40,6 +43,9 @@ FirstShift.Steps = { "LOCAL", "TOWER", "CLOCK", "CLIP", "PRODUCE", "UPPER", "RET
 
 -- Points that are not counters. The position is read from the world, by the anchor's Id.
 FirstShift.Places = { RING = { anchorId = "ANCHOR_SQUARE_W" } } :: { [string]: { anchorId: string } }
+
+-- The delivery after which holding a ring is a lesson.
+FirstShift.LessonAfter = "TOWER"
 
 -- With more DOWN left than this, holding a ring once is enough; with less, waiting for the turn is worth it.
 FirstShift.RING_PATIENCE_SECONDS = 22
@@ -213,9 +219,14 @@ function FirstShift.current(snapshot: Objective.Snapshot, situation: Situation, 
 	return { step = step, stage = stage, target = target, titleKey = title, hintKey = hint, recommend = recommend, action = action }
 end
 
+-- The shift of one side of the city: Steps, Places, LessonAfter, isDone, countDone, step and current.
+function FirstShift.of(faction: string?): any
+	return if faction == "DOWNTOWN" then LowerShift else FirstShift
+end
+
 -- What this moment teaches: call it on every frame, before `current`. Returns true when something new was learned.
 function FirstShift.observe(snapshot: Objective.Snapshot, situation: Situation, memory: Memory): boolean
-	if not situation.anchored or not delivered(snapshot, "TOWER") then
+	if not situation.anchored or not delivered(snapshot, FirstShift.of(snapshot.faction).LessonAfter) then
 		return false
 	end
 	if situation.phase == "UP" and not memory.hung then

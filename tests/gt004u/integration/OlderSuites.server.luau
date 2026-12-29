@@ -8,11 +8,18 @@ if not RunService:IsStudio() then
 	return
 end
 
+-- And no suite but the one of the choice is asked for a side of the city: `faction` of the test says which, or the ward
+-- it is about; Uptown when neither does.
+
 local OLDER = { GT001 = true, GT002LOOP = true, GT002ART = true, GTU01 = true, WARD = true }
 
 local ok, args = pcall(function()
 	return game:GetService("StudioTestService"):GetTestArgs()
 end)
+local CityMap = require(game:GetService("ReplicatedStorage"):WaitForChild("GravityTown"):WaitForChild("CityMap"))
+if ok and type(args) == "table" and args.suite and args.faction ~= "ASK" then
+	game:GetService("ServerStorage"):WaitForChild("GravityLabDev"):SetAttribute("Faction", args.faction or CityMap.regionOf(args.ward) or "UPTOWN")
+end
 if ok and type(args) == "table" and OLDER[args.suite] then
 	game:GetService("ReplicatedStorage"):WaitForChild("GravityTown"):SetAttribute("FirstShift", false)
 end

@@ -170,7 +170,7 @@ local function run()
 	-- FORGER's requests must leave no trace in the store either.
 	waitFor("FORGER/forged", 30)
 	local forged = stored("FORGER")
-	check("P03", "the forger's stored profile is as empty as on arrival", forged.data.credits == 0 and forged.data.reputation.UPTOWN == 0 and next(forged.data.upgrades) == nil and next(forged.data.licenses) == nil and #forged.data.receipts == 0,
+	check("P03", "the forger's stored profile is as empty as on arrival", forged.data.credits == 0 and (forged.data.reputation.UPTOWN or 0) == 0 and next(forged.data.upgrades) == nil and next(forged.data.licenses) == nil and #forged.data.receipts == 0,
 		HttpService:JSONEncode(forged.data))
 
 	-- COURIER delivers and is gone the same moment.

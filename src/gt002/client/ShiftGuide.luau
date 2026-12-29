@@ -11,11 +11,14 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local WorldRegistry = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("WorldRegistry"))
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local FirstShift = require(GravityTown:WaitForChild("FirstShift"))
+local HomeWard = require(GravityTown:WaitForChild("HomeWard"))
 local Objective = require(GravityTown:WaitForChild("Objective"))
 local Quests = require(GravityTown:WaitForChild("Quests"))
+local Regions = require(GravityTown:WaitForChild("Regions"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
@@ -24,9 +27,13 @@ local SyncGate = require(lab:WaitForChild("SyncGate"))
 local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
 local Dialogue = require(script.Parent.Dialogue)
+local Side = require(script.Parent.Side)
 local Townsfolk = require(script.Parent.Townsfolk)
 local UptownArt = require(script.Parent.UptownArt)
 local Vista = require(script.Parent.Vista)
+local WardArt = require(script.Parent.WardArt)
+
+type Lines = { [string]: { speaker: string, key: string } }
 
 -- The small talk of whoever stands at a counter (`host` of the counter), for a courier who asks.
 local TALK_LINES = 3
@@ -41,7 +48,7 @@ for _, ward in Wards.list do
 end
 
 -- What is said when a stage begins. One line each, once per session.
-local STAGE_LINES: { [string]: { speaker: string, key: string } } = {
+local UPTOWN_LINES: Lines = {
 	["LOCAL.ACCEPTED"] = { speaker = "Clerk", key = "say.clerk.pickup" },
 	["LOCAL.IN_TRANSIT"] = { speaker = "Clerk", key = "say.clerk.locked" },
 	["TOWER.TAKE"] = { speaker = "Mara", key = "say.mara.next" },
@@ -76,6 +83,10 @@ local memory = FirstShift.newMemory()
 local talked: { [string]: number } = {}
 local finished = false
 
+local function shiftOf(): any
+	return FirstShift.of(Side.get())
+end
+
 function ShiftGuide.getMemory(): FirstShift.Memory
 	return memory
 end
@@ -92,8 +103,9 @@ end
 -- "ACTIVE", "SKIPPED" or "DONE", and how many steps are behind the courier.
 function ShiftGuide.status(): (string, number, number)
 	local snapshot = Courier.getSnapshot()
-	local count = if snapshot then FirstShift.countDone(snapshot, memory) else 0
-	local total = #FirstShift.Steps
+	local shift = shiftOf()
+	local count = if snapshot then shift.countDone(snapshot, memory) else 0
+	local total = #shift.Steps
 	return if count == total then "DONE" elseif memory.skipped then "SKIPPED" else "ACTIVE", count, total
 end
 
@@ -115,25 +127,95 @@ local ROOF_LOOK = {
 	shot(Vector3.new(-48, 71, 6), Vector3.new(-300, 104, -4), Vector3.new(-49, 72, 2), Vector3.new(-300, 118, 0), 2.8, 42),
 }
 
+-- Downtown: along the counters to the bell over its net, then the whole square from the platform.
+local ARRIVAL_BELOW = {
+	shot(Vector3.new(324, -285, 20), Vector3.new(290, -291, -6), Vector3.new(315, -287, 21), Vector3.new(286, -292, -4), 3.6, 64),
+	shot(Vector3.new(276, -292, 23), Vector3.new(257, -296, -2), Vector3.new(271, -294, 21), Vector3.new(255.6, -297, -4), 3.4, 60),
+}
+local BELL_LOOK = {
+	shot(Vector3.new(326, -296, 11), Vector3.new(300, -284, 0), Vector3.new(321, -296, 14), Vector3.new(300, -280, 0), 3.4, 62),
+	shot(Vector3.new(326, -290, -14), Vector3.new(346, -310, -27), Vector3.new(331, -288, -18), Vector3.new(346, -330, -28), 3, 62),
+}
+
+local BELOW_LINES: Lines = {
+	["FIRST_DROP.ACCEPTED"] = { speaker = "Bettany", key = "say.bettany.pickup" },
+	["FIRST_DROP.IN_TRANSIT"] = { speaker = "Bettany", key = "say.bettany.locked" },
+	["FIRST_DROP.IN_TRANSIT.UP"] = { speaker = "Bettany", key = "say.bettany.locked" },
+	["BELL"] = { speaker = "Sallow", key = "say.sallow.look" },
+	["CLIP"] = { speaker = "Sallow", key = "say.sallow.ring" },
+	["CLIP.UP"] = { speaker = "Sallow", key = "say.sallow.ring.up" },
+	["CLIP.HELD"] = { speaker = "Sallow", key = "say.sallow.held" },
+	["CLIP.GRIPPED"] = { speaker = "Sallow", key = "say.sallow.gripped" },
+	["CLIP.HUNG"] = { speaker = "Sallow", key = "say.sallow.hung" },
+	["UNDER_COUNTER.TAKE"] = { speaker = "Sallow", key = "say.sallow.next" },
+	["UNDER_COUNTER.ACCEPTED"] = { speaker = "Bettany", key = "say.bettany.under" },
+	["UNDER_COUNTER.IN_TRANSIT"] = { speaker = "", key = "say.sign.bell_drop" },
+	["UNDER_COUNTER.IN_TRANSIT.UP"] = { speaker = "", key = "say.sign.bell_stair" },
+	["NIGHT_BREAD.TAKE"] = { speaker = "Marguerite", key = "say.marguerite.next" },
+	["LONG_WAY_UP.TAKE"] = { speaker = "Marguerite", key = "say.marguerite.back" },
+	["LONG_WAY_UP.IN_TRANSIT"] = { speaker = "Marguerite", key = "say.marguerite.stair" },
+	["LONG_WAY_UP.IN_TRANSIT.UP"] = { speaker = "Marguerite", key = "say.marguerite.lift" },
+	["BELT_BUCKLES.TAKE"] = { speaker = "Bettany", key = "say.bettany.yard" },
+	["BELT_BUCKLES.ACCEPTED"] = { speaker = "Dov", key = "say.dov.pickup" },
+}
+
+type Look = { speaker: string, key: string, shots: { Vista.Shot }, remember: string }
+type Script = {
+	lines: Lines,
+	welcome: string, -- on the town's own sign
+	greeting: { speaker: string, key: string }, -- after the arrival
+	arrival: { Vista.Shot },
+	look: Look, -- of the first shift
+	looks: { [string]: Look }, -- at some counters another one
+	dispatcher: string, -- who says what a new licence is worth, and the last word of the shift
+	last: string,
+	tool: { gear: string, key: string }, -- a first thing to save for
+}
+
+-- Who leads the first shift of each side, and what they say and show.
+local SCRIPTS: { [string]: Script } = {
+	UPTOWN = {
+		lines = UPTOWN_LINES,
+		welcome = "say.sign.welcome",
+		greeting = { speaker = "Clerk", key = "say.clerk.arrive" },
+		arrival = ARRIVAL,
+		look = { speaker = "Keeper", key = "say.keeper.clock", shots = TOWER_LOOK, remember = "read" },
+		looks = { ROOF7_UPPER = { speaker = "Nico", key = "say.nico.view", shots = ROOF_LOOK, remember = "roofSeen" } },
+		dispatcher = "Clerk",
+		last = "say.receive.RETURN",
+		tool = { gear = "MK2", key = "say.clerk.after" },
+	},
+	DOWNTOWN = {
+		lines = BELOW_LINES,
+		welcome = "say.sign.welcome.below",
+		greeting = { speaker = "Bettany", key = "say.bettany.arrive" },
+		arrival = ARRIVAL_BELOW,
+		look = { speaker = "Sallow", key = "say.sallow.bell", shots = BELL_LOOK, remember = "read" },
+		looks = {},
+		dispatcher = "Bettany",
+		last = "say.receive.BELT_BUCKLES",
+		tool = { gear = "SCRAP_DIAL", key = "say.bettany.after" },
+	},
+}
+
+local function scriptOf(): Script
+	return SCRIPTS[Regions.of(Side.get()).id]
+end
+
 local function look()
 	if Vista.isPlaying() then
 		Vista.cancel()
 		return
 	end
 	local view = Courier.view()
-	local roof = view ~= nil and view.situation.terminalId == "ROOF7_UPPER"
+	local at = if view then view.situation.terminalId else nil
+	local script = scriptOf()
+	local chosen = (if at then script.looks[at] else nil) or script.look
 	Dialogue.hurry() -- the view explains itself while it lasts
-	if roof then
-		Dialogue.sayOnce("Nico", "say.nico.view")
-		Vista.play(ROOF_LOOK, function()
-			memory.roofSeen = true
-		end)
-	else
-		Dialogue.sayOnce("Keeper", "say.keeper.clock")
-		Vista.play(TOWER_LOOK, function()
-			memory.read = true
-		end)
-	end
+	Dialogue.sayOnce(chosen.speaker, chosen.key)
+	Vista.play(chosen.shots, function()
+		(memory :: any)[chosen.remember] = true
+	end)
 end
 
 local function hostOf(terminalId: string?): string?
@@ -193,7 +275,7 @@ function ShiftGuide.act(action: Objective.Action?): boolean
 end
 
 local function guide(snapshot: Objective.Snapshot, situation: FirstShift.Situation): FirstShift.Guidance?
-	return FirstShift.current(snapshot, situation, memory)
+	return shiftOf().current(snapshot, situation, memory)
 end
 
 -- Where the button would do nothing, or could only cancel the cargo while its courier waits for the turn on Roof 7, the
@@ -224,7 +306,7 @@ local function meet(snapshot: Objective.Snapshot)
 	end
 	met = true
 	memory.skipped = memory.skipped or snapshot.shiftSkipped == true
-	finished = FirstShift.countDone(snapshot, memory) == #FirstShift.Steps
+	finished = shiftOf().countDone(snapshot, memory) == #shiftOf().Steps
 end
 
 local function isWalking(): boolean
@@ -233,10 +315,17 @@ local function isWalking(): boolean
 	return humanoid == nil or humanoid.MoveDirection.Magnitude >= 0.1
 end
 
+-- Is the place where couriers of this side arrive drawn by now?
+local function isDrawn(): boolean
+	local home = Regions.of(Side.get()).home
+	return UptownArt.isReady() and (home == HomeWard.id or WardArt.isShown(home))
+end
+
 local function arrive()
+	local region = Regions.of(Side.await())
 	local startedAt = os.clock()
 	local walkedAt = -math.huge
-	while not (UptownArt.isReady() and SyncGate.isOpen() and Courier.view()) do
+	while not (isDrawn() and SyncGate.isOpen() and Courier.view()) do
 		if os.clock() - startedAt > ARRIVAL_PATIENCE_SECONDS then
 			return
 		end
@@ -246,7 +335,8 @@ local function arrive()
 		task.wait()
 	end
 	local root = LocalAvatar.getRoot()
-	local start = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
+	local pad = WorldRegistry.resolveCheckpoint(region.checkpoint)
+	local start = if pad then pad.part else nil
 	local snapshot = Courier.getSnapshot()
 	if snapshot then
 		meet(snapshot)
@@ -265,10 +355,11 @@ local function arrive()
 	if not fresh then
 		return
 	end
-	Dialogue.sayOnce("", "say.sign.welcome")
-	Vista.play(ARRIVAL, function()
+	local script = scriptOf()
+	Dialogue.sayOnce("", script.welcome)
+	Vista.play(script.arrival, function()
 		if not memory.skipped then
-			Dialogue.sayOnce("Clerk", "say.clerk.arrive", nil, true)
+			Dialogue.sayOnce(script.greeting.speaker, script.greeting.key, nil, true)
 		end
 	end)
 end
@@ -281,8 +372,10 @@ function ShiftGuide.start()
 	end)
 
 	Courier.onNotice(function(kind, data)
-		if kind == "LICENSE" and UptownStrings.has(`say.clerk.license.{data.licenseId}`) then
-			Dialogue.sayOnce("Clerk", `say.clerk.license.{data.licenseId}`)
+		local dispatcher = scriptOf().dispatcher
+		local ofLicense = `say.{string.lower(dispatcher)}.license.{data and data.licenseId}`
+		if kind == "LICENSE" and UptownStrings.has(ofLicense) then
+			Dialogue.sayOnce(dispatcher, ofLicense)
 		end
 		if kind == "QUEST" then
 			tell(data)
@@ -294,7 +387,7 @@ function ShiftGuide.start()
 		local host = if template then hostOf(template.destination) else nil
 		if host then
 			Townsfolk.gesture(host)
-			local ofShift = table.find(FirstShift.Steps, data.templateId) ~= nil
+			local ofShift = table.find(shiftOf().Steps, data.templateId) ~= nil
 			if not ofShift or (not memory.skipped and not finished) then
 				Dialogue.hurry()
 				Dialogue.sayOnce(host, `say.receive.{data.templateId}`)
@@ -311,9 +404,14 @@ function ShiftGuide.start()
 		meet(view.snapshot)
 		FirstShift.observe(view.snapshot, view.situation :: FirstShift.Situation, memory)
 		local guidance = view.guidance
-		if not finished and FirstShift.countDone(view.snapshot, memory) == #FirstShift.Steps then
+		if not finished and shiftOf().countDone(view.snapshot, memory) == #shiftOf().Steps then
 			finished = true
 			ShiftGuide.onFinished()
+			local script = scriptOf()
+			Dialogue.sayOnce(script.dispatcher, script.last)
+			if not view.snapshot.upgrades[script.tool.gear] then
+				Dialogue.sayOnce(script.dispatcher, script.tool.key)
+			end
 			return
 		end
 		local now = if guidance then guidance.stage else ""
@@ -325,7 +423,7 @@ function ShiftGuide.start()
 		local before = since
 		since += deltaTime
 		if before < STAGE_SETTLE_SECONDS and since >= STAGE_SETTLE_SECONDS then
-			local line = STAGE_LINES[stage]
+			local line = scriptOf().lines[stage]
 			if line then
 				Dialogue.sayOnce(line.speaker, line.key, nil, true)
 			end

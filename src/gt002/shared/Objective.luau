@@ -4,8 +4,10 @@
 
 local ContractRules = require(script.Parent.ContractRules)
 local DeliveryConfig = require(script.Parent.DeliveryConfig)
+local Regions = require(script.Parent.Regions)
 
 export type Snapshot = {
+	faction: string?, -- UPTOWN when left out (Regions)
 	credits: number,
 	reputation: number,
 	deliveries: number,
@@ -89,7 +91,7 @@ function Objective.current(snapshot: Snapshot, situation: Situation): { target: 
 	local contract = snapshot.contract
 	if contract == nil then
 		if snapshot.deliveries == 0 then
-			local first = DeliveryConfig.FirstTerminal
+			local first = Regions.of(snapshot.faction).firstTerminal
 			local near = situation.nearestBoard == first
 			return { target = first, titleKey = "objective.first", hintKey = if near then "hint.first" else "hint.first.far" }
 		end

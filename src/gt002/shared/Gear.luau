@@ -20,13 +20,14 @@ export type Item = {
 	impact: number?, -- multiplier of what a hard landing takes from a fragile cargo
 	heavyControl: number?, -- CargoControl under a heavy cargo, instead of CargoRules.HEAVY_CONTROL
 	asset: string, -- its model
+	faction: string?, -- the side that makes and sells it (Regions); UPTOWN when left out
 }
 export type Loadout = { [string]: string } -- slot -> id
 
 local Gear = {}
 
 Gear.Slots = { "CONTROL", "ANCHOR", "CARGO", "CORE" } :: { Slot } -- wrist, waist, back, chest
-Gear.Order = { "MK2", "LINEKEEPER", "MK3", "FRAGILE_CRADLE", "FREIGHT_HARNESS", "WINDRUNNER" }
+Gear.Order = { "MK2", "LINEKEEPER", "MK3", "FRAGILE_CRADLE", "FREIGHT_HARNESS", "WINDRUNNER" } -- of Uptown
 
 Gear.List = {
 	MK2 = { id = "MK2", slot = "CONTROL", price = 300, motion = { AirControl = 1.15 }, asset = "GearMk2" },
@@ -35,7 +36,22 @@ Gear.List = {
 	FRAGILE_CRADLE = { id = "FRAGILE_CRADLE", slot = "CARGO", price = 1300, license = "GARDEN_RUNNER", motion = {}, impact = 0.5, asset = "GearCradle" },
 	FREIGHT_HARNESS = { id = "FREIGHT_HARNESS", slot = "CARGO", price = 1800, license = "HARBOR_COURIER", motion = {}, heavyControl = 0.9, asset = "GearFreight" },
 	WINDRUNNER = { id = "WINDRUNNER", slot = "CORE", price = 2800, license = "CAPITAL_COURIER", motion = { RiseSpeedCap = 30, AirSpeed = 18 }, asset = "GearWindrunner" },
+
+	-- Downtown: the same places on the body and the same numbers, from another workshop.
+	SCRAP_DIAL = { id = "SCRAP_DIAL", faction = "DOWNTOWN", slot = "CONTROL", price = 300, motion = { AirControl = 1.15 }, asset = "GearScrapDial" },
+	RIVETLINE = { id = "RIVETLINE", faction = "DOWNTOWN", slot = "ANCHOR", price = 650, license = "SMUGGLER", motion = { AnchorRange = 15, AnchorCooldown = 0.65 }, asset = "GearRivetline" },
 } :: { [string]: Item }
+
+local DOWNTOWN = { "SCRAP_DIAL", "RIVETLINE" } -- only what a counter sells already
+
+-- The pieces of one side, in the order of the catalogue.
+function Gear.orderOf(faction: string?): { string }
+	return if faction == "DOWNTOWN" then DOWNTOWN else Gear.Order
+end
+
+function Gear.isOf(item: Item, faction: string?): boolean
+	return (item.faction or "UPTOWN") == (faction or "UPTOWN")
+end
 
 -- Only what may be worn: known pieces, each in its own slot, that this courier owns. What is dropped here stays owned.
 function Gear.sanitize(loadout: any, owned: { [string]: boolean }): Loadout

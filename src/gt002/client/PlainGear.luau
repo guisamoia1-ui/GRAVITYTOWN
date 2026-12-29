@@ -49,6 +49,10 @@ local PIECES: { [string]: { Piece } } = {
 	ParcelFragile = { p("Copper", 0, 0.1, 0, 0.26, 0.2, 0.26), p("Leaf", 0, 0.34, 0, 0.26, 0.28, 0.26) },
 }
 
+for low, like in { GearScrapDial = "GearMk2", GearDualCoil = "GearMk3", GearRivetline = "GearLinekeeper", GearShockCrate = "GearCradle", GearRailHarness = "GearFreight", GearRailPack = "GearFreightPack", GearTether = "GearWindrunner", GearTetherRings = "GearWindrunnerRings" } do
+	PIECES[low] = PIECES[like] -- the same silhouette on the other side of the city
+end
+
 local PlainGear = {}
 
 function PlainGear.has(assetName: any): boolean

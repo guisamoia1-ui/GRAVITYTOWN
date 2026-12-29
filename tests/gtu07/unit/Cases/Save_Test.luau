@@ -37,6 +37,8 @@ return function(t: any)
 		expect.truthy(waitFor(3, function()
 			return server.service.getState(player).status == "READY"
 		end))
+		local account = server.service.getAccount(player)
+		account.faction = account.faction or "UPTOWN" -- a courier with a side: Reputation is kept by side
 	end
 	local function deliver(server: any, player: any, templateId: string): any
 		local contract = ContractRules.new(HttpService:GenerateGUID(false), DeliveryConfig.Templates[templateId], 0)

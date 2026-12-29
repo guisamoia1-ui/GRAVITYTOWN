@@ -3,10 +3,12 @@
 -- reading what a courier has done: every page follows from a licence, a contract or a quest that is saved already, so
 -- nothing is stored for it, nobody can claim a page, and whoever did the work before the chapter existed has the pages.
 --
--- A page needs its words: ledger.<ID> (its name), ledger.<ID>.page (written when it is done).
+-- A page needs its words: ledger.<ID> (its name), ledger.<ID>.page (written when it is done). Each side of the city has
+-- its own pages; a record without a faction reads those of Uptown.
 
 local DeliveryConfig = require(script.Parent.DeliveryConfig)
 local Quests = require(script.Parent.Quests)
+local Regions = require(script.Parent.Regions)
 
 export type Page = { id: string, license: string?, delivered: string?, quest: string? } -- all of what is given
 -- What to do next for a page: earn a licence, make a delivery, or talk to somebody. `ward` is where.
@@ -24,6 +26,16 @@ Chapter.Pages = {
 	{ id = "WHOLE_CITY", quest = "WHOLE_CITY" },
 	{ id = "LAST_PAGE", quest = "LAST_PAGE" },
 } :: { Page }
+
+-- "What Falls Must Be Carried". It holds only the pages whose district exists.
+local downtown: { Page } = {
+	{ id = "FIRST_DROP", quest = "THE_FIRST_DROP" },
+	{ id = "TIN_RECEIPT", quest = "THE_TIN_RECEIPT" },
+}
+
+function Chapter.pagesOf(faction: string?): { Page }
+	return if faction == "DOWNTOWN" then downtown else Chapter.Pages
+end
 
 -- The title of whoever has written every page. It gives nothing but the name.
 Chapter.TITLE = "ledger.title.earned"
@@ -45,7 +57,7 @@ end
 -- How many pages are written, and the first one that is not: nil when the ledger is full.
 function Chapter.progress(record: Quests.Record): (number, Page?)
 	local written, open = 0, nil :: Page?
-	for _, page in Chapter.Pages do
+	for _, page in Chapter.pagesOf(record.faction) do
 		if Chapter.isDone(record, page) then
 			written += 1
 		elseif open == nil then
@@ -65,7 +77,7 @@ local function delivery(record: Quests.Record, templateId: string): Need
 	if template.license and not holds(record, template.license) then
 		return { kind = "LICENSE", id = template.license }
 	end
-	return { kind = "DELIVER", id = templateId, ward = DeliveryConfig.Terminals[template.origin].ward or "CLOCKGATE" }
+	return { kind = "DELIVER", id = templateId, ward = DeliveryConfig.Terminals[template.origin].ward or Regions.List.UPTOWN.home }
 end
 
 -- What stands between a courier and a quest, down to the first thing that can be done now.

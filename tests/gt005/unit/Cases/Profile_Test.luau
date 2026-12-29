@@ -35,7 +35,7 @@ return function(t: any)
 		return Ledger.pay(account, contract)
 	end
 	local function worked(): any
-		local account = Ledger.new()
+		local account = Ledger.new("UPTOWN")
 		for _, id in { "LOCAL", "TOWER", "PRODUCE", "UPPER", "RETURN" } do
 			deliver(account, id)
 		end
@@ -147,7 +147,7 @@ return function(t: any)
 	end)
 
 	test("P03 a contract is paid once, also after its profile was closed and opened again", function()
-		local account = Ledger.new()
+		local account = Ledger.new("UPTOWN")
 		expect.truthy(deliver(account, "LOCAL", "one"))
 		expect.equal(deliver(account, "LOCAL", "one"), nil)
 		local back = ProfileSchema.decode(throughJson(ProfileSchema.encode(account, nil)))
@@ -156,7 +156,7 @@ return function(t: any)
 	end)
 
 	test("P03 the history of receipts stays short and the money right", function()
-		local account = Ledger.new()
+		local account = Ledger.new("UPTOWN")
 		for _ = 1, 200 do
 			deliver(account, "LOCAL")
 		end
@@ -172,7 +172,7 @@ return function(t: any)
 	end)
 
 	test("money stops at its limit instead of overflowing", function()
-		local account = Ledger.new()
+		local account = Ledger.new("UPTOWN")
 		account.credits = Ledger.MAX_CREDITS - 10
 		deliver(account, "LOCAL")
 		expect.equal(account.credits, Ledger.MAX_CREDITS)
@@ -190,7 +190,7 @@ return function(t: any)
 		expect.equal(backend:read("k").data.credits, 100)
 		expect.equal(store:save(handle, ProfileSchema.encode(account, handle.data), true), nil)
 		expect.equal(backend:read("k").session, nil)
-		expect.equal(store:save(handle, ProfileSchema.encode(Ledger.new(), nil)), "LOST") -- closed is closed
+		expect.equal(store:save(handle, ProfileSchema.encode(Ledger.new("UPTOWN"), nil)), "LOST") -- closed is closed
 		expect.equal(backend:read("k").data.credits, 100)
 	end)
 
@@ -219,8 +219,8 @@ return function(t: any)
 		local account = ProfileSchema.decode(new.data)
 		deliver(account, "LOCAL")
 		alive:save(new, ProfileSchema.encode(account, new.data))
-		expect.equal(dead:save(old, ProfileSchema.encode(Ledger.new(), nil)), "LOST")
-		expect.equal(dead:save(old, ProfileSchema.encode(Ledger.new(), nil), true), "LOST")
+		expect.equal(dead:save(old, ProfileSchema.encode(Ledger.new("UPTOWN"), nil)), "LOST")
+		expect.equal(dead:save(old, ProfileSchema.encode(Ledger.new("UPTOWN"), nil), true), "LOST")
 		expect.equal(backend:read("k").data.credits, 100)
 		expect.equal(backend:read("k").session.server, "B")
 	end)
@@ -314,7 +314,7 @@ return function(t: any)
 		local finished = {}
 		for index = 1, 4 do
 			task.spawn(function()
-				local account = Ledger.new()
+				local account = Ledger.new("UPTOWN")
 				account.credits = index
 				store:save(handle, ProfileSchema.encode(account, nil))
 				table.insert(finished, `{index}:{backend:read("k").data.credits}`)

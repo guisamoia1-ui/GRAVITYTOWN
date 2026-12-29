@@ -21,7 +21,7 @@ Set-StrictMode -Version 2
 $root = Split-Path -Parent $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $pieceLength = 180000
-Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'WardCheck.cs', 'WardArt.cs', 'EquipmentKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Web.Extensions
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'WardCheck.cs', 'WardArt.cs', 'LowerCity.cs', 'EquipmentKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Web.Extensions
 
 $catalog = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/catalog.json'), $utf8) | ConvertFrom-Json
 $districtFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/districts') -Filter '*.json' | Sort-Object Name)
@@ -52,6 +52,21 @@ function Write-Blob([string]$name, [byte[]]$bytes, [string]$folder = $data) {
     }
     return $count
 }
+
+# What only the founding block of Uptown is drawn with. Nobody of the other side downloads it: it is on the shelf too, and the
+# client asks for it when it knows which side its courier is on (UptownArt.luau).
+$below = @('Chasm') # the walls of rock around Downtown: only its own couriers see them
+$inWards = New-Object 'Collections.Generic.HashSet[string]'
+foreach ($file in Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/wards') -Filter '*.json') {
+    foreach ($section in ([IO.File]::ReadAllText($file.FullName, $utf8) | ConvertFrom-Json).sections) {
+        foreach ($command in $section.do) { if ($command[0] -eq 'person' -or $command[0] -eq 'asset') { [void]$inWards.Add([string]$command[2]) } }
+    }
+}
+$homePack = New-Object 'Collections.Generic.SortedSet[string]'
+foreach ($districtFile in $districtFiles) {
+    foreach ($place in ([IO.File]::ReadAllText($districtFile.FullName, $utf8) | ConvertFrom-Json).placements) { if (-not $inWards.Contains($place.asset)) { [void]$homePack.Add($place.asset) } }
+}
+function Get-Folder([string]$name) { if ($homePack.Contains($name) -or $below -contains $name) { $shelf } else { $data } }
 
 $textures = [ordered]@{}
 function Add-Texture([string]$name, [byte[]]$file, [int]$size) {
@@ -128,7 +143,7 @@ foreach ($entry in $catalog.assets.PSObject.Properties) {
         }
         $blob = $mesh.ToBlob()
         $info = [ordered]@{
-            pieces = Write-Blob "m.$($entry.Name).$($item.Name)" $blob
+            pieces = Write-Blob "m.$($entry.Name).$($item.Name)" $blob (Get-Folder $entry.Name)
             center = @($mesh.Center | ForEach-Object { [Math]::Round($_, 5) })
             material = $group.material
         }
@@ -153,6 +168,8 @@ foreach ($entry in $catalog.assets.PSObject.Properties) {
 # --- architecture drawn by code: one mesh per material for each composition
 foreach ($item in $catalog.kit.materials.PSObject.Properties) {
     $texture = Get-Field $item.Value 'texture'
+    $tile = Get-Field $item.Value 'tile' # of a material that only has a colour and gets its grain from a family
+    if ($null -ne $tile) { [CityKit]::StudsPerTile[$item.Name] = [double]$tile }
     $source = if ($null -ne $texture) { Get-SourcePath "assets/uptown/materials/$texture/$texture.json" }
     if ($null -ne $source) {
         $manifest = $utf8.GetString([GltfFile]::ReadFile($source)) | ConvertFrom-Json
@@ -194,7 +211,7 @@ function Add-Drawing([string]$name, $kit, [bool]$far, [string]$folder = $data) {
 }
 $planFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/wards') -Filter '*.json' | Sort-Object Name)
 foreach ($file in $planFiles) { [void][OldUptown]::Built.Add([string]([IO.File]::ReadAllText($file.FullName, $utf8) | ConvertFrom-Json).id) } # their silhouettes leave the horizon
-foreach ($name in $catalog.kit.compositions) { Add-Drawing $name ([OldUptown]::Build($name)) ($name -like 'Skyline*') }
+foreach ($name in $catalog.kit.compositions) { Add-Drawing $name ([OldUptown]::Build($name)) ($name -like 'Skyline*' -or $name -eq 'Chasm') (Get-Folder $name) }
 
 # --- the wards: one plan each (src/gt002/art/wards), checked before anything is drawn from it
 [OldUptown]::LoadKit((Join-Path $root 'src/gt002/art/ward-kit.json'))
@@ -217,11 +234,12 @@ foreach ($file in $planFiles) {
 }
 foreach ($name in $library) { Add-Drawing $name ([OldUptown]::Module($name)) $false $shelf }
 foreach ($name in [OldUptown]::Equipment) { Add-Drawing $name ([OldUptown]::DrawEquipment($name)) $false }
-$later = @($wards.Keys | ForEach-Object { "Shell$_"; "Far$_" }) + @($library) + @([OldUptown]::Equipment) # built by the client only when somebody comes near
+foreach ($picture in Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/pictures') -Filter '*.jpg' | Sort-Object Name) { Add-Texture $picture.BaseName ([IO.File]::ReadAllBytes($picture.FullName)) 512 } # real views of the game, for the screen where a side is chosen
+$later = @($wards.Keys | ForEach-Object { "Shell$_"; "Far$_" }) + @($library) + @([OldUptown]::Equipment) + $below # built by the client only when somebody comes near
 $generated = "--!strict`n-- Generated by tools/build-art.ps1 from src/gt002/art/wards. Change the plans, not this file.`n"
 [IO.File]::WriteAllText((Join-Path $target 'WardAtlas.luau'), "$($generated)return {`n$($atlas)}`n", $utf8)
 [IO.File]::WriteAllText((Join-Path $target 'WardRoutes.luau'), "$($generated)return {`n$($routes)}`n", $utf8)
-$index = [ordered]@{ version = 1; assets = $assets; textures = $textures; wards = $wards; later = $later; shelf = @($wards.Keys | ForEach-Object { "Shell$_" }) + @($library) }
+$index = [ordered]@{ version = 1; assets = $assets; textures = $textures; wards = $wards; later = $later; shelf = @($wards.Keys | ForEach-Object { "Shell$_" }) + @($library) + @($homePack) + $below; home = @($homePack); below = $below }
 [IO.File]::WriteAllText((Join-Path $data 'Index.txt'), ($index | ConvertTo-Json -Depth 8 -Compress), $utf8)
 
 # --- world: one folder per placement, with its origin and its collision boxes

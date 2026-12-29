@@ -2,15 +2,16 @@
 -- GearLook: equipment that shows what it is doing, on every avatar this client can see. Only a picture: it reads the state
 -- the server keeps on the avatar and changes nothing but lamps, the plaque, the line and the rings on this screen.
 --
---   Mk II, Mk III   the lamp is on while its courier steers through the air
---   Linekeeper      LOCKED and lit while the line holds a ring, OPEN otherwise; the line itself runs to that ring
---   Cradle          the lamp is on while something fragile is under the glass
---   Windrunner      the rings turn faster and leave two threads of wind behind while the core lifts
+--   wrist           the lamp is on while its courier steers through the air
+--   belt            LOCKED and lit while the line holds a ring, OPEN otherwise; the line itself runs to that ring
+--   cradle          the lamp is on while something fragile is under the glass
+--   chest           the rings turn faster and leave two threads of wind behind while the core lifts
 
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Gear = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Gear"))
 local WorldRegistry = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("WorldRegistry"))
 local UptownArt = require(script.Parent.UptownArt)
 local UptownStrings = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("UptownStrings"))
@@ -156,14 +157,17 @@ local function show(rig: Rig, deltaTime: number, from: Vector3)
 		return
 	end
 	local state = root:GetAttribute("GT_State")
-	if rig.gear == "LINEKEEPER" then
+	local item = Gear.List[rig.gear]
+	if item == nil then
+		return
+	elseif item.slot == "ANCHOR" then
 		light(rig, state == "ANCHORED")
 		drawLine(rig, root, state == "ANCHORED", deltaTime)
-	elseif rig.gear == "WINDRUNNER" then
+	elseif item.slot == "CORE" then
 		local lifting = state == "FREE" and root.AssemblyLinearVelocity.Y > LIFT_SPEED
 		light(rig, lifting)
 		turnRings(rig, lifting, deltaTime)
-	elseif rig.gear == "FRAGILE_CRADLE" then
+	elseif item.impact then
 		light(rig, character:FindFirstChild("CarriedCargo") ~= nil)
 	else
 		light(rig, state == "FREE")
@@ -175,14 +179,15 @@ local function add(model: Instance)
 	if not model:IsA("Model") or type(gear) ~= "string" or rigs[model] then
 		return
 	end
+	local slot = if Gear.List[gear] then Gear.List[gear].slot else nil
 	rigs[model] = {
 		model = model,
 		gear = gear,
 		angle = 0,
-		line = if gear == "LINEKEEPER" then newLine(model) else nil,
+		line = if slot == "ANCHOR" then newLine(model) else nil,
 		reach = 0,
 		ring = Vector3.zero,
-		wind = if gear == "WINDRUNNER" then newWind(model) else {},
+		wind = if slot == "CORE" then newWind(model) else {},
 	}
 end
 

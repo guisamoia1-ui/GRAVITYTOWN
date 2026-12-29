@@ -14,8 +14,9 @@ local Quests = require(GravityTown.Quests)
 -- `credits` is what was really paid. The last two say why, where the kind of cargo asked for it.
 export type Receipt = { contractId: string, templateId: string, credits: number, reputation: number, condition: number?, bonus: number? }
 export type Account = {
+	faction: string?, -- the side of this courier (Regions); nil until it was chosen, and never changed after that
 	credits: number,
-	reputation: number, -- with Uptown
+	reputation: number, -- with that side
 	upgrades: { [string]: boolean }, -- the equipment this courier owns (Gear)
 	loadout: Gear.Loadout, -- and what of it is worn, by slot
 	receipts: { [string]: Receipt }, -- by contract id: the proof that a contract was already paid
@@ -38,8 +39,9 @@ Ledger.MAX_COUNT = 1e6
 -- id is never used again. The list only tells "already delivered" from "no such contract".
 Ledger.HISTORY = 40
 
-function Ledger.new(): Account
+function Ledger.new(faction: string?): Account
 	return {
+		faction = faction,
 		credits = 0,
 		reputation = 0,
 		upgrades = {},
@@ -107,9 +109,10 @@ function Ledger.advance(account: Account, questId: string): boolean
 end
 
 -- Buys a piece of equipment. nil when it was bought: once, and never charged again. Wearing it is another matter.
+-- A piece of the other side is not on offer, whoever asks.
 function Ledger.buy(account: Account, gearId: string): ("UNKNOWN" | "OWNED" | "NEEDS_LICENSE" | "NOT_ENOUGH")?
 	local item = Gear.List[gearId]
-	if item == nil then
+	if item == nil or not Gear.isOf(item, account.faction) then
 		return "UNKNOWN"
 	elseif account.upgrades[gearId] then
 		return "OWNED"

@@ -4,7 +4,8 @@
 -- are always there, whatever this module does.
 --
 -- What a client may do is name a model. Everything else is decided here (GT-U07):
---   * only the drawings of wards near the avatar are given, by the position the server knows, the nearest ward first;
+--   * only the drawings of wards near the avatar are given, by the position the server knows, the nearest ward first, and
+--     only of its own side of the city: nobody downloads both;
 --   * each player has a budget of bytes that fills up again with time. It belongs to the account, so leaving and coming back
 --     does not fill it;
 --   * the pieces go out one after the other at a steady pace, for each player and for the whole server;
@@ -20,7 +21,12 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
-local Atlas = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Atlas"))
+local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local Atlas = require(GravityTown:WaitForChild("Atlas"))
+local CityMap = require(GravityTown:WaitForChild("CityMap"))
+local HomeWard = require(GravityTown:WaitForChild("HomeWard"))
+local Regions = require(GravityTown:WaitForChild("Regions"))
+local Arrival = require(script.Parent.Arrival)
 
 type Model = { pieces: { { value: StringValue, bytes: number } }, bytes: number, wards: { string } }
 type Allowance = { bytes: number, at: number }
@@ -41,12 +47,13 @@ local ArtShelf = {}
 
 ArtShelf.BOX = "ArtShelf" -- the container in PlayerGui
 ArtShelf.NEAR_STUDS = 560 -- the client asks from 420 studs of its camera; the server sees the avatar a moment later
-ArtShelf.BUDGET_BYTES = 40e6 -- the whole shelf once, so that nobody who crosses the city in seconds waits for the budget
+ArtShelf.BUDGET_BYTES = 55e6 -- the whole shelf of the larger side once, so that nobody who crosses the city in seconds waits for the budget
 ArtShelf.BYTES_PER_SECOND = 1e6
 ArtShelf.UNREAD_BYTES = 8e6 -- copies that one client may leave unacknowledged
 ArtShelf.WINDOW_BYTES = 300e3 -- on their way to one player at once
 ArtShelf.KEEP_SECONDS = 90 -- a client that never says GOT does not hold the copies for ever
 ArtShelf.PACE_BYTES = 1.5e6 -- a second to one player. All at once, the game's own messages would have to wait behind the drawings
+ArtShelf.HOME_PACE_BYTES = 5e6 -- the ward where this courier arrives: everybody waits for it, and nothing else is going on yet
 ArtShelf.SERVER_PACE_BYTES = 8e6 -- a second to all players together: five who join at once still get the full pace
 ArtShelf.ASKS = NumberRange.new(40, 300) -- requests a second, and at once: a client names all models of the wards around it
 local BREATH_SECONDS = 0.05
@@ -92,11 +99,13 @@ function ArtShelf.wardsOf(name: string): { string }
 	return if models[name] then table.clone(models[name].wards) else {}
 end
 
--- How far this point is from the nearest ward that is drawn with the model.
-function ArtShelf.distance(name: string, point: Vector3): number
+-- How far this point is from the nearest ward that is drawn with the model; with `region`, of that side of the city.
+function ArtShelf.distance(name: string, point: Vector3, region: string?): number
 	local best = math.huge
 	for _, ward in models[name].wards do
-		best = math.min(best, Atlas.distanceTo(ward, point))
+		if region == nil or CityMap.regionOf(ward) == region then
+			best = math.min(best, Atlas.distanceTo(ward, point))
+		end
 	end
 	return best
 end
@@ -109,7 +118,7 @@ end
 
 local function positionOf(player: Player): Vector3?
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-	return if root and root:IsA("BasePart") then root.Position else nil
+	return if root and root:IsA("BasePart") then root.Position else Arrival.startOf(player) -- the avatar is on its way
 end
 
 -- Takes so many bytes from the budget of this account. false, and nothing taken, when there are not enough left.
@@ -155,6 +164,8 @@ end
 local function send(customer: Customer, name: string)
 	local model, folder = models[name], customer.given[name]
 	customer.unread += model.bytes
+	local region = Arrival.regionOf(customer.player)
+	local ofHome = region ~= nil and table.find(model.wards, Regions.of(region).home) ~= nil
 	for _, piece in model.pieces do
 		local bytes = piece.bytes
 		while folder.Parent and not ArtShelf.mayGo(customer.out, customer.arrived, bytes) do
@@ -169,7 +180,7 @@ local function send(customer: Customer, name: string)
 		copy:SetAttribute("Upto", customer.out) -- the client says this number when the piece is there
 		copy.Parent = folder
 		local now = os.clock()
-		customer.clearAt = ArtShelf.clearAfter(customer.clearAt, now, bytes)
+		customer.clearAt = ArtShelf.clearAfter(customer.clearAt, now, bytes, if ofHome then ArtShelf.HOME_PACE_BYTES else nil)
 		serverClearAt = ArtShelf.clearAfter(serverClearAt, now, bytes, ArtShelf.SERVER_PACE_BYTES)
 		local rest = math.max(customer.clearAt, serverClearAt) - now
 		if rest > BREATH_SECONDS then -- small pieces go together
@@ -186,10 +197,10 @@ end
 -- Of what waits, the place in the queue of the ward that is nearest now: whoever moved on does not wait for the street they
 -- left.
 local function nextOf(customer: Customer): number
-	local at = positionOf(customer.player)
+	local at, region = positionOf(customer.player), Arrival.regionOf(customer.player)
 	local best, bestDistance = 1, math.huge
 	for index, name in if at then customer.queue else {} do
-		local distance = ArtShelf.distance(name, at :: Vector3)
+		local distance = ArtShelf.distance(name, at :: Vector3, region)
 		if distance < bestDistance then
 			best, bestDistance = index, distance
 		end
@@ -199,7 +210,8 @@ end
 
 local function put(customer: Customer, name: string)
 	local model, at = models[name], positionOf(customer.player)
-	if customer.given[name] or at == nil or ArtShelf.distance(name, at) > ArtShelf.NEAR_STUDS then
+	local region = Arrival.regionOf(customer.player)
+	if customer.given[name] or at == nil or region == nil or ArtShelf.distance(name, at, region) > ArtShelf.NEAR_STUDS then
 		return -- it is on its way, or it has no business there; a client that comes near asks again
 	end
 	if not ArtShelf.spend(customer.player.UserId, model.bytes) then
@@ -262,6 +274,12 @@ local function readWards()
 		if model and not table.find(model.wards, ward) then
 			table.insert(model.wards, ward)
 		end
+	end
+	for _, name in index.home do
+		add(name, HomeWard.id)
+	end
+	for _, name in index.below or {} do
+		add(name, Regions.List.DOWNTOWN.home)
 	end
 	for ward in index.wards do
 		add(`Shell{ward}`, ward)

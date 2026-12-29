@@ -22,6 +22,7 @@ local KeyTap = require(lab:WaitForChild("KeyTap"))
 local SyncGate = require(lab:WaitForChild("SyncGate"))
 local Atlas = require(GravityTown:WaitForChild("Atlas"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
+local Regions = require(GravityTown:WaitForChild("Regions"))
 local CityPlan = require(script.Parent.CityPlan)
 local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
@@ -29,6 +30,7 @@ local Dialogue = require(script.Parent.Dialogue)
 local GearPanel = require(script.Parent.GearPanel)
 local LedgerPanel = require(script.Parent.LedgerPanel)
 local ShiftGuide = require(script.Parent.ShiftGuide)
+local Side = require(script.Parent.Side)
 local TownMenu = require(script.Parent.TownMenu)
 local UiKit = require(script.Parent.UiKit)
 local Vista = require(script.Parent.Vista)
@@ -231,11 +233,6 @@ function CourierHud.start()
 
 	ShiftGuide.onFinished = function()
 		say(UptownStrings.get("shift.done"), UptownStrings.get("shift.done.about"), true, TOAST_SECONDS.long)
-		Dialogue.sayOnce("Clerk", "say.receive.RETURN")
-		local snapshot = Courier.getSnapshot()
-		if snapshot and not snapshot.upgrades.MK2 then
-			Dialogue.sayOnce("Clerk", "say.clerk.after")
-		end
 	end
 
 	Courier.onNotice(function(kind, data)
@@ -285,11 +282,8 @@ function CourierHud.start()
 	newAction("MenuAction", { Enum.KeyCode.M, Enum.KeyCode.DPadUp }, TownMenu.toggle)
 
 	ContractBoard.create(gui)
-	local placePlan = CityPlan.create(gui)
 	TownMenu.onMap = CityPlan.toggle
-	local placeGear = GearPanel.create(gui)
 	TownMenu.onGear = GearPanel.toggle
-	local placeLedger = LedgerPanel.create(gui)
 	TownMenu.onLedger = LedgerPanel.toggle
 	ContractBoard.onGear(function(gearId)
 		ContractBoard.close()
@@ -304,7 +298,14 @@ function CourierHud.start()
 	-- again when it corrects the client, which would press F twice. These keys only work the interface.
 	context.Parent = GravityTown
 
-	local ward: string?, wardSince, wardShown = nil, 0, "CLOCKGATE" -- everybody starts there and knows it
+	local ward: string?, wardSince, wardShown = nil, 0, ""
+	-- The map, the catalogue and the book show one side of the city, so they are made when this courier's side is known.
+	local placePanels: { (fit: ScreenFit.Fit, view: Courier.View?) -> () } = {}
+	local function makePanels(side: string)
+		UptownStrings.setFaction(side)
+		wardShown = Regions.of(side).home -- everybody starts there and knows it
+		placePanels = { CityPlan.create(gui), GearPanel.create(gui), LedgerPanel.create(gui) }
+	end
 	local unsavedSince: number? = nil
 	local startedAt = os.clock()
 
@@ -399,14 +400,18 @@ function CourierHud.start()
 	end
 
 	local function render(deltaTime: number)
+		local side = if #placePanels == 0 then Side.get() else nil
+		if side then
+			makePanels(side)
+		end
 		local fit, covered = layout()
 		local view = Courier.view()
 		announceWard(view)
-		placePlan(fit, view)
-		placeGear(fit, view)
-		placeLedger(fit, view)
+		for _, place in placePanels do
+			place(fit, view)
+		end
 		local save = Courier.getSave()
-		local loading = Courier.getSnapshot() == nil and os.clock() - startedAt > LOADING_NOTICE_SECONDS and SyncGate.isOpen()
+		local loading = Courier.getSnapshot() == nil and Side.get() ~= nil and os.clock() - startedAt > LOADING_NOTICE_SECONDS and SyncGate.isOpen()
 		local looking, boardOpen = Vista.isPlaying(), ContractBoard.isOpen() or CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen()
 		-- On a phone the board takes the place of the card and of the messages, and the menu that of the card.
 		local roomForCard = not looking and not (fit.compact and boardOpen)

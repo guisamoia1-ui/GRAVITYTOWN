@@ -1,7 +1,9 @@
 --!strict
 -- UptownStrings: the texts of the town that players read, by key. Same rules as GravityLab.Strings: English first, never
--- hardcode text elsewhere. The wards beyond the founding block bring their own words (Wards/<ID>.luau).
+-- hardcode text elsewhere. The wards beyond the founding block bring their own words (Wards/<ID>.luau), and so does the
+-- other side of the city (DowntownStrings): there a key with .DOWNTOWN at its end takes the place of the same key.
 
+local DowntownStrings = require(script.Parent.DowntownStrings)
 local Wards = require(script.Parent.Wards)
 
 local en: { [string]: string } = {
@@ -187,7 +189,7 @@ local en: { [string]: string } = {
 	["license.CERTIFIED.open"] = "Cleared for work on the Roofline and beyond.",
 
 	["save.LOADING"] = "Finding your courier file",
-	["save.LOADING.hint"] = "You can look around. Contracts open when it is here.",
+	["save.LOADING.hint"] = "Your street opens as soon as it is here.",
 	["save.WAITING"] = "Closing your last shift",
 	["save.WAITING.hint"] = "Another server is still saving it. This can take up to three minutes.",
 	["save.RETRYING.card"] = "Not saved yet. Trying again...",
@@ -441,6 +443,9 @@ local en: { [string]: string } = {
 	["refused.NOT_ENOUGH"] = "Not enough Credits yet.",
 }
 
+for key, text in DowntownStrings do
+	en[key] = text
+end
 for _, ward in Wards.list do
 	for key, text in ward.text do
 		en[key] = text
@@ -457,12 +462,19 @@ end
 
 local UptownStrings = {}
 
+local suffix = ""
+
+-- Whose words this client reads. The server never sets it: it has couriers of both sides.
+function UptownStrings.setFaction(faction: string?)
+	suffix = if faction and faction ~= "UPTOWN" then `.{faction}` else ""
+end
+
 function UptownStrings.has(key: string): boolean
 	return en[key] ~= nil
 end
 
 function UptownStrings.get(key: string, args: { [string]: string }?): string
-	local text = en[key]
+	local text = en[key .. suffix] or en[key]
 	if text == nil then
 		return key -- a missing key shows itself instead of failing silently
 	end

@@ -7,11 +7,13 @@
 
 local CargoRules = require(script.Parent.CargoRules)
 local Gear = require(script.Parent.Gear)
+local Regions = require(script.Parent.Regions)
 local Wards = require(script.Parent.Wards)
 
 export type Template = {
 	id: string,
 	district: string,
+	region: string, -- the side of the city; a courier of the other one cannot take it
 	origin: string, -- terminal where it is accepted and picked up
 	destination: string, -- terminal where it is delivered
 	credits: number,
@@ -28,6 +30,7 @@ export type Template = {
 export type Terminal = {
 	id: string,
 	district: string,
+	region: string,
 	offers: { string }, -- template ids, in menu order
 	shop: { string }, -- ids of Gear.List
 	ward: string?, -- where it stands; nil in the founding block
@@ -99,7 +102,7 @@ DeliveryConfig.Templates = {
 		cargo = { asset = "CrateMedium", labelKey = "cargo.mara" },
 		kind = "NORMAL",
 	},
-} :: { [string]: Template }
+} :: any -- { [string]: Template }, once every entry has its region
 
 DeliveryConfig.Terminals = {
 	DISPATCH_GROUND = { id = "DISPATCH_GROUND", district = "OLD_UPTOWN", offers = { "LOCAL", "UPPER", "TOWER" }, shop = { "MK2" }, host = "Clerk" },
@@ -107,12 +110,9 @@ DeliveryConfig.Terminals = {
 	ROOF7_UPPER = { id = "ROOF7_UPPER", district = "OLD_UPTOWN", offers = { "RETURN" }, shop = {}, host = "Nico" },
 	TOWER_CLOCK = { id = "TOWER_CLOCK", district = "OLD_UPTOWN", offers = {}, shop = {}, host = "Keeper" },
 	MARKET_PIP = { id = "MARKET_PIP", district = "OLD_UPTOWN", offers = { "PRODUCE" }, shop = {}, host = "Pip" },
-} :: { [string]: Terminal }
+} :: any -- { [string]: Terminal }
 
 DeliveryConfig.Upgrades = Gear.List -- its name since GT-002
-
--- Where a courier without any delivery is sent.
-DeliveryConfig.FirstTerminal = "DISPATCH_GROUND"
 
 DeliveryConfig.Interaction = {
 	Range = 5, -- studs from the terminal's point, measured on the floor
@@ -162,9 +162,15 @@ for _, ward in Wards.list do -- once every counter exists
 	end
 end
 
+for _, list in { DeliveryConfig.Templates, DeliveryConfig.Terminals } :: { any } do
+	for _, entry in list do
+		entry.region = Regions.ofDistrict(entry.district)
+	end
+end
+
 -- The counter that sells a piece of equipment, or nil.
 function DeliveryConfig.sellerOf(gearId: string): string?
-	for id, terminal in DeliveryConfig.Terminals do
+	for id, terminal in DeliveryConfig.Terminals :: { [string]: Terminal } do
 		if table.find(terminal.shop, gearId) then
 			return id
 		end

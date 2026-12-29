@@ -1,5 +1,5 @@
 --!strict
--- CityPlan: the map of Uptown. Every ward by district, and honestly which ones exist: a ward is OPEN only when one can
+-- CityPlan: the map of this courier's side of the city. Every ward by district, and honestly which ones exist: a ward is OPEN only when one can
 -- walk there, work there and come back. Choosing an open ward leads there, when no contract is in hand.
 
 local GuiService = game:GetService("GuiService")
@@ -8,14 +8,17 @@ local UserInputService = game:GetService("UserInputService")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
+local Regions = require(GravityTown:WaitForChild("Regions"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Courier = require(script.Parent.Courier)
 local ScreenFit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("ScreenFit"))
+local Side = require(script.Parent.Side)
 local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
 local COLUMN, GAP, CELL, HEAD = 124, 6, 44, 34
-local WIDTH = 5 * COLUMN + 4 * GAP + 28
+local region = Regions.of(nil)
+local width = 0
 local HEIGHT = 46 + HEAD + 4 * (CELL + GAP) + 34
 
 local CityPlan = {}
@@ -42,7 +45,7 @@ function CityPlan.toggle()
 	end
 	panel.Visible = true
 	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
-		GuiService.SelectedObject = cells.CLOCKGATE
+		GuiService.SelectedObject = cells[region.home]
 	end
 end
 
@@ -67,11 +70,13 @@ end
 
 -- Returns the function that keeps the map on the screen and up to date.
 function CityPlan.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.View?) -> ()
+	region = Regions.of(Side.get())
+	width = #region.districts * (COLUMN + GAP) - GAP + 28
 	panel = UiKit.plate(gui, "CityPlan")
 	panel.BackgroundTransparency = 0.04
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
-	panel.Size = UDim2.fromOffset(WIDTH, HEIGHT)
+	panel.Size = UDim2.fromOffset(width, HEIGHT)
 	panel.Active = true
 	panel.Visible = false
 	panel.ZIndex = 6
@@ -94,7 +99,7 @@ function CityPlan.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vie
 		table.insert(ids, id)
 	end
 	table.sort(ids)
-	for column, district in CityMap.Districts do
+	for column, district in region.districts do
 		local x = (column - 1) * (COLUMN + GAP)
 		local head = UiKit.text(panel, district, 13, true, C.gold)
 		head.Position = UDim2.fromOffset(x, 46)
@@ -116,7 +121,7 @@ function CityPlan.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vie
 			end
 		end
 	end
-	local open, all = CityMap.countOpen()
+	local open, all = CityMap.countOpen(region.id)
 	local foot = UiKit.text(panel, "Foot", 12, false, C.muted)
 	foot.AnchorPoint = Vector2.new(0, 1)
 	foot.Position = UDim2.fromScale(0, 1)
@@ -127,7 +132,7 @@ function CityPlan.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vie
 		if not panel.Visible then
 			return
 		end
-		fitScale.Scale = math.min(1, (fit.size.X - 16) / WIDTH, (fit.size.Y - 16) / HEIGHT)
+		fitScale.Scale = math.min(1, (fit.size.X - 16) / width, (fit.size.Y - 16) / HEIGHT)
 		render(view)
 	end
 end

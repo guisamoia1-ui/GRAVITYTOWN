@@ -13,6 +13,7 @@ local Licenses = require(GravityTown:WaitForChild("Licenses"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Courier = require(script.Parent.Courier)
 local ScreenFit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("ScreenFit"))
+local Side = require(script.Parent.Side)
 local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
@@ -20,13 +21,16 @@ local ROW, GAP = 34, 4
 local LIST, DETAIL = 216, 396
 local WIDTH = 28 + LIST + 12 + DETAIL
 local TOP = 46
-local HEIGHT = TOP + #Chapter.Pages * (ROW + GAP) + 20
+local ROWS = 8 -- pages of the longest chapter
+local HEIGHT = TOP + ROWS * (ROW + GAP) + 20
 -- On a phone held upright the list is two columns and the text stands under it.
 local TALL = Vector2.new(344, 548)
 local TALL_CELL = 156
 
 local LedgerPanel = {}
 
+local ladder: Licenses.Catalog = Licenses.of(nil) -- of this courier's side
+local pages: { Chapter.Page } = {}
 local panel: Frame
 local fitScale: UIScale
 local tab: "LICENCES" | "STORY" = "LICENCES"
@@ -36,7 +40,7 @@ local lead: string? = nil -- where the button leads
 
 local function recordOf(view: Courier.View): any
 	local snapshot = view.snapshot
-	return { reputation = snapshot.reputation, delivered = snapshot.delivered or {}, licenses = snapshot.licenses or {}, flags = snapshot.flags or {} }
+	return { faction = snapshot.faction, reputation = snapshot.reputation, delivered = snapshot.delivered or {}, licenses = snapshot.licenses or {}, flags = snapshot.flags or {} }
 end
 
 local function mark(done: boolean, text: string): string
@@ -53,9 +57,8 @@ end
 
 -- Everything about one licence: what it opens, and for the next one what it still takes.
 local function licenseText(record: any, id: string): (string, string)
-	local license = Licenses.List[id]
 	local title = UptownStrings.get(`license.{id}`)
-	if id == Licenses.Order[1] then
+	if id == ladder.Order[1] then
 		return title, UptownStrings.get("ledger.rookie")
 	end
 	local lines = { UptownStrings.get(`license.{id}.open`), "" }
@@ -65,16 +68,16 @@ local function licenseText(record: any, id: string): (string, string)
 	end
 	-- The same reading for any rung: the ones below it are taken as held.
 	local below = table.clone(record.licenses)
-	for _, other in Licenses.Order do
+	for _, other in ladder.Order do
 		if other == id then
 			break
 		end
-		if other ~= Licenses.Order[1] and below[other] == nil then
+		if other ~= ladder.Order[1] and below[other] == nil then
 			below[other] = 0
 			lines[#lines] = mark(false, UptownStrings.get("ledger.first", { license = UptownStrings.get(`license.{other}`) }))
 		end
 	end
-	local progress = Licenses.progress({ reputation = record.reputation, delivered = record.delivered, licenses = below })
+	local progress = Licenses.progress({ faction = record.faction, reputation = record.reputation, delivered = record.delivered, licenses = below })
 	if progress then
 		table.insert(lines, mark(progress.reputation >= progress.needed, UptownStrings.get("license.reputation", { have = tostring(progress.reputation), need = tostring(progress.needed) })))
 		if #progress.contracts > 0 then
@@ -143,6 +146,7 @@ end
 
 -- Returns the function that keeps the book on the screen and up to date.
 function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.View?) -> ()
+	ladder, pages = Licenses.of(Side.get()), Chapter.pagesOf(Side.get())
 	panel = UiKit.plate(gui, "LedgerPanel")
 	panel.BackgroundTransparency = 0.04
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -180,10 +184,10 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 		end)
 		rows[name][id] = row
 	end
-	for _, id in Licenses.Order do
+	for _, id in ladder.Order do
 		addRow("LICENCES", id)
 	end
-	for _, page in Chapter.Pages do
+	for _, page in pages do
 		addRow("STORY", page.id)
 	end
 
@@ -216,10 +220,10 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 			row.Size = UDim2.fromOffset(wide, ROW)
 			row.TextSize = if portrait then 12 else 13
 		end
-		for index, id in Licenses.Order do
+		for index, id in ladder.Order do
 			place("LICENCES", index, id)
 		end
-		for index, page in Chapter.Pages do
+		for index, page in pages do
 			place("STORY", index, page.id)
 		end
 		for index, name in { "LICENCES", "STORY" } do
@@ -228,7 +232,7 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 		end
 		close.Size = UDim2.fromOffset(if portrait then 92 else 104, 38)
 		local left = if portrait then 0 else LIST + 12
-		local top = if portrait then TOP + math.ceil(#Chapter.Pages / 2) * (ROW + GAP) + 6 else TOP
+		local top = if portrait then TOP + math.ceil(ROWS / 2) * (ROW + GAP) + 6 else TOP
 		local size = if portrait then TALL else Vector2.new(WIDTH, HEIGHT)
 		heading.Position = UDim2.fromOffset(left, top)
 		heading.Size = UDim2.new(1, -left, 0, 26)
@@ -255,9 +259,9 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 		end
 		local progress = Licenses.progress(record)
 		local _, open = Chapter.progress(record)
-		local last = Chapter.Pages[#Chapter.Pages]
+		local last = pages[#pages]
 		local current: { [string]: string } = {
-			LICENCES = chosen.LICENCES or (if progress then progress.id else Licenses.Order[#Licenses.Order]),
+			LICENCES = chosen.LICENCES or (if progress then progress.id else ladder.Order[#ladder.Order]),
 			STORY = chosen.STORY or (open or last).id,
 		}
 		for name, list in rows do
@@ -265,14 +269,14 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 				row.Visible = name == tab
 			end
 		end
-		for index, id in Licenses.Order do
+		for index, id in ladder.Order do
 			local held = index == 1 or record.licenses[id] ~= nil
 			local row = rows.LICENCES[id]
 			row.Text = (if held then "■ " else "□ ") .. UptownStrings.get(`license.{id}`)
 			row.BackgroundColor3 = if id == current.LICENCES then C.copper elseif held then C.green else C.disabled
 		end
 		local shown = last
-		for _, page in Chapter.Pages do
+		for _, page in pages do
 			local done = Chapter.isDone(record, page)
 			local row = rows.STORY[page.id]
 			row.Text = (if done then "■ " else "□ ") .. UptownStrings.get(`ledger.{page.id}`)
@@ -283,7 +287,7 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 		if tab == "LICENCES" then
 			heading.Text, body.Text = licenseText(record, current.LICENCES)
 			if progress and progress.id == current.LICENCES then
-				lead = Licenses.List[Licenses.current(record.licenses)].opens
+				lead = ladder.List[Licenses.current(record.licenses, ladder)].opens
 			end
 		else
 			heading.Text, body.Text, lead = pageText(record, shown)

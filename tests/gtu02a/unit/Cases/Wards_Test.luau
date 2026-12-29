@@ -113,7 +113,7 @@ return function(t: any)
 				need(`objective.deliver.{template.destination}`)
 				need(`say.receive.{id}`)
 				if template.license then
-					expect.truthy(Licenses.List[template.license])
+					expect.truthy(Licenses.of(template.region).List[template.license])
 				end
 				for _, phase in { "DOWN", "UP" } do
 					if template.levelHints then

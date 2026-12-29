@@ -10,6 +10,7 @@ return function(t: any)
 	local ContractRules = require(Town.ContractRules)
 	local Licenses = require(Town.Licenses)
 	local Quests = require(Town.Quests)
+	local Regions = require(Town.Regions)
 	local Strings = require(Town.UptownStrings)
 	local test, expect = t.test, t.expect
 
@@ -39,21 +40,25 @@ return function(t: any)
 
 	test("every contract asks for the licence of its district, wherever it starts", function()
 		local opened = {}
-		for _, id in Licenses.Order do
-			for _, district in Licenses.List[id].districts do
-				expect.equal(opened[district], nil)
-				opened[district] = id
+		for _, side in Regions.Order do
+			local catalog = Licenses.of(side)
+			for _, id in catalog.Order do
+				for _, district in catalog.List[id].districts do
+					expect.equal(opened[district], nil)
+					expect.equal(Regions.ofDistrict(district), side)
+					opened[district] = id
+				end
 			end
 		end
 		local count = 0
 		for id, template in DeliveryConfig.Templates do
-			count += 1
+			count += if template.region == "UPTOWN" then 1 else 0
 			if template.license then
 				if template.license ~= opened[template.district] then
 					error(`{id} in {template.district} asks for {template.license}`)
 				end
 			else
-				expect.equal(template.district, "OLD_UPTOWN") -- the five of the first shift
+				expect.equal(template.district, if template.region == "UPTOWN" then "OLD_UPTOWN" else "SCRAPMARKET") -- the five of each first shift
 			end
 		end
 		expect.equal(count, 56)
@@ -217,13 +222,15 @@ return function(t: any)
 			end
 			down(id, 0)
 			local quest = Quests.List[id]
-			expect.truthy(quest.needs.license == nil or table.find(Licenses.Order, quest.needs.license))
+			local order = Licenses.of(quest.region).Order
+			expect.truthy(quest.needs.license == nil or table.find(order, quest.needs.license))
 			for _, step in quest.steps do
 				if step.deliver then
 					-- What the quest wants delivered is open to whoever may start it.
 					local license = DeliveryConfig.Templates[step.deliver].license
-					local mine = if quest.needs.license then table.find(Licenses.Order, quest.needs.license) :: number else 1
-					if license and table.find(Licenses.Order, license) :: number > mine then
+					local mine = if quest.needs.license then table.find(order, quest.needs.license) :: number else 1
+					expect.equal(DeliveryConfig.Templates[step.deliver].region, quest.region)
+					if license and table.find(order, license) :: number > mine then
 						error(`{id} asks for {step.deliver}, which needs {license}`)
 					end
 				end

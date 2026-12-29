@@ -4,6 +4,7 @@
 return function(t: any)
 	local DeliveryConfig = require(game.ReplicatedStorage.GravityTown.DeliveryConfig)
 	local Objective = require(game.ReplicatedStorage.GravityTown.Objective)
+	local Regions = require(game.ReplicatedStorage.GravityTown.Regions)
 	local Strings = require(game.ReplicatedStorage.GravityTown.UptownStrings)
 	local TowerClock = require(game.StarterPlayer.StarterPlayerScripts.GravityTownClient.TowerClock)
 	local test, expect = t.test, t.expect
@@ -17,7 +18,7 @@ return function(t: any)
 
 	test("a new courier is sent to Dispatch from anywhere, and later to the nearest open counter", function()
 		local first = Objective.current(snapshot(0, {}, nil), situation("MARKET_PIP", "DOWN"))
-		expect.equal(first.target, DeliveryConfig.FirstTerminal)
+		expect.equal(first.target, Regions.of(nil).firstTerminal)
 		expect.equal(first.titleKey, "objective.first")
 		expect.equal(first.hintKey, "hint.first.far")
 		expect.equal(Objective.current(snapshot(0, {}, nil), situation("DISPATCH_GROUND", "DOWN")).hintKey, "hint.first")

@@ -14,13 +14,26 @@ local Stats = game:GetService("Stats")
 local Atlas = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Atlas"))
 local HomeWard = require(ReplicatedStorage.GravityTown:WaitForChild("HomeWard"))
 local Quality = require(script.Parent.Quality)
+local Side = require(script.Parent.Side)
 local UptownArt = require(script.Parent.UptownArt)
 
 local CHECK_SECONDS = 0.25
 local HYSTERESIS_STUDS = 8 -- what is shown stays a little longer, so nothing flickers at the limit
 local FLAT_CHECKS = 6 -- checks in a row without a shadow before the light follows
-local FLAT_SUN, FLAT_EXPOSURE = 1.8, -0.7 -- the engine draws no shadows at its lower graphics levels
-local OPEN_SUN = 2.4 -- the engine draws shadows, but LOW keeps the buildings out of them
+local FLAT_SUN, FLAT_EXPOSURE = 0.56, -0.7 -- the engine draws no shadows at its lower graphics levels
+local OPEN_SUN = 0.75 -- the engine draws shadows, but LOW keeps the buildings out of them (both: parts of the full sun)
+-- Downtown lies in a chasm: little sky, mist the colour of slate and soot, and lamps that do the work of the sun (REF-002 A).
+local BELOW = {
+	Lighting = {
+		Ambient = Color3.new(0.36, 0.31, 0.3),
+		OutdoorAmbient = Color3.new(0.5, 0.45, 0.46),
+		Brightness = 1.7,
+		ColorShift_Top = Color3.new(0.12, 0.06, 0.02),
+		ClockTime = 17.75,
+		ExposureCompensation = 0.3,
+	},
+	Atmosphere = { Color = Color3.new(0.55, 0.45, 0.39), Decay = Color3.new(0.35, 0.24, 0.2), Density = 0.36, Haze = 2.2, Glare = 0.2, Offset = 0 },
+}
 
 type Near = { part: BasePart, low: Vector3, high: Vector3, shown: boolean }
 type Fitting = { part: BasePart, ward: string?, shown: boolean }
@@ -31,7 +44,7 @@ local LookControl = {}
 -- than the avatar.
 LookControl.ABROAD_STUDS = 100
 local OWN_STUDS = 140
-local FITTINGS = { Metals = true, Foliage = true, Paint = true, Woods = true, Glazing = true, CanvasStripeTeal = true, CanvasStripeCopper = true }
+local FITTINGS = { Metals = true, Foliage = true, Paint = true, Woods = true, Glazing = true, CanvasStripeTeal = true, CanvasStripeCopper = true, LowCloths = true }
 local LANDMARKS = { ClockTower = true, Ironwork = true, SquareNet = true, Airship = true }
 local TRINKET_STUDS = 14 -- the longest side of a small thing
 
@@ -122,9 +135,9 @@ local function update(eye: Vector3)
 end
 
 local function applyLight()
-	local sun = if flat then FLAT_SUN elseif Quality.getLook().shadows then fullSun else OPEN_SUN
+	local sun = fullSun * (if flat then FLAT_SUN elseif Quality.getLook().shadows then 1 else OPEN_SUN)
 	Lighting.Brightness = sun
-	Lighting.ExposureCompensation = if flat then FLAT_EXPOSURE else fullExposure
+	Lighting.ExposureCompensation = fullExposure + if flat then FLAT_EXPOSURE else 0
 end
 
 -- The avatar always casts a shadow, so no shadow triangle at all means that the engine draws none on this device.
@@ -184,6 +197,19 @@ function LookControl.start()
 		end
 	end
 	Quality.onChanged(applyShadows)
+	task.spawn(function()
+		if Side.await() ~= "DOWNTOWN" then
+			return
+		end
+		for name, values in BELOW do
+			local thing: any = if name == "Lighting" then Lighting else Lighting:FindFirstChildOfClass("Atmosphere")
+			for property, value in if thing then values else {} :: any do
+				thing[property] = value
+			end
+		end
+		fullSun, fullExposure = BELOW.Lighting.Brightness, BELOW.Lighting.ExposureCompensation
+		applyLight()
+	end)
 	local since = CHECK_SECONDS
 	RunService.PreRender:Connect(function(deltaTime)
 		since += deltaTime

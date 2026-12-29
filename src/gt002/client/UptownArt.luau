@@ -15,6 +15,7 @@ local AssetService = game:GetService("AssetService")
 local CollectionService = game:GetService("CollectionService")
 local EncodingService = game:GetService("EncodingService")
 local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -24,6 +25,9 @@ local MeshFiller = require(script.Parent.MeshFiller)
 local SyncGate = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("SyncGate"))
 local PlainGear = require(script.Parent.PlainGear)
 local PlainTown = require(script.Parent.PlainTown)
+local Side = require(script.Parent.Side)
+local WorldRegistry = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("WorldRegistry"))
+local Regions = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Regions"))
 
 export type GroupInfo = {
 	pieces: number,
@@ -37,7 +41,7 @@ export type GroupInfo = {
 	near: boolean?, -- small things nobody misses from afar: no shadows, and LookControl shows them from near only
 }
 type AssetInfo = { groups: { [string]: GroupInfo }, attachments: { [string]: { number } } }
-type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number }, wards: { [string]: number }, later: { string }, shelf: { string } }
+type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number }, wards: { [string]: number }, later: { string }, shelf: { string }, home: { string } }
 
 local ORIGIN_TAG = "UptownArtOrigin"
 local SLICE_SHARE = 0.25 -- building may use this much of each frame: as much of a second on a slow device as on a quick one
@@ -65,6 +69,10 @@ local index: Index = HttpService:JSONDecode((data:WaitForChild("Index") :: Strin
 local onShelf: { [string]: boolean } = {}
 for _, assetName in index.shelf do
 	onShelf[assetName] = true
+end
+local ofFoundingBlock: { [string]: boolean } = {} -- drawn for couriers of Uptown only
+for _, assetName in index.home do
+	ofFoundingBlock[assetName] = true
 end
 local dressed: { [BasePart]: { Instance } } = {}
 -- To see and test the town of a client that is not allowed to build meshes: every build fails, as it would there.
@@ -202,6 +210,15 @@ local getTexture = once(function(name: string): Content
 		image:WritePixelsBuffer(Vector2.zero, size, pixels)
 	end)
 end)
+
+-- One of the pictures of the place that the build put among the textures, or nil. Yields until it is built.
+function UptownArt.picture(name: string): Content?
+	if blocked or index.textures[name] == nil then
+		return nil
+	end
+	local ok, content = pcall(getTexture, name)
+	return if ok then content else nil
+end
 
 local function buildPart(assetName: string, groupName: string, info: GroupInfo, parcel: { [string]: string }?): MeshPart
 	breathe()
@@ -417,6 +434,9 @@ end
 local function tryDress(origin: Instance)
 	-- What stands in a ward beyond the founding block is drawn with that ward.
 	if origin:IsA("BasePart") and origin:IsDescendantOf(workspace) and origin:GetAttribute("Ward") == nil then
+		if origin.Anchored and Side.get() ~= "UPTOWN" then
+			return -- the founding block, for somebody who is not there
+		end
 		local plain = PlainTown.isShown()
 		local ok, message = true, nil :: any
 		if not plain then
@@ -451,7 +471,8 @@ local function distanceTo(origin: BasePart, from: Vector3): number
 end
 
 -- Dresses every origin in the world, now and from now on. The models that only avatars carry come first: they are small
--- and the first contract needs them within seconds. Then the world, from where the courier starts outwards.
+-- and the first contract needs them within seconds. Then, for a courier of Uptown, the founding block, from where they start
+-- outwards. Everything else, Downtown's first ward included, is drawn by WardArt.
 function UptownArt.start()
 	local startedAt = os.clock()
 	CollectionService:GetInstanceAddedSignal(ORIGIN_TAG):Connect(tryDress)
@@ -467,28 +488,41 @@ function UptownArt.start()
 				waiting -= 1
 			end)
 		end
-		local origins, distances, placed = {}, {}, {}
-		local start = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
-		local from = if start then start.Position else Vector3.zero
+		local common, lost = 0, 0
+		local placed = {}
 		for _, origin in CollectionService:GetTagged(ORIGIN_TAG) do
 			if origin:IsA("BasePart") and origin:GetAttribute("Ward") == nil then
-				table.insert(origins, origin)
-				distances[origin] = distanceTo(origin, from)
 				placed[origin:GetAttribute("Asset")] = true
 			end
 		end
 		for _, assetName in index.later do
 			placed[assetName] = true -- the wards' own models wait until somebody comes near
 		end
-		table.sort(origins, function(a, b)
-			return distances[a] < distances[b]
-		end)
 		for assetName in index.assets do
-			if not placed[assetName] then
+			if not placed[assetName] and not ofFoundingBlock[assetName] then
+				common += 1
 				together(function(name)
-					pcall(getMeshes, name) -- whoever needs the model reports the failure
+					if not pcall(getMeshes, name) then -- whoever needs the model reports the failure
+						lost += 1
+					end
 				end, assetName)
 			end
+		end
+		local side = Side.await()
+		startedAt = os.clock()
+		local origins, distances = {}, {}
+		if side == "UPTOWN" then
+			local pad = WorldRegistry.resolveCheckpoint(Regions.of(side).checkpoint)
+			local from = if pad then pad.part.Position else Vector3.zero
+			for _, origin in CollectionService:GetTagged(ORIGIN_TAG) do
+				if origin:IsA("BasePart") and origin.Anchored and origin:GetAttribute("Ward") == nil then
+					table.insert(origins, origin)
+					distances[origin] = distanceTo(origin, from)
+				end
+			end
+			table.sort(origins, function(a, b)
+				return distances[a] < distances[b]
+			end)
 		end
 		for _, origin in origins do
 			together(tryDress, origin)
@@ -496,7 +530,7 @@ function UptownArt.start()
 		while waiting > 0 do
 			task.wait()
 		end
-		if failures > #origins / 2 then -- no permission or no memory for editable meshes
+		if failures > #origins / 2 or lost > common / 2 then -- no permission or no memory for editable meshes
 			PlainTown.show()
 		end
 		ready = true

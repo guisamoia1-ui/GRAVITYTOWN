@@ -3,6 +3,7 @@
 -- The courier's HUD starts first and never waits for the art.
 
 local CameraWalls = require(script.CameraWalls)
+local ChoiceScreen = require(script.ChoiceScreen)
 local Courier = require(script.Courier)
 local CourierHud = require(script.CourierHud)
 local GearLook = require(script.GearLook)
@@ -22,6 +23,7 @@ local WardArt = require(script.WardArt)
 
 require(game:GetService("ReplicatedStorage"):WaitForChild("GravityTown"):WaitForChild("Atlas")).applyLimits() -- the same volumes as on the server
 Courier.start()
+ChoiceScreen.start()
 Quality.start()
 CourierHud.start()
 CameraWalls.start()

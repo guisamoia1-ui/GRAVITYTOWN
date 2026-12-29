@@ -8,12 +8,15 @@
 -- The cargo is a state, not a physical object. The box on the avatar (CargoArt) only shows it.
 --
 -- The account comes from Profile/ and goes back there. A contract, the cargo, the place where somebody stood and the clock
--- are never saved: whoever leaves with a cargo has lost the contract, and everybody starts at the arrival of Old Uptown.
+-- are never saved: whoever leaves with a cargo has lost the contract, and everybody starts at the arrival of their side.
+--
+-- A new courier has no side yet: no account, no avatar and nothing to earn until one of the two was chosen and stored.
 
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
 
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GearStats = require(GravityLab.GearStats)
@@ -26,8 +29,10 @@ local DeliveryConfig = require(GravityTown.DeliveryConfig)
 local FirstShift = require(GravityTown.FirstShift)
 local Gear = require(GravityTown.Gear)
 local Quests = require(GravityTown.Quests)
+local Regions = require(GravityTown.Regions)
 local Terminals = require(GravityTown.Terminals)
 local UptownStrings = require(GravityTown.UptownStrings)
+local Arrival = require(script.Parent.Arrival)
 local CargoArt = require(script.Parent.CargoArt)
 local GearArt = require(script.Parent.GearArt)
 local LandingWatch = require(script.Parent.LandingWatch)
@@ -37,7 +42,8 @@ local ProfileService = require(script.Parent.Profile.ProfileService)
 type Avatar = { character: Model, root: BasePart, humanoid: Humanoid }
 type Request = { action: string, id: string, giveUpAt: number }
 type Session = {
-	account: Ledger.Account?, -- nil until the profile is loaded
+	account: Ledger.Account?, -- nil until the profile is loaded and has a side
+	choice: ("OPEN" | "SAVING" | "FAILED")?, -- while a new courier has not chosen one
 	contract: ContractRules.Contract?,
 	avatar: Avatar?, -- the avatar that accepted the contract
 	recoverCount: number, -- its recoveries at that moment
@@ -95,6 +101,7 @@ function CourierService.getSnapshot(player: Player): any
 	end
 	local contract = session.contract
 	return {
+		faction = account.faction,
 		credits = account.credits,
 		reputation = account.reputation,
 		deliveries = account.deliveries,
@@ -120,7 +127,9 @@ end
 
 -- The snapshot, or nil while there is none, and how safe it is.
 local function sendState(player: Player)
-	stateEvent:FireClient(player, CourierService.getSnapshot(player), ProfileService.getState(player))
+	local save: any = ProfileService.getState(player)
+	save.choice = if sessions[player] then sessions[player].choice else nil
+	stateEvent:FireClient(player, CourierService.getSnapshot(player), save)
 end
 
 local function notify(player: Player, kind: string, data: { [string]: any })
@@ -211,7 +220,7 @@ local actions: { [string]: Action } = {}
 
 function actions.ACCEPT(player, session, avatar, templateId, account)
 	local template = DeliveryConfig.Templates[templateId]
-	if template == nil then
+	if template == nil or template.region ~= Regions.of(account.faction).id then
 		return "UNKNOWN"
 	elseif session.contract then
 		return "BUSY"
@@ -345,7 +354,7 @@ end
 function actions.BUY(player, session, avatar, gearId, account)
 	local terminalId = Terminals.at(avatar.root.Position, true)
 	local item = Gear.List[gearId]
-	if item == nil then
+	if item == nil or not Gear.isOf(item, account.faction) then
 		return "UNKNOWN"
 	elseif terminalId == nil or table.find(DeliveryConfig.Terminals[terminalId].shop, gearId) == nil then
 		return "WRONG_PLACE"
@@ -419,11 +428,33 @@ local function answer(player: Player, session: Session, request: Request): boole
 	return true
 end
 
+local settle: (player: Player) -> ()
+
 -- Runs every step.
 local function answerEarly(player: Player, session: Session)
 	while session.early[1] and answer(player, session, session.early[1]) do
 		table.remove(session.early, 1)
 	end
+end
+
+-- A new courier chooses a side: one of two names, once. Everything else waits until the store has it.
+local function choose(player: Player, session: Session, faction: string)
+	if session.account or (session.choice ~= "OPEN" and session.choice ~= "FAILED") then
+		return
+	end
+	session.choice = "SAVING"
+	sendState(player)
+	task.spawn(function()
+		local chosen = ProfileService.choose(player, faction)
+		if sessions[player] ~= session then
+			return
+		elseif chosen then
+			settle(player)
+		else
+			session.choice = "FAILED"
+			sendState(player)
+		end
+	end)
 end
 
 local function onRequest(player: Player, action: unknown, id: unknown)
@@ -433,6 +464,11 @@ local function onRequest(player: Player, action: unknown, id: unknown)
 	end
 	if action == "SYNC" then
 		sendState(player)
+		return
+	elseif action == "CHOOSE" then
+		if Regions.isFaction(id) then
+			choose(player, session, id :: string)
+		end
 		return
 	end
 	local account = session.account
@@ -458,7 +494,7 @@ end
 -- before it. The same condition as FirstShift.observe, on the server's own clock and avatar.
 local function watchLessons(player: Player, session: Session)
 	local account = session.account
-	if account == nil or account.lessons.CLIP or not account.delivered.TOWER then
+	if account == nil or account.lessons.CLIP or not account.delivered[FirstShift.of(account.faction).LessonAfter] then
 		return
 	end
 	local avatar, clock = avatarOf(player), GravityState.resolve(time())
@@ -520,14 +556,34 @@ local function deliveredSinceFlip(account: Ledger.Account): { [string]: number }
 	return list
 end
 
--- Runs whenever the profile was loaded, saved or lost.
-local function onProfile(player: Player)
+-- Studio only: the suites have no use for the question. A test says which side it plays on.
+local function sideOfTest(): string?
+	local dev = if RunService:IsStudio() then ServerStorage:FindFirstChild("GravityLabDev") else nil
+	local side = if dev then dev:GetAttribute("Faction") else nil
+	return if Regions.isFaction(side) then side :: string else nil
+end
+
+-- Runs whenever the profile was loaded, saved or lost, and when a side was chosen.
+function settle(player: Player)
 	local session = sessions[player]
 	if session == nil then
 		return
 	end
-	local account = ProfileService.getAccount(player)
-	if session.account == nil and account then
+	local account, side = ProfileService.getAccount(player), ProfileService.getSide(player)
+	if side then
+		Arrival.enter(player, Regions.of(side).id) -- also while another server still closes the profile: one may look around
+	end
+	if session.account == nil and account and account.faction == nil then
+		if session.choice == nil then
+			session.choice = "OPEN"
+			local given = sideOfTest()
+			if given then
+				choose(player, session, given)
+				return
+			end
+		end
+	elseif session.account == nil and account then
+		session.choice = nil
 		session.account = account
 		session.deliveredInPhase = deliveredSinceFlip(account)
 		wearGear(player, session)
@@ -544,6 +600,7 @@ local function open(player: Player)
 	end
 	sessions[player] = {
 		account = nil,
+		choice = nil,
 		contract = nil,
 		avatar = nil,
 		recoverCount = 0,
@@ -555,7 +612,7 @@ local function open(player: Player)
 		early = {},
 	}
 	ProfileService.open(player, function()
-		onProfile(player)
+		settle(player)
 	end)
 	player.CharacterAdded:Connect(function(character)
 		onCharacter(player, character)
@@ -573,6 +630,7 @@ local function close(player: Player)
 			ContractRules.close(session.contract, "CANCELLED", "LEFT", time())
 		end
 		dropRig(session)
+		Arrival.forget(player)
 		ProfileService.close(player)
 	end
 end

@@ -106,7 +106,7 @@ return function(t: any)
 			for targetId, target in from do
 				local ways = { DOWN = Wayfinder.to(Atlas.map, target, "DOWN"), UP = Wayfinder.to(Atlas.map, target, "UP") } :: any
 				for startId, start in from do
-					if startId == targetId then
+					if startId == targetId or DeliveryConfig.Terminals[startId].region ~= DeliveryConfig.Terminals[targetId].region then
 						continue
 					end
 					local current = phase
@@ -196,11 +196,14 @@ return function(t: any)
 			end
 			return true
 		end
-		for address in DeliveryConfig.Terminals do
+		for address, terminal in DeliveryConfig.Terminals do
 			local target = (Terminals.getPart(address) :: BasePart).Position
 			for _, phase in { "UP", "DOWN" } do
 				local way = Wayfinder.to(Atlas.map, target, phase) :: any
 				for id, streets in Atlas.map.streets do
+					if CityMap.regionOf(id) ~= terminal.region then
+						continue -- nobody is ever led across the Divide
+					end
 					for _, street in streets do
 						local a, b = Atlas.map.points[street.a], Atlas.map.points[street.b]
 						local flat = (b - a) * Vector3.new(1, 0, 1)
@@ -459,14 +462,17 @@ return function(t: any)
 		expect.equal(Atlas.wardAt(Vector3.new(0, 3, 0)), "CLOCKGATE")
 		expect.equal(Atlas.wardAt(Vector3.new(-1, 63, 6)), "CLOCKGATE")
 		expect.equal(Atlas.wardAt(Vector3.new(0, 3000, 0)), nil)
-		local open, all = CityMap.countOpen()
+		local open = CityMap.countOpen()
 		local charts = 0
 		for id in Atlas.map.charts do
 			charts += 1
 			expect.equal(CityMap.isOpen(id), true)
 		end
 		expect.equal(open, charts)
-		expect.equal(all, 16)
+		local _, uptown = CityMap.countOpen("UPTOWN")
+		expect.equal(uptown, 16)
+		local _, downtown = CityMap.countOpen("DOWNTOWN")
+		expect.equal(downtown, 12)
 	end)
 
 	test("the guide asks little of a frame", function()

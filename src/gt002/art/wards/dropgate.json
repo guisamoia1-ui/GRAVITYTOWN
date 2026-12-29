@@ -1,0 +1,55 @@
+{
+  "id": "DROPGATE",
+  "district": "SCRAPMARKET",
+  "about": "Where every courier of the Undertow starts: a square around a bell that hangs over a net. Axes of the city, measured from the middle of the bell net: x east, z south, y 0 is -300. The ways to the bazaar and to the yard stand in the plans of those wards.",
+  "sections": [
+    { "frame": [300, -300, 0, 0], "do": [
+      ["deck", "Gate", 0, 22, [
+        ["open", -28, 26, -26, 26, { "rings": 30 }],
+        ["open", -12, 12, -10, 10, { "mat": "Net" }],
+        ["cover", -38, 56, -36, -26, {}],
+        ["cover", -38, 56, 26, 36, {}],
+        ["cover", -38, -28, -26, 26, {}],
+        ["cover", 26, 34, -26, 26, {}],
+        ["cover", 34, 56, -26, -14, {}],
+        ["cover", 34, 56, 14, 26, {}],
+        ["cover", -60, -38, 8, 36, {}],
+        ["room", -60, -38, -16, 8, { "dir": "+x", "door": -4, "high": 12, "wide": 7 }],
+        ["row", -58, -38, -36, -16, { "dir": "+x", "types": ["SD"] }],
+        ["row", -38, 38, -52, -36, { "dir": "+z", "types": ["SB", "SA", "SD", "SE", "SC"] }],
+        ["row", -38, 38, 36, 52, { "types": ["SC", "SE", "SD", "SB", "SA"] }],
+        ["row", 34, 54, -14, 14, { "dir": "-x", "types": ["SB", "SE"] }]
+      ], { "piers": -150, "portals": [["BELL_STAIR_HEAD", 43.5, -36, "-z", 7, 9], ["BELL_DROP_HEAD", 56, -25, "+x", 14, 10], ["STRAP_STAIR_FOOT", 43.5, 36, "+z", 7, 9], ["STRAP_HOIST_FOOT", 56, 25, "+x", 14, 10]] }],
+
+      ["gate", "BELL_STAIR", "DROPGATE", "TIN_BAZAAR", [43.5, 0, -32], [43.5, 0, -40], [39.9, 47.1, -0.6, 9.4, -37.2, -36]],
+      ["gate", "BELL_DROP", "DROPGATE", "TIN_BAZAAR", [52, 0, -25], [61, 0, -25], [56, 57.2, -0.6, 11.4, -32, -18], { "leap": true }],
+      ["gate", "STRAP_STAIR", "DROPGATE", "RIVET_YARD", [43.5, 0, 32], [43.5, 0, 40], [39.9, 47.1, -0.6, 9.4, 36, 37.2]],
+      ["gate", "STRAP_HOIST", "DROPGATE", "RIVET_YARD", [52, 0, 25], [61, 0, 25], [56, 57.2, -0.6, 11.4, 18, 32], { "leap": true }],
+      ["shortcut", "DOWN", [54, 0, -25], [63, -35, -36]], ["shortcut", "UP", [54, 0, 25], [63, 40, 36]],
+
+      ["prop", "GreatBell", 0, 0, 0, 0, {}],
+      ["cover", "BellKeeper", 15, 26, 0, 9, -7, 7, {}], ["posts", "BellKeeper", 15, 26, 0, 9, -7, 7, 9], ["lantern", 20, 9, 2.6],
+      ["terminal", "OLD_SALLOW", 17.4, 0, 0], ["person", "Sallow", "Greengrocer", 22, 0, 0, 90, {}],
+      ["anchor", "DROPGATE_BELL_RING", 8, 4.5, 16.5], ["prop", "RingPost", 8, 0, 16.5, 0, {}], ["box", "RingPost", 7.75, 8.25, 0, 3.4, 16.25, 16.75],
+
+      ["box", "Counter", -50, -48, 0, 3, -10, 2, { "look": "counter" }], ["terminal", "UNDERCOUNTER", -44.4, 0, -4], ["person", "Bettany", "CafeRegular", -53, 0, -4, -90, {}],
+      ["prop", "SortShelf", -58.4, 0, -10, -90, {}], ["prop", "SortShelf", -58.4, 0, 1.6, -90, {}], ["prop", "GoodsShelf", -45, 0, -14.2, 0, {}], ["prop", "CrateStack", -42, 0, 4.4, 20, {}], ["prop", "Desk", -54.4, 0, -13, 0, {}],
+      ["lantern", -47, 12, -8], ["lantern", -47, 12, 0], ["lantern", -55, 12, -4], ["sign", "sign.undercounter", -37.6, 10.7, -4, -90, 14, 1.4],
+
+      ["spawn", "DROPGATE_ARRIVAL", -46, 0.1, 22, -90], ["prop", "GateClosed", -58.6, 0, 22, 90, {}], ["sign", "sign.divide", -57.6, 8.4, 22, -90, 9, 1.2],
+      ["lantern", -46, 10, 14], ["lantern", -46, 10, 31], ["prop", "Bench", -50, 0, 33.6, 0, {}], ["prop", "Barrels", -42, 0, 33, 0, {}], ["prop", "CrateStack", -55, 0, 12, 0, {}],
+
+      ["prop", "HazardEdge", 55.6, 0, -25, 90, {}], ["sign", "sign.belldrop.down", 55, 11.2, -25, 90, 12, 1.2], ["prop", "HazardEdge", 55.6, 0, 25, 90, {}], ["sign", "sign.straphoist.up", 55, 11.2, 25, 90, 12, 1.2],
+      ["sign", "sign.to.bazaar", 43.5, 9.6, -35.4, 180, 8, 1.2], ["sign", "sign.to.yard", 43.5, 9.6, 35.4, 0, 8, 1.2], ["lantern", 43.5, 10, -30], ["lantern", 43.5, 10, 30], ["lantern", 46, 10, -20], ["lantern", 46, 10, 20],
+      ["lantern", -10, 10, -31], ["lantern", 18, 10, -31], ["lantern", -10, 10, 31], ["lantern", 18, 10, 31], ["lantern", -33, 10, -16], ["lantern", -33, 10, 14],
+
+      ["prop", "StallScrap", 0, 0, -23.4, 180, {}], ["prop", "StallLamp", -18, 0, 22.6, 0, {}], ["lamp", -21, 0, -18], ["lamp", -21, 0, 17], ["lamp", 20, 0, 17], ["lamp", 20, 0, -14], ["prop", "ScrapHeap", -24, 0, 3, 0, {}], ["prop", "Barrels", -23.6, 0, -21, 20, {}], ["prop", "Cart", 16, 0, -21, 200, {}],
+      ["prop", "Drapes", -20, 20, 0, 90, {}], ["prop", "Drapes", 14, 21, -16, 0, {}], ["prop", "PipeRun", -48, 14.6, 8.6, 0, {}], ["prop", "BeltDrive", 44, 16, -13, 0, {}], ["prop", "Banner2", -38, 20, -20, -90, {}], ["prop", "Banner2", 34, 20, 0, 90, {}],
+      ["prop", "Puddle", -20, 0, -8, 0, {}], ["prop", "Puddle", 17, 0, 11, 0, { "scale": 0.8 }], ["lantern", 30, 10, -8], ["lantern", 30, 10, 10], ["prop", "Bench", 14, 0, 28, 180, {}], ["vent", -30, 1, 37, 1], ["vent", 30, 12, -40, 1],
+      ["person", "Wick", "TownsfolkSimple", -6, 0, -31, 30, { "groups": ["Person1"] }], ["person", "Tinker", "TownsfolkSimple", 6, 0, 31, 200, { "groups": ["Person4"] }],
+
+      ["cliff", -100, -63, -110, 75, -74, 74, {}], ["cliff", -72, 14, -110, 82, -96, -55, {}], ["cliff", -72, 14, -110, 80, 55, 96, {}],
+      ["bounds", -64, 72, -14, 30, -40, 40]
+    ] }
+  ]
+}

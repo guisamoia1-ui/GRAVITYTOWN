@@ -11,9 +11,11 @@
 --   LOST      another server took the profile over: this one stops earning and never writes again
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 
+local Regions = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Regions"))
 local Ledger = require(script.Parent.Parent.Ledger)
 local DataStoreBackend = require(script.Parent.DataStoreBackend)
 local MemoryBackend = require(script.Parent.MemoryBackend)
@@ -27,6 +29,7 @@ type Session = {
 	userIds: { number },
 	status: Status,
 	account: Ledger.Account?,
+	side: string?, -- of a profile that is still held by another server
 	handle: ProfileStore.Handle?,
 	version: number, -- of the account, counted by `changed`
 	savedVersion: number, -- the last one the store confirmed
@@ -37,6 +40,7 @@ type Session = {
 	restUntil: number, -- after such a save the store is left alone for a while
 	autosaveAt: number,
 	closing: boolean,
+	choosing: boolean, -- a side of the city is being stored: nothing else is written until that is certain
 	onChange: () -> (),
 }
 
@@ -68,6 +72,15 @@ end
 function ProfileService.getAccount(player: Player): Ledger.Account?
 	local session = sessions[player]
 	return if session then session.account else nil
+end
+
+-- The side of the city this courier belongs to, as soon as it is known; nil for one who has not chosen yet.
+function ProfileService.getSide(player: Player): string?
+	local session = sessions[player]
+	if session == nil then
+		return nil
+	end
+	return if session.account then session.account.faction else session.side
 end
 
 function ProfileService.getState(player: Player): { status: Status, saved: boolean, durable: boolean }
@@ -103,7 +116,8 @@ local function setStatus(session: Session, status: Status)
 	session.onChange()
 end
 
-local function save(session: Session, last: boolean): ProfileStore.Refusal?
+-- `choice` is a side of the city that becomes this courier's once the store has it.
+local function save(session: Session, last: boolean, choice: string?): ProfileStore.Refusal?
 	local handle, account = session.handle, session.account
 	if handle == nil or account == nil then
 		return "LOST"
@@ -112,8 +126,13 @@ local function save(session: Session, last: boolean): ProfileStore.Refusal?
 	session.quick = ProfileService.quickAfter(session.quick, os.clock() - session.savedAt)
 	session.savedAt, session.urgent = os.clock(), false
 	session.autosaveAt = os.clock() + ProfileConfig.AutosaveSeconds
-	local refusal = store:save(handle, ProfileSchema.encode(account, handle.data), last)
+	local data = ProfileSchema.encode(account, handle.data)
+	if choice then
+		data.factionId = choice
+	end
+	local refusal = store:save(handle, data, last)
 	if refusal == nil then
+		account.faction = choice or account.faction
 		session.savedVersion, session.failures = version, 0
 		setStatus(session, "READY")
 	elseif refusal == "UNAVAILABLE" then
@@ -134,7 +153,7 @@ local function keepSaved(session: Session)
 		local now = os.clock()
 		local dirty = session.version ~= session.savedVersion
 		local due = (dirty and ProfileService.isDue(now - session.savedAt, session.urgent, session.quick)) or now >= session.autosaveAt
-		if due and now >= session.restUntil then
+		if due and now >= session.restUntil and not session.choosing then
 			save(session, false)
 		end
 		task.wait(POLL_SECONDS)
@@ -144,7 +163,7 @@ end
 local function load(session: Session)
 	local tries = 0
 	while not session.closing do
-		local handle, refusal = store:acquire(session.key, session.userIds, function()
+		local handle, refusal, side = store:acquire(session.key, session.userIds, function()
 			return not session.closing
 		end)
 		if handle then
@@ -159,6 +178,7 @@ local function load(session: Session)
 			return
 		elseif refusal == "LOCKED" then
 			tries += 1
+			session.side = side
 			setStatus(session, "WAITING")
 			store.clock.wait(math.min(tries, ProfileConfig.LockedRetrySeconds))
 		else
@@ -178,6 +198,7 @@ function ProfileService.open(player: Player, onChange: () -> ())
 		userIds = if player.UserId > 0 then { player.UserId } else {},
 		status = "LOADING",
 		account = nil,
+		side = nil,
 		handle = nil,
 		version = 0,
 		savedVersion = 0,
@@ -188,10 +209,32 @@ function ProfileService.open(player: Player, onChange: () -> ())
 		restUntil = -math.huge,
 		autosaveAt = math.huge,
 		closing = false,
+		choosing = false,
 		onChange = onChange,
 	}
 	sessions[player] = session
 	task.spawn(load, session)
+end
+
+-- The one choice of a new courier. Yields until the store has confirmed it; until then the account belongs to nobody and
+-- earns nothing. Returns whether it counts now. A choice that was made is never asked for or changed again.
+function ProfileService.choose(player: Player, faction: string): boolean
+	local session = sessions[player]
+	local account = if session then session.account else nil
+	if session == nil or account == nil or account.faction ~= nil or session.choosing or not Regions.isFaction(faction) then
+		return false
+	elseif session.handle == nil then
+		if session.status ~= "GUEST" then
+			return false
+		end
+		account.faction = faction -- nothing of a guest is written anywhere
+		return true
+	end
+	session.choosing = true
+	session.version += 1
+	local refusal = save(session, false, faction)
+	session.choosing = false
+	return refusal == nil
 end
 
 -- Saves for the last time and gives the profile free. Yields until that is certain or hopeless.
@@ -206,6 +249,9 @@ function ProfileService.close(player: Player)
 	closing += 1
 	while session.handle == nil and session.account == nil and store.busy[session.key] do
 		task.wait(POLL_SECONDS) -- a load is still running: what it opened must be closed
+	end
+	while session.choosing do
+		task.wait(POLL_SECONDS)
 	end
 	for _ = 1, CLOSE_ROUNDS do
 		if session.handle == nil or save(session, true) ~= "UNAVAILABLE" then

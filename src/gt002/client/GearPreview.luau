@@ -17,6 +17,9 @@ local WITH: { [string]: { asset: string, at: Vector3 } } = { -- what belongs to 
 	WINDRUNNER = { asset = "GearWindrunnerRings", at = Vector3.new(-0.4, 0.3, -0.78) },
 	FREIGHT_HARNESS = { asset = "GearFreightPack", at = Vector3.zero },
 	FRAGILE_CRADLE = { asset = "ParcelFragile", at = Vector3.new(0, -0.27, 1) },
+	TETHER_CORE = { asset = "GearTetherRings", at = Vector3.new(-0.4, 0.3, -0.78) },
+	RAIL_HARNESS = { asset = "GearRailPack", at = Vector3.zero },
+	SHOCK_CRATE = { asset = "ParcelFragile", at = Vector3.new(0, -0.27, 1) },
 }
 -- The part of the body it sits on, and from where one looks first: yaw 0 is the courier's back.
 local STANDS: { [string]: { body: Vector3, yaw: number, middle: Vector3?, span: number? } } = {

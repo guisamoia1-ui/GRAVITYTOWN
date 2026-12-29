@@ -12,13 +12,17 @@
         "UseFixedSimulation": "Enabled",
         "StreamingEnabled": true,
         "Gravity": 196.2,
-        "FallenPartsDestroyHeight": -500
+        "FallenPartsDestroyHeight": -1200
       },
       "GravityLab": { "$path": "build/art/lab.model.json" },
       "GT002Art": { "$path": "build/art/world.model.json" },
       "UptownPlay": { "$path": "build/art/play.model.json" },
       "UptownWards": { "$path": "build/art/wards" },
       "UptownWardRules": { "$path": "build/art/ward-rules" }
+    },
+    "Players": {
+      "$className": "Players",
+      "$properties": { "CharacterAutoLoads": false }
     },
     "Lighting": {
       "$className": "Lighting",
@@ -86,7 +90,8 @@
       "UptownCrowdTestServer": { "$path": "tests/gtu02a/integration/CrowdServer.server.luau" },
       "UptownGearTestServer": { "$path": "tests/gtu06/integration/GearServer.server.luau" },
       "UptownEntryTestServer": { "$path": "tests/gtu07/integration/EntryServer.server.luau" },
-      "UptownEarlyTestServer": { "$path": "tests/gtu07/integration/EarlyServer.server.luau" }
+      "UptownEarlyTestServer": { "$path": "tests/gtu07/integration/EarlyServer.server.luau" },
+      "SidesTestServer": { "$path": "tests/gtd/integration/SidesServer.server.luau" }
     },
     "ServerStorage": {
       "$className": "ServerStorage",
@@ -102,7 +107,8 @@
       "UnitTestGT005": { "$path": "tests/gt005/unit" },
       "UnitTestGTU02A": { "$path": "tests/gtu02a/unit" },
       "UnitTestGTU06": { "$path": "tests/gtu06/unit" },
-      "UnitTestGTU07": { "$path": "tests/gtu07/unit" }
+      "UnitTestGTU07": { "$path": "tests/gtu07/unit" },
+      "UnitTestGTD": { "$path": "tests/gtd/unit" }
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",
@@ -122,6 +128,7 @@
         "UptownGearTestClient": { "$path": "tests/gtu06/integration/GearClient.client.luau" },
         "UptownEntryTestClient": { "$path": "tests/gtu07/integration/EntryClient.client.luau" },
         "UptownEarlyTestClient": { "$path": "tests/gtu07/integration/EarlyClient.client.luau" },
+        "SidesTestClient": { "$path": "tests/gtd/integration/SidesClient.client.luau" },
         "UptownViewCost": { "$path": "tests/gtu02a/integration/ViewCost.client.luau" }
       }
     }

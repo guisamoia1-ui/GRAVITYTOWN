@@ -51,19 +51,19 @@ return function(t: any)
 		expect.equal(#Licenses.earned(record), 0) -- nine Reputation below are worth nothing above without the work
 	end)
 
-	-- The step that a later build would add to ProfileSchema, exactly as the preflight describes it.
+	-- What build K and L stored: schema 2, without a faction. The step to 3 is the one of the game since build M.
 	local function toVersion3(old: any): any
-		local new = table.clone(old)
-		new.factionId = "UPTOWN"
-		return new
+		local record = ProfileSchema.read({ schema = 2, revision = 1, savedAt = 1, data = old })
+		return (record :: any).data
 	end
 
 	test("an account of build K or L becomes one of Uptown: nothing is asked, bought again or lost", function()
-		local account = Ledger.new()
+		local account = Ledger.new("UPTOWN")
 		account.credits, account.reputation, account.deliveries = 1234, 41, 30
 		account.upgrades, account.loadout = { MK2 = true, LINEKEEPER = true }, { CONTROL = "MK2" }
 		account.licenses, account.flags, account.delivered = { CERTIFIED = 5, GARDEN_RUNNER = 6 }, { ["UNCLAIMED.v1"] = 2 }, { LOCAL = 4 }
 		local stored = HttpService:JSONDecode(HttpService:JSONEncode(ProfileSchema.encode(account, nil)))
+		stored.factionId = nil
 		local moved = toVersion3(stored)
 		expect.equal(moved.factionId, "UPTOWN")
 		expect.equal(moved.reputation.UPTOWN, 41) -- kept by faction since version 1
@@ -72,13 +72,14 @@ return function(t: any)
 	end)
 
 	test("this build leaves a profile of the next version alone, and carries what it does not know", function()
-		local record, problem = ProfileSchema.read({ schema = 3, revision = 1, savedAt = 1, data = {} })
+		local record, problem = ProfileSchema.read({ schema = ProfileSchema.VERSION + 1, revision = 1, savedAt = 1, data = {} })
 		expect.equal(record, nil)
 		expect.equal(problem, "NEWER")
 		local base = ProfileSchema.encode(Ledger.new(), nil)
 		base.reputation.DOWNTOWN, base.factionId = 12, "DOWNTOWN"
 		local again = ProfileSchema.encode(ProfileSchema.decode(base), base)
 		expect.equal(again.reputation.DOWNTOWN, 12)
+		expect.equal(ProfileSchema.decode(base).reputation, 12)
 		expect.equal(again.factionId, "DOWNTOWN")
 	end)
 end

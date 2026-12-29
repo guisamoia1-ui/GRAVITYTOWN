@@ -1,5 +1,5 @@
 --!strict
--- GearPanel: all equipment of Uptown: what it looks like, what it changes, what it takes in return, what it costs, who
+-- GearPanel: all equipment of this courier's side of the city: what it looks like, what it changes, what it takes in return, what it costs, who
 -- sells it and which licence it asks for. The same panel is the inventory: what is owned is put on and taken off here.
 -- It only asks; what is owned and worn always comes from the last state of the server, which decides again.
 
@@ -15,6 +15,7 @@ local Courier = require(script.Parent.Courier)
 local GearPreview = require(script.Parent.GearPreview)
 local GearText = require(script.Parent.GearText)
 local ScreenFit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("ScreenFit"))
+local Side = require(script.Parent.Side)
 local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
@@ -22,7 +23,8 @@ local ROW, GAP = 44, 4
 local LIST, PICTURE = 214, 196
 local WIDTH = 28 + LIST + PICTURE + 230 + 24
 local TOP = 46
-local HEIGHT = TOP + #Gear.Order * ROW + (#Gear.Order - 1) * GAP + 22
+local ROWS = 6 -- one side has no more pieces than this, and the words beside them need the room anyway
+local HEIGHT = TOP + ROWS * ROW + (ROWS - 1) * GAP + 22
 local TEXT_X = LIST + PICTURE + 24
 -- On a phone held upright the list is two columns, the piece stands under it and its words under the piece.
 local TALL = Vector2.new(344, 566)
@@ -35,7 +37,8 @@ local GearPanel = {}
 local panel: Frame
 local fitScale: UIScale
 local cells: { [string]: TextButton } = {}
-local chosen = Gear.Order[1]
+local order: { string } = {}
+local chosen = ""
 local offer: Offer? = nil
 local showPreview: (gearId: string?) -> ()
 
@@ -111,6 +114,8 @@ end
 
 -- Returns the function that keeps the panel on the screen and up to date.
 function GearPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.View?) -> ()
+	order = Gear.orderOf(Side.get())
+	chosen = order[1]
 	panel = UiKit.plate(gui, "GearPanel")
 	panel.BackgroundTransparency = 0.04
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -133,7 +138,7 @@ function GearPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vi
 	close.Text = UptownStrings.get("menu.close")
 	close.Activated:Connect(GearPanel.close)
 
-	for _, id in Gear.Order do
+	for _, id in order do
 		local cell = UiKit.button(panel, id, 13)
 		cell.RichText = true
 		cell.TextXAlignment = Enum.TextXAlignment.Left
@@ -191,10 +196,10 @@ function GearPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vi
 			object.Size = UDim2.fromOffset(width, height)
 		end
 		if portrait then
-			for index, id in Gear.Order do
+			for index, id in order do
 				put(cells[id], ((index - 1) % 2) * (TALL_CELL + GAP), TOP + ((index - 1) // 2) * (TALL_ROW + GAP), TALL_CELL, TALL_ROW)
 			end
-			local y = TOP + math.ceil(#Gear.Order / 2) * (TALL_ROW + GAP) + 6
+			local y = TOP + math.ceil(ROWS / 2) * (TALL_ROW + GAP) + 6
 			local x = TALL_PICTURE + 12
 			put(picture, 0, y, TALL_PICTURE, TALL_PICTURE)
 			put(name, x, y, TALL.X - 28 - x, 40)
@@ -206,7 +211,7 @@ function GearPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vi
 			button.Size = UDim2.new(1, 0, 0, 48)
 			button.Position = UDim2.fromScale(0, 1)
 		else
-			for index, id in Gear.Order do
+			for index, id in order do
 				put(cells[id], 0, TOP + (index - 1) * (ROW + GAP), LIST, ROW)
 			end
 			put(picture, LIST + 12, TOP, PICTURE, PICTURE)

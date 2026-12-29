@@ -27,6 +27,7 @@ public static partial class OldUptown
             case "LowerDock": LowerDock(k); break;
             case "SkylineTown": SkylineTown(k); break;
             case "SkylineCapital": SkylineCapital(k); break;
+            case "Chasm": Chasm(k); break;
             default: if (!BuildWard(k, name)) throw new ArgumentException("no composition named " + name); break;
         }
         return Finish(k);
@@ -38,7 +39,7 @@ public static partial class OldUptown
 
     class House
     {
-        public double Wide = 12; public string Wall = "BrickRed"; public int Floors = 3, Bays = 3; public bool Arched = true, DoorLeft = false, Shutters = false;
+        public double Wide = 12; public string Wall = "BrickRed"; public int Floors = 3, Bays = 3; public bool Arched = true, DoorLeft = false, Shutters = false, Low = false;
         public string Shop = null, Canvas = "CanvasStripeTeal", Flower = "#f3ead6", Roof = "mansard"; public int Balcony = 0, Seed = 1; public double FloorHeight = 6.1;
     }
 

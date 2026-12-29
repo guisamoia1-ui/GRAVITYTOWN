@@ -8,7 +8,7 @@ $wrong = New-Object 'System.Collections.Generic.List[string]'
 $entry = [regex]'(?m)^\s*\["([A-Za-z0-9_.]+)"\]\s*=\s*"((?:[^"\\]|\\.)*)"'
 $call = [regex]'UptownStrings\.get\("([^"]+)"(?:\s*,\s*(\{(?:[^{}]|\{[^{}]*\})*\}))?'
 $shared = Join-Path $Root 'src/gt002/shared'
-foreach ($file in @(Join-Path $shared 'UptownStrings.luau') + @(Get-ChildItem (Join-Path $shared 'Wards') -Filter *.luau | ForEach-Object FullName)) {
+foreach ($file in @((Join-Path $shared 'UptownStrings.luau'), (Join-Path $shared 'DowntownStrings.luau')) + @(Get-ChildItem (Join-Path $shared 'Wards') -Filter *.luau | ForEach-Object FullName)) {
 	foreach ($found in $entry.Matches([IO.File]::ReadAllText($file))) {
 		$key = $found.Groups[1].Value
 		if ($texts.ContainsKey($key) -and ($texts[$key] -cne $found.Groups[2].Value -or $file -like "*UptownStrings*")) { $wrong.Add("$key is written twice, again in $(Split-Path $file -Leaf)") }

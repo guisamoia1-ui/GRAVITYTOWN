@@ -86,7 +86,19 @@ public class WardCheck
             }
             Go(c - 1, head, queue, parent); Go(c + 1, head, queue, parent); Go(c - row, head, queue, parent); Go(c + row, head, queue, parent); Go(c - layer, head, queue, parent); Go(c + layer, head, queue, parent);
         }
-        Air = queue.Count;
+        Air = queue.Count; Limits(queue);
+    }
+    // Wherever one can be is inside the limits of the ward, or the game brings one back to safety from there.
+    void Limits(List<int> queue)
+    {
+        double[] a = { 1e9, 1e9, 1e9 }, b = { -1e9, -1e9, -1e9 }; int count = 0;
+        foreach (int c in queue)
+        {
+            double[] p = Middle(c); bool inside = false;
+            foreach (WardPiece v in plan.Bounds) { double[] q = v.Local(p); if (Math.Abs(q[0]) <= v.X && Math.Abs(q[1]) <= v.Y && Math.Abs(q[2]) <= v.Z) { inside = true; break; } }
+            if (inside) continue; count++; for (int i = 0; i < 3; i++) { a[i] = Math.Min(a[i], p[i]); b[i] = Math.Max(b[i], p[i]); }
+        }
+        if (count > 0) Problems.Add(count + " places are outside the limits, from " + Text(a) + " to " + Text(b));
     }
     void Go(int c, int from, List<int> queue, List<int> parent) { if (grid[c] == 0) { grid[c] = 2; queue.Add(c); parent.Add(from); } }
 

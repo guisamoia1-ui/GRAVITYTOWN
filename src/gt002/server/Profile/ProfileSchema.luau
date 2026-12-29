@@ -7,8 +7,12 @@
 --   0  GT-002 to GT-004-U: the account as it was in memory, never saved in a published game
 --   1  GT-005 to GT-U05: what is owned was worn
 --   2  GT-U06: `upgrades` is what is owned, `loadout` what of it is worn, by slot
+--   3  GT-D01: `factionId` is the side of this courier. Everybody from before is of Uptown; a new courier has none until
+--      the choice is made, and until then nothing else can be earned
 
-local Gear = require(game:GetService("ReplicatedStorage"):WaitForChild("GravityTown"):WaitForChild("Gear"))
+local GravityTown = game:GetService("ReplicatedStorage"):WaitForChild("GravityTown")
+local Gear = require(GravityTown:WaitForChild("Gear"))
+local Regions = require(GravityTown:WaitForChild("Regions"))
 local Ledger = require(script.Parent.Parent.Ledger)
 
 export type Lock = { id: string, server: string, at: number }
@@ -17,8 +21,8 @@ export type Problem = "UNREADABLE" | "NEWER"
 
 local ProfileSchema = {}
 
-ProfileSchema.VERSION = 2
-ProfileSchema.FACTION = "UPTOWN" -- reputation is kept by faction; only this one exists
+ProfileSchema.VERSION = 3
+ProfileSchema.FACTION = "UPTOWN" -- of every profile from before version 3. Reputation is kept by faction
 
 local MAX_TIME = 2 ^ 40
 
@@ -65,7 +69,8 @@ function ProfileSchema.isValid(data: any): boolean
 			return false
 		end
 	end
-	return count(data.credits, Ledger.MAX_CREDITS)
+	return (data.factionId == nil or Regions.isFaction(data.factionId))
+		and count(data.credits, Ledger.MAX_CREDITS)
 		and count(data.deliveries, Ledger.MAX_COUNT)
 		and mapOf(data.reputation, function(value)
 			return count(value, Ledger.MAX_REPUTATION)
@@ -104,6 +109,12 @@ local migrations: { [number]: (any) -> any } = {
 	[1] = function(old)
 		local new = table.clone(old)
 		new.loadout = if old.upgrades.MK2 then { CONTROL = "MK2" } else {}
+		return new
+	end,
+	-- There was only one side to belong to. Nobody is asked again, and nothing else changes.
+	[2] = function(old)
+		local new = table.clone(old)
+		new.factionId = ProfileSchema.FACTION
 		return new
 	end,
 }
@@ -149,9 +160,9 @@ end
 
 -- The account of a valid profile.
 function ProfileSchema.decode(data: any): Ledger.Account
-	local account = Ledger.new()
+	local account = Ledger.new(data.factionId)
 	account.credits = data.credits
-	account.reputation = data.reputation[ProfileSchema.FACTION] or 0
+	account.reputation = data.reputation[data.factionId or ProfileSchema.FACTION] or 0
 	account.deliveries = data.deliveries
 	account.upgrades = table.clone(data.upgrades)
 	account.loadout = Gear.sanitize(data.loadout, account.upgrades) -- a loadout that makes no sense is only taken off
@@ -171,7 +182,10 @@ end
 function ProfileSchema.encode(account: Ledger.Account, base: any): any
 	local data = if base then table.clone(base) else {}
 	data.reputation = if data.reputation then table.clone(data.reputation) else {}
-	data.reputation[ProfileSchema.FACTION] = account.reputation
+	data.factionId = account.faction
+	if account.faction then
+		data.reputation[account.faction] = account.reputation
+	end
 	data.credits = account.credits
 	data.deliveries = account.deliveries
 	data.upgrades = table.clone(account.upgrades)

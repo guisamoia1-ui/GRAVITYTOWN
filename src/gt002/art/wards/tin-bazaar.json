@@ -1,0 +1,65 @@
+{
+  "id": "TIN_BAZAAR",
+  "district": "SCRAPMARKET",
+  "about": "One street of stalls with cloth and nets for a roof. Measured from the middle of the street: x east, z south, y 0 is -335. The Bell Stair and the Bell Drop come down in the west; the way up to the yard starts in the south.",
+  "sections": [
+    { "frame": [445, -335, -115, 0], "do": [
+      ["portal", "DROPGATE_EDGE", -101.5, 35, 79, "-z", 7, 9],
+      ["gate", "BELL_STAIR", "DROPGATE", "TIN_BAZAAR", [-101.5, 35, 83], [-101.5, 35, 75], [-105.1, -97.9, 34.4, 44.4, 77.8, 79]],
+      ["hall", "BellStairHead", "BELL_STAIR_TOP", "DROPGATE_EDGE", {}],
+      ["tower", "BellStair", -110, 57, 0, 35, [[0, "-z", "BELL_STAIR_FOOT"], [4, "+z", "BELL_STAIR_TOP", 5, -101.5]], { "start": 3, "half": 13, "rise": 8.75, "mat": "LowBrick" }],
+      ["hall", "BellStairFoot", "BELL_STAIR_FOOT", "LANDING_STAIR", {}], ["lantern", -110, 46, 57],
+      ["pier", "BellStairPier", -118, -102, -90, -1, 49, 65],
+
+      ["floor", "BellDropFoot", -89, -75, 0, 83, 97, {}],
+      ["drop", "BellDrop", -89, -75, 0, 47, 83, 97, [["-x", 83, 97, 34, 46], ["-z", -89, -75, -1, 11]], { "ground": true }],
+      ["gate", "BELL_DROP", "DROPGATE", "TIN_BAZAAR", [-93, 35, 90], [-84, 35, 90], [-89, -87.8, 34.4, 46.4, 83, 97], { "leap": true }],
+      ["shortcut", "DOWN", [-91, 35, 90], [-82, 0, 79]], ["shortcut", "UP", [-82, 0, 79], [-91, 35, 90]],
+      ["prop", "ShaftRing", -82, 12, 90, 0, {}], ["prop", "ShaftRing", -82, 23, 90, 0, {}], ["prop", "ShaftRing", -82, 33, 90, 0, {}],
+
+      ["deck", "Street", 0, 22, [
+        ["open", -60, 60, -9, 9, { "lamps": 30, "rings": 24 }],
+        ["cover", -60, 60, -17, -9, {}],
+        ["cover", -60, 60, 9, 17, {}],
+        ["cover", -5, 5, -9, 9, {}],
+        ["cover", 46, 60, -9, 9, {}],
+        ["cover", -76, -60, -17, 17, {}],
+        ["cover", -112, -60, 17, 36, {}],
+        ["cover", -89, -75, 36, 83, {}],
+        ["row", -60, -12, -33, -17, { "dir": "+z", "types": ["SB", "SD", "SE"] }],
+        ["room", -12, 10, -37, -17, { "dir": "+z", "door": -1, "high": 12, "wide": 7 }],
+        ["row", 10, 60, -33, -17, { "dir": "+z", "types": ["SA", "SE", "SF", "SB"] }],
+        ["row", -60, -20, 17, 33, { "types": ["SC", "SF", "SB"] }],
+        ["room", -20, 2, 17, 38, { "door": -9, "high": 12, "wide": 7 }],
+        ["cover", 2, 16, 17, 52, {}],
+        ["row", 16, 32, 17, 33, { "types": ["SC"] }],
+        ["cover", 32, 40, 17, 40, {}],
+        ["row", 40, 60, 17, 33, { "types": ["SD"] }]
+      ], { "piers": -140, "portals": [["LANDING_STAIR", -100.5, 36, "+z", 7, 9], ["BELL_DROP_FOOT", -82, 83, "+z", 14, 10], ["AWNING_FOOT", 9, 52, "+z", 14, 10], ["CLOTH_FOOT", 36, 40, "+z", 7, 9]] }],
+      ["gate", "CLOTH_WALK", "TIN_BAZAAR", "RIVET_YARD", [36, 0, 36], [36, 0, 44], [32.4, 39.6, -0.6, 9.4, 40, 41.2]],
+      ["gate", "AWNING_DROP", "TIN_BAZAAR", "RIVET_YARD", [9, 0, 48], [9, 0, 57], [2, 16, -0.6, 11.4, 52, 53.2], { "leap": true }],
+      ["shortcut", "UP", [9, 0, 50], [9, 75, 72]],
+
+      ["prop", "HazardEdge", -82, 0, 82.6, 0, {}], ["sign", "sign.belldrop.up", -82, 11.2, 82, 0, 12, 1.2], ["prop", "HazardEdge", 9, 0, 51.6, 0, {}], ["sign", "sign.awningdrop.up", 9, 11.2, 51, 0, 12, 1.2],
+      ["sign", "sign.to.dropgate", -101.5, 9.6, 35.4, 0, 8, 1.2], ["sign", "sign.to.yard", 36, 9.6, 39.4, 0, 7.4, 1.2], ["sign", "sign.bazaar", -59.6, 9.4, 0, 90, 12, 1.6],
+
+      ["box", "Counter", -14, -4, 0, 3, 24.2, 26, { "look": "counter" }], ["terminal", "THE_SCALES", -9, 0, 21], ["person", "Marguerite", "CafeRegular", -9, 0, 29, 0, {}], ["prop", "Scales", -17.4, 0, 23, 90, {}], ["prop", "GoodsShelf", -13, 0, 36.6, 180, {}], ["prop", "GoodsShelf", -4, 0, 36.6, 180, {}],
+      ["lantern", -13, 12, 22], ["lantern", -5, 12, 22], ["sign", "sign.scales", -9, 10.7, 16.6, 0, 13, 1.4],
+      ["box", "Counter", -6, 4, 0, 3, -26, -24.2, { "look": "counter" }], ["terminal", "PIMS_OVEN", -1, 0, -21], ["person", "Pim", "Greengrocer", -1, 0, -29, 180, {}], ["prop", "Oven", -8, 0, -33.4, 0, {}], ["prop", "BreadRack", 5.6, 0, -35.4, 0, {}], ["prop", "Sacks", 7, 0, -21, 0, {}],
+      ["lantern", -5, 12, -22], ["lantern", 3, 12, -22], ["sign", "sign.pims", -1, 10.7, -16.6, 180, 13, 1.4],
+
+      ["prop", "StallScrap", -48, 0, 6.6, 0, {}], ["prop", "StallCloth", -34, 0, -6.6, 180, {}], ["prop", "StallLamp", -20, 0, 6.6, 0, {}], ["prop", "StallFruit", 14, 0, -6.6, 180, {}], ["prop", "StallScrap", 28, 0, -6.6, 180, {}], ["prop", "StallCloth", 40, 0, 6.6, 0, {}], ["prop", "ScrapHeap", -14, 0, -6, 0, { "scale": 0.8 }],
+      ["prop", "Drapes", -48, 20, 0, 90, {}], ["prop", "Drapes", -32, 21, 0, 90, {}], ["prop", "Drapes", -16, 20, 0, 90, {}], ["prop", "Drapes", 16, 21, 0, 90, {}], ["prop", "Drapes", 34, 20, 0, 90, {}],
+      ["prop", "Banner2", -60, 21, -13, -90, {}], ["prop", "PipeRun", -30, 15, 17.6, 0, {}], ["prop", "PipeRun", 30, 14, -17.6, 180, {}], ["prop", "Puddle", 22, 0, 2, 0, {}], ["prop", "Puddle", -40, 0, 0, 0, {}],
+      ["lantern", -68, 10, 0], ["lantern", -86, 10, 26], ["lantern", -106, 10, 26], ["lantern", -82, 10, 50], ["lantern", -82, 10, 72], ["lantern", 9, 10, 26], ["lantern", 9, 10, 44], ["lantern", 36, 10, 28], ["lantern", -40, 10, 13], ["lantern", -26, 10, -13], ["lantern", 24, 10, 13], ["lantern", 30, 10, -13],
+      ["checkpoint", "CP_BELL_LANDING", -94, 0.1, 27, 8, 6],
+
+      ["prop", "Bench", 50, 0, 7, 0, {}], ["prop", "Bench", 50, 0, -7, 180, {}], ["lantern", 53, 10, 0], ["checkpoint", "CP_LANTERN_WELL", 53, 0.1, 0, 8, 6], ["prop", "GateClosed", 59, 0, 0, -90, {}], ["sign", "sign.slag.soon", 58.4, 9.4, 0, 90, 9, 1.2],
+      ["person", "Hawker", "TownsfolkSimple", -34, 0, -12, 20, { "groups": ["Person2"] }], ["person", "Customer", "TownsfolkSimple", 20, 0, 12, 200, { "groups": ["Person0"] }], ["person", "Lampman", "TownsfolkSimple", -20, 0, 12, 170, { "groups": ["Person3"] }],
+      ["vent", 12, 8, -34, 1], ["vent", -46, 20, 24, 1],
+
+      ["cliff", -86, 84, -110, 70, -84, -40, {}],
+      ["bounds", -126, -56, -14, 50, -22, 100], ["bounds", -64, 64, -14, 30, -42, 56]
+    ] }
+  ]
+}

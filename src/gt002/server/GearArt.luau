@@ -69,6 +69,25 @@ local LOOKS: { [string]: Look } = {
 	},
 }
 
+-- Downtown makes the same six for the same places on the body (tools/art/LowerCity.cs): only the models are others.
+local function alike(id: string, assets: { string }, name: string?)
+	local look = table.clone(LOOKS[id])
+	look.name = name
+	look.marks = table.clone(look.marks)
+	for index, asset in assets do
+		local mark = table.clone(look.marks[index])
+		mark.asset = asset
+		look.marks[index] = mark
+	end
+	return look
+end
+LOOKS.SCRAP_DIAL = alike("MK2", { "GearScrapDial" })
+LOOKS.RIVETLINE = alike("LINEKEEPER", { "GearRivetline" })
+LOOKS.DUAL_COIL = alike("MK3", { "GearDualCoil" })
+LOOKS.SHOCK_CRATE = alike("FRAGILE_CRADLE", { "GearShockCrate" })
+LOOKS.RAIL_HARNESS = alike("FREIGHT_HARNESS", { "GearRailHarness", "GearRailPack" })
+LOOKS.TETHER_CORE = alike("WINDRUNNER", { "GearTether", "GearTetherRings" })
+
 local GearArt = {}
 
 GearArt.TORSO = TORSO
@@ -164,9 +183,9 @@ end
 local function variantOf(gearId: string, carried: string?): string?
 	if carried == nil then
 		return "WHOLE"
-	elseif gearId == "FRAGILE_CRADLE" then
+	elseif gearId == "FRAGILE_CRADLE" or gearId == "SHOCK_CRATE" then
 		return if carried == "FRAGILE" then "WHOLE" else nil
-	elseif gearId == "FREIGHT_HARNESS" then
+	elseif gearId == "FREIGHT_HARNESS" or gearId == "RAIL_HARNESS" then
 		return if carried == "FRAGILE" then nil else "LOADED"
 	end
 	return "WHOLE"

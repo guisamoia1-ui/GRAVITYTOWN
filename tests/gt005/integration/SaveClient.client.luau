@@ -217,7 +217,10 @@ local function describe(): string
 	return `{save.status}, saved {save.saved}, {snapshot and snapshot.credits} Credits, contract {if contract then `{contract.templateId} {contract.status}` else "none"}, board {if ContractBoard.isOpen() then "open" else "shut"}, {stateOf()} at {root().Position}`
 end
 local function arrivedSafe(): boolean
-	local start = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
+	local start: BasePart? = nil -- each side of the city has one
+	for _, pad in game:GetService("CollectionService"):GetTagged("GravityCheckpoint") do
+		start = if pad:GetAttribute("Id") == "CP_GROUND" then pad else start
+	end
 	return start ~= nil and ((root().Position - start.Position) * Vector3.new(1, 0, 1)).Magnitude < 8 and stateOf() == "GROUNDED"
 end
 

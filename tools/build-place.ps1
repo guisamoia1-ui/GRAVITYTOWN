@@ -26,7 +26,7 @@ $invariant = [System.Globalization.CultureInfo]::InvariantCulture
 # Property name -> XML type (and serialized name, when it differs).
 $propertyTypes = @{
     Anchored = 'bool'; CanCollide = 'bool'; CanQuery = 'bool'; CanTouch = 'bool'; CastShadow = 'bool'
-    Neutral = 'bool'; StreamingEnabled = 'bool'; GlobalShadows = 'bool'
+    Neutral = 'bool'; Enabled = 'bool'; CharacterAutoLoads = 'bool'; StreamingEnabled = 'bool'; GlobalShadows = 'bool'
     Duration = 'int'
     Range = 'float'; Shadows = 'bool'
     PrioritizeLightingQuality = 'bool'; GeographicLatitude = 'float'; ShadowSoftness = 'float'; Intensity = 'float'; Threshold = 'float'
@@ -170,12 +170,56 @@ function Open-Item([string]$className, [string]$name, $properties, $attributes, 
 
 function Close-Item { Add-Line '</Item>' }
 
-function Add-ModelNode($node, [string]$name) {
-    Open-Item (Get-Field $node 'className') $name (Get-Field $node 'properties') (Get-Field $node 'attributes') ''
-    $children = Get-Field $node 'children'
-    if ($null -ne $children) { foreach ($child in $children) { Add-ModelNode $child $child.name } }
-    Close-Item
+# The models of the town are ten thousand parts: the same as Open-Item and Add-Property above, compiled.
+Add-Type -ReferencedAssemblies System.Web.Extensions -TypeDefinition @'
+using System; using System.Collections; using System.Collections.Generic; using System.Globalization; using System.IO; using System.Text; using System.Web.Script.Serialization;
+public class ModelWriter
+{
+    public StringBuilder Xml; public Hashtable Types, ClassTypes, Enums; public int Referent, Count; static readonly CultureInfo Inv = CultureInfo.InvariantCulture; static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
+    void Line(string s) { Xml.Append(s).Append('\n'); }
+    static string N(object v) { return Convert.ToDouble(v, Inv).ToString("R", Inv); }
+    static string Safe(object v) { return System.Security.SecurityElement.Escape(Convert.ToString(v, Inv)); }
+    void Property(string cls, string name, object value)
+    {
+        if (!Types.ContainsKey(name)) throw new Exception("Unknown property '" + name + "': add its type to tools/build-place.ps1");
+        string type = (string)(ClassTypes.ContainsKey(cls + "." + name) ? ClassTypes[cls + "." + name] : Types[name]); IList a = value as IList;
+        switch (type)
+        {
+            case "bool": Line("<bool name=\"" + name + "\">" + (Convert.ToBoolean(value) ? "true" : "false") + "</bool>"); break;
+            case "string": Line("<string name=\"" + name + "\">" + Safe(value) + "</string>"); break;
+            case "int": Line("<int name=\"" + name + "\">" + Convert.ToInt32(value, Inv).ToString(Inv) + "</int>"); break;
+            case "float": Line("<float name=\"" + name + "\">" + N(value) + "</float>"); break;
+            case "enum": { Hashtable items = (Hashtable)Enums[name]; if (!items.ContainsKey((string)value)) throw new Exception("Unknown " + name + " '" + value + "': add it to tools/build-place.ps1"); Line("<token name=\"" + (name == "Shape" ? "shape" : name) + "\">" + items[(string)value] + "</token>"); break; }
+            case "size": Line("<Vector3 name=\"size\"><X>" + N(a[0]) + "</X><Y>" + N(a[1]) + "</Y><Z>" + N(a[2]) + "</Z></Vector3>"); break;
+            case "cframe": { if (a.Count != 12) throw new Exception("CFrame needs 12 numbers"); string[] t = { "X", "Y", "Z", "R00", "R01", "R02", "R10", "R11", "R12", "R20", "R21", "R22" }; StringBuilder b = new StringBuilder("<CoordinateFrame name=\"CFrame\">"); for (int i = 0; i < 12; i++) b.Append('<').Append(t[i]).Append('>').Append(N(a[i])).Append("</").Append(t[i]).Append('>'); Line(b.Append("</CoordinateFrame>").ToString()); break; }
+            case "color3": Line("<Color3 name=\"" + name + "\"><R>" + N(a[0]) + "</R><G>" + N(a[1]) + "</G><B>" + N(a[2]) + "</B></Color3>"); break;
+            case "color3uint8": { ulong p = 4278190080UL; for (int i = 0; i < 3; i++) p += (ulong)Math.Round(Convert.ToDouble(a[i], Inv) * 255) << (16 - 8 * i); Line("<Color3uint8 name=\"Color3uint8\">" + p.ToString(Inv) + "</Color3uint8>"); break; }
+            case "tags": { List<string> tags = new List<string>(); if (a != null) foreach (object o in a) tags.Add((string)o); else tags.Add((string)value); Line("<BinaryString name=\"Tags\">" + Convert.ToBase64String(Utf8.GetBytes(string.Join("\0", tags.ToArray()))) + "</BinaryString>"); break; }
+            default: throw new Exception("No way to write " + type + " here");
+        }
+    }
+    void Attributes(Dictionary<string, object> entries)
+    {
+        if (entries.Count == 0) return; MemoryStream s = new MemoryStream(); BinaryWriter w = new BinaryWriter(s); w.Write((uint)entries.Count);
+        foreach (KeyValuePair<string, object> e in entries)
+        {
+            byte[] key = Utf8.GetBytes(e.Key); w.Write((uint)key.Length); w.Write(key);
+            if (e.Value is bool) { w.Write((byte)3); w.Write((byte)((bool)e.Value ? 1 : 0)); } else if (e.Value is string) { byte[] t = Utf8.GetBytes((string)e.Value); w.Write((byte)2); w.Write((uint)t.Length); w.Write(t); } else if (e.Value is ValueType) { w.Write((byte)6); w.Write(Convert.ToDouble(e.Value, Inv)); } else throw new Exception("Unsupported attribute type for '" + e.Key + "'");
+        }
+        w.Flush(); Line("<BinaryString name=\"AttributesSerialize\">" + Convert.ToBase64String(s.ToArray()) + "</BinaryString>");
+    }
+    void Node(Dictionary<string, object> n, string name)
+    {
+        object v; string cls = (string)n["className"]; Referent++; Count++; Line("<Item class=\"" + cls + "\" referent=\"RBX" + Referent + "\">"); Line("<Properties>"); Line("<string name=\"Name\">" + Safe(name) + "</string>");
+        if (n.TryGetValue("properties", out v) && v != null) foreach (KeyValuePair<string, object> e in (Dictionary<string, object>)v) Property(cls, e.Key, e.Value);
+        if (n.TryGetValue("attributes", out v) && v != null) Attributes((Dictionary<string, object>)v);
+        Line("</Properties>"); if (n.TryGetValue("children", out v) && v != null) foreach (object c in (IEnumerable)v) { Dictionary<string, object> child = (Dictionary<string, object>)c; Node(child, (string)child["name"]); } Line("</Item>");
+    }
+    public void Write(string json, string name) { JavaScriptSerializer s = new JavaScriptSerializer(); s.MaxJsonLength = int.MaxValue; s.RecursionLimit = 200; Node((Dictionary<string, object>)s.DeserializeObject(json), name); }
 }
+'@
+$models = New-Object ModelWriter
+$models.Xml = $xml; $models.Types = $propertyTypes; $models.ClassTypes = $classPropertyTypes; $models.Enums = $enums
 
 function Get-ScriptKind([string]$fileName) {
     if ($fileName -match '^(.+)\.server\.luau$') { return @{ Name = $Matches[1]; Class = 'Script' } }
@@ -213,7 +257,9 @@ function Add-Path([string]$path, [string]$name, [scriptblock]$children) {
         return
     }
     if ($item.Name -match '\.model\.json$') {
-        Add-ModelNode ([System.IO.File]::ReadAllText($item.FullName, $utf8) | ConvertFrom-Json) $name
+        $models.Referent = $script:referent; $models.Count = $script:instanceCount
+        $models.Write([System.IO.File]::ReadAllText($item.FullName, $utf8), $name)
+        $script:referent = $models.Referent; $script:instanceCount = $models.Count
         return
     }
     if ($item.Extension -eq '.txt') {

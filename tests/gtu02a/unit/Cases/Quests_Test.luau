@@ -47,7 +47,7 @@ return function(t: any)
 			need(`quest.{id}`)
 			need(`quest.{id}.say.0`)
 			expect.truthy(quest.credits % 10 == 0 and quest.credits > 0 and quest.reputation >= 1)
-			expect.truthy(quest.needs.license == nil or Licenses.List[quest.needs.license :: string])
+			expect.truthy(quest.needs.license == nil or Licenses.of(quest.region).List[quest.needs.license :: string])
 			for _, other in Quests.before(id) do
 				expect.truthy(Quests.List[other] and other ~= id)
 			end
@@ -80,7 +80,10 @@ return function(t: any)
 	test("a quest opens with what it needs, moves only by its own steps and is paid once", function()
 		for _, id in Quests.Order do
 			local quest = Quests.List[id]
-			local account = Ledger.new()
+			local account = Ledger.new(quest.region)
+			local other = Ledger.new(if quest.region == "UPTOWN" then "DOWNTOWN" else "UPTOWN")
+			other.licenses, other.delivered = setmetatable({}, { __index = function() return 1 end }) :: any, setmetatable({}, { __index = function() return 1 end }) :: any
+			expect.equal(Quests.isOpen(other, id), false) -- nobody of the other side hears of it
 			if quest.needs.license then
 				expect.equal(Quests.isOpen(account, id), false)
 				account.licenses[quest.needs.license] = 1

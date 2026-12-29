@@ -16,13 +16,14 @@ local ArtPost = {}
 
 ArtPost.CACHE_BYTES = 24e6
 local ASK_AGAIN_SECONDS = 1.5
-local PATIENCE_SECONDS = 60
+local PATIENCE_SECONDS = 60 -- without anything arriving: on a slow network a whole block takes longer than that
 local SAY_AGAIN_SECONDS = 0.5
 
 local parcels: { [string]: Parcel } = {}
 local held = 0
 local waiting: { [string]: boolean } = {}
 local received, asked = 0, 0 -- for the measurements
+local arrivedAt = -math.huge -- when the last piece came
 
 -- Which parcels to forget so that `incoming` more bytes fit, the longest unused first. Pure.
 function ArtPost.toForget(sizes: { [string]: { bytes: number, usedAt: number } }, total: number, incoming: number, limit: number): { string }
@@ -95,7 +96,9 @@ local function report()
 	local function note(piece: Instance)
 		local upto = piece:GetAttribute("Upto")
 		if type(upto) == "number" then
-			arrived = math.max(arrived, upto)
+			if upto > arrived then
+				arrived, arrivedAt = upto, os.clock()
+			end
 		end
 	end
 	box.DescendantAdded:Connect(note)
@@ -141,7 +144,7 @@ function ArtPost.fetch(name: string): { [string]: string }?
 	end
 	local startedAt, askedAt = os.clock(), -math.huge
 	local parcel: Parcel? = nil
-	while parcel == nil and os.clock() - startedAt < PATIENCE_SECONDS do
+	while parcel == nil and os.clock() - math.max(startedAt, arrivedAt) < PATIENCE_SECONDS do
 		if os.clock() - askedAt > ASK_AGAIN_SECONDS and not isHeard(name) then
 			askedAt = os.clock()
 			asked += 1

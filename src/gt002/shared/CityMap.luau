@@ -1,19 +1,25 @@
 --!strict
--- CityMap: the stable ids of Uptown's districts and wards, and how far each one is built. Contracts, licences, signs
+-- CityMap: the stable ids of the city's districts and wards, and how far each one is built. Contracts, licences, signs
 -- and the skyline refer to a place by its id, so a silhouette can become a real ward without changing anything else.
--- The plan behind it: world/UPTOWN_TOPOLOGY.md. A name here is a proposal until its ward is PLAYABLE_OPEN, and a ward is
+-- The plans behind it: world/UPTOWN_TOPOLOGY.md and world/DOWNTOWN_TOPOLOGY.md. A name here is a proposal until its ward is PLAYABLE_OPEN, and a ward is
 -- only that when it was built: a plan that passed the checks, and a module in Wards with work and a way back.
 
+local Regions = require(script.Parent.Regions)
 local Wards = require(script.Parent.Wards)
 
 export type Status = "HORIZON_ONLY" | "PLANNED" | "BLOCKOUT" | "PLAYABLE_LOCKED" | "PLAYABLE_OPEN"
-export type Ward = { id: string, district: string, status: Status }
+export type Ward = { id: string, district: string, status: Status, region: string } -- `region` follows from the district
 
 local CityMap = {}
 
-CityMap.Districts = { "OLD_UPTOWN", "UPPER_DISTRICT", "HANGING_GARDENS", "CLOUD_HARBOR", "SKY_CAPITAL" }
+CityMap.Districts = {} :: { string }
+for _, id in Regions.Order do
+	for _, district in Regions.List[id].districts do
+		table.insert(CityMap.Districts, district)
+	end
+end
 
-CityMap.Wards = {
+local wards: any = {
 	CLOCKGATE = { id = "CLOCKGATE", district = "OLD_UPTOWN", status = "PLAYABLE_OPEN" },
 	TANNERS_STEPS = { id = "TANNERS_STEPS", district = "OLD_UPTOWN", status = "HORIZON_ONLY" },
 	TRAMSHED = { id = "TRAMSHED", district = "OLD_UPTOWN", status = "HORIZON_ONLY" },
@@ -30,7 +36,24 @@ CityMap.Wards = {
 	WHITE_STAIRS = { id = "WHITE_STAIRS", district = "SKY_CAPITAL", status = "HORIZON_ONLY" },
 	ARCHIVE_HILL = { id = "ARCHIVE_HILL", district = "SKY_CAPITAL", status = "HORIZON_ONLY" },
 	OBSERVATORY_QUAY = { id = "OBSERVATORY_QUAY", district = "SKY_CAPITAL", status = "HORIZON_ONLY" },
-} :: { [string]: Ward }
+
+	DROPGATE = { id = "DROPGATE", district = "SCRAPMARKET", status = "PLANNED" },
+	TIN_BAZAAR = { id = "TIN_BAZAAR", district = "SCRAPMARKET", status = "PLANNED" },
+	RIVET_YARD = { id = "RIVET_YARD", district = "SCRAPMARKET", status = "PLANNED" },
+	FURNACE_ROW = { id = "FURNACE_ROW", district = "RUST_DISTRICT", status = "PLANNED" },
+	COPPER_SUMP = { id = "COPPER_SUMP", district = "RUST_DISTRICT", status = "PLANNED" },
+	ROPEWORKS = { id = "ROPEWORKS", district = "RUST_DISTRICT", status = "PLANNED" },
+	SWITCHYARD = { id = "SWITCHYARD", district = "BLACK_RAIL", status = "PLANNED" },
+	IRON_SPAN = { id = "IRON_SPAN", district = "BLACK_RAIL", status = "PLANNED" },
+	FREIGHT_VAULTS = { id = "FREIGHT_VAULTS", district = "BLACK_RAIL", status = "PLANNED" },
+	LANTERN_WARD = { id = "LANTERN_WARD", district = "THE_HOLLOWS", status = "PLANNED" },
+	DEEP_FOUNDRY = { id = "DEEP_FOUNDRY", district = "THE_HOLLOWS", status = "PLANNED" },
+	ECHO_ARCHIVE = { id = "ECHO_ARCHIVE", district = "THE_HOLLOWS", status = "PLANNED" },
+}
+for _, ward in wards do
+	ward.region = Regions.ofDistrict(ward.district)
+end
+CityMap.Wards = wards :: { [string]: Ward }
 
 for _, ward in Wards.list do
 	local entry = CityMap.Wards[ward.id]
@@ -44,13 +67,22 @@ function CityMap.isOpen(wardId: string): boolean
 	return ward ~= nil and ward.status == "PLAYABLE_OPEN"
 end
 
-function CityMap.countOpen(): (number, number)
+-- The wards that are open and all of them, on one side of the city or on both.
+function CityMap.countOpen(region: string?): (number, number)
 	local open, all = 0, 0
 	for _, ward in CityMap.Wards do
-		all += 1
-		open += if ward.status == "PLAYABLE_OPEN" then 1 else 0
+		if region == nil or ward.region == region then
+			all += 1
+			open += if ward.status == "PLAYABLE_OPEN" then 1 else 0
+		end
 	end
 	return open, all
+end
+
+-- The side on which a ward lies.
+function CityMap.regionOf(wardId: string?): string?
+	local ward = if wardId then CityMap.Wards[wardId] else nil
+	return if ward then ward.region else nil
 end
 
 return CityMap

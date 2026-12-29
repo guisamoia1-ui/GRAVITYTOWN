@@ -183,7 +183,7 @@ local function run()
 	end
 	task.wait(1)
 	local raw = (ProfileService.getStore().backend :: any):read("User_1")
-	check("G09", "the stored profile is of this version and holds the loadout", raw.schema == 2 and raw.data.loadout.CONTROL == "MK3" and raw.data.loadout.CORE == "WINDRUNNER" and raw.data.upgrades.MK2 == true, `schema {raw.schema}`)
+	check("G09", "the stored profile is of this version and holds the loadout", raw.schema == 3 and raw.data.factionId == "UPTOWN" and raw.data.loadout.CONTROL == "MK3" and raw.data.loadout.CORE == "WINDRUNNER" and raw.data.upgrades.MK2 == true, `schema {raw.schema}`)
 	StudioTestService:AddPlayers(1)
 	waitFor("RETURNED/route", 80)
 	-- Nobody's equipment may weigh, collide or catch a ray.

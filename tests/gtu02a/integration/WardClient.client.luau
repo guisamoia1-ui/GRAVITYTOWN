@@ -24,7 +24,9 @@ local Atlas = require(GravityTown:WaitForChild("Atlas"))
 local CargoRules = require(GravityTown:WaitForChild("CargoRules"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local Gear = require(GravityTown:WaitForChild("Gear"))
+local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local Licenses = require(GravityTown:WaitForChild("Licenses"))
+local Regions = require(GravityTown:WaitForChild("Regions"))
 local GravityState = require(GravityLab:WaitForChild("GravityState")) :: any
 local Quests = require(GravityTown:WaitForChild("Quests"))
 local Terminals = require(GravityTown:WaitForChild("Terminals"))
@@ -46,9 +48,17 @@ local ArtPost = require(town:WaitForChild("ArtPost")) :: any
 local WardArt = require(town:WaitForChild("WardArt")) :: any
 
 local wardId = folder:GetAttribute("Ward") :: string
+local side = CityMap.regionOf(wardId) :: string -- the whole suite stays on one side of the city
+local Region = Regions.List[side]
+local Ladder = Licenses.of(side)
+-- What to wear for all there is in each slot, and one contract of each kind to carry about
+local KIT = if side == "DOWNTOWN" then { "DUAL_COIL", "RIVETLINE", "TETHER_CORE", HEAVY = "RAIL_HARNESS", FRAGILE = "SHOCK_CRATE" } else { "MK3", "LINEKEEPER", "WINDRUNNER", HEAVY = "FREIGHT_HARNESS", FRAGILE = "FRAGILE_CRADLE" }
 local ward = Wards.byId[wardId]
 local chart = Atlas.map.charts[wardId]
 local HIP = Vector3.new(0, 3, 0)
+local function homePad(): Vector3
+	return (WorldRegistry.resolveCheckpoint(Region.checkpoint) :: any).part.Position
+end
 
 local function check(id: string, name: string, pass: boolean, detail: string?)
 	report:FireServer("check", id, name, pass, detail or "")
@@ -271,13 +281,13 @@ local function tour()
 	local places: { [string]: Vector3 } = {}
 	for _, checkpoint in WorldRegistry.getCheckpoints() do
 		local id = Atlas.wardAt(checkpoint.part.Position + HIP)
-		if id and id ~= "CLOCKGATE" and places[id] == nil then
+		if id and id ~= Region.home and CityMap.regionOf(id) == side and places[id] == nil then
 			places[id] = checkpoint.part.Position
 		end
 	end
-	local home = Vector3.new(0.5, 0, -5)
+	local home = if side == "UPTOWN" then Vector3.new(0.5, 0, -5) else homePad()
 	place(home + HIP)
-	local before, visited, from = ask:InvokeServer("truth").recoverCount, 1, "CLOCKGATE"
+	local before, visited, from = ask:InvokeServer("truth").recoverCount, 1, Region.home
 	local slowest = 0 -- seconds that somebody who walks in had to wait for a ward's drawing
 	-- What the trip costs this client in memory: at each ward, and at home again once the far wards are forgotten
 	local memory: { string } = {}
@@ -319,7 +329,7 @@ local function tour()
 		before, from = ask:InvokeServer("truth").recoverCount, id
 	end
 	local seconds, how = travel(home, 300)
-	check("T01", `and back to Clockgate from {from}`, seconds ~= nil and ask:InvokeServer("truth").recoverCount == before, if seconds then string.format("%.0f s, %s", seconds, how) else how)
+	check("T01", `and back to {Region.home} from {from}`, seconds ~= nil and ask:InvokeServer("truth").recoverCount == before, if seconds then string.format("%.0f s, %s", seconds, how) else how)
 	task.wait(8)
 	weigh("home")
 	report:FireServer("measure", "memory", table.concat(memory, "; "))
@@ -367,9 +377,11 @@ local function journey()
 		end
 		local best: string?, most = nil, -math.huge
 		local snapshot, at = record(), root().Position
-		local progress = Licenses.progress(snapshot)
+		local progress = Licenses.progress(snapshot, Ladder)
 		for id, template in DeliveryConfig.Templates do
-			if template.license and snapshot.licenses[template.license] == nil then
+			if template.region ~= side then
+				continue
+			elseif template.license and snapshot.licenses[template.license] == nil then
 				continue
 			elseif lastTry[id] and os.clock() - lastTry[id] < 90 then
 				continue
@@ -377,7 +389,7 @@ local function journey()
 			local from, to = (Terminals.getPart(template.origin) :: BasePart).Position, (Terminals.getPart(template.destination) :: BasePart).Position
 			local seconds = (wayLength(at, from) + wayLength(from + HIP, to)) / WALK + HANDLING
 			local worth = template.reputation / seconds
-			if Licenses.wants(snapshot, id) then
+			if Licenses.wants(snapshot, id, Ladder) then
 				worth += 3 / seconds
 			elseif progress and progress.reputation >= progress.needed then
 				worth *= 0.05 -- enough Reputation: only the different jobs count now
@@ -397,7 +409,7 @@ local function journey()
 		return seconds ~= nil
 	end
 	local function shop()
-		for _, id in Gear.Order do
+		for _, id in Gear.orderOf(side) do
 			local item, snapshot = Gear.List[id], Courier.getSnapshot()
 			if snapshot.upgrades[id] or snapshot.credits < item.price or (item.license and snapshot.licenses[item.license] == nil) then
 				continue
@@ -417,11 +429,11 @@ local function journey()
 			say(`BOUGHT {id}`)
 		end
 	end
-	place(Vector3.new(0.5, 3.2, -5))
+	place(if side == "UPTOWN" then Vector3.new(0.5, 3.2, -5) else homePad() + HIP)
 	before = ask:InvokeServer("truth").recoverCount
 	say("START")
-	local held = Licenses.current(Courier.getSnapshot().licenses)
-	local last = Licenses.Order[#Licenses.Order]
+	local held = Licenses.current(Courier.getSnapshot().licenses, Ladder)
+	local last = Ladder.Order[#Ladder.Order]
 	local after = 0 -- jobs done with the last licence in hand
 	while os.clock() - startedAt < (folder:GetAttribute("Minutes") :: number) * 60 and (listed or held ~= last or after < 3) do
 		local id = choose()
@@ -454,7 +466,7 @@ local function journey()
 		check("J02", `{id} is delivered and paid`, paid and Courier.getSnapshot().credits > credits, `{credits} -> {Courier.getSnapshot().credits}; {refusals[#refusals]}`)
 		say(string.format("%s: %.0f s to it, %.0f s with it, +%d Cr%s", id, carriedFrom - from, os.clock() - carriedFrom, Courier.getSnapshot().credits - credits, if condition then ` (condition {condition})` else ""))
 		after += if held == last then 1 else 0
-		local now = Licenses.current(Courier.getSnapshot().licenses)
+		local now = Licenses.current(Courier.getSnapshot().licenses, Ladder)
 		if now ~= held then
 			held = now
 			say(`LICENCE {now}`)
@@ -476,7 +488,7 @@ end
 -- beside whoever comes next; what counts here is that only the right step, at the right place, moves a quest.
 -- What the special cargo costs in time, in each phase held still, with nothing bought and with all equipment. In the phase
 -- that has no quick way the avatar walks the covered one, so the pair says what gravity is worth.
-local ROUTES = { "SEEDLINGS", "POTTED_HERBS", "HARBOR_FLOUR", "SEALED_CRATE", "SKY_LETTER", "TRUE_HOUR" }
+local ROUTES = if side == "DOWNTOWN" then { "GAUGE_GLASS", "MERCURY_VIALS", "RAIL_CHAIRS", "CRANE_CHAIN", "LAST_TRAIN", "NO_ADDRESS" } else { "SEEDLINGS", "POTTED_HERBS", "HARBOR_FLOUR", "SEALED_CRATE", "SKY_LETTER", "TRUE_HOUR" }
 local function routes()
 	local geared = player:GetAttribute("TestRole") == "WANDERER"
 	ask:InvokeServer("everything", geared)
@@ -494,7 +506,7 @@ local function routes()
 			end)
 			task.wait(0.3)
 			if geared then
-				for _, wanted in { "MK3", "LINEKEEPER", "WINDRUNNER", if template.kind == "HEAVY" then "FREIGHT_HARNESS" else "FRAGILE_CRADLE" } do
+				for _, wanted in { KIT[1], KIT[2], KIT[3], if template.kind == "HEAVY" then KIT.HEAVY else KIT.FRAGILE } do
 					if not Gear.isWorn(Courier.getSnapshot().loadout, wanted) then
 						send("EQUIP", wanted)
 					end
@@ -556,7 +568,7 @@ local function cycle()
 			return stateOf() == "GROUNDED"
 		end)
 		if geared then
-			for _, wanted in { "MK3", "LINEKEEPER", "WINDRUNNER", if template.kind == "HEAVY" then "FREIGHT_HARNESS" else "FRAGILE_CRADLE" } do
+			for _, wanted in { KIT[1], KIT[2], KIT[3], if template.kind == "HEAVY" then KIT.HEAVY else KIT.FRAGILE } do
 				if not Gear.isWorn(Courier.getSnapshot().loadout, wanted) then
 					send("EQUIP", wanted)
 				end
@@ -601,7 +613,29 @@ local function links()
 		end
 		return best
 	end
-	for turn, id in if first then { "LOCAL", "SEALED_CRATE" } else { "POTTED_HERBS", "SKY_LETTER" } do
+	-- One of each kind, as far as this side has it already
+	local wanted = if first then { "LOCAL", "SEALED_CRATE" } else { "POTTED_HERBS", "SKY_LETTER" }
+	if side == "DOWNTOWN" then
+		local function of(test: (any) -> any): string
+			local best = "FIRST_DROP"
+			for id, template in DeliveryConfig.Templates do
+				if template.region == side and test(template) and (best == "FIRST_DROP" or id < best) then
+					best = id
+				end
+			end
+			return best
+		end
+		local function kind(name: string): string
+			return of(function(template)
+				return template.kind == name
+			end)
+		end
+		wanted = if first then { "FIRST_DROP", kind("HEAVY") } else { kind("FRAGILE"), of(function(template)
+			return template.express
+		end) }
+	end
+	local onlyGates = folder:GetAttribute("Only") :: string -- LINKS: these gates alone, or all of this side
+	for turn, id in wanted do
 		local template = DeliveryConfig.Templates[id]
 		place((Terminals.getPart(template.origin) :: BasePart).Position + HIP)
 		waitUntil(3, function()
@@ -613,6 +647,9 @@ local function links()
 		request:FireServer("PICK_UP", contract and contract.id)
 		check("L01", `{id} is carried`, waitStatus("IN_TRANSIT"), refusals[#refusals])
 		for _, gate in Atlas.map.gates do
+			if CityMap.regionOf(gate.from) ~= side or (onlyGates ~= "" and not table.find(string.split(onlyGates, ","), gate.id)) then
+				continue
+			end
 			local a, b = about(gate.from, gate.a, 45), about(gate.to, gate.b, 45)
 			if turn == 2 then
 				a, b = b, a
@@ -670,7 +707,7 @@ local function quests()
 		local quest = Quests.List[id]
 		ask:InvokeServer("quest", id)
 		request:FireServer("SYNC")
-		place(Vector3.new(0.5, 3.2, -5))
+		place(if side == "UPTOWN" then Vector3.new(0.5, 3.2, -5) else homePad() + HIP)
 		check("W09", `{id} cannot be taken from far away`, send("TALK", quest.giver) == "WRONG_PLACE" and stepOf(id) == 0, refusals[#refusals])
 		local before = Courier.getSnapshot().credits
 		beside(quest.giver)
@@ -811,7 +848,15 @@ local function wanderer()
 	check("W01", "a contract that does not exist is refused", send("ACCEPT", "FREE_MONEY") == "UNKNOWN", refusals[#refusals])
 	send("DELIVER", { 1, 2 })
 	send(12, nil)
-	check("W09", "nobody has an errand for a courier without a licence", send("TALK", if ward.quests then (select(2, next(ward.quests)) :: any).giver else "Nobody") == "UNKNOWN", refusals[#refusals])
+	local locked: string? = nil -- somebody whose errands all wait for a licence
+	for id, quest in ward.quests or {} do
+		if quest.needs and quest.needs.license then
+			locked = quest.giver
+		end
+	end
+	if locked then
+		check("W09", "nobody has an errand for a courier without a licence", send("TALK", locked) == "UNKNOWN", refusals[#refusals])
+	end
 	send("TALK", { "Ada" })
 	local nodes = chart.nodes
 	local middle = Vector3.zero

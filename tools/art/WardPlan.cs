@@ -43,6 +43,8 @@ public class WardPortal { public string Name; public double[] P; public double Y
 public class WardPlan
 {
     public string Id, District, About;
+    // Downtown: its street things are the same ones in other materials ("Low" before their names, LowerCity.cs).
+    public bool Below { get { return District == "SCRAPMARKET" || District == "RUST_DISTRICT" || District == "BLACK_RAIL" || District == "THE_HOLLOWS"; } }
     public List<WardPiece> Pieces = new List<WardPiece>();
     public List<WardPoint> Points = new List<WardPoint>();
     public List<WardModule> Modules = new List<WardModule>();
@@ -181,7 +183,7 @@ public class WardPlan
     }
     void Module(string name, double x, double y, double z, double turn, Dictionary<string, object> o)
     {
-        WardModule m = new WardModule { Name = name, P = frame.Point(new double[] { x, y, z }), Yaw = yaw + turn };
+        WardModule m = new WardModule { Name = (Below ? "Low" : "") + name, P = frame.Point(new double[] { x, y, z }), Yaw = yaw + turn };
         object v;
         if (o != null)
         {
@@ -546,6 +548,10 @@ public class WardPlan
             case "lantern": Module("Lantern", D(a[1]), D(a[2]), D(a[3]), 0, null); { WardPoint p = Point("LIGHT", "Light", D(a[1]), D(a[2]) - 2, D(a[3]), 0, null); p.S = new double[] { 22, 0.9 }; } break;
             case "posts": Posts((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), D(a[7]), D(a[8])); break;
             case "light": { WardPoint p = Point("LIGHT", "Light", D(a[1]), D(a[2]), D(a[3]), 0, o); p.S = new double[] { D(a[4]), D(a[5]) }; break; }
+            // rock behind a ward, out of reach: only drawn
+            case "cliff": Box("CLIFF", "Cliff", D(a[1]), D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), o); break;
+            // where a courier of this side stands up: id, x, y, z, yaw
+            case "spawn": { WardPoint p = Point("CHECKPOINT", (string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), o); p.S = new double[] { 8, 0.2, 8 }; p.Look = "spawn"; break; }
             case "vent": { WardPoint p = Point("VENT", "Vent", D(a[1]), D(a[2]), D(a[3]), 0, o); p.S = new double[] { D(a[4]) }; break; }
             // a way through the open air that is quicker in one phase: phase, [from], [to]
             case "shortcut": { double[] q = Row(a[2]); WardPoint p = Point("SHORTCUT", "", q[0], q[1], q[2], 0, null); p.Look = (string)a[1]; p.S = frame.Point(Row(a[3])); break; }
@@ -568,10 +574,11 @@ public class WardPlan
     static string CFrameOf(KitFrame f) { string[] s = new string[12]; for (int r = 0; r < 3; r++) { s[r] = N(f.O[r]); s[3 + r * 3] = R(f.R[r]); s[4 + r * 3] = R(f.U[r]); s[5 + r * 3] = R(f.W[r]); } return "[" + string.Join(",", s) + "]"; }
     static string R(double v) { v = Math.Round(v, 6); if (v == 0) v = 0; return v.ToString("0.######", CultureInfo.InvariantCulture); }
 
-    static void Part(StringBuilder s, string name, KitFrame f, double[] size, string rest, string attributes, string children)
+    static void Part(StringBuilder s, string name, KitFrame f, double[] size, string rest, string attributes, string children) { Part(s, name, f, size, rest, attributes, children, "Part"); }
+    static void Part(StringBuilder s, string name, KitFrame f, double[] size, string rest, string attributes, string children, string className)
     {
         if (s.Length > 0 && s[s.Length - 1] != '[') s.Append(",\n");
-        s.Append("{\"name\":").Append(Q(name)).Append(",\"className\":\"Part\",\"properties\":{\"Anchored\":true,\"TopSurface\":\"Smooth\",\"BottomSurface\":\"Smooth\",\"CFrame\":").Append(CFrameOf(f)).Append(",\"Size\":").Append(List(size)).Append(rest).Append("}");
+        s.Append("{\"name\":").Append(Q(name)).Append(",\"className\":\"").Append(className).Append("\",\"properties\":{\"Anchored\":true,\"TopSurface\":\"Smooth\",\"BottomSurface\":\"Smooth\",\"CFrame\":").Append(CFrameOf(f)).Append(",\"Size\":").Append(List(size)).Append(rest).Append("}");
         if (attributes != null) s.Append(",\"attributes\":{").Append(attributes).Append("}");
         if (children != null) s.Append(",\"children\":[").Append(children).Append("]");
         s.Append("}");
@@ -579,6 +586,7 @@ public class WardPlan
 
     const string Ghost = ",\"CanCollide\":false,\"CanQuery\":false,\"CanTouch\":false,\"CastShadow\":false,\"Transparency\":1,\"Color\":[1,1,1],\"Material\":\"SmoothPlastic\"";
     const string Plate = ",\"CanCollide\":false,\"CanQuery\":false,\"CanTouch\":false,\"CastShadow\":false,\"Color\":[0.1216,0.3725,0.3882],\"Material\":\"SmoothPlastic\"";
+    const string PlateBelow = ",\"CanCollide\":false,\"CanQuery\":false,\"CanTouch\":false,\"CastShadow\":false,\"Color\":[0.1804,0.1255,0.1255],\"Material\":\"SmoothPlastic\"";
     const string SolidLook = ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[1,1,1],\"Material\":\"SmoothPlastic\"";
 
     static double[] Twice(WardPiece p) { return new double[] { p.X * 2, p.Y * 2, p.Z * 2 }; }
@@ -597,7 +605,7 @@ public class WardPlan
         foreach (WardPoint p in Points)
         {
             KitFrame f = KitFrame.Facing(p.P[0], p.P[1], p.P[2], p.Yaw, false); double[] dot = { 0.2, 0.2, 0.2 };
-            if (p.Kind == "SIGN") Part(signs, "Sign", f, p.S, Plate + ",\"Tags\":[\"UptownSign\"]", "\"TextKey\":" + Q(p.Id), null);
+            if (p.Kind == "SIGN") Part(signs, "Sign", f, p.S, (Below ? PlateBelow : Plate) + ",\"Tags\":[\"UptownSign\"]", "\"TextKey\":" + Q(p.Id), null);
             else if (p.Kind == "TERMINAL") Part(terminals, p.Id, f, new double[] { 1, 0.2, 1 }, Ghost + ",\"Tags\":[\"DeliveryTerminal\"]", "\"Id\":" + Q(p.Id), null);
             else if (p.Kind == "VENT") Part(vents, "Vent", f, dot, Ghost + ",\"Tags\":[\"UptownVent\"]", "\"Scale\":" + N(p.S[0]), null);
             else if (p.Kind == "LIGHT") Part(lights, "Light", f, dot, Ghost, null, "{\"name\":\"PointLight\",\"className\":\"PointLight\",\"properties\":{\"Color\":[1,0.698,0.369],\"Range\":" + N(p.S[0]) + ",\"Brightness\":" + N(p.S[1]) + ",\"Shadows\":false}}");
@@ -625,7 +633,8 @@ public class WardPlan
         foreach (WardPoint p in Points)
         {
             KitFrame f = KitFrame.Facing(p.P[0], p.P[1], p.P[2], p.Yaw, false);
-            if (p.Kind == "CHECKPOINT") Part(s, p.Id, f, p.S, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[0.796,0.718,0.584],\"Material\":\"Limestone\",\"Tags\":[\"GravityCheckpoint\"]", "\"Id\":" + Q(p.Id), null);
+            if (p.Look == "spawn") Part(s, p.Id, f, p.S, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[1,1,1],\"Material\":\"SmoothPlastic\",\"Duration\":0,\"Neutral\":true,\"Enabled\":true,\"Tags\":[\"GravityCheckpoint\"]", "\"Id\":" + Q(p.Id), null, "SpawnLocation");
+            else if (p.Kind == "CHECKPOINT") Part(s, p.Id, f, p.S, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[0.796,0.718,0.584],\"Material\":\"Limestone\",\"Tags\":[\"GravityCheckpoint\"]", "\"Id\":" + Q(p.Id), null);
             else if (p.Kind == "ANCHOR") Part(s, p.Id, f, new double[] { 2, 2, 2 }, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[0.816,0.541,0.271],\"Material\":\"Metal\",\"Shape\":\"Ball\",\"Tags\":[\"GravityAnchor\"]", "\"Id\":" + Q(p.Id), null);
         }
         return "{\"name\":" + Q(Id) + ",\"className\":\"Folder\",\"children\":[" + s + "]}";

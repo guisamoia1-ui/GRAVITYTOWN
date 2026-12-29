@@ -58,12 +58,13 @@ local function licenseLines(): (string, string)
 		return "", ""
 	end
 	local licenses, delivered = snapshot.licenses or {}, snapshot.delivered or {}
-	local held = Licenses.current(licenses)
+	local ladder = Licenses.of(snapshot.faction)
+	local held = Licenses.current(licenses, ladder)
 	local title = UptownStrings.get(`license.{held}`)
 	if Chapter.isComplete(snapshot) then
 		title = UptownStrings.get("menu.courier", { license = title, title = UptownStrings.get(Chapter.TITLE) })
 	end
-	local progress = Licenses.progress({ reputation = snapshot.reputation, delivered = delivered, licenses = licenses })
+	local progress = Licenses.progress({ faction = snapshot.faction, reputation = snapshot.reputation, delivered = delivered, licenses = licenses })
 	if progress then
 		local parts = { UptownStrings.get("license.reputation", { have = tostring(progress.reputation), need = tostring(progress.needed) }) }
 		local function mark(entry: { id: string, done: boolean }): string
@@ -99,7 +100,7 @@ local function licenseLines(): (string, string)
 		end
 		return title, UptownStrings.get("license.next", { license = UptownStrings.get(`license.{progress.id}`) }) .. "\n" .. table.concat(parts, "\n")
 	end
-	local ward = Licenses.List[held].opens
+	local ward = ladder.List[held].opens
 	return title, if ward then UptownStrings.get(`license.{held}.{if CityMap.isOpen(ward) then "open" else "soon"}`) else ""
 end
 

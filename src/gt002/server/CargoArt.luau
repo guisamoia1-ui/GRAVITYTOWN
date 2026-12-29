@@ -152,7 +152,7 @@ end
 function CargoArt.newCarry(assetName: string, torsoSize: Vector3, label: string?, kind: string?, gear: string?): Model
 	local model, origin = newRig("CarriedCargo")
 	local back, turned = torsoSize.Z / 2, CFrame.Angles(0, math.pi, 0)
-	if kind == "FRAGILE" and gear == "FRAGILE_CRADLE" then
+	if kind == "FRAGILE" and (gear == "FRAGILE_CRADLE" or gear == "SHOCK_CRATE") then
 		-- Under the dome of the Cradle, on its cushion (GearArt has the same numbers).
 		local fit = GearArt.fit(torsoSize, GearArt.TORSO)
 		hangAsset(origin, "ParcelFragile", CFrame.new(Vector3.new(0, -0.27, 1) * fit), 1.15)
@@ -165,7 +165,7 @@ function CargoArt.newCarry(assetName: string, torsoSize: Vector3, label: string?
 		return model
 	end
 	local size = BOXES[if kind and BOXES[kind] then kind else assetName] or BOXES.CrateMedium
-	local framed = gear == "FREIGHT_HARNESS" and kind ~= nil and kind ~= "FRAGILE"
+	local framed = (gear == "FREIGHT_HARNESS" or gear == "RAIL_HARNESS") and kind ~= nil and kind ~= "FRAGILE"
 	local scale, box = 1, CFrame.new(0, 0.05, back + 0.12 + size.deep / 2)
 	if framed then -- on the tray of the frame, against its rungs
 		local fit = GearArt.fit(torsoSize, GearArt.TORSO)

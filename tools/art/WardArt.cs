@@ -19,7 +19,12 @@ public static partial class OldUptown
         { "UPPER_DISTRICT", new Style { Floor = "StonePaving", Wall = "BrickCream", Trim = "Stone", Top = "RoofMetal", Under = "WoodLight", Beam = "EnamelTeal", Edge = "CopperMetal", Pier = "BrickCream", Far = "#c9a783" } },
         { "HANGING_GARDENS", new Style { Floor = "StonePaving", Wall = "PlasterTeal", Trim = "Stone", Top = "Glass", Under = null, Beam = "EnamelTeal", Edge = "BrassMetal", Pier = "BrickCream", Far = "#8fa88a" } },
         { "CLOUD_HARBOR", new Style { Floor = "WoodDark", Wall = "PlasterOchre", Trim = "WoodDark", Top = "RoofMetal", Under = "WoodDark", Beam = "IronDark", Edge = "BrassMetal", Pier = "WoodDark", Far = "#a98d68" } },
-        { "SKY_CAPITAL", new Style { Floor = "MarblePaving", Wall = "WhiteStone", Trim = "WhiteStone", Top = "CopperMetal", Under = "PlasterCream", Beam = "BrassMetal", Edge = "BrassMetal", Pier = "WhiteStone", Far = "#e6ddd0" } }
+        { "SKY_CAPITAL", new Style { Floor = "MarblePaving", Wall = "WhiteStone", Trim = "WhiteStone", Top = "CopperMetal", Under = "PlasterCream", Beam = "BrassMetal", Edge = "BrassMetal", Pier = "WhiteStone", Far = "#e6ddd0" } },
+        // Downtown (LowerCity.cs)
+        { "SCRAPMARKET", new Style { Floor = "LowPaving", Wall = "LowBrick", Trim = "LowTrim", Top = "LowSheet", Under = "WoodDark", Beam = "LowIron", Edge = "LowRust", Pier = "LowRock", Far = "#5e3a34" } },
+        { "RUST_DISTRICT", new Style { Floor = "LowPaving", Wall = "LowSheet", Trim = "LowTrim", Top = "LowSheetWine", Under = "WoodDark", Beam = "LowIron", Edge = "LowRust", Pier = "LowBrickDark", Far = "#6a4436" } },
+        { "BLACK_RAIL", new Style { Floor = "LowTrim", Wall = "LowBrickDark", Trim = "LowIron", Top = "LowSheet", Under = "LowIron", Beam = "LowIron", Edge = "LowRust", Pier = "LowBrickDark", Far = "#4a3a38" } },
+        { "THE_HOLLOWS", new Style { Floor = "LowPaving", Wall = "LowRockDark", Trim = "LowTrim", Top = "LowSheetTeal", Under = "WoodDark", Beam = "LowIron", Edge = "BrassMetal", Pier = "LowRock", Far = "#46424a" } }
     };
 
     // --- the kit file -----------------------------------------------------------------------------------------------
@@ -38,7 +43,7 @@ public static partial class OldUptown
             {
                 Wide = WardPlan.Num(o, "wide", 12), Wall = WardPlan.Str(o, "wall", "BrickRed"), Floors = (int)WardPlan.Num(o, "floors", 3), Bays = (int)WardPlan.Num(o, "bays", 3), Arched = WardPlan.Str(o, "arched", "True") == "True",
                 DoorLeft = WardPlan.Str(o, "doorLeft", "False") == "True", Shutters = WardPlan.Str(o, "shutters", "False") == "True", Shop = WardPlan.Str(o, "shop", null), Canvas = WardPlan.Str(o, "canvas", "CanvasStripeTeal"), Flower = WardPlan.Str(o, "flower", "#f3ead6"),
-                Roof = WardPlan.Str(o, "roof", "mansard"), Balcony = (int)WardPlan.Num(o, "balcony", 0), FloorHeight = WardPlan.Num(o, "floorHeight", 6.3), Seed = (int)WardPlan.Num(o, "seed", seed)
+                Roof = WardPlan.Str(o, "roof", "mansard"), Balcony = (int)WardPlan.Num(o, "balcony", 0), FloorHeight = WardPlan.Num(o, "floorHeight", 6.3), Seed = (int)WardPlan.Num(o, "seed", seed), Low = WardPlan.Str(o, "low", "") != ""
             };
             HouseTypes[entry.Key] = h; HouseBacks[entry.Key] = WardPlan.Str(o, "door", ""); WardPlan.Houses[entry.Key] = new double[] { h.Wide, Height(h) };
         }
@@ -48,7 +53,8 @@ public static partial class OldUptown
     public static CityKit Module(string name)
     {
         CityKit k = new CityKit(); k.F = KitFrame.Facing(0, 0, 0, 0, false); k.Seed(name.Length * 31 + name[0]);
-        if (name.StartsWith("House")) HouseModule(k, HouseTypes[name.Substring(5)], HouseBacks[name.Substring(5)], 16);
+        if (name.StartsWith("House")) { House h = HouseTypes[name.Substring(5)]; HouseModule(k, h, HouseBacks[name.Substring(5)], 16); if (h.Low) Skin(k); }
+        else if (name.StartsWith("Low")) { if (!ThingLow(k, name.Substring(3))) Thing(k, name.Substring(3)); Skin(k); }
         else Thing(k, name);
         return Finish(k);
     }
@@ -56,7 +62,7 @@ public static partial class OldUptown
     // A house one can walk around: the drawn front, plain sides, a back with windows and a flat roof behind the slope.
     static void HouseModule(CityKit k, House h, string door, double deep)
     {
-        Draw(k, h); double top = Height(h);
+        if (h.Low) DrawLow(k, h); else Draw(k, h); double top = Height(h);
         k.Box(h.Wall, 0, 0, -deep, h.Wide, top, -3, "ftd"); k.Box("RoofMetal", 0, top - 0.1, -deep, h.Wide, top + 0.1, -3, "blrd"); k.Box(CityKit.Stone, -0.1, top - 0.3, -deep - 0.15, h.Wide + 0.1, top + 0.9, -deep + 0.35, "d");
         if (door != "") // a home: a door and its step instead of a shop
         {
@@ -86,7 +92,8 @@ public static partial class OldUptown
             k.F = p.F; double x = p.X, y = p.Y, z = p.Z; string mat = p.Material == null || p.Material == "" ? null : p.Material, look = p.Look ?? "";
             switch (p.Kind)
             {
-                case "FLOOR": if (look == "hall") y -= 0.03; k.Box(mat ?? s.Floor, -x, -y, -z, x, y, z, "blrd"); k.Box(s.Trim, -x - 0.12, -y, -z - 0.12, x + 0.12, y - 0.06, z + 0.12, "t"); break;
+                case "CLIFF": Cliff(k, x, y, z, WardPlan.Num(p.More, "lights", 0.05)); break;
+                case "FLOOR": if (mat == "Net") { y -= 0.02; NetOf(k, p, x, y, z, ""); foreach (double e in new double[] { -1, 1 }) { k.Box(s.Beam, -x, -y - 0.6, e > 0 ? z - 0.5 : -z, x, y, e > 0 ? z : -z + 0.5); k.Box(s.Beam, e > 0 ? x - 0.5 : -x, -y - 0.6, -z, e > 0 ? x : -x + 0.5, y, z); } break; } if (look == "hall") y -= 0.03; k.Box(mat ?? s.Floor, -x, -y, -z, x, y, z, "blrd"); k.Box(s.Trim, -x - 0.12, -y, -z - 0.12, x + 0.12, y - 0.06, z + 0.12, "t"); break;
                 case "RAMP": Stairs(k, p, mat ?? s.Floor, s); break;
                 case "ROOF": RoofOf(k, x, y, z, look, mat, s); break;
                 case "WALL": WallOf(k, p, x, y, z, look, mat ?? s.Wall, s); break;
@@ -96,7 +103,7 @@ public static partial class OldUptown
                 case "BOX": if (look != "") BoxOf(k, x, y, z, look, mat, s); break;
             }
         }
-        return Finish(k);
+        return Finish(plan.Below ? Skin(k) : k);
     }
 
     // water in a channel or a basin: flat stone along the banks, and small crescents that lie across the stream
@@ -223,20 +230,21 @@ public static partial class OldUptown
 
     public static CityKit Silhouette(WardPlan plan)
     {
-        CityKit k = new CityKit(); Style s = Styles[plan.District]; k.Seed(plan.Id.Length * 13); string[] roofs = { "#a85a3f", "#8f4a38", "#5f7f7c", "#7a5648" }; const string air = "#c6b9c0";
+        CityKit k = new CityKit(); Style s = Styles[plan.District]; k.Seed(plan.Id.Length * 13); string[] roofs = plan.Below ? new string[] { "#4a3a34", "#5c2a30", "#3f4a48", "#3a302c" } : new string[] { "#a85a3f", "#8f4a38", "#5f7f7c", "#7a5648" }; string air = plan.Below ? "#4a5058" : "#c6b9c0";
         foreach (WardPiece p in plan.Pieces)
         {
             k.F = p.F; double x = p.X, y = p.Y, z = p.Z; double size = Math.Max(x, Math.Max(y, z)) * 2;
             if (p.Kind == "HOUSE") { k.Mix(WallColour(p.Look, s.Far), air, 0.12); k.Box(CityKit.Paint, -x, -y, -z, x, y, z, "td"); k.Mix(plan.District == "SKY_CAPITAL" ? "#b5673a" : roofs[k.Pick(4)], air, 0.14); double r = Math.Min(x, z) * 0.45; k.Face(CityKit.Paint, V(-x, y, z), V(x, y, z), V(x, y + 4.5, z - r), V(-x, y + 4.5, z - r)); k.Face(CityKit.Paint, V(x, y, -z), V(-x, y, -z), V(-x, y + 4.5, -z + r), V(x, y + 4.5, -z + r)); k.Face(CityKit.Paint, V(-x, y + 4.5, z - r), V(x, y + 4.5, z - r), V(x, y + 4.5, -z + r), V(-x, y + 4.5, -z + r)); k.Face(CityKit.Paint, V(x, y, z), V(x, y, -z), V(x, y + 4.5, -z + r), V(x, y + 4.5, z - r)); k.Face(CityKit.Paint, V(-x, y, -z), V(-x, y, z), V(-x, y + 4.5, z - r), V(-x, y + 4.5, -z + r)); }
-            else if (p.Kind == "FLOOR" && size > 14) { k.Mix("#b9a48e", air, 0.15); k.Box(CityKit.Paint, -x, -y - 1.5, -z, x, y, z); }
+            else if (p.Kind == "FLOOR" && size > 14) { k.Mix(plan.Below ? "#4d4540" : "#b9a48e", air, 0.15); k.Box(CityKit.Paint, -x, -y - 1.5, -z, x, y, z); }
             else if (p.Kind == "WALL" && size > 9 && p.Look != "shaft" && p.Look != "room") { k.Mix(s.Far, air, 0.12); k.Box(CityKit.Paint, -x, -y, -z, x, y, z, "d"); }
-            else if (p.Kind == "ROOF" && size > 12 && p.Look != "riser") { k.Mix(p.Look == "glass" || s.Top == "Glass" ? "#a9c4bd" : "#6f8482", air, 0.15); k.Box(CityKit.Paint, -x, -y, -z, x, y, z); }
+            else if (p.Kind == "ROOF" && size > 12 && p.Look != "riser") { k.Mix(plan.Below ? "#4a3d38" : p.Look == "glass" || s.Top == "Glass" ? "#a9c4bd" : "#6f8482", air, 0.15); k.Box(CityKit.Paint, -x, -y, -z, x, y, z); }
+            else if (p.Kind == "CLIFF") { k.Mix("#413d40", air, 0.3); k.Box(CityKit.Paint, -x + 2, -y, -z + 2, x - 2, y, z - 2, "d"); }
             else if (p.Kind == "PIER") { k.Mix(s.Far, air, 0.25); k.Dim(0.9); k.Box(CityKit.Paint, -x, -y, -z, x, y, z, "td"); }
             else if (p.Kind == "BOX" && p.Look == "block") { k.Mix(s.Far, air, 0.12); k.Box(CityKit.Paint, -x, -y, -z, x, y, z, "d"); }
         }
         return Finish(k);
     }
-    static string WallColour(string type, string fallback) { House h; if (type == null || !HouseTypes.TryGetValue(type, out h)) return fallback; return h.Wall == "BrickRed" ? "#a5644a" : h.Wall == "BrickCream" ? "#cdb08c" : h.Wall == "PlasterTeal" ? "#5f9690" : h.Wall == "PlasterOchre" ? "#c99b5c" : h.Wall == "WhiteStone" ? "#ebe3d6" : "#dccaa8"; }
+    static string WallColour(string type, string fallback) { House h; if (type == null || !HouseTypes.TryGetValue(type, out h)) return fallback; return h.Low ? (h.Wall == "LowBrick" ? "#6e3b34" : h.Wall == "LowSheetWine" ? "#5c2a30" : h.Wall == "LowSheetTeal" ? "#3d5552" : "#5a4740") : h.Wall == "BrickRed" ? "#a5644a" : h.Wall == "BrickCream" ? "#cdb08c" : h.Wall == "PlasterTeal" ? "#5f9690" : h.Wall == "PlasterOchre" ? "#c99b5c" : h.Wall == "WhiteStone" ? "#ebe3d6" : "#dccaa8"; }
 
     // --- things of the street ----------------------------------------------------------------------------------------------
 

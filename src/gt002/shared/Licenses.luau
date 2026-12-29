@@ -16,7 +16,7 @@ export type License = {
 }
 export type Catalog = { Order: { string }, List: { [string]: License } } -- each licence needs the one before it
 
-export type Record = { reputation: number, delivered: { [string]: number }, licenses: { [string]: number } }
+export type Record = { reputation: number, delivered: { [string]: number }, licenses: { [string]: number }, faction: string? }
 type Mark = { id: string, done: boolean }
 export type Progress = {
 	id: string,
@@ -29,7 +29,7 @@ export type Progress = {
 
 local Licenses = {}
 
--- From the first to the last. Everybody holds the first one.
+-- Uptown, from the first to the last. Everybody holds the first one.
 Licenses.Order = { "ROOKIE", "CERTIFIED", "GARDEN_RUNNER", "HARBOR_COURIER", "CAPITAL_COURIER" }
 
 Licenses.List = {
@@ -72,6 +72,26 @@ Licenses.List = {
 	},
 } :: { [string]: License }
 
+-- Downtown. Nobody there prints a card: a rank is what people say about you. It holds only the ranks whose district exists.
+local downtown: Catalog = {
+	Order = { "STREET_RUNNER", "SMUGGLER" },
+	List = {
+		STREET_RUNNER = { id = "STREET_RUNNER", reputation = 0, contracts = {}, districts = {} },
+		SMUGGLER = {
+			id = "SMUGGLER",
+			reputation = 7,
+			contracts = { "FIRST_DROP", "UNDER_COUNTER", "LONG_WAY_UP" },
+			districts = { "SCRAPMARKET" },
+			opens = "RIVET_YARD",
+		},
+	},
+}
+
+-- The ladder of a faction.
+function Licenses.of(faction: string?): Catalog
+	return if faction == "DOWNTOWN" then downtown else Licenses :: Catalog
+end
+
 local function marksOf(contracts: { string }, record: Record): ({ Mark }, number)
 	local marks, done = {}, 0
 	for _, templateId in contracts do
@@ -100,7 +120,7 @@ local function deserves(license: License, record: Record): boolean
 	return true
 end
 
--- The highest licence held.
+-- The highest licence held. Here and below: without a catalogue, the ladder of the record's own faction.
 function Licenses.current(licenses: { [string]: number }, catalog: Catalog?): string
 	local order = (catalog or Licenses :: Catalog).Order
 	local held = order[1]
@@ -113,7 +133,7 @@ end
 -- Ids of the licences this courier has earned and does not hold yet, in order: one that is not earned stops those after
 -- it. A licence is never taken back.
 function Licenses.earned(record: Record, catalog: Catalog?): { string }
-	local from = catalog or Licenses :: Catalog
+	local from = catalog or Licenses.of(record.faction)
 	local list = {}
 	for index, id in from.Order do
 		if index > 1 and record.licenses[id] == nil then
@@ -128,7 +148,7 @@ end
 
 -- What is missing for the next licence, or nil when there is none.
 function Licenses.progress(record: Record, catalog: Catalog?): Progress?
-	local from = catalog or Licenses :: Catalog
+	local from = catalog or Licenses.of(record.faction)
 	for index, id in from.Order do
 		if index > 1 and record.licenses[id] == nil then
 			local license = from.List[id]

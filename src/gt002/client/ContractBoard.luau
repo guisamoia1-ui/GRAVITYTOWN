@@ -123,7 +123,7 @@ local function addContract(index: number, templateId: string)
 		end
 	end, function(view)
 		local snapshot = view.snapshot
-		local wanted = Licenses.wants({ reputation = snapshot.reputation, delivered = snapshot.delivered or {}, licenses = snapshot.licenses or {} }, templateId);
+		local wanted = Licenses.wants({ faction = snapshot.faction, reputation = snapshot.reputation, delivered = snapshot.delivered or {}, licenses = snapshot.licenses or {} }, templateId);
 		(frame:FindFirstChild("Heading") :: TextLabel).Text = if wanted then heading .. "  ◆" else heading
 		local state = Objective.offerState(view.snapshot, templateId, view.situation.phaseId)
 		if state == "OPEN" then

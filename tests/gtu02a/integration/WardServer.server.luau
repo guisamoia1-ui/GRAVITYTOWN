@@ -40,12 +40,15 @@ local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local ProfileService = require(Server:WaitForChild("Profile"):WaitForChild("ProfileService"))
 local GravityState = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("GravityState"))
 local Gear = require(GravityTown:WaitForChild("Gear"))
+local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local Licenses = require(GravityTown:WaitForChild("Licenses"))
 local Quests = require(GravityTown:WaitForChild("Quests"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
 local dev = ServerStorage:WaitForChild("GravityLabDev")
 
-local wardId = args.ward or "ROOFLINE"
+local side = args.faction or CityMap.regionOf(args.ward) or "UPTOWN"
+local wardId = args.ward or (if side == "DOWNTOWN" then "TIN_BAZAAR" else "ROOFLINE")
+local Ladder = Licenses.of(side)
 local ward = assert(Wards.byId[wardId], `no ward {wardId}`)
 local half = args.half or 25
 local journey = args.suite == "JOURNEY"
@@ -126,10 +129,10 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 	elseif request == "everything" then -- all licences, and all equipment for whoever asks for it
 		local account = ProfileService.getAccount(player)
 		if account then
-			for _, id in Licenses.Order do
+			for _, id in Ladder.Order do
 				account.licenses[id] = os.time()
 			end
-			for _, id in if value then Gear.Order else {} do
+			for _, id in if value then Gear.orderOf(side) else {} do
 				account.upgrades[id] = true
 			end
 			ProfileService.changed(player)
@@ -154,10 +157,10 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 			-- The rank this ward's work asks for, with every rank below it: nobody can hold one without the others (GT-U06).
 			local highest = 0
 			for _, contract in ward.contracts do
-				highest = math.max(highest, if contract.license then table.find(Licenses.Order, contract.license) :: number else 0)
+				highest = math.max(highest, if contract.license then table.find(Ladder.Order, contract.license) :: number else 0)
 			end
 			for index = 1, highest do
-				account.licenses[Licenses.Order[index]] = os.time()
+				account.licenses[Ladder.Order[index]] = os.time()
 			end
 			ProfileService.changed(player)
 			return true

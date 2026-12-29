@@ -13,6 +13,7 @@ local Atlas = require(GravityTown:WaitForChild("Atlas"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local Objective = require(GravityTown:WaitForChild("Objective"))
+local Regions = require(GravityTown:WaitForChild("Regions"))
 local FirstShift = require(GravityTown:WaitForChild("FirstShift"))
 local Quests = require(GravityTown:WaitForChild("Quests"))
 local Terminals = require(GravityTown:WaitForChild("Terminals"))
@@ -20,6 +21,7 @@ local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local DisplayClock = require(lab:WaitForChild("DisplayClock"))
 local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
+local Side = require(script.Parent.Side)
 
 export type View = {
 	snapshot: Objective.Snapshot,
@@ -38,7 +40,7 @@ export type View = {
 }
 
 -- How safe the progress is, from the server. `saved` is only true when the store confirmed the last change.
-export type Save = { status: "LOADING" | "WAITING" | "READY" | "RETRYING" | "GUEST" | "LOST", saved: boolean, durable: boolean }
+export type Save = { status: "LOADING" | "WAITING" | "READY" | "RETRYING" | "GUEST" | "LOST", saved: boolean, durable: boolean, choice: ("OPEN" | "SAVING" | "FAILED")? }
 
 -- Something that may lead the courier instead of the ordinary objective. All displays then follow it together.
 export type Guide = {
@@ -80,7 +82,7 @@ function Courier.setGuide(value: Guide)
 end
 
 local function positionOf(target: string): Vector3?
-	local place = FirstShift.Places[target]
+	local place = FirstShift.of(Side.get()).Places[target]
 	if place == nil then
 		local part = Terminals.getPart(target)
 		return if part then part.Position else nil
@@ -95,7 +97,7 @@ end
 
 -- Leads to a ward until it is reached, or nowhere. Work in hand always comes first.
 function Courier.setLead(wardId: string?)
-	lead = if wardId and CityMap.isOpen(wardId) then wardId else nil
+	lead = if wardId and CityMap.isOpen(wardId) and CityMap.regionOf(wardId) == Regions.of(Side.get()).id then wardId else nil
 end
 
 function Courier.getLead(): string?
@@ -154,8 +156,9 @@ function Courier.view(): View?
 	local position = root.Position
 	local heights: { [string]: number } = {}
 	local nearestBoard, nearest = "", math.huge
-	for id in DeliveryConfig.Terminals do
-		local part = Terminals.getPart(id)
+	local region = Regions.of(snapshot.faction).id
+	for id, terminal in DeliveryConfig.Terminals do
+		local part = if terminal.region == region then Terminals.getPart(id) else nil
 		if part then
 			heights[id] = part.Position.Y
 			local distance = (part.Position - position).Magnitude

@@ -7,11 +7,13 @@
 
 local CollectionService = game:GetService("CollectionService")
 
+local Regions = require(script.Parent.Regions)
 local Wards = require(script.Parent.Wards)
 
 export type Quest = {
 	id: string,
 	ward: string,
+	region: string, -- only a courier of this side hears of it
 	key: string, -- its name in the flags; a quest that is rewritten gets a new version and starts again
 	giver: string,
 	steps: { Wards.QuestStep },
@@ -21,7 +23,7 @@ export type Quest = {
 }
 
 -- What a decision needs to know; a snapshot and an account both have it.
-export type Record = { flags: { [string]: number }?, licenses: { [string]: number }?, delivered: { [string]: number }? }
+export type Record = { flags: { [string]: number }?, licenses: { [string]: number }?, delivered: { [string]: number }?, faction: string? }
 
 local FOLK_TAG = "UptownFolk"
 
@@ -36,6 +38,7 @@ for _, ward in Wards.list do
 		Quests.List[id] = {
 			id = id,
 			ward = ward.id,
+			region = Regions.ofDistrict(ward.district),
 			key = `{id}.v{quest.version or 1}`,
 			giver = quest.giver,
 			steps = quest.steps,
@@ -85,6 +88,7 @@ function Quests.isOpen(record: Record, id: string): boolean
 	local quest = Quests.List[id]
 	local needs = quest.needs
 	return progress(record, quest) == 0
+		and quest.region == Regions.of(record.faction).id
 		and (needs.license == nil or (record.licenses ~= nil and record.licenses[needs.license] ~= nil))
 		and Quests.missing(record, id) == nil
 		and (needs.delivered == nil or (record.delivered ~= nil and (record.delivered[needs.delivered] or 0) > 0))

@@ -90,14 +90,16 @@ local function request(self: any, key: string, transform: (any) -> any, userIds:
 	return false
 end
 
--- Opens the profile of `key` for this server. Yields. LOCKED means that another server still has it.
-function ProfileStore.acquire(self: any, key: string, userIds: { number }, isWanted: (() -> boolean)?): (Handle?, Refusal?)
-	return inTurn(self, key, function(): (Handle?, Refusal?)
+-- Opens the profile of `key` for this server. Yields. LOCKED means that another server still has it; the side of the city
+-- that it belongs to is told even then, because it never changes.
+function ProfileStore.acquire(self: any, key: string, userIds: { number }, isWanted: (() -> boolean)?): (Handle?, Refusal?, string?)
+	return inTurn(self, key, function(): (Handle?, Refusal?, string?)
 		if self.held[key] then
-			return nil, "LOCKED"
+			return nil, "LOCKED", self.held[key].data.factionId
 		end
 		local handle: Handle = { key = key, id = HttpService:GenerateGUID(false), userIds = userIds, saves = 0, open = false, data = nil, revision = 0 }
 		local refusal: Refusal? = nil
+		local side: string? = nil
 		local got = request(self, key, function(raw)
 			refusal = nil
 			local record, problem = ProfileSchema.read(raw)
@@ -109,7 +111,7 @@ function ProfileStore.acquire(self: any, key: string, userIds: { number }, isWan
 			local lock = record.session
 			-- A lock of this same server is a leftover: this server knows that it has the profile closed.
 			if lock and lock.server ~= self.serverId and now - lock.at < ProfileConfig.LockSeconds then
-				refusal = "LOCKED"
+				refusal, side = "LOCKED", record.data.factionId
 				return nil
 			end
 			record.session = { id = handle.id, server = self.serverId, at = now }
@@ -120,7 +122,7 @@ function ProfileStore.acquire(self: any, key: string, userIds: { number }, isWan
 		if not got then
 			return nil, "UNAVAILABLE"
 		elseif refusal then
-			return nil, refusal
+			return nil, refusal, side
 		end
 		handle.open = true
 		self.held[key] = handle

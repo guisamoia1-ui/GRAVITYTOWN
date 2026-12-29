@@ -1,7 +1,8 @@
 --!strict
 -- WardArt: draws the wards beyond the founding block, each one only while somebody is near enough to see it. A ward is one
 -- drawn shell (floors, roofs, walls, nets) and clones of a shared library of houses and street furniture, so a new ward
--- costs little memory and few draw calls. From afar there is a simple silhouette instead.
+-- costs little memory and few draw calls. From afar there is a simple silhouette instead. Only the wards of this courier's
+-- own side of the city are ever drawn.
 --
 -- Floors, walls, nets, rings, counters, signs and lamps are ordinary parts of the place and exist all the time: whoever
 -- arrives before the drawing is done stands on the same street, and leaving a ward never takes a floor away.
@@ -10,10 +11,13 @@ local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
-local Atlas = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Atlas"))
+local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local Atlas = require(GravityTown:WaitForChild("Atlas"))
+local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local LookControl = require(script.Parent.LookControl)
 local PlainTown = require(script.Parent.PlainTown)
 local Quality = require(script.Parent.Quality)
+local Side = require(script.Parent.Side)
 local UptownArt = require(script.Parent.UptownArt)
 
 local CHECK_SECONDS = 0.25
@@ -279,18 +283,21 @@ function WardArt.start()
 	local dress = Instance.new("Folder")
 	dress.Name = "WardDress"
 	dress.Parent = workspace
-	for _, id in UptownArt.wards() do
-		table.insert(states, {
-			id = id,
-			pack = UptownArt.pack(id),
-			stage = "FAR" :: any,
-			folder = nil,
-			far = {},
-			small = {},
-			asked = false,
-		})
-	end
 	task.spawn(function()
+		local side = Side.await()
+		for _, id in UptownArt.wards() do
+			if CityMap.regionOf(id) == side then
+				table.insert(states, {
+					id = id,
+					pack = UptownArt.pack(id),
+					stage = "FAR" :: any,
+					folder = nil,
+					far = {},
+					small = {},
+					asked = false,
+				})
+			end
+		end
 		while not UptownArt.isReady() do
 			task.wait(0.25) -- the block where everybody arrives comes first
 		end
@@ -300,6 +307,18 @@ function WardArt.start()
 				PlainTown.showWard(state.id)
 			end
 			return
+		end
+		if side == "DOWNTOWN" then
+			task.spawn(function() -- the rock that its four districts hang between
+				local ok, meshes = pcall(function()
+					return if UptownArt.bring({ "Chasm" }) then UptownArt.getMeshes("Chasm") else {}
+				end)
+				for _, mesh in if ok then meshes else {} do
+					local part = mesh:Clone()
+					part.CastShadow = false
+					part.Parent = dress
+				end
+			end)
 		end
 		local eager = os.clock()
 		for _, state in states do
