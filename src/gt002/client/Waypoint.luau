@@ -1,13 +1,16 @@
 --!strict
--- Waypoint: a marker on the screen over the terminal to go to. It stays at the edge of the screen, with an arrow, while
--- the terminal is out of view, and says the height difference, because the way there may be up or down. It never covers a
--- button of the thumb.
+-- Waypoint: the way to go, on the screen. Usually only a small brass arrow at the edge while the next corner is out of view:
+-- the round map says the rest. With Assist Mode it is a marker over the corner with the name of the place, the studs along the
+-- way and the height, because the way may be up or down. It never covers a button of the thumb or the map.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
-local ScreenFit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("ScreenFit"))
+local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
+local BrassKit = require(lab:WaitForChild("BrassKit"))
+local ScreenFit = require(lab:WaitForChild("ScreenFit"))
+local Assist = require(script.Parent.Assist)
 local Courier = require(script.Parent.Courier)
 local UiKit = require(script.Parent.UiKit)
 
@@ -23,8 +26,9 @@ local Waypoint = {}
 local HEIGHT, NARROWEST = 40, 112 -- of the plate: a long name makes it wider
 local NAME_ROOM = 20 -- left and right of the name together
 local ARROW_ROOM = Vector2.new(18, 20) -- around the plate
+local EDGE = 30 -- side of the arrow at the edge
 
-function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect }) -> ()
+function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect }, map: Rect?) -> ()
 	local marker = UiKit.plate(gui, "Waypoint")
 	marker.AnchorPoint = Vector2.new(0.5, 0.5)
 	marker.Size = UDim2.fromOffset(NARROWEST, HEIGHT)
@@ -43,11 +47,28 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect 
 	arrow.TextWrapped = false
 	arrow.Text = "▼"
 
-	return function(view, buttons)
+	local edge = Instance.new("Frame")
+	edge.Name = "EdgeArrow"
+	edge.AnchorPoint = Vector2.new(0.5, 0.5)
+	edge.Size = UDim2.fromOffset(EDGE, EDGE)
+	edge.BackgroundTransparency = 1
+	edge.Visible = false
+	edge.Parent = gui
+	BrassKit.skin(edge, function(layer, size, theme)
+		local middle = size.X / 2
+		BrassKit.disc(layer, middle, middle, middle, theme.line)
+		BrassKit.gradient(BrassKit.disc(layer, middle, middle, middle - 1, Color3.new(1, 1, 1), 2), BrassKit.metalOf(theme), 55)
+		BrassKit.disc(layer, middle, middle, middle - 3.5, theme.wine, 3)
+		for _, side in { -1, 1 } do -- points up; the frame turns
+			BrassKit.round(BrassKit.bar(layer, middle + side * 3.2, middle, 4, 13, -side * 38, theme.cream, 4), 1)
+		end
+	end)
+
+	return function(view, buttons, map)
 		local place = if view then view.point else nil
 		local camera = workspace.CurrentCamera
 		if view == nil or place == nil or camera == nil then
-			marker.Visible = false
+			marker.Visible, edge.Visible = false, false
 			return
 		end
 		-- On a longer way the marker stands at the next corner and says how far the whole way is.
@@ -56,15 +77,18 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect 
 		place = if way then way.point else place
 		local offset = place - view.position
 		if (target - view.position).Magnitude < HIDE_WITHIN then
-			marker.Visible = false
+			marker.Visible, edge.Visible = false, false
 			return
 		end
-		marker.Visible = true
-		name.Text = UptownStrings.get(view.pointKey)
-		local width = math.max(NARROWEST, math.ceil(name.TextBounds.X) + NAME_ROOM)
-		marker.Size = UDim2.fromOffset(width, HEIGHT)
-		local vertical = if offset.Y > LEVEL_DIFFERENCE then "  ▲" elseif offset.Y < -LEVEL_DIFFERENCE then "  ▼" else ""
-		distance.Text = `{math.round(if way then way.left else offset.Magnitude)} studs{vertical}`
+		local full = Assist.isOn()
+		local width, height = EDGE, EDGE
+		if full then
+			name.Text = UptownStrings.get(view.pointKey)
+			width, height = math.max(NARROWEST, math.ceil(name.TextBounds.X) + NAME_ROOM), HEIGHT
+			marker.Size = UDim2.fromOffset(width, height)
+			local vertical = if offset.Y > LEVEL_DIFFERENCE then "  ▲" elseif offset.Y < -LEVEL_DIFFERENCE then "  ▼" else ""
+			distance.Text = `{math.round(if way then way.left else offset.Magnitude)} studs{vertical}`
+		end
 
 		local size = gui.AbsoluteSize
 		local margin = if not ScreenFit.isCompact(size) then MARGIN elseif size.Y > size.X then TALL_MARGIN else SMALL_MARGIN
@@ -72,10 +96,16 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect 
 		local point, visible = camera:WorldToViewportPoint(place + LIFT)
 		local inset = gui.AbsolutePosition
 		local at = Vector2.new(point.X, point.Y) - inset
-		local side = margin.side + (width - NARROWEST) / 2
+		local side = math.max(margin.side + (width - NARROWEST) / 2, 30)
 		local low = Vector2.new(side, margin.top)
 		local high = size - Vector2.new(side, margin.bottom)
 		local inside = visible and at.X >= low.X and at.X <= high.X and at.Y >= low.Y and at.Y <= high.Y
+		marker.Visible = full
+		-- Only what is really out of view needs an arrow; what is beside the margins can be seen.
+		edge.Visible = not full and not (visible and at.X >= 0 and at.X <= size.X and at.Y >= 0 and at.Y <= size.Y)
+		if not full and not edge.Visible then
+			return
+		end
 		local direction = Vector2.new(0, 1)
 		if not inside then
 			direction = at - centre
@@ -91,11 +121,21 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect 
 			)
 			at = middle + direction * scale
 		end
-		at = ScreenFit.clearOf(at, Vector2.new(width, HEIGHT) / 2 + ARROW_ROOM, buttons)
+		local half = Vector2.new(width, height) / 2 + (if full then ARROW_ROOM else Vector2.zero)
+		at = ScreenFit.clearOf(at, half, buttons)
+		if map and at.X + half.X > map.Min.X - ScreenFit.GAP and at.Y - half.Y < map.Max.Y + ScreenFit.GAP then
+			at = Vector2.new(map.Min.X - ScreenFit.GAP - half.X, at.Y)
+		end
+		local turn = math.deg(math.atan2(direction.Y, direction.X))
+		if not full then
+			edge.Position = UDim2.fromOffset(math.round(at.X), math.round(at.Y))
+			edge.Rotation = turn + 90
+			return
+		end
 		marker.Position = UDim2.fromOffset(math.round(at.X), math.round(at.Y))
-		local reach = Vector2.new(width, HEIGHT) / 2 + Vector2.new(12, 12)
+		local reach = Vector2.new(width, height) / 2 + Vector2.new(12, 12)
 		arrow.Position = UDim2.new(0.5, direction.X * reach.X, 0.5, direction.Y * reach.Y)
-		arrow.Rotation = math.deg(math.atan2(direction.Y, direction.X)) - 90
+		arrow.Rotation = turn - 90
 	end
 end
 

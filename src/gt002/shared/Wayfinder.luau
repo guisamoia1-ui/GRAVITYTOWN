@@ -9,6 +9,8 @@ export type Volume = { cframe: CFrame, size: Vector3 }
 export type Gate = { id: string, from: string, to: string, a: Vector3, b: Vector3, license: string?, leap: boolean? }
 export type Shortcut = { phase: string, a: Vector3, b: Vector3 }
 export type Chart = { limits: { Volume }, gates: { Gate }, shortcuts: { Shortcut }, nodes: { Vector3 }, edges: { number }, phases: { string }? }
+-- A closed shaft with a lift: whoever is in it leaves by the dock that is nearer, wherever the car is just now.
+export type Shaft = { volume: Volume, low: Vector3, high: Vector3 }
 
 type Edge = { from: number, to: number, cost: number, phase: string?, leap: boolean }
 type Stretch = { a: number, b: number, phase: string? }
@@ -21,6 +23,7 @@ export type Map = {
 	roofed: { [number]: boolean }, -- the points on a street that both phases hold
 	streets: { [string]: { Stretch } }, -- what can be walked, both directions, by ward
 	gates: { Gate },
+	shafts: { Shaft },
 }
 -- For every point: how far the target is and which edge leads there.
 -- `cover` and `coverBy` are the same for whoever is out on a street that belongs to the other phase: along it to the next roof.
@@ -83,8 +86,8 @@ local function nearest(map: Map, wardIds: { string }, point: Vector3): number?
 	return best
 end
 
-function Wayfinder.new(charts: { [string]: Chart }): Map
-	local map: Map = { charts = charts, points = {}, wards = {}, byWard = {}, incoming = {}, roofed = {}, streets = {}, gates = {} }
+function Wayfinder.new(charts: { [string]: Chart }, shafts: { Shaft }?): Map
+	local map: Map = { charts = charts, points = {}, wards = {}, byWard = {}, incoming = {}, roofed = {}, streets = {}, gates = {}, shafts = shafts or {} }
 	local function add(wardId: string, point: Vector3): number
 		for _, index in map.byWard[wardId] do -- quick ways may start where another one ends
 			if (map.points[index] - point).Magnitude < SAME_POINT then
@@ -187,6 +190,17 @@ local function wardsAt(map: Map, point: Vector3): { string }
 		end
 	end
 	return found
+end
+
+-- Where the way of an avatar begins: in a lift it is the dock, not the height of the car on its way there.
+local function docked(map: Map, position: Vector3): Vector3
+	for _, shaft in map.shafts do
+		if holds(shaft.volume, position) then
+			local dock = if position.Y - FEET.Y > (shaft.low.Y + shaft.high.Y) / 2 then shaft.high else shaft.low
+			return Vector3.new(position.X, dock.Y, position.Z) + FEET
+		end
+	end
+	return position
 end
 
 -- The ways to `target` from every point, for one phase of gravity. Gravity is waited for once: what follows in one piece in
@@ -293,6 +307,7 @@ end
 
 -- What to walk to now, for an avatar whose centre is at `position`. nil when no way is known from here.
 function Wayfinder.step(map: Map, way: Way, position: Vector3): Step?
+	position = docked(map, position)
 	local feet = position - FEET
 	local current, place, open = firstCorner(map, way, wardsAt(map, position), feet)
 	if current == nil then
@@ -343,6 +358,42 @@ function Wayfinder.step(map: Map, way: Way, position: Vector3): Step?
 		step.ahead = towards(corner, step.point, AHEAD)
 	end
 	return step
+end
+
+-- The way from an avatar at `position` as a line: its feet, the street, every corner and the target. Not further than `reach`
+-- studs along the way. The second answer is how far the target is along all of it. Pure, for the maps.
+function Wayfinder.trace(map: Map, way: Way, position: Vector3, reach: number): ({ Vector3 }, number)
+	position = docked(map, position)
+	local feet = position - FEET
+	local line, long = { feet }, 0
+	local current, place, open = firstCorner(map, way, wardsAt(map, position), feet)
+	local function add(point: Vector3)
+		local last = line[#line]
+		if (point - last).Magnitude >= SAME_POINT then
+			long += (point - last).Magnitude
+			table.insert(line, point)
+		end
+	end
+	if current == nil then
+		return line, 0
+	end
+	add(place)
+	add(map.points[current])
+	while long < reach do
+		local edge = if open then way.coverBy[current] else way.by[current]
+		if edge == nil and open then
+			open = false -- under the next roof: from here on the usual way
+			edge = way.by[current]
+		end
+		if edge == nil then
+			add(way.target)
+			return line, long
+		end
+		current = edge.to
+		add(map.points[current])
+	end
+	local left = if open then way.cover[current] else way.left[current]
+	return line, if left < math.huge then long + left else long
 end
 
 return Wayfinder

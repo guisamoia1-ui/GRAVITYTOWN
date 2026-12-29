@@ -1,6 +1,7 @@
 --!strict
--- FieldHud: one small plate for the work in the field: what is going on, how long, and at most two answers; under it the
--- tools of the salvage yard while one is there. The plate is a view of FieldGuide's panel and sends requests, nothing else.
+-- FieldHud: one small plate for the work in the field, under the round map: what is going on, how long, and at most two
+-- answers; under it the tools of the salvage yard while one is there. The plate is a view of FieldGuide's panel and sends
+-- requests, nothing else.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
@@ -13,7 +14,8 @@ local Courier = require(script.Parent.Courier)
 local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
-local WIDTH = 270
+local WIDTH = 240
+local UNDER_MAP = 14 -- px
 
 local FieldHud = {}
 
@@ -29,8 +31,8 @@ function FieldHud.create(gui: ScreenGui, newAction: NewAction): (view: Courier.V
 	local plate = UiKit.plate(gui, "Field")
 	plate.AutomaticSize = Enum.AutomaticSize.Y
 	plate.Visible = false
-	UiKit.pad(plate, 12, 8)
-	UiKit.stack(plate, 4)
+	UiKit.pad(plate, 11, 7)
+	UiKit.stack(plate, 3)
 	local title = UiKit.text(plate, "Title", 15, true, C.gold)
 	local line = UiKit.text(plate, "Line", 13, false)
 	local clock = UiKit.text(plate, "Clock", 13, true, C.muted)
@@ -43,7 +45,7 @@ function FieldHud.create(gui: ScreenGui, newAction: NewAction): (view: Courier.V
 		local frame = Instance.new("Frame")
 		frame.Name = name
 		frame.BackgroundTransparency = 1
-		frame.Size = UDim2.new(1, 0, 0, 40)
+		frame.Size = UDim2.new(1, 0, 0, 38)
 		frame.LayoutOrder = order
 		UiKit.stack(frame, 8, Enum.FillDirection.Horizontal)
 		frame.Parent = plate
@@ -103,14 +105,15 @@ function FieldHud.create(gui: ScreenGui, newAction: NewAction): (view: Courier.V
 		end
 		if fit.compact then
 			plate.AnchorPoint = Vector2.zero
-			plate.Position = UDim2.fromOffset(ScreenFit.CARD.X, cardBottom + ScreenFit.GAP)
+			local above = if fit.portrait and fit.map then math.max(cardBottom, fit.map.Max.Y) else cardBottom
+			plate.Position = UDim2.fromOffset(ScreenFit.CARD.X, above + ScreenFit.GAP)
 			plate.Size = UDim2.fromOffset(ScreenFit.CARD.WIDTH, 0)
 			title.TextSize, line.TextSize = 13, 12
 		else
 			plate.AnchorPoint = Vector2.new(1, 0)
-			plate.Position = UDim2.new(1, -12, 0, 150)
+			plate.Position = UDim2.new(1, -12, 0, (if fit.map then fit.map.Max.Y else 136) + UNDER_MAP)
 			plate.Size = UDim2.fromOffset(WIDTH, 0)
-			title.TextSize, line.TextSize = 15, 13
+			title.TextSize, line.TextSize = 14, 13
 		end
 		local now = workspace:GetServerTimeNow()
 		title.Text = if panel then panel.title else UptownStrings.get("yard.title")

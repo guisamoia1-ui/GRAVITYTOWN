@@ -13,11 +13,16 @@ export type Fit = {
 	portrait: boolean,
 	size: Vector2,
 	bar: Rect?, -- compact only: the free part of the top bar, in the coordinates of a gui below it
+	map: Rect?, -- the round map, once the display has placed it
 }
 
 local COMPACT_BELOW = 440 -- the shorter side of the area below the top bar
 local MIN_BAR = Vector2.new(150, 28)
 local COUNTDOWN_WIDTH = 10.9 -- of "Gravity DOWN in 00:00", in multiples of its text size
+local CARD_LEAST, CARD_MOST = 230, 420 -- width of the card on a large screen
+local COLUMN_LEAST = 200 -- a message narrower than this has too many lines
+local TALL_SCREEN = 1000
+local MAP = { least = 64, compact = 104, large = 176, tall = 208, right = 22 } -- side of the round map; `right`: room for its level strip
 
 local ScreenFit = {}
 
@@ -25,6 +30,9 @@ ScreenFit.CARD = { X = 12, Y = 4, WIDTH = 236 } -- of the courier's card on a co
 ScreenFit.MENU = 44 -- side of the menu button beside it
 ScreenFit.GAP = 8
 ScreenFit.CLOCK_ICON = 30 -- room for the arrow at the left of a compact clock
+ScreenFit.GAUGE = Vector2.new(336, 78) -- the gravity gauge on a large screen, at the top centre
+ScreenFit.GAUGE_TOP = 6
+ScreenFit.ALERT = 30 -- height of the line under the gauge in the last seconds
 
 function ScreenFit.isCompact(size: Vector2): boolean
 	return math.min(size.X, size.Y) < COMPACT_BELOW
@@ -49,13 +57,57 @@ function ScreenFit.clockText(width: number): number
 	return math.clamp(math.floor((width - ScreenFit.CLOCK_ICON - 6) / COUNTDOWN_WIDTH), 9, 15)
 end
 
+-- Side of the round Grip button. Pure.
+function ScreenFit.grip(size: Vector2, touch: boolean): number
+	return if ScreenFit.isCompact(size) then 84 elseif touch then 108 else 104
+end
+
+-- The square of the round map in the upper right corner: as large as the gauge beside it and the thumb's buttons under it
+-- allow. `buttonsTop` is where those begin. Pure.
+function ScreenFit.map(size: Vector2, compact: boolean, buttonsTop: number?): Rect
+	local side, top
+	if compact then
+		top = 12
+		side = math.clamp((buttonsTop or size.Y) - ScreenFit.GAP - top, MAP.least, MAP.compact)
+	else
+		top = 16
+		local most = if size.Y >= TALL_SCREEN then MAP.tall else MAP.large
+		side = math.clamp(size.X / 2 - ScreenFit.GAUGE.X / 2 - ScreenFit.GAP - MAP.right, MAP.compact, most)
+	end
+	side = math.floor(side)
+	return Rect.new(size.X - MAP.right - side, top, size.X - MAP.right, top + side)
+end
+
+-- Where the courier's card stands, how wide it may be, and whether it had to go under the gauge. Pure.
+function ScreenFit.card(size: Vector2, compact: boolean, map: Rect): (Vector2, number, boolean)
+	local card, gap = ScreenFit.CARD, ScreenFit.GAP
+	if compact then
+		-- Held upright, the card and the map share the first row, and the menu button goes under the map.
+		local room = if size.Y > size.X then map.Min.X - gap - card.X else size.X - ScreenFit.MENU - gap - 24
+		return Vector2.new(card.X, card.Y), math.min(card.WIDTH, room), false
+	end
+	local beside = size.X / 2 - ScreenFit.GAUGE.X / 2 - card.X - ScreenFit.MENU - 2 * gap
+	if beside >= CARD_LEAST then
+		return Vector2.new(card.X, 8), math.min(beside, CARD_MOST), false
+	end
+	local top = ScreenFit.GAUGE_TOP + ScreenFit.GAUGE.Y + ScreenFit.ALERT + gap
+	return Vector2.new(card.X, top), math.min(map.Min.X - card.X - ScreenFit.MENU - 2 * gap, CARD_MOST), true
+end
+
 -- Where messages go on a compact screen. `cardBottom` is the lower edge of the courier's card.
 function ScreenFit.messageArea(fit: Fit, cardBottom: number): Rect
-	local card = ScreenFit.CARD
+	local card, gap, map = ScreenFit.CARD, ScreenFit.GAP, fit.map
 	if fit.portrait then
-		return Rect.new(card.X, cardBottom + ScreenFit.GAP, fit.size.X - card.X, fit.size.Y)
+		if map then -- under the map too, and beside the menu button that hangs from it
+			return Rect.new(card.X, math.max(cardBottom, map.Max.Y) + gap, fit.size.X - ScreenFit.MENU - 2 * gap, fit.size.Y)
+		end
+		return Rect.new(card.X, cardBottom + gap, fit.size.X - card.X, fit.size.Y)
 	end
-	return Rect.new(card.X + card.WIDTH + ScreenFit.MENU + 2 * ScreenFit.GAP, card.Y, fit.size.X - card.X, fit.size.Y)
+	local left, right = card.X + card.WIDTH + ScreenFit.MENU + 2 * gap, if map then map.Min.X - gap else fit.size.X - card.X
+	if right - left < COLUMN_LEAST then -- the smallest phones: no room between the menu button and the map, so under the card
+		return Rect.new(card.X, cardBottom + gap, card.X + card.WIDTH, fit.size.Y)
+	end
+	return Rect.new(left, card.Y, right, fit.size.Y)
 end
 
 -- Scale of a board that stands in the middle of the screen (`offsetY` below it), and how far it moves from there, so that

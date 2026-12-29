@@ -1,6 +1,7 @@
 --!strict
--- HudController: phase and countdown at the top, contextual anchor button at the bottom. Reads the replicated
--- clock and the avatar's state every frame, so it is right from the first frame after joining or respawning.
+-- HudController: the gravity gauge at the top and the round Grip button in the lower right corner (board GT-B01-HUD-03).
+-- Reads the replicated clock and the avatar's state every frame, so it is right from the first frame after joining or
+-- respawning. BrassKit draws the instruments, ScreenFit says where they stand.
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
@@ -15,56 +16,21 @@ local GravityState = require(GravityLab.GravityState)
 local PlayerInput = require(GravityLab.Simulation.PlayerInput)
 local Strings = require(GravityLab.Strings)
 local AnchorHighlight = require(script.Parent.AnchorHighlight)
+local BrassKit = require(script.Parent.BrassKit)
 local DisplayClock = require(script.Parent.DisplayClock)
 local LocalAvatar = require(script.Parent.LocalAvatar)
 local ScreenFit = require(script.Parent.ScreenFit)
 local SyncGate = require(script.Parent.SyncGate)
 
-local COLORS = {
-	panel = Color3.fromRGB(38, 33, 30),
-	text = Color3.fromRGB(250, 240, 220),
-	muted = Color3.fromRGB(205, 190, 168),
-	down = Color3.fromRGB(226, 150, 70),
-	up = Color3.fromRGB(110, 190, 225),
-	urgent = Color3.fromRGB(240, 100, 80),
-	hold = Color3.fromRGB(190, 120, 55),
-	release = Color3.fromRGB(70, 135, 90),
-}
-
 local REJECT_SECONDS = 1.5
+local SWEEP = 84 -- degrees from the middle of the dial to the start and to the end of a phase
+local NEEDLE_STEP = 0.25 -- degrees: finer than this nobody sees
+local TICK_SECONDS, MAJOR_SECONDS = 2, 10
+local PULSE = 2 * math.pi -- once a second
+-- Only what a courier can act on. Standing on the floor and falling need no words.
+local TOLD_STATES = { ANCHORED = true, RECOVERING = true, RIDING = true }
 
 local HudController = {}
-
-local function round(parent: Instance, radius: number)
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, radius)
-	corner.Parent = parent
-end
-
-local function label(parent: Instance, name: string, size: number, bold: boolean): TextLabel
-	local text = Instance.new("TextLabel")
-	text.Name = name
-	text.BackgroundTransparency = 1
-	text.FontFace = Font.fromEnum(if bold then Enum.Font.GothamBold else Enum.Font.GothamMedium)
-	text.TextSize = size
-	text.TextColor3 = COLORS.text
-	text.Text = ""
-	text.Parent = parent
-	return text
-end
-
-local function button(parent: Instance, name: string): TextButton
-	local instance = Instance.new("TextButton")
-	instance.Name = name
-	instance.AutoButtonColor = true
-	instance.FontFace = Font.fromEnum(Enum.Font.GothamBold)
-	instance.TextColor3 = COLORS.text
-	instance.Text = ""
-	instance.BorderSizePixel = 0
-	instance.Parent = parent
-	round(instance, 12)
-	return instance
-end
 
 -- Presses on the button go through the same InputAction as the key, so the server treats them the same way.
 local function bindButton(actionName: string, target: GuiButton)
@@ -77,7 +43,8 @@ local function bindButton(actionName: string, target: GuiButton)
 	binding.Parent = action
 end
 
-local function keyHint(actionName: string): string
+-- The key or the gamepad button of an action as this player sees it, "" on a touch screen.
+local function keyName(actionName: string): string
 	if UserInputService.PreferredInput == Enum.PreferredInput.Touch then
 		return ""
 	end
@@ -95,10 +62,71 @@ local function keyHint(actionName: string): string
 		local key = keys[wanted]
 		if key then
 			local text = UserInputService:GetStringForKeyCode(key)
-			return if text ~= "" then `[{text}]  ` else `[{key.Name}]  `
+			return if text ~= "" then text else (string.gsub(key.Name, "^Button", ""))
 		end
 	end
 	return ""
+end
+
+local function angleAt(share: number): number
+	return (math.clamp(share, 0, 1) * 2 - 1) * SWEEP
+end
+
+-- The parts of the gauge that move. They are drawn again with the rest when the screen changes.
+type Gauge = { needle: Frame?, up: Frame?, down: Frame?, alarm: Frame? }
+
+-- The dial: a round face cut off a little under its middle, in a thick brass rim. Returns the layer that turns.
+local function drawDial(layer: Frame, x: number, y: number, radius: number, foot: number, full: boolean, theme: BrassKit.Theme): Frame
+	local rim = if full then 5 else 2.5
+	local function cut(name: string, reach: number, bottom: number, order: number): Frame
+		local window = BrassKit.box(layer, x - reach, y - reach, reach * 2, reach + bottom, theme.cream, order)
+		window.Name = name
+		window.BackgroundTransparency = 1
+		window.ClipsDescendants = true
+		return window
+	end
+	local outer = radius + rim + 1
+	BrassKit.disc(cut("Edge", outer, foot + rim + 1, 4), outer, outer, outer, theme.line)
+	local metal = BrassKit.disc(cut("Rim", radius + rim, foot + rim, 5), radius + rim, radius + rim, radius + rim, Color3.new(1, 1, 1))
+	BrassKit.gradient(metal, BrassKit.metalOf(theme), 50)
+	local face = cut("Face", radius, foot, 6)
+	BrassKit.disc(face, radius, radius, radius, theme.creamShade)
+	BrassKit.disc(face, radius, radius, radius - (if full then 1.5 else 1), theme.cream, 2)
+
+	local marks = BrassKit.layer(layer, "Marks", 7)
+	local phase = math.max(GravityConfig.Cycle.DownSeconds, 1)
+	local redFrom = angleAt(1 - GravityConfig.Cycle.WarningSeconds / phase)
+	local band = if full then 9 else 4
+	BrassKit.line(marks, BrassKit.arcPoints(x, y, radius - band / 2 - 1, redFrom, SWEEP), band, theme.alarm)
+	for second = 0, phase, if full then TICK_SECONDS else MAJOR_SECONDS do
+		local major = second % MAJOR_SECONDS == 0
+		local long = if full then (if major then 9 else 5) else 4
+		local turn = angleAt(second / phase)
+		local at = math.rad(turn)
+		local middle = radius - 2 - long / 2
+		local color = if turn > redFrom + 0.1 then theme.cream else theme.ink
+		BrassKit.bar(marks, x + math.sin(at) * middle, y - math.cos(at) * middle, if major and full then 2.4 else 1.2, long, turn, color, 2)
+	end
+
+	local needle = BrassKit.box(layer, x, y, radius * 2, radius * 2, theme.wine, 8)
+	needle.Name = "Needle"
+	needle.AnchorPoint = Vector2.new(0.5, 0.5)
+	needle.BackgroundTransparency = 1
+	local tip = radius - (if full then 8 else 3)
+	for _, part in { { 0.42, 5 }, { 0.72, 3.4 }, { 1, 1.8 } } do -- thinner towards the tip
+		BrassKit.bar(needle, radius, radius - tip * part[1] / 2, if full then part[2] else math.max(1, part[2] * 0.6), tip * part[1], 0, theme.wine)
+	end
+	local hub = if full then 6 else 3
+	local cap = BrassKit.disc(layer, x, y, hub, theme.ink, 9)
+	BrassKit.gradient(BrassKit.disc(cap, hub, hub, hub - 1.6, Color3.new(1, 1, 1)), BrassKit.metalOf(theme), 50)
+	if full then
+		for _, side in { -1, 1 } do
+			local bolt = BrassKit.disc(layer, x + side * (radius - 2), y + foot + 1, 4.5, theme.line, 9)
+			BrassKit.gradient(BrassKit.disc(bolt, 4.5, 4.5, 3.6, Color3.new(1, 1, 1)), BrassKit.metalOf(theme), 50)
+			BrassKit.bar(bolt, 4.5, 4.5, 5, 1, 35, theme.metalDark, 2)
+		end
+	end
+	return needle
 end
 
 function HudController.start()
@@ -108,132 +136,209 @@ function HudController.start()
 	gui.IgnoreGuiInset = false
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
-	-- Clock panel
+	-- The gauge: which way things fall, how far this phase has run, and how long until it turns.
 	local panel = Instance.new("Frame")
 	panel.Name = "ClockPanel"
-	panel.AnchorPoint = Vector2.new(0.5, 0)
-	panel.Position = UDim2.new(0.5, 0, 0, 8)
-	panel.Size = UDim2.fromOffset(300, 64)
-	panel.BackgroundColor3 = COLORS.panel
-	panel.BackgroundTransparency = 0.15
-	panel.BorderSizePixel = 0
+	panel.BackgroundTransparency = 1
+	panel.Size = UDim2.fromOffset(ScreenFit.GAUGE.X, ScreenFit.GAUGE.Y)
 	panel.Parent = gui
-	round(panel, 12)
-	local stroke = Instance.new("UIStroke")
-	stroke.Thickness = 2
-	stroke.Parent = panel
 
-	local arrow = label(panel, "Arrow", 90, true) -- this glyph fills under half of its line
-	arrow.Size = UDim2.new(0, 56, 1, 0)
+	local theme = BrassKit.theme()
+	local gravityText = BrassKit.text(panel, "Gravity", 10, theme.ink)
+	gravityText.ZIndex = 9
+	gravityText.Text = Strings.get("hud.gravity")
+	local shiftText = BrassKit.text(panel, "Shift", 11, theme.cream)
+	shiftText.ZIndex = 9
+	shiftText.Text = Strings.get("hud.shift")
+	local countdownText = BrassKit.text(panel, "Countdown", 26, theme.cream)
+	countdownText.ZIndex = 9
 
-	local phaseText = label(panel, "Phase", 14, true)
-	phaseText.Position = UDim2.fromOffset(60, 9)
-	phaseText.Size = UDim2.new(1, -68, 0, 18)
-	phaseText.TextXAlignment = Enum.TextXAlignment.Left
+	local gauge: Gauge = {}
+	local function put(label: TextLabel, x: number, y: number, width: number, height: number, size: number)
+		label.Position, label.Size, label.TextSize = UDim2.fromOffset(x, y), UDim2.fromOffset(width, height), size
+	end
+	BrassKit.skin(panel, function(layer, size, now)
+		local full = size.Y >= 60
+		local left, dialX, dialY, radius, foot, top, tall
+		if full then
+			left, dialX, dialY, radius, foot, top, tall = 102, 152, 52, 45, 17, 11, 54
+		else
+			radius = math.floor(size.Y / 2) - 3
+			left = 32
+			dialX, dialY, foot, top, tall = left + radius + 2, radius + 4, size.Y - radius - 7, 2, size.Y - 4
+		end
+		local corner, thickness = if full then 8 else 5, if full then 2.5 else 1.5
+		BrassKit.plate(layer, 1, top, dialX, tall, now.cream, now, { corner = corner, thickness = thickness, plain = not full })
+		BrassKit.plate(layer, dialX, top, size.X - dialX - 1, tall, now.wine, now, { corner = corner, thickness = thickness, plain = not full })
+		-- Lights up in the last seconds.
+		local textLeft = dialX + radius + (if full then 8 else 5)
+		local alarm = BrassKit.box(layer, textLeft - 4, top + 4, size.X - textLeft - 2, tall - 8, now.alarm, 3)
+		alarm.Name = "Alarm"
+		alarm.BackgroundTransparency = 1
+		BrassKit.round(alarm, 4)
+		gauge.alarm = alarm
+		for _, way in { "Up", "Down" } do
+			local arrow = BrassKit.layer(layer, "Arrow" .. way, 4)
+			BrassKit.arrow(arrow, math.round((left - (if full then 0 else 1)) / 2) + 1, top + tall / 2, tall * (if full then 0.68 else 0.6), way == "Up", now.ink)
+			if way == "Up" then
+				gauge.up = arrow
+			else
+				gauge.down = arrow
+			end
+		end
+		gauge.needle = drawDial(layer, dialX, dialY, radius, foot, full, now)
+		gravityText.Visible = full
+		gravityText.TextColor3, shiftText.TextColor3 = now.ink, now.cream
+		put(gravityText, dialX - 40, dialY + 5, 80, 12, 10)
+		local room = size.X - textLeft - 6
+		shiftText.Visible = full or size.Y >= 42
+		if full then
+			put(shiftText, textLeft, top + 6, room, 14, 12)
+			put(countdownText, textLeft, top + 19, room, 30, 27)
+		else
+			local head = if shiftText.Visible then 10 else 0
+			put(shiftText, textLeft, 5, room, 10, 8)
+			put(countdownText, textLeft, 3 + head, room, size.Y - 6 - head, math.floor(math.min(room / 3.1, (size.Y - 8 - head) * 0.86)))
+		end
+	end)
 
-	local nextText = label(panel, "Next", 20, true)
-	nextText.Position = UDim2.fromOffset(60, 29)
-	nextText.Size = UDim2.new(1, -68, 0, 26)
-	nextText.TextXAlignment = Enum.TextXAlignment.Left
-
-	-- Warning banner
-	local warning = label(gui, "Warning", 18, true)
+	-- The alert, right under the gauge: the middle of the screen stays free.
+	local warning = BrassKit.text(gui, "Warning", 14, theme.cream)
 	warning.AnchorPoint = Vector2.new(0.5, 0)
-	warning.Position = UDim2.new(0.5, 0, 0, 78)
-	warning.Size = UDim2.new(0.9, 0, 0, 40)
-	warning.AutomaticSize = Enum.AutomaticSize.Y
-	warning.TextWrapped = true
-	warning.BackgroundColor3 = COLORS.panel
-	warning.BackgroundTransparency = 0.15 -- readable over signs and sky alike
-	round(warning, 10)
+	warning.Position = UDim2.new(0.5, 0, 0, ScreenFit.GAUGE_TOP + ScreenFit.GAUGE.Y + 5)
+	warning.AutomaticSize = Enum.AutomaticSize.XY
+	warning.BackgroundTransparency = 0
+	warning.Visible = false
+	BrassKit.round(warning, 5)
 	local warningPadding = Instance.new("UIPadding")
 	warningPadding.PaddingLeft, warningPadding.PaddingRight = UDim.new(0, 14), UDim.new(0, 14)
-	warningPadding.PaddingTop, warningPadding.PaddingBottom = UDim.new(0, 6), UDim.new(0, 6)
+	warningPadding.PaddingTop, warningPadding.PaddingBottom = UDim.new(0, 4), UDim.new(0, 5)
 	warningPadding.Parent = warning
-	warning.Visible = false
-	local warningLimit = Instance.new("UISizeConstraint")
-	warningLimit.MaxSize = Vector2.new(560, 80)
-	warningLimit.Parent = warning
+	local warningEdge = BrassKit.edge(warning, theme, 2)
 
-	-- Anchor button and the short message above it
-	local anchorButton = button(gui, "AnchorButton")
-	local message = label(gui, "Message", 16, false)
-	message.TextStrokeTransparency = 0.4
-	message.Size = UDim2.fromOffset(260, 22)
+	-- Grip: contextual with a keyboard, always there (dark while nothing is in reach) under a thumb.
+	local anchorButton = Instance.new("TextButton")
+	anchorButton.Name = "AnchorButton"
+	anchorButton.Text = ""
+	anchorButton.AutoButtonColor = false
+	anchorButton.BackgroundTransparency = 1
+	anchorButton.Parent = gui
+	BrassKit.round(anchorButton)
+	local gripText = BrassKit.text(anchorButton, "Label", 17, theme.cream)
+	gripText.ZIndex = 5
+	local gripKey = BrassKit.text(anchorButton, "Key", 14, theme.ink)
+	gripKey.ZIndex = 6
+	gripKey.BackgroundTransparency = 0
+	BrassKit.round(gripKey, 5)
+	local gripKeyEdge = BrassKit.edge(gripKey, theme, 2)
+	local gripShade = BrassKit.box(anchorButton, 0, 0, 0, 0, theme.line, 7)
+	gripShade.Name = "Shade"
+	gripShade.Size = UDim2.fromScale(1, 1)
+	BrassKit.round(gripShade)
+	BrassKit.skin(anchorButton, function(layer, size, now)
+		local radius = size.X / 2
+		BrassKit.disc(layer, radius, radius, radius, now.line, 1)
+		BrassKit.gradient(BrassKit.disc(layer, radius, radius, radius - 1.5, Color3.new(1, 1, 1), 2), BrassKit.metalOf(now), 55)
+		BrassKit.disc(layer, radius, radius, radius - 8, now.line, 3)
+		BrassKit.gradient(BrassKit.disc(layer, radius, radius, radius - 9.5, Color3.new(1, 1, 1), 4), ColorSequence.new(now.wineLight, now.wineDeep), 70)
+		for index = 1, 8 do -- rivets
+			local at = math.rad(index * 45 - 22.5)
+			BrassKit.disc(layer, radius + math.sin(at) * (radius - 5), radius - math.cos(at) * (radius - 5), 1.7, now.metalDark, 5)
+		end
+		BrassKit.fist(layer, radius, radius - size.Y * 0.09, size.Y * 0.46, now, 6)
+		gripText.Position, gripText.Size = UDim2.fromScale(0, 0.68), UDim2.fromScale(1, 0.2)
+		gripText.TextSize = math.floor(size.Y * 0.165)
+	end)
 
-	local recoverButton = button(gui, "RecoverButton")
-	recoverButton.BackgroundColor3 = COLORS.panel
-	recoverButton.BackgroundTransparency = 0.25
-	recoverButton.TextColor3 = COLORS.muted
+	local message = BrassKit.text(gui, "Message", 14, theme.cream)
+	message.TextStrokeTransparency = 0.35
+	message.AnchorPoint = Vector2.new(0.5, 1)
+	message.Size = UDim2.fromOffset(320, 20)
+
+	local recoverButton = Instance.new("TextButton")
+	recoverButton.Name = "RecoverButton"
+	recoverButton.FontFace = BrassKit.Bold
 	recoverButton.TextSize = 13
+	recoverButton.Text = ""
+	recoverButton.BorderSizePixel = 0
+	recoverButton.BackgroundTransparency = 0.12
+	recoverButton.Parent = gui
+	BrassKit.round(recoverButton, 6)
+	local recoverEdge = BrassKit.edge(recoverButton, theme, 1.5)
 
-	local anchorHint, recoverHint = "", ""
+	BrassKit.onTheme(function(now)
+		theme = now
+		warning.TextColor3, countdownText.TextColor3, gripText.TextColor3, message.TextColor3 = now.cream, now.cream, now.cream, now.cream
+		gripKey.BackgroundColor3, gripKey.TextColor3 = now.cream, now.ink
+		gripShade.BackgroundColor3 = now.line
+		recoverButton.BackgroundColor3, recoverButton.TextColor3 = now.teal, now.cream
+		for _, edge in { warningEdge, gripKeyEdge, recoverEdge } do
+			local shade = edge:FindFirstChildOfClass("UIGradient")
+			if shade then
+				shade.Color = BrassKit.metalOf(now)
+			end
+		end
+	end)
 
 	local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 	local jumpButton: GuiObject? = nil
 
 	local compact = false
 
-	-- On a phone the clock lives in the free part of the top bar and says the warning itself.
+	-- On a phone the gauge lives in the free part of the top bar, and the line above Grip says the warning.
 	local function layoutClock()
 		local fit = ScreenFit.of(gui)
 		compact = fit.compact
 		if compact then
 			local bar = fit.bar
-			local height = if bar then math.min(bar.Height - 4, 44) else 40
-			local width = if bar then math.min(bar.Width - 8, 214) else 214
+			local height = if bar then math.min(bar.Height - 2, 46) else 42
+			local width = if bar then math.min(bar.Width - 8, 214) else 200
 			panel.AnchorPoint = Vector2.new(0.5, 0.5)
-			panel.Size = UDim2.fromOffset(width, height)
+			panel.Size = UDim2.fromOffset(math.floor(width), math.floor(height))
 			panel.Position = if bar
 				then UDim2.fromOffset((bar.Min.X + bar.Max.X) / 2, (bar.Min.Y + bar.Max.Y) / 2)
-				else UDim2.new(1, -width / 2 - 12, 0, 4 + height / 2)
-			local text = ScreenFit.CLOCK_ICON
-			arrow.TextSize, arrow.Size = 54, UDim2.new(0, text, 1, 0)
-			phaseText.TextSize, phaseText.Position, phaseText.Size = 11, UDim2.new(0, text, 0.5, -17), UDim2.new(1, -text - 4, 0, 13)
-			nextText.TextSize, nextText.Position, nextText.Size = ScreenFit.clockText(width), UDim2.new(0, text, 0.5, -3), UDim2.new(1, -text - 4, 0, 18)
+				else UDim2.new(0.5, 0, 0, 4 + height / 2)
 		else
 			panel.AnchorPoint = Vector2.new(0.5, 0)
-			panel.Size = UDim2.fromOffset(300, 64)
-			panel.Position = UDim2.new(0.5, 0, 0, 8)
-			arrow.TextSize, arrow.Size = 90, UDim2.new(0, 56, 1, 0)
-			phaseText.TextSize, phaseText.Position, phaseText.Size = 14, UDim2.fromOffset(60, 9), UDim2.new(1, -68, 0, 18)
-			nextText.TextSize, nextText.Position, nextText.Size = 20, UDim2.fromOffset(60, 29), UDim2.new(1, -68, 0, 26)
+			panel.Size = UDim2.fromOffset(ScreenFit.GAUGE.X, ScreenFit.GAUGE.Y)
+			panel.Position = UDim2.new(0.5, 0, 0, ScreenFit.GAUGE_TOP)
 		end
 	end
 
 	local function layout()
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		local size = gui.AbsoluteSize
+		local grip = ScreenFit.grip(size, touch)
 		if touch then
 			-- Around the jump button, inside the right thumb's reach. The engine places that button by screen size,
 			-- so follow the real one. The numbers are a phone's, for the moment before it exists.
 			local fromRight, fromBottom, height = 95, 20, 70
 			if jumpButton then
-				local corner = gui.AbsoluteSize - jumpButton.AbsolutePosition
+				local corner = size - jumpButton.AbsolutePosition
 				fromRight, height = corner.X, jumpButton.AbsoluteSize.Y
 				fromBottom = corner.Y - height
 			end
-			anchorButton.AnchorPoint = Vector2.new(1, 1)
 			anchorButton.Position = UDim2.new(1, -fromRight - 35, 1, -fromBottom)
-			anchorButton.Size = UDim2.fromOffset(132, 72)
-			anchorButton.TextSize = 20
-			message.AnchorPoint = Vector2.new(0.5, 1)
-			message.Position = UDim2.new(1, -fromRight - 101, 1, -fromBottom - 78)
+			message.Position = UDim2.new(1, -fromRight - 35 - grip / 2, 1, -fromBottom - grip - 4)
+			message.AnchorPoint, message.TextXAlignment = Vector2.new(0.5, 1), Enum.TextXAlignment.Center
 			recoverButton.Position = UDim2.new(1, -12, 1, -fromBottom - height - 38)
+			recoverButton.Size = UDim2.fromOffset(140, 44)
 		else
-			anchorButton.AnchorPoint = Vector2.new(0.5, 1)
-			anchorButton.Position = UDim2.new(0.5, 0, 1, -84)
-			anchorButton.Size = UDim2.fromOffset(200, 48)
-			anchorButton.TextSize = 18
-			message.AnchorPoint = Vector2.new(0.5, 1)
-			message.Position = UDim2.new(0.5, 0, 1, -138)
-			recoverButton.Position = UDim2.new(1, -12, 1, -24)
+			anchorButton.Position = UDim2.new(1, -22, 1, -56)
+			message.Position = UDim2.new(1, -22, 1, -60 - grip)
+			message.AnchorPoint, message.TextXAlignment = Vector2.new(1, 1), Enum.TextXAlignment.Right
+			recoverButton.Position = UDim2.new(1, -12, 1, -12)
+			recoverButton.Size = UDim2.fromOffset(170, 30)
 		end
-		-- Never in the top right corner: the engine's player list is there and takes the clicks.
+		anchorButton.AnchorPoint = Vector2.new(1, 1)
+		anchorButton.Size = UDim2.fromOffset(grip, grip)
 		recoverButton.AnchorPoint = Vector2.new(1, 1)
-		recoverButton.Size = UDim2.fromOffset(if touch then 140 else 170, if touch then 44 else 32)
-		anchorHint = keyHint(PlayerInput.ANCHOR_ACTION)
-		recoverHint = keyHint(PlayerInput.RECOVER_ACTION)
-		recoverButton.Text = recoverHint .. Strings.get("action.recover")
+		local anchorKey, recoverKey = keyName(PlayerInput.ANCHOR_ACTION), keyName(PlayerInput.RECOVER_ACTION)
+		gripKey.Visible = anchorKey ~= ""
+		gripKey.Text = anchorKey
+		gripKey.Size = UDim2.fromOffset(math.max(24, 12 + 9 * #anchorKey), 24)
+		gripKey.Position = UDim2.fromOffset(-2, 2)
+		recoverButton.Text = (if recoverKey ~= "" then `[{recoverKey}]  ` else "") .. Strings.get("action.recover")
 		layoutClock()
 	end
 
@@ -264,41 +369,41 @@ function HudController.start()
 	end
 	layout()
 
+	local alert: string? = nil -- what the last seconds of a phase ask for
+
 	local function renderClock()
 		local clock = GravityState.resolve(DisplayClock.now())
 		panel.Visible = clock ~= nil
 		if clock == nil then
 			warning.Visible = false
+			alert = nil
 			return
 		end
 		local isDown = clock.phase == "DOWN"
-		local countdown = GravityClock.formatCountdown(clock.remaining)
 		local level = GravityClock.warningFor(
 			clock.remaining,
 			GravityConfig.Cycle.WarningSeconds,
 			GravityConfig.Cycle.UrgentSeconds
 		)
-		local color = if isDown then COLORS.down else COLORS.up
-		arrow.Text = if isDown then "▼" else "▲"
-		arrow.TextColor3 = color
-		phaseText.Text = Strings.get(if isDown then "hud.phase.down" else "hud.phase.up")
-		phaseText.TextColor3 = color
-		nextText.Text = Strings.get(if isDown then "hud.next.up" else "hud.next.down", { time = countdown })
-		nextText.TextColor3 = if level == "URGENT" then COLORS.urgent else COLORS.text
-		stroke.Color = if level == "URGENT" then COLORS.urgent else color
-
-		if compact and level ~= "NONE" then
-			phaseText.Text = Strings.get(if isDown then "hud.short.up" else "hud.short.down")
-			phaseText.TextColor3 = COLORS.urgent
+		if gauge.up and gauge.down then
+			gauge.up.Visible, gauge.down.Visible = not isDown, isDown
 		end
+		if gauge.needle then
+			local share = clock.elapsed / math.max(clock.elapsed + clock.remaining, 1e-3)
+			gauge.needle.Rotation = math.round(angleAt(share) / NEEDLE_STEP) * NEEDLE_STEP
+		end
+		countdownText.Text = GravityClock.formatCountdown(clock.remaining)
+		-- A gentle pulse in the last seconds only, and a steady light with reduced motion.
+		local pulse = if GuiService.ReducedMotionEnabled then 1 else 0.5 + 0.5 * math.cos(clock.remaining * PULSE)
+		if gauge.alarm then
+			gauge.alarm.BackgroundTransparency = if level == "URGENT" then 0.7 - 0.55 * pulse elseif level == "WARNING" then 0.6 else 1
+		end
+		alert = if level == "NONE" then nil else Strings.get(if isDown then "hud.short.up" else "hud.short.down")
 		warning.Visible = level ~= "NONE" and not compact
 		if warning.Visible then
 			warning.Text = Strings.get(if isDown then "hud.warning.up" else "hud.warning.down")
-			warning.TextColor3 = if level == "URGENT" then COLORS.urgent else COLORS.text
+			warning.BackgroundColor3 = if level == "URGENT" then theme.alarm:Lerp(theme.wine, 0.6 - 0.6 * pulse) else theme.wine
 		end
-		-- A gentle size pulse in the last seconds only, and none at all with reduced motion.
-		local pulse = level == "URGENT" and not GuiService.ReducedMotionEnabled
-		stroke.Thickness = if pulse then 3 + math.sin(clock.remaining * math.pi * 2) else 2
 	end
 
 	local function renderAction()
@@ -306,7 +411,6 @@ function HudController.start()
 		if not SyncGate.isOpen() then
 			anchorButton.Visible = false
 			message.Text = Strings.get("state.syncing")
-			message.TextColor3 = COLORS.muted
 			return
 		end
 		if state == nil then
@@ -317,19 +421,22 @@ function HudController.start()
 		local anchored = state.State == "ANCHORED"
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		-- Touch players keep the button on screen (dimmed), so it can be pressed early and never jumps around.
-		local hasTarget = AnchorHighlight.getTargetId() ~= nil
-		anchorButton.Visible = anchored or hasTarget or touch
-		anchorButton.BackgroundTransparency = if anchored or hasTarget then 0 else 0.55
-		anchorButton.BackgroundColor3 = if anchored then COLORS.release else COLORS.hold
-		anchorButton.Text = anchorHint .. Strings.get(if anchored then "action.release" else "action.hold")
+		local ready = anchored or AnchorHighlight.getTargetId() ~= nil
+		anchorButton.Visible = ready or touch
+		local pressed = anchorButton.GuiState == Enum.GuiState.Press
+		gripShade.BackgroundTransparency = if pressed then 0.75 elseif ready then 1 else 0.45
+		gripText.Text = Strings.get(if anchored then "action.release" else "action.hold")
 
 		local sinceReject = time() - state.RejectAt
 		if state.RejectReason ~= "" and sinceReject >= 0 and sinceReject < REJECT_SECONDS then
 			message.Text = Strings.get("reject." .. state.RejectReason)
-			message.TextColor3 = COLORS.urgent
+			message.TextColor3 = theme.gold
+		elseif compact and alert and not anchored then
+			message.Text = alert
+			message.TextColor3 = theme.gold
 		else
-			message.Text = Strings.get("state." .. string.lower(state.State))
-			message.TextColor3 = COLORS.muted
+			message.Text = if TOLD_STATES[state.State] then Strings.get("state." .. string.lower(state.State)) else ""
+			message.TextColor3 = theme.cream
 		end
 	end
 

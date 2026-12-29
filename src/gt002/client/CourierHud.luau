@@ -1,7 +1,8 @@
 --!strict
--- CourierHud: shift, wallet, objective and cargo in one small plate, the action button of the counter in reach, and short
--- messages. The clock, the anchor button and Back to Safety stay in the GT-001 HUD, which this never covers. ScreenFit
--- says how both share a phone.
+-- CourierHud: what a courier needs to know, at the edges of the screen (board GT-B01-HUD-03): the objective in the upper left
+-- corner, the round map in the upper right one, the load in the lower left one, the action button of the counter in reach,
+-- and short messages under the gauge. The gauge, Grip and Back to safety are the GravityHud's, which this never covers.
+-- ScreenFit says how both share a screen. Credits and Reputation are in the menu, and here for a moment when they change.
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
@@ -20,9 +21,10 @@ local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local ScreenFit = require(lab:WaitForChild("ScreenFit"))
 local KeyTap = require(lab:WaitForChild("KeyTap"))
 local SyncGate = require(lab:WaitForChild("SyncGate"))
-local Atlas = require(GravityTown:WaitForChild("Atlas"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local Regions = require(GravityTown:WaitForChild("Regions"))
+local Assist = require(script.Parent.Assist)
+local CargoPlate = require(script.Parent.CargoPlate)
 local CityPlan = require(script.Parent.CityPlan)
 local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
@@ -30,21 +32,24 @@ local Dialogue = require(script.Parent.Dialogue)
 local FieldHud = require(script.Parent.FieldHud)
 local GearPanel = require(script.Parent.GearPanel)
 local LedgerPanel = require(script.Parent.LedgerPanel)
+local MiniMap = require(script.Parent.MiniMap)
+local ObjectiveCard = require(script.Parent.ObjectiveCard)
 local ShiftGuide = require(script.Parent.ShiftGuide)
 local Side = require(script.Parent.Side)
+local Toasts = require(script.Parent.Toasts)
 local TownMenu = require(script.Parent.TownMenu)
 local UiKit = require(script.Parent.UiKit)
 local Vista = require(script.Parent.Vista)
 local Waypoint = require(script.Parent.Waypoint)
 
 local C = UiKit.Colors
-local CLOCK_HALF_WIDTH = 150 -- the GT-001 clock plate, at the top centre
-local CARD_WIDTH = 292
 local TOUCH_WIDTH, TOUCH_GAP = 132, 14
-local TOAST_SECONDS = { good = 3.5, bad = 2.5, long = 6 }
-local TOAST_SHARED_SECONDS = 2.2 -- of a good message while another one waits behind it
+local TOAST_WIDTH, TOAST_TOP = 440, ScreenFit.GAUGE_TOP + ScreenFit.GAUGE.Y + ScreenFit.ALERT + 4 -- under the gauge and its alert
+local HINT_SECONDS = 6 -- a hint that only explains stays this long
+local WALLET_SECONDS = 4 -- the purse, after it changed
 local LOADING_NOTICE_SECONDS = 1.5 -- a profile that takes longer than this is worth a word
 local UNSAVED_NOTICE_SECONDS = 3 -- a delivery that takes longer than this to be stored says so on the card
+local GRIP_BOTTOM = 80 -- of Grip and its line, from the lower edge, without a thumb
 local WARD_SETTLE_SECONDS = 0.8 -- in a ward this long before its name is shown
 
 local CourierHud = {}
@@ -147,108 +152,34 @@ function CourierHud.start()
 
 	local showWaypoint = Waypoint.create(gui)
 
-	-- Plate: wallet, objective, hint, cargo
-	local card = UiKit.plate(gui, "Card")
-	card.Position = UDim2.fromOffset(12, 8)
-	card.AutomaticSize = Enum.AutomaticSize.Y
-	UiKit.pad(card, 12, 8)
-	UiKit.stack(card, 3)
-	local shift = UiKit.text(card, "Shift", 12, true, C.greenText)
-	local wallet = UiKit.text(card, "Wallet", 15, true, C.gold)
-	local objective = UiKit.text(card, "Objective", 17, true)
-	local hint = UiKit.text(card, "Hint", 13, false, C.muted)
-	local cargo = UiKit.text(card, "Cargo", 13, true)
-	local saving = UiKit.text(card, "Saving", 12, false, C.redText)
-	for order, label in { shift, wallet, objective, hint, cargo, saving } do
-		label.LayoutOrder = order
-		label.Size = UDim2.new(1, 0, 0, 0)
-		label.AutomaticSize = Enum.AutomaticSize.Y
-	end
-
-	-- Message under the clock, below the GT-001 warning
-	local toast = UiKit.plate(gui, "Toast")
-	toast.AnchorPoint = Vector2.new(0.5, 0)
-	toast.Position = UDim2.new(0.5, 0, 0, 128)
-	toast.AutomaticSize = Enum.AutomaticSize.XY
-	toast.Visible = false
-	UiKit.pad(toast, 18, 8)
-	UiKit.stack(toast, 2).HorizontalAlignment = Enum.HorizontalAlignment.Center
-	local toastTitle = UiKit.text(toast, "Title", 15, true)
-	local toastText = UiKit.text(toast, "Text", 22, true, C.gold)
-	for order, label in { toastTitle, toastText } do
-		label.LayoutOrder = order
-		label.TextWrapped = false
-		label.Size = UDim2.fromOffset(0, 0)
-		label.AutomaticSize = Enum.AutomaticSize.XY
-	end
-	local toastEdge = toast:FindFirstChildOfClass("UIStroke") :: UIStroke
-
-	-- Good news queue up, because one delivery can bring a receipt, a licence and the end of the shift at once. A refusal
-	-- answers what was just pressed, so it goes first.
-	type Toast = { heading: string, text: string, good: boolean, left: number, shown: boolean }
-	local toasts: { Toast } = {}
-
-	local function showToast(deltaTime: number)
-		local now = toasts[1]
-		if now == nil then
-			toast.Visible = false
-			return
-		end
-		toast.Visible = true
-		toastTitle.Text = now.heading
-		toastTitle.Visible = now.heading ~= ""
-		toastText.Text = now.text
-		toastText.TextSize = if now.good then 22 else 16
-		toastText.TextColor3 = if now.good then C.gold else C.cream
-		toastTitle.TextColor3 = C.greenText
-		toastEdge.Color = if now.good then C.green else C.red
-		-- A receipt that a refusal pushed aside was already read: its time keeps running, so the two never add up and whoever
-		-- received the box still gets to say thank you.
-		local behind = toasts[2]
-		if not now.good and behind and behind.shown then
-			behind.left -= deltaTime
-			if behind.left <= 0 then
-				table.remove(toasts, 2)
-			end
-		end
-		now.shown = true
-		now.left = math.min(now.left - deltaTime, if toasts[2] then TOAST_SHARED_SECONDS else math.huge)
-		if now.left <= 0 then
-			table.remove(toasts, 1)
-		end
-	end
-
-	local say: (heading: string, text: string, good: boolean, seconds: number?) -> ()
+	local card = ObjectiveCard.create(gui)
+	local showMap = MiniMap.create(gui)
+	local showCargo = CargoPlate.create(gui)
+	local toasts = Toasts.create(gui)
+	local say = toasts.say
 	local showDialogue = Dialogue.create(gui)
 	local menuButton, placeMenu = TownMenu.create(gui)
 	menuButton.Activated:Connect(TownMenu.toggle)
 
-	function say(heading: string, text: string, good: boolean, seconds: number?)
-		local entry = { heading = heading, text = text, good = good, left = seconds or (if good then TOAST_SECONDS.good else TOAST_SECONDS.bad), shown = false }
-		if good then
-			table.insert(toasts, entry)
-			return
-		end
-		if toasts[1] and not toasts[1].good then
-			table.remove(toasts, 1)
-		end
-		table.insert(toasts, 1, entry)
-	end
-
 	ShiftGuide.onFinished = function()
-		say(UptownStrings.get("shift.done"), UptownStrings.get("shift.done.about"), true, TOAST_SECONDS.long)
+		say(UptownStrings.get("shift.done"), UptownStrings.get("shift.done.about"), true, Toasts.SECONDS.long)
 	end
 
 	Courier.onNotice(function(kind, data)
 		if kind == "RECEIPT" then
-			local reward = UptownStrings.get("reward", { credits = tostring(data.credits), reputation = tostring(data.reputation) })
+			local contractKey = `contract.{data.templateId}`
+			local about: { string } = {}
+			if UptownStrings.has(contractKey) then
+				table.insert(about, UptownStrings.get(contractKey))
+			end
 			if data.condition and data.condition < 100 then
-				reward ..= "  ·  " .. UptownStrings.get("toast.condition", { condition = tostring(data.condition) })
+				table.insert(about, UptownStrings.get("toast.condition", { condition = tostring(data.condition) }))
 			end
 			if data.bonus and data.bonus > 0 then
-				reward ..= "  ·  " .. UptownStrings.get("toast.express", { bonus = tostring(data.bonus) })
+				table.insert(about, UptownStrings.get("toast.express", { bonus = tostring(data.bonus) }))
 			end
-			say(UptownStrings.get("toast.receipt"), "+" .. reward, true)
+			local reward = UptownStrings.get("reward", { credits = tostring(data.credits), reputation = tostring(data.reputation) })
+			toasts.receipt(data.contractId, "+" .. reward, table.concat(about, "  ·  "))
 		elseif kind == "BOUGHT" then
 			say("", UptownStrings.get(if data.worn then "toast.bought" else "toast.bought.kept", { gear = UptownStrings.get(`gear.{data.gearId}`) }), true)
 		elseif kind == "HURT" then
@@ -259,9 +190,9 @@ function CourierHud.start()
 			local reward = UptownStrings.get("reward", { credits = tostring(data.credits), reputation = tostring(data.reputation) })
 			say(UptownStrings.get("toast.quest.done", { quest = UptownStrings.get(`quest.{data.questId}`) }), "+" .. reward, true)
 		elseif kind == "QUEST" and data.step == 0 then
-			say(UptownStrings.get("toast.quest"), UptownStrings.get(`quest.{data.questId}`), true, TOAST_SECONDS.bad)
+			say(UptownStrings.get("toast.quest"), UptownStrings.get(`quest.{data.questId}`), true, Toasts.SECONDS.bad)
 		elseif kind == "FIELD" then
-			say("", UptownStrings.get(`toast.{data.key}`, { name = data.name or "" }), true, data.long and TOAST_SECONDS.long or TOAST_SECONDS.good)
+			say("", UptownStrings.get(`toast.{data.key}`, { name = data.name or "" }), true, data.long and Toasts.SECONDS.long or Toasts.SECONDS.good)
 		elseif kind == "ENDED" then
 			say("", UptownStrings.get(`ended.{data.reason}`), false)
 		elseif kind == "REFUSED" then
@@ -291,6 +222,7 @@ function CourierHud.start()
 
 	ContractBoard.create(gui)
 	TownMenu.onMap = CityPlan.toggle
+	MiniMap.onTap = CityPlan.toggle
 	TownMenu.onGear = GearPanel.toggle
 	TownMenu.onLedger = LedgerPanel.toggle
 	ContractBoard.onGear(function(gearId)
@@ -311,10 +243,13 @@ function CourierHud.start()
 	local placePanels: { (fit: ScreenFit.Fit, view: Courier.View?) -> () } = {}
 	local function makePanels(side: string)
 		UptownStrings.setFaction(side)
+		UiKit.setSide(side)
 		wardShown = Regions.of(side).home -- everybody starts there and knows it
 		placePanels = { CityPlan.create(gui), GearPanel.create(gui), LedgerPanel.create(gui) }
 	end
 	local unsavedSince: number? = nil
+	local purse: string?, purseUntil = nil, 0
+	local hintKey, hintSince = "", 0
 	local startedAt = os.clock()
 
 	-- The thumb's buttons of the GT-001 HUD, and jump, in this gui's coordinates. Empty without touch.
@@ -341,33 +276,36 @@ function CourierHud.start()
 	end
 
 	-- Returns how this screen is shared and what the waypoint must not cover.
-	local function layout(): (ScreenFit.Fit, { Rect })
+	local function layout(): (ScreenFit.Fit, { Rect }, boolean)
 		local fit = ScreenFit.of(gui)
 		local size = fit.size
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-		if fit.compact then
-			card.Position = UDim2.fromOffset(ScreenFit.CARD.X, ScreenFit.CARD.Y)
-			card.Size = UDim2.fromOffset(math.min(ScreenFit.CARD.WIDTH, size.X - ScreenFit.MENU - ScreenFit.GAP - 24), 0)
-			wallet.TextSize, objective.TextSize, hint.TextSize, cargo.TextSize, shift.TextSize = 12, 14, 12, 12, 11
+		local thumbs = thumbButtons()
+		-- The map ends above Back to safety, or above Grip where that stands lower.
+		local buttonsTop = if thumbs.safe
+			then thumbs.safe.Min.Y
+			else size.Y - GRIP_BOTTOM - ScreenFit.grip(size, touch)
+		local map = ScreenFit.map(size, fit.compact, buttonsTop)
+		fit.map = map
+		local at, width, under = ScreenFit.card(size, fit.compact, map)
+		card.place(at, width, fit.compact)
+		local side = if fit.compact or touch then ScreenFit.MENU else 36
+		if fit.compact and fit.portrait then
+			placeMenu(size.X - side - ScreenFit.GAP, map.Max.Y + 4, side, true)
 		else
-			card.Position = UDim2.fromOffset(12, 8)
-			-- Never under the clock, however narrow the window is.
-			card.Size = UDim2.fromOffset(math.clamp(size.X / 2 - CLOCK_HALF_WIDTH - 24 - ScreenFit.MENU, 180, CARD_WIDTH), 0)
-			wallet.TextSize, objective.TextSize, hint.TextSize, cargo.TextSize, shift.TextSize = 15, 17, 13, 13, 12
+			placeMenu(at.X + card.width() + ScreenFit.GAP, at.Y + (if fit.compact then 1 else (58 - side) / 2), side, fit.compact)
 		end
-		placeMenu(card.Position.X.Offset + card.Size.X.Offset + ScreenFit.GAP, card.Position.Y.Offset, if fit.compact or touch then ScreenFit.MENU else 36, fit.compact)
 
 		local covered: { Rect } = {}
 		local corner: Rect? = nil
 		if touch then
-			local thumbs = thumbButtons()
 			for _, area in thumbs do
 				table.insert(covered, area)
 			end
-			-- Above the thumb's HOLD ON button, which is always on the screen on a phone.
+			-- Above the thumb's Grip button, which is always on the screen on a phone.
 			local hold = thumbs.hold or Rect.new(size - Vector2.new(262, 92), size - Vector2.new(130, 20))
 			local left, top = hold.Min.X, hold.Min.Y
-			-- and clear of BACK TO SAFETY, which ends the contract: a thumb must never hit it by mistake.
+			-- and clear of Back to safety, which ends the contract: a thumb must never hit it by mistake.
 			if thumbs.safe then
 				left = math.min(left, thumbs.safe.Min.X - TOUCH_GAP - TOUCH_WIDTH)
 				top = math.min(top, thumbs.safe.Min.Y)
@@ -382,10 +320,7 @@ function CourierHud.start()
 			end
 		else
 			button.AnchorPoint = Vector2.new(0.5, 1)
-			-- Above HOLD ON and its line when a ring is in reach too, or one would hide the other.
-			local labHud = playerGui:FindFirstChild("GravityHud")
-			local hold = labHud and labHud:FindFirstChild("AnchorButton")
-			button.Position = UDim2.new(0.5, 0, 1, if hold and hold:IsA("GuiObject") and hold.Visible then -168 else -84)
+			button.Position = UDim2.new(0.5, 0, 1, -84)
 			button.Size = UDim2.fromOffset(220, 48)
 			button.TextSize = 18
 		end
@@ -393,7 +328,7 @@ function CourierHud.start()
 		local boardShift
 		boardScale.Scale, boardShift = ScreenFit.board(size, fit.compact, Vector2.new(ContractBoard.WIDTH, ContractBoard.TALLEST), if fit.compact then 0 else ContractBoard.OFFSET_Y, corner)
 		ContractBoard.setShift(boardShift, fit.compact)
-		return fit, covered
+		return fit, covered, under
 	end
 
 	-- The name of a ward, when the courier walks into it.
@@ -403,8 +338,110 @@ function CourierHud.start()
 			ward, wardSince = now, os.clock()
 		elseif now and now ~= wardShown and os.clock() - wardSince > WARD_SETTLE_SECONDS then
 			wardShown = now
-			say(string.upper(UptownStrings.get(`ward.{now}`)), UptownStrings.get(`district.{CityMap.Wards[now].district}`), true, TOAST_SECONDS.bad)
+			say(string.upper(UptownStrings.get(`ward.{now}`)), UptownStrings.get(`district.{CityMap.Wards[now].district}`), true, Toasts.SECONDS.bad)
 		end
+	end
+
+	-- What is worth knowing about the load in hand, in a few words: nil when nothing is carried.
+	local function cargoDetail(contract: any): (string?, boolean)
+		if contract == nil or contract.status == "ACCEPTED" then
+			return nil, false
+		elseif contract.status ~= "IN_TRANSIT" then
+			return UptownStrings.get("cargo.OPEN"), true
+		end
+		local kind = DeliveryConfig.Templates[contract.templateId].kind
+		local parts: { string }, alarm = {}, false
+		if contract.condition then
+			table.insert(parts, UptownStrings.get("hud.cargo.condition", { condition = tostring(contract.condition) }))
+			alarm = contract.condition <= 40
+		elseif kind ~= "NORMAL" then
+			table.insert(parts, UptownStrings.get(`cargo.kind.{kind}`))
+		end
+		if contract.expressUntil then
+			local left = contract.expressUntil - workspace:GetServerTimeNow()
+			if left > 0 then
+				table.insert(parts, GravityClock.formatCountdown(left))
+			elseif #parts == 0 then
+				table.insert(parts, UptownStrings.get("hud.cargo.late"))
+			end
+		end
+		return table.concat(parts, " · "), alarm
+	end
+
+	-- The same in full, as one line.
+	local function cargoText(contract: any): string?
+		if contract == nil then
+			return nil
+		end
+		local locked = contract.status == "IN_TRANSIT"
+		local key = if contract.status == "ACCEPTED" then "cargo.waiting" elseif locked then "cargo.LOCKED" else "cargo.OPEN"
+		local text = (if locked then "■  " else "□  ") .. UptownStrings.get(key)
+		local kind = DeliveryConfig.Templates[contract.templateId].kind
+		if kind ~= "NORMAL" then
+			text ..= "  ·  " .. UptownStrings.get(`cargo.kind.{kind}`)
+		end
+		if contract.condition then
+			text ..= "  ·  " .. UptownStrings.get("cargo.condition", { condition = tostring(contract.condition) })
+		end
+		if contract.expressUntil then
+			local left = contract.expressUntil - workspace:GetServerTimeNow()
+			text ..= "  ·  " .. (if left > 0 then UptownStrings.get("cargo.express", { time = GravityClock.formatCountdown(left) }) else UptownStrings.get("cargo.express.late"))
+		end
+		return text
+	end
+
+	-- Everything the card says for this courier.
+	local function describe(view: Courier.View): ObjectiveCard.Content
+		local now = os.clock()
+		-- Only trouble is worth room on the screen; the menu always says how it stands.
+		-- A payment counts as kept only when the store said so: until then, after a moment, the card says it is not there yet.
+		local save = Courier.getSave()
+		unsavedSince = if save.status == "READY" and save.durable and not save.saved then unsavedSince or now else nil
+		local pending = unsavedSince ~= nil and now - unsavedSince > UNSAVED_NOTICE_SECONDS
+		local trouble = UptownStrings.has(`save.{save.status}.card`)
+		local saving: string? = nil
+		if trouble or pending then
+			saving = UptownStrings.get(if trouble then `save.{save.status}.card` else "save.pending.card")
+		end
+		local shift: string? = nil
+		local status, count, total = ShiftGuide.status()
+		if status == "ACTIVE" and view.guidance ~= nil then
+			shift = UptownStrings.get("shift.progress", { marks = string.rep("■", count) .. string.rep("□", total - count) })
+		end
+		local snapshot = view.snapshot
+		local wallet = UptownStrings.get("wallet.credits", { credits = tostring(snapshot.credits) })
+			.. "   ·   "
+			.. UptownStrings.get("wallet.reputation", { reputation = tostring(snapshot.reputation) })
+		if wallet ~= purse then
+			purseUntil = if purse then now + WALLET_SECONDS else 0
+			purse = wallet
+		end
+		local words = controlNames()
+		words.time = GravityClock.formatCountdown(view.remaining)
+		words.place = UptownStrings.get(view.pointKey)
+		for name, value in view.words or {} do
+			words[name] = value
+		end
+		if view.hintKey ~= hintKey then
+			hintKey, hintSince = view.hintKey, now
+		end
+		-- "Deliver parcel ▸ Sorting Hall"; other work has a title of its own, and its hint says what to do.
+		local job = string.match(view.titleKey, "^objective%.(%l+)%.")
+		local waits = view.way ~= nil and (view.way.wait ~= nil or view.way.leap ~= nil)
+		local explains = job ~= nil or view.titleKey == "map.lead"
+		return {
+			verb = if job then UptownStrings.get(`hud.{job}`) else nil,
+			place = if job then words.place else nil,
+			title = UptownStrings.get(view.titleKey, words),
+			hint = UptownStrings.get(view.hintKey, words),
+			hintShown = shift ~= nil or waits or not explains or Assist.isOn() or now - hintSince < HINT_SECONDS,
+			wallet = wallet,
+			walletShown = now < purseUntil,
+			shift = shift,
+			cargo = cargoText(snapshot.contract),
+			saving = saving,
+			trouble = trouble,
+		}
 	end
 
 	local function render(deltaTime: number)
@@ -412,97 +449,60 @@ function CourierHud.start()
 		if side then
 			makePanels(side)
 		end
-		local fit, covered = layout()
 		local view = Courier.view()
+		local loading = Courier.getSnapshot() == nil and Side.get() ~= nil and os.clock() - startedAt > LOADING_NOTICE_SECONDS and SyncGate.isOpen()
+		if view then
+			card.set(describe(view))
+		elseif loading then
+			local key = if Courier.getSave().status == "WAITING" then "save.WAITING" else "save.LOADING"
+			card.set({ title = UptownStrings.get(key), hint = UptownStrings.get(key .. ".hint"), hintShown = true, walletShown = false, trouble = false })
+		end
+		local fit, covered, under = layout()
+		local map = fit.map :: Rect
 		announceWard(view)
 		for _, place in placePanels do
 			place(fit, view)
 		end
-		local save = Courier.getSave()
-		local loading = Courier.getSnapshot() == nil and Side.get() ~= nil and os.clock() - startedAt > LOADING_NOTICE_SECONDS and SyncGate.isOpen()
-		local looking, boardOpen = Vista.isPlaying(), ContractBoard.isOpen() or CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen()
+		local looking = Vista.isPlaying()
+		local pageOpen = CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen()
+		local boardOpen = ContractBoard.isOpen() or pageOpen
 		-- On a phone the board takes the place of the card and of the messages, and the menu that of the card.
 		local roomForCard = not looking and not (fit.compact and boardOpen)
-		card.Visible = (view ~= nil or loading) and roomForCard and not (fit.compact and TownMenu.isOpen())
+		local menuOver = fit.compact and TownMenu.isOpen()
+		card.frame.Visible = (view ~= nil or loading) and roomForCard and not menuOver
 		menuButton.Visible = view ~= nil and roomForCard
 		if not menuButton.Visible then
 			TownMenu.close()
 		end
+		showMap(deltaTime, view, map, roomForCard and not menuOver and not pageOpen)
 		ContractBoard.update(view)
-		showWaypoint(if boardOpen or looking then nil else view, covered)
-		showToast(deltaTime)
-		local cardBottom = card.AbsolutePosition.Y - gui.AbsolutePosition.Y + card.AbsoluteSize.Y
-		-- On a phone the plate of the field stands under the card, and a message under that where it is held upright.
-		local fieldBottom = showField(view, fit, if card.Visible then cardBottom else ScreenFit.CARD.Y, not looking and not boardOpen and not TownMenu.isOpen())
-		if fit.compact and fit.portrait then
-			cardBottom = math.max(cardBottom, fieldBottom)
+		showWaypoint(if boardOpen or looking then nil else view, covered, if view and not pageOpen then map else nil)
+
+		-- Under the card, one below the other: the load where the thumbs need the corner, the plate of the field on a phone,
+		-- and a message where there is no better place.
+		local bottom = card.frame.Position.Y.Offset + card.frame.Size.Y.Offset
+		local contract = if view then view.snapshot.contract else nil
+		local detail, alarm = cargoDetail(contract)
+		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		if looking or menuOver or (boardOpen and (fit.compact or touch)) then
+			detail = nil
+		end
+		bottom = math.max(bottom, showCargo(detail, alarm, if touch then Vector2.new(card.frame.Position.X.Offset, bottom + 6) else nil))
+		local fieldBottom = showField(view, fit, if card.frame.Visible then bottom else ScreenFit.CARD.Y, not looking and not boardOpen and not TownMenu.isOpen())
+		if fit.compact or under then
+			bottom = math.max(bottom, fieldBottom)
 		end
 		if fit.compact then
-			local area = ScreenFit.messageArea(fit, cardBottom)
-			toast.Position = UDim2.fromOffset((area.Min.X + area.Max.X) / 2, area.Min.Y)
+			local area = ScreenFit.messageArea(fit, bottom)
+			toasts.show(deltaTime, Vector2.new((area.Min.X + area.Max.X) / 2, area.Min.Y), area.Width, true)
 		else
-			toast.Position = UDim2.new(0.5, 0, 0, 128)
+			local room = 2 * (map.Min.X - ScreenFit.GAP - fit.size.X / 2) -- between the card and the map, about the middle
+			toasts.show(deltaTime, Vector2.new(fit.size.X / 2, if under then bottom + ScreenFit.GAP else TOAST_TOP), math.min(TOAST_WIDTH, room), false)
 		end
-		showDialogue(deltaTime, fit, cardBottom, toast.Visible or boardOpen or TownMenu.isOpen())
-		wallet.Visible = view ~= nil
+		showDialogue(deltaTime, fit, bottom, toasts.isShown() or boardOpen or TownMenu.isOpen())
 		if view == nil then
-			button.Visible, shift.Visible, cargo.Visible, saving.Visible = false, false, false, false
-			if loading then
-				local key = if save.status == "WAITING" then "save.WAITING" else "save.LOADING"
-				objective.Text, hint.Text = UptownStrings.get(key), UptownStrings.get(key .. ".hint")
-			end
+			button.Visible = false
 			return
-		end
-		-- Only trouble is worth room on the screen; the menu always says how it stands.
-		-- A payment counts as kept only when the store said so: until then, after a moment, the card says it is not there yet.
-		unsavedSince = if save.status == "READY" and save.durable and not save.saved then unsavedSince or os.clock() else nil
-		local pending = unsavedSince ~= nil and os.clock() - unsavedSince > UNSAVED_NOTICE_SECONDS
-		local trouble = UptownStrings.has(`save.{save.status}.card`)
-		saving.Visible = trouble or pending
-		if saving.Visible then
-			saving.Text = UptownStrings.get(if trouble then `save.{save.status}.card` else "save.pending.card")
-			saving.TextColor3 = if trouble then C.redText else C.muted
-		end
-		local status, count, total = ShiftGuide.status()
-		shift.Visible = status == "ACTIVE" and view.guidance ~= nil
-		if shift.Visible then
-			shift.Text = UptownStrings.get("shift.progress", { marks = string.rep("■", count) .. string.rep("□", total - count) })
-		end
-		local snapshot = view.snapshot
-		local contract = snapshot.contract
-		wallet.Text = UptownStrings.get("wallet.credits", { credits = tostring(snapshot.credits) })
-			.. "   ·   "
-			.. UptownStrings.get("wallet.reputation", { reputation = tostring(snapshot.reputation) })
-		local words = controlNames()
-		words.time = GravityClock.formatCountdown(view.remaining)
-		words.place = UptownStrings.get(view.pointKey)
-		for name, value in view.words or {} do
-			words[name] = value
-		end
-		objective.Text = UptownStrings.get(view.titleKey, words)
-		hint.Text = UptownStrings.get(view.hintKey, words)
-		if contract == nil then
-			cargo.Visible = false
-		else
-			cargo.Visible = true
-			local locked = contract.status == "IN_TRANSIT"
-			local key = if contract.status == "ACCEPTED" then "cargo.waiting" elseif locked then "cargo.LOCKED" else "cargo.OPEN"
-			cargo.Text = (if locked then "■  " else "□  ") .. UptownStrings.get(key) -- shape as well as colour
-			cargo.TextColor3 = if locked then C.greenText elseif contract.status == "ACCEPTED" then C.muted else C.redText
-			local template = DeliveryConfig.Templates[contract.templateId]
-			if template.kind ~= "NORMAL" then
-				cargo.Text ..= "  ·  " .. UptownStrings.get(`cargo.kind.{template.kind}`)
-			end
-			if contract.condition then
-				cargo.Text ..= "  ·  " .. UptownStrings.get("cargo.condition", { condition = tostring(contract.condition) })
-				if contract.condition < 100 then
-					cargo.TextColor3 = if contract.condition > 40 then C.gold else C.redText
-				end
-			end
-			if contract.expressUntil then
-				local left = contract.expressUntil - workspace:GetServerTimeNow()
-				cargo.Text ..= "  ·  " .. (if left > 0 then UptownStrings.get("cargo.express", { time = GravityClock.formatCountdown(left) }) else UptownStrings.get("cargo.express.late"))
-			end
 		end
 		-- A new contract closes the board: the next thing to press is PICK UP.
 		if idOf(contract) ~= lastContract then

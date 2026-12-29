@@ -1,7 +1,7 @@
 --!strict
--- TownMenu: the small button beside the courier's card. The licence and what is missing for the next one, whether the
--- progress is saved, and two choices: skip or resume the first shift, and how much the town draws. Skipping asks once
--- more, because a thumb may hit it by mistake; nothing is lost by it.
+-- TownMenu: the small button beside the courier's card. What is in the purse, the licence and what is missing for the next
+-- one, whether the progress is saved, and three choices: skip or resume the first shift, how much the town draws, and Assist
+-- Mode. Skipping asks once more, because a thumb may hit it by mistake; nothing is lost by it.
 
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -13,15 +13,18 @@ local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local Licenses = require(GravityTown:WaitForChild("Licenses"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
+local Assist = require(script.Parent.Assist)
 local Courier = require(script.Parent.Courier)
 local Quality = require(script.Parent.Quality)
-local ScreenFit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("ScreenFit"))
+local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
+local BrassKit = require(lab:WaitForChild("BrassKit"))
+local ScreenFit = require(lab:WaitForChild("ScreenFit"))
 local ShiftGuide = require(script.Parent.ShiftGuide)
 local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
-local WIDTH, ROW = 250, 44
-local CLOCK = Vector2.new(150, 72) -- half the width of the clock plate at the top centre, and its lower edge
+local WIDTH, ROW = 250, 42
+local CLOCK = Vector2.new(ScreenFit.GAUGE.X / 2, ScreenFit.GAUGE_TOP + ScreenFit.GAUGE.Y) -- half the width of the gauge at the top centre, and its lower edge
 local SURE_SECONDS = 3
 local OPEN_NAMES = 4
 
@@ -137,14 +140,15 @@ end
 -- Returns the button and the function that keeps it beside the card.
 function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: number, side: number, compact: boolean) -> ())
 	local button = UiKit.button(gui, "MenuButton", 20)
-	button.Text = "≡"
-	button.BackgroundColor3 = C.plate
-	button.BackgroundTransparency = 0.1
-	local edge = Instance.new("UIStroke")
-	edge.Color = C.copper
-	edge.Thickness = 2
-	edge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	edge.Parent = button
+	button.BackgroundTransparency = 1 -- a thumb needs the room, the eye does not: only the small plate in it is drawn
+	(button:FindFirstChildOfClass("UIStroke") :: UIStroke).Enabled = false
+	BrassKit.skin(button, function(layer, size, theme)
+		local middle, half = size / 2, 16
+		BrassKit.plate(layer, middle.X - half, middle.Y - half, half * 2, half * 2, theme.teal, theme, { corner = 4, thickness = 1.5, plain = true })
+		for line = -1, 1 do
+			BrassKit.round(BrassKit.bar(layer, middle.X, middle.Y + line * 6, 16, 2, 0, theme.cream, 3), 1)
+		end
+	end)
 
 	panel = UiKit.plate(gui, "TownMenu")
 	panel.BackgroundTransparency = 0.04
@@ -153,14 +157,15 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	panel.ZIndex = 5
 	panel.AutomaticSize = Enum.AutomaticSize.Y
 	panel.Size = UDim2.fromOffset(WIDTH, 0)
-	UiKit.pad(panel, 8, 8)
+	UiKit.pad(panel, 8, 7)
 	local squeeze = Instance.new("UIScale") -- a low screen shows all of it, a little smaller
 	squeeze.Parent = panel
-	UiKit.stack(panel, 6)
+	UiKit.stack(panel, 4)
+	local purse = UiKit.text(panel, "Purse", 14, true, C.gold)
 	local license = UiKit.text(panel, "License", 14, true, C.gold)
 	local nextLicense = UiKit.text(panel, "NextLicense", 12, false)
 	local saving = UiKit.text(panel, "Saving", 12, false, C.muted)
-	for order, label in { license, nextLicense, saving } do
+	for order, label in { purse, license, nextLicense, saving } do
 		label.LayoutOrder = order
 		label.Size = UDim2.new(1, 0, 0, 0)
 		label.AutomaticSize = Enum.AutomaticSize.Y
@@ -181,8 +186,16 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	end
 	local shift = UiKit.button(panel, "Shift", 14)
 	local errand = UiKit.button(panel, "Errand", 13)
-	local visuals = UiKit.button(panel, "Visuals", 14)
-	for order, row in { places, errand, shift, visuals } :: { GuiObject } do
+	local display = Instance.new("Frame") -- the two choices of what is shown
+	display.Name = "Display"
+	display.BackgroundTransparency = 1
+	display.Parent = panel
+	local visuals = UiKit.button(display, "Visuals", 12)
+	local assist = UiKit.button(display, "Assist", 12)
+	visuals.Size, assist.Size = UDim2.new(0.5, -2, 1, 0), UDim2.new(0.5, -2, 1, 0)
+	assist.Position = UDim2.new(0.5, 2, 0, 0)
+	visuals.TextWrapped, assist.TextWrapped = true, true
+	for order, row in { places, errand, shift, display } :: { GuiObject } do
 		row.LayoutOrder = 10 + order
 		row.Size = UDim2.new(1, 0, 0, ROW)
 	end
@@ -204,6 +217,7 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		Courier.pauseErrand(not paused)
 	end)
 	visuals.Activated:Connect(Quality.nextChoice)
+	assist.Activated:Connect(Assist.toggle)
 
 	return button, function(left, top, side, compact)
 		button.Position = UDim2.fromOffset(left, top)
@@ -216,6 +230,11 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		panel.Size = UDim2.fromOffset(width, 0)
 		local natural = panel.AbsoluteSize.Y / squeeze.Scale
 		squeeze.Scale = math.clamp((gui.AbsoluteSize.Y - at.Y - 4) / math.max(1, natural), 0.7, 1)
+		local snapshot = Courier.getSnapshot()
+		purse.Visible = snapshot ~= nil
+		if snapshot then
+			purse.Text = UptownStrings.get("wallet.credits", { credits = tostring(snapshot.credits) }) .. "   ·   " .. UptownStrings.get("wallet.reputation", { reputation = tostring(snapshot.reputation) })
+		end
 		license.Text, nextLicense.Text = licenseLines()
 		nextLicense.Visible = nextLicense.Text ~= ""
 		saving.Text = saveLine()
@@ -230,6 +249,7 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		shift.Visible = status ~= "DONE"
 		shift.Active, shift.AutoButtonColor = status ~= "DONE", status ~= "DONE"
 		visuals.Text = UptownStrings.get("menu.visuals", { level = UptownStrings.get(`quality.{Quality.getChoice()}`) })
+		assist.Text = UptownStrings.get(if Assist.isOn() then "menu.assist.on" else "menu.assist.off")
 	end
 end
 

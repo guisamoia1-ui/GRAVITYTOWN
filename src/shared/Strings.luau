@@ -11,10 +11,12 @@ local en: { [string]: string } = {
 	["hud.warning.down"] = "Gravity is about to come back DOWN. Pick your landing!",
 	["hud.short.up"] = "HOLD ON TO A RING!",
 	["hud.short.down"] = "PICK YOUR LANDING!",
+	["hud.gravity"] = "GRAVITY",
+	["hud.shift"] = "SHIFT IN",
 
-	["action.hold"] = "HOLD ON",
-	["action.release"] = "LET GO",
-	["action.recover"] = "BACK TO SAFETY",
+	["action.hold"] = "Grip",
+	["action.release"] = "Let go",
+	["action.recover"] = "Back to safety",
 
 	["state.anchored"] = "Holding on",
 	["state.free"] = "Loose",

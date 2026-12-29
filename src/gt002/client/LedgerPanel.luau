@@ -198,7 +198,7 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 	local heading = UiKit.text(panel, "Heading", 17, true, C.gold)
 	local body = UiKit.text(panel, "Body", 13, false)
 	body.RichText = true
-	body.LineHeight = 1.15
+	body.LineHeight = 1.1 -- this face stands a little taller than its size
 	body.TextYAlignment = Enum.TextYAlignment.Top
 	local button = UiKit.button(panel, "Lead", 13)
 	button.AnchorPoint = Vector2.new(0, 1)
