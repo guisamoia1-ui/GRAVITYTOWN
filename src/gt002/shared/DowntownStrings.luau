@@ -27,6 +27,8 @@ local en: { [string]: string } = {
 	["choice.again"] = "TRY AGAIN",
 	["choice.guest"] = "Your courier file is out of reach, so this visit is not saved. You can choose again next time.",
 	["choice.arriving"] = "Finding your courier file...",
+	["choice.opening.UPTOWN"] = "Opening the doors of the terminal...",
+	["choice.opening.DOWNTOWN"] = "Lighting the lamps of Dropgate...",
 
 	["map.title.DOWNTOWN"] = "DOWNTOWN",
 	["menu.map.DOWNTOWN"] = "MAP OF DOWNTOWN",

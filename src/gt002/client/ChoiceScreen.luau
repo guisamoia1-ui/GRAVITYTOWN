@@ -18,6 +18,7 @@ local Courier = require(script.Parent.Courier)
 local Side = require(script.Parent.Side)
 local UiKit = require(script.Parent.UiKit)
 local UptownArt = require(script.Parent.UptownArt)
+local WardArt = require(script.Parent.WardArt)
 
 local C = UiKit.Colors
 local LOOKS: { [string]: { picture: string, plate: Color3, edge: Color3, button: Color3 } } = {
@@ -27,6 +28,7 @@ local LOOKS: { [string]: { picture: string, plate: Color3, edge: Color3, button:
 local LINES = 3
 local FADE_SECONDS = 0.5
 local AVATAR_PATIENCE_SECONDS = 6 -- the screen does not wait longer than this for an avatar that is on its way
+local TOWN_PATIENCE_SECONDS = 9 -- nor longer than this for the place of arrival to be drawn: the first thing seen is the town, not its boxes
 local QUIET_SECONDS = 1 -- a file found sooner than this needs no word
 -- The cards are drawn for one of three shapes of screen and scaled to it.
 local WIDE = { size = Vector2.new(880, 540), card = Vector2.new(424, 380), picture = 204, stacked = false, lines = 3 }
@@ -167,6 +169,14 @@ function ChoiceScreen.start()
 	cover.Active = true -- nothing behind it can be pressed
 	cover.Parent = gui
 
+	-- While the town behind it is being drawn, the screen shows a picture of it.
+	local scene = Instance.new("ImageLabel")
+	scene.Name = "Scene"
+	scene.Size, scene.BackgroundTransparency, scene.ScaleType = UDim2.fromScale(1, 1), 1, Enum.ScaleType.Crop
+	scene.ImageColor3 = Color3.fromRGB(150, 145, 140)
+	scene.Visible = false
+	scene.Parent = cover
+
 	local waiting = UiKit.text(cover, "Waiting", 20, true, C.gold)
 	waiting.AnchorPoint = Vector2.new(0.5, 0.5)
 	waiting.Position, waiting.Size = UDim2.fromScale(0.5, 0.5), UDim2.new(1, -40, 0, 60)
@@ -218,6 +228,7 @@ function ChoiceScreen.start()
 		ChoiceScreen.pick(nil)
 	end)
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	UptownArt.setCovered(true)
 
 	local startedAt, knownAt = os.clock(), nil :: number?
 	local asked, shape = false, nil :: any
@@ -227,13 +238,24 @@ function ChoiceScreen.start()
 		local save = Courier.getSave()
 		if Side.get() then
 			-- Chosen, or known all the time: the screen opens when the courier stands in the world.
-			knownAt = knownAt or os.clock()
+			if knownAt == nil then
+				knownAt = os.clock()
+				task.spawn(function()
+					local picture = UptownArt.picture(LOOKS[Side.get() :: string].picture)
+					if picture then
+						scene.ImageContent = picture
+						scene.Visible = true
+					end
+				end)
+			end
 			local since = os.clock() - (knownAt :: number)
 			local character = Players.LocalPlayer.Character
-			if (character and character:FindFirstChild("HumanoidRootPart")) or since > AVATAR_PATIENCE_SECONDS then
+			local stands = character ~= nil and character:FindFirstChild("HumanoidRootPart") ~= nil
+			if if stands then WardArt.isHomeShown() or since > TOWN_PATIENCE_SECONDS else since > AVATAR_PATIENCE_SECONDS then
 				local fade = cover.GroupTransparency + deltaTime / (if GuiService.ReducedMotionEnabled then 0.01 else FADE_SECONDS)
 				cover.GroupTransparency = math.min(1, fade)
 				cover.Active = false
+				UptownArt.setCovered(false)
 				if fade >= 1 then
 					connection:Disconnect()
 					gui:Destroy()
@@ -241,7 +263,7 @@ function ChoiceScreen.start()
 			end
 			sheet.Visible, sure.Visible, veil.Visible = false, false, false
 			waiting.Visible = since > QUIET_SECONDS
-			waiting.Text = UptownStrings.get("choice.arriving")
+			waiting.Text = UptownStrings.get(if stands then `choice.opening.{Side.get()}` else "choice.arriving")
 			return
 		end
 		local choosing = save.choice ~= nil

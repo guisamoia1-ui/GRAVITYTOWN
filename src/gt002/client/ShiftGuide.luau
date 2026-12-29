@@ -15,7 +15,6 @@ local WorldRegistry = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitF
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local FirstShift = require(GravityTown:WaitForChild("FirstShift"))
-local HomeWard = require(GravityTown:WaitForChild("HomeWard"))
 local Objective = require(GravityTown:WaitForChild("Objective"))
 local Quests = require(GravityTown:WaitForChild("Quests"))
 local Regions = require(GravityTown:WaitForChild("Regions"))
@@ -325,17 +324,11 @@ local function isWalking(): boolean
 	return humanoid == nil or humanoid.MoveDirection.Magnitude >= 0.1
 end
 
--- Is the place where couriers of this side arrive drawn by now?
-local function isDrawn(): boolean
-	local home = Regions.of(Side.get()).home
-	return UptownArt.isReady() and (home == HomeWard.id or WardArt.isShown(home))
-end
-
 local function arrive()
 	local region = Regions.of(Side.await())
 	local startedAt = os.clock()
 	local walkedAt = -math.huge
-	while not (isDrawn() and SyncGate.isOpen() and Courier.view()) do
+	while not (WardArt.isHomeShown() and SyncGate.isOpen() and Courier.view()) do
 		if os.clock() - startedAt > ARRIVAL_PATIENCE_SECONDS then
 			return
 		end

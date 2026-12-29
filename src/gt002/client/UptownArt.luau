@@ -47,6 +47,7 @@ local ORIGIN_TAG = "UptownArtOrigin"
 local SLICE_SHARE = 0.25 -- building may use this much of each frame: as much of a second on a slow device as on a quick one
 local SLICE_SECONDS = NumberRange.new(0.004, 0.01) -- and never less or more than this
 local SLICE_BEFORE_CONTROL = 0.014 -- while the player's controls are still off (SyncGate) nobody feels a longer frame
+local SLICE_COVERED = 0.022 -- while a still picture hides the town (ChoiceScreen) nobody sees one either
 local EDITABLE_PATIENCE_SECONDS = 10
 local PIECES_IN_WORK = 12 -- decoded pieces held in memory at the same time
 local EDITABLES_IN_WORK = 3
@@ -84,11 +85,12 @@ local drawnHandlers: { (MeshPart, GroupInfo) -> () } = {}
 -- Time slicing: heavy steps call breathe(), which lets the frame go once building has used its share of it. A step between
 -- two calls must be short, whatever the size of the model: the frame waits for it.
 local frame, sliceFrame, sliceStartedAt, slice = 0, -1, 0, SLICE_SECONDS.Min
+local covered = false
 local usualFrame = 1 / 60
 RunService.Heartbeat:Connect(function(deltaTime)
 	frame += 1
 	usualFrame += (math.min(deltaTime, 0.1) - usualFrame) * 0.05
-	slice = if SyncGate.isOpen() then math.clamp(usualFrame * SLICE_SHARE, SLICE_SECONDS.Min, SLICE_SECONDS.Max) else SLICE_BEFORE_CONTROL
+	slice = if covered then SLICE_COVERED elseif SyncGate.isOpen() then math.clamp(usualFrame * SLICE_SHARE, SLICE_SECONDS.Min, SLICE_SECONDS.Max) else SLICE_BEFORE_CONTROL
 end)
 local function breathe()
 	while true do
@@ -100,6 +102,11 @@ local function breathe()
 		end
 		task.wait()
 	end
+end
+
+-- The screen in front of the town says when it comes and when it goes.
+function UptownArt.setCovered(value: boolean)
+	covered = value
 end
 
 UptownArt.breathe = breathe -- placing a ward shares the same part of the frame: the two together never take twice as much

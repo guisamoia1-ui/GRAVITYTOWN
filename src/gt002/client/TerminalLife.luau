@@ -125,17 +125,17 @@ local function buildHaze()
 		cloud.Size, cloud.Position, cloud.Transparency = place.size, place.at, 1
 		local haze = Instance.new("ParticleEmitter")
 		haze.Texture = "rbxasset://textures/particles/smoke_main.dds"
-		haze.Color = ColorSequence.new(Color3.fromRGB(255, 208, 138))
+		haze.Color = ColorSequence.new(Color3.fromRGB(255, 196, 116))
 		haze.LightEmission, haze.LightInfluence = 0.6, 0
 		haze.Size = NumberSequence.new(30, 42)
 		haze.Transparency = NumberSequence.new({
 			NumberSequenceKeypoint.new(0, 1),
-			NumberSequenceKeypoint.new(0.3, if index == 1 then 0.93 else 0.86),
-			NumberSequenceKeypoint.new(0.7, if index == 1 then 0.93 else 0.86),
+			NumberSequenceKeypoint.new(0.3, if index == 1 then 0.86 else 0.74),
+			NumberSequenceKeypoint.new(0.7, if index == 1 then 0.86 else 0.74),
 			NumberSequenceKeypoint.new(1, 1),
 		})
-		haze.Lifetime = NumberRange.new(16, 20)
-		haze.Rate = 0.5
+		haze.Lifetime = NumberRange.new(9, 12)
+		haze.Rate = 2
 		haze.Speed = NumberRange.new(0.2, 0.5)
 		haze.Rotation, haze.RotSpeed = NumberRange.new(0, 360), NumberRange.new(-3, 3)
 		haze.Parent = cloud

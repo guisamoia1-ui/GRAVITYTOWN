@@ -93,7 +93,7 @@ public static class HallTextures
                 height[j * N + i] = Step(0.2, 2.4, edge) * 1.0 + key * 0.12 + (grain - 0.5) * 0.16 - pits * 0.16;
                 rough[j * N + i] = 0.86 - (stain - 0.5) * 0.1 + (1 - face) * 0.1;
             }
-        Write(folder, "AshlarStone", light, height, rough, new double[] { 206, 190, 164 }, 6, 88);
+        Write(folder, "AshlarStone", light, height, rough, new double[] { 224, 192, 146 }, 6, 88);
     }
 
     // Large polished slabs, 8 studs to a tile, two by two with a narrow darker border around each.
