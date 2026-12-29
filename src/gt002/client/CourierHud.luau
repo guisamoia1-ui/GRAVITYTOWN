@@ -406,7 +406,7 @@ function CourierHud.start()
 		local shift: string? = nil
 		local status, count, total = ShiftGuide.status()
 		if status == "ACTIVE" and view.guidance ~= nil then
-			shift = UptownStrings.get("shift.progress", { marks = string.rep("■", count) .. string.rep("□", total - count) })
+			shift = UptownStrings.get("shift.progress", { marks = string.rep("●", count) .. string.rep("○", total - count) })
 		end
 		local snapshot = view.snapshot
 		local wallet = UptownStrings.get("wallet.credits", { credits = tostring(snapshot.credits) })

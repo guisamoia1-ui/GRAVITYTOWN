@@ -177,8 +177,8 @@ end)
 
 -- Shows the three destinations in turn, so that a person or a window capture can see what this client draws.
 local VIEWS = {
-	{ Vector3.new(0.5, 5, -1.5), Vector3.new(0, 2.8, -10) }, -- Dispatch
-	{ Vector3.new(-3, 5, 2), Vector3.new(0.5, 3, 9.4) }, -- Mara's Kiosk
+	{ Vector3.new(-6, 5, 1.5), Vector3.new(-6, 2.8, 10) }, -- Dispatch
+	{ Vector3.new(-3, 5, -2), Vector3.new(-6, 3, -9.4) }, -- Mara's Kiosk
 	{ Vector3.new(-5, 64.5, 0.5), Vector3.new(-0.6, 64.8, 10) }, -- Roof 7
 }
 local function showDestinations()

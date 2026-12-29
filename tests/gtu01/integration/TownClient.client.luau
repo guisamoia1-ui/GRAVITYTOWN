@@ -202,7 +202,7 @@ end
 -- Roles ----------------------------------------------------------------------------------------------------
 
 local function walker()
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	check("U01", "Clock Parts is the third offer at Dispatch", takeContract(3, "TOWER"), `{contractOf() and contractOf().templateId}`)
 	drive(1, function()
 		return hud("Objective") == UptownStrings.get("objective.deliver.TOWER_CLOCK")

@@ -1,10 +1,13 @@
 // GltfArt: turns the original .glb files into compact mesh and texture blobs that a place file can carry.
 // Read-only on the sources. No package needed: .NET Framework 4.x that ships with Windows (C# 5 syntax).
 //
-// Mesh blob (little endian):  "GTM1", u16 vertexCount, u16 triangleCount, f32x3 center, f32x3 size,
-//   f32x2 uvMin, f32x2 uvSize, u8 hasColor, u8x3 pad,
-//   vertexCount x { u16x3 position inside the box, i16x3 normal, u16x2 uv }, [vertexCount x u8x4 colour],
-//   triangleCount x { u16x3 index }.
+// Mesh blob (little endian):  "GTM2", u16 vertexCount, u16 triangleCount, f32x3 center, f32x3 size,
+//   f32x2 uvMin, f32x2 uvSize, u8 colours (0 none, 1 palette, 2 one for each vertex), u8 pad, u16 paletteCount,
+//   vertexCount x { u16x3 position inside the box, u8x2 normal folded onto an octahedron, u16x2 uv },
+//   [paletteCount x u8x3 colour, vertexCount x u8 which one] or [vertexCount x u8x3 colour],
+//   3 x triangleCount corners. Vertices are stored in the order of their first use, so a corner says how far back its vertex
+//   is from the next new one: 0 is that new one, 1 to 254 in one byte, 255 and then a u16 for anything further back.
+//   GTM1 (up to build S) spent 6 bytes on a normal, 4 on a colour and 2 on a corner: the same meshes were a third larger.
 // Texture blob: "GTT1", u16 width, u16 height, then BC1 blocks (8 bytes per 4x4 pixels, no alpha).
 using System;
 using System.Collections;
@@ -67,24 +70,46 @@ public class GltfMesh
         }
         MemoryStream stream = new MemoryStream();
         BinaryWriter w = new BinaryWriter(stream);
-        w.Write(Encoding.ASCII.GetBytes("GTM1"));
+        w.Write(Encoding.ASCII.GetBytes("GTM2"));
         w.Write((ushort)used.Count);
         w.Write((ushort)Triangles.Count);
         for (int a = 0; a < 3; a++) { Center[a] = (min[a] + max[a]) / 2.0; w.Write((float)Center[a]); }
         for (int a = 0; a < 3; a++) { Size[a] = max[a] - min[a]; w.Write((float)Size[a]); }
         for (int a = 0; a < 2; a++) w.Write(uvMin[a]);
         for (int a = 0; a < 2; a++) w.Write(uvMax[a] - uvMin[a]);
-        w.Write((byte)(HasColor ? 1 : 0)); w.Write((byte)0); w.Write((byte)0); w.Write((byte)0);
+        Dictionary<int, int> palette = new Dictionary<int, int>(); List<byte[]> paints = new List<byte[]>();
+        if (HasColor) foreach (int v in used) { byte[] c = Colors[v]; int key = c[0] | c[1] << 8 | c[2] << 16; if (!palette.ContainsKey(key)) { palette[key] = paints.Count; paints.Add(c); } }
+        bool few = paints.Count <= 256;
+        w.Write((byte)(!HasColor ? 0 : few ? 1 : 2)); w.Write((byte)0); w.Write((ushort)(few ? paints.Count : 0));
         foreach (int v in used)
         {
             for (int a = 0; a < 3; a++) w.Write(Quantize(Positions[v][a], min[a], max[a]));
-            for (int a = 0; a < 3; a++) w.Write((short)Math.Round(Math.Max(-1f, Math.Min(1f, Normals[v][a])) * 32767f));
+            w.Write(Fold(Normals[v]));
             for (int a = 0; a < 2; a++) w.Write(Quantize(Uvs[v][a], uvMin[a], uvMax[a]));
         }
-        if (HasColor) foreach (int v in used) w.Write(Colors[v]);
-        foreach (int[] t in Triangles) foreach (int v in t) w.Write((ushort)map[v]);
+        if (HasColor && few)
+        {
+            foreach (byte[] c in paints) w.Write(c, 0, 3);
+            foreach (int v in used) { byte[] c = Colors[v]; w.Write((byte)palette[c[0] | c[1] << 8 | c[2] << 16]); }
+        }
+        else if (HasColor) foreach (int v in used) w.Write(Colors[v], 0, 3);
+        int next = 0;
+        foreach (int[] t in Triangles) foreach (int v in t)
+        {
+            int back = next - map[v]; if (back == 0) next++;
+            if (back < 255) w.Write((byte)back); else { w.Write((byte)255); w.Write((ushort)back); }
+        }
         w.Flush();
         return stream.ToArray();
+    }
+
+    // A direction on the eight faces of an octahedron, unfolded into a square: exact on the axes, within a degree elsewhere.
+    static byte[] Fold(float[] n)
+    {
+        double sum = Math.Abs(n[0]) + Math.Abs(n[1]) + Math.Abs(n[2]); if (sum < 1e-9) return new byte[] { 127, 127 };
+        double x = n[0] / sum, y = n[1] / sum;
+        if (n[2] < 0) { double fx = (1 - Math.Abs(y)) * (x < 0 ? -1 : 1), fy = (1 - Math.Abs(x)) * (y < 0 ? -1 : 1); x = fx; y = fy; }
+        return new byte[] { (byte)(Math.Round(x * 127) + 127), (byte)(Math.Round(y * 127) + 127) };
     }
 
     static ushort Quantize(float value, float min, float max)

@@ -114,7 +114,35 @@ local function show(piece: Piece, shown: boolean)
 	end
 end
 
-local shafts: { Beam } = {}
+local shafts: { Beam | ParticleEmitter } = {}
+
+-- The golden haze of the board: a few large, faint clouds before the clock tower and behind the windows beside it.
+local function buildHaze()
+	for index, place in { { at = Vector3.new(0, 48, 104), size = Vector3.new(66, 44, 8) }, { at = Vector3.new(0, 40, 160), size = Vector3.new(90, 60, 6) } } do
+		local cloud = Instance.new("Part")
+		cloud.Name = "TerminalHaze"
+		cloud.Anchored, cloud.CanCollide, cloud.CanQuery, cloud.CanTouch, cloud.CastShadow = true, false, false, false, false
+		cloud.Size, cloud.Position, cloud.Transparency = place.size, place.at, 1
+		local haze = Instance.new("ParticleEmitter")
+		haze.Texture = "rbxasset://textures/particles/smoke_main.dds"
+		haze.Color = ColorSequence.new(Color3.fromRGB(255, 208, 138))
+		haze.LightEmission, haze.LightInfluence = 0.6, 0
+		haze.Size = NumberSequence.new(30, 42)
+		haze.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.3, if index == 1 then 0.93 else 0.86),
+			NumberSequenceKeypoint.new(0.7, if index == 1 then 0.93 else 0.86),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		haze.Lifetime = NumberRange.new(16, 20)
+		haze.Rate = 0.5
+		haze.Speed = NumberRange.new(0.2, 0.5)
+		haze.Rotation, haze.RotSpeed = NumberRange.new(0, 360), NumberRange.new(-3, 3)
+		haze.Parent = cloud
+		cloud.Parent = workspace
+		table.insert(shafts, haze)
+	end
+end
 
 -- Four shafts of morning light, from the east windows down to the floor of the hall.
 local function buildShafts()
@@ -164,6 +192,7 @@ function TerminalLife.start()
 		end
 	end
 	buildShafts()
+	buildHaze()
 	light()
 	Quality.onChanged(light)
 

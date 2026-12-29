@@ -228,16 +228,16 @@ local roles: { [string]: () -> () } = {}
 
 function roles.COURIER()
 	check("P01", "the first visit starts from zero", credits() == 0 and Courier.getSave().status == "READY", describe())
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	takeContract(1, "LOCAL")
-	goTo(0, 5)
+	goTo(-6, -5)
 	check("P01", "delivered and paid", deliver() and credits() == 100, `{describe()}; {lastTake}`)
 	check("P01", "\"saved\" appears", saved(8), describe())
 	local record = ask:InvokeServer("stored")
 	check("P01", "and by then the store really has it", record.data.credits == 100 and record.data.delivered.LOCAL == 1 and record.session ~= nil, `{record.data.credits} Credits, revision {record.revision}`)
 
 	-- Three requests in a row fail, one of them after it was written.
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	takeContract(3, "TOWER")
 	ask:InvokeServer("faults", { "BEFORE", "AFTER" })
 	drive(12, function()
@@ -264,7 +264,7 @@ function roles.RETURNED()
 		return hud("Objective") == UptownStrings.get("save.WAITING")
 	end)
 	check("P01", "on the screen too", shown, `{hud("Objective")}; state after {waitedFor}, screen after {lastDrive}`)
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	check("P01", "one can walk, but contracts wait for the profile", send("ACCEPT", "LOCAL") == "LOADING", `{refusals[#refusals]} at {root().Position}`)
 	report:FireServer("done", "waiting")
 	check("P01", "then everything earned before is back", drive(10, function()
@@ -278,7 +278,7 @@ function roles.RETURNED()
 end
 
 function roles.FORGER()
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	local before = truth().state
 	for _, forged in
 		{
@@ -312,7 +312,7 @@ function roles.FORGER()
 		task.wait(0.1)
 	end
 	ask:InvokeServer("takeover")
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	ShiftGuide.setSkipped(true) -- any change: the next save finds out
 	check("P02", "a courier whose profile another server took is told", drive(12, function()
 		return Courier.getSave().status == "LOST"
@@ -333,9 +333,9 @@ function roles.VETERAN()
 		return string.find(menu("NextLicense"), "6/7", 1, true) ~= nil and string.find(menu("NextLicense"), "□ Local Dispatch", 1, true) ~= nil
 	end), menu("NextLicense"))
 	TownMenu.toggle()
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	takeContract(1, "LOCAL")
-	goTo(0, 5)
+	goTo(-6, -5)
 	check("L01", "the seventh reputation, with all three routes made, brings the licence", deliver() and drive(1, function()
 		return licences[1] == "CERTIFIED"
 	end) and Courier.getSnapshot().licenses.CERTIFIED ~= nil, `{table.concat(licences, ",")}; {describe()}`)
@@ -344,7 +344,7 @@ function roles.VETERAN()
 		return menu("License") == UptownStrings.get("license.CERTIFIED") and string.find(menu("NextLicense"), UptownStrings.get("license.GARDEN_RUNNER"), 1, true) ~= nil and string.find(menu("NextLicense"), "7/18", 1, true) ~= nil
 	end), `{menu("License")}: {menu("NextLicense")}`)
 	TownMenu.toggle()
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	-- Eight purchases in one moment, with money for one; then gone, with a box in the arms.
 	for _ = 1, 8 do
 		request:FireServer("BUY", "MK2")
@@ -380,9 +380,9 @@ function roles.DAMAGED()
 	check("P02", "a profile that cannot be read: a visit as a guest, and it says so", Courier.getSave().status == "GUEST" and drive(2, function()
 		return hud("Saving") == UptownStrings.get("save.GUEST.card")
 	end), `{Courier.getSave().status}; {hud("Saving")}`)
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	takeContract(1, "LOCAL")
-	goTo(0, 5)
+	goTo(-6, -5)
 	check("P02", "a guest can work, and nothing ever claims to be saved", deliver() and credits() == 100 and not Courier.getSave().saved, describe())
 	report:FireServer("done", "route")
 	leave()

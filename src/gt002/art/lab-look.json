@@ -3,7 +3,7 @@
   "parts": {
     "GroundWest|GroundEast|GroundNorth|GroundSouth": { "Color": "#8f8472", "Material": "Pavement" },
     "CurbNorth|CurbSouth": { "Color": "#b59a74", "Material": "Brick" },
-    "SpawnPad": { "Color": "#5f452f", "Material": "WoodPlanks" },
+    "SpawnPad": { "Color": "#c4b8a2", "Material": "Marble" },
     "ShelterRoof": { "Color": "#dff0e4", "Material": "SmoothPlastic", "Transparency": 0.86, "CastShadow": false },
     "ShelterPostNW|ShelterPostNE|ShelterPostSW|ShelterPostSE": { "Color": "#2c5750", "Material": "Metal" },
     "LaunchPad": { "Color": "#2c5750", "Material": "Metal" },
@@ -35,7 +35,7 @@
     "CurbSouth": { "position": [1, 1.5, 149.5] },
     "CrateLoose": { "position": [28, 2, 16] },
     "CrateTied": { "position": [34, 2, 16] },
-    "CrateFixed": { "position": [40, 2, 16] },
+    "CrateFixed": { "position": [45, 2, 17] },
     "SignCrates": { "position": [34, 8, 21.4] }
   }
 }

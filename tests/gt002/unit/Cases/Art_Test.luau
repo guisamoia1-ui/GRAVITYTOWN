@@ -83,12 +83,19 @@ return function(t: any)
 	end)
 
 	test("the server replicates no mesh, and no art part registers as gameplay", function()
+		local rails = 0
 		for _, instance in art:GetDescendants() do
 			expect.equal(instance:IsA("MeshPart"), false)
-			for _, tag in GravityConfig.Tags do
-				expect.equal(CollectionService:HasTag(instance, tag), false)
+			for name, tag in GravityConfig.Tags do
+				if name == "Vault" and CollectionService:HasTag(instance, tag) then -- the rails to jump over (GT-B01), and only what is as low as one
+					expect.truthy(instance:IsA("BasePart") and instance.Anchored and instance.Size.Y <= 3)
+					rails += 1
+				else
+					expect.equal(CollectionService:HasTag(instance, tag), false)
+				end
 			end
 		end
+		expect.truthy(rails > 0 and rails < 12)
 	end)
 
 	test("a carried cargo has no weight, no collision and one lock state", function()
@@ -136,20 +143,20 @@ return function(t: any)
 
 	test("the camera stops in front of the houses and nowhere else", function()
 		local boxes = CameraWalls.boxes()
-		local atMara = Vector3.new(0, 4.5, 5)
-		local back = Vector3.new(0, 3.2, 12.1)
+		local atMara = Vector3.new(-2, 4.5, -5) -- since GT-B01 both counters stand north and south of the west end of the shelter
+		local back = Vector3.new(0, 3.2, -12.1)
 		local distance = CameraWalls.distance(atMara, back, boxes)
 		expect.truthy(distance < back.Magnitude)
-		expect.truthy((atMara + back.Unit * distance).Z < 11.3) -- in front of the sign of Mara's shop
-		for _, free in { Vector3.new(12, 3, 0), Vector3.new(-12, 3, 0), Vector3.new(0, 3, -11) } do
+		expect.truthy((atMara + back.Unit * distance).Z > -11.3) -- in front of the houses behind her kiosk
+		for _, free in { Vector3.new(12, 3, 0), Vector3.new(-12, 3, 0), Vector3.new(0, 3, 11) } do
 			expect.near(CameraWalls.distance(atMara, free, boxes), free.Magnitude, 1e-4)
 		end
-		-- An awning over the shop front: the camera stops before it, and passes above it. A pillar stops it too.
-		local atDispatch = Vector3.new(6, 4.5, -5)
-		local under, over = Vector3.new(0, 6.5, -13), Vector3.new(0, 14, -6)
-		local stopped = atDispatch + under.Unit * CameraWalls.distance(atDispatch, under, boxes)
-		expect.truthy(stopped.Z > -10)
-		expect.near(CameraWalls.distance(atDispatch, over, boxes), over.Magnitude, 1e-4)
+		-- In the hall: a wall stops the camera, the open height above the belt does not.
+		local inHall = Vector3.new(-28, 4.5, 30)
+		local house, high = Vector3.new(0, 5, -13), Vector3.new(9, 14, 6)
+		local stopped = inHall + house.Unit * CameraWalls.distance(inHall, house, boxes)
+		expect.truthy(stopped.Z > 27)
+		expect.near(CameraWalls.distance(inHall, high, boxes), high.Magnitude, 1e-4)
 		local atLaunch, pastPillar = Vector3.new(-23, 4.5, 4), Vector3.new(15, 3, 7.4)
 		expect.truthy(CameraWalls.distance(atLaunch, pastPillar, boxes) < 13)
 	end)

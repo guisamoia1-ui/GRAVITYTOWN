@@ -211,7 +211,7 @@ local function courier()
 	check("D01", "the first objective points at Dispatch", hud("Objective") == UptownStrings.get("objective.first"), hud("Objective"))
 
 	-- LOCAL, gravity DOWN
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	local button = player.PlayerGui.CourierHud.InteractButton
 	check("D12", "the action button shows up at the counter", drive(1, function()
 		return button.Visible and string.find(button.Text, "CONTRACTS", 1, true) ~= nil
@@ -225,14 +225,14 @@ local function courier()
 	check("D12", "the plate says LOCKED and where to go", drive(0.5, function()
 		return string.find(hud("Cargo"), "LOCKED", 1, true) ~= nil and hud("Objective") == UptownStrings.get("objective.deliver.MARA_GROUND")
 	end), `{hud("Cargo")} / {hud("Objective")}`)
-	goTo(0, 5)
+	goTo(-6, -5)
 	task.wait(0.3)
 	check("D02", "standing at the destination pays nothing by itself", contractOf() ~= nil and Courier.getSnapshot().credits == 0, `{Courier.getSnapshot().credits} Credits`)
 	check("D01", "LOCAL delivered with gravity DOWN", deliver() and Courier.getSnapshot().credits == 100 and Courier.getSnapshot().reputation == 1, `{hud("Wallet")}`)
 	report:FireServer("measure", "secondsToFirstPay", time() - startedAt)
 
 	-- UPPER: pick up, wait at Launch, ride UP
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	check("D09", "takes UPPER", takeContract(2, "UPPER"), `{contractOf() and contractOf().status}`)
 	goTo(-34, 0)
 	waitUntil(phaseStart(2) - 1)
@@ -261,7 +261,7 @@ local function courier()
 		end
 		return y < 6 and stateOf() == "GROUNDED"
 	end)
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	check("D10", "RETURN delivered after dropping to the street", deliver() and Courier.getSnapshot().credits == 380 and Courier.getSnapshot().reputation == 5, hud("Wallet"))
 	report:FireServer("measure", "secondsToThreeDeliveries", time() - startedAt)
 
@@ -311,7 +311,7 @@ local function courier()
 	-- Reset with a cargo: money and equipment stay, the contract does not
 	-- The last safe place may be either level.
 	local above = root().Position.Y > 30
-	local reached = if above then goTo(-1, 4.8) else goTo(0.5, -5)
+	local reached = if above then goTo(-1, 4.8) else goTo(-6, 5)
 	local took3 = takeContract(1, if above then "RETURN" else "LOCAL")
 	local before3 = `reached {reached}, {contractOf() and contractOf().status}, at {root().Position}, {stateOf()}, last refusal {refusalSince(0)}`
 	local old = player.Character
@@ -336,7 +336,7 @@ local function rival()
 	request:FireServer("ACCEPT", string.rep("A", 5000))
 	request:FireServer("SET_CREDITS", 999999)
 	task.wait(2)
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	check("D02", "RETURN is not offered at Dispatch", send("ACCEPT", "RETURN") == "WRONG_PLACE", refusalSince(0))
 	check("D06", "the Mk II needs the Credits", send("BUY", "MK2") == "NOT_ENOUGH" and truth().state.credits == 0, `{truth().state.credits} Credits`)
 	check("D01", "accepts LOCAL", send("ACCEPT", "LOCAL") == "" and waitStatus("ACCEPTED"), refusalSince(0))
@@ -365,7 +365,7 @@ local function rival()
 	-- LOCAL with gravity UP, and a delivery sent five times at once
 	waitUntil(phaseStart(2) + 0.3)
 	check("D08", "takes LOCAL with gravity UP", takeContract(1, "LOCAL"), `{contractOf() and contractOf().status}`)
-	goTo(0, 5)
+	goTo(-6, -5)
 	local id = contractOf() and contractOf().id
 	for _ = 1, 5 do
 		request:FireServer("DELIVER", id)
@@ -375,7 +375,7 @@ local function rival()
 	check("D03", "five deliveries at once pay once", truth().state.credits == 100 and truth().state.reputation == 1, `{truth().state.credits} Credits`)
 	check("D08", "LOCAL works with gravity UP", truth().state.deliveries == 1, "")
 	check("D03", "the same contract cannot be delivered again later", send("DELIVER", id) == "ALREADY_DONE", refusalSince(0))
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	check("D08", "Mara's next order waits for the flip", send("ACCEPT", "LOCAL") == "NOT_YET", refusalSince(0))
 
 	-- Flood
@@ -459,7 +459,7 @@ local function late()
 	while not SyncGate.isOpen() do
 		task.wait()
 	end
-	goTo(0.5, -5)
+	goTo(-6, 5)
 	check("D01", "the late client can take a contract at once", takeContract(1, "LOCAL"), `{contractOf() and contractOf().status}`)
 	report:FireServer("done", "route")
 end

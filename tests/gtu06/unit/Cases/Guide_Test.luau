@@ -12,6 +12,11 @@ return function(t: any)
 	local test, expect = t.test, t.expect
 	local HIP = Vector3.new(0, 3, 0)
 	local places = HomeWard.places
+	local body = OverlapParams.new()
+	body.RespectCanCollide = true
+	for _, player in game:GetService("Players"):GetPlayers() do
+		body:AddToFilter(player.Character or {})
+	end
 
 	-- The corners of the way from here, as long as this phase lasts, and the last step of it.
 	local function follow(target: Vector3, phase: string, from: Vector3): ({ Vector3 }, any)
@@ -39,7 +44,7 @@ return function(t: any)
 	end)
 
 	test("who is out on the street when it turns is led along it to the next roof", function()
-		local roofs = { places.dispatch, places.mara, places.clock, places.garden, places.marketFront }
+		local roofs = { places.dispatch, places.mara, places.clock, places.garden, places.marketFront, places.shelter, places.awning, places.mouth, places.mouthWest, places.porch }
 		for _, target in { Vector3.new(-246, 91, -55), Vector3.new(90, 0, -21), Vector3.new(-160, -16, 73) } do
 			local way = Wayfinder.to(Atlas.map, target, "UP") :: any
 			for _, from in { places.street, places.launch, places.corner, places.square, Vector3.new(-44, 0, -4), Vector3.new(-44, 0, 3), Vector3.new(-22, 0, 0) } do
@@ -50,7 +55,9 @@ return function(t: any)
 					expect.truthy(step)
 					expect.truthy(step.left < least + 1) -- the marker never runs away
 					least = math.min(least, step.left)
-					expect.truthy(math.abs(at.Z) < 12 or arrived) -- the houses stand 14 studs from the middle
+					for _, part in workspace:GetPartBoundsInBox(CFrame.new(at + Vector3.new(0, 0.6, 0)), Vector3.new(1, 2, 1), body) do
+						error(`from {from} the marker leads through {part:GetFullName()} at {at}`)
+					end
 					for _, roof in roofs do
 						arrived = arrived or ((at - HIP - roof) * Vector3.new(1, 0, 1)).Magnitude < 2
 					end

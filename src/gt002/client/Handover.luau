@@ -38,6 +38,7 @@ type Show = {
 	stamped: boolean,
 }
 
+local PAPER_NEAR, PAPER_FULL = 7, 11 -- studs from the camera: nearer than this the paper would only cover the view
 local JUST_NOW = 1.5 -- seconds: a parcel that was on the back this recently is the one of the receipt
 local LATE = 0.6 -- a model that is not there by then does not fly any more
 local LOCK_SECONDS = 0.42
@@ -326,7 +327,9 @@ local function draw(show: Show, now: number)
 		part.CFrame = at * piece.offset
 		part.Transparency = piece.clear + (1 - piece.clear) * frame.fade
 	end
-	show.slip.Scale = if still then (if frame.slip > 0 and frame.fade < 1 then 1 else 0) else frame.slip * (1 - frame.fade)
+	local camera = workspace.CurrentCamera
+	local away = if camera then (camera.CFrame.Position - show.way.to).Magnitude else PAPER_FULL
+	show.slip.Scale = math.clamp((away - PAPER_NEAR) / (PAPER_FULL - PAPER_NEAR), 0, 1) * if still then (if frame.slip > 0 and frame.fade < 1 then 1 else 0) else frame.slip * (1 - frame.fade)
 	show.stamp.Visible = frame.stamp > 0
 	show.press.Scale = if still then 1 else 1.7 - 0.7 * frame.stamp
 	if frame.stamp >= 1 and not show.stamped then

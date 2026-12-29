@@ -605,7 +605,7 @@ public static partial class OldUptown
         foreach (double[] at in new double[][] { V(-81.5, 0, -37.5), V(-73, 0, -37), V(-60.5, 0, -37.5) }) CafeTable(k, at[0], at[2]);
         // benches round the tree, the notice board and a cart
         Bench(k, -66, 13.2, 0); Bench(k, -60.9, 8, 90); Bench(k, -66, 2.8, 180); Bench(k, -71.1, 8, -90);
-        foreach (double[] p in new double[][] { V(-52.4, 0, 27.2), V(-64.2, 0, -21.8), V(-52, 0, 13.4) }) Planter(k, p[0], p[2]);
+        foreach (double[] p in new double[][] { V(-55.6, 0, 27.4), V(-64.2, 0, -21.8), V(-52, 0, 13.4) }) Planter(k, p[0], p[2]);
         Cart(k, -57.2, -17.5, 28); Crate(k, -53.0, 0, -19.6, 1.0, 10); Crate(k, -52.8, 1.8, -19.4, 0.75, 34); Barrel(k, -52.4, -22.3, 0.95, false);
         foreach (double z in new double[] { 17.2, 23.6 }) Barrel(k, -51.6, z, 0.9, z < 20);
         // pennants from the tower to the corner houses

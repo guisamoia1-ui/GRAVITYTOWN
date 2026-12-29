@@ -88,7 +88,7 @@ return function(t: any)
 	test("the open way joins the counters, the square, the lane, the yard and the shaft walk", function()
 		for name, place in {
 			tower = TOWER, market = MARKET, counter = Vector2.new(-72, -8), launch = Vector2.new(-34, 0), lane = Vector2.new(-20, -37),
-			yard = Vector2.new(0, 31), garden = Vector2.new(-84, 2), shaftNorth = Vector2.new(40, -16), shaftSouth = Vector2.new(40, 16),
+			hall = Vector2.new(-15, 31), garden = Vector2.new(-84, 2), shaftNorth = Vector2.new(40, -16), shaftSouth = Vector2.new(40, 16),
 		} do
 			local length = way(SPAWN, place, false)
 			if length == nil or length > 130 then
@@ -125,7 +125,7 @@ return function(t: any)
 				end
 				if inside and fits[cell(x, z)] then
 					places += 1
-					if not solidAbove(here, 14) then
+					if not solidAbove(here, 90) then -- the vault of the terminal is 80 studs up (GT-B01); before, no roof was higher than 14
 						error(`no roof over {here}`)
 					end
 				end
@@ -146,7 +146,7 @@ return function(t: any)
 
 	test("the block leaves the flight and the laboratory alone", function()
 		for y = 2, 58, 4 do
-			for _, spot in { Vector3.new(34, y, 0), Vector3.new(26, y, -8), Vector3.new(42, y, 8), Vector3.new(-34, y, 0), Vector3.new(-42, y, 7), Vector3.new(-26, y, -7), Vector3.new(0, y, 36), Vector3.new(-8, y, 36), Vector3.new(8, y, 36), Vector3.new(0, y, -36) } do
+			for _, spot in { Vector3.new(34, y, 0), Vector3.new(26, y, -8), Vector3.new(42, y, 8), Vector3.new(-34, y, 0), Vector3.new(-42, y, 7), Vector3.new(-26, y, -7), Vector3.new(0, y, -36) } do -- the yard at z 36 is the covered hall of the terminal since GT-B01
 				expect.equal(ZoneRules.containsAny(newZones, spot), false)
 			end
 		end

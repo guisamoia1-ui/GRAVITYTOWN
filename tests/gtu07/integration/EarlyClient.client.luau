@@ -27,7 +27,7 @@ local scripts = player:WaitForChild("PlayerScripts")
 local SyncGate = require(scripts:WaitForChild("GravityLabClient"):WaitForChild("SyncGate")) :: any
 local Courier = require(scripts:WaitForChild("GravityTownClient"):WaitForChild("Courier")) :: any
 
-local DISPATCH, MARA = Vector3.new(0.5, 0, -6.8), Vector3.new(0, 0, 6.8)
+local DISPATCH, MARA = Vector3.new(-6, 0, 6.8), Vector3.new(-6, 0, -6.8)
 local AHEAD = DeliveryConfig.Interaction.ServerRange + 2.5 -- out of the server's reach, on any network
 local PATIENCE = 2.5
 

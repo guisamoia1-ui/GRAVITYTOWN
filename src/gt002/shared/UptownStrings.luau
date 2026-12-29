@@ -58,7 +58,7 @@ local en: { [string]: string } = {
 
 	["shift.progress"] = "FIRST SHIFT  {marks}",
 	["shift.take.LOCAL"] = "Report to Dispatch",
-	["shift.take.LOCAL.hint"] = "Your first shift starts at the green counter.",
+	["shift.take.LOCAL.hint"] = "Your first shift starts at the counter under the DISPATCH sign.",
 	["shift.pickup.LOCAL"] = "Take the box. The lock closes once it is on your back.",
 	["shift.carry.LOCAL"] = "Mara's kiosk is right across the street.",
 	["shift.take.TOWER"] = "Take the Clock Parts",

@@ -339,7 +339,7 @@ public static partial class OldUptown
         }
         k.F = KitFrame.Facing(-38, 0, 34.2, 180, false); Balustrade(k, 0.6, 7.6, Gallery, 0); World(k); // the end of the gallery, over the porch
         // the post with the sign of the gallery
-        k.Box(Trim, -10.9, 0, 38.4, -9.7, 0.7, 39.6, "d"); k.Tube(Green, V(-10.3, 0.7, 39), V(-10.3, 13.4, 39), 0.26, 0.2, 10, false); k.Ball(Gilt, -10.3, 13.7, 39, 0.36, 0.42, 0.36, 9, 6); foreach (double y in new double[] { 1.2, 6, 12.2 }) k.Tube(Gilt, V(-10.3, y, 39), V(-10.3, y + 0.3, 39), 0.36, 0.36, 10, true); k.Bar(Green, V(-10.3, 12.8, 39), V(-18.4, 12.8, 39), 0.26); k.Bar(Green, V(-10.3, 10.6, 39), V(-12.4, 12.7, 39), 0.18);
+        k.Box(Trim, -10.9, 0, 48.4, -9.7, 0.7, 49.6, "d"); k.Tube(Green, V(-10.3, 0.7, 49), V(-10.3, 13.4, 49), 0.26, 0.2, 10, false); k.Ball(Gilt, -10.3, 13.7, 49, 0.36, 0.42, 0.36, 9, 6); foreach (double y in new double[] { 1.2, 6, 12.2 }) k.Tube(Gilt, V(-10.3, y, 49), V(-10.3, y + 0.3, 49), 0.36, 0.36, 10, true); k.Bar(Green, V(-10.3, 12.8, 49), V(-18.4, 12.8, 49), 0.26); k.Bar(Green, V(-10.3, 10.6, 49), V(-12.4, 12.7, 49), 0.18);
     }
 
     // --- the ends of the hall ---------------------------------------------------------------------------------------
@@ -348,10 +348,10 @@ public static partial class OldUptown
     static void TerminalEnd(CityKit k)
     {
         k.F = KitFrame.Facing(HallEast, 0, HallSouth, 180, false); double wide = HallEast - HallWest; List<Opening> holes = new List<Opening>(); // u = 48 - x
-        holes.Add(new Opening(0.7, 10.3, 0, 17, 4.8)); holes.Add(new Opening(20.7, 32.3, 0, 18.5, 5.8)); holes.Add(new Opening(63.5, 74.5, 25.5, 42, 5.5)); holes.Add(new Opening(78, 89, 25.5, 42, 5.5)); holes.Add(new Opening(16, 27, 25.5, 42, 5.5)); holes.Add(new Opening(2, 13, 25.5, 42, 5.5));
+        holes.Add(new Opening(0.7, 10.3, 0, 17, 4.8)); holes.Add(new Opening(20.7, 32.3, 0, 18.5, 5.8)); holes.Add(new Opening(66.4, 77.4, 25.5, 42, 5.5)); holes.Add(new Opening(80.2, 91.2, 25.5, 42, 5.5)); holes.Add(new Opening(16, 27, 25.5, 42, 5.5)); holes.Add(new Opening(2, 13, 25.5, 42, 5.5));
         k.Wall(Ashlar, 0, -2, wide, Spring, 0, holes); foreach (Opening o in holes) { k.Reveal(Trim, o, 0, 2, o.V0 > 1); RingBothArch(k, o); if (o.V0 > 1) GlazedArch(k, o, -1, 4); }
         k.Box(Trim, 0, 24, 0, wide, 24.7, 0.45, "b"); k.Box(Trim, 0, Spring - 1.8, 0, wide, Spring - 0.8, 0.9, "b"); k.Box(Trim, 0, Spring - 0.8, 0, wide, Spring, 1.5, "b"); foreach (double u in new double[] { 11.2, 19.8, 33.2 }) k.Box(Trim, u - 0.5, 0, 0, u + 0.5, 3, 0.5, "bd"); k.Box(Trim, 62, 0, 0, wide, 2.2, 0.55, "bd");
-        foreach (double u in new double[] { 66, 76, 86 }) { k.Picture("WindowLit_B", V(u - 3, 3.4, 0.05), V(u + 3, 3.4, 0.05), V(u + 3, 11, 0.05), V(u - 3, 11, 0.05)); k.Ring(Trim, u, 11, 3, 3.6, 0, 0.3, 0, 180, 12, 1); k.Box(Trim, u - 3.6, 3.0, 0, u + 3.6, 3.4, 0.6, "b"); k.Box(Green, u - 0.1, 3.4, 0.05, u + 0.1, 11, 0.2, "b"); foreach (double v in new double[] { 6, 8.5 }) k.Box(Green, u - 3, v - 0.1, 0.05, u + 3, v + 0.1, 0.2, "b"); foreach (double s in new double[] { -3.3, 3.3 }) k.Box(Trim, u + s - 0.3, 3.4, 0, u + s + 0.3, 11, 0.3, "b"); }
+        foreach (double u in new double[] { 69.4, 78.9, 88.4 }) { k.Picture("WindowLit_B", V(u - 3, 3.4, 0.05), V(u + 3, 3.4, 0.05), V(u + 3, 11, 0.05), V(u - 3, 11, 0.05)); k.Ring(Trim, u, 11, 3, 3.6, 0, 0.3, 0, 180, 12, 1); k.Box(Trim, u - 3.6, 3.0, 0, u + 3.6, 3.4, 0.6, "b"); k.Box(Green, u - 0.1, 3.4, 0.05, u + 0.1, 11, 0.2, "b"); foreach (double v in new double[] { 6, 8.5 }) k.Box(Green, u - 3, v - 0.1, 0.05, u + 3, v + 0.1, 0.2, "b"); foreach (double s in new double[] { -3.3, 3.3 }) k.Box(Trim, u + s - 0.3, 3.4, 0, u + s + 0.3, 11, 0.3, "b"); }
         k.F = KitFrame.Facing(HallWest, 0, HallSouth + 2, 0, false); List<Opening> back = new List<Opening>(); foreach (Opening o in holes) back.Add(new Opening(wide - o.U1, wide - o.U0, o.V0, o.V1, o.Rise)); k.Wall(Ashlar, 0, -6, wide, Spring + 1, 0, back); foreach (Opening o in back) RingBothArch(k, o); k.Box(Trim, 0, Spring - 0.6, 0, wide, Spring + 1, 1, "b"); World(k);
     }
 
@@ -378,7 +378,7 @@ public static partial class OldUptown
     // A dial of stone, brass and milk glass. The hand is drawn by the game: it shows the gravity (TowerClock.luau).
     static void Dial(CityKit k, double u, double v, double w, double r)
     {
-        double[] at = V(u, v, w); k.Lathe(Trim, at, V(0, 0, 1), 40, new double[] { r + 2.0, 0 }, new double[] { r + 2.0, 0.7 }, new double[] { r + 1.5, 1.1 }, new double[] { r + 1.0, 1.1 }); k.Lathe(Gilt, at, V(0, 0, 1), 40, new double[] { r + 1.0, 0.4 }, new double[] { r + 0.95, 1.5 }, new double[] { r + 0.35, 1.5 }, new double[] { r + 0.1, 0.7 });
+        double[] at = V(u, v, w); k.Lathe(Trim, at, V(0, 0, 1), 40, new double[] { r + 1.6, -1 }, new double[] { r + 1.6, 0.7 }, new double[] { r + 1.25, 1.1 }, new double[] { r + 0.9, 1.1 }); k.Lathe(Gilt, at, V(0, 0, 1), 40, new double[] { r + 0.9, 0.4 }, new double[] { r + 0.85, 1.5 }, new double[] { r + 0.35, 1.5 }, new double[] { r + 0.1, 0.7 });
         k.Colour("#f3e6c6"); k.Disc(CityKit.Paint, u, v, w + 0.7, r + 0.12, 40); double f = w + 0.73; k.Colour("#e4d1a4"); k.Ring(CityKit.Paint, u, v, r * 0.55, r * 0.6, f, f + 0.005, 0, 360, 40, 1); k.Ring(CityKit.Paint, u, v, 0, r * 0.3, f, f + 0.005, 0, 360, 24, 1);
         k.Colour("#c9853a"); k.Ring(CityKit.Paint, u, v, r * 0.9, r * 0.97, f, f + 0.01, 90, 150, 10, 1); k.Colour("#8d2f28"); k.Ring(CityKit.Paint, u, v, r * 0.9, r * 0.97, f, f + 0.02, 90, 120, 6, 1);
         for (int i = 0; i < 60; i++) { double g = i * Math.PI / 30, x = Math.Sin(g), y = Math.Cos(g), t = i % 5 == 0 ? 0.13 : 0.045, a = r * 0.88, b = r * 0.98; k.Colour("#2a2621"); k.Face(CityKit.Paint, V(u + x * a - y * t, v + y * a + x * t, f + 0.04), V(u + x * a + y * t, v + y * a - x * t, f + 0.04), V(u + x * b + y * t, v + y * b - x * t, f + 0.04), V(u + x * b - y * t, v + y * b + x * t, f + 0.04)); }
@@ -400,10 +400,10 @@ public static partial class OldUptown
         k.Box(Trim, u - half - 0.7, v0 - 0.7, w, u + half + 0.7, v0, w + 0.8, "b"); k.Box(Green, u - 0.09, v0, w + 0.05, u + 0.09, v1 - 0.4, w + 0.25, "b"); for (double v = v0 + 2.4; v < spring; v += 2.4) k.Box(Green, u - half, v - 0.08, w + 0.05, u + half, v + 0.08, w + 0.2, "b");
     }
 
-    // The clock tower, 26 wide, front at z = 122. It carries the end of the roof and rises through it.
+    // The clock tower, 29 wide, front at z = 122. It carries the end of the roof and rises through it.
     static void TerminalTower(CityKit k)
     {
-        const double cx = 1, front = 122, half = 13, dial = 50; double[] tops = { 19.5, 37.4, 62.4, 84, 108 }; double cz = front + half; k.Seed(1201);
+        const double cx = 0, front = 122, half = 14.4, dial = 50.8; double[] tops = { 19.5, 37.4, 64.2, 84, 108 }; double cz = front + half; k.Seed(1201);
         for (int side = 0; side < 4; side++) // 0 looks south, 1 east, 2 north into the hall, 3 west
         {
             double yaw = side * 90, a = yaw * Math.PI / 180; k.F = KitFrame.Facing(cx + Math.Sin(a) * half, 0, cz + Math.Cos(a) * half, yaw, false); bool hall = side == 2; List<Opening> holes = new List<Opening>(); if (hall) holes.Add(new Opening(-6, 6, 0, 16.5, 6));
@@ -418,9 +418,9 @@ public static partial class OldUptown
             }
             else k.Box(Trim, -half, -4, 0, half, 2.4, 0.5, "bd");
             for (int i = -1; i <= 1; i++) Lancet(k, i * 5.2, 23.2, 35, 1.7, 0); k.Box(Trim, -9.6, 21.6, 0, 9.6, 22.4, 0.9, "b");
-            Dial(k, 0, dial, 0.1, 10.3); foreach (double s in new double[] { -1, 1 }) foreach (double t in new double[] { -1, 1 }) { k.Ring(Gilt, s * 9.3, dial + t * 9.9, 0.5, 0.95, 0, 0.35, 0, 360, 12, 1); }
+            Dial(k, 0, dial, 1.0, 12);
             foreach (double u in new double[] { -5.2, 0, 5.2 }) { Lancet(k, u, 66.5, 81, 1.6, 0); Lancet(k, u, 88.5, 105, 1.7, 0); }
-            for (int i = 0; i < 9; i++) k.Box(Trim, -half + i * 3.1 + 0.2, 106.4, 0, -half + i * 3.1 + 0.9, 108, 1.1, "bt"); for (int i = 0; i < 8; i++) k.Box(Trim, -half + 0.4 + i * 3.3, 109.5, -0.9, -half + 2.4 + i * 3.3, 112.2, 0.6, "d"); k.Box(Trim, -half - 0.3, 109, -1, half + 0.3, 109.8, 0.8, "d");
+            for (int i = 0; i < 9; i++) k.Box(Trim, -half + i * 3.45 + 0.2, 106.4, 0, -half + i * 3.45 + 0.9, 108, 1.1, "bt"); for (int i = 0; i < 8; i++) k.Box(Trim, -half + 0.4 + i * 3.7, 109.5, -0.9, -half + 2.4 + i * 3.7, 112.2, 0.6, "d"); k.Box(Trim, -half - 0.3, 109, -1, half + 0.3, 109.8, 0.8, "d");
             // a gable with a small rose before the spire
             k.Face(Ashlar, V(-5.5, 110, 0.4), V(5.5, 110, 0.4), V(0, 122, 0.4)); k.Bar(Trim, V(-5.9, 110, 0.4), V(0, 122.6, 0.4), 0.9); k.Bar(Trim, V(5.9, 110, 0.4), V(0, 122.6, 0.4), 0.9); k.Ring(Trim, 0, 113.8, 1.7, 2.3, 0.4, 0.8, 0, 360, 16, 1); k.Disc("SkyGlow", 0, 113.8, 0.45, 1.75, 16); k.Ball(Gilt, 0, 123.4, 0.4, 0.5, 0.7, 0.5, 8, 6);
         }
@@ -429,7 +429,7 @@ public static partial class OldUptown
             for (int i = 0; i < 4; i++) { double[] from = { 0, 38, 63, 85 }, to = { 38, 63, 85, 114 }, r = { 2.6, 2.45, 2.3, 2.15 }; k.Tube(Ashlar, V(x, from[i] - (i == 0 ? 4 : 0), z), V(x, to[i], z), r[i], r[i], 8, false); k.Tube(Trim, V(x, to[i] - 1.2, z), V(x, to[i], z), r[i] + 0.4, r[i] + 0.7, 8, true); }
             k.Tube("RoofMetal", V(x, 114, z), V(x, 129, z), 2.7, 0.06, 8, true); k.Ball(Gilt, x, 129.4, z, 0.42, 0.7, 0.42, 7, 5);
         }
-        double e = 11; double[] peak = V(cx, 154, cz); double[][] q = { V(cx - e, 109.6, cz + e), V(cx + e, 109.6, cz + e), V(cx + e, 109.6, cz - e), V(cx - e, 109.6, cz - e) }; for (int i = 0; i < 4; i++) { k.Face("RoofMetal", q[i], q[(i + 1) % 4], peak); k.Bar(Gilt, q[i], peak, 0.34); }
+        double e = 12.4; double[] peak = V(cx, 154, cz); double[][] q = { V(cx - e, 109.6, cz + e), V(cx + e, 109.6, cz + e), V(cx + e, 109.6, cz - e), V(cx - e, 109.6, cz - e) }; for (int i = 0; i < 4; i++) { k.Face("RoofMetal", q[i], q[(i + 1) % 4], peak); k.Bar(Gilt, q[i], peak, 0.34); }
         k.Tube(Gilt, V(cx, 153, cz), V(cx, 162, cz), 0.35, 0.06, 8, false); k.Ball(Gilt, cx, 156, cz, 1, 1, 1, 10, 8);
     }
 
@@ -580,7 +580,7 @@ public static partial class OldUptown
         const double mx = 5, mz = 65; k.F = KitFrame.Facing(mx, 0, mz, 180, false); List<Opening> mouth = new List<Opening>(); mouth.Add(new Opening(-2.6, 2.6, 2.2, 7.4, 2.4)); k.Wall(Green, -5.6, 0, 5.6, 13, 0, mouth); k.Reveal(Dark, mouth[0], 0, 4, true); k.Face(Dark, V(-2.6, 2.2, -4), V(2.6, 2.2, -4), V(2.6, 7.4, -4), V(-2.6, 7.4, -4));
         k.Ring(Gilt, 0, 5.0, 2.6, 3.3, 0, 0.45, 0, 180, 16, 1); k.Box(Gilt, -3.3, 2.2, 0, -2.6, 5, 0.45, "b"); k.Box(Gilt, 2.6, 2.2, 0, 3.3, 5, 0.45, "b"); Frame(k, Gilt, -5.6, 0, 5.6, 13, 0, 0.35, 0.3); Rivets(k, -4.8, 4.8, 12.2, 0.05, 12); foreach (double u in new double[] { -4.9, 4.9 }) RivetsUp(k, u, 1, 11.4, 0.05, 10);
         k.Clock(0, 10.2, 0.05, 1.35, 9.2, 0.3); Gear(k, -3.9, 9.4, 0.1, 1.15, 12, Gilt); Gear(k, 3.9, 9.4, 0.1, 1.15, 12, CityKit.Copper); foreach (double u in new double[] { -4.6, 4.6 }) { k.Bar(Dark, V(u, 7, 0), V(u, 7, 1.5), 0.16); k.Lantern(u, 7, 1.4, 0.2, 0.9); }
-        World(k); k.Box(Green, mx - 5.6, 0, mz, mx + 5.6, 13, mz + 11, "df"); foreach (double s in new double[] { -5.65, 5.65 }) { k.Box(Gilt, mx + s - 0.1, 6, mz + 0.4, mx + s + 0.1, 6.4, mz + 10.6); k.Box(Gilt, mx + s - 0.1, 12.4, mz, mx + s + 0.1, 13, mz + 11); }
+        World(k); k.Box(Green, mx - 5.6, 0, mz, mx + 5.6, 13, mz + 11, "db"); foreach (double s in new double[] { -5.65, 5.65 }) { k.Box(Gilt, mx + s - 0.1, 6, mz + 0.4, mx + s + 0.1, 6.4, mz + 10.6); k.Box(Gilt, mx + s - 0.1, 12.4, mz, mx + s + 0.1, 13, mz + 11); }
         k.F = KitFrame.Facing(mx - 5.6, 0, mz, -90, false); foreach (double u in new double[] { 3.2, 7.8 }) { k.Picture("WindowLit_A", V(u - 1.2, 7.4, 0.05), V(u + 1.2, 7.4, 0.05), V(u + 1.2, 11, 0.05), V(u - 1.2, 11, 0.05)); Frame(k, Gilt, u - 1.4, 7.2, u + 1.4, 11.2, 0, 0.2, 0.15); } Gear(k, 5.5, 3.4, 0.05, 1.9, 16, Gilt); World(k);
         k.Tube(CityKit.Copper, V(mx - 3, 13, mz + 7), V(mx - 3, 19, mz + 7), 0.7, 0.7, 12, false); k.Tube(Gilt, V(mx - 3, 18.4, mz + 7), V(mx - 3, 19.4, mz + 7), 1.0, 1.1, 12, true); k.Tube(CityKit.Copper, V(mx + 3, 13, mz + 4), V(mx + 3, 15, mz + 4), 1.6, 1.2, 14, true); k.Tube(Gilt, V(mx + 3, 15, mz + 4), V(mx + 3, 15.5, mz + 4), 0.6, 0.6, 10, true);
         // the chute from the machine to the round sorter
@@ -609,6 +609,13 @@ public static partial class OldUptown
         k.Colour("#5c1f24"); k.Box(CityKit.Paint, 1.0, h, -1.5, 2.7, h + 0.16, -0.3, "d"); k.Colour("#f0e6cd"); k.Box(CityKit.Paint, 1.08, h + 0.16, -1.44, 2.62, h + 0.24, -0.36, "d"); k.Box(CityKit.Paint, -2.6, h, -1.2, -1.7, h + 0.03, -0.4, "d");
         foreach (double u in new double[] { -w + 0.2, w - 0.2 }) { k.Tube(Gilt, V(u, h, -1.9), V(u, h + 7.4, -1.9), 0.13, 0.13, 8, false); k.Lantern(u, h + 5.6, -1.1, 0.2, 0.85); k.Bar(Gilt, V(u, h + 5.6, -1.9), V(u, h + 5.6, -1.1), 0.1); }
         k.Box(Dark, -w, h + 6.3, -2.05, w, h + 8.3, -1.75); foreach (double s in new double[] { 1, -1 }) { KitFrame f = k.F; double[] at = f.Point(V(0, 0, -1.9)); k.F = new KitFrame(at[0], at[1], at[2], f.U, f.Turn(V(0, 0, s))); Frame(k, Gilt, -w, h + 6.3, w, h + 8.3, 0.15, 0.16, 0.1); k.F = f; }
+        World(k); // the glass awning between the counter and the mouth of the hall: a dry way that both phases hold
+        const double x0 = -20.4, x1 = -12, z0 = 4.2, z1 = 12.7, low = 11.4, high = 12.7; GlassRoof(k, Clear, V(x0, low, z0), V(x1, low, z0), V(x1, high, z1), V(x0, high, z1));
+        for (int i = 0; i <= 4; i++) { double x = x0 + (x1 - x0) * i / 4; k.Bar(Green, V(x, low, z0), V(x, high, z1), i % 4 == 0 ? 0.42 : 0.2); }
+        k.Bar(Green, V(x0, low, z0), V(x1, low, z0), 0.5); k.Bar(Gilt, V(x0 - 0.1, low + 0.34, z0 - 0.1), V(x1, low + 0.34, z0 - 0.1), 0.16); k.Bar(Green, V(x0, high, z1), V(x1, high, z1), 0.42); k.Bar(Gilt, V(x0 - 0.1, low + 0.34, z0), V(x0 - 0.1, high + 0.34, z1), 0.16);
+        for (int i = 0; i < 9; i++) { double x = x0 + 0.5 + i * 0.93; k.Bar(Gilt, V(x, low - 0.2, z0), V(x, low - 0.85, z0), 0.1); }
+        foreach (double z in new double[] { z0 + 0.3, z1 - 0.3 }) { double y = z < 8 ? low : high; k.Box(Trim, x0 - 0.5, 0, z - 0.7, x0 + 0.9, 0.8, z + 0.7, "d"); k.Tube(Green, V(x0 + 0.2, 0.8, z), V(x0 + 0.2, y, z), 0.27, 0.22, 10, false); foreach (double c in new double[] { 1.3, 6.2, y - 1 }) k.Tube(Gilt, V(x0 + 0.2, c, z), V(x0 + 0.2, c + 0.3, z), 0.38, 0.38, 10, true); k.Bar(Green, V(x0 + 0.2, y - 2.6, z), V(x0 + 2.4, y - 0.1, z), 0.2); }
+        k.Lantern(-16.2, low - 0.4, z0 + 3.4, 0.35, 1.3);
         World(k);
     }
 
@@ -735,14 +742,14 @@ public static partial class OldUptown
     static void TerminalLife(CityKit k)
     {
         World(k); k.Seed(1501);
-        foreach (double[] c in new double[][] { V(-14.6, 1.15, 24.6), V(-17.2, 0.95, 24.9), V(-15.8, 0.85, 27.0), V(-24.6, 1.2, 25.6), V(-24.8, 0.9, 22.9), V(-13.0, 1.1, 52.6), V(-10.6, 0.9, 53.0), V(-12.8, 0.9, 55.0), V(-34, 1.15, 62), V(-34.4, 0.95, 64.6), V(-31.6, 0.9, 62.6), V(11, 0.95, 68), V(-3.4, 1.1, 80), V(-1, 0.95, 80.4), V(29.8, 1.1, 40), V(30.2, 0.9, 42.4), V(34.2, 1.0, 66), V(-26, 1.05, 98), V(-28.4, 0.9, 98.4) }) Crate(k, c[0], 0.05, c[2], c[1], k.Between(-14, 14));
-        Crate(k, -14.8, 2.13, 24.7, 0.85, 17); Crate(k, -24.7, 2.2, 25.5, 0.85, -12); Crate(k, -12.8, 2.05, 52.8, 0.8, 21); Crate(k, -34.1, 2.15, 62.2, 0.85, -18); Crate(k, -3.2, 2.05, 80.1, 0.8, 12);
-        foreach (double[] p in new double[][] { V(-17, 1.77, 24.9), V(-13.2, 0.05, 27.2), V(-10.6, 1.7, 53.0), V(-22.4, 0.05, 26.6), V(-22.2, 0.05, 24.6), V(10.9, 1.78, 68), V(-1, 1.78, 80.3), V(30, 2.05, 40.1), V(-31.5, 1.7, 62.5), V(-28.4, 1.7, 98.4), V(-24, 0.05, 97) }) Parcel(k, p[0], p[1], p[2], k.Between(1.2, 1.8), k.Between(0.9, 1.5), k.Between(1.1, 1.6), k.Between(-40, 40));
+        foreach (double[] c in new double[][] { V(-28.6, 1.15, 37.6), V(-31.2, 0.95, 37.7), V(-29.9, 0.85, 35.4), V(-24.6, 1.2, 25.6), V(-24.8, 0.9, 22.9), V(-26.5, 1.1, 51.0), V(-24.1, 0.9, 51.4), V(-26.3, 0.9, 53.4), V(-34, 1.15, 62), V(-34.4, 0.95, 64.6), V(-31.6, 0.9, 62.6), V(11, 0.95, 68), V(-3.4, 1.1, 80), V(-1, 0.95, 80.4), V(29.8, 1.1, 40), V(30.2, 0.9, 42.4), V(34.2, 1.0, 66), V(-26, 1.05, 98), V(-28.4, 0.9, 98.4) }) Crate(k, c[0], 0.05, c[2], c[1], k.Between(-14, 14));
+        Crate(k, -28.8, 2.35, 37.7, 0.85, 17); Crate(k, -24.7, 2.2, 25.5, 0.85, -12); Crate(k, -26.3, 2.05, 51.2, 0.8, 21); Crate(k, -34.1, 2.15, 62.2, 0.85, -18); Crate(k, -3.2, 2.05, 80.1, 0.8, 12);
+        foreach (double[] p in new double[][] { V(-31, 1.95, 37.7), V(-32.6, 0.05, 35.9), V(-24.1, 1.7, 51.4), V(-22.4, 0.05, 26.6), V(-22.2, 0.05, 24.6), V(10.9, 1.78, 68), V(-1, 1.78, 80.3), V(30, 2.05, 40.1), V(-31.5, 1.7, 62.5), V(-28.4, 1.7, 98.4), V(-24, 0.05, 97) }) Parcel(k, p[0], p[1], p[2], k.Between(1.2, 1.8), k.Between(0.9, 1.5), k.Between(1.1, 1.6), k.Between(-40, 40));
         // two luggage trolleys
         foreach (double[] c in new double[][] { V(9.4, 20, 34.5), V(-20, -35, 88) }) { KitFrame f = k.F; k.F = KitFrame.Facing(c[0], 0, c[2], c[1], false); k.Box("WoodLight", -1.6, 1.0, -2.8, 1.6, 1.25, 2.8); k.Box(Green, -1.7, 0.8, -2.9, 1.7, 1.0, 2.9); foreach (double w in new double[] { -2.0, 2.0 }) foreach (double u in new double[] { -1.75, 1.75 }) { KitFrame g = k.F; double[] at = g.Point(V(u, 0.62, w)); k.F = new KitFrame(at[0], at[1], at[2], g.U, g.Turn(V(u > 0 ? 1 : -1, 0, 0))); k.Ring(Dark, 0, 0, 0.42, 0.6, -0.12, 0.12, 0, 360, 14, 1); k.Ring(Gilt, 0, 0, 0, 0.2, 0, 0.2, 0, 360, 8, 1); k.F = g; } foreach (double u in new double[] { -1.4, 1.4 }) k.Bar(Gilt, V(u, 1.2, -2.7), V(u, 4.2, -3.3), 0.16); k.Bar(Gilt, V(-1.4, 4.2, -3.3), V(1.4, 4.2, -3.3), 0.18); Parcel(k, -0.5, 1.25, 1.2, 1.9, 1.5, 1.8, 8); Parcel(k, 0.5, 1.25, -1, 1.7, 1.9, 1.7, -10); Parcel(k, -0.3, 2.75, 1.1, 1.4, 1.0, 1.3, 25); k.F = f; }
-        foreach (double[] l in new double[][] { V(-24, 0, 17), V(11.2, 0, 24), V(32, 0, 34), V(-22, 0, 51), V(-9, 0, 58), V(11, 0, 84), V(-26, 0, 84), V(-9, 0, 104), V(32, 0, 76), V(32, 0, 100) }) HallLamp(k, l[0], l[2]);
-        foreach (double[] b in new double[][] { V(-30, 0, 57), V(-30, 0, 80), V(32, 90, 50), V(32, 90, 56), V(32, 90, 88), V(10.2, -90, 96), V(10.2, -90, 90) }) Bench(k, b[0], b[2], b[1]);
-        foreach (double[] t in new double[][] { V(-24, 0, 37), V(-10.8, 0, 32), V(-36, 0, 51), V(-22, 0, 104), V(11.4, 0, 110), V(-10, 0, 90), V(32, 0, 30.4) }) { k.Lathe(Trim, V(t[0], 0, t[2]), V(0, 1, 0), 14, new double[] { 1.7, 0 }, new double[] { 1.9, 1.7 }, new double[] { 1.6, 1.8 }, new double[] { 0, 1.7 }); k.Lathe(Gilt, V(t[0], 0, t[2]), V(0, 1, 0), 14, new double[] { 1.93, 1.5 }, new double[] { 2.0, 1.75 }, new double[] { 1.8, 1.85 }); for (int i = 0; i < 5; i++) { double a = i * 1.26; k.Bush(t[0] + Math.Cos(a) * 0.8, 1.6, t[2] + Math.Sin(a) * 0.8, 1.05, i % 2 == 0 ? "#f1e6d2" : null); } k.Bush(t[0], 2.4, t[2], 1.2, null); }
+        foreach (double[] l in new double[][] { V(-24, 0, 17), V(8.6, 0, 19.6), V(32, 0, 34), V(-17.6, 0, 50.6), V(-9, 0, 58), V(11, 0, 84), V(-26, 0, 84), V(-9, 0, 104), V(32, 0, 76), V(32, 0, 100) }) HallLamp(k, l[0], l[2]);
+        foreach (double[] b in new double[][] { V(-33, 0, 57), V(-33, 0, 80), V(32, 90, 50), V(32, 90, 56), V(32, 90, 88), V(10.2, -90, 96), V(10.2, -90, 90) }) Bench(k, b[0], b[2], b[1]);
+        foreach (double[] t in new double[][] { V(-20.6, 0, 36.6), V(-10.8, 0, 26), V(-36, 0, 51), V(-22, 0, 104), V(11.4, 0, 110), V(-10, 0, 90), V(32, 0, 30.4) }) { k.Lathe(Trim, V(t[0], 0, t[2]), V(0, 1, 0), 14, new double[] { 1.7, 0 }, new double[] { 1.9, 1.7 }, new double[] { 1.6, 1.8 }, new double[] { 0, 1.7 }); k.Lathe(Gilt, V(t[0], 0, t[2]), V(0, 1, 0), 14, new double[] { 1.93, 1.5 }, new double[] { 2.0, 1.75 }, new double[] { 1.8, 1.85 }); for (int i = 0; i < 5; i++) { double a = i * 1.26; k.Bush(t[0] + Math.Cos(a) * 0.8, 1.6, t[2] + Math.Sin(a) * 0.8, 1.05, i % 2 == 0 ? "#f1e6d2" : null); } k.Bush(t[0], 2.4, t[2], 1.2, null); }
         // the hanging lamps of the hall
         foreach (double z in new double[] { 34, 58, 82, 106 }) foreach (double x in new double[] { -19, 7 }) { double top = Spring + (VaultB - 3.4) * Math.Sqrt(1 - Math.Pow((x - 1) / (VaultA - 3.4), 2)), y = 33; k.Tube(Dark, V(x, y, z), V(x, top, z), 0.12, 0.12, 6, false); k.F = new KitFrame(x, y, z, V(0, 0, -1), V(0, 1, 0)); RingBoth(k, Gilt, 0, 0, 2.5, 2.85, 0.16, 0, 360, 20, 1); World(k); for (int i = 0; i < 4; i++) { double a = i * Math.PI / 2 + Math.PI / 4, cx = Math.Cos(a) * 2.7, cz = Math.Sin(a) * 2.7; k.Bar(Dark, V(x, y + 2.6, z), V(x + cx, y, z + cz), 0.14); k.Lantern(x + cx, y, z + cz, 0.35, 1.5); } k.Ball(Gilt, x, y + 2.6, z, 0.5, 0.5, 0.5, 9, 6); }
         // banners of the couriers on the tall columns
