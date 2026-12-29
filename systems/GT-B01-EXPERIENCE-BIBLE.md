@@ -1,5 +1,7 @@
 # GT-B01 — EXPERIENCE BIBLE: GRAVITYTOWN como um jogo de verdade
 
+> **D-FLOW-01:** [Gravity Flow & exploração vertical](GT-B02-GRAVITY-FLOW-EXPLORATION.md) detalha corrida expressiva, gancho amplo e descoberta; manter escopo de T1 em curso, prototipar gancho no começo de T2 após a revisão humana. Não é comprovação de gameplay nem alteração de gate.
+
 > **D-ART-01:** [canon visual aprovado](../references/VISUAL_CANON_LOCK.md) define a direção de arte vinculante. Reprodução de máxima fidelidade, não referência vaga. Identificar desvios técnicos reais e corrigir sem comprometer jogo/performace. As escolhas de game feel ainda são hipóteses a testar.
 Direção pós-S, 29/12/2026. Criadores priorizam game feel, dopamina saudável de maestria/recompensa, HUD limpa, terminal ferroviário, cidades verticais lindas e progressão inspirada em simulators. **Proposta de design, não features entregues.** Arte e mundo originais; não copiar anime, IP, UI ou jogo existente. Use [pranchas](../references/PHASE5_EXPERIENCE_BOARDS.md).
 ## Identidade / pilares
