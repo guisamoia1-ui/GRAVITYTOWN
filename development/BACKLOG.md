@@ -1,5 +1,9 @@
 # Backlog primário
 
+**Estado corrente (não confundir com linhas históricas):** GT-D01–04 M–P implementadas localmente / IN_REVIEW, não gate externo; GT-W01 Q, GT-W02 R, GT-W03 S READY após despacho; T+ planejado. GT-D-T1 P1 real: testes/QA externa pendentes; GT-D-F1 P2: ZIP único na próxima entrega; GT-D-T2: onboarding humano pendente; GT-D-V1 P2/T: diferenciar silhuetas, iluminação, materiais e redes visíveis de Downtown sem perder segurança; GT-W-ARCH P1 Q: separar região física da facção persistente, incluir validação de acesso/recompensa. GT-D-G1 e Tether frenagem opcional continuam backlog; não interromper a fila por estética.
+
+> **D-FAST-02 / D-WORLD-01 — direção atual, após P (29/12/2026):** fases 1–3 implementadas localmente; próxima fila **Q–S World Alpha**, autorizada para execução local isolada após o despacho do criador, sem revisão intermediária. [Despacho](../prompts/GT-W-AUTONOMOUS-Q-S-WORLD-ALPHA.md) · [Padrão enxuto](PRODUCTION_EFFICIENCY_V2.md) · [Revisão P](GT-D-REVIEW-WORLD-ALPHA.md). Prevalece sobre esperas de gate para início local de Q–S e cadência antiga de QA/vídeos/builds. U/D/W-GATE externos pendentes; não publicar, settings/API, DataStore real, gastos, merge main ou exclusão. P0/P1 crítico local bloqueia dependência. Um ZIP final, vídeo curto se viável. Fase 5 T+ ainda não iniciada.
+
 > **D-NIGHT-02 / 29/12:** [fila noturna M–P](../prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md) autorizável local isolada pelo despacho direto, U-GATE real pendente. GT-D01(M) → GT-D02(N) → GT-D03(O) → GT-D04(P), planejadas (não marcar concluída até evidência). [QA proporcional](PRODUCTION_EFFICIENCY_STANDARD.md). Linhas antigas com U-GATE como bloqueio de código local têm exceção explícita M–P. Sem Q–S ainda. Riscos de L permanecem abertos até validação específica.
 
 | ID | Prioridade | Estado inicial | Tarefa | Depende |

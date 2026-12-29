@@ -1,8 +1,10 @@
 # Estado do projeto
 
+> **D-FAST-02 / D-WORLD-01 — direção atual, após P (29/12/2026):** fases 1–3 implementadas localmente; próxima fila **Q–S World Alpha**, autorizada para execução local isolada após o despacho do criador, sem revisão intermediária. [Despacho](prompts/GT-W-AUTONOMOUS-Q-S-WORLD-ALPHA.md) · [Padrão enxuto](development/PRODUCTION_EFFICIENCY_V2.md) · [Revisão P](development/GT-D-REVIEW-WORLD-ALPHA.md). Prevalece sobre esperas de gate para início local de Q–S e cadência antiga de QA/vídeos/builds. U/D/W-GATE externos pendentes; não publicar, settings/API, DataStore real, gastos, merge main ou exclusão. P0/P1 crítico local bloqueia dependência. Um ZIP final, vídeo curto se viável. Fase 5 T+ ainda não iniciada.
+
 > **D-FAST-01 / D-NIGHT-02 — direção vigente 29/12/2026, após L:** ao receber o despacho direto do criador, executar M–P em branch local isolada, sem aprovação intermediária. [Despacho da noite](prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md) · [QA proporcional](development/PRODUCTION_EFFICIENCY_STANDARD.md). Substitui a exigência histórica de esperar U-GATE para *iniciar código local* de Downtown e a exigência de QA/vídeo/binário extensos por microbuild. U-GATE real continua PENDENTE; não autoriza aprovar/promover/publicar jogo, main, settings/API, DataStore real ou gastos. Não pedir permissão durante a fila; pular ações externas e registrar NOT RUN, respeitar P0/P1. Um checkpoint integrado + um vídeo final curto, preserve masters e A–L. Leia L e docs mais recentes.
 
-**Próxima execução:** depende dos criadores. A fila M a P (D-NIGHT-02) terminou como candidata local. As fases 4 e 5 (Q em diante) não foram começadas. O U-GATE externo continua não aprovado.
+**Próxima execução:** Q–S após despacho direto do criador. Fase 3 M–P candidata local auditada; fase 4 ainda não implementada, fase 5 planejada. U-GATE/D-GATE externos continuam pendentes. Baseline técnica P `6ce4cd0`; [auditoria e direção](development/GT-D-REVIEW-WORLD-ALPHA.md).
 
 **Baseline:** 2026-12-29 — v0.15.0-downtown-alpha (branch `feature/gt-d-autonomous-m-p`)
 **Situação:** as duas metades da cidade existem numa candidata local, a **build P**: Uptown, como estava na L, e Downtown, com 12 bairros novos. Foi testada só no Studio, por roteiro. **Nada foi publicado e o U-GATE não está aprovado.**
