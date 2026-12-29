@@ -3,7 +3,7 @@
 -- most one vertical correction. The Humanoid keeps doing walking, jumping and balance.
 --
 --   GROUNDED    on a floor with gravity DOWN (a stable zone is always DOWN)
---   FREE        in the air, or pulled UP
+--   FREE        in the air, or pulled UP; with a HoldPoint, on the way over a low rail (VaultRules)
 --   ANCHORED    held at an anchor until the player lets go
 --   RIDING      held at a seat of a carriage until it has arrived (Carriage)
 --   RECOVERING  just returned to a checkpoint: held still for a moment, then control comes back
@@ -16,6 +16,8 @@ local GravityClock = require(script.Parent.Parent.GravityClock)
 local GearStats = require(script.Parent.Parent.GearStats)
 local GravityConfig = require(script.Parent.Parent.GravityConfig)
 local GravityMotion = require(script.Parent.Parent.GravityMotion)
+local GroundRun = require(script.Parent.Parent.GroundRun)
+local VaultRules = require(script.Parent.Parent.VaultRules)
 local WorldRegistry = require(script.Parent.Parent.WorldRegistry)
 local ZoneRules = require(script.Parent.Parent.ZoneRules)
 local PlayerInput = require(script.Parent.PlayerInput)
@@ -26,12 +28,16 @@ type State = TraversalState.State
 local ANCHOR = GravityConfig.Anchor
 local MOTION = GravityConfig.Motion
 local RECOVERY = GravityConfig.Recovery
+local VAULT = GravityConfig.Vault
 local AIR_RESYNC_SPEED = 6
+local FLAT = Vector3.new(1, 0, 1)
+local BLOCKED_SPEED = 4 -- a vault that is slower than this has met something and is over
+local FLOOR_REACH, HEAD_ROOM, KNEE = 5, 2.6, 1.2 -- studs: below and above the middle of an avatar, and above its floor
+local BODY = Vector3.new(1.8, 1.6, 0.8) -- what must fit through above a rail
 
 local PlayerTraversal = {}
 
--- Clear when the ray reaches the anchor or hits nothing. Avatars never block each other's anchors.
-function PlayerTraversal.hasLineOfSight(origin: Vector3, candidate: AnchorRules.Candidate): boolean
+local function withoutAvatars(): RaycastParams
 	local characters: { Instance } = {}
 	for _, player in Players:GetPlayers() do
 		if player.Character then
@@ -41,6 +47,12 @@ function PlayerTraversal.hasLineOfSight(origin: Vector3, candidate: AnchorRules.
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = characters
+	return params
+end
+
+-- Clear when the ray reaches the anchor or hits nothing. Avatars never block each other's anchors.
+function PlayerTraversal.hasLineOfSight(origin: Vector3, candidate: AnchorRules.Candidate): boolean
+	local params = withoutAvatars()
 	local hit = workspace:Raycast(origin, candidate.position - origin, params)
 	return hit == nil or hit.Instance == candidate.part
 end
@@ -126,18 +138,89 @@ end
 -- Air steering with limited acceleration. The Humanoid alone would jump to full speed almost at once. It still
 -- pulls towards the stick inside each step (measured: up to 3.4 studs/s right after a reversal). That does not
 -- build up, because the next step continues from AirVelocity and not from the pulled speed.
-local function steerInAir(state: State, humanoid: Humanoid, root: BasePart, deltaTime: number, stats: GearStats.Stats)
+-- A take-off from a fast run keeps its speed and loses the excess over AirSpeed slowly (RunConfig.AirBleed).
+local function steerInAir(state: State, humanoid: Humanoid, root: BasePart, deltaTime: number, stats: GearStats.Stats, run: GravityConfig.RunConfig?)
 	local velocity = root.AssemblyLinearVelocity
-	local actual = Vector3.new(velocity.X, 0, velocity.Z)
+	local actual = velocity * FLAT
 	-- After a take-off or a collision, continue from the real speed.
 	local current = if (actual - state.AirVelocity).Magnitude > AIR_RESYNC_SPEED then actual else state.AirVelocity
-	local direction = humanoid.MoveDirection
-	local wanted = Vector3.new(direction.X, 0, direction.Z) * stats.AirSpeed
+	local wanted = GravityMotion.airWanted(current, humanoid.MoveDirection * FLAT, stats.AirSpeed, if run then run.AirBleed else nil, deltaTime)
 	local acceleration = GravityMotion.airAcceleration(MOTION.AirAcceleration, stats.AirControl, stats.CargoControl)
 	local steered = GravityMotion.approach(current, wanted, acceleration * deltaTime)
 	state.AirVelocity = steered
 	humanoid.WalkSpeed = steered.Magnitude
 	root.AssemblyLinearVelocity = Vector3.new(steered.X, velocity.Y, steered.Z)
+end
+
+-- Running on a floor (GroundRun). Without a profile it is build S: one speed, at once.
+local function run(state: State, humanoid: Humanoid, root: BasePart, deltaTime: number, stats: GearStats.Stats, config: GravityConfig.RunConfig?)
+	if config == nil then
+		state.AirVelocity = Vector3.zero
+		humanoid.WalkSpeed = MOTION.WalkSpeed
+		return
+	end
+	local stick = humanoid.MoveDirection
+	state.AirVelocity = GroundRun.step(state.AirVelocity, root.AssemblyLinearVelocity, stick, stats.CargoControl, deltaTime, config)
+	humanoid.WalkSpeed = GroundRun.walkSpeed(state.AirVelocity, stick, config)
+end
+
+-- Does this run go over a rail now? The rail is a marked part and the height is measured; then there must be nothing
+-- between the avatar and the rail, room for a body above it, and a floor at about the same height behind it, inside the
+-- world of this player. Otherwise the rail is what it always is: something one runs against.
+local function startVault(state: State, root: BasePart, side: string?): boolean
+	local velocity = state.AirVelocity
+	if not VAULT.Enabled or velocity.Magnitude < VAULT.MinSpeed or (root.AssemblyLinearVelocity * FLAT).Magnitude < VAULT.MinSpeed then
+		return false
+	end
+	local position, params = root.Position, nil :: RaycastParams?
+	local floor: number? = nil
+	for _, rail in WorldRegistry.getVaultsNear(position) do
+		if not VaultRules.isNear(rail, position, VAULT) then
+			continue
+		end
+		if params == nil then
+			params = withoutAvatars()
+			params.RespectCanCollide = true
+			local under = workspace:Raycast(position, Vector3.new(0, -FLOOR_REACH, 0), params)
+			if under == nil then
+				return false
+			end
+			floor = under.Position.Y
+		end
+		local crossing = VaultRules.cross(rail, position, velocity, floor :: number, root.Size.Y / 2, VAULT)
+		if crossing == nil then
+			continue
+		end
+		local lift = Vector3.new(0, crossing.over.Y - position.Y, 0)
+		local low = workspace:Raycast(Vector3.new(position.X, (floor :: number) + KNEE, position.Z), crossing.direction * (crossing.gap + 1), params)
+		local behind = workspace:Raycast(crossing.landing, Vector3.new(0, -FLOOR_REACH - lift.Y, 0), params)
+		local step = if behind and behind.Normal.Y > 0.9 then behind.Position.Y - (floor :: number) else math.huge
+		if
+			(low == nil or low.Instance == rail.part)
+			and workspace:Raycast(position, lift + Vector3.new(0, HEAD_ROOM, 0), params) == nil
+			and workspace:Blockcast(CFrame.lookAlong(position + lift, crossing.direction), BODY, crossing.landing - position - lift, params) == nil
+			and step >= -VAULT.MaxDrop
+			and step <= VAULT.MaxRise
+			and not WorldRegistry.isOutside(crossing.landing, side)
+		then
+			state.HoldPoint = crossing.over
+			return true
+		end
+	end
+	return false
+end
+
+-- One step over the rail. False when it is over: behind the rail, or stopped by something that came in the way.
+local function vault(state: State, humanoid: Humanoid, root: BasePart, deltaTime: number, begins: boolean): boolean
+	local velocity = VaultRules.velocity(root.Position, state.HoldPoint, state.AirVelocity, deltaTime, workspace.Gravity, VAULT)
+	if velocity == nil or (not begins and (root.AssemblyLinearVelocity * FLAT).Magnitude < BLOCKED_SPEED) then
+		state.HoldPoint = Vector3.zero
+		return false
+	end
+	state.State = "FREE"
+	humanoid.WalkSpeed, humanoid.JumpPower = state.AirVelocity.Magnitude, 0
+	root.AssemblyLinearVelocity = velocity
+	return true
 end
 
 local function applyVertical(root: BasePart, target: number, deltaTime: number)
@@ -218,6 +301,7 @@ function PlayerTraversal.step(
 	end
 
 	-- 4. Loose or walking.
+	local config = GravityConfig.run()
 	humanoid.JumpPower = MOTION.JumpPower
 	local ramp = GravityMotion.ramp(clock.elapsed, MOTION.TransitionRampSeconds)
 	local speed = root.AssemblyLinearVelocity.Y
@@ -225,9 +309,18 @@ function PlayerTraversal.step(
 	local stable = WorldRegistry.isStable(root.Position)
 	local pulledUp = clock.phase == "UP" and not stable
 
+	if state.HoldPoint ~= Vector3.zero then -- over a rail: only gravity's turn, a grab or a recovery ends it earlier
+		if pulledUp then
+			state.HoldPoint = Vector3.zero
+		elseif vault(state, humanoid, root, deltaTime, false) then
+			TraversalState.write(root, state)
+			return
+		end
+	end
+
 	if pulledUp then
 		state.State = "FREE"
-		steerInAir(state, humanoid, root, deltaTime, stats)
+		steerInAir(state, humanoid, root, deltaTime, stats, config)
 		local target = GravityMotion.nextVerticalSpeed(speed, "UP", ramp, deltaTime, workspace.Gravity, MOTION, stats.RiseSpeedCap)
 		if not airborne then
 			target = math.max(target, MOTION.LiftOffSpeed)
@@ -235,7 +328,7 @@ function PlayerTraversal.step(
 		applyVertical(root, target, deltaTime)
 	elseif airborne then
 		state.State = "FREE"
-		steerInAir(state, humanoid, root, deltaTime, stats)
+		steerInAir(state, humanoid, root, deltaTime, stats, config)
 		-- Where the pull did not change at the flip (stable zone, first phase) there is nothing to fade in.
 		local fallRamp = if stable or clock.phaseId == 1 then 1 else ramp
 		applyVertical(
@@ -245,9 +338,11 @@ function PlayerTraversal.step(
 		)
 	else
 		state.State = "GROUNDED"
-		state.AirVelocity = Vector3.zero
-		humanoid.WalkSpeed = MOTION.WalkSpeed
+		run(state, humanoid, root, deltaTime, stats, config)
 		updateCheckpoint(state, root.Position)
+		if config and startVault(state, root, sideOf(player)) then
+			vault(state, humanoid, root, deltaTime, true)
+		end
 	end
 
 	TraversalState.write(root, state)

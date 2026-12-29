@@ -11,6 +11,7 @@ local AnchorRules = require(script.Parent.AnchorRules)
 local GearStats = require(script.Parent.GearStats)
 local GravityConfig = require(script.Parent.GravityConfig)
 local SpatialGrid = require(script.Parent.SpatialGrid)
+local VaultRules = require(script.Parent.VaultRules)
 local ZoneRules = require(script.Parent.ZoneRules)
 
 export type Checkpoint = {
@@ -33,6 +34,7 @@ local dirty: { [string]: () -> () } = {} -- lists to rebuild before the next que
 local anchorGrid: SpatialGrid.Grid<AnchorRules.Candidate> = {}
 local zoneGrid: SpatialGrid.Grid<ZoneRules.Zone> = {}
 local checkpointGrid: SpatialGrid.Grid<Checkpoint> = {}
+local vaultGrid: SpatialGrid.Grid<VaultRules.Rail> = {}
 -- `side`: only players of this side may be in it (their attribute Side); nil is everybody.
 export type Limit = { cframe: CFrame, size: Vector3, side: string? }
 local limits: { Limit }? = nil
@@ -40,6 +42,7 @@ local limitGrid: SpatialGrid.Grid<Limit> = {}
 local homes: { [string]: string } = {} -- side -> the checkpoint where it starts
 
 local ANCHOR_REACH = Vector3.one * GearStats.Limits.AnchorRange.max -- the longest line there is; each avatar has its own range
+local VAULT_REACH = Vector3.one * 6 -- studs around a rail in which a run may already begin to go over it
 
 local function extentOf(zone: any): (Vector3, Vector3)
 	return zone.cframe.Position, SpatialGrid.halfOf(zone.cframe, zone.size)
@@ -116,6 +119,27 @@ local function rebuildBodies()
 	end
 end
 
+local function rebuildVaults()
+	local rails: { VaultRules.Rail } = {}
+	for _, part in CollectionService:GetTagged(GravityConfig.Tags.Vault) do
+		if part:IsA("BasePart") and part:IsDescendantOf(workspace) then
+			local rail = VaultRules.read(part.CFrame, part.Size, part, GravityConfig.Vault)
+			if rail then
+				table.insert(rails, rail)
+			else
+				warn(`[GravityLab] {part:GetFullName()} is no rail to vault: too thick, too short or tilted`)
+			end
+		end
+	end
+	table.sort(rails, function(a, b) -- the same order on every machine
+		return if a.centre.X == b.centre.X then a.centre.Z < b.centre.Z else a.centre.X < b.centre.X
+	end)
+	vaultGrid = SpatialGrid.build(rails, function(rail)
+		local half = (rail.along * rail.long + rail.across * rail.thick) / 2
+		return rail.centre, half:Abs() + VAULT_REACH
+	end)
+end
+
 local function track(tag: string, rebuild: () -> ())
 	local function mark()
 		dirty[tag] = rebuild
@@ -142,6 +166,7 @@ function WorldRegistry.start()
 	track(GravityConfig.Tags.StableZone, rebuildZones)
 	track(GravityConfig.Tags.Checkpoint, rebuildCheckpoints)
 	track(GravityConfig.Tags.Body, rebuildBodies)
+	track(GravityConfig.Tags.Vault, rebuildVaults)
 end
 
 function WorldRegistry.getAnchors(): { AnchorRules.Candidate }
@@ -204,6 +229,11 @@ end
 function WorldRegistry.getCheckpointsNear(point: Vector3): { Checkpoint }
 	refresh(GravityConfig.Tags.Checkpoint)
 	return SpatialGrid.at(checkpointGrid, point)
+end
+
+function WorldRegistry.getVaultsNear(point: Vector3): { VaultRules.Rail }
+	refresh(GravityConfig.Tags.Vault)
+	return SpatialGrid.at(vaultGrid, point)
 end
 
 function WorldRegistry.getBodies(): { BasePart }

@@ -53,6 +53,20 @@ function GravityMotion.airAcceleration(base: number, control: any, cargo: any): 
 	return base * bonus * load
 end
 
+-- The horizontal velocity the air steering aims at. The stick alone never brings more than `airSpeed`. Whoever took off faster
+-- and still pushes the same way keeps that speed and loses `bleed` studs/s each second; without `bleed` it is braked like any
+-- other difference.
+function GravityMotion.airWanted(current: Vector3, stick: Vector3, airSpeed: number, bleed: number?, deltaTime: number): Vector3
+	local wanted = stick * airSpeed
+	if bleed and stick.Magnitude > 0.5 then
+		local ahead = current:Dot(stick.Unit)
+		if ahead > wanted.Magnitude then
+			return stick.Unit * math.max(wanted.Magnitude, ahead - bleed * deltaTime)
+		end
+	end
+	return wanted
+end
+
 -- Moves a horizontal velocity towards `wanted` by at most `maxChange`.
 function GravityMotion.approach(current: Vector3, wanted: Vector3, maxChange: number): Vector3
 	local difference = wanted - current

@@ -23,6 +23,8 @@ local GREET_RANGE = 11
 local GREET_SECONDS = 2.2
 local GREET_PAUSE_SECONDS = 25
 local NOD_SECONDS, NOD_ANGLE = 1.1, math.rad(9)
+local TAKE_SECONDS, TAKE_ANGLE = 0.95, math.rad(82) -- a hand held out for a parcel
+local HANDS_HEIGHT, HANDS_AHEAD = 2.7, 1.3 -- studs above the feet, and towards whoever hands it over
 local LOOK_UP_SECONDS, LOOK_UP_PITCH = 3, math.rad(20) -- before the turn, everybody looks at the sky for a moment
 local HEAD_YAW, HEAD_PITCH = math.rad(62), math.rad(22)
 local BODY_YAW = math.rad(28)
@@ -38,6 +40,7 @@ type Person = {
 	pitch: number,
 	greetedAt: number,
 	noddedAt: number,
+	takesAt: number,
 	whole: boolean, -- one piece: the body turns, because there is no head to turn
 }
 
@@ -58,6 +61,7 @@ local function adopt(origin: Instance)
 		pitch = 0,
 		greetedAt = -GREET_PAUSE_SECONDS,
 		noddedAt = -NOD_SECONDS,
+		takesAt = -TAKE_SECONDS,
 		whole = true,
 	}
 	people[origin] = person
@@ -110,6 +114,33 @@ function Townsfolk.gesture(name: string)
 	end
 end
 
+-- Somebody holds out a hand for what is handed over, and nods.
+function Townsfolk.receive(name: string)
+	for origin, person in people do
+		if origin.Parent and origin.Parent.Name == name then
+			person.takesAt = os.clock()
+			person.noddedAt = os.clock()
+		end
+	end
+end
+
+-- Where the hands of this person are for somebody at `position`, or nil. Of two with the same name the nearer one counts.
+function Townsfolk.handsOf(name: string, position: Vector3): Vector3?
+	local hands: Vector3?, best = nil, math.huge
+	for origin in people do
+		if origin.Parent and origin.Parent.Name == name then
+			local feet = (origin :: BasePart).Position
+			local offset = (position - feet) * Vector3.new(1, 0, 1)
+			local gap = (position - feet).Magnitude
+			if gap < best then
+				best = gap
+				hands = feet + Vector3.new(0, HANDS_HEIGHT, 0) + (if offset.Magnitude > 0.1 then offset.Unit * HANDS_AHEAD else Vector3.zero)
+			end
+		end
+	end
+	return hands
+end
+
 -- The name of whoever stands closest, within `reach` studs, or nil.
 function Townsfolk.nearest(position: Vector3, reach: number): string?
 	local name: string?, best = nil, reach
@@ -124,12 +155,12 @@ function Townsfolk.nearest(position: Vector3, reach: number): string?
 	return name
 end
 
--- 0 with the arm down, 1 with the hand up.
-local function lift(since: number): number
-	if since < 0 or since > GREET_SECONDS then
+-- 0 with the arm down, 1 with the hand up: `ramp` seconds to get there, and as many back.
+local function lift(since: number, seconds: number, ramp: number): number
+	if since < 0 or since > seconds then
 		return 0
 	end
-	local up = math.clamp(math.min(since, GREET_SECONDS - since) / 0.35, 0, 1)
+	local up = math.clamp(math.min(since, seconds - since) / ramp, 0, 1)
 	return up * up * (3 - 2 * up)
 end
 
@@ -170,8 +201,9 @@ local function pose(person: Person, now: number, delta: number, avatar: Vector3?
 		if name == "Head" or name == "Eyes" then
 			turn = CFrame.Angles(0, person.yaw, 0) * CFrame.Angles(person.pitch - nod, 0, 0.02 * math.sin(t * 0.7))
 		elseif name == "Arm" then
-			local up = lift(now - person.greetedAt)
-			turn = CFrame.Angles(0, 0, up * math.rad(150 + 14 * math.sin(now * 11)) + 0.02 * math.sin(t * 1.9))
+			local take = lift(now - person.takesAt, TAKE_SECONDS, 0.16)
+			local up = lift(now - person.greetedAt, GREET_SECONDS, 0.35) * (1 - take)
+			turn = CFrame.Angles(take * TAKE_ANGLE, 0, up * math.rad(150 + 14 * math.sin(now * 11)) + 0.02 * math.sin(t * 1.9))
 		elseif name == "Tail" then
 			local happy = wantedYaw ~= 0
 			turn = CFrame.Angles(0, (if happy then 0.6 else 0.2) * math.sin(now * (if happy then 16 else 5)), 0)

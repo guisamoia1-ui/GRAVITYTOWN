@@ -7,7 +7,7 @@ export type MovementState = "GROUNDED" | "FREE" | "ANCHORED" | "RIDING" | "RECOV
 export type State = {
 	State: string,
 	AnchorId: string, -- "" when not anchored
-	HoldPoint: Vector3,
+	HoldPoint: Vector3, -- where ANCHORED holds; in FREE the point behind the rail that is being vaulted, else zero
 	AnchorReadyAt: number,
 	SeekUntil: number, -- 0 when no press is waiting for an anchor
 	AnchorHeld: boolean, -- button state on the previous step
@@ -18,7 +18,7 @@ export type State = {
 	CheckpointId: string,
 	RejectReason: string,
 	RejectAt: number,
-	AirVelocity: Vector3, -- horizontal velocity the air steering is at; zero on a floor
+	AirVelocity: Vector3, -- horizontal velocity the run and the air steering are at (GroundRun); in build S zero on a floor
 }
 
 local PREFIX = "GT_"

@@ -14,6 +14,7 @@ local Operation = require(field:WaitForChild("Operation")) :: any
 local CourierService = require(town:WaitForChild("CourierService")) :: any
 local Ledger = require(town:WaitForChild("Ledger")) :: any
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("GravityTown")
+local lab = game:GetService("ReplicatedStorage"):WaitForChild("GravityLab") :: any
 local FieldConfig = require(shared.FieldConfig)
 local OperationRules = require(shared.OperationRules)
 local Quests = require(shared.Quests)
@@ -100,6 +101,50 @@ return function(answers: { [string]: (player: Player, value: any) -> any }, _: a
 			root:SetAttribute("TestRoom", nil)
 		end
 		return low
+	end
+	-- A rail across a lane that runs along X: `at` is the floor under its middle. A second call takes the first one away, a
+	-- call without a value only does that. `wall` is a second, high box so many studs behind it, `tagged` the mark of a rail.
+	local rails: { [Player]: Folder } = {}
+	function answers.rail(player, value)
+		if rails[player] then
+			rails[player]:Destroy()
+			rails[player] = nil :: any
+		end
+		if value == nil then
+			return
+		end
+		local folder = Instance.new("Folder")
+		folder.Name = "TestRail"
+		local function box(x: number, height: number, thick: number): Part
+			local part = Instance.new("Part")
+			part.Anchored = true
+			part.Size = Vector3.new(thick, height, 4)
+			part.Position = value.at + Vector3.new(x, height / 2, 0)
+			part.Color = Color3.fromRGB(199, 154, 75)
+			part.Parent = folder
+			return part
+		end
+		local rail = box(0, value.height, 0.5)
+		if value.tagged ~= false then
+			CollectionService:AddTag(rail, "GravityVault")
+		end
+		if value.wall then
+			box(value.wall, 9, 1)
+		end
+		folder.Parent = workspace
+		rails[player] = folder
+	end
+	-- The weight of a cargo, as the motion of its courier feels it (GearStats).
+	function answers.weigh(player, control)
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if root then
+			root:SetAttribute("GT_CargoControl", control)
+		end
+	end
+	-- The two switches of build T1, on this side; a client sets the second one for its own prediction.
+	function answers.tune(_, value)
+		lab:SetAttribute("MotionProfile", value.profile)
+		require(lab.GravityConfig).Vault.Enabled = value.vault
 	end
 	function answers.control(player)
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
