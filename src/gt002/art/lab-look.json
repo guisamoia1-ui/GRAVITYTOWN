@@ -1,27 +1,41 @@
 {
-  "about": "How the parts of the approved lab look in GT-002. Only colour, material, transparency, shadow and label tag may change here: tools/build-art.ps1 refuses anything else, so the measured geometry of GT-001 stays as it is.",
+  "about": "How the parts of the approved lab look in GT-002. Only colour, material, transparency, shadow and label tag may change under parts: tools/build-art.ps1 refuses anything else, so the measured geometry of GT-001 stays as it is. Under moved stands the furniture that makes room for the Grand Dispatch Terminal (GT-B01): canopy, one column, a curb, the trial crates and the way the spawn looks. It moves in the town only.",
   "parts": {
     "GroundWest|GroundEast|GroundNorth|GroundSouth": { "Color": "#8f8472", "Material": "Pavement" },
     "CurbNorth|CurbSouth": { "Color": "#b59a74", "Material": "Brick" },
     "SpawnPad": { "Color": "#5f452f", "Material": "WoodPlanks" },
     "ShelterRoof": { "Color": "#dff0e4", "Material": "SmoothPlastic", "Transparency": 0.86, "CastShadow": false },
-    "ShelterPostNW|ShelterPostNE|ShelterPostSW|ShelterPostSE": { "Color": "#1f5f63", "Material": "Metal" },
-    "LaunchPad": { "Color": "#1f5f63", "Material": "Metal" },
+    "ShelterPostNW|ShelterPostNE|ShelterPostSW|ShelterPostSE": { "Color": "#2c5750", "Material": "Metal" },
+    "LaunchPad": { "Color": "#2c5750", "Material": "Metal" },
     "UpperEast|UpperWest|UpperNorth|UpperSouth": { "Color": "#6f5338", "Material": "WoodPlanks" },
-    "UpperColumnNW|UpperColumnSW|UpperColumnNE|UpperColumnSE": { "Color": "#1f5f63", "Material": "Metal" },
+    "UpperColumnNW|UpperColumnSW|UpperColumnNE|UpperColumnSE": { "Color": "#2c5750", "Material": "Metal" },
     "UpperDockPad": { "Color": "#cbb795", "Material": "Limestone" },
     "SafetyNet": { "Color": "#c79a4b", "Material": "SmoothPlastic", "Transparency": 0.9, "CastShadow": false },
     "StableGround|StableUpper|StableLower": { "Transparency": 1 },
-    "StartPost|ShaftPost|HighPost|LowPost": { "Color": "#1f5f63", "Material": "Metal" },
+    "StartPost|ShaftPost|HighPost|LowPost": { "Color": "#2c5750", "Material": "Metal" },
     "SignSpawn|SignLaunch|SignUpper|SignCrates|SignBlocked": { "Transparency": 1, "CastShadow": false, "QaLabel": true },
     "LowerFloor": { "Color": "#8f8472", "Material": "Pavement" },
-    "LowerColumnNW|LowerColumnSW|LowerColumnNE|LowerColumnSE|LowerDockPostN|LowerDockPostS": { "Color": "#1f5f63", "Material": "Metal" },
+    "LowerColumnNW|LowerColumnSW|LowerColumnNE|LowerColumnSE|LowerDockPostN|LowerDockPostS": { "Color": "#2c5750", "Material": "Metal" },
     "LowerDockRoof": { "Color": "#8c4a34", "Material": "WoodPlanks" },
     "LowerDockPad": { "Color": "#cbb795", "Material": "Limestone" },
     "LowerLampA|LowerLampB": { "Color": "#d6702c" },
     "CrateLoose": { "Color": "#b98a55" },
     "CrateTied": { "Color": "#8a5f38" },
     "CrateFixed": { "Color": "#4a4a46" },
-    "SignShaft|SignLower": { "Color": "#1f5f63", "Material": "Metal" }
+    "SignShaft|SignLower": { "Color": "#2c5750", "Material": "Metal" }
+  },
+  "moved": {
+    "SpawnPad": { "position": [0, 0.5, 0], "yaw": 180 },
+    "ShelterRoof": { "position": [0, 43.5, 0] },
+    "ShelterPostNW": { "position": [-11, 21.5, -11], "size": [0.9, 43, 0.9] },
+    "ShelterPostNE": { "position": [11, 21.5, -11], "size": [0.9, 43, 0.9] },
+    "ShelterPostSW": { "position": [-11, 21.5, 11], "size": [0.9, 43, 0.9] },
+    "ShelterPostSE": { "position": [11, 21.5, 11], "size": [0.9, 43, 0.9] },
+    "UpperColumnSE": { "position": [13.5, 29, 34], "size": [1.4, 58, 1.4] },
+    "CurbSouth": { "position": [1, 1.5, 149.5] },
+    "CrateLoose": { "position": [28, 2, 16] },
+    "CrateTied": { "position": [34, 2, 16] },
+    "CrateFixed": { "position": [40, 2, 16] },
+    "SignCrates": { "position": [34, 8, 21.4] }
   }
 }

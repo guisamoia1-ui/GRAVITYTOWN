@@ -1,0 +1,14 @@
+{
+ "name": "UPT_AshlarStone",
+ "kind": "tile",
+ "about": "dressed blocks of the Grand Dispatch Terminal, GT-B01-WORLD-01 A",
+ "generator": "tools/art/HallTextures.cs",
+ "studsPerTile": 8.0,
+ "resolution": 1024,
+ "baseMaterial": "Limestone",
+ "maps": [
+  "AshlarStone_Color.jpg",
+  "AshlarStone_Normal.jpg",
+  "AshlarStone_Roughness.jpg"
+ ]
+}

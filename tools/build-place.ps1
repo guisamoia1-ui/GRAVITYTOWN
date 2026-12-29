@@ -29,7 +29,7 @@ $propertyTypes = @{
     Neutral = 'bool'; Enabled = 'bool'; CharacterAutoLoads = 'bool'; StreamingEnabled = 'bool'; GlobalShadows = 'bool'
     Duration = 'int'
     Range = 'float'; Shadows = 'bool'
-    PrioritizeLightingQuality = 'bool'; GeographicLatitude = 'float'; ShadowSoftness = 'float'; Intensity = 'float'; Threshold = 'float'
+    PrioritizeLightingQuality = 'bool'; GeographicLatitude = 'float'; ShadowSoftness = 'float'; Intensity = 'float'; Threshold = 'float'; Saturation = 'float'; Contrast = 'float'; TintColor = 'color3'; Spread = 'float'
     Technology = 'enum'; LightingStyle = 'enum'; TonemapperPreset = 'enum'
     Transparency = 'float'; Gravity = 'float'; FallenPartsDestroyHeight = 'float'; Brightness = 'float'
     ClockTime = 'time'

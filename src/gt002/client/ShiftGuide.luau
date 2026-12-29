@@ -114,10 +114,10 @@ local function shot(from: Vector3, look: Vector3, toFrom: Vector3, toLook: Vecto
 	return { from = CFrame.lookAt(from, look), to = CFrame.lookAt(toFrom, toLook), seconds = seconds, field = field }
 end
 
--- Past the tram and the welcome sign, then from the hall out to the street with the clock at its end.
+-- Along the engine up to the great clock, then back over the counter to the courier, who stands before all of it.
 local ARRIVAL = {
-	shot(Vector3.new(47, 11, -13), Vector3.new(27, 7, 9), Vector3.new(41, 9.5, -5), Vector3.new(18, 9, 1), 3.2, 62),
-	shot(Vector3.new(10, 6.5, 3), Vector3.new(-40, 10, -2), Vector3.new(-27, 8.5, 2), Vector3.new(-68, 25, -9), 4, 66),
+	shot(Vector3.new(12, 4.5, 20), Vector3.new(23, 7, 40), Vector3.new(3, 12, 26), Vector3.new(3, 30, 120), 3.8, 62),
+	shot(Vector3.new(-1, 15, 8), Vector3.new(1, 33, 120), Vector3.new(0, 9.4, -12.5), Vector3.new(0, 8.4, 0), 3, 66),
 }
 local TOWER_LOOK = {
 	shot(Vector3.new(-74.5, 5, 22), Vector3.new(-72, 14, -10), Vector3.new(-75, 8, 17), Vector3.new(-71, 33, -10), 3.6, 60),
@@ -162,6 +162,7 @@ local BELOW_LINES: Lines = {
 
 type Look = { speaker: string, key: string, shots: { Vista.Shot }, remember: string }
 type Script = {
+	facing: Vector3, -- where a courier looks on arriving, avatar and camera
 	lines: Lines,
 	welcome: string, -- on the town's own sign
 	greeting: { speaker: string, key: string }, -- after the arrival
@@ -178,6 +179,7 @@ local SCRIPTS: { [string]: Script } = {
 	UPTOWN = {
 		lines = UPTOWN_LINES,
 		welcome = "say.sign.welcome",
+		facing = Vector3.new(0, 0, 1), -- into the terminal
 		greeting = { speaker = "Clerk", key = "say.clerk.arrive" },
 		arrival = ARRIVAL,
 		look = { speaker = "Keeper", key = "say.keeper.clock", shots = TOWER_LOOK, remember = "read" },
@@ -189,6 +191,7 @@ local SCRIPTS: { [string]: Script } = {
 	DOWNTOWN = {
 		lines = BELOW_LINES,
 		welcome = "say.sign.welcome.below",
+		facing = Vector3.new(0, 0, -1),
 		greeting = { speaker = "Bettany", key = "say.bettany.arrive" },
 		arrival = ARRIVAL_BELOW,
 		look = { speaker = "Sallow", key = "say.sallow.bell", shots = BELL_LOOK, remember = "read" },
@@ -344,6 +347,11 @@ local function arrive()
 	local root = LocalAvatar.getRoot()
 	local pad = WorldRegistry.resolveCheckpoint(region.checkpoint)
 	local start = if pad then pad.part else nil
+	local camera = workspace.CurrentCamera
+	if root and start and camera and ((root.Position - start.Position) * Vector3.new(1, 0, 1)).Magnitude < ARRIVAL_STUDS and not isWalking() then
+		local eye = root.Position + Vector3.new(0, 1.5, 0)
+		camera.CFrame = CFrame.lookAt(eye - scriptOf().facing * 12.5 + Vector3.new(0, 2.6, 0), eye) -- the default camera goes on from here
+	end
 	local snapshot = Courier.getSnapshot()
 	if snapshot then
 		meet(snapshot)

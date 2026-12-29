@@ -7,6 +7,27 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UptownStrings = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("UptownStrings"))
 
 local TAG = "UptownSign"
+local GOLD, CREAM = Color3.fromRGB(226, 190, 118), Color3.fromRGB(240, 228, 200)
+
+-- The boards of the Grand Dispatch Terminal: gold letters with serifs, first line large, on a plate the model draws.
+local function engrave(gui: SurfaceGui, words: string, style: string)
+	local lines = string.split(words, "\n")
+	local top = 0
+	for number, line in lines do
+		local tall = if #lines == 1 then 1 elseif style == "letters" then (if number == 1 then 0.42 else 0.58) else (if number == 1 then 0.56 else 0.44)
+		local text = Instance.new("TextLabel")
+		text.Name = "Line" .. number
+		text.Size = UDim2.fromScale(0.94, tall * 0.9)
+		text.Position = UDim2.fromScale(0.03, top + tall * 0.05)
+		text.BackgroundTransparency = 1
+		text.FontFace = Font.new("rbxasset://fonts/families/Merriweather.json", if number == 1 or style == "letters" then Enum.FontWeight.Bold else Enum.FontWeight.Regular)
+		text.TextColor3 = if number == 1 or style == "letters" then GOLD else CREAM
+		text.TextScaled = true
+		text.Text = line
+		text.Parent = gui
+		top += tall
+	end
+end
 
 local UptownSigns = {}
 
@@ -22,6 +43,15 @@ local function decorate(sign: Instance)
 	gui.MaxDistance = 160 -- nobody reads it from farther away, and every sign costs a draw call or two
 	gui.PixelsPerStud = 60
 	gui.LightInfluence = 0.35 -- readable in the shade of the shelter
+
+	local style = sign:GetAttribute("Style")
+	if type(style) == "string" then
+		gui.MaxDistance = 260
+		gui.PixelsPerStud = if style == "letters" then 34 else 60
+		engrave(gui, UptownStrings.get(key), style)
+		gui.Parent = sign
+		return
+	end
 
 	local text = Instance.new("TextLabel")
 	text.Size = UDim2.new(1, -28, 1, -28)

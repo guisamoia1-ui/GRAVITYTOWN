@@ -32,12 +32,11 @@ public static partial class OldUptown
             case "SquareLife": SquareLife(k); break;
             case "YardLife": YardLife(k); break;
             case "SkylineAirship": World(k); Airship(k, 230, 1.0); break; // it flies: the client moves it round the town
-            case "Arrival": Arrival(k); break;
             case "StreetClock": StreetClock(k); break;
             case "CrateLoose": TrialCrate(k, 0); break;
             case "CrateTied": TrialCrate(k, 1); break;
             case "CrateFixed": TrialCrate(k, 2); break;
-            default: return false;
+            default: return Terminal(k, name);
         }
         return true;
     }
@@ -510,14 +509,13 @@ public static partial class OldUptown
     {
         At(k, 26, 0, -24, 0, false); Rear(k, 14, 21.4, "BrickCream", 3, 8.6, 571, true); k.Mansard(0, 14, 21.4, 0.35, 4.2, 1.4, 14, 2); k.Awning("CanvasStripeCopper", 5.6, 13.0, 7.6, 0.25, 2.4, 1.2);
         At(k, 40, 0, -24, 0, false); Rear(k, 14, 26.6, "BrickRed", 3, 8.6, 573, true); k.Mansard(0, 14, 26.6, 0.35, 4.2, 1.4, 14, 2); k.Chimney(11, 29.6, -5, 3);
-        At(k, 54, 0, 24, 180, false); Rear(k, 14, 24.4, "PlasterTeal", 3, 8.6, 575, true); k.Mansard(0, 14, 24.4, 0.35, 4.2, 1.4, 14, 2); k.Awning("CanvasStripeTeal", 5.6, 13.0, 7.6, 0.25, 2.4, 1.2);
-        At(k, 40, 0, 24, 180, false); Rear(k, 14, 21.4, "PlasterOchre", 3, 8.6, 577, true); k.Mansard(0, 14, 21.4, 0.35, 4.2, 1.4, 14, 2); k.Chimney(3, 24.4, -5, 3);
-        At(k, 26, 0, -44, -90, false); Rear(k, 20, 21.4, "BrickCream", 4, 8.6, 579, false); At(k, 26, 0, 24, -90, false); Rear(k, 20, 21.4, "PlasterOchre", 4, 8.6, 581, false);
+        At(k, 26, 0, -44, -90, false); Rear(k, 20, 21.4, "BrickCream", 4, 8.6, 579, false);
         // the edge of the platform
         k.F = KitFrame.Facing(53.5, 0, 24, 90, false); k.Railing(0, 42, 0, 0, 3.1, 2.4); // the rest is the door of the Tramshed
+        k.F = KitFrame.Facing(53.5, 0, 43.5, 90, false); k.Railing(0, 19.5, 0, 0, 3.1, 2.4); k.F = KitFrame.Facing(48, 0, 43.5, 0, false); k.Railing(0, 5.5, 0, 0, 3.1, 1.83); // the ledge beside the terminal
         World(k); k.Seed(583); foreach (double[] at in new double[][] { V(28, 0, -13.6), V(41, 0, -13.6), V(51, 0, -14), V(51, 0, 14) }) Planter(k, at[0], at[2]);
         LampPost(k, 34, 0, -15.5); Bench(k, 46, -14, 0); Bench(k, 47.6, 13.2, 180);
-        SquareTree(k, 20, -36, 0.95); SquareTree(k, 20, 36, 0.95);
+        SquareTree(k, 20, -36, 0.95);
         GateFront(k);
     }
 
@@ -638,14 +636,14 @@ public static partial class OldUptown
     static void YardLife(CityKit k)
     {
         World(k); k.Seed(595);
-        foreach (double[] c in new double[][] { V(13, 1.0, -34.5), V(13.2, 0.8, -37.2), V(11.0, 0.85, -36.8), V(-22, 0.9, -41), V(-24.2, 0.75, -41.2), V(-36, 1.0, -40.6), V(-20, 1.0, 29.4), V(-22.4, 0.85, 29.2), V(-34, 1.0, 41), V(-36.3, 0.9, 40.8), V(-34.9, 0.8, 38.8), V(14, 1.0, 29.0), V(16.2, 0.8, 29.4) }) Crate(k, c[0], 0, c[2], c[1], k.Between(-20, 20));
-        Crate(k, 13.1, 1.81, -34.6, 0.75, 25); Crate(k, -34.1, 1.81, 40.9, 0.7, -15); Crate(k, -20.4, 1.81, 29.3, 0.7, 30);
-        foreach (double[] b in new double[][] { V(-10, 0.9, -41.4), V(-12.1, 0.8, -41.7), V(-44, 0.95, -41.2), V(-47, 0.95, 30), V(-45.2, 0.8, 29), V(-26, 0.9, 41.6), V(17, 0.9, -41.5) }) Barrel(k, b[0], b[2], b[1], false);
-        Cart(k, -29, -38.4, 12); Cart(k, -42, 36, -24); Cart(k, 24, 30, 70);
-        foreach (double x in new double[] { -44, -26, -6, 12.4 }) LampPost(k, x, 0, x == -6 ? -40.5 : -40); foreach (double x in new double[] { -46, -26, 19 }) LampPost(k, x, 0, x == 19 ? 24 : 33.5);
-        foreach (double x in new double[] { -38, -14 }) Bench(k, x, x == -14 ? 41.8 : -34.5, x == -14 ? 180 : 180);
-        // washing across the lane and the yard
-        foreach (double[] line in new double[][] { V(-33, 18.5, -24.4), V(-9, 16.5, -24.4), V(-31, 17, 26.8) })
+        foreach (double[] c in new double[][] { V(13, 1.0, -34.5), V(13.2, 0.8, -37.2), V(11.0, 0.85, -36.8), V(-22, 0.9, -41), V(-24.2, 0.75, -41.2), V(-36, 1.0, -40.6)}) Crate(k, c[0], 0, c[2], c[1], k.Between(-20, 20));
+        Crate(k, 13.1, 1.81, -34.6, 0.75, 25);
+        foreach (double[] b in new double[][] { V(-10, 0.9, -41.4), V(-12.1, 0.8, -41.7), V(-44, 0.95, -41.2), V(17, 0.9, -41.5) }) Barrel(k, b[0], b[2], b[1], false);
+        Cart(k, -29, -38.4, 12);
+        foreach (double x in new double[] { -44, -26, -6, 12.4 }) LampPost(k, x, 0, x == -6 ? -40.5 : -40);
+        Bench(k, -38, -34.5, 180);
+        // washing across the lane
+        foreach (double[] line in new double[][] { V(-33, 18.5, -24.4), V(-9, 16.5, -24.4)})
         {
             double z0 = line[2], z1 = z0 < 0 ? -43.8 : 43.2, x = line[0]; k.Bar(CityKit.Iron, V(x, line[1], z0), V(x, line[1] - 0.4, z1), 0.06);
             for (double t = 0.16; t < 0.9; t += 0.15) { double z = z0 + (z1 - z0) * t, h = k.Between(1.6, 2.6), w = k.Between(0.7, 1.1), y = line[1] - 0.4 * t; k.Colour(new string[] { "#f3ead6", "#6f9a9c", "#c9886a", "#d9b98a" }[k.Pick(4)]); k.Face(CityKit.Paint, V(x, y - h, z + w), V(x, y - h, z - w), V(x, y, z - w), V(x, y, z + w)); k.Face(CityKit.Paint, V(x, y - h, z - w), V(x, y - h, z + w), V(x, y, z + w), V(x, y, z - w)); }
@@ -653,6 +651,7 @@ public static partial class OldUptown
         // the four posts of the upper street, as ironwork: a stone foot and brass collars
         foreach (double px in new double[] { -48, 8 }) foreach (double pz in new double[] { -28, 28 })
         {
+            if (px > 0 && pz > 0) continue; // that one stands inside a column of the terminal
             k.Box(CityKit.Stone, px - 1.25, 0, pz - 1.25, px + 1.25, 1.6, pz + 1.25, "d"); k.Box(CityKit.Stone, px - 1.4, 1.6, pz - 1.4, px + 1.4, 1.9, pz + 1.4);
             foreach (double h in new double[] { 1.9, 8.2, 22, 38, 54 }) k.Box(h == 1.9 ? CityKit.Copper : CityKit.Brass, px - 1.16, h, pz - 1.16, px + 1.16, h + 0.4, pz + 1.16);
             foreach (double u in new double[] { -1.06, 0.86 }) foreach (double w in new double[] { -1.06, 0.86 }) k.Box(CityKit.Petrol, px + u, 2.3, pz + w, px + u + 0.2, 57, pz + w + 0.2, "td");

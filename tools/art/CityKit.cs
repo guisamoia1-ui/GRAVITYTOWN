@@ -471,9 +471,9 @@ public class CityKit
         Box(Iron, u - 0.04, v, w - 0.04, u + 0.04, top, w + 0.04, "dt");
         Tube(Iron, V(u, v - 0.45 * size, w), V(u, v, w), 0.62 * size, 0.1 * size, 6, false);
         // By day only the foot of the glass glows; above it the light fades into milk glass.
-        Tube(Glow, V(u, v - 1.35 * size, w), V(u, v - 1.13 * size, w), 0.3 * size, 0.339 * size, 6, false);
-        Colour("#f0b568"); Tube(Paint, V(u, v - 1.13 * size, w), V(u, v - 0.91 * size, w), 0.339 * size, 0.378 * size, 6, false);
-        Colour("#f3d6a0"); Tube(Paint, V(u, v - 0.91 * size, w), V(u, v - 0.45 * size, w), 0.378 * size, 0.46 * size, 6, false);
+        Tube("LampLit", V(u, v - 1.35 * size, w), V(u, v - 1.13 * size, w), 0.3 * size, 0.339 * size, 6, false);
+        Colour("#ffdc9c"); Tube(Paint, V(u, v - 1.13 * size, w), V(u, v - 0.91 * size, w), 0.339 * size, 0.378 * size, 6, false);
+        Colour("#fbe8c2"); Tube(Paint, V(u, v - 0.91 * size, w), V(u, v - 0.45 * size, w), 0.378 * size, 0.46 * size, 6, false);
         for (int i = 0; i < 6; i++) { double g = i * Math.PI / 3, x = Math.Cos(g), y = Math.Sin(g); Bar(Iron, V(u + x * 0.32 * size, v - 1.35 * size, w + y * 0.32 * size), V(u + x * 0.48 * size, v - 0.45 * size, w + y * 0.48 * size), 0.06 * size); }
         Tube(Iron, V(u, v - 1.5 * size, w), V(u, v - 1.35 * size, w), 0.2 * size, 0.36 * size, 6, true);
         Ball(Brass, u, v - 1.58 * size, w, 0.1 * size, 0.12 * size, 0.1 * size, 6, 4);

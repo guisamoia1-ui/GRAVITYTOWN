@@ -18,7 +18,6 @@ public static partial class OldUptown
         switch (name)
         {
             case "StreetNorth": North(k); break;
-            case "StreetSouth": South(k); break;
             case "StreetFloor": Floor(k); break;
             case "Ironwork": Iron(k); break;
             case "HangingHouses": Hanging(k); break;
@@ -111,21 +110,6 @@ public static partial class OldUptown
         Hall(k, -13, -12.6, 0, true);
     }
 
-    static void South(CityKit k)
-    {
-        // Seen from the street, u runs from the gate to the overlook.
-        Hall(k, 13, 12.6, 180, false);
-        At(k, -13, 0, Front, 180, false);
-        Draw(k, new House { Wide = 13, Wall = "BrickRed", Floors = 3, Shop = "flowers", Seed = 21, Arched = true, Flower = "#f0c35a", Balcony = 1, Roof = "garden" });
-        k.Ivy(11.6, 27, 0.3, 9, 2.2);
-        At(k, -26, 0, Front, 180, false);
-        Draw(k, new House { Wide = 12, Wall = "PlasterTeal", Floors = 2, Shop = "fruit", Seed = 25, Arched = false, DoorLeft = true, Canvas = "CanvasStripeCopper", Flower = "#f3ead6", Shutters = false, Balcony = 2 });
-        k.Pipe(0.4, 0.4, 20, 0.55, 0.26);
-        k.Banner(3.6, 15.6, 0.75, 2.2, 4.6);
-        At(k, -38, 0, Front, 180, false);
-        Draw(k, new House { Wide = 12, Wall = "BrickCream", Floors = 3, Shop = "goods", Seed = 31, Bays = 3, Flower = "#e58a5a", Balcony = 2 });
-        BracketClock(k, 11.6, 14.2, 0.3, 10.15);
-    }
 
     // The clock of REF-U01: a copper arm with a scroll and a round face on both sides, square to the street.
     static void BracketClock(CityKit k, double u, double v, double w, double hour)
@@ -263,10 +247,10 @@ public static partial class OldUptown
             Flat(k, walk, -50, Math.Min(a, b), 14, Math.Max(a, b), 0.07);
             k.Box(CityKit.Stone, -50, 0, Math.Min(s * 10.2, a), 24, 0.13, Math.Max(s * 10.2, a), "dlr");
             Flat(k, CityKit.Iron, -50, Math.Min(s * 9.75, s * 10.0), 24, Math.Max(s * 9.75, s * 10.0), 0.065);
-            Flat(k, pave, 14, s < 0 ? -43 : 10.7, 54, s < 0 ? -10.7 : 43, 0.05);
+            if (s < 0) Flat(k, pave, 14, -43, 54, -10.7, 0.05); else { Flat(k, pave, 14, 10.7, 54, 14, 0.05); Flat(k, pave, 21.5, 14, 54, 22, 0.05); Flat(k, pave, 48, 22, 54, 44, 0.05); } // the rest of the south is the floor of the terminal
         }
         Flat(k, pave, 44, -10.7, 54, 10.7, 0.05);
-        Flat(k, pave, -50, -43, 14, -26, 0.05); Flat(k, pave, -50, 28, 14, 43, 0.05);
+        Flat(k, pave, -50, -43, 14, -26, 0.05);
         // brass guide lines from the shelter to Launch, and the way on to the gate
         foreach (double z in new double[] { -1.55, 1.55 })
         {
@@ -299,30 +283,25 @@ public static partial class OldUptown
 
     static void Iron(CityKit k)
     {
-        // Canopy on the four lab posts (x, z = 11). The lab's roof slab becomes its glass.
-        const double e = 12.1;
+        // Canopy on four tall columns (x, z = 11), high enough to see the whole terminal from the first step. The town build lifts
+        // the lab's roof slab to it (lab-look.json, "moved").
+        const double e = 12.1, c = 27;
         k.F = KitFrame.Facing(0, 0, 0, 0, false);
         for (int s = -1; s <= 1; s += 2)
         {
-            k.Box(CityKit.Petrol, -e, 15.6, s * e - 0.3, e, 17.2, s * e + 0.3); k.Box(CityKit.Petrol, s * e - 0.3, 15.6, -e, s * e + 0.3, 17.2, e, "fb");
-            k.Tube(CityKit.Copper, V(-e - 0.4, 17.2, s * (e + 0.3)), V(e + 0.4, 17.2, s * (e + 0.3)), 0.28, 0.28, 8, true); k.Tube(CityKit.Copper, V(s * (e + 0.3), 17.2, -e), V(s * (e + 0.3), 17.2, e), 0.28, 0.28, 8, false);
+            k.Box(Green, -e, c + 15.6, s * e - 0.3, e, c + 17.2, s * e + 0.3); k.Box(Green, s * e - 0.3, c + 15.6, -e, s * e + 0.3, c + 17.2, e, "fb");
+            k.Tube(CityKit.Brass, V(-e - 0.4, c + 17.2, s * (e + 0.3)), V(e + 0.4, c + 17.2, s * (e + 0.3)), 0.28, 0.28, 8, true); k.Tube(CityKit.Brass, V(s * (e + 0.3), c + 17.2, -e), V(s * (e + 0.3), c + 17.2, e), 0.28, 0.28, 8, false);
         }
-        for (double a = -9; a <= 9.1; a += 3) { k.Box(CityKit.Petrol, a - 0.12, 17.0, -e, a + 0.12, 17.3, e, "fbd"); k.Box(CityKit.Petrol, -e, 17.0, a - 0.12, e, 17.3, a + 0.12, "lrd"); k.Box(CityKit.Petrol, a - 0.1, 15.75, -e, a + 0.1, 16.0, e, "fbt"); }
+        for (double a = -9; a <= 9.1; a += 3) { k.Box(Green, a - 0.12, c + 17.0, -e, a + 0.12, c + 17.3, e, "fbd"); k.Box(Green, -e, c + 17.0, a - 0.12, e, c + 17.3, a + 0.12, "lrd"); k.Box(Green, a - 0.1, c + 15.75, -e, a + 0.1, c + 16.0, e, "fbt"); }
         // glazed ridge
-        for (double x = -9; x <= 9.1; x += 3) { k.Bar(CityKit.Petrol, V(x, 17.2, -5), V(x, 20.4, 0), 0.2); k.Bar(CityKit.Petrol, V(x, 17.2, 5), V(x, 20.4, 0), 0.2); }
-        k.Bar(CityKit.Copper, V(-9.4, 20.5, 0), V(9.4, 20.5, 0), 0.35);
-        GlassRoof(k, V(-9, 17.25, 5), V(9, 17.25, 5), V(9, 20.4, 0), V(-9, 20.4, 0)); GlassRoof(k, V(9, 17.25, -5), V(-9, 17.25, -5), V(-9, 20.4, 0), V(9, 20.4, 0));
+        for (double x = -9; x <= 9.1; x += 3) { k.Bar(Green, V(x, c + 17.2, -5), V(x, c + 20.4, 0), 0.2); k.Bar(Green, V(x, c + 17.2, 5), V(x, c + 20.4, 0), 0.2); }
+        k.Bar(CityKit.Brass, V(-9.4, c + 20.5, 0), V(9.4, c + 20.5, 0), 0.35);
+        GlassRoof(k, V(-9, c + 17.25, 5), V(9, c + 17.25, 5), V(9, c + 20.4, 0), V(-9, c + 20.4, 0)); GlassRoof(k, V(9, c + 17.25, -5), V(-9, c + 17.25, -5), V(-9, c + 20.4, 0), V(9, c + 20.4, 0));
+        k.Box(Green, -11.4, 15.4, -11, -10.6, 16.4, 11, "fb"); k.Box(CityKit.Brass, -11.5, 15.2, -11, -10.5, 15.4, 11, "fb"); k.Box(Green, -11, 15.4, -11.4, 11, 16.4, -10.6, "lr"); k.Box(CityKit.Brass, -11, 15.2, -11.5, 11, 15.4, -10.5, "lr"); // the beams of the signs
         for (int sx = -1; sx <= 1; sx += 2)
             for (int sz = -1; sz <= 1; sz += 2)
             {
-                double x = sx * 11, z = sz * 11;
-                k.Box(CityKit.Stone, x - 1.15, 0, z - 1.15, x + 1.15, 1.7, z + 1.15, "d"); k.Box(CityKit.Stone, x - 1.0, 1.7, z - 1.0, x + 1.0, 2.0, z + 1.0, "d");
-                foreach (double y in new double[] { 4.0, 11.5 }) k.Box(CityKit.Brass, x - 0.85, y, z - 0.85, x + 0.85, y + 0.25, z + 0.85);
-                // brackets
-                k.F = KitFrame.Facing(x, 0, z, 0, false); Bracket(k, -sx, 12.0, 15.6, 3.4);
-                k.F = KitFrame.Facing(x, 0, z, 90, false); Bracket(k, sz, 12.0, 15.6, 3.4);
-                k.F = KitFrame.Facing(0, 0, 0, 0, false);
-                k.Lantern(sx * 6.5, 15.8, sz * 6.5, 1.6, 1.15);
+                if (sz > 0) k.Lantern(sx * 6.5, c + 15.8, sz * 6.5, 15, 1.6); // the columns themselves are HallColumnGate
             }
         // Full ribs across the street, clear of the opening over Launch (x -44..-24).
         foreach (double x in new double[] { -49.2, -13, 9 }) Rib(k, x, x == 9 ? 0 : 3);
@@ -330,7 +309,8 @@ public static partial class OldUptown
         foreach (double x in new double[] { -49.2, -38, -26, -13, 9 })
             for (int s = -1; s <= 1; s += 2)
             {
-                double z = s * (x == 9 ? 12.2 : 13.45), y0 = x == 9 ? 25 : 0;
+                if (s > 0 && x > -40 && x < 0) continue; // the terminal opens here: its arch carries the street above
+                double z = s * (x == 9 ? 12.2 : 13.45), y0 = x == 9 ? (s > 0 ? 41 : 25) : 0;
                 k.F = KitFrame.Facing(x, 0, z, s < 0 ? 0 : 180, false);
                 k.Box(CityKit.Petrol, -0.42, y0, -0.3, 0.42, Deck, 0.3, "dt");
                 if (y0 == 0) { k.Box(CityKit.Stone, -0.75, 0, -0.6, 0.75, 2.2, 0.65, "d"); }
@@ -372,7 +352,7 @@ public static partial class OldUptown
         for (double x = -50; x <= 54.1; x += 5.2) k.Bar(CityKit.Brass, V(x, 91.9, -44), V(x, 91.9, 44), x == -50 || x > 53 ? 0.5 : 0.14);
         for (double z = -44; z <= 44.1; z += 5.5) k.Bar(CityKit.Brass, V(-50, 91.9, z), V(54, 91.9, z), Math.Abs(z) > 43 ? 0.5 : 0.14);
         // masts on the roofs behind the lanes, and the cables that carry the net between them
-        foreach (double x in new double[] { -50, 2, 54 }) foreach (double z in new double[] { -46.5, 46.5 }) Mast(k, x, z, -8, 97, 1.6);
+        foreach (double x in new double[] { -50, 2, 54 }) foreach (double z in new double[] { -46.5, 46.5 }) Mast(k, x, z, x == 2 && z > 0 ? 83 : -8, 97, 1.6); // the middle one of the south stands on the vault of the terminal
         foreach (double z in new double[] { -46.5, 46.5 }) { Carrier(k, V(-50, 97.5, z), V(2, 97.5, z), 4.2, 92.1, 8); Carrier(k, V(2, 97.5, z), V(54, 97.5, z), 4.2, 92.1, 8); }
         foreach (double x in new double[] { -50, 2, 54 }) Carrier(k, V(x, 97.5, -46.5), V(x, 97.5, 46.5), 4.8, 92.1, 12);
     }
@@ -468,14 +448,8 @@ public static partial class OldUptown
         At(k, -13, 0, -24, 180, false); Rear(k, 13, 22.2, "BrickCream", 3, 8.6, 203, true);
         At(k, -26, 0, -24, 180, false); Rear(k, 12, 32.8, "PlasterCream", 3, 8.6, 205, true);
         At(k, -38, 0, -24, 180, false); Rear(k, 12, 28.4, "BrickRed", 3, 8.6, 207, true);
-        // south row, from the yard with the crates
-        At(k, -50, 0, 26.5, 0, false); Rear(k, 12, 28.4, "BrickCream", 3, 8.6, 211, true);
-        At(k, -38, 0, 26.5, 0, false); Rear(k, 12, 22.2, "PlasterTeal", 3, 8.6, 213, true);
-        At(k, -26, 0, 26.5, 0, false); Rear(k, 13, 28.4, "BrickRed", 3, 8.6, 215, true);
-        At(k, -13, 0, 26.5, 0, false); Rear(k, 27, 24.2, "PlasterCream", 6, 8.6, 217, true, new Opening(14.6, 26.2, 0, 12.5, 0), new Opening(18.2, 24.4, 0, 12.2, 3.1));
-        // the ends of the two halls, beside the gate
+        // the end of the hall, beside the gate
         At(k, 14, 0, -14, 90, false); Rear(k, 10, 24.2, "BrickRed", 2, 8.6, 221, false);
-        At(k, 14, 0, 26.5, 90, false); Rear(k, 12.4, 24.2, "PlasterCream", 3, 8.6, 223, false);
         // hanging houses
         string[] north = { "PlasterCream", "BrickCream", "PlasterOchre" }, south = { "BrickRed", "PlasterCream", "PlasterTeal" };
         double[] nh = { 12.2, 7, 12.2 }, sh = { 7, 12.2, 7 }, nx = { -26, -38, -50 }, sx = { -38, -26, -13 }, nw = { 13, 12, 12 }, sw = { 12, 12, 13 };

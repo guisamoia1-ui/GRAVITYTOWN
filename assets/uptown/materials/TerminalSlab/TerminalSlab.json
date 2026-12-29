@@ -1,0 +1,14 @@
+{
+ "name": "UPT_TerminalSlab",
+ "kind": "tile",
+ "about": "polished floor slabs of the Grand Dispatch Terminal, GT-B01-WORLD-01 A",
+ "generator": "tools/art/HallTextures.cs",
+ "studsPerTile": 8.0,
+ "resolution": 1024,
+ "baseMaterial": "Marble",
+ "maps": [
+  "TerminalSlab_Color.jpg",
+  "TerminalSlab_Normal.jpg",
+  "TerminalSlab_Roughness.jpg"
+ ]
+}
