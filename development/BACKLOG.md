@@ -200,6 +200,7 @@ O equipamento quase não encurta as rotas de hoje (GT-U06-G1). A resposta é des
 | GT-W-T3 | P2 | Numa rede ruim simulada, o trabalho e os pagamentos seguem iguais, mas o desenho do Bridge Market demora mais que os 40 s do teste |
 | GT-W-A1 | P2 | A peça central do avatar tem poucos bytes livres para dados novos (D-112). Antes de criar outro estado previsto, juntar os números do equipamento num só atributo |
 | GT-W-B1 | P2 | Pagamentos, esperas e o teto neutro são hipóteses. Faltam números de gente jogando |
+| GT-W-G3 | P2 | No topo do elevador, ainda dentro da cabine, a seta do guia aponta para a escada de Lift Exchange, e não para a porta. Ela se corrige ao sair, e só há uma saída aberta. Causa conhecida: o espaço da cabine pertence sempre ao bairro de baixo (`Atlas.wardAt`). Achado ao gravar, depois de congelar a S |
 | GT-W-V1 | P3 | O desenho do elevador e do Reclaimer é funcional; som próprio, faíscas e fumaça ficam para a fase 5 |
 | GT-W-V2 | P3 | O escudo e o cabo não têm animação de braço |
 | GT-W-G1 | P3 | O Tether não freia quedas nem puxa o jogador: ficou como ferramenta de carga (REF-009 C mostra também o uso em âncoras) |

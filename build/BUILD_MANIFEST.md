@@ -57,7 +57,8 @@ Abra o arquivo da tabela no Studio, ou crie uma branch nova a partir do commit d
 | Medida | Valor |
 |---|---:|
 | Maior arquivo | build P, 100,3 MB |
-| Crescimento desta etapa na árvore | 117,1 MB (build 100,3, vídeo 16,1, foto 0,7): de 1.195 para 1.312 MB, mais 9,8 % |
+| Crescimento com Q, R e S | 56,5 MB (ZIP 32,8, vídeo 23,1, o resto é código e texto): de 1.312 para 1.369 MB, mais 4,3 % |
+| Crescimento na build P | 117,1 MB (build 100,3, vídeo 16,1, foto 0,7): de 1.195 para 1.312 MB, mais 9,8 % |
 
 ## Tamanho do repositório em 28/12/2026, na build L
 | Medida | Valor |

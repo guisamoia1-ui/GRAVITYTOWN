@@ -79,6 +79,9 @@
 ## Conferido na tela
 A carga grande no chão e nas costas, o elevador parado e subindo, o pátio, o Reclaimer com o círculo de alcance, o escudo, a linha do Tether e as placas na tela. As referências usadas foram REF-005, REF-006, REF-008 e REF-009.
 
+## Vídeo
+Uma tomada de 1 min 30 s, com dois cortes declarados: carga em dupla, elevador, Bridge Market e o começo de uma operação em conjunto. É um roteiro, a cerca de 15 quadros por segundo, e não um playtest. O que aparece, o que foi preparado e o que ficou de fora estão no [registro](../PROGRESS_VIDEO_LOG.md). O ensaio achou o GT-W-G3, ainda aberto: no topo do elevador, dentro da cabine, o guia aponta para o lado errado.
+
 ## Defeitos achados e corrigidos
 | ID | Gravidade | O que acontecia | Conserto |
 |---|---|---|---|
@@ -115,11 +118,11 @@ Nenhum limite foi afrouxado.
 | Q: leitura, plano, três espaços, contratos, missão, testes e commit | 10:47 às 11:35, 48 min |
 | R e S, feitos juntos: regras, arte, telas, testes e dois commits | 11:35 às 12:28, 53 min |
 | Candidata: regressão, consertos dos roteiros, congelar, compactar | 12:28 às 13:23 |
-| Vídeo, documentos e envio | 13:23 em diante |
+| Vídeo, documentos e envio | 13:23 às 13:53 |
 
-Foram 14 aberturas do Studio. **O que mais custou:** depois das 12:28, nada do jogo mudou. O tempo foi para defeitos dos meus próprios roteiros, que só apareceram com as cenas em sequência. **Para a fase 5:** rodar as cenas juntas desde a primeira vez, e dar nome próprio a cada sinal.
+Foram 18 aberturas do Studio, 4 delas para o vídeo. **O que mais custou:** depois das 12:28, nada do jogo mudou. O tempo foi para defeitos dos meus próprios roteiros, que só apareceram com as cenas em sequência. **Para a fase 5:** rodar as cenas juntas desde a primeira vez, e dar nome próprio a cada sinal.
 
 **Rodadas repetidas:** LIFT e CREW cinco vezes, RESCUE quatro, OPERATION três. Duas foram por defeito do jogo (o assento do elevador e o pagamento repetido da operação); as outras, por defeito do roteiro.
 
 ## Riscos abertos
-Os mesmos do [backlog](../BACKLOG.md), seção GT-W: T1 (P1, nada visto fora do Studio), T2, T3, A1 e B1 (P2), V1, V2, G1 e G2 (P3).
+Os mesmos do [backlog](../BACKLOG.md), seção GT-W: T1 (P1, nada visto fora do Studio), T2, T3, A1, B1 e G3 (P2), V1, V2, G1 e G2 (P3).

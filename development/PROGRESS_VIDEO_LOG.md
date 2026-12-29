@@ -191,4 +191,16 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-29_GT-D04_7619c12_v01_downtown-alpha-choice-shaft-lamp-well.mp4`, 16.1 MB, SHA-256 `fe9fc34ffd175dc0d0b3b184ff2214f52f570a44083d6dc5a85804e49b026769`.
 - **Original:** the full-quality takes and the scripts that repeat them are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-29 — GT-W01 to GT-W03 / build S v01 world-alpha
+- **Capture:** real Studio multiplayer test, one server and two clients on the same PC, default 60 s + 60 s cycle. The window is Player1's. **One take, two declared cuts**, at 1:04 and 1:14. 1 min 30 s, 1412×794, no audio, no filters, nothing sped up or slowed down. The window was behind the others, where Studio draws about **15 frames per second**: the choppiness is the recording, not a measure of the game.
+- **Takes:** one rehearsal and one lost take before this one. In the lost take the game window was minimised and nothing was recorded. The rehearsal showed a real defect of the guide at the top of the lift, GT-W-G3 in the [backlog](BACKLOG.md). It is still in this build; the script walks out by the right door.
+- **Prepared for the take:** two empty accounts, with nothing given but their side: a helper of the test suites put both in Uptown, because the recording did not name a side. The recording copy placed both couriers at the depot at the start, and at the operation desk for the second scene. Taking the cargo, the posts, the lift, the pay, the sign-up and the pages went through the game's own requests.
+- **Controls:** a script walks both couriers and turns the camera; it knows the way and does not read. This is not a manual playtest, and these are not the times of a new player. The player list and the Studio header are out of the picture, so the account name is not public.
+- **Timeline (film time):** 0:00 two couriers and the great cargo · 0:07 first steadying post · 0:18 into the freight lift · 0:22 up 210 studs · 0:36 Bridge Market · 0:55 gravity turns UP, third post done · 0:59 delivered, +150 Credits and +2 Rep · 1:04 cut · 1:04 Gravity Operation, the Reclaimer sees the courier · 1:10 first page in · 1:14 cut · 1:16 second page in · 1:22 the Reclaimer takes one back · 1:25 gravity turns UP · 1:27 third page in.
+- **Not shown:** the operation as a contest between the two sides, because both couriers were in Uptown, and its end; the rescue, the Salvage Yard, the shield and the tether in use, The Same Manifest, touch, gamepad, a physical phone, a published experience.
+- **Seen in the footage:** the car's bars cover the couriers during most of the ride. The second courier's script walked to the Downtown stand, which is not theirs, so all three pages are Player1's.
+- **Build:** the delivered build S (code `a19480f`), plus the recording scripts.
+- **File:** `2026-12-29_GT-W03_a19480f_v01_great-cargo-lift-operation.mp4`, 23.1 MB, SHA-256 `d34328a9e97c9f9fc763b1a8b6f412bb283115d7c0212ba1c632eb4e5fe89a1e`.
+- **Original:** the full-quality take and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.
