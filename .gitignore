@@ -8,3 +8,6 @@ build/art/
 
 # Dev builds of the current session
 build/_*.rbxlx
+build/_open/
+# from build S on, only the ZIP is kept: the place is over the limit of GitHub
+build/GravityTown-GTW03-preview.rbxlx

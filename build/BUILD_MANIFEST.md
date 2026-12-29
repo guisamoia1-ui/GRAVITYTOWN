@@ -18,7 +18,24 @@ Nenhuma destas é apagada, renomeada ou refeita. Uma correção gera outra build
 | K | `GravityTown-GTU06-preview.rbxlx` | GT-U06 | `db39ad6` | `0b3f1762bbf8ae04aa19a2891a745ee463196eda75b38a9a512f57e51c293875` | candidata local |
 | L | `GravityTown-GTU07-preview.rbxlx` | GT-U07 | `07199fb` | `67f197a5870bc20d013c4f479fa52c8a0cc213280b254a33a18dbecb83146846` | candidata ao U-GATE, local |
 | M · N · O | sem arquivo próprio | GT-D01 · GT-D02 · GT-D03 | `907e3b6` · `ec1fd97` · `c941cba` | refeitas do commit em 29/12: `b8cfbb49…` (75,5 MB) · `02d6b601…` (83,5 MB) · `d41d1ab8…` (90,6 MB) | só no Git; cada uma se refaz com `tools/build-town.ps1` no seu commit |
-| **P** | `GravityTown-GTD04-preview.rbxlx` | GT-D04, com M, N e O | `7619c12` | `50aabd740d8ca143697d3e056c53f8dd2eb6c908ba496f64db3a13fc67143c04` | candidata local: Uptown e Downtown inteiras |
+| P | `GravityTown-GTD04-preview.rbxlx` | GT-D04, com M, N e O | `7619c12` | `50aabd740d8ca143697d3e056c53f8dd2eb6c908ba496f64db3a13fc67143c04` | candidata local: Uptown e Downtown inteiras |
+| Q · R | sem arquivo próprio | GT-W01 · GT-W02 | `46e350a` · `8208861` | não gerados à parte | só no Git (D-FAST-02) |
+| **S** | `GravityTown-GTW03-preview.zip` → `GravityTown-GTW03-preview.rbxlx` | GT-W03, com Q e R | `a19480f` | lugar `ed61ebf0fc2b1c13d60a308b71aa785e95ba5abdbe72b05d4b7a76c8b4ecc491` · ZIP `a6d2123d683b7cf005501a2156ab373882650e15464a7ba10dcdf89c7533dd3d` | candidata local: as duas cidades e The Divide |
+
+## A partir da S, o arquivo vem compactado
+O lugar passou de 104,8 MB, o limite do GitHub por arquivo. O repositório guarda só o ZIP, com **um** `.rbxlx` dentro.
+
+| | Bytes | SHA-256 |
+|---|---:|---|
+| `GravityTown-GTW03-preview.rbxlx` | 107.557.100 | `ed61ebf0fc2b1c13d60a308b71aa785e95ba5abdbe72b05d4b7a76c8b4ecc491` |
+| `GravityTown-GTW03-preview.zip` (Deflate, .NET `ZipFile`, nível Optimal) | 32.848.199 | `a6d2123d683b7cf005501a2156ab373882650e15464a7ba10dcdf89c7533dd3d` |
+
+Para abrir: extraia o ZIP e dê dois cliques no `.rbxlx`. **Conferido em 29/12:** o arquivo foi extraído, o hash bate e ele abriu e rodou no Studio.
+
+```powershell
+Expand-Archive build/GravityTown-GTW03-preview.zip -DestinationPath build/_open
+Get-FileHash build/_open/GravityTown-GTW03-preview.rbxlx
+```
 
 ## Refazer uma build
 O resultado é idêntico, byte a byte, a partir do mesmo commit. Só precisa do Windows; não usa Rojo, Node ou Python.

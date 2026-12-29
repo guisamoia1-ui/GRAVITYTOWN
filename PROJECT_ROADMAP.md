@@ -54,5 +54,13 @@ Feitas por ordem direta (D-NIGHT-02), sem esperar o U-GATE, que **continua pende
 
 | Ainda no papel | Entrega | Plano |
 |---|---|---|
-| Q · R · S | The Divide · cooperação · Gravity Operations | [fila de produção](development/PHASES-3-5-PRODUCTION_PLAN.md) |
-| T em diante | Beta e fase 5 | idem |
+| T em diante | Beta e fase 5, só depois de nova direção dos criadores | [fila de produção](development/PHASES-3-5-PRODUCTION_PLAN.md) |
+
+### GT-W01 a GT-W03 / Q a S — World Alpha, candidata local (29/12)
+| Etapa | Entrega | Estado |
+|---|---|---|
+| Q | The Divide: três espaços neutros entre as duas cidades | IN_REVIEW, local |
+| R | Resgate de carga, carga grande para dois, elevador, Salvage Yard e duas ferramentas | IN_REVIEW, local |
+| S | Gravity Operations, voluntárias, e a missão The Same Manifest | IN_REVIEW, local |
+
+Feitas por ordem direta (D-WORLD-01), sem esperar os gates externos, que **continuam pendentes**. Nada foi publicado. [QA](development/qa/GT-W-QA.md) · [sistemas](systems/GT-W-WORLD-SYSTEMS.md) · [playtest único](development/GT-W-GATE-PLAYTEST.md).

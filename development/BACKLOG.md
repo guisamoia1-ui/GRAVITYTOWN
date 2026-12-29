@@ -1,6 +1,6 @@
 # Backlog primário
 
-**Estado corrente (não confundir com linhas históricas):** GT-D01–04 M–P implementadas localmente / IN_REVIEW, não gate externo; GT-W01 Q, GT-W02 R, GT-W03 S READY após despacho; T+ planejado. GT-D-T1 P1 real: testes/QA externa pendentes; GT-D-F1 P2: ZIP único na próxima entrega; GT-D-T2: onboarding humano pendente; GT-D-V1 P2/T: diferenciar silhuetas, iluminação, materiais e redes visíveis de Downtown sem perder segurança; GT-W-ARCH P1 Q: separar região física da facção persistente, incluir validação de acesso/recompensa. GT-D-G1 e Tether frenagem opcional continuam backlog; não interromper a fila por estética.
+**Estado corrente (não confundir com linhas históricas):** GT-D01–04 M–P e GT-W01–03 Q–S implementadas localmente / IN_REVIEW, não gate externo ([QA de Q–S](qa/GT-W-QA.md)); T+ planejado, à espera de nova direção. GT-D-T1 P1 real: testes/QA externa pendentes; GT-D-F1 resolvido na S: a build é guardada compactada; GT-D-T2: onboarding humano pendente; GT-D-V1 P2/T: diferenciar silhuetas, iluminação, materiais e redes visíveis de Downtown sem perder segurança; GT-W-ARCH P1 Q: separar região física da facção persistente, incluir validação de acesso/recompensa. GT-D-G1 e Tether frenagem opcional continuam backlog; não interromper a fila por estética.
 
 > **D-FAST-02 / D-WORLD-01 — direção atual, após P (29/12/2026):** fases 1–3 implementadas localmente; próxima fila **Q–S World Alpha**, autorizada para execução local isolada após o despacho do criador, sem revisão intermediária. [Despacho](../prompts/GT-W-AUTONOMOUS-Q-S-WORLD-ALPHA.md) · [Padrão enxuto](PRODUCTION_EFFICIENCY_V2.md) · [Revisão P](GT-D-REVIEW-WORLD-ALPHA.md). Prevalece sobre esperas de gate para início local de Q–S e cadência antiga de QA/vídeos/builds. U/D/W-GATE externos pendentes; não publicar, settings/API, DataStore real, gastos, merge main ou exclusão. P0/P1 crítico local bloqueia dependência. Um ZIP final, vídeo curto se viável. Fase 5 T+ ainda não iniciada.
 
@@ -16,8 +16,8 @@
 | GT-006 | P1 | PROPOSED | Passes de produção visual por distrito (UPtown primeiro) + áudio/VFX original | GT004 para expansão; base em GT002.B/GT-U01 |
 | GT-007 | P1 | PROPOSED | Contratos expressos, frágeis/pesados, diversidade e balanceamento | GT-004/005 |
 | GT-008 | P1 | PROPOSED | Mapa Upper primeiro, streaming e retorno; Rust só após U-GATE | GT-004/005/006 |
-| GT-009 | P1 | PROPOSED | Coop cargo/rescue, objective permissions | GT-004/005 |
-| GT-010 | P1 | PROPOSED | Cross-faction/combate gravitacional e zonas opt-in; anti-grief | GT-003/004/005 |
+| GT-009 | P1 | IN_REVIEW, local (GT-W02, [QA](qa/GT-W-QA.md)) | Coop cargo/rescue, objective permissions | GT-004/005 |
+| GT-010 | P1 | IN_REVIEW em parte (GT-W03: operações voluntárias, sem combate; [QA](qa/GT-W-QA.md)) | Cross-faction/combate gravitacional e zonas opt-in; anti-grief | GT-003/004/005 |
 | GT-011 | P2 | PROPOSED | Gravity Wars e ranking normalizado | GT-009/010 |
 | GT-012 | P2 | PROPOSED | Campanha por capítulo e fita VHS colecionável | GT-006/008 |
 | GT-013 | P1 | PROPOSED | Tuning economia, segurança, release QA, accessibility | GT-005–010 |
@@ -191,3 +191,16 @@ O equipamento quase não encurta as rotas de hoje (GT-U06-G1). A resposta é des
 | GT-D-T1 | P1 | Celular físico, salvamento real e oito jogadores: NOT RUN, como em Uptown. |
 | GT-D-T2 | P2 | Um jogador novo, sem ler nada, entende por que se começa embaixo? Só um playtest responde. |
 | GT-D-U1 | P3 | Quem larga o primeiro turno no meio e vai para bairros distantes continua vendo o cartão "FIRST SHIFT", com um marcador apontando de volta ao começo. Dá para fechar em SKIP. Já era assim em Uptown na L. Ideia: recolher o cartão sozinho depois da primeira licença. |
+
+## GT-W: o que ficou da fase 4 (29/12)
+| ID | Gravidade | O quê |
+|---|---|---|
+| GT-W-T1 | P1 | Celular, internet, salvamento real e jogador novo: **NOT RUN**. O [playtest único](GT-W-GATE-PLAYTEST.md) cobre as duas cidades e The Divide |
+| GT-W-T2 | P2 | Nunca houve mais de dois jogadores ao mesmo tempo numa operação. O equilíbrio com times desiguais está escrito nas regras e nos unitários, e não foi jogado |
+| GT-W-T3 | P2 | Numa rede ruim simulada, o trabalho e os pagamentos seguem iguais, mas o desenho do Bridge Market demora mais que os 40 s do teste |
+| GT-W-A1 | P2 | A peça central do avatar tem poucos bytes livres para dados novos (D-112). Antes de criar outro estado previsto, juntar os números do equipamento num só atributo |
+| GT-W-B1 | P2 | Pagamentos, esperas e o teto neutro são hipóteses. Faltam números de gente jogando |
+| GT-W-V1 | P3 | O desenho do elevador e do Reclaimer é funcional; som próprio, faíscas e fumaça ficam para a fase 5 |
+| GT-W-V2 | P3 | O escudo e o cabo não têm animação de braço |
+| GT-W-G1 | P3 | O Tether não freia quedas nem puxa o jogador: ficou como ferramenta de carga (REF-009 C mostra também o uso em âncoras) |
+| GT-W-G2 | P3 | Ranking, guildas e prêmios de temporada: fora do despacho, não começados |

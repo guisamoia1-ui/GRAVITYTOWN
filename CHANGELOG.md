@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.16.0-world-alpha — 2026-12-29 (GT-W01 a GT-W03 / builds Q, R e S, candidata local; aguardando os criadores)
+As duas cidades se encontram. Uptown e Downtown não mudaram de conteúdo, preço ou física.
+
+**Added**
+- **Q, The Divide:** Bridge Market, Inspection Bridge e Lift Exchange, entre Tramshed e Dropgate. Seis contratos neutros com teto por fase, os mediadores e a missão Both Halves.
+- **R, trabalho em dupla:** resgate da encomenda de outra pessoa, com convite e aceite; carga grande para dois mensageiros, com caminho equivalente para quem está só.
+- **R, elevador de carga** entre o Lift Exchange e o Bridge Market. Quem está dentro é segurado no lugar; o piso não empurra ninguém.
+- **R, Salvage Yard:** uma máquina que toma de volta o que vê carregado, sem machucar ninguém, e duas ferramentas emprestadas, Cargo Shield e Tether.
+- **S, Gravity Operations:** rodada voluntária entre os dois lados, com inscrição, equipamento igual para todos, saída imediata e versão em conjunto quando só um lado aparece.
+- **S, The Same Manifest:** missão que começa numa página conseguida no pátio, sozinho ou numa operação, e termina numa decisão entre o que os dois lados querem.
+- Aba THE DIVIDE no caderno. Suíte `WORLD`, com seis cenas para dois jogadores de lados opostos.
+
+**Changed**
+- A porta de The Divide, em Dropgate, abriu. Um caminho desce de Tramshed.
+- Cair ou morrer com uma encomenda deixa a caixa na rua por 150 s, para buscar. O contrato continua terminando, como antes, e devolvê-la paga 80%.
+
+**Tests:** [relatório](development/qa/GT-W-QA.md). As builds anteriores não mudaram.
+
+
 ## v0.15.0-downtown-alpha — 2026-12-29 (GT-D01 a GT-D04 / builds M a P, candidata local; aguardando os criadores)
 Downtown inteira, jogável do primeiro acesso ao último degrau. Uptown não mudou de conteúdo, preço ou física.
 

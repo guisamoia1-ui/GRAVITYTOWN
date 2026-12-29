@@ -2,3 +2,4 @@
 *.rbxlx text eol=lf linguist-generated=true
 *.png binary
 *.mp4 binary
+*.zip binary
