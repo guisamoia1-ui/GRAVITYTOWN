@@ -93,7 +93,8 @@ export type HookConfig = {
 	StallSpeed: number, -- ... whoever is slower than this hangs at something
 	KeepSpeed: number, -- of the momentum that stays when the hook lets go in the air
 	KeepRise: number,
-	CooldownSeconds: number,
+	CooldownSeconds: number, -- after a shot that found nothing, or a cable that was let go
+	ChainSeconds: number, -- after an edge that was climbed: the next hook may follow at once
 }
 
 export type BoundsConfig = {
@@ -229,6 +230,7 @@ GravityConfig.Hook = {
 	KeepSpeed = 27,
 	KeepRise = 30,
 	CooldownSeconds = 0.35,
+	ChainSeconds = 0.1,
 } :: HookConfig
 
 -- nil switches the hook off everywhere: no key, no mark, no cable. In Studio the attribute HookEnabled = false of

@@ -27,6 +27,8 @@ local function play(T: any)
 	anchor.Name = "FlowBinding"
 	anchor.Type = Enum.InputBindingType.Scriptable
 	anchor.Parent = T.player:WaitForChild("GravityLabContext"):WaitForChild("AnchorAction")
+	local hook = anchor:Clone()
+	hook.Parent = T.player.GravityLabContext:WaitForChild("HookAction")
 	local function press()
 		anchor:Fire(true)
 		task.wait(0.05)
@@ -215,6 +217,14 @@ local function play(T: any)
 	T.check("F07", "with the speed of the run, which the air then brakes", kept > 17 and list[#list].speed < 23, `{kept}, later {list[#list].speed}`)
 	T.awaitPhase("DOWN", 40, 5)
 
+	-- The Gravity Hook belongs to its pilot streets in Uptown.
+	ready(FROM)
+	hook:Fire(true)
+	task.wait(0.05)
+	hook:Fire(false)
+	task.wait(0.4)
+	T.check("F08", "here a hook is refused, and says so", T.motion() == "GROUNDED" and T.root():GetAttribute("GT_RejectReason") == "HOOK_AREA", T.root():GetAttribute("GT_RejectReason"))
+
 	-- Outside the world.
 	ready(FROM)
 	dash(spot(FROM + 30), 1.3)
@@ -253,6 +263,11 @@ local function play(T: any)
 	local held = T.root().Position
 	T.walk(held + Vector3.new(0, 0, 40), 1.5, 1)
 	local aside = ((T.root().Position - held) * FLAT).Magnitude
+	hook:Fire(true)
+	task.wait(0.05)
+	hook:Fire(false)
+	task.wait(0.2)
+	T.check("F09", "nor does a hook take a rider off the seat", T.motion() == "RIDING", T.motion())
 	T.check("F09", "a rider who pushes the stick stays on the seat", rides and T.motion() == "RIDING" and aside < 1.5, `{T.motion()}, {aside} studs`)
 	T.until_(20, function()
 		return T.motion() == "GROUNDED"

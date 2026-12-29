@@ -2,6 +2,7 @@
 -- Phase 4 suite, server half: one courier of each side of the city on the ground between them.
 --   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "WORLD", scenes = "DIVIDE" })
 -- Scenes, one or more with commas between them, played in this order by both clients together: see WorldClient.
+-- `side` = "UPTOWN" makes both couriers of that side; without it there is one of each.
 -- `half` is the length of a phase of gravity in seconds, 0 for the real clock. A scene says when it starts, and every wait
 -- of one client for the other ends after a minute at the latest, with its name in the result.
 
@@ -55,6 +56,7 @@ end)
 local folder = Instance.new("Folder")
 folder.Name = "WorldTest"
 folder:SetAttribute("Scenes", args.scenes or "DIVIDE")
+folder:SetAttribute("Side", args.side) -- both couriers of this side of the city; nil is one of each
 local signals = Instance.new("Folder")
 signals.Name = "Signals"
 signals.Parent = folder

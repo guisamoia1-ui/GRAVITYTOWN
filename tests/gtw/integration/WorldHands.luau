@@ -16,6 +16,7 @@ local Ledger = require(town:WaitForChild("Ledger")) :: any
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("GravityTown")
 local lab = game:GetService("ReplicatedStorage"):WaitForChild("GravityLab") :: any
 local FieldConfig = require(shared.FieldConfig)
+local Licenses = require(shared.Licenses)
 local OperationRules = require(shared.OperationRules)
 local Quests = require(shared.Quests)
 
@@ -54,6 +55,14 @@ return function(answers: { [string]: (player: Player, value: any) -> any }, _: a
 	function answers.counts(player)
 		local account = ProfileService.getAccount(player)
 		return account and account.delivered
+	end
+	-- Every licence there is.
+	function answers.licensed(player)
+		local account = ProfileService.getAccount(player)
+		for _, id in Licenses.Order do
+			account.licenses[id] = os.time()
+		end
+		CourierService.refresh(player)
 	end
 	-- A piece of gear that was bought long ago, worn since then.
 	function answers.wear(player, gearId)
@@ -144,6 +153,9 @@ return function(answers: { [string]: (player: Player, value: any) -> any }, _: a
 	-- The two switches of build T1, on this side; a client sets the second one for its own prediction.
 	function answers.tune(_, value)
 		lab:SetAttribute("MotionProfile", value.profile)
+		if value.hook ~= nil then
+			lab:SetAttribute("HookEnabled", value.hook)
+		end
 		require(lab.GravityConfig).Vault.Enabled = value.vault
 	end
 	function answers.control(player)

@@ -56,7 +56,7 @@ while role == nil do
 end
 T.role = role :: string
 T.other = if role == "ABOVE" then "BELOW" else "ABOVE"
-T.side = if role == "BELOW" then "DOWNTOWN" else "UPTOWN"
+T.side = folder:GetAttribute("Side") or (if role == "BELOW" then "DOWNTOWN" else "UPTOWN")
 
 LogService.MessageOut:Connect(function(message, kind)
 	if kind == Enum.MessageType.MessageError and not string.find(message, "CoreGui", 1, true) and not string.find(message, "Script Context", 1, true) then

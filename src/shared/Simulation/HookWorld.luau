@@ -20,6 +20,7 @@ local BODY = Vector3.new(1.5, 2.6, 1.5) -- what must fit along the way
 local FEET = 3 -- studs from the middle of a standing avatar's root to its soles
 local WIDE = 1.4 -- of the strip behind the edge in which a rail is looked for
 local PLATE = 0.2
+local HEAD = 2.2 -- studs above the middle of an avatar that must be free: a sweep does not see what it begins in
 local LEVEL = 0.9 -- least Normal.Y of a floor
 
 local HookWorld = {}
@@ -95,6 +96,9 @@ function HookWorld.find(position: Vector3, camera: any, pulledUp: boolean, side:
 		return nil, if far then "HOOK_FAR" else "HOOK_NONE"
 	end
 	local params = HookWorld.withoutAvatars()
+	if workspace:Blockcast(CFrame.new(position), Vector3.new(BODY.X, 0.5, BODY.Z), Vector3.new(0, HEAD, 0), params) then
+		return nil, "HOOK_WALL"
+	end
 	for index = 1, math.min(TRIES, #grips) do
 		local target = measure(grips[index], position, side, params, config)
 		if target then

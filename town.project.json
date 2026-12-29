@@ -144,7 +144,7 @@
         "SidesTestClient": { "$path": "tests/gtd/integration/SidesClient.client.luau" },
         "WorldTestClient": { "$path": "tests/gtw/integration/WorldClient.client.luau" },
         "WorldTestKit": { "$path": "tests/gtw/integration/WorldKit.luau" },
-        "WorldTestScenes": { "$path": "tests/gtw/integration/Scenes", "FLOW": { "$path": "tests/gtb/integration/Scenes/FLOW.luau" } },
+        "WorldTestScenes": { "$path": "tests/gtw/integration/Scenes", "FLOW": { "$path": "tests/gtb/integration/Scenes/FLOW.luau" }, "HOOK": { "$path": "tests/gtb/integration/Scenes/HOOK.luau" } },
         "UptownViewCost": { "$path": "tests/gtu02a/integration/ViewCost.client.luau" }
       }
     }

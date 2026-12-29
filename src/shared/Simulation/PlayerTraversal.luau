@@ -286,7 +286,7 @@ local function onCable(state: State, humanoid: Humanoid, root: BasePart, now: nu
 		return false
 	elseif not pulledUp and (there or now >= state.SeekUntil) then
 		local inwards = state.AirVelocity
-		release(state, now, config.CooldownSeconds)
+		release(state, now, config.ChainSeconds)
 		if humanoid.MoveDirection:Dot(inwards) > 0 then
 			state.AirVelocity = inwards -- the run goes on
 		end
