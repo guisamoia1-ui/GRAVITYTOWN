@@ -1,5 +1,7 @@
 # Backlog primário
 
+> **D-NIGHT-02 / 29/12:** [fila noturna M–P](../prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md) autorizável local isolada pelo despacho direto, U-GATE real pendente. GT-D01(M) → GT-D02(N) → GT-D03(O) → GT-D04(P), planejadas (não marcar concluída até evidência). [QA proporcional](PRODUCTION_EFFICIENCY_STANDARD.md). Linhas antigas com U-GATE como bloqueio de código local têm exceção explícita M–P. Sem Q–S ainda. Riscos de L permanecem abertos até validação específica.
+
 | ID | Prioridade | Estado inicial | Tarefa | Depende |
 |---|---|---|---|---|
 | GT-001 | P0 | IN_PROGRESS | Gravity Lab: clock, selective forces, anchor, recovery, HUD/actions, 2 clients | Fundação |

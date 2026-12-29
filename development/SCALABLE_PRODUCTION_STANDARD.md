@@ -1,4 +1,6 @@
 # GRAVITYTOWN — Padrão de produção escalável (Functional Complete First)
+
+> **Atualização 29/12, D-FAST-01 / D-NIGHT-02:** aplicar [QA proporcional e arquivo enxuto](PRODUCTION_EFFICIENCY_STANDARD.md), que prevalece sobre cadência de testes/vídeos/builds/revisão abaixo. [Fila M–P](../prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md) local isolada pode começar após despacho do criador, sem aprovação do U-GATE real. Gates externos/promoção/publicação continuam pendentes. P0/P1 não podem ser ignorados; sem ações externas não autorizadas.
 **26/12/2026 · D-SCALE-01 · direção dos criadores.** A MISTERS quer construir primeiro o universo funcional de Uptown, depois Downtown, e a progressão/integração dos dois lados; um mínimo completo, seguro e extensível, ainda que visualmente provisório. O mundo deve crescer por adição de conteúdo sobre sistemas sólidos, não por recomeçar fundamentos a cada distrito. Este documento complementa D-034 e D-056; não altera gates, autorização de publicação, a tarefa GT-005 em andamento ou o escopo planejado de universo.
 
 ## 1. O que “completo” significa

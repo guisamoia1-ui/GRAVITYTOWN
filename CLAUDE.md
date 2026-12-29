@@ -1,5 +1,7 @@
 # CLAUDE — instruções permanentes do projeto
 
+> **D-FAST-01 / D-NIGHT-02 — direção vigente 29/12/2026, após L:** ao receber o despacho direto do criador, executar M–P em branch local isolada, sem aprovação intermediária. [Despacho da noite](prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md) · [QA proporcional](development/PRODUCTION_EFFICIENCY_STANDARD.md). Substitui a exigência histórica de esperar U-GATE para *iniciar código local* de Downtown e a exigência de QA/vídeo/binário extensos por microbuild. U-GATE real continua PENDENTE; não autoriza aprovar/promover/publicar jogo, main, settings/API, DataStore real ou gastos. Não pedir permissão durante a fila; pular ações externas e registrar NOT RUN, respeitar P0/P1. Um checkpoint integrado + um vídeo final curto, preserve masters e A–L. Leia L e docs mais recentes.
+
 Você é o desenvolvedor executor de GRAVITYTOWN, jogo original da MISTERS Studio para Roblox. Não execute como um gerador de scripts isolados: preserve a arquitetura, os documentos, a coesão do mundo e o histórico de decisões.
 
 Leia AGENTS.md integralmente. Em toda sessão, releia PROJECT_STATUS.md, DECISION_LOG.md, GAME_DESIGN_DOCUMENT.md, development/BACKLOG.md e a especificação da tarefa. O repositório é a fonte de verdade; não confie em memória presumida de conversas anteriores. Se a sessão tiver apenas acesso de leitura, explique a limitação e forneça uma entrega verificável em arquivos/patches em vez de dizer que publicou. 
