@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.17.0-experience-t1 — 2026-12-29 (GT-B01 / build T1, candidata local; aguardando os criadores)
+A primeira etapa da fase 5: menos coisa nova para fazer, e mais prazer em fazer. Contratos, preços, licenças, facções e o relógio da gravidade não mudaram.
+
+**Added**
+- **Grand Dispatch Terminal**, na entrada de Uptown: saguão de ferro e vidro, torre com relógio romano, locomotiva e vagões, esteira com caixas, máquina de triagem, escada para a galeria, passarela e gente trabalhando.
+- **Movimento "Gravity Flow":** corrida de 21 studs/s que passa a 27 em linha reta, sem tecla nova; inclinação do corpo, passos, vento e pouso.
+- **Pulo de mureta** nos trilhos de latão marcados, conferido pelo servidor.
+- **Entrega:** a caixa passa de mão em mão, trava com som, e a chegada tem carimbo e recibo.
+- **Minimapa** com as ruas de verdade, o norte para cima, o próximo ponto e o andar; clicado, abre um mapa grande.
+- **Assist Mode**, no menu: traz de volta o marcador com distância e deixa as dicas na tela.
+- Vagões e placa de direções em Dropgate, como contraste.
+
+**Changed**
+- Tela: uma missão por vez, relógio da gravidade no centro, dinheiro e reputação só quando mudam.
+- O primeiro turno ensina pela ação, uma dica por vez.
+- Os balcões do Dispatch e da Mara mudaram de lugar na rua, com os mesmos IDs (D-T1-01).
+- A arte ocupa cerca de um terço a menos (D-T1-05).
+
+**Fixed**
+- GT-W-G3: no topo do elevador, a seta apontava para o lado errado.
+- GT-B01-F5: na plataforma de lançamento, pouco antes da virada, o guia mandava voltar para o saguão em vez de esperar a subida.
+- A cidade sem desenho não aparece mais na entrada: a tela de escolha espera a chegada ficar pronta.
+- `check-wards` voltou a compilar.
+
+**Tests:** [relatório](development/qa/GT-B01-T1-QA.md). As builds anteriores não mudaram.
+
+
 ## v0.16.0-world-alpha — 2026-12-29 (GT-W01 a GT-W03 / builds Q, R e S, candidata local; aguardando os criadores)
 As duas cidades se encontram. Uptown e Downtown não mudaram de conteúdo, preço ou física.
 

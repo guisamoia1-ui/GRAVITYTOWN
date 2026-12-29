@@ -8,10 +8,11 @@
 
 > **D-FAST-01 / D-NIGHT-02 — direção vigente 29/12/2026, após L:** ao receber o despacho direto do criador, executar M–P em branch local isolada, sem aprovação intermediária. [Despacho da noite](prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md) · [QA proporcional](development/PRODUCTION_EFFICIENCY_STANDARD.md). Substitui a exigência histórica de esperar U-GATE para *iniciar código local* de Downtown e a exigência de QA/vídeo/binário extensos por microbuild. U-GATE real continua PENDENTE; não autoriza aprovar/promover/publicar jogo, main, settings/API, DataStore real ou gastos. Não pedir permissão durante a fila; pular ações externas e registrar NOT RUN, respeitar P0/P1. Um checkpoint integrado + um vídeo final curto, preserve masters e A–L. Leia L e docs mais recentes.
 
-**Próxima execução:** T1/GT-B01 após despacho do criador; S está entregue como candidata local, Fase 5 EXPERIENCE FIRST planejada, não iniciada. T2/T3 após revisão curta de T1. U-GATE, D-GATE e W-GATE externos continuam pendentes: [playtest único](development/GT-W-GATE-PLAYTEST.md).
+**Próxima execução:** a T1/GT-B01 está pronta como candidata local e espera o [playtest dos criadores, 8 a 12 min](development/GT-B01-T1-PLAYTEST.md). T2 e T3 só começam depois dessa resposta. U-GATE, D-GATE e W-GATE externos continuam pendentes: [playtest único](development/GT-W-GATE-PLAYTEST.md).
 
-**Baseline:** 2026-12-29 — v0.16.0-world-alpha (branch `feature/gt-w-autonomous-q-s`)
-**Situação:** as duas cidades se encontram numa candidata local, a **build S**: Uptown e Downtown, como estavam na P, e The Divide entre elas, com trabalho em dupla e operações voluntárias. Foi testada só no Studio, por roteiro. **Nada foi publicado, e nenhum gate externo está aprovado.**
+**Baseline:** 2026-12-29 — v0.17.0-experience-t1 (branch `feature/gt-b01-t1-experience`)
+**Situação:** a candidata local é a **build T1**, a primeira da fase 5: o mesmo mundo da S, com a entrada de Uptown refeita como o Grand Dispatch Terminal das pranchas, movimento novo, entrega com mais resposta, tela nova e minimapa. Foi testada só no Studio, por roteiro. **Nada foi publicado, e nenhum gate externo está aprovado.**
+- **GT-B01 / build T1, Experience First, candidata local:** o terminal, o Gravity Flow, a entrega de mão em mão, uma missão por vez na tela e um minimapa com as ruas de verdade. [QA e comparação com as pranchas](development/qa/GT-B01-T1-QA.md) · [playtest, 8 a 12 min](development/GT-B01-T1-PLAYTEST.md)
 - **GT-W01 a GT-W03 / builds Q a S, World Alpha, candidata local:** três espaços neutros, resgate de carga, carga grande para dois, elevador, Salvage Yard com duas ferramentas, Gravity Operations e a missão The Same Manifest. [QA](development/qa/GT-W-QA.md) · [sistemas](systems/GT-W-WORLD-SYSTEMS.md) · [playtest único, 50 a 65 min](development/GT-W-GATE-PLAYTEST.md)
 - **GT-D01 a GT-D04 / builds M a P, Downtown, candidata local:** escolha de lado no primeiro acesso, Scrapmarket, Rust District, Black Rail e The Hollows. São 48 contratos, 12 missões, 5 licenças, 6 equipamentos e uma história com uma decisão do jogador. [QA](development/qa/GT-D-QA.md) · [topologia](world/DOWNTOWN_TOPOLOGY.md) · [licenças, contratos e capítulo](systems/GT-D-PROGRESSION-PLAN.md)
 - **GT-U07 / build L, candidata ao U-GATE, local:** Uptown mais estável, segura e rápida para salvar, sem conteúdo novo: toques curtos deixam de sumir, uma rede ruim não deixa mais o jogo esperando atrás da arte nem recusa quem chega correndo ao balcão, pagamento gravado em cerca de 1 s, arte entregue só a quem está perto. [QA](development/qa/GT-U07-QA.md) · [playtest único, 25 a 35 min](development/GT-U07-GATE-PLAYTEST.md)
@@ -27,7 +28,8 @@
 - **GT-U01, candidato:** o quarteirão fundador, com praça do relógio, mercado, galeria, mirante e cinco contratos. [QA](development/qa/GT-U01-QA.md) · [como jogar](development/GT-U01-RUNBOOK.md)
 - **GT-002.B:** o loop de entregas e a primeira rua. [QA](development/qa/GT-002B-QA.md) · [como jogar](development/GT-002-RUNBOOK.md)
 
-**Build atual (S):** `build/GravityTown-GTW03-preview.zip`, com um único `.rbxlx` dentro, SHA-256 `ed61ebf0…`, código do commit `a19480f`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
+**Build atual (T1):** `build/GravityTown-GTB01-T1-preview.zip`, com um único `.rbxlx` dentro, SHA-256 `23098ac5…`, código do commit `9af3850`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
+**Build S:** `build/GravityTown-GTW03-preview.zip`, SHA-256 do lugar `ed61ebf0…`, código do commit `a19480f`. Não publicada. Preservada sem alteração.
 **Build P:** `build/GravityTown-GTD04-preview.rbxlx`, SHA-256 `50aabd74…`, código do commit `7619c12`. Não publicada. Preservada sem alteração.
 **Build L, candidata ao U-GATE:** `build/GravityTown-GTU07-preview.rbxlx`, SHA-256 `67f197a5…`, código do commit `07199fb`. Não publicada. Preservada sem alteração.
 **Build K:** `build/GravityTown-GTU06-preview.rbxlx`, SHA-256 `0b3f1762…`, código do commit `db39ad6`. Não publicada. Preservada sem alteração.
@@ -56,6 +58,7 @@
 | GT-002: entrega básica e evolução | IN_REVIEW — implementado e testado no Studio; falta a revisão dos criadores | [QA](development/qa/GT-002B-QA.md), [runbook](development/GT-002-RUNBOOK.md), [prompt](prompts/GT-002B-UPTOWN-FIRST.md) |
 | GT-U01: quarteirão fundador de Old UPtown | IN_REVIEW, candidato — implementado e testado no Studio; falta a revisão dos criadores | [QA](development/qa/GT-U01-QA.md), [runbook](development/GT-U01-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [PR 7](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/7) |
 | UPtown grande (GT-U02–U06) | IN_REVIEW — construída localmente, U-GATE pendente | [masterplan](world/UPTOWN_MASTERPLAN.md), [roadmap](PROJECT_ROADMAP.md) |
+| GT-B01 / build T1: terminal, movimento, entrega, tela e minimapa | IN_REVIEW, candidata local — implementada e testada no Studio por roteiro; falta o playtest dos criadores, que decide a T2 | [QA](development/qa/GT-B01-T1-QA.md), [playtest](development/GT-B01-T1-PLAYTEST.md), [cânone visual](references/VISUAL_CANON_LOCK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-W01 a GT-W03 / builds Q a S: The Divide, cooperação e Gravity Operations | IN_REVIEW, candidata local — implementada e testada no Studio por roteiro, com dois jogadores de lados opostos; faltam celular físico, salvamento real, jogador novo e a revisão dos criadores | [QA](development/qa/GT-W-QA.md), [sistemas](systems/GT-W-WORLD-SYSTEMS.md), [playtest](development/GT-W-GATE-PLAYTEST.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-003: facções e Downtown (GT-D01 a GT-D04 / builds M a P) | IN_REVIEW, candidata local — implementada e testada no Studio por roteiro; faltam celular físico, salvamento real, jogador novo e a revisão dos criadores | [QA](development/qa/GT-D-QA.md), [topologia](world/DOWNTOWN_TOPOLOGY.md), [progressão](systems/GT-D-PROGRESSION-PLAN.md), [vídeo](development/PROGRESS_VIDEO_LOG.md) |
 | GT-004-U: primeiro turno e preparo para celular | IN_REVIEW, candidato — implementado e testado no Studio; faltam a revisão dos criadores e o celular físico | [PR 8](https://github.com/guisamoia1-ui/GRAVITYTOWN/pull/8), [QA](development/qa/GT-004U-QA.md), [runbook](development/GT-004U-RUNBOOK.md), [vídeo](development/PROGRESS_VIDEO_LOG.md), [prompt](prompts/GT-004U-FIRST-SHIFT-MOBILE.md) |
@@ -76,12 +79,12 @@ Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e
 
 ## Próxima tarefa
 **Dos criadores, nesta ordem:**
-1. Jogar a build P no Studio, numa conta nova, e escolher Downtown.
-2. Dizer se as próximas builds podem ser guardadas compactadas. A P tem 100,3 MB, perto dos 104,8 MB que o GitHub aceita; em zip, tem 31 MB (GT-D-F1 no [backlog](development/BACKLOG.md)).
-3. Escolher qual build vai para o teste em celular, internet e salvamento reais: a L, só com Uptown, ou a P, com as duas metades. É o que falta para o U-GATE. O [playtest único](development/GT-U07-GATE-PLAYTEST.md) continua valendo para Uptown. No place privado, o dono ainda precisa ligar "Enable Mesh / Image APIs".
+1. Jogar a build T1 no Studio, seguindo o [roteiro de 8 a 12 minutos](development/GT-B01-T1-PLAYTEST.md), e responder às seis perguntas. A mais importante: dá prazer só andar pela cidade?
+2. Confirmar ou mudar as cinco escolhas da T1 (D-T1-01 a D-T1-05 no [registro de decisões](DECISION_LOG.md)).
+3. Escolher qual build vai para o teste em celular, internet e salvamento reais. É o que falta para o U-GATE. No place privado, o dono ainda precisa ligar "Enable Mesh / Image APIs".
 4. Decidir se um jogador poderá trocar de lado ou ter dois perfis (D-016). Hoje a escolha é única.
 
-**Do executor:** a build P está pronta para revisão. Q a S só começam com uma ordem nova; o [resumo de Q](development/GT-W01-Q-BRIEF.md) já está escrito.
+**Do executor:** parado depois da T1, à espera da direção da T2.
 
 ## Direção pós-K — 28/12/2026 (plano, não mudança de runtime)
 - [Revisão K](development/GT-U06-K-DIRECTION-REVIEW.md): fase 2 funcional local na reta final; aprov. U-GATE ainda pendente. P0/P1 reais não são adiados para fase 5; estética secundária vai para Beta.

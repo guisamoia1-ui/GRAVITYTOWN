@@ -1,6 +1,6 @@
 # Backlog primário
 
-> **D-EXPERIENCE-01:** GT-W01–03 local IN_REVIEW; GT-B01 T1 READY após despacho (locomoção base, HUD, minimapa, entrega e terminal); GT-B02 T2 PLANNED após feedback (ilhas, distritos e arte/coop/resgate), GT-B03 T3 PLANNED (balance/mobile/QA real). [Experience Bible](../systems/GT-B01-EXPERIENCE-BIBLE.md), [prompt](../prompts/GT-B01-T1-PLAYABLE-EXPERIENCE.md). GT-W-G3 e GT-W-A1 priorizados em T1, GT-W-T3 avaliar em T2/T3; P1 real GT-W-T1 pendente. Não classificar planos como implementação.
+> **D-EXPERIENCE-01:** GT-W01–03 local IN_REVIEW; GT-B01 T1 IN_REVIEW, candidata local à espera do [playtest dos criadores](GT-B01-T1-PLAYTEST.md) (locomoção base, HUD, minimapa, entrega e terminal); GT-B02 T2 PLANNED após feedback (ilhas, distritos e arte/coop/resgate), GT-B03 T3 PLANNED (balance/mobile/QA real). [Experience Bible](../systems/GT-B01-EXPERIENCE-BIBLE.md), [prompt](../prompts/GT-B01-T1-PLAYABLE-EXPERIENCE.md). GT-W-G3 e GT-W-A1 priorizados em T1, GT-W-T3 avaliar em T2/T3; P1 real GT-W-T1 pendente. Não classificar planos como implementação.
 
 **Estado corrente (não confundir com linhas históricas):** GT-D01–04 M–P e GT-W01–03 Q–S implementadas localmente / IN_REVIEW, não gate externo ([QA de Q–S](qa/GT-W-QA.md)); T+ planejado, à espera de nova direção. GT-D-T1 P1 real: testes/QA externa pendentes; GT-D-F1 resolvido na S: a build é guardada compactada; GT-D-T2: onboarding humano pendente; GT-D-V1 P2/T: diferenciar silhuetas, iluminação, materiais e redes visíveis de Downtown sem perder segurança; GT-W-ARCH P1 Q: separar região física da facção persistente, incluir validação de acesso/recompensa. GT-D-G1 e Tether frenagem opcional continuam backlog; não interromper a fila por estética.
 
@@ -202,8 +202,22 @@ O equipamento quase não encurta as rotas de hoje (GT-U06-G1). A resposta é des
 | GT-W-T3 | P2 | Numa rede ruim simulada, o trabalho e os pagamentos seguem iguais, mas o desenho do Bridge Market demora mais que os 40 s do teste |
 | GT-W-A1 | P2 | A peça central do avatar tem poucos bytes livres para dados novos (D-112). Antes de criar outro estado previsto, juntar os números do equipamento num só atributo |
 | GT-W-B1 | P2 | Pagamentos, esperas e o teto neutro são hipóteses. Faltam números de gente jogando |
-| GT-W-G3 | P2 | No topo do elevador, ainda dentro da cabine, a seta do guia aponta para a escada de Lift Exchange, e não para a porta. Ela se corrige ao sair, e só há uma saída aberta. Causa conhecida: o espaço da cabine pertence sempre ao bairro de baixo (`Atlas.wardAt`). Achado ao gravar, depois de congelar a S |
+| GT-W-G3 | P2, **corrigido na T1 e visto em jogo** | No topo do elevador, ainda dentro da cabine, a seta do guia aponta para a escada de Lift Exchange, e não para a porta. Ela se corrige ao sair, e só há uma saída aberta. Causa conhecida: o espaço da cabine pertence sempre ao bairro de baixo (`Atlas.wardAt`). Achado ao gravar, depois de congelar a S |
 | GT-W-V1 | P3 | O desenho do elevador e do Reclaimer é funcional; som próprio, faíscas e fumaça ficam para a fase 5 |
 | GT-W-V2 | P3 | O escudo e o cabo não têm animação de braço |
 | GT-W-G1 | P3 | O Tether não freia quedas nem puxa o jogador: ficou como ferramenta de carga (REF-009 C mostra também o uso em âncoras) |
 | GT-W-G2 | P3 | Ranking, guildas e prêmios de temporada: fora do despacho, não começados |
+
+## GT-B01: o que ficou da T1 (29/12)
+| ID | Gravidade | O quê |
+|---|---|---|
+| GT-B01-T1 | P1 | Diversão, clareza e conforto com gente jogando: **NOT RUN**. É o [playtest de 8 a 12 minutos](GT-B01-T1-PLAYTEST.md), e a T2 espera por ele |
+| GT-B01-T2 | P1 | Celular físico, toque e gamepad: **NOT RUN**. As telas foram vistas só no simulador do Studio |
+| GT-B01-A1 | P2 | O terminal é menor que o da prancha, tem menos gente e menos desgaste nos materiais; a [comparação](qa/GT-B01-T1-QA.md) diz o que falta e por quê |
+| GT-B01-A2 | P2 | A estação de Downtown da prancha C não foi feita: Dropgate só ganhou vagões e a placa. T2 |
+| GT-B01-M1 | P2 | Velocidade de 21/27, pulo automático só nas muretas marcadas e distância escondida são hipóteses (D-T1-02 a D-T1-04) |
+| GT-B01-V3 | P2 | Na subida para Roof 7, quem empurra para o lado do telhado cedo demais para embaixo dele. A dica diz "Rise through the opening over Launch", mas o ponto do minimapa já fica do lado do telhado. O telhado e a abertura são os da GT-001. Observar no playtest se alguém fica preso; se ficar, guiar primeiro para cima (T2) |
+| GT-B01-V2 | P3 | Num celular deitado, a linha de texto dos cartões da escolha de lado encosta no botão. Vem da fase 3 |
+| GT-B01-K1 | P3 | A suíte `SIDES` ficou parada uma vez sem começar; repetida, passou. Causa desconhecida |
+| GT-B01-K2 | P3 | `GT005` falhou uma vez (29/35) no arquivo final: um cliente ficou parado por 8 s com a caixa na mão, com o PC quase sem memória. Repetida, 35/35 duas vezes. Se aparecer num playtest, vira P1 |
+| GT-B01-V1 | P3 | As poses são feitas por código. Animação própria depende de enviar arquivos ao Roblox, o que não está autorizado |
