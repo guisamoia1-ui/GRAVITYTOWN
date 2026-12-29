@@ -126,7 +126,7 @@ Jornada completa de Downtown, dois jogadores ao mesmo tempo, relógio normal de 
 - **Estes não são tempos de gente.** O roteiro chegou ao último degrau em 16 minutos porque conhece todo caminho, não lê e não para. Em Underlord foram só três entregas por jogador: pouco para tirar uma média.
 
 ## Tempo desta etapa
-Relógio do computador, de 01:04 a 06:50. Os blocos são o que ocupava a frente do trabalho. Enquanto uma fila de testes rodava, eu escrevia a etapa seguinte; por isso a implementação de N, O e P aparece dentro dos testes, e não somada a eles.
+Relógio do computador, de 01:04 a 06:40. Os blocos são o que ocupava a frente do trabalho. Enquanto uma fila de testes rodava, eu escrevia a etapa seguinte; por isso a implementação de N, O e P aparece dentro dos testes, e não somada a eles.
 
 | Categoria | Tempo | Quando e o quê |
 |---|---:|---|
@@ -138,7 +138,7 @@ Relógio do computador, de 01:04 a 06:50. Os blocos são o que ocupava a frente 
 | **Testes automáticos** | **cerca de 3 h 25** | 02:15 a 02:38; 02:44 a 03:27; 03:36 a 05:57 |
 | dos quais, perdidos | cerca de 30 min | a suíte `LINKS` esperou por um jogador que não vinha e depois não começou |
 | dos quais, jornadas completas no relógio real | 40 min | 18,5 min em Downtown e 21,7 min em Uptown |
-| Três bairros repetidos no arquivo entregue | 17 min | 06:25 a 06:42, junto com os documentos; inclui uma repetição |
+| Três bairros repetidos no arquivo entregue | 14 min | 06:25 a 06:39, junto com os documentos; inclui uma repetição |
 | Conferir na tela e fotografar os bairros | 10 min | 05:57 a 06:07; 6 deles em dois alarmes falsos do meu método de foto |
 | Vídeo | 16 min | 06:07 a 06:23; quatro tentativas da primeira tomada e duas da segunda |
 | Documentos e Git | cerca de 20 min | rascunhos durante os testes; fechamento depois de 06:23 |
