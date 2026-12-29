@@ -487,19 +487,59 @@ end
 
 -- The quests a ward's people give. The ways between their steps are walked by the contracts above, so the courier is put
 -- beside whoever comes next; what counts here is that only the right step, at the right place, moves a quest.
+-- The same streets without a single quick way or a street that only one phase holds.
+local function covered(): any
+	local charts = {}
+	for id, whole in Atlas.map.charts :: any do
+		local bare = table.clone(whole)
+		bare.shortcuts, bare.phases, bare.edges = {}, nil, {}
+		for index = 1, #whole.edges, 2 do
+			if whole.phases == nil or (whole.phases[(index + 1) // 2] or "") == "" then
+				table.insert(bare.edges, whole.edges[index])
+				table.insert(bare.edges, whole.edges[index + 1])
+			end
+		end
+		charts[id] = bare
+	end
+	return Wayfinder.new(charts)
+end
+
+-- Does the guide's way in this phase count on gravity turning? It does where walking round takes longer than half a minute.
+local function countsOnTurn(from: Vector3, target: Vector3, phase: string): boolean
+	local way = Wayfinder.to(Atlas.map, target, phase) :: any
+	local at: number?, least = nil, math.huge
+	for _, index in Atlas.map.byWard[Atlas.wardAt(from + HIP) or ""] or {} do
+		local far = (Atlas.map.points[index] - from).Magnitude
+		if far < least then
+			at, least = index, far
+		end
+	end
+	local edge = if at then way.by[at] else nil
+	while edge do
+		if edge.phase and edge.phase ~= phase then
+			return true
+		end
+		edge = way.by[edge.to]
+	end
+	return false
+end
+
 -- What the special cargo costs in time, in each phase held still, with nothing bought and with all equipment. In the phase
--- that has no quick way the avatar walks the covered one, so the pair says what gravity is worth.
+-- that has no quick way the avatar walks the covered one, so the pair says what gravity is worth. Gravity never turns
+-- here: where the guide would wait for it, the avatar takes the covered way too. The guide's own way is what cycle = true walks.
 local ROUTES = if side == "DOWNTOWN" then { "GAUGE_GLASS", "MERCURY_VIALS", "RAIL_CHAIRS", "CRANE_CHAIN", "LAST_TRAIN", "NO_ADDRESS" } else { "SEEDLINGS", "POTTED_HERBS", "HARBOR_FLOUR", "SEALED_CRATE", "SKY_LETTER", "TRUE_HOUR" }
 local function routes()
 	local geared = player:GetAttribute("TestRole") == "WANDERER"
 	ask:InvokeServer("everything", geared)
 	task.wait(0.5)
+	local only = (folder:WaitForChild("Only") :: StringValue).Value -- one contract, or all of this side
+	local ids = if only ~= "" then { only } else ROUTES
 	for _, phase in { "DOWN", "UP" } do
 		waitUntil(700, function()
 			local now = clock()
 			return folder:GetAttribute("Phase") == phase and now and now.phase == phase
 		end)
-		for _, id in ROUTES do
+		for _, id in ids do
 			local template = DeliveryConfig.Templates[id]
 			place((Terminals.getPart(template.origin) :: BasePart).Position + HIP)
 			waitUntil(3, function()
@@ -522,11 +562,13 @@ local function routes()
 			end
 			request:FireServer("PICK_UP", contract.id)
 			waitStatus("IN_TRANSIT")
-			local seconds, how = travel((Terminals.getPart(template.destination) :: BasePart).Position, 300)
+			local target = (Terminals.getPart(template.destination) :: BasePart).Position
+			local round = countsOnTurn((Terminals.getPart(template.origin) :: BasePart).Position, target, phase)
+			local seconds, how = travel(target, 300, if round then covered() else nil)
 			local now = contractOf()
-			check("R01", `{id} in {phase}, {if geared then "all equipment" else "nothing bought"}`, seconds ~= nil and now ~= nil, how)
+			check("R01", `{id} in {phase}{if round then ", covered all the way" else ""}, {if geared then "all equipment" else "nothing bought"}`, seconds ~= nil and now ~= nil, how)
 			if seconds and now then
-				report:FireServer("measure", `{id}.{phase}.{if geared then "geared" else "bare"}`, string.format("%.1f s, condition %d", seconds, now.condition or 100))
+				report:FireServer("measure", `{id}.{phase}.{if geared then "geared" else "bare"}`, string.format("%.1f s, condition %d%s", seconds, now.condition or 100, if round then ", covered" else ""))
 			end
 			request:FireServer("DELIVER", contract.id)
 			if not waitStatus(nil) then
@@ -536,23 +578,6 @@ local function routes()
 		end
 		report:FireServer("done", phase)
 	end
-end
-
--- The same streets without a single quick way or a street that only one phase holds.
-local function covered(): any
-	local charts = {}
-	for id, whole in Atlas.map.charts :: any do
-		local bare = table.clone(whole)
-		bare.shortcuts, bare.phases, bare.edges = {}, nil, {}
-		for index = 1, #whole.edges, 2 do
-			if whole.phases == nil or (whole.phases[(index + 1) // 2] or "") == "" then
-				table.insert(bare.edges, whole.edges[index])
-				table.insert(bare.edges, whole.edges[index + 1])
-			end
-		end
-		charts[id] = bare
-	end
-	return Wayfinder.new(charts)
 end
 
 -- ROUTES with cycle = true: the real clock, once as the guide says and once under cover all the way, from the start of each phase
