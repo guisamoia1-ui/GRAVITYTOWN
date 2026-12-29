@@ -244,3 +244,7 @@ A pedido do criador: revisar K e seguir desenvolvimento até Beta; corrigir impe
 
 ## D-EXPERIENCE-01 (29/12/2026) — direção Experience First
 - Criador testou tarefas e identificou mover-se lentamente, muita UI e falta de grande entrada/ilha. Após auditoria S, Fase 5 passa a ter T1 (vertical slice de movimento, entrega, minimapa, HUD e terminal vivo), T2 (escala das regiões/arte/recompensa e atividades), T3 (balance, QA real e release candidate). Estratégia proposta/agora documentada, não runtime. Fase 4 local não é aprovação real. Hipóteses de movimento e world art reversíveis, validar com usuário antes de escalar; reutilizar geografias/IDs/contratos e manter facções. Nenhuma monetização/publicação/settings. [Bible](systems/GT-B01-EXPERIENCE-BIBLE.md) · [T1](prompts/GT-B01-T1-PLAYABLE-EXPERIENCE.md) · [referências](references/PHASE5_EXPERIENCE_BOARDS.md).
+
+
+## D-ART-01 — Visual Canon Lock (29/12/2026, BASELINE explicitamente aprovada)
+Criador aprovou as três novas imagens (GT-B01-WORLD-01, GT-B01-FLOW-02, GT-B01-HUD-03) e determinou fidelidade máxima ao universo, estilo e qualidade visual. [Canon Lock](references/VISUAL_CANON_LOCK.md) substitui interpretação vaga; manter originalidade, geometria/visual jogáveis, adaptação técnica necessária, desempenho e requisitos funcionais. T1 exemplar, T2 escala após breve revisão do jogador; aprovação estética conceitual não é aprovação de build, gate externo ou publicação.

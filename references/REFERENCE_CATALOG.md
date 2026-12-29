@@ -1,5 +1,7 @@
 # Galeria — concept boards oficiais de referência
 
+> **Atualização aprovada:** as novas pranchas GT-B01 são o canon visual de Fase 5, conforme [D-ART-01](VISUAL_CANON_LOCK.md), acima das referências complementares em divergências estéticas. As pranchas continuam não sendo assets finais nem topologia.
+
 Abra a imagem em tamanho completo antes de gerar. A = superior esquerda; B = superior direita; C = inferior esquerda; D = inferior direita. Todas as pranchas são imagens originais para GRAVITYTOWN, geradas com IA para guiar arte, não imagens copiadas de jogos existentes. **Estado: direção visual inicial, não asset final validado.**
 
 ## Referência primária adicional: fitas UPtown

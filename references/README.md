@@ -1,5 +1,7 @@
 # GRAVITYTOWN — Visual Reference Library v1.0
 
+> **CANON VISUAL APROVADO:** [D-ART-01 / Visual Canon Lock](VISUAL_CANON_LOCK.md). GT-B01 WORLD-01, FLOW-02 e HUD-03 são alvo oficial; reproduzir com fidelidade máxima, não interpretação livre. O conteúdo de runtime deve funcionar e a identidade se manter mesmo em Low/Fast.
+
 > **Fase 5 — EXPERIENCE FIRST:** [três pranchas originais novas](PHASE5_EXPERIENCE_BOARDS.md) — terminal/arquipélago vertical, movimento/entrega e HUD/minimapa. Abra junto das referências VHS/REF existentes para T1 e T2. São concept art, não gameplay/medidas finais.
 
 **Baseline de direção visual: AAA realistic-stylized RPG / Roblox-compatible.** Pranchas originais de alta qualidade criadas especificamente para o universo do projeto. O alvo é um RPG de aparência cinematográfica, materiais plausíveis (PBR, madeira, ferro, latão, tecido, pedra), luz coerente e arquitetura rica, com avatares blocados Roblox e linguagem retroindustrial das fitas. Não transformar o jogo em humanos fotorrealistas, nem em simulator genérico neon.
