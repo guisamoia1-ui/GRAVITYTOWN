@@ -383,6 +383,19 @@ function BrassKit.fist(parent: Instance, x: number, y: number, size: number, the
 	BrassKit.round(BrassKit.bar(parent, x + 5 * unit, y - 8.5 * unit, 14 * unit, 5.6 * unit, -24, theme.cream, z + 4))
 end
 
+-- A hook on its rope: ring, shank and claw.
+function BrassKit.hook(parent: Instance, x: number, y: number, size: number, theme: Theme, order: number?)
+	local z = order or 1
+	local unit = size / 40
+	for pass, look in { { 9.5, theme.wineDeep }, { 6, theme.cream } } do
+		local thick, color = look[1] * unit, look[2] :: Color3
+		BrassKit.line(parent, BrassKit.arcPoints(x + 1 * unit, y - 15 * unit, 4.5 * unit, 0, 360), thick * 0.62, color, z + pass)
+		BrassKit.line(parent, { Vector2.new(x + 1 * unit, y - 10 * unit), Vector2.new(x + 1 * unit, y + 2 * unit) }, thick, color, z + pass)
+		BrassKit.line(parent, BrassKit.arcPoints(x - 5 * unit, y + 6 * unit, 10.5 * unit, 55, 262), thick, color, z + pass)
+	end
+	BrassKit.triangle(parent, x - 15.5 * unit, y + 1.5 * unit, 12 * unit, "UP", theme.cream, z + 3)
+end
+
 -- A layer under the contents of `host` that `draw` fills. It is drawn again when the size or the side of the city changes,
 -- never otherwise. `order` puts it above some of them. Returns how to draw it again by hand.
 function BrassKit.skin(host: GuiObject, draw: (layer: Frame, size: Vector2, theme: Theme) -> (), order: number?): () -> ()

@@ -60,7 +60,7 @@ local arrived: { number } = {} -- when the server read a new press
 local down = false
 RunService:BindToSimulation(function()
 	local root = rootOf(Players:GetPlayers()[1])
-	local held = root ~= nil and root:GetAttribute("GT_AnchorHeld") == true
+	local held = root ~= nil and bit32.btest(root:GetAttribute("GT_Held") :: number? or 0, 1)
 	if held and not down then
 		table.insert(arrived, time())
 	end

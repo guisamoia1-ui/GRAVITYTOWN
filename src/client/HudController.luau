@@ -1,5 +1,5 @@
 --!strict
--- HudController: the gravity gauge at the top and the round Grip button in the lower right corner (board GT-B01-HUD-03).
+-- HudController: the gravity gauge at the top and the round Grip and Hook buttons in the lower right corner (board GT-B01-HUD-03).
 -- Reads the replicated clock and the avatar's state every frame, so it is right from the first frame after joining or
 -- respawning. BrassKit draws the instruments, ScreenFit says where they stand.
 
@@ -18,6 +18,7 @@ local Strings = require(GravityLab.Strings)
 local AnchorHighlight = require(script.Parent.AnchorHighlight)
 local BrassKit = require(script.Parent.BrassKit)
 local DisplayClock = require(script.Parent.DisplayClock)
+local HookSight = require(script.Parent.HookSight)
 local LocalAvatar = require(script.Parent.LocalAvatar)
 local ScreenFit = require(script.Parent.ScreenFit)
 local SyncGate = require(script.Parent.SyncGate)
@@ -29,6 +30,7 @@ local TICK_SECONDS, MAJOR_SECONDS = 2, 10
 local PULSE = 2 * math.pi -- once a second
 -- Only what a courier can act on. Standing on the floor and falling need no words.
 local TOLD_STATES = { ANCHORED = true, RECOVERING = true, RIDING = true }
+local HOOK_SHARE = 0.84 -- the Hook button is a little smaller than Grip
 
 local HudController = {}
 
@@ -216,39 +218,56 @@ function HudController.start()
 	warningPadding.Parent = warning
 	local warningEdge = BrassKit.edge(warning, theme, 2)
 
-	-- Grip: contextual with a keyboard, always there (dark while nothing is in reach) under a thumb.
-	local anchorButton = Instance.new("TextButton")
-	anchorButton.Name = "AnchorButton"
-	anchorButton.Text = ""
-	anchorButton.AutoButtonColor = false
-	anchorButton.BackgroundTransparency = 1
-	anchorButton.Parent = gui
-	BrassKit.round(anchorButton)
-	local gripText = BrassKit.text(anchorButton, "Label", 17, theme.cream)
-	gripText.ZIndex = 5
-	local gripKey = BrassKit.text(anchorButton, "Key", 14, theme.ink)
-	gripKey.ZIndex = 6
-	gripKey.BackgroundTransparency = 0
-	BrassKit.round(gripKey, 5)
-	local gripKeyEdge = BrassKit.edge(gripKey, theme, 2)
-	local gripShade = BrassKit.box(anchorButton, 0, 0, 0, 0, theme.line, 7)
-	gripShade.Name = "Shade"
-	gripShade.Size = UDim2.fromScale(1, 1)
-	BrassKit.round(gripShade)
-	BrassKit.skin(anchorButton, function(layer, size, now)
-		local radius = size.X / 2
-		BrassKit.disc(layer, radius, radius, radius, now.line, 1)
-		BrassKit.gradient(BrassKit.disc(layer, radius, radius, radius - 1.5, Color3.new(1, 1, 1), 2), BrassKit.metalOf(now), 55)
-		BrassKit.disc(layer, radius, radius, radius - 8, now.line, 3)
-		BrassKit.gradient(BrassKit.disc(layer, radius, radius, radius - 9.5, Color3.new(1, 1, 1), 4), ColorSequence.new(now.wineLight, now.wineDeep), 70)
-		for index = 1, 8 do -- rivets
-			local at = math.rad(index * 45 - 22.5)
-			BrassKit.disc(layer, radius + math.sin(at) * (radius - 5), radius - math.cos(at) * (radius - 5), 1.7, now.metalDark, 5)
-		end
-		BrassKit.fist(layer, radius, radius - size.Y * 0.09, size.Y * 0.46, now, 6)
-		gripText.Position, gripText.Size = UDim2.fromScale(0, 0.68), UDim2.fromScale(1, 0.2)
-		gripText.TextSize = math.floor(size.Y * 0.165)
-	end)
+	-- A round button in a brass rim, with its key at the upper left. `teal`: which of the two enamels.
+	type Round = { button: TextButton, text: TextLabel, key: TextLabel, keyEdge: UIStroke, shade: Frame }
+	local function newRound(name: string, teal: boolean, draw: typeof(BrassKit.fist)): Round
+		local button = Instance.new("TextButton")
+		button.Name = name
+		button.Text = ""
+		button.AutoButtonColor = false
+		button.BackgroundTransparency = 1
+		button.Parent = gui
+		BrassKit.round(button)
+		local text = BrassKit.text(button, "Label", 17, theme.cream)
+		text.ZIndex = 5
+		local key = BrassKit.text(button, "Key", 14, theme.ink)
+		key.ZIndex = 6
+		key.BackgroundTransparency = 0
+		BrassKit.round(key, 5)
+		local keyEdge = BrassKit.edge(key, theme, 2)
+		local shade = BrassKit.box(button, 0, 0, 0, 0, theme.line, 7)
+		shade.Name = "Shade"
+		shade.Size = UDim2.fromScale(1, 1)
+		BrassKit.round(shade)
+		BrassKit.skin(button, function(layer, size, now)
+			local radius = size.X / 2
+			local enamel = if teal then ColorSequence.new(now.teal:Lerp(Color3.new(1, 1, 1), 0.12), now.teal:Lerp(Color3.new(), 0.35)) else ColorSequence.new(now.wineLight, now.wineDeep)
+			BrassKit.disc(layer, radius, radius, radius, now.line, 1)
+			BrassKit.gradient(BrassKit.disc(layer, radius, radius, radius - 1.5, Color3.new(1, 1, 1), 2), BrassKit.metalOf(now), 55)
+			BrassKit.disc(layer, radius, radius, radius - 8, now.line, 3)
+			BrassKit.gradient(BrassKit.disc(layer, radius, radius, radius - 9.5, Color3.new(1, 1, 1), 4), enamel, 70)
+			for index = 1, 8 do -- rivets
+				local at = math.rad(index * 45 - 22.5)
+				BrassKit.disc(layer, radius + math.sin(at) * (radius - 5), radius - math.cos(at) * (radius - 5), 1.7, now.metalDark, 5)
+			end
+			draw(layer, radius, radius - size.Y * 0.09, size.Y * 0.46, now, 6)
+			text.Position, text.Size = UDim2.fromScale(0, 0.68), UDim2.fromScale(1, 0.2)
+			text.TextSize = math.floor(size.Y * 0.165)
+		end)
+		return { button = button, text = text, key = key, keyEdge = keyEdge, shade = shade }
+	end
+	local function placeKey(round: Round, name: string)
+		round.key.Visible = name ~= ""
+		round.key.Text = name
+		round.key.Size = UDim2.fromOffset(math.max(24, 12 + 9 * #name), 24)
+		round.key.Position = UDim2.fromOffset(-2, 2)
+	end
+
+	-- Grip and Hook: contextual with a keyboard, always there (dark while nothing is in reach) under a thumb; the hook only
+	-- where it is in use.
+	local gripRound = newRound("AnchorButton", false, BrassKit.fist)
+	local hookRound = newRound("HookButton", true, BrassKit.hook)
+	local anchorButton, hookButton = gripRound.button, hookRound.button
 
 	local message = BrassKit.text(gui, "Message", 14, theme.cream)
 	message.TextStrokeTransparency = 0.35
@@ -268,11 +287,14 @@ function HudController.start()
 
 	BrassKit.onTheme(function(now)
 		theme = now
-		warning.TextColor3, countdownText.TextColor3, gripText.TextColor3, message.TextColor3 = now.cream, now.cream, now.cream, now.cream
-		gripKey.BackgroundColor3, gripKey.TextColor3 = now.cream, now.ink
-		gripShade.BackgroundColor3 = now.line
+		warning.TextColor3, countdownText.TextColor3, message.TextColor3 = now.cream, now.cream, now.cream
+		for _, round in { gripRound, hookRound } do
+			round.text.TextColor3 = now.cream
+			round.key.BackgroundColor3, round.key.TextColor3 = now.cream, now.ink
+			round.shade.BackgroundColor3 = now.line
+		end
 		recoverButton.BackgroundColor3, recoverButton.TextColor3 = now.teal, now.cream
-		for _, edge in { warningEdge, gripKeyEdge, recoverEdge } do
+		for _, edge in { warningEdge, gripRound.keyEdge, hookRound.keyEdge, recoverEdge } do
 			local shade = edge:FindFirstChildOfClass("UIGradient")
 			if shade then
 				shade.Color = BrassKit.metalOf(now)
@@ -309,6 +331,7 @@ function HudController.start()
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		local size = gui.AbsoluteSize
 		local grip = ScreenFit.grip(size, touch)
+		local hook = math.floor(grip * HOOK_SHARE)
 		if touch then
 			-- Around the jump button, inside the right thumb's reach. The engine places that button by screen size,
 			-- so follow the real one. The numbers are a phone's, for the moment before it exists.
@@ -323,27 +346,33 @@ function HudController.start()
 			message.AnchorPoint, message.TextXAlignment = Vector2.new(0.5, 1), Enum.TextXAlignment.Center
 			recoverButton.Position = UDim2.new(1, -12, 1, -fromBottom - height - 38)
 			recoverButton.Size = UDim2.fromOffset(140, 44)
+			-- Held across, the hook is beside Grip; held upright the other thumb's stick is there, so it goes above.
+			hookButton.Position = if size.Y > size.X
+				then UDim2.new(1, -12, 1, -fromBottom - height - 38 - 44 - 10)
+				else UDim2.new(1, -fromRight - 35 - grip - 12, 1, -fromBottom)
 		else
 			anchorButton.Position = UDim2.new(1, -22, 1, -56)
 			message.Position = UDim2.new(1, -22, 1, -60 - grip)
 			message.AnchorPoint, message.TextXAlignment = Vector2.new(1, 1), Enum.TextXAlignment.Right
 			recoverButton.Position = UDim2.new(1, -12, 1, -12)
 			recoverButton.Size = UDim2.fromOffset(170, 30)
+			hookButton.Position = UDim2.new(1, -22 - grip - 14, 1, -56)
 		end
+		hookButton.AnchorPoint = Vector2.new(1, 1)
+		hookButton.Size = UDim2.fromOffset(hook, hook)
 		anchorButton.AnchorPoint = Vector2.new(1, 1)
 		anchorButton.Size = UDim2.fromOffset(grip, grip)
 		recoverButton.AnchorPoint = Vector2.new(1, 1)
-		local anchorKey, recoverKey = keyName(PlayerInput.ANCHOR_ACTION), keyName(PlayerInput.RECOVER_ACTION)
-		gripKey.Visible = anchorKey ~= ""
-		gripKey.Text = anchorKey
-		gripKey.Size = UDim2.fromOffset(math.max(24, 12 + 9 * #anchorKey), 24)
-		gripKey.Position = UDim2.fromOffset(-2, 2)
+		local recoverKey = keyName(PlayerInput.RECOVER_ACTION)
+		placeKey(gripRound, keyName(PlayerInput.ANCHOR_ACTION))
+		placeKey(hookRound, keyName(PlayerInput.HOOK_ACTION))
 		recoverButton.Text = (if recoverKey ~= "" then `[{recoverKey}]  ` else "") .. Strings.get("action.recover")
 		layoutClock()
 	end
 
 	gui.Parent = playerGui
 	bindButton(PlayerInput.ANCHOR_ACTION, anchorButton)
+	bindButton(PlayerInput.HOOK_ACTION, hookButton)
 	bindButton(PlayerInput.RECOVER_ACTION, recoverButton)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(layout)
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
@@ -409,12 +438,12 @@ function HudController.start()
 	local function renderAction()
 		local state = LocalAvatar.getState()
 		if not SyncGate.isOpen() then
-			anchorButton.Visible = false
+			anchorButton.Visible, hookButton.Visible = false, false
 			message.Text = Strings.get("state.syncing")
 			return
 		end
 		if state == nil then
-			anchorButton.Visible = false
+			anchorButton.Visible, hookButton.Visible = false, false
 			message.Text = ""
 			return
 		end
@@ -424,8 +453,15 @@ function HudController.start()
 		local ready = anchored or AnchorHighlight.getTargetId() ~= nil
 		anchorButton.Visible = ready or touch
 		local pressed = anchorButton.GuiState == Enum.GuiState.Press
-		gripShade.BackgroundTransparency = if pressed then 0.75 elseif ready then 1 else 0.45
-		gripText.Text = Strings.get(if anchored then "action.release" else "action.hold")
+		gripRound.shade.BackgroundTransparency = if pressed then 0.75 elseif ready then 1 else 0.45
+		gripRound.text.Text = Strings.get(if anchored then "action.release" else "action.hold")
+
+		local hanging = state.State == "HOOKED" or state.State == "LEDGE"
+		local another = state.State == "LEDGE" and HookSight.getTarget() ~= nil -- in UP the next edge may be taken from this one
+		local sees = hanging or HookSight.getTarget() ~= nil
+		hookButton.Visible = sees or (touch and HookSight.isNear())
+		hookRound.shade.BackgroundTransparency = if hookButton.GuiState == Enum.GuiState.Press then 0.75 elseif sees then 1 else 0.45
+		hookRound.text.Text = Strings.get(if hanging and not another then "action.release" else "action.hook")
 
 		local sinceReject = time() - state.RejectAt
 		if state.RejectReason ~= "" and sinceReject >= 0 and sinceReject < REJECT_SECONDS then

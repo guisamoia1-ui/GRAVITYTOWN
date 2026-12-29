@@ -36,7 +36,7 @@ public static partial class OldUptown
             case "CrateLoose": TrialCrate(k, 0); break;
             case "CrateTied": TrialCrate(k, 1); break;
             case "CrateFixed": TrialCrate(k, 2); break;
-            default: return Terminal(k, name);
+            default: return Walk(k, name) || Terminal(k, name);
         }
         return true;
     }
@@ -179,7 +179,7 @@ public static partial class OldUptown
         foreach (double[] a in new double[][] { V(-59.5, 0, -7), V(-59.5, 0, 18), V(-79.5, 0, 18), V(-79.5, 0, -5) }) RingPost(k, a[0], a[2]);
         SquareTree(k, cx, cz, 1.0);
         foreach (double z in new double[] { -40.2, -33.8, 23.5 }) foreach (double x in new double[] { -84, -54.6 }) if (z != 23.5 || x > -80) LampPost(k, x, 0, z);
-        LampPost(k, -54.6, 0, -11); LampPost(k, -54.6, 0, 12);
+        LampPost(k, -62.6, 0, -9.4); LampPost(k, -54.6, 0, 12);
     }
 
     // The west edge: stone parapet with a copper rail, and the green walk under its pergola. The city beyond it is the view.
@@ -606,7 +606,7 @@ public static partial class OldUptown
         // benches round the tree, the notice board and a cart
         Bench(k, -66, 13.2, 0); Bench(k, -60.9, 8, 90); Bench(k, -66, 2.8, 180); Bench(k, -71.1, 8, -90);
         foreach (double[] p in new double[][] { V(-55.6, 0, 27.4), V(-64.2, 0, -21.8), V(-52, 0, 13.4) }) Planter(k, p[0], p[2]);
-        Cart(k, -57.2, -17.5, 28); Crate(k, -53.0, 0, -19.6, 1.0, 10); Crate(k, -52.8, 1.8, -19.4, 0.75, 34); Barrel(k, -52.4, -22.3, 0.95, false);
+        Cart(k, -58.3, -16.4, 90); Crate(k, -58.6, 0, -21.5, 1.0, 10); Crate(k, -58.4, 1.8, -21.4, 0.75, 34); Barrel(k, -56.4, -21.4, 0.95, false); // under the fire stair
         foreach (double z in new double[] { 17.2, 23.6 }) Barrel(k, -51.6, z, 0.9, z < 20);
         // pennants from the tower to the corner houses
         string[] cloth = { "#1f5f63", "#e9d9b6", "#b5673a" };

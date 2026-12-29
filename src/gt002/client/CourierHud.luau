@@ -29,6 +29,7 @@ local CityPlan = require(script.Parent.CityPlan)
 local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
 local Dialogue = require(script.Parent.Dialogue)
+local Discoveries = require(script.Parent.Discoveries)
 local FieldHud = require(script.Parent.FieldHud)
 local GearPanel = require(script.Parent.GearPanel)
 local LedgerPanel = require(script.Parent.LedgerPanel)
@@ -121,7 +122,7 @@ end
 local function controlNames(): { [string]: string }
 	local input = UserInputService.PreferredInput
 	if input == Enum.PreferredInput.Touch then
-		return { hold = Strings.get("action.hold"), safe = Strings.get("action.recover") }
+		return { hold = Strings.get("action.hold"), safe = Strings.get("action.recover"), hook = Strings.get("action.hook") }
 	end
 	local gamepad = input == Enum.PreferredInput.Gamepad
 	local function key(actionName: string): string
@@ -138,7 +139,7 @@ local function controlNames(): { [string]: string }
 		end
 		return "?"
 	end
-	return { hold = `[{key(PlayerInput.ANCHOR_ACTION)}]`, safe = `[{key(PlayerInput.RECOVER_ACTION)}]` }
+	return { hold = `[{key(PlayerInput.ANCHOR_ACTION)}]`, safe = `[{key(PlayerInput.RECOVER_ACTION)}]`, hook = `[{key(PlayerInput.HOOK_ACTION)}]` }
 end
 
 function CourierHud.start()
@@ -164,6 +165,8 @@ function CourierHud.start()
 	ShiftGuide.onFinished = function()
 		say(UptownStrings.get("shift.done"), UptownStrings.get("shift.done.about"), true, Toasts.SECONDS.long)
 	end
+
+	Discoveries.start(say, controlNames)
 
 	Courier.onNotice(function(kind, data)
 		if kind == "RECEIPT" then
@@ -264,10 +267,11 @@ function CourierHud.start()
 			{
 				hold = labHud and labHud:FindFirstChild("AnchorButton"),
 				safe = labHud and labHud:FindFirstChild("RecoverButton"),
+				hook = labHud and labHud:FindFirstChild("HookButton"),
 				jump = touchGui and touchGui:FindFirstChild("JumpButton", true),
 			} :: { [string]: any }
 		do
-			if instance and instance:IsA("GuiObject") and instance.AbsoluteSize.X > 0 then
+			if instance and instance:IsA("GuiObject") and instance.AbsoluteSize.X > 0 and (name ~= "hook" or instance.Visible) then
 				local from = instance.AbsolutePosition - gui.AbsolutePosition
 				found[name] = Rect.new(from, from + instance.AbsoluteSize)
 			end
@@ -310,7 +314,7 @@ function CourierHud.start()
 				left = math.min(left, thumbs.safe.Min.X - TOUCH_GAP - TOUCH_WIDTH)
 				top = math.min(top, thumbs.safe.Min.Y)
 			end
-			corner = Rect.new(Vector2.new(hold.Min.X, top), size)
+			corner = Rect.new(Vector2.new(if thumbs.hook then math.min(hold.Min.X, thumbs.hook.Min.X) else hold.Min.X, top), size)
 			button.AnchorPoint = Vector2.new(0, 1)
 			button.Position = UDim2.fromOffset(left, hold.Min.Y - 34)
 			button.Size = UDim2.fromOffset(TOUCH_WIDTH, 60)

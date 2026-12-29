@@ -74,7 +74,7 @@ RunService:BindToSimulation(function()
 		if entry.movedAt == nil and ((root.Position - (entry.start :: Vector3)) * Vector3.new(1, 0, 1)).Magnitude > 1 then
 			entry.movedAt = (DateTime.now().UnixTimestampMillis - entry.joinedAt) / 1000
 		end
-		local held = root:GetAttribute("GT_AnchorHeld") == true
+		local held = bit32.btest(root:GetAttribute("GT_Held") :: number? or 0, 1)
 		if held and not entry.down then
 			table.insert(entry.arrived, time())
 		end

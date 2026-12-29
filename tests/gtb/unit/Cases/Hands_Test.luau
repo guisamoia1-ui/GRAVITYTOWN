@@ -8,7 +8,7 @@ return function(t: any)
 	local test, expect = t.test, t.expect
 
 	local function motion(values: { [string]: any }): any
-		local whole = { velocity = Vector3.zero, pull = Vector3.zero, sprint = 0, flying = 0, vaulting = 0, dip = 0, giving = 0, loaded = 0 }
+		local whole = { velocity = Vector3.zero, pull = Vector3.zero, run = 0, sprint = 0, flying = 0, leaping = 0, vaulting = 0, dip = 0, giving = 0, loaded = 0 }
 		for name, value in values do
 			(whole :: any)[name] = value
 		end
@@ -23,7 +23,8 @@ return function(t: any)
 
 	test("a body leans into a sprint, a start, a stop and a corner, and never far", function()
 		local pose = StrideRules.pose
-		expect.truthy(pose(motion({ sprint = 1 })).pitch < 0)
+		expect.truthy(pose(motion({ run = 1 })).pitch < 0)
+		expect.truthy(pose(motion({ run = 1, sprint = 1 })).pitch < pose(motion({ run = 1 })).pitch)
 		expect.truthy(pose(motion({ pull = Vector3.new(0, 0, -60) })).pitch < 0)
 		expect.truthy(pose(motion({ pull = Vector3.new(0, 0, 60) })).pitch > 0)
 		expect.truthy(pose(motion({ pull = Vector3.new(60, 0, 0) })).roll < 0)
@@ -46,19 +47,6 @@ return function(t: any)
 		expect.near(StrideRules.field(21, 0, 0), 0)
 		expect.near(StrideRules.field(27, 1, 0), 6)
 		expect.truthy(StrideRules.field(60, 0, 1) <= 6)
-	end)
-
-	test("two feet in turn", function()
-		local feet, travelled = {}, 0
-		while #feet < 4 do
-			local foot = StrideRules.footfall(travelled, travelled + 0.4)
-			travelled += 0.4
-			if foot then
-				table.insert(feet, foot)
-			end
-		end
-		expect.equal(feet[1], -feet[2])
-		expect.equal(feet[1], feet[3])
 	end)
 
 	test("a receipt is shown once, and only a receipt", function()

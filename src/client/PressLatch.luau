@@ -45,8 +45,9 @@ end
 function PressLatch.start()
 	local player = Players.LocalPlayer
 	local context = player:WaitForChild(PlayerInput.CONTEXT_NAME)
-	attach(player, context, PlayerInput.ANCHOR_ACTION)
-	attach(player, context, PlayerInput.RECOVER_ACTION)
+	for name in PlayerInput.BITS do
+		attach(player, context, name)
+	end
 end
 
 return PressLatch

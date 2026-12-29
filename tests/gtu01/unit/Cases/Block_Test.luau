@@ -176,7 +176,7 @@ return function(t: any)
 				expect.truthy(free >= 7)
 			end
 		end
-		expect.equal(count, 4)
+		expect.equal(count, 6) -- four round the square, two over it on the Lamplighters' Walk (GT-B01 / T1.5)
 	end)
 
 	test("the people stand where gravity never lifts them", function()

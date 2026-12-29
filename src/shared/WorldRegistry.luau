@@ -10,6 +10,7 @@ local CollectionService = game:GetService("CollectionService")
 local AnchorRules = require(script.Parent.AnchorRules)
 local GearStats = require(script.Parent.GearStats)
 local GravityConfig = require(script.Parent.GravityConfig)
+local HookRules = require(script.Parent.HookRules)
 local SpatialGrid = require(script.Parent.SpatialGrid)
 local VaultRules = require(script.Parent.VaultRules)
 local ZoneRules = require(script.Parent.ZoneRules)
@@ -35,6 +36,7 @@ local anchorGrid: SpatialGrid.Grid<AnchorRules.Candidate> = {}
 local zoneGrid: SpatialGrid.Grid<ZoneRules.Zone> = {}
 local checkpointGrid: SpatialGrid.Grid<Checkpoint> = {}
 local vaultGrid: SpatialGrid.Grid<VaultRules.Rail> = {}
+local hookGrid: SpatialGrid.Grid<HookRules.Beam> = {}
 -- `side`: only players of this side may be in it (their attribute Side); nil is everybody.
 export type Limit = { cframe: CFrame, size: Vector3, side: string? }
 local limits: { Limit }? = nil
@@ -43,6 +45,7 @@ local homes: { [string]: string } = {} -- side -> the checkpoint where it starts
 
 local ANCHOR_REACH = Vector3.one * GearStats.Limits.AnchorRange.max -- the longest line there is; each avatar has its own range
 local VAULT_REACH = Vector3.one * 6 -- studs around a rail in which a run may already begin to go over it
+local HOOK_REACH = Vector3.one * (GravityConfig.Hook.Range + 2)
 
 local function extentOf(zone: any): (Vector3, Vector3)
 	return zone.cframe.Position, SpatialGrid.halfOf(zone.cframe, zone.size)
@@ -140,6 +143,23 @@ local function rebuildVaults()
 	end)
 end
 
+local function rebuildHooks()
+	local beams: { HookRules.Beam } = {}
+	for _, part in CollectionService:GetTagged(GravityConfig.Tags.Hook) do
+		if part:IsA("BasePart") and part:IsDescendantOf(workspace) then
+			local beam = HookRules.read(part.CFrame, part.Size, part)
+			if beam then
+				table.insert(beams, beam)
+			else
+				warn(`[GravityLab] {part:GetFullName()} is nothing to hook: tilted, or too narrow to stand on`)
+			end
+		end
+	end
+	hookGrid = SpatialGrid.build(beams, function(beam)
+		return beam.centre, beam.half + HOOK_REACH
+	end)
+end
+
 local function track(tag: string, rebuild: () -> ())
 	local function mark()
 		dirty[tag] = rebuild
@@ -167,6 +187,7 @@ function WorldRegistry.start()
 	track(GravityConfig.Tags.Checkpoint, rebuildCheckpoints)
 	track(GravityConfig.Tags.Body, rebuildBodies)
 	track(GravityConfig.Tags.Vault, rebuildVaults)
+	track(GravityConfig.Tags.Hook, rebuildHooks)
 end
 
 function WorldRegistry.getAnchors(): { AnchorRules.Candidate }
@@ -234,6 +255,12 @@ end
 function WorldRegistry.getVaultsNear(point: Vector3): { VaultRules.Rail }
 	refresh(GravityConfig.Tags.Vault)
 	return SpatialGrid.at(vaultGrid, point)
+end
+
+-- What a hook might reach from here; none at all is a place where it is not in use yet.
+function WorldRegistry.getHooksNear(point: Vector3): { HookRules.Beam }
+	refresh(GravityConfig.Tags.Hook)
+	return SpatialGrid.at(hookGrid, point)
 end
 
 function WorldRegistry.getBodies(): { BasePart }

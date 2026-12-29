@@ -5,6 +5,8 @@
 --   GROUNDED    on a floor with gravity DOWN (a stable zone is always DOWN)
 --   FREE        in the air, or pulled UP; with a HoldPoint, on the way over a low rail (VaultRules)
 --   ANCHORED    held at an anchor until the player lets go
+--   HOOKED      on the cable of the Gravity Hook, on the way to an edge (HookRules)
+--   LEDGE       brought over that edge; in UP held there until the player lets go
 --   RIDING      held at a seat of a carriage until it has arrived (Carriage)
 --   RECOVERING  just returned to a checkpoint: held still for a moment, then control comes back
 
@@ -17,9 +19,11 @@ local GearStats = require(script.Parent.Parent.GearStats)
 local GravityConfig = require(script.Parent.Parent.GravityConfig)
 local GravityMotion = require(script.Parent.Parent.GravityMotion)
 local GroundRun = require(script.Parent.Parent.GroundRun)
+local HookRules = require(script.Parent.Parent.HookRules)
 local VaultRules = require(script.Parent.Parent.VaultRules)
 local WorldRegistry = require(script.Parent.Parent.WorldRegistry)
 local ZoneRules = require(script.Parent.Parent.ZoneRules)
+local HookWorld = require(script.Parent.HookWorld)
 local PlayerInput = require(script.Parent.PlayerInput)
 local TraversalState = require(script.Parent.TraversalState)
 
@@ -223,6 +227,77 @@ local function vault(state: State, humanoid: Humanoid, root: BasePart, deltaTime
 	return true
 end
 
+-- Out of the hook, with what the momentum may keep.
+local function letGo(state: State, root: BasePart, now: number, cooldown: number)
+	local kept = HookRules.keep(root.AssemblyLinearVelocity, GravityConfig.Hook)
+	release(state, now, cooldown)
+	state.AirVelocity = kept * FLAT
+	root.AssemblyLinearVelocity = kept
+end
+
+-- Fires at what the player looks at. A shot that finds nothing costs a moment too: holding the key down is no search.
+local function fire(state: State, player: Player, root: BasePart, now: number, pulledUp: boolean, config: GravityConfig.HookConfig): HookRules.Refusal?
+	local target, reason = HookWorld.find(root.Position, player:GetCameraState().CFrame, pulledUp, sideOf(player), config)
+	if target == nil then
+		state.AnchorReadyAt = now + config.CooldownSeconds
+		return reason
+	end
+	state.State = "HOOKED"
+	state.AnchorId = ""
+	state.HoldPoint = target.lip
+	state.AirVelocity = target.out * -config.LedgeSpeed
+	state.SeekUntil = HookRules.deadline(now, config)
+	return nil
+end
+
+-- One step on the hook. False when it is over; then the step goes on as for any loose avatar.
+local function onCable(state: State, humanoid: Humanoid, root: BasePart, now: number, deltaTime: number, pulledUp: boolean, stats: GearStats.Stats, config: GravityConfig.HookConfig): boolean
+	local position, velocity = root.Position, root.AssemblyLinearVelocity
+	local balance = Vector3.new(0, workspace.Gravity * deltaTime * 0.5, 0) -- against the engine's own gravity (GravityMotion.holdVelocity)
+	humanoid.WalkSpeed, humanoid.JumpPower = 0, 0
+
+	if state.State == "HOOKED" then
+		if HookRules.isCast(now, state.SeekUntil, config) then -- the hook flies; whoever runs goes on running
+			humanoid.WalkSpeed = (velocity * FLAT).Magnitude
+			root.AssemblyLinearVelocity = velocity * FLAT + balance
+			return true
+		end
+		if not HookRules.hasArrived(position, state.HoldPoint, config) then
+			local pulled = now - (state.SeekUntil - config.MaxSeconds)
+			if now >= state.SeekUntil or (pulled > config.StallSeconds and velocity.Magnitude < config.StallSpeed) then
+				letGo(state, root, now, config.CooldownSeconds)
+				state.RejectReason, state.RejectAt = "HOOK_WALL", now
+				return false
+			end
+			root.AssemblyLinearVelocity = HookRules.pull(position, velocity, state.HoldPoint, HookRules.speed(stats.CargoControl, config), deltaTime, config) + balance
+			return true
+		end
+		local landing = HookWorld.landing(state.HoldPoint, state.AirVelocity.Unit, config)
+		if landing == nil then -- the edge is gone
+			letGo(state, root, now, config.CooldownSeconds)
+			return false
+		end
+		state.State, state.HoldPoint, state.SeekUntil = "LEDGE", landing, now + config.LedgeSeconds
+	end
+
+	local wanted, there = HookRules.ledge(position, state.HoldPoint, deltaTime, config)
+	if (state.HoldPoint - position).Magnitude > config.BreakStuds then
+		letGo(state, root, now, config.CooldownSeconds)
+		return false
+	elseif not pulledUp and (there or now >= state.SeekUntil) then
+		local inwards = state.AirVelocity
+		release(state, now, config.CooldownSeconds)
+		if humanoid.MoveDirection:Dot(inwards) > 0 then
+			state.AirVelocity = inwards -- the run goes on
+		end
+		return false
+	end
+	root.AssemblyLinearVelocity = if there
+		then GravityMotion.holdVelocity(position, state.HoldPoint, deltaTime, workspace.Gravity, ANCHOR)
+		else wanted + balance
+	return true
+end
+
 local function applyVertical(root: BasePart, target: number, deltaTime: number)
 	local impulse = GravityMotion.verticalImpulse(
 		root.AssemblyMass,
@@ -249,18 +324,19 @@ function PlayerTraversal.step(
 	local state = TraversalState.read(root)
 	local stats = GearStats.read(root)
 
-	local anchorHeld = PlayerInput.isHeld(player, PlayerInput.ANCHOR_ACTION)
-	local recoverHeld = PlayerInput.isHeld(player, PlayerInput.RECOVER_ACTION)
-	local anchorPressed = anchorHeld and not state.AnchorHeld
-	local recoverPressed = recoverHeld and not state.RecoverHeld
-	state.AnchorHeld = anchorHeld
-	state.RecoverHeld = recoverHeld
-	if anchorPressed then
-		PlayerInput.confirm(player, PlayerInput.ANCHOR_ACTION)
+	local held = PlayerInput.heldBits(player)
+	local function pressed(action: string): boolean
+		local bit = PlayerInput.BITS[action]
+		if not bit32.btest(held, bit) or bit32.btest(state.Held, bit) then
+			return false
+		end
+		PlayerInput.confirm(player, action)
+		return true
 	end
-	if recoverPressed then
-		PlayerInput.confirm(player, PlayerInput.RECOVER_ACTION)
-	end
+	local anchorPressed = pressed(PlayerInput.ANCHOR_ACTION)
+	local recoverPressed = pressed(PlayerInput.RECOVER_ACTION)
+	local hookPressed = pressed(PlayerInput.HOOK_ACTION)
+	state.Held = held
 
 	-- 1. Recovery comes first: no other state may keep an avatar outside the world.
 	if state.State ~= "RECOVERING" then
@@ -290,7 +366,30 @@ function PlayerTraversal.step(
 		return
 	end
 
-	-- 3. Anchoring.
+	local stable = WorldRegistry.isStable(root.Position)
+	local pulledUp = clock.phase == "UP" and not stable
+
+	-- 3. The hook. Its key fires, lets go on the way, and in UP takes the next edge or lets go of this one; the key of the
+	-- anchors lets go as well, and takes a ring that is in reach.
+	local hook = GravityConfig.hook()
+	if state.State == "HOOKED" or state.State == "LEDGE" then
+		if hook == nil or anchorPressed then
+			letGo(state, root, now, 0)
+		elseif hookPressed and (state.State == "HOOKED" or (pulledUp and fire(state, player, root, now, pulledUp, hook) ~= nil)) then
+			letGo(state, root, now, hook.CooldownSeconds)
+		end
+	elseif hookPressed and hook and now >= state.AnchorReadyAt then
+		local refusal = fire(state, player, root, now, pulledUp, hook)
+		if refusal then
+			state.RejectReason, state.RejectAt = refusal, now
+		end
+	end
+	if hook and (state.State == "HOOKED" or state.State == "LEDGE") and onCable(state, humanoid, root, now, deltaTime, pulledUp, stats, hook) then
+		TraversalState.write(root, state)
+		return
+	end
+
+	-- 4. Anchoring.
 	updateAnchoring(state, root.Position, anchorPressed, now, stats)
 	if state.State == "ANCHORED" then
 		humanoid.WalkSpeed, humanoid.JumpPower = 0, 0 -- a jump would tug at the hold for a step
@@ -300,14 +399,12 @@ function PlayerTraversal.step(
 		return
 	end
 
-	-- 4. Loose or walking.
+	-- 5. Loose or walking.
 	local config = GravityConfig.run()
 	humanoid.JumpPower = MOTION.JumpPower
 	local ramp = GravityMotion.ramp(clock.elapsed, MOTION.TransitionRampSeconds)
 	local speed = root.AssemblyLinearVelocity.Y
 	local airborne = humanoid.FloorMaterial == Enum.Material.Air
-	local stable = WorldRegistry.isStable(root.Position)
-	local pulledUp = clock.phase == "UP" and not stable
 
 	if state.HoldPoint ~= Vector3.zero then -- over a rail: only gravity's turn, a grab or a recovery ends it earlier
 		if pulledUp or (VaultRules.isWayDown(state.HoldPoint) and (not airborne or VaultRules.isDown(root.Position, state.HoldPoint, VAULT))) then

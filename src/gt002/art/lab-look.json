@@ -7,7 +7,7 @@
     "ShelterRoof": { "Color": "#dff0e4", "Material": "SmoothPlastic", "Transparency": 0.86, "CastShadow": false },
     "ShelterPostNW|ShelterPostNE|ShelterPostSW|ShelterPostSE": { "Color": "#2c5750", "Material": "Metal" },
     "LaunchPad": { "Color": "#2c5750", "Material": "Metal" },
-    "UpperEast|UpperWest|UpperNorth|UpperSouth": { "Color": "#6f5338", "Material": "WoodPlanks" },
+    "UpperEast|UpperWest|UpperNorth|UpperSouth": { "Color": "#6f5338", "Material": "WoodPlanks", "Hook": true },
     "UpperColumnNW|UpperColumnSW|UpperColumnNE|UpperColumnSE": { "Color": "#2c5750", "Material": "Metal" },
     "UpperDockPad": { "Color": "#cbb795", "Material": "Limestone" },
     "SafetyNet": { "Color": "#c79a4b", "Material": "SmoothPlastic", "Transparency": 0.9, "CastShadow": false },

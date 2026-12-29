@@ -179,6 +179,45 @@ function GearArt.new(gearId: string, limbSize: Vector3): Model
 	return model
 end
 
+-- The launcher of the Gravity Hook, on the thigh of everybody who has a leg to strap it to. It is no item of a slot: whoever
+-- carries parcels has one. HookLook on each client takes it into the hand while it is in use.
+local HOOK_BODY = Vector3.new(1, 1.2, 1)
+local HOOK_SIZE = 0.64 -- of the drawn launcher, for an avatar of the usual height
+-- The muzzle down along the leg, the grip to the back.
+local HOLSTERED = CFrame.fromMatrix(Vector3.new(0.72, 0.14, 0.04), Vector3.xAxis, -Vector3.zAxis, Vector3.yAxis)
+
+function GearArt.holster(character: Model)
+	local limb = character:FindFirstChild("RightUpperLeg") or character:FindFirstChild("Right Leg")
+	if character:FindFirstChild("GravityHookRig") or not (limb and limb:IsA("BasePart")) then
+		return
+	end
+	local fit = GearArt.fit(limb.Size, HOOK_BODY)
+	local root = character:FindFirstChild("HumanoidRootPart")
+	local size = HOOK_SIZE * (if root and root:IsA("BasePart") then math.clamp(root.Size.Y / 2, 0.7, 1.4) else 1)
+	local rig = Instance.new("Model")
+	rig.Name = "GravityHookRig"
+	local origin = newPart("Origin", Vector3.one * 0.2)
+	origin.Transparency = 1
+	origin.Parent = rig
+	rig.PrimaryPart = origin
+	for name, mark in { Holster = { "GearHookHolster", CFrame.identity }, Launcher = { "GearHook", HOLSTERED }, Claw = { "GearHookClaw", HOLSTERED * CFrame.new(0, 0, -0.92 * size) } } :: { [string]: { any } } do
+		local place = newPart(name, Vector3.one * 0.2)
+		place.Transparency = 1
+		place:SetAttribute("Asset", mark[1])
+		place:SetAttribute("Scale", if name == "Holster" then fit else size)
+		hang(origin, place, stretch(mark[2], fit))
+		CollectionService:AddTag(place, ORIGIN_TAG)
+	end
+	local place = CFrame.new(0, if limb.Name == "Right Leg" then limb.Size.Y * 0.2 else 0, 0)
+	rig:PivotTo(limb.CFrame * place)
+	local weld = Instance.new("Weld")
+	weld.Name = "LimbWeld"
+	weld.Part0, weld.Part1 = limb, origin
+	weld.C0 = place
+	weld.Parent = origin
+	rig.Parent = character
+end
+
 -- What the back shows while a cargo of this kind is on it: nothing that would stand in the box, and no bedroll in its place.
 local function variantOf(gearId: string, carried: string?): string?
 	if carried == nil then

@@ -17,6 +17,7 @@ export type RunConfig = {
 	LoadShare: number, -- how much of what a heavy cargo takes from the steering (CargoControl) it also takes from the speed
 	ResyncSpeed: number, -- the remembered speed is never further than this above the real one: a wall stops a run
 	AirBleed: number, -- a take-off faster than AirSpeed loses the difference this gently
+	Cycle: boolean, -- the body steps by the ground it covers (RunCycle); only a picture
 }
 
 export type VaultConfig = {
@@ -61,6 +62,40 @@ export type AnchorConfig = {
 	PullSpeedCap: number,
 }
 
+export type HookConfig = {
+	Enabled: boolean,
+	Range: number, -- from the avatar to the point where the cable brings it
+	MinDistance: number,
+	MinRise: number, -- of an edge above the feet while gravity pulls DOWN
+	DropInUp: number, -- in UP an edge may also lie this much lower
+	AssistDegrees: number, -- an edge this near to the line of sight is meant
+	WallDegrees: number, -- the edge above the wall in the line of sight counts as if it were this far beside it
+	DistanceDegrees: number, -- per stud: the nearer one of two
+	EndStuds: number, -- kept free at the ends of an edge
+	Out: number, -- the lip is this far outside the edge ...
+	Lift: number, -- ... and the soles this far above it, or above the rail that stands there
+	Inset: number, -- the landing is this far behind the edge
+	MaxRail: number, -- a rail at the edge may be this high
+	CastSeconds: number, -- the hook flies
+	MaxSeconds: number, -- of pull; a cable that takes longer lets go
+	Speed: number,
+	LoadShare: number, -- how much of what a heavy cargo takes from the steering it also takes from this speed
+	Acceleration: number,
+	ArriveSpeed: number,
+	ArriveGain: number, -- studs/s more for each stud that is still to go
+	ArriveStuds: number,
+	LedgeSpeed: number, -- over the edge, and the speed at which the run may go on
+	LedgeSeconds: number,
+	OverStuds: number, -- nearer than this to the landing it goes down
+	DropSpeed: number, -- below the speed of a hard landing (CargoRules.IMPACT_SPEED)
+	BreakStuds: number,
+	StallSeconds: number, -- after this much pull ...
+	StallSpeed: number, -- ... whoever is slower than this hangs at something
+	KeepSpeed: number, -- of the momentum that stays when the hook lets go in the air
+	KeepRise: number,
+	CooldownSeconds: number,
+}
+
 export type BoundsConfig = {
 	MinY: number,
 	MaxY: number,
@@ -103,6 +138,20 @@ GravityConfig.Runs = {
 		LoadShare = 0.5,
 		ResyncSpeed = 10,
 		AirBleed = 24,
+		Cycle = true,
+	},
+	T1 = { -- as FLOW, with the body as in build T1: leans on top of the usual animation. To compare the two
+		Speed = 21,
+		SprintSpeed = 27,
+		SprintSeconds = 0.7,
+		Acceleration = 110,
+		Braking = 150,
+		StraightDegrees = 50,
+		FullStick = 0.9,
+		LoadShare = 0.5,
+		ResyncSpeed = 10,
+		AirBleed = 24,
+		Cycle = false,
 	},
 } :: { [string]: RunConfig }
 
@@ -146,6 +195,52 @@ GravityConfig.Anchor = {
 	PullSpeedCap = 32,
 } :: AnchorConfig
 
+-- The Gravity Hook (GT-B02): a cable to the top edge of a house, a deck or a gallery that carries the tag GravityHook. Its
+-- range reaches the roofs from the street and the upper street from the roofs, but not the upper street from the street.
+GravityConfig.Hook = {
+	Enabled = true,
+	Range = 38,
+	MinDistance = 5,
+	MinRise = 2,
+	DropInUp = 14,
+	AssistDegrees = 13,
+	WallDegrees = 3,
+	DistanceDegrees = 0.08,
+	EndStuds = 1.6,
+	Out = 1.8,
+	Lift = 0.5,
+	Inset = 2.6,
+	MaxRail = 3.6,
+	CastSeconds = 0.12,
+	MaxSeconds = 1.6,
+	Speed = 60,
+	LoadShare = 0.6,
+	Acceleration = 340,
+	ArriveSpeed = 16,
+	ArriveGain = 9,
+	ArriveStuds = 1.3,
+	LedgeSpeed = 20,
+	LedgeSeconds = 0.8,
+	OverStuds = 1,
+	DropSpeed = 16,
+	BreakStuds = 9,
+	StallSeconds = 0.25,
+	StallSpeed = 5,
+	KeepSpeed = 27,
+	KeepRise = 30,
+	CooldownSeconds = 0.35,
+} :: HookConfig
+
+-- nil switches the hook off everywhere: no key, no mark, no cable. In Studio the attribute HookEnabled = false of
+-- ReplicatedStorage.GravityLab, set on the server, does the same during a session.
+function GravityConfig.hook(): HookConfig?
+	local on: any = GravityConfig.Hook.Enabled
+	if RunService:IsStudio() and script.Parent:GetAttribute("HookEnabled") == false then
+		on = false
+	end
+	return if on then GravityConfig.Hook else nil
+end
+
 GravityConfig.Bounds = {
 	MinY = -100,
 	MaxY = 120,
@@ -165,6 +260,7 @@ GravityConfig.Tags = {
 	Body = "GravityBody",
 	Label = "LabLabel",
 	Vault = "GravityVault",
+	Hook = "GravityHook",
 }
 
 return GravityConfig

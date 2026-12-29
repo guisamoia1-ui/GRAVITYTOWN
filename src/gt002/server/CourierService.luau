@@ -211,6 +211,7 @@ local function wearGear(player: Player, session: Session)
 	if avatar and account then
 		local carried = if contract and ContractRules.hasCargo(contract) then contract.template.kind else nil
 		GearArt.dress(avatar.character, account.loadout, carried)
+		GearArt.holster(avatar.character)
 	end
 end
 

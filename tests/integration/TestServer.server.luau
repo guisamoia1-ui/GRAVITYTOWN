@@ -187,7 +187,7 @@ RunService.PostSimulation:Connect(function()
 			lastState[player] = label
 			local at = root.Position
 			table.insert(timeline, string.format("server %s %.3f %s at (%.1f, %.1f, %.1f) held=%s",
-				tostring(player:GetAttribute("TestRole")), time(), label, at.X, at.Y, at.Z, tostring(root:GetAttribute("GT_AnchorHeld"))))
+				tostring(player:GetAttribute("TestRole")), time(), label, at.X, at.Y, at.Z, tostring(root:GetAttribute("GT_Held"))))
 		end
 		if player:GetAttribute("TestRole") == "RIDER" then
 			sampleSteering(root, state :: string)

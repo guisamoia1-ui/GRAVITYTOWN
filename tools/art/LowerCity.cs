@@ -305,7 +305,7 @@ public static partial class OldUptown
 // the patches and bolts left in sight (REF-K01 for the silhouettes, REF-004 and REF-007 D for the finish).
 public static partial class OldUptown
 {
-    static readonly string[] BrightPalette = { Teal, TealWorn, TealDark, Gold, GoldLight, GoldDark, Leather, LeatherEdge, LeatherDark, Thread, Canvas, CanvasDark, Steel, SteelLight, SteelDark, Ivory };
+    static string[] Colours() { return new string[] { Teal, TealWorn, TealDark, Gold, GoldLight, GoldDark, Leather, LeatherEdge, LeatherDark, Thread, Canvas, CanvasDark, Steel, SteelLight, SteelDark, Ivory }; }
     static readonly string[] LowPalette = { "#4a4340", "#8a6a55", "#2c2826", "#a5663a", "#d79a63", "#6b3f25", "#4a2c26", "#7a4a36", "#2c1a17", "#c9a27a", "#6e2832", "#4d1c24", "#6f6966", "#a39c96", "#3b3735", "#e2cfa4" };
     static void Palette(string[] p)
     {
@@ -320,6 +320,7 @@ public static partial class OldUptown
 
     static bool DrawLowEquipment(CityKit k, string name)
     {
+        string[] bright = Colours(); // read here: the fields of the other files are not set yet when this one starts
         Palette(LowPalette);
         try
         {
@@ -337,6 +338,6 @@ public static partial class OldUptown
             }
             return false;
         }
-        finally { Palette(BrightPalette); }
+        finally { Palette(bright); }
     }
 }

@@ -21,7 +21,7 @@ Set-StrictMode -Version 2
 $root = Split-Path -Parent $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $pieceLength = 180000
-Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'WardCheck.cs', 'WardArt.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Web.Extensions
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'RoofWalk.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'WardCheck.cs', 'WardArt.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs', 'HookKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Web.Extensions
 
 $catalog = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/catalog.json'), $utf8) | ConvertFrom-Json
 $districtFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/districts') -Filter '*.json' | Sort-Object Name)
@@ -287,11 +287,15 @@ foreach ($place in $layout.placements) {
     $tags = @('UptownArtOrigin') + @(Get-Field $place 'tag' @())
     $parts = New-Object System.Collections.ArrayList
     [void]$parts.Add((New-Part 'Origin' (Get-CFrame $place.position $place.yaw) @(0.2, 0.2, 0.2) '#ffffff' 'SmoothPlastic' ($hidden + @{ Tags = $tags }) $attributes))
+    $number = -1
     foreach ($box in $place.colliders) {
         $solid = @{ Transparency = 1; CastShadow = $false }
         # a volume as big as a house also stops the camera (CameraWalls); rails, lamps and planters do not
         if ($box[3] -ge 4 -and $box[4] -ge 7 -and $box[5] -ge 4) { $solid.Tags = @('UptownWall') }
         if (Get-Field $place 'vault') { $solid.Tags = @('GravityVault') } # a low rail that a running courier goes over (VaultRules.luau)
+        # the Gravity Hook takes the top edge of these (HookRules.luau): all boxes of a placement, or the ones with these numbers
+        $hook = Get-Field $place 'hook'; $number++
+        if ($hook -is [bool] -or ($null -ne $hook -and $hook -contains $number)) { $solid.Tags = @($solid["Tags"] | Where-Object { $_ }) + @('GravityHook') }
         [void]$parts.Add((New-Part 'Collider' (Get-CFrame $place.position $place.yaw $box[0..2]) $box[3..5] '#ffffff' 'SmoothPlastic' $solid))
     }
     $display = Get-Field $place 'display'
@@ -304,7 +308,11 @@ $blocks = foreach ($block in $layout.blocks) {
     # `tilt` leans a block around the z axis, for stairs; a hidden block is only solid
     $frame = Get-CFrame $block.position 0; $tilt = Get-Field $block 'tilt'
     if ($null -ne $tilt) { $a = $tilt * [Math]::PI / 180; $c = [Math]::Round([Math]::Cos($a), 6); $s = [Math]::Round([Math]::Sin($a), 6); $frame = @($block.position) + @($c, (0 - $s), 0, $s, $c, 0, 0, 0, 1) }
-    New-Part $block.name $frame $block.size $block.color $block.material $(if (Get-Field $block 'hidden') { @{ Transparency = 1; CastShadow = $false } } elseif ($block.collide) { @{} } else { $ghost })
+    $lean = Get-Field $block 'lean' # the same around the x axis
+    if ($null -ne $lean) { $a = $lean * [Math]::PI / 180; $c = [Math]::Round([Math]::Cos($a), 6); $s = [Math]::Round([Math]::Sin($a), 6); $frame = @($block.position) + @(1, 0, 0, 0, $c, (0 - $s), 0, $s, $c) }
+    $kind = if (Get-Field $block 'hidden') { @{ Transparency = 1; CastShadow = $false } } elseif ($block.collide) { @{} } else { @{} + $ghost }
+    if (Get-Field $block 'hook') { $kind.Tags = @('GravityHook') }
+    New-Part $block.name $frame $block.size $block.color $block.material $kind
 }
 # what stops the camera without being solid: awnings and pillars (CameraWalls)
 $cameraWalls = foreach ($box in $layout.cameraWalls) { New-Part 'CameraWall' (Get-CFrame $box[0..2] 0) $box[3..5] '#ffffff' 'SmoothPlastic' ($hidden + @{ Tags = @('UptownWall') }) }
@@ -346,7 +354,7 @@ $labSource = [IO.File]::ReadAllText((Join-Path $root 'src/world/GravityLab.model
 $labLook = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/lab-look.json'), $utf8) | ConvertFrom-Json
 $looks = @{}
 foreach ($entry in $labLook.parts.PSObject.Properties) { foreach ($name in $entry.Name.Split('|')) { $looks[$name] = $entry.Value } }
-$allowed = 'Color', 'Material', 'Transparency', 'CastShadow', 'QaLabel'
+$allowed = 'Color', 'Material', 'Transparency', 'CastShadow', 'QaLabel', 'Hook'
 $styled = @{}
 function Set-Look($node) {
     if ($node.PSObject.Properties['name'] -and $looks.ContainsKey($node.name)) {
@@ -354,6 +362,7 @@ function Set-Look($node) {
         foreach ($change in $looks[$node.name].PSObject.Properties) {
             if ($allowed -notcontains $change.Name) { throw "lab-look.json may not change '$($change.Name)' of $($node.name)" }
             if ($change.Name -eq 'QaLabel') { $node.properties.Tags = @('LabLabelQa'); continue }
+            if ($change.Name -eq 'Hook') { $node.properties | Add-Member -NotePropertyName Tags -NotePropertyValue (@(Get-Field $node.properties 'Tags' @()) + @('GravityHook')) -Force; continue }
             $value = if ($change.Name -eq 'Color') { , @(ConvertTo-Rgb $change.Value | ForEach-Object { [Math]::Round($_ / 255, 4) }) } else { $change.Value }
             $node.properties | Add-Member -NotePropertyName $change.Name -NotePropertyValue $value -Force
         }

@@ -10,10 +10,14 @@ local PlayerInput = {}
 PlayerInput.CONTEXT_NAME = "GravityLabContext"
 PlayerInput.ANCHOR_ACTION = "AnchorAction"
 PlayerInput.RECOVER_ACTION = "RecoverAction"
+PlayerInput.HOOK_ACTION = "HookAction"
+-- One bit for each action, so that one number remembers what was down on the previous step.
+PlayerInput.BITS = { [PlayerInput.ANCHOR_ACTION] = 1, [PlayerInput.RECOVER_ACTION] = 2, [PlayerInput.HOOK_ACTION] = 4 }
 
 local ACTIONS = {
 	{ name = PlayerInput.ANCHOR_ACTION, keys = { Enum.KeyCode.E, Enum.KeyCode.ButtonX } },
 	{ name = PlayerInput.RECOVER_ACTION, keys = { Enum.KeyCode.R, Enum.KeyCode.DPadDown } },
+	{ name = PlayerInput.HOOK_ACTION, keys = { Enum.KeyCode.G, Enum.KeyCode.ButtonR2 } },
 }
 
 function PlayerInput.latchName(name: string): string
@@ -66,6 +70,17 @@ end
 -- Down, or tapped a moment ago: a short tap stays readable long enough for the server to see it.
 function PlayerInput.isHeld(player: Player, name: string): boolean
 	return isDown(player, name) or isDown(player, PlayerInput.latchName(name))
+end
+
+-- Every action that is held now, as BITS.
+function PlayerInput.heldBits(player: Player): number
+	local held = 0
+	for name, bit in PlayerInput.BITS do
+		if PlayerInput.isHeld(player, name) then
+			held += bit
+		end
+	end
+	return held
 end
 
 -- How many presses the server has acted on. Only the server counts, and the Player is not predicted, so on a client a

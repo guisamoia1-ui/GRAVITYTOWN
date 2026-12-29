@@ -83,19 +83,23 @@ return function(t: any)
 	end)
 
 	test("the server replicates no mesh, and no art part registers as gameplay", function()
-		local rails = 0
+		local rails, roofs = 0, 0
 		for _, instance in art:GetDescendants() do
 			expect.equal(instance:IsA("MeshPart"), false)
 			for name, tag in GravityConfig.Tags do
 				if name == "Vault" and CollectionService:HasTag(instance, tag) then -- the rails to jump over (GT-B01), and only what is as low as one
 					expect.truthy(instance:IsA("BasePart") and instance.Anchored and instance.Size.Y <= 3)
 					rails += 1
+				elseif name == "Hook" and CollectionService:HasTag(instance, tag) then -- the roofs and decks that the hook holds (GT-B02): solid boxes, never a drawing
+					expect.truthy(instance:IsA("BasePart") and instance.Anchored and instance.CanCollide and instance.Transparency == 1)
+					roofs += 1
 				else
 					expect.equal(CollectionService:HasTag(instance, tag), false)
 				end
 			end
 		end
 		expect.truthy(rails > 0 and rails < 12)
+		expect.truthy(roofs > 0 and roofs < 60)
 	end)
 
 	test("a carried cargo has no weight, no collision and one lock state", function()

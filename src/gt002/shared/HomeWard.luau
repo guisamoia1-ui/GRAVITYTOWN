@@ -89,6 +89,22 @@ local places = {
 	upper = P(-52.5, 60, -16), -- under the bridge's awning, which begins at -49.8: one waits for the turn here (GT-U07-R1)
 	bridge = P(-57, 60, -16),
 	lookout = P(-75, 60, -16),
+	-- The Lamplighters' Walk (GT-B01 / T1.5): the fire stair in the square, the roofs of the north row, the north dial.
+	walkFoot = P(-54.8, 0, -8.4),
+	walkOne = P(-56.6, 6.64, -21.7),
+	walkTwo = P(-56.6, 13.28, -11.1),
+	walkThree = P(-56.6, 19.92, -21.7),
+	walkFour = P(-56.6, 26.56, -11.1),
+	walkTop = P(-56.6, 33.2, -21.7),
+	roofBakery = P(-46.6, 33.2, -19),
+	roofGarden = P(-32, 33.1, -16.6),
+	roofGardenEast = P(-27, 33.1, -16.3),
+	roofClockmaker = P(-18, 27.1, -16.3),
+	roofHall = P(-10.6, 28.5, -15.8),
+	roofClock = P(0, 28.5, -16),
+	roofEnd = P(9.6, 28.5, -15.8),
+	dial = P(-68, 30, -24.6),
+	dialRoom = P(-79.6, 30, -25.2),
 }
 
 HomeWard.places = places :: { [string]: Vector3 }
@@ -180,6 +196,21 @@ HomeWard.ways = {
 	{ "deck", "deckWest", "DOWN" },
 	{ "deckWest", "deckNorth", "DOWN" },
 	{ "deckNorth", "upper", "DOWN" },
+	{ "corner", "walkFoot", "DOWN" },
+	{ "walkFoot", "walkOne", "DOWN" },
+	{ "walkOne", "walkTwo", "DOWN" },
+	{ "walkTwo", "walkThree", "DOWN" },
+	{ "walkThree", "walkFour", "DOWN" },
+	{ "walkFour", "walkTop", "DOWN" },
+	{ "walkTop", "dial", "DOWN" },
+	{ "dial", "dialRoom", "DOWN" },
+	{ "walkTop", "roofBakery", "DOWN" },
+	{ "roofBakery", "roofGarden", "DOWN" },
+	{ "roofGarden", "roofGardenEast", "DOWN" },
+	{ "roofGardenEast", "roofClockmaker", "DOWN" },
+	{ "roofClockmaker", "roofHall", "DOWN" },
+	{ "roofHall", "roofClock", "DOWN" },
+	{ "roofClock", "roofEnd", "DOWN" },
 } :: { { string } }
 
 -- Quick ways that gravity itself makes, one direction each.

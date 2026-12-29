@@ -2,23 +2,22 @@
 -- TraversalState: one avatar's movement state, stored in attributes on its HumanoidRootPart so that it
 -- replicates and rolls back. A new character starts with none, so death and respawn leave nothing behind.
 
-export type MovementState = "GROUNDED" | "FREE" | "ANCHORED" | "RIDING" | "RECOVERING"
+export type MovementState = "GROUNDED" | "FREE" | "ANCHORED" | "HOOKED" | "LEDGE" | "RIDING" | "RECOVERING"
 
 export type State = {
 	State: string,
 	AnchorId: string, -- "" when not anchored
-	HoldPoint: Vector3, -- where ANCHORED holds; in FREE the point behind the rail that is being vaulted, then VaultRules.wayDown; else zero
+	HoldPoint: Vector3, -- where ANCHORED holds; in FREE the point behind the rail that is being vaulted, then VaultRules.wayDown; HOOKED: the lip; LEDGE: the landing (HookRules); else zero
 	AnchorReadyAt: number,
-	SeekUntil: number, -- 0 when no press is waiting for an anchor
-	AnchorHeld: boolean, -- button state on the previous step
-	RecoverHeld: boolean,
+	SeekUntil: number, -- 0 when no press is waiting for an anchor; HOOKED and LEDGE: when the hook gives up
+	Held: number, -- the buttons that were down on the previous step (PlayerInput.BITS)
 	RecoverUntil: number,
 	RecoverReadyAt: number,
 	RecoverCount: number,
 	CheckpointId: string,
 	RejectReason: string,
 	RejectAt: number,
-	AirVelocity: Vector3, -- horizontal velocity the run and the air steering are at (GroundRun); in build S zero on a floor
+	AirVelocity: Vector3, -- horizontal velocity the run and the air steering are at (GroundRun); in build S zero on a floor; HOOKED and LEDGE: inwards over the edge
 }
 
 local PREFIX = "GT_"
@@ -29,8 +28,7 @@ local DEFAULTS: State = {
 	HoldPoint = Vector3.zero,
 	AnchorReadyAt = 0,
 	SeekUntil = 0,
-	AnchorHeld = false,
-	RecoverHeld = false,
+	Held = 0,
 	RecoverUntil = 0,
 	RecoverReadyAt = 0,
 	RecoverCount = 0,
