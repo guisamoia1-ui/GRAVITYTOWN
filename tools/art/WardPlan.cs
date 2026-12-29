@@ -615,7 +615,7 @@ public class WardPlan
         foreach (WardPoint p in Points)
         {
             KitFrame f = KitFrame.Facing(p.P[0], p.P[1], p.P[2], p.Yaw, false); double[] dot = { 0.2, 0.2, 0.2 };
-            if (p.Kind == "SIGN") Part(signs, "Sign", f, p.S, (Below ? PlateBelow : Plate) + ",\"Tags\":[\"UptownSign\"]", "\"TextKey\":" + Q(p.Id), null);
+            if (p.Kind == "SIGN") Part(signs, "Sign", f, p.S, (Below ? PlateBelow : Plate) + (p.More.ContainsKey("style") ? ",\"Transparency\":1" : "") + ",\"Tags\":[\"UptownSign\"]", "\"TextKey\":" + Q(p.Id) + (p.More.ContainsKey("style") ? ",\"Style\":" + Q((string)p.More["style"]) : ""), null); // with a style it writes on a board that is already drawn
             else if (p.Kind == "TERMINAL") Part(terminals, p.Id, f, new double[] { 1, 0.2, 1 }, Ghost + ",\"Tags\":[\"DeliveryTerminal\"]", "\"Id\":" + Q(p.Id), null);
             else if (p.Kind == "SPOT") Part(terminals, p.Id, f, dot, Ghost + ",\"Tags\":[\"FieldSpot\"]", "\"Id\":" + Q(p.Id), null);
             else if (p.Kind == "LIVE") Part(folders, p.Id, f, dot, Ghost + ",\"Tags\":[\"LiveProp\"]", "\"Model\":" + Q(p.Look) + ",\"Ward\":" + Q(Id), null);

@@ -8,7 +8,7 @@
 param([string]$Ward = '*', [switch]$Routes, [switch]$Alone, [double[]]$Probe)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'WardCheck.cs', 'WardArt.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'EquipmentKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'WardCheck.cs', 'WardArt.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions
 [OldUptown]::LoadKit((Join-Path $root 'src/gt002/art/ward-kit.json'))
 $bad = 0
 # what stands around a ward: the founding block of the last build, and the other wards

@@ -103,6 +103,33 @@ public static partial class OldUptown
         k.Ring(CityKit.Brass, u, v - tall * 0.42, wide * 0.24, wide * 0.29, w + 0.04, w + 0.1, 0, 360, 18, 1); k.Face(CityKit.Brass, V(u, v - tall * 0.42 - wide * 0.17, w + 0.1), V(u + wide * 0.1, v - tall * 0.42 + wide * 0.08, w + 0.1), V(u - wide * 0.1, v - tall * 0.42 + wide * 0.08, w + 0.1)); k.Bar(CityKit.Brass, V(u - a + 0.15, v - tall + 1.3, w + 0.06), V(u + a - 0.15, v - tall + 1.3, w + 0.06), 0.08);
     }
 
+    // A closed wagon of the Undertow: ribs, a rounded roof, brass lines, and on each side the parcel in its ring.
+    static void BoxWagon(CityKit k)
+    {
+        Bogies(k, 9, new double[] { -6.2, 6.2 }); k.Box(Iron2, -9, 2.4, -3.3, 9, 3.3, 3.3); k.Box(SheetWine, -8.8, 3.3, -3.1, 8.8, 10.2, 3.1);
+        double[] roofW = { -3.4, -2.7, -1.5, 0, 1.5, 2.7, 3.4 }, roofV = { 10.1, 11, 11.7, 12, 11.7, 11, 10.1 };
+        for (int i = 0; i + 1 < roofW.Length; i++) k.Face(SheetWine, V(-9.1, roofV[i], roofW[i]), V(-9.1, roofV[i + 1], roofW[i + 1]), V(9.1, roofV[i + 1], roofW[i + 1]), V(9.1, roofV[i], roofW[i]));
+        foreach (double u in new double[] { -9.1, 9.1 }) { double[][] end = new double[roofW.Length][]; for (int i = 0; i < roofW.Length; i++) { int j = u > 0 ? i : roofW.Length - 1 - i; end[i] = V(u, roofV[j], roofW[j]); } Array.Reverse(end); k.Face(SheetWine, end); }
+        foreach (double u in new double[] { -8.9, -4.6, 4.6, 8.9 }) { foreach (double w in new double[] { -3.2, 3.2 }) k.Box(Iron2, u - 0.2, 3.3, w - 0.12, u + 0.2, 10.2, w + 0.12); for (int i = 0; i + 1 < roofW.Length; i++) k.Bar(Iron2, V(u, roofV[i] + 0.06, roofW[i]), V(u, roofV[i + 1] + 0.06, roofW[i + 1]), 0.26); }
+        foreach (double w in new double[] { -3.24, 3.24 }) { foreach (double v in new double[] { 3.7, 9.8 }) k.Bar(CityKit.Brass, V(-8.8, v, w), V(8.8, v, w), 0.16); foreach (double u in new double[] { -7.8, -7 }) k.Bar(CityKit.Brass, V(u, 2.6, w * 1.04), V(u, 10.6, w * 1.04), 0.1); for (double v = 3.2; v < 10.4; v += 0.9) k.Bar(CityKit.Brass, V(-7.8, v, w * 1.04), V(-7, v, w * 1.04), 0.09); }
+        KitFrame f0 = k.F;
+        foreach (double side in new double[] { 0, 180 })
+        {
+            k.F = Spun(f0, side); double w = 3.16, c = 6.8, r = 1.35, h = r * 0.5, s = r * 0.866; k.Ring(CityKit.Brass, 0, c, 2.1, 2.4, w, w + 0.12, 0, 360, 24, 1);
+            double[][] hex = { V(0, c + r, w + 0.1), V(s, c + h, w + 0.1), V(s, c - h, w + 0.1), V(0, c - r, w + 0.1), V(-s, c - h, w + 0.1), V(-s, c + h, w + 0.1) }; double[] mid = V(0, c, w + 0.1);
+            for (int i = 0; i < 6; i++) k.Bar(CityKit.Brass, hex[i], hex[(i + 1) % 6], 0.16); foreach (int i in new int[] { 1, 3, 5 }) k.Bar(CityKit.Brass, mid, hex[i], 0.16);
+        }
+        k.F = f0;
+    }
+
+    static void Siding(CityKit k)
+    {
+        for (double u = -27; u <= 27; u += 3) k.Box(Wood2, u - 0.55, -0.4, -4, u + 0.55, 0, 4, "d"); foreach (double w in new double[] { -2.4, 2.4 }) k.Box(Iron2, -28, 0, w - 0.16, 28, 0.45, w + 0.16);
+        foreach (double w in new double[] { -3.4, 3.4 }) { k.Box(Iron2, -28, -3.2, w - 0.35, 28, -0.4, w + 0.35); for (double u = -28; u < 28; u += 7) { k.Bar(CityKit.Brass, V(u, -3, w * 1.12), V(u + 3.5, -0.7, w * 1.12), 0.16); k.Bar(CityKit.Brass, V(u + 3.5, -0.7, w * 1.12), V(u + 7, -3, w * 1.12), 0.16); } }
+        foreach (double u in new double[] { -21, 0, 21 }) { foreach (double w in new double[] { -3, 3 }) k.Bar(Iron2, V(u, -3, w), V(u, -58, w * 2.1), 1.1); for (int i = 0; i < 4; i++) { double a = 3 + i * 13, b = a + 13, wa = 3 + (a - 3) / 55 * 3.3, wb = 3 + (b - 3) / 55 * 3.3; k.Bar(Iron2, V(u, -a, -wa), V(u, -b, wb), 0.4); k.Bar(Iron2, V(u, -a, wa), V(u, -b, -wb), 0.4); } }
+        KitFrame f0 = k.F; foreach (double u in new double[] { -11.4, 9.4 }) { k.F = Slid(f0, u, 0.45, 0); BoxWagon(k); } k.F = f0; foreach (double u in new double[] { -24, -1, 21.5 }) k.Lantern(u, -4.2, -3.9, 0.3, 1.1);
+    }
+
     static void Tank(CityKit k, double x, double y, double z, double r, double tall)
     {
         for (int i = 0; i < 4; i++) { double g = (i + 0.5) * Math.PI / 2; k.Bar(Iron2, V(x + Math.Cos(g) * r * 0.9, y, z + Math.Sin(g) * r * 0.9), V(x + Math.Cos(g) * r * 0.8, y + 2.4, z + Math.Sin(g) * r * 0.8), 0.32); }
@@ -234,6 +261,10 @@ public static partial class OldUptown
                 k.Box(SheetWine, -9.6, 3.6, -3.1, 0, 7.4, 3.1, "d"); foreach (double u in new double[] { -9.4, -5, -0.3 }) foreach (double w in new double[] { -2.9, 2.9 }) k.Box(Iron2, u - 0.25, 7.4, w - 0.25, u + 0.25, 10.8, w + 0.25); k.Box(CityKit.Glow, -9.2, 7.5, -2.6, -0.4, 10.6, 2.6, "d"); foreach (double w in new double[] { -2.75, 2.75 }) k.Box(Iron2, -9.4, 8.9, w - 0.12, -0.3, 9.15, w + 0.12); k.Box(Iron2, -10.4, 10.8, -3.6, 0.8, 11.5, 3.6); k.Tube(Rust, V(-9.8, 11.4, 0), V(0.2, 11.4, 0), 1.9, 1.9, 12, true); k.Tube(CityKit.Brass, V(-5, 13, 0), V(-5, 14, 0), 0.9, 0.9, 12, true); k.Tube(CityKit.Glow, V(-5, 14, 0), V(-5, 14.9, 0), 0.75, 0.75, 12, false); k.Tube(Iron2, V(-5, 14.9, 0), V(-5, 15.6, 0), 1.1, 0.2, 12, true);
                 k.Tube(Iron2, V(6.8, 9.3, 0), V(6.8, 12.4, 0), 0.55, 0.8, 12, true); k.Tube(CityKit.Brass, V(3.4, 9.3, 0), V(3.4, 10.4, 0), 0.6, 0.35, 10, true); for (int i = -3; i <= 3; i++) k.Bar(Iron2, V(10.8, 3.2, i * 0.8), V(12.8, 0.6, i * 1.05), 0.28); k.Bar(Iron2, V(12.8, 0.6, -3.3), V(12.8, 0.6, 3.3), 0.34); Pipework(k, Copper2, 0.22, V(9, 5.6, 2.9), V(1, 5.6, 2.9), V(1, 3.8, 2.9)); Pipework(k, Copper2, 0.22, V(9, 5.6, -2.9), V(1, 5.6, -2.9), V(1, 3.8, -2.9));
                 foreach (double w in new double[] { -3.12, 3.12 }) { k.Box(CityKit.Brass, -8.6, 5, w - 0.05, -1, 5.3, w + 0.05); k.Box(Hazard, 9.42, 2.5, w - 0.8 * Math.Sign(w) - 0.8, 9.6, 3.6, w - 0.8 * Math.Sign(w) + 0.8); } return true;
+            // the freight of GT-B01-WORLD-01 C: closed wine wagons with the box in the ring, on a trestle over the chasm; only seen
+            case "FreightSiding": Siding(k); return true;
+            case "FingerBoard": k.Tube(Iron2, V(0, 0, 0), V(0, 0.8, 0), 0.7, 0.5, 10, true); k.Tube(Iron2, V(0, 0.8, 0), V(0, 11.4, 0), 0.26, 0.26, 10, true); k.Ball(CityKit.Brass, 0, 11.7, 0, 0.42, 0.42, 0.42, 10, 7);
+                foreach (double v in new double[] { 9.8, 7.9, 6 }) { k.Colour("#14181a"); k.Box(CityKit.Paint, -4.2, v - 0.8, -0.2, 4.2, v + 0.8, 0.2); foreach (double w in new double[] { -0.24, 0.24 }) { foreach (double e in new double[] { -0.74, 0.74 }) k.Bar(CityKit.Brass, V(-4.2, v + e, w), V(4.2, v + e, w), 0.12); foreach (double u in new double[] { -4.14, 4.14 }) k.Bar(CityKit.Brass, V(u, v - 0.74, w), V(u, v + 0.74, w), 0.12); } } return true;
             case "WagonCage": Bogies(k, 7, new double[] { -4.6, 4.6 }); k.Box(Iron2, -7, 2.4, -3.2, 7, 3.3, 3.2); k.Box(SheetWine, -7, 3.3, -3.2, 7, 4.6, -2.9); k.Box(SheetWine, -7, 3.3, 2.9, 7, 4.6, 3.2); foreach (double u in new double[] { -6.7, -2.3, 2.3, 6.7 }) foreach (double w in new double[] { -3, 3 }) k.Box(Iron2, u - 0.22, 3.3, w - 0.22, u + 0.22, 10.2, w + 0.22); foreach (double w in new double[] { -3, 3 }) { k.Box(Iron2, -7, 10, w - 0.25, 7, 10.5, w + 0.25); for (int i = 0; i < 9; i++) { double u = -6.4 + i * 1.6; k.Bar(Iron2, V(u - 0.8, 4.6, w), V(u + 0.8, 10, w), 0.1); k.Bar(Iron2, V(u + 0.8, 4.6, w), V(u - 0.8, 10, w), 0.1); } }
                 foreach (double u in new double[] { -6.7, 0, 6.7 }) k.Box(Iron2, u - 0.2, 10, -3, u + 0.2, 10.4, 3); foreach (double[] b in new double[][] { new double[] { -5, -1, 2.2, 3.4 }, new double[] { -1.4, 0.8, 2.6, 2.6 }, new double[] { 3.2, -0.6, 2.4, 4 }, new double[] { 5.4, 1.4, 1.2, 2.4 } }) k.Box(Wood2, b[0] - b[2] / 2, 3.3, b[1] - 1.4, b[0] + b[2] / 2, 3.3 + b[3], b[1] + 1.4, "d"); return true;
             case "WagonFlat": Bogies(k, 7, new double[] { -4.6, 4.6 }); k.Box(Iron2, -7, 2.4, -3.2, 7, 3.3, 3.2); k.Box(Rust, -7, 3.3, -3.2, 7, 4.4, -2.9); k.Box(Rust, -7, 3.3, 2.9, 7, 4.4, 3.2); foreach (double[] b in new double[][] { new double[] { -4, 0, 5, 4.2 }, new double[] { 2.6, 0, 6.4, 3 } }) { k.Box(Tarp, b[0] - b[2] / 2, 3.3, -2.6, b[0] + b[2] / 2, 3.3 + b[3], 2.6, "d"); k.Box(Wood2, b[0] - b[2] / 2 - 0.05, 3.3, -0.12, b[0] + b[2] / 2 + 0.05, 3.36 + b[3], 0.12, "d"); k.Box(Wood2, b[0] - 0.12, 3.3, -2.65, b[0] + 0.12, 3.36 + b[3], 2.65, "d"); } return true;

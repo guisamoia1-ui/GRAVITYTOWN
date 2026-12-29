@@ -100,9 +100,12 @@ return function(t: any)
 	test("a covered way joins every counter of the ground, so a level contract never depends on the phase", function()
 		expect.truthy(way(SPAWN, TOWER, true))
 		expect.truthy(way(SPAWN, MARKET, true))
-		-- and it is a real choice: longer than the street, not absurd
-		local street, roofs = way(SPAWN, MARKET, false) :: number, way(SPAWN, MARKET, true) :: number
+		-- To the tower it is a real choice: longer than the street, not absurd. To the market it is the way through the great
+		-- hall since GT-B01 (D-T1-01): hardly longer than the street.
+		local street, roofs = way(SPAWN, TOWER, false) :: number, way(SPAWN, TOWER, true) :: number
 		expect.truthy(roofs > street * 1.3 and roofs < street * 3)
+		street, roofs = way(SPAWN, MARKET, false) :: number, way(SPAWN, MARKET, true) :: number
+		expect.truthy(roofs >= street and roofs < street * 1.3)
 	end)
 
 	local function solidAbove(position: Vector3, height: number): boolean

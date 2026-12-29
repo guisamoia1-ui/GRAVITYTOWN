@@ -81,6 +81,9 @@ return {
 		["quest.THE_FIRST_DROP.say.2.2"] = "Nobody upstairs ever asked how. You're the first who came to listen.",
 
 		["sign.undercounter"] = "UNDERCOUNTER  ·  DISPATCH",
+		["sign.way.bell"] = "THE BELL",
+		["sign.way.bazaar"] = "← TIN BAZAAR",
+		["sign.way.yard"] = "RIVET YARD →",
 		["sign.divide"] = "THE DIVIDE  ·  NEUTRAL GROUND",
 		["sign.belldrop.down"] = "BELL DROP  ·  DOWN ONLY",
 		["sign.straphoist.up"] = "STRAP HOIST  ·  UP ONLY",

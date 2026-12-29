@@ -122,6 +122,7 @@ HomeWard.ways = {
 	{ "hallWest", "porchHall" },
 	{ "porchHall", "porchDoor" },
 	{ "porchDoor", "porch" },
+	{ "porch", "marketFront" }, -- the porch of the station meets the roof of the market
 	{ "stairFoot", "stairFront" },
 	{ "stairFront", "stairLow" },
 	{ "stairLow", "stairTop" },
@@ -175,7 +176,6 @@ HomeWard.ways = {
 	{ "porchStreet", "porchLane", "DOWN" },
 	{ "porchLane", "porchTurn", "DOWN" },
 	{ "porchTurn", "porch", "DOWN" },
-	{ "porch", "marketFront", "DOWN" },
 	{ "roofEdge", "deck", "DOWN" },
 	{ "deck", "deckWest", "DOWN" },
 	{ "deckWest", "deckNorth", "DOWN" },
