@@ -137,3 +137,7 @@ Tarefas previstas: GT-007, GT-009, GT-010 após gates.
 
 ## REF-K01 — equipamentos de Uptown (build K)
 [Prancha original 3×2, seis painéis](boards/REF-K01-uptown-equipment.png) · [brief por painel com IDs e referências](REF-K01-EQUIPMENT-BRIEF.md). 01 MK2, 02 Linekeeper, 03 MK3, 04 Fragile Cradle, 05 Freight Harness, 06 Windrunner. Conceito original IA, não modelos prontos. Painel 06 exige montagem compacta no peito/lateral. Usar junto de REF-004/005/008/009/006, VHS e assets próprios.
+
+
+## GT-B01 — Experience First (Fase 5)
+Abra a [galeria de novas pranchas e quadrantes](PHASE5_EXPERIENCE_BOARDS.md) para arquitetura ferroviária, ilhas, flow e interface. São referências complementares originais, não imagens de gameplay. Não usar números/texto de imagem como geometria literal.

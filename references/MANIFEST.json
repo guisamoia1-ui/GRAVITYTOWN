@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "concept_reference_baseline",
   "project": "GRAVITYTOWN",
   "origin": "Pranchas originais geradas para este projeto por IA; aprovadas como direção de referência inicial para revisão dos criadores, não assets 3D nem especificações funcionais. Não copiar obras existentes.",
@@ -161,6 +161,45 @@
       "origin": "IA original para MISTERS Studio em 27/12/2026, não asset implementado",
       "read_before_asset_creation": true,
       "brief": "references/REF-K01-EQUIPMENT-BRIEF.md"
+    },
+    {
+      "id": "GT-B01-WORLD-01",
+      "path": "references/boards/GT-B01-WORLD-01-terminal-archipelago.png",
+      "title": "Grand Dispatch Terminal and vertical archipelago",
+      "phase": "GT-B01 T1, GT-B02 T2",
+      "panels": [
+        "A — terminal ferroviário e triagem",
+        "B — territórios verticais suspensos",
+        "C — estação inferior e abismo",
+        "D — The Divide, elevador e mercado"
+      ],
+      "read_before_asset_creation": true,
+      "sha": "af0085350ed670421427954404aa4baa84bbb450"
+    },
+    {
+      "id": "GT-B01-FLOW-02",
+      "path": "references/boards/GT-B01-FLOW-02-movement-delivery.png",
+      "title": "Gravity Flow and parcel feedback",
+      "phase": "GT-B01 T1",
+      "panels": [
+        "A — corrida",
+        "B — vault / slide conceitual",
+        "C — ascensão e âncora",
+        "D — entrega"
+      ],
+      "read_before_asset_creation": true,
+      "sha": "c46d619d57c61ff1ca07e04c6e61e796ee5ad134"
+    },
+    {
+      "id": "GT-B01-HUD-03",
+      "path": "references/boards/GT-B01-HUD-03-cartographic-interface.png",
+      "title": "Cartographic HUD, original style",
+      "phase": "GT-B01 T1",
+      "panels": [
+        "Composição única — minimapa contextual, relógio, objetivo e carga"
+      ],
+      "read_before_asset_creation": true,
+      "sha": "53b6afdc154be57f00f29120c2cfdb58239ed2b6"
     }
   ],
   "vhs_reference_catalog": "references/VHS_UPTOWN_CANON.md",
