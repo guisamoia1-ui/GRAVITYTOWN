@@ -101,11 +101,16 @@ function T.until_(seconds: number, ready: () -> any): boolean
 end
 
 -- Marks: how the two clients wait for each other.
+-- Signals between the clients. They belong to the scene that is played: two scenes may use the same word.
+T.scene = ""
+local function signal(name: string): string
+	return if T.scene == "" then name else `{T.scene}.{name}`
+end
 function T.mark(name: string, value: any?)
-	report:FireServer("mark", name, value)
+	report:FireServer("mark", signal(name), value)
 end
 function T.await(name: string, seconds: number?): any
-	local key = `{T.other}_{name}`
+	local key = `{T.other}_{signal(name)}`
 	local limit = (seconds or 60) * T.slow
 	local came = T.until_(limit, function()
 		return folder:GetAttribute(key) ~= nil

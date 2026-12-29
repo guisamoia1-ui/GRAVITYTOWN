@@ -170,9 +170,9 @@ return {
 		both(T)
 		T.ask("late")
 		T.until_(50, function()
-			return ReplicatedStorage.WorldTest:GetAttribute("LATE_there") ~= nil
+			return ReplicatedStorage.WorldTest:GetAttribute("LATE_DIVIDE.there") ~= nil
 		end)
-		T.check("Q08", "somebody new meets the others on the plaza", ReplicatedStorage.WorldTest:GetAttribute("LATE_there") ~= nil, "")
+		T.check("Q08", "somebody new meets the others on the plaza", ReplicatedStorage.WorldTest:GetAttribute("LATE_DIVIDE.there") ~= nil, "")
 	end,
 	BELOW = both,
 	LATE = function(T: any)

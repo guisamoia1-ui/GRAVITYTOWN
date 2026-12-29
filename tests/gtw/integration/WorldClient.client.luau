@@ -22,6 +22,7 @@ T.arrive()
 for _, name in string.split(folder:GetAttribute("Scenes") :: string, ",") do
 	local scene = require(scenes:WaitForChild(name) :: ModuleScript) :: any
 	if role ~= "LATE" or scene.LATE then
+		T.scene = name
 		T.say(`scene {name}`)
 		local from = os.clock()
 		local ok, message = xpcall(scene[role], debug.traceback, T)
@@ -30,8 +31,9 @@ for _, name in string.split(folder:GetAttribute("Scenes") :: string, ",") do
 		end
 		T.say(string.format("scene %s over after %.0f s", name, os.clock() - from))
 		if role ~= "LATE" then
-			T.meet(`{name}.end`, 60)
+			T.meet("over", 60)
 		end
 	end
 end
+T.scene = ""
 T.mark("end")
