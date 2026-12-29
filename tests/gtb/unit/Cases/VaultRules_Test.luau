@@ -92,6 +92,17 @@ return function(t: any)
 		end
 	end)
 
+	test("the way down is told from the way over, and ends below the floor behind the rail", function()
+		local over = Vector3.new(12, 40, -7)
+		local down = VaultRules.wayDown(over)
+		expect.equal(VaultRules.isWayDown(over), false)
+		expect.equal(VaultRules.isWayDown(Vector3.zero), false)
+		expect.equal(VaultRules.isWayDown(down), true)
+		local floor = over.Y - 1 - VAULT.Clearance - VAULT.MaxHeight -- behind the highest rail; a root stands 3 above its floor
+		expect.equal(VaultRules.isDown(Vector3.new(12, floor + 3 - VAULT.MaxDrop, -9), down, VAULT), false)
+		expect.equal(VaultRules.isDown(Vector3.new(12, floor - 1, -9), down, VAULT), true)
+	end)
+
 	test("a rail far away is not even measured", function()
 		local rail = railOf(3)
 		expect.equal(VaultRules.isNear(rail, Vector3.new(0, 3, 2), VAULT), true)

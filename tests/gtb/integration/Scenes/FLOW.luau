@@ -134,9 +134,9 @@ local function play(T: any)
 			end
 			fall = math.min(fall, sample.up)
 		end
-		T.check("F04", "without losing the run", slowest > 15, slowest)
-		T.check("F04", "and without a landing that would hurt a fragile cargo", fall > -28, fall)
-		T.check("F04", "and it is over", T.motion() == "GROUNDED" and T.root():GetAttribute("GT_HoldPoint") == Vector3.zero, T.motion())
+		T.check("F04", `{height}: without losing the run`, slowest > 15, slowest)
+		T.check("F04", `{height}: and without a landing that would hurt a fragile cargo`, fall > -28, fall)
+		T.check("F04", `{height}: and it is over`, T.motion() == "GROUNDED" and T.root():GetAttribute("GT_HoldPoint") == Vector3.zero, T.motion())
 	end
 	T.measure(`flow.{T.role}.vault`, "1.6, 3 and 3.4 studs")
 	for name, rail in {

@@ -30,7 +30,7 @@ export type VaultConfig = {
 	LeadSeconds: number, -- ... and this much earlier for whoever is fast
 	EndStuds: number, -- free space each side of the hands at the ends of a rail
 	Clearance: number, -- between the rail and the body
-	LiftSpeed: number, -- no landing after it is a hard one (CargoRules.IMPACT_SPEED)
+	LiftSpeed: number, -- up and down again; below CargoRules.IMPACT_SPEED, so that no landing after it is a hard one
 	LandStuds: number, -- the floor behind the rail is looked for up to here
 	MaxDrop: number, -- that floor may be this much lower
 	MaxRise: number, -- or higher

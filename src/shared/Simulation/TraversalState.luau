@@ -7,7 +7,7 @@ export type MovementState = "GROUNDED" | "FREE" | "ANCHORED" | "RIDING" | "RECOV
 export type State = {
 	State: string,
 	AnchorId: string, -- "" when not anchored
-	HoldPoint: Vector3, -- where ANCHORED holds; in FREE the point behind the rail that is being vaulted, else zero
+	HoldPoint: Vector3, -- where ANCHORED holds; in FREE the point behind the rail that is being vaulted, then VaultRules.wayDown; else zero
 	AnchorReadyAt: number,
 	SeekUntil: number, -- 0 when no press is waiting for an anchor
 	AnchorHeld: boolean, -- button state on the previous step

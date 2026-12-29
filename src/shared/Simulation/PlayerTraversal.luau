@@ -214,7 +214,7 @@ end
 local function vault(state: State, humanoid: Humanoid, root: BasePart, deltaTime: number, begins: boolean): boolean
 	local velocity = VaultRules.velocity(root.Position, state.HoldPoint, state.AirVelocity, deltaTime, workspace.Gravity, VAULT)
 	if velocity == nil or (not begins and (root.AssemblyLinearVelocity * FLAT).Magnitude < BLOCKED_SPEED) then
-		state.HoldPoint = Vector3.zero
+		state.HoldPoint = VaultRules.wayDown(state.HoldPoint)
 		return false
 	end
 	state.State = "FREE"
@@ -310,11 +310,14 @@ function PlayerTraversal.step(
 	local pulledUp = clock.phase == "UP" and not stable
 
 	if state.HoldPoint ~= Vector3.zero then -- over a rail: only gravity's turn, a grab or a recovery ends it earlier
-		if pulledUp then
+		if pulledUp or (VaultRules.isWayDown(state.HoldPoint) and (not airborne or VaultRules.isDown(root.Position, state.HoldPoint, VAULT))) then
 			state.HoldPoint = Vector3.zero
-		elseif vault(state, humanoid, root, deltaTime, false) then
-			TraversalState.write(root, state)
-			return
+		elseif not VaultRules.isWayDown(state.HoldPoint) then
+			if vault(state, humanoid, root, deltaTime, false) then
+				TraversalState.write(root, state)
+				return
+			end
+			airborne = true -- the floor the humanoid still feels is the rail
 		end
 	end
 
@@ -331,11 +334,12 @@ function PlayerTraversal.step(
 		steerInAir(state, humanoid, root, deltaTime, stats, config)
 		-- Where the pull did not change at the flip (stable zone, first phase) there is nothing to fade in.
 		local fallRamp = if stable or clock.phaseId == 1 then 1 else ramp
-		applyVertical(
-			root,
-			GravityMotion.nextVerticalSpeed(speed, "DOWN", fallRamp, deltaTime, workspace.Gravity, MOTION),
-			deltaTime
-		)
+		local target = GravityMotion.nextVerticalSpeed(speed, "DOWN", fallRamp, deltaTime, workspace.Gravity, MOTION)
+		if state.HoldPoint ~= Vector3.zero then
+			-- As gentle as the way up, and at once: over the rail the humanoid pushes itself up from it.
+			target = math.clamp(target, -VAULT.LiftSpeed, 0)
+		end
+		applyVertical(root, target, deltaTime)
 	else
 		state.State = "GROUNDED"
 		run(state, humanoid, root, deltaTime, stats, config)

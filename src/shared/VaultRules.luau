@@ -90,6 +90,22 @@ function VaultRules.cross(rail: Rail, position: Vector3, velocity: Vector3, floo
 	return { over = over, landing = over + run.Unit * config.LandStuds, direction = run.Unit, gap = gap }, nil
 end
 
+-- Behind the rail the hold point only says that this fall is the end of a vault, and from which height. It is kept in the same
+-- attribute because the root of an avatar has few bytes left (D-112).
+function VaultRules.wayDown(over: Vector3): Vector3
+	return Vector3.new(0, over.Y, 0)
+end
+
+function VaultRules.isWayDown(point: Vector3): boolean
+	return point.X == 0 and point.Z == 0 and point.Y ~= 0
+end
+
+-- The way down is over below the lowest floor that a vault may lead to: whoever steps off an edge right after it falls like
+-- everybody else.
+function VaultRules.isDown(position: Vector3, point: Vector3, config: GravityConfig.VaultConfig): boolean
+	return position.Y < point.Y - config.MaxHeight - config.Clearance - config.MaxDrop - 0.5
+end
+
 -- The velocity that carries an avatar over: the run goes on, and the height is reached as fast as `LiftSpeed` allows and then
 -- kept. nil once it is behind the rail.
 function VaultRules.velocity(position: Vector3, over: Vector3, run: Vector3, deltaTime: number, engineGravity: number, config: GravityConfig.VaultConfig): Vector3?
