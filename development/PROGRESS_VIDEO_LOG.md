@@ -180,4 +180,15 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-28_GT-U07_3e61673_v01_compare-builds-J-K.mp4`, 20.9 MB, SHA-256 `a47ebd55ad5ff790026e07c5bdd13bf258291b2aa0706c496353fa7a8041b76d`.
 - **Original:** the full-quality takes, the route, the preparation and the editing script are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-29 — GT-D01 to GT-D04 / build P v01 downtown-alpha
+- **Capture:** real Studio playtest, one client, default 60 s + 60 s cycle. **Two takes, one declared cut** at 1:11. No audio, no music, no filters, nothing sped up or slowed down.
+- **Take 1, nothing prepared:** an empty account. The choice of the side is a real mouse click on the real button. Then the first three jobs of Dropgate.
+- **Take 2, prepared:** a recording copy gave the account every Downtown licence and placed it at the Span Hut, in Iron Span. Taking the job, falling down the Lamp Well and being paid went through the game's own requests.
+- **Controls:** a script walks and turns the camera; it knows the way and does not read. This is not a manual playtest, and these are not the times of a new player. The player list was hidden, so the account name is not public.
+- **Timeline (film time):** 0:00 the choice and its confirmation · 0:07 Dropgate · 0:21 first delivery paid · 0:39 down the Bell Drop · 0:49 second delivery, in Tin Bazaar · 0:55 gravity turns UP · 1:00 back up the same shaft · 1:09 third delivery · 1:11 the cut · 1:17 down the Lamp Well, 191 studs · 1:21 Lantern Ward · 1:29 delivered.
+- **Not shown:** eight of the twelve wards, special cargo, a second client, touch, gamepad, a physical phone, a published experience.
+- **Build:** the delivered build P (code `7619c12`), plus the recording scripts.
+- **File:** `2026-12-29_GT-D04_7619c12_v01_downtown-alpha-choice-shaft-lamp-well.mp4`, 16.1 MB, SHA-256 `fe9fc34ffd175dc0d0b3b184ff2214f52f570a44083d6dc5a85804e49b026769`.
+- **Original:** the full-quality takes and the scripts that repeat them are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

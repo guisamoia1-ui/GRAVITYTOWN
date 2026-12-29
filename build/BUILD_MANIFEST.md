@@ -16,7 +16,9 @@ Nenhuma destas é apagada, renomeada ou refeita. Uma correção gera outra build
 | I | `GravityTown-GTU04-preview.rbxlx` | GT-U04 | `583d581` | `cb78cbab89706d2a46e2c8afe14d3b30d99eaeb86fc15953e3b9c4abfc058d4a` | candidata local |
 | J | `GravityTown-GTU05-preview.rbxlx` | GT-U05 | `c4dfa43` | `d13ff1581d6b5892c8f4962eaf8c9966a55e665a53d58206475d568322c66ed5` | candidata local |
 | K | `GravityTown-GTU06-preview.rbxlx` | GT-U06 | `db39ad6` | `0b3f1762bbf8ae04aa19a2891a745ee463196eda75b38a9a512f57e51c293875` | candidata local |
-| **L** | `GravityTown-GTU07-preview.rbxlx` | GT-U07 | `07199fb` | `67f197a5870bc20d013c4f479fa52c8a0cc213280b254a33a18dbecb83146846` | candidata ao U-GATE, local |
+| L | `GravityTown-GTU07-preview.rbxlx` | GT-U07 | `07199fb` | `67f197a5870bc20d013c4f479fa52c8a0cc213280b254a33a18dbecb83146846` | candidata ao U-GATE, local |
+| M · N · O | sem arquivo próprio | GT-D01 · GT-D02 · GT-D03 | `907e3b6` · `ec1fd97` · `c941cba` | refeitas do commit em 29/12: `b8cfbb49…` (75,5 MB) · `02d6b601…` (83,5 MB) · `d41d1ab8…` (90,6 MB) | só no Git; cada uma se refaz com `tools/build-town.ps1` no seu commit |
+| **P** | `GravityTown-GTD04-preview.rbxlx` | GT-D04, com M, N e O | `7619c12` | `50aabd740d8ca143697d3e056c53f8dd2eb6c908ba496f64db3a13fc67143c04` | candidata local: Uptown e Downtown inteiras |
 
 ## Refazer uma build
 O resultado é idêntico, byte a byte, a partir do mesmo commit. Só precisa do Windows; não usa Rojo, Node ou Python.
@@ -32,7 +34,15 @@ Get-FileHash build/_check.rbxlx
 ## Voltar a uma versão
 Abra o arquivo da tabela no Studio, ou crie uma branch nova a partir do commit dela. Nunca é preciso reescrever o histórico.
 
-## Tamanho do repositório (28/12/2026)
+## Tamanho do arquivo do jogo (29/12/2026)
+**A build P tem 100,3 MB. O GitHub recusa arquivos acima de 104,8 MB (100 MiB).** Quase 90 % são malhas e texturas, que vão dentro do arquivo porque nada foi enviado ao Roblox. A próxima região passaria do limite. Compactado (zip), o mesmo arquivo tem 31 MB: é a proposta para as builds novas (GT-D-F1 no [backlog](../development/BACKLOG.md)). M, N e O não têm arquivo próprio, para não somar 300 MB.
+
+| Medida | Valor |
+|---|---:|
+| Maior arquivo | build P, 100,3 MB |
+| Crescimento desta etapa na árvore | 117,1 MB (build 100,3, vídeo 16,1, foto 0,7): de 1.195 para 1.312 MB, mais 9,8 % |
+
+## Tamanho do repositório em 28/12/2026, na build L
 | Medida | Valor |
 |---|---:|
 | Árvore da branch da build L, tamanho lógico | 1.195 MB (build K: 1.084 MB) |
