@@ -7,7 +7,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityConfig = require(GravityLab:WaitForChild("GravityConfig"))
 local WorldRegistry = require(GravityLab:WaitForChild("WorldRegistry"))
+local CityMap = require(script.Parent.CityMap)
 local HomeWard = require(script.Parent.HomeWard)
+local Regions = require(script.Parent.Regions)
 local WardAtlas = require(script.Parent:WaitForChild("WardAtlas")) :: any
 local Wayfinder = require(script.Parent.Wayfinder)
 
@@ -64,15 +66,21 @@ function Atlas.distanceTo(wardId: string, point: Vector3): number
 	return best
 end
 
--- Call it on both sides before anybody plays.
+-- Call it on both sides before anybody plays. The space of a ward belongs to its side of the city: for a courier of the other
+-- one it is outside the world, as the open air is. The neutral ground is inside for everybody.
 function Atlas.applyLimits()
 	local volumes = {}
-	for _, chart in charts do
+	for ward, chart in charts do
+		local region = CityMap.regionOf(ward)
 		for _, volume in chart.limits do
-			table.insert(volumes, volume)
+			table.insert(volumes, { cframe = volume.cframe, size = volume.size, side = if region ~= Regions.NEUTRAL then region else nil })
 		end
 	end
-	WorldRegistry.setLimits(volumes)
+	local homes = {}
+	for side, region in Regions.List do
+		homes[side] = region.checkpoint
+	end
+	WorldRegistry.setLimits(volumes, homes)
 end
 
 return Atlas

@@ -1,8 +1,8 @@
 --!strict
 -- WardArt: draws the wards beyond the founding block, each one only while somebody is near enough to see it. A ward is one
 -- drawn shell (floors, roofs, walls, nets) and clones of a shared library of houses and street furniture, so a new ward
--- costs little memory and few draw calls. From afar there is a simple silhouette instead. Only the wards of this courier's
--- own side of the city are ever drawn.
+-- costs little memory and few draw calls. From afar there is a simple silhouette instead. Only the wards where this courier
+-- may go are ever drawn: their own side and the neutral ground. The other side is a row of silhouettes, seen from that ground.
 --
 -- Floors, walls, nets, rings, counters, signs and lamps are ordinary parts of the place and exist all the time: whoever
 -- arrives before the drawing is done stands on the same street, and leaving a ward never takes a floor away.
@@ -14,6 +14,7 @@ local RunService = game:GetService("RunService")
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local Atlas = require(GravityTown:WaitForChild("Atlas"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
+local Regions = require(GravityTown:WaitForChild("Regions"))
 local LookControl = require(script.Parent.LookControl)
 local PlainTown = require(script.Parent.PlainTown)
 local Quality = require(script.Parent.Quality)
@@ -22,8 +23,10 @@ local UptownArt = require(script.Parent.UptownArt)
 
 local CHECK_SECONDS = 0.25
 local FETCH_STUDS = 420 -- from here on its data is asked for, so that it is here before it is needed
+local NEUTRAL_STUDS = 190 -- the same two for a neutral ward: nobody who arrives in their own city waits for the drawings of another place
 local PREPARE_STUDS = 260 -- from here on its models are built: more than four seconds of the quickest way in
 local SHOW_STUDS, HIDE_STUDS = 72, 90
+local OPPOSITE_STUDS = 24 -- from the neutral ground; on the way down to it one already looks out
 local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forgotten
 local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street furniture is drawn; houses always are
 local HYSTERESIS_STUDS = 10
@@ -40,6 +43,7 @@ type State = {
 	far: { MeshPart },
 	small: { Small },
 	asked: boolean, -- its data is here or on its way
+	neutral: boolean,
 }
 
 local WardArt = {}
@@ -52,6 +56,16 @@ function WardArt.isShown(wardId: string): boolean
 	for _, state in states do
 		if state.id == wardId then
 			return state.stage == "SHOWN" or state.stage == "PLAIN"
+		end
+	end
+	return false
+end
+
+-- Is it drawn with its models, and not as plain boxes?
+function WardArt.isDrawn(wardId: string): boolean
+	for _, state in states do
+		if state.id == wardId then
+			return state.stage == "SHOWN"
 		end
 	end
 	return false
@@ -261,9 +275,10 @@ local function update(eye: Vector3, avatar: Vector3)
 	end)
 	for _, state in nearest do
 		local distance = far[state]
-		if state.stage == "FAR" and distance < PREPARE_STUDS then
+		local reach = if state.neutral then NEUTRAL_STUDS else FETCH_STUDS
+		if state.stage == "FAR" and distance < math.min(PREPARE_STUDS, reach) then
 			task.spawn(prepare, state)
-		elseif state.stage == "FAR" and distance < FETCH_STUDS and not state.asked then
+		elseif state.stage == "FAR" and distance < reach and not state.asked then
 			task.spawn(fetch, state)
 		elseif state.stage == "READY" and distance < SHOW_STUDS then
 			task.spawn(place, state)
@@ -279,6 +294,44 @@ local function update(eye: Vector3, avatar: Vector3)
 	end
 end
 
+-- What is only seen from the neutral ground: the other half of the city, as silhouettes, and for a courier of Uptown the rock
+-- around it. Asked for when they first come near; out of the world while they are not there.
+local function showOpposite(side: string, dress: Instance)
+	local folder = Instance.new("Folder")
+	folder.Name = "OppositeSide"
+	local names: { string } = if side == "DOWNTOWN" then {} else { "Chasm" }
+	for _, id in UptownArt.wards() do
+		if not Regions.mayVisit(side, CityMap.regionOf(id)) then
+			table.insert(names, `Far{id}`)
+		end
+	end
+	local asked = false
+	while true do
+		local camera = workspace.CurrentCamera
+		local near = math.huge
+		for _, state in if camera then states else {} do
+			if state.neutral then
+				near = math.min(near, Atlas.distanceTo(state.id, camera.CFrame.Position))
+			end
+		end
+		if near < OPPOSITE_STUDS and not asked then
+			asked = true
+			UptownArt.bring(names)
+			for _, name in names do
+				local ok, meshes = pcall(UptownArt.getMeshes, name)
+				for _, mesh in if ok then meshes else {} do
+					local part = mesh:Clone()
+					part.CastShadow = false
+					part.Parent = folder
+				end
+				UptownArt.breathe()
+			end
+		end
+		folder.Parent = if near < OPPOSITE_STUDS then dress else nil
+		task.wait(CHECK_SECONDS)
+	end
+end
+
 function WardArt.start()
 	local dress = Instance.new("Folder")
 	dress.Name = "WardDress"
@@ -286,7 +339,7 @@ function WardArt.start()
 	task.spawn(function()
 		local side = Side.await()
 		for _, id in UptownArt.wards() do
-			if CityMap.regionOf(id) == side then
+			if Regions.mayVisit(side, CityMap.regionOf(id)) then
 				table.insert(states, {
 					id = id,
 					pack = UptownArt.pack(id),
@@ -295,6 +348,7 @@ function WardArt.start()
 					far = {},
 					small = {},
 					asked = false,
+					neutral = CityMap.regionOf(id) == Regions.NEUTRAL,
 				})
 			end
 		end
@@ -336,6 +390,7 @@ function WardArt.start()
 				table.insert(state.far, part)
 			end
 		end
+		task.spawn(showOpposite, side, dress)
 		if RunService:IsStudio() then
 			print(string.format("[WardArt] %d silhouettes in %.2f s", #states, os.clock() - eager))
 		end

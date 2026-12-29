@@ -673,7 +673,7 @@ local function links()
 		request:FireServer("PICK_UP", contract and contract.id)
 		check("L01", `{id} is carried`, waitStatus("IN_TRANSIT"), refusals[#refusals])
 		for _, gate in Atlas.map.gates do
-			if CityMap.regionOf(gate.from) ~= side or (onlyGates ~= "" and not table.find(string.split(onlyGates, ","), gate.id)) then
+			if not Regions.mayVisit(side, CityMap.regionOf(gate.from)) or not Regions.mayVisit(side, CityMap.regionOf(gate.to)) or gate.id == "FREIGHT_LIFT" or (onlyGates ~= "" and not table.find(string.split(onlyGates, ","), gate.id)) then
 				continue
 			end
 			local a, b = about(gate.from, gate.a, 45), about(gate.to, gate.b, 45)

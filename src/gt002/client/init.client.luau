@@ -2,12 +2,14 @@
 -- GravityTownClient: the GT-002 displays. They only READ state and send requests; nothing here decides anything.
 -- The courier's HUD starts first and never waits for the art.
 
+local Borders = require(script.Borders)
 local CameraWalls = require(script.CameraWalls)
 local ChoiceScreen = require(script.ChoiceScreen)
 local Courier = require(script.Courier)
 local CourierHud = require(script.CourierHud)
 local GearLook = require(script.GearLook)
 local GravityBoards = require(script.GravityBoards)
+local LiveProps = require(script.LiveProps)
 local LookControl = require(script.LookControl)
 local QaLabels = require(script.QaLabels)
 local Quality = require(script.Quality)
@@ -38,6 +40,8 @@ Townsfolk.start()
 UptownArt.start()
 GearLook.start()
 WardArt.start()
+LiveProps.start()
+Borders.start()
 ShiftGuide.start()
 QuestMarks.start()
 

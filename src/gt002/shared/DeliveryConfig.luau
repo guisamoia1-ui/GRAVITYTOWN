@@ -128,6 +128,9 @@ DeliveryConfig.Interaction = {
 -- Requests per player: a short burst, then a steady rate. More than that is dropped.
 DeliveryConfig.RateLimit = { Burst = 10, PerSecond = 5 }
 
+-- Neutral work is a visit, not a living: so many of its contracts in one phase of gravity, and each of them once.
+DeliveryConfig.NeutralPerPhase = 4
+
 DeliveryConfig.TerminalTag = "DeliveryTerminal"
 
 for _, ward in Wards.list do

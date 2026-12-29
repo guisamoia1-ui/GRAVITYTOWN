@@ -159,25 +159,124 @@ return function(t: any)
 		end
 		for id, template in DeliveryConfig.Templates do
 			local from, to = DeliveryConfig.Terminals[template.origin], DeliveryConfig.Terminals[template.destination]
-			if from.region ~= template.region or to.region ~= template.region then
+			if from.region ~= template.region or to.region ~= template.region then -- what crosses the Divide starts and ends on it
 				error(`{id} crosses the Divide`)
 			end
 		end
 	end)
 
-	test("the Divide is closed: no street joins the two sides", function()
+	test("only the Divide joins the two sides: every ward is reached, and the way to the rival half leads over neutral ground", function()
 		for _, side in Regions.Order do
 			local start = Terminals.getPart(Regions.List[side].firstTerminal) :: BasePart
 			for _, phase in { "DOWN", "UP" } do
 				local way = Wayfinder.to(Atlas.map, start.Position, phase) :: any
-				for index, ward in Atlas.map.wards do
-					if CityMap.regionOf(ward) == side then
-						expect.truthy(way.left[index] < math.huge)
-					else
-						expect.equal(way.left[index], math.huge)
-					end
+				for index in Atlas.map.wards do
+					expect.truthy(way.left[index] < math.huge)
 				end
 			end
+		end
+		for ward, chart in require(Town.WardAtlas) :: any do
+			for _, gate in chart.gates do
+				local from, to = CityMap.regionOf(gate.from), CityMap.regionOf(gate.to)
+				if from ~= to and from ~= Regions.NEUTRAL and to ~= Regions.NEUTRAL then
+					error(`{gate.id} in {ward} joins the two sides without the Divide`)
+				end
+			end
+		end
+	end)
+
+	test("neutral ground is a region and nobody's side", function()
+		expect.equal(Regions.isFaction(Regions.NEUTRAL), false)
+		expect.equal(table.find(Regions.Order, Regions.NEUTRAL), nil)
+		expect.equal(Regions.List[Regions.NEUTRAL], nil)
+		expect.equal(pcall(Regions.ofDistrict, "ELSEWHERE"), false) -- what nobody knows is never Uptown
+		for _, side in Regions.Order do
+			local other = if side == "UPTOWN" then "DOWNTOWN" else "UPTOWN"
+			expect.equal(Regions.mayVisit(side, side), true)
+			expect.equal(Regions.mayVisit(side, Regions.NEUTRAL), true)
+			expect.equal(Regions.mayVisit(side, other), false)
+			expect.equal(Regions.mayVisit(side, nil), false)
+			expect.equal(#Regions.districtsOf(side), #Regions.List[side].districts + 1)
+		end
+		local data = ProfileSchema.encode(Ledger.new("UPTOWN"), nil)
+		data.factionId = Regions.NEUTRAL
+		local got = ProfileSchema.read({ schema = 3, revision = 1, savedAt = 1, data = data })
+		expect.equal(got, nil)
+	end)
+
+	test("neutral work: the same six contracts for both sides, paid like any other, once a phase and with a limit", function()
+		local count = 0
+		for id, template in DeliveryConfig.Templates do
+			if template.region == Regions.NEUTRAL then
+				count += 1
+				expect.equal(template.oncePerPhase, true)
+				expect.equal(template.license, nil)
+				expect.truthy(template.credits >= 90 and template.credits <= 160 and template.reputation <= 2)
+				need(`say.receive.{id}`)
+				for _, side in Regions.Order do
+					local account = Ledger.new(side)
+					deliver(account, id)
+					expect.equal(account.faction, side)
+					expect.equal(account.reputation, template.reputation)
+					expect.equal(account.credits, template.credits)
+				end
+			end
+		end
+		expect.equal(count, 6)
+		local done = {}
+		for id, template in DeliveryConfig.Templates do
+			if template.region == Regions.NEUTRAL and Objective.neutralSpent(done, 7) == false then
+				done[id] = 7
+			end
+		end
+		local spent = 0
+		for _ in done do
+			spent += 1
+		end
+		expect.equal(spent, DeliveryConfig.NeutralPerPhase)
+		expect.equal(Objective.neutralSpent(done, 8), false)
+		for id, quest in Quests.List do
+			if quest.region == Regions.NEUTRAL then
+				for _, side in Regions.Order do
+					expect.equal(Quests.isOpen(Ledger.new(side) :: any, id), Quests.missing(Ledger.new(side) :: any, id) == nil)
+				end
+				for index in quest.steps do
+					need(`quest.{id}.todo.{index}`)
+				end
+			end
+		end
+		for _, page in Chapter.Shared do
+			need(`ledger.{page.id}`)
+			need(`ledger.{page.id}.page`)
+			expect.equal(Quests.List[page.quest :: string].region, Regions.NEUTRAL)
+		end
+	end)
+
+	test("each half of the city is outside the world for the other, and the Divide is inside for both", function()
+		Atlas.applyLimits()
+		local top, foot = Terminals.getPart("DISPATCH_GROUND") :: BasePart, Terminals.getPart("UNDERCOUNTER") :: BasePart
+		local up = Vector3.yAxis * 3
+		expect.equal(WorldRegistry.isOutside(top.Position + up, "UPTOWN"), false)
+		expect.equal(WorldRegistry.isOutside(top.Position + up, "DOWNTOWN"), true)
+		expect.equal(WorldRegistry.isOutside(foot.Position + up, "DOWNTOWN"), false)
+		expect.equal(WorldRegistry.isOutside(foot.Position + up, "UPTOWN"), true)
+		for id, terminal in DeliveryConfig.Terminals do
+			if terminal.region == Regions.NEUTRAL then
+				for _, side in Regions.Order do
+					expect.equal(WorldRegistry.isOutside((Terminals.getPart(id) :: BasePart).Position + up, side), false)
+				end
+			end
+		end
+		-- Back to Safety never leads across: a checkpoint of the other side is answered with one's own start.
+		expect.equal((WorldRegistry.resolveCheckpoint("CP_GROUND", "DOWNTOWN") :: any).id, "DROPGATE_ARRIVAL")
+		expect.equal((WorldRegistry.resolveCheckpoint("DROPGATE_ARRIVAL", "UPTOWN") :: any).id, "CP_GROUND")
+		expect.equal((WorldRegistry.resolveCheckpoint("CP_BRIDGE_MARKET", "DOWNTOWN") :: any).id, "CP_BRIDGE_MARKET")
+		expect.equal((WorldRegistry.resolveCheckpoint("NOWHERE", "DOWNTOWN") :: any).id, "DROPGATE_ARRIVAL")
+		local borders = game:GetService("CollectionService"):GetTagged("SideBorder")
+		expect.equal(#borders, 3)
+		for _, border in borders do
+			expect.equal(Regions.isFaction(border:GetAttribute("Side")), true)
+			expect.equal((border :: BasePart).CanQuery, false)
 		end
 	end)
 
@@ -312,7 +411,7 @@ return function(t: any)
 			end
 		end
 		for ward in index.wards do
-			if CityMap.regionOf(ward) == "DOWNTOWN" then
+			if CityMap.regionOf(ward) ~= "UPTOWN" then
 				local pack = HttpService:JSONDecode((game.ReplicatedStorage.GT002ArtData:FindFirstChild(`Ward.{ward}`) :: StringValue).Value)
 				local sum = bytes[`Shell{ward}`]
 				for _, name in pack.modules do

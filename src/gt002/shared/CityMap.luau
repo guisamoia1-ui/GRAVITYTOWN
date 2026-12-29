@@ -18,6 +18,9 @@ for _, id in Regions.Order do
 		table.insert(CityMap.Districts, district)
 	end
 end
+for _, district in Regions.NeutralDistricts do
+	table.insert(CityMap.Districts, district)
+end
 
 local wards: any = {
 	CLOCKGATE = { id = "CLOCKGATE", district = "OLD_UPTOWN", status = "PLAYABLE_OPEN" },
@@ -49,6 +52,10 @@ local wards: any = {
 	LANTERN_WARD = { id = "LANTERN_WARD", district = "THE_HOLLOWS", status = "PLANNED" },
 	DEEP_FOUNDRY = { id = "DEEP_FOUNDRY", district = "THE_HOLLOWS", status = "PLANNED" },
 	ECHO_ARCHIVE = { id = "ECHO_ARCHIVE", district = "THE_HOLLOWS", status = "PLANNED" },
+
+	BRIDGE_MARKET = { id = "BRIDGE_MARKET", district = "THE_DIVIDE", status = "PLANNED" },
+	INSPECTION_BRIDGE = { id = "INSPECTION_BRIDGE", district = "THE_DIVIDE", status = "PLANNED" },
+	LIFT_EXCHANGE = { id = "LIFT_EXCHANGE", district = "THE_DIVIDE", status = "PLANNED" },
 }
 for _, ward in wards do
 	ward.region = Regions.ofDistrict(ward.district)
@@ -79,7 +86,7 @@ function CityMap.countOpen(region: string?): (number, number)
 	return open, all
 end
 
--- The side on which a ward lies.
+-- The region in which a ward lies: one of the two sides, or NEUTRAL.
 function CityMap.regionOf(wardId: string?): string?
 	local ward = if wardId then CityMap.Wards[wardId] else nil
 	return if ward then ward.region else nil

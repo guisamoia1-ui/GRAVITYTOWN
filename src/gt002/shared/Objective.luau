@@ -42,6 +42,21 @@ local DROP_HEIGHT = 12
 local Objective = {}
 
 -- Can this contract be accepted now, as far as this client knows? The server decides again.
+-- Has this courier done, in this phase, all the neutral work there is for one? Pure; the server asks the same question.
+function Objective.neutralSpent(deliveredInPhase: { [string]: number }, phaseId: number): boolean
+	local count = 0
+	for templateId, phase in deliveredInPhase do
+		local template = DeliveryConfig.Templates[templateId]
+		count += if phase == phaseId and template and template.region == Regions.NEUTRAL then 1 else 0
+	end
+	return count >= DeliveryConfig.NeutralPerPhase
+end
+
+local function notYet(snapshot: Snapshot, template: DeliveryConfig.Template, phaseId: number): boolean
+	return (template.oncePerPhase and snapshot.deliveredInPhase[template.id] == phaseId)
+		or (template.region == Regions.NEUTRAL and Objective.neutralSpent(snapshot.deliveredInPhase, phaseId))
+end
+
 function Objective.offerState(snapshot: Snapshot, templateId: string, phaseId: number): "OPEN" | "BUSY" | "NOT_YET" | "NEEDS_LICENSE"
 	if snapshot.contract then
 		return "BUSY"
@@ -50,7 +65,7 @@ function Objective.offerState(snapshot: Snapshot, templateId: string, phaseId: n
 	if template.license and not (snapshot.licenses and snapshot.licenses[template.license]) then
 		return "NEEDS_LICENSE"
 	end
-	if template.oncePerPhase and snapshot.deliveredInPhase[templateId] == phaseId then
+	if notYet(snapshot, template, phaseId) then
 		return "NOT_YET"
 	end
 	return "OPEN"
@@ -61,7 +76,7 @@ function Objective.hasOpenOffer(snapshot: Snapshot, terminalId: string, phaseId:
 	for _, templateId in DeliveryConfig.Terminals[terminalId].offers do
 		local template = DeliveryConfig.Templates[templateId]
 		local allowed = template.license == nil or (snapshot.licenses ~= nil and snapshot.licenses[template.license] ~= nil)
-		if allowed and not (template.oncePerPhase and snapshot.deliveredInPhase[templateId] == phaseId) then
+		if allowed and not notYet(snapshot, template, phaseId) then
 			return true
 		end
 	end

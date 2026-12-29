@@ -157,6 +157,9 @@ return function(t: any)
 		for _, player in game:GetService("Players"):GetPlayers() do
 			table.insert(avatars, player.Character :: any)
 		end
+		for _, border in CollectionService:GetTagged("SideBorder") do -- in the way of the other side only (Crowd)
+			table.insert(avatars, border)
+		end
 		params.FilterDescendantsInstances = avatars
 		local blocked = {}
 		for id, streets in Atlas.map.streets do -- with what joins them to gates and quick ways
@@ -201,7 +204,8 @@ return function(t: any)
 			for _, phase in { "UP", "DOWN" } do
 				local way = Wayfinder.to(Atlas.map, target, phase) :: any
 				for id, streets in Atlas.map.streets do
-					if CityMap.regionOf(id) ~= terminal.region then
+					local here = CityMap.regionOf(id)
+					if here ~= terminal.region and here ~= "NEUTRAL" and terminal.region ~= "NEUTRAL" then
 						continue -- nobody is ever led across the Divide
 					end
 					for _, street in streets do

@@ -71,7 +71,8 @@ end
 -- Returns the function that keeps the map on the screen and up to date.
 function CityPlan.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.View?) -> ()
 	region = Regions.of(Side.get())
-	width = #region.districts * (COLUMN + GAP) - GAP + 28
+	local districts = Regions.districtsOf(region.id)
+	width = #districts * (COLUMN + GAP) - GAP + 28
 	panel = UiKit.plate(gui, "CityPlan")
 	panel.BackgroundTransparency = 0.04
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -99,7 +100,7 @@ function CityPlan.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vie
 		table.insert(ids, id)
 	end
 	table.sort(ids)
-	for column, district in region.districts do
+	for column, district in districts do
 		local x = (column - 1) * (COLUMN + GAP)
 		local head = UiKit.text(panel, district, 13, true, C.gold)
 		head.Position = UDim2.fromOffset(x, 46)
@@ -122,11 +123,12 @@ function CityPlan.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vie
 		end
 	end
 	local open, all = CityMap.countOpen(region.id)
+	local between, betweenAll = CityMap.countOpen(Regions.NEUTRAL)
 	local foot = UiKit.text(panel, "Foot", 12, false, C.muted)
 	foot.AnchorPoint = Vector2.new(0, 1)
 	foot.Position = UDim2.fromScale(0, 1)
 	foot.Size = UDim2.new(1, 0, 0, 20)
-	foot.Text = UptownStrings.get("map.count", { open = tostring(open), all = tostring(all) })
+	foot.Text = UptownStrings.get("map.count", { open = tostring(open + between), all = tostring(all + betweenAll) })
 
 	return function(fit, view)
 		if not panel.Visible then

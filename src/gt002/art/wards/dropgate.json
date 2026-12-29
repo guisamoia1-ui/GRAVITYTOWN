@@ -19,8 +19,9 @@
         ["row", -38, 38, -52, -36, { "dir": "+z", "types": ["SB", "SA", "SD", "SE", "SC"] }],
         ["row", -38, 38, 36, 52, { "types": ["SC", "SE", "SD", "SB", "SA"] }],
         ["row", 34, 54, -14, 14, { "dir": "-x", "types": ["SB", "SE"] }]
-      ], { "piers": -150, "portals": [["BELL_STAIR_HEAD", 43.5, -36, "-z", 7, 9], ["BELL_DROP_HEAD", 56, -25, "+x", 14, 10], ["STRAP_STAIR_FOOT", 43.5, 36, "+z", 7, 9], ["STRAP_HOIST_FOOT", 56, 25, "+x", 14, 10]] }],
+      ], { "piers": -150, "portals": [["BELL_STAIR_HEAD", 43.5, -36, "-z", 7, 9], ["BELL_DROP_HEAD", 56, -25, "+x", 14, 10], ["STRAP_STAIR_FOOT", 43.5, 36, "+z", 7, 9], ["STRAP_HOIST_FOOT", 56, 25, "+x", 14, 10], ["DIVIDE_WALK", -60, 22, "-x", 7, 9]] }],
 
+      ["gate", "DIVIDE_GATE", "LIFT_EXCHANGE", "DROPGATE", [-64, 0, 22], [-56, 0, 22], [-61.2, -60, -0.6, 9.4, 18.4, 25.6]],
       ["gate", "BELL_STAIR", "DROPGATE", "TIN_BAZAAR", [43.5, 0, -32], [43.5, 0, -40], [39.9, 47.1, -0.6, 9.4, -37.2, -36]],
       ["gate", "BELL_DROP", "DROPGATE", "TIN_BAZAAR", [52, 0, -25], [61, 0, -25], [56, 57.2, -0.6, 11.4, -32, -18], { "leap": true }],
       ["gate", "STRAP_STAIR", "DROPGATE", "RIVET_YARD", [43.5, 0, 32], [43.5, 0, 40], [39.9, 47.1, -0.6, 9.4, 36, 37.2]],
@@ -36,7 +37,7 @@
       ["prop", "SortShelf", -58.4, 0, -10, -90, {}], ["prop", "SortShelf", -58.4, 0, 1.6, -90, {}], ["prop", "GoodsShelf", -45, 0, -14.2, 0, {}], ["prop", "CrateStack", -42, 0, 4.4, 20, {}], ["prop", "Desk", -54.4, 0, -13, 0, {}],
       ["lantern", -47, 12, -8], ["lantern", -47, 12, 0], ["lantern", -55, 12, -4], ["sign", "sign.undercounter", -37.6, 10.7, -4, -90, 14, 1.4],
 
-      ["spawn", "DROPGATE_ARRIVAL", -46, 0.1, 22, -90], ["prop", "GateClosed", -58.6, 0, 22, 90, {}], ["sign", "sign.divide", -57.6, 8.4, 22, -90, 9, 1.2],
+      ["spawn", "DROPGATE_ARRIVAL", -46, 0.1, 22, -90], ["sign", "sign.divide", -59.4, 9.6, 22, -90, 9, 1.2],
       ["lantern", -46, 10, 14], ["lantern", -46, 10, 31], ["prop", "Bench", -50, 0, 33.6, 0, {}], ["prop", "Barrels", -42, 0, 33, 0, {}], ["prop", "CrateStack", -55, 0, 12, 0, {}],
 
       ["prop", "HazardEdge", 55.6, 0, -25, 90, {}], ["sign", "sign.belldrop.down", 55, 11.2, -25, 90, 12, 1.2], ["prop", "HazardEdge", 55.6, 0, 25, 90, {}], ["sign", "sign.straphoist.up", 55, 11.2, 25, 90, 12, 1.2],
@@ -48,7 +49,7 @@
       ["prop", "Puddle", -20, 0, -8, 0, {}], ["prop", "Puddle", 17, 0, 11, 0, { "scale": 0.8 }], ["lantern", 30, 10, -8], ["lantern", 30, 10, 10], ["prop", "Bench", 14, 0, 28, 180, {}], ["vent", -30, 1, 37, 1], ["vent", 30, 12, -40, 1],
       ["person", "Wick", "TownsfolkSimple", -6, 0, -31, 30, { "groups": ["Person1"] }], ["person", "Tinker", "TownsfolkSimple", 6, 0, 31, 200, { "groups": ["Person4"] }],
 
-      ["cliff", -100, -63, -110, 75, -74, 74, {}], ["cliff", -72, 14, -110, 82, -96, -55, {}], ["cliff", -72, 14, -110, 80, 55, 96, {}],
+      ["cliff", -72, 14, -110, 82, -96, -55, {}], ["cliff", -72, 14, -110, 80, 55, 96, {}],
       ["bounds", -64, 72, -14, 30, -40, 40]
     ] }
   ]

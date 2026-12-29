@@ -116,6 +116,8 @@ return {
 		["quest.NO_ADDRESS.say.2.2"] = "She never said to whom. Only that somebody up there still kept the old hours.",
 		["quest.NO_ADDRESS.say.3"] = "To the top, then. I'll keep it dry until somebody can take it there. Thank you, courier.",
 
+		["sign.divide.down"] = "SIGNAL DROP  ·  DOWN ONLY  ·  THE DIVIDE",
+		["sign.divide.stair"] = "THE DIVIDE  ·  STAIRS",
 		["sign.tramshed"] = "TRAMSHED",
 		["sign.sheds"] = "TRAMSHED",
 		["sign.sorting"] = "SORTING HALL",

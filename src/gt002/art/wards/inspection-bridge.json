@@ -1,0 +1,51 @@
+{
+  "id": "INSPECTION_BRIDGE",
+  "district": "THE_DIVIDE",
+  "style": "DIVIDE_SPAN",
+  "about": "The bridge that carries the counterweights of the whole crossing, half way down. World axes: x east, z south; y 0 is -190. The covered stair and the shaft up to the market stand in this plan; the ways down stand in the plan of the Lift Exchange. References: REF-003 A and D (arch, lattice), REF-008 B and D.",
+  "sections": [
+    { "frame": [0, -190, 0, 0], "do": [
+      ["portal", "MARKET_EDGE", 297, 100, 16, "+z", 7, 9],
+      ["gate", "SPAN_STAIR", "BRIDGE_MARKET", "INSPECTION_BRIDGE", [297, 100, 12], [297, 100, 20], [293.4, 300.6, 99.4, 109.4, 16, 17.2]],
+      ["hall", "SpanStairHead", "SPAN_STAIR_TOP", "MARKET_EDGE", {}],
+      ["tower", "SpanStair", 297, 37, 0, 100, [[0, "-x", "SPAN_STAIR_FOOT", 5, 37], [13, "-z", "SPAN_STAIR_TOP", 5, 297]], { "start": 0, "half": 13, "rise": 7.692, "mat": "Stone" }],
+      ["hall", "SpanStairFoot", "SPAN_STAIR_FOOT", "SPAN_EAST", {}], ["lantern", 297, 110, 28], ["lantern", 288, 9.6, 37],
+
+      ["floor", "SpanDropFoot", 254, 268, 0, 16, 28, {}],
+      ["drop", "SpanDrop", 254, 268, 0, 112, 16, 28, [["-z", 254, 268, 99, 111], ["+z", 254, 268, -1, 11]], { "ground": true }],
+      ["gate", "SPAN_DROP", "BRIDGE_MARKET", "INSPECTION_BRIDGE", [261, 100, 12], [261, 100, 21], [254, 268, 99.4, 111.4, 16, 17.2], { "leap": true }],
+      ["shortcut", "DOWN", [261, 100, 14], [261, 0, 32]], ["shortcut", "UP", [261, 0, 30], [261, 100, 12]],
+      ["prop", "ShaftHoop", 261, 24, 22, 0, { "scale": [1, 1, 0.86] }], ["prop", "ShaftHoop", 261, 50, 22, 0, { "scale": [1, 1, 0.86] }], ["prop", "ShaftHoop", 261, 76, 22, 0, { "scale": [1, 1, 0.86] }],
+
+      ["deck", "Span", 0, 20, [
+        ["open", 150, 276, 36, 50, { "lamps": 42, "rings": 26 }],
+        ["cover", 150, 276, 28, 36, {}],
+        ["cover", 150, 162, 36, 50, {}],
+        ["cover", 264, 276, 36, 50, {}],
+        ["cover", 168, 186, 36, 50, { "look": "glass" }],
+        ["cover", 209, 221, 36, 50, { "look": "glass" }],
+        ["room", 206, 224, 10, 28, { "dir": "+z", "door": 215, "high": 12, "wide": 7 }]
+      ], { "portals": [["SPAN_WEST", 150, 37, "-x", 7, 9], ["SPAN_EAST", 276, 37, "+x", 7, 9], ["SPAN_DROP_FOOT", 261, 28, "-z", 14, 10], ["EXCHANGE_DROP_HEAD", 177, 50, "+z", 14, 10]] }],
+      ["gate", "EXCHANGE_STAIR", "INSPECTION_BRIDGE", "LIFT_EXCHANGE", [154, 0, 37], [146, 0, 37], [148.8, 150, -0.6, 9.4, 33.4, 40.6]],
+      ["gate", "EXCHANGE_DROP", "INSPECTION_BRIDGE", "LIFT_EXCHANGE", [177, 0, 46], [177, 0, 55], [170, 184, -0.6, 11.4, 50, 51.2], { "leap": true }],
+
+      ["prop", "MarkEdge", 261, 0, 28.4, 180, {}], ["sign", "sign.spandrop.up", 261, 11.2, 28.8, 180, 12, 1.2], ["prop", "MarkEdge", 177, 0, 49.6, 0, {}], ["sign", "sign.exchangedrop.down", 177, 11.2, 49.2, 0, 12, 1.2],
+      ["sign", "sign.to.exchange", 150.6, 9.6, 37, -90, 8, 1.2], ["sign", "sign.to.market", 275.4, 9.6, 37, 90, 8, 1.2], ["sign", "sign.span", 162.4, 9.4, 43, 90, 10, 1.4],
+
+      ["box", "Counter", 210, 220, 0, 3, 19, 20.8, { "look": "counter" }], ["terminal", "SPAN_GAUGE", 215, 0, 24], ["person", "Thane", "CafeRegular", 215, 0, 16, 180, {}], ["prop", "LowGaugeWall", 215, 0, 11.2, 0, {}], ["prop", "BookShelf", 208.4, 0, 14, 90, {}], ["prop", "Desk", 221.6, 0, 14, -90, {}],
+      ["lantern", 210, 12, 23], ["lantern", 220, 12, 23], ["sign", "sign.gauge", 215, 10.7, 28.4, 180, 11, 1.4],
+
+      ["prop", "Counterweight", 236, -6, 56, 0, {}], ["prop", "Counterweight", 196, -22, 56, 0, {}], ["prop", "Counterweight", 242, -26, 20, 0, {}], ["prop", "Counterweight", 188, -12, 20, 0, {}],
+      ["prop", "SpanArch", 182, -1.4, 39, 0, {}], ["prop", "SpanArch", 244, -1.4, 39, 0, {}],
+      ["prop", "WatchTower", 156, -16, 58, 0, {}], ["prop", "WatchTower", 156, -16, 20, 0, {}], ["prop", "WatchTower", 270, -16, 58, 0, {}],
+      ["prop", "Winch", 198, 0, 47, 180, {}], ["prop", "Winch", 236, 0, 47, 180, {}], ["prop", "Bench", 192, 0, 29.4, 0, {}], ["prop", "CrateStack", 246, 0, 47, 20, {}], ["prop", "Barrels", 160, 0, 47.4, 0, {}],
+      ["prop", "Banner", 162, 18, 32, 90, {}], ["prop", "LowBanner2", 264, 18, 32, 90, {}],
+      ["lantern", 156, 10, 34], ["lantern", 177, 10, 33], ["lantern", 200, 10, 32], ["lantern", 232, 10, 32], ["lantern", 250, 10, 32], ["lantern", 270, 10, 44], ["lantern", 215, 10, 43], ["lantern", 177, 10, 43],
+      ["checkpoint", "CP_SPAN_WEST", 156, 0.1, 44, 8, 6], ["checkpoint", "CP_SPAN_EAST", 270, 0.1, 44, 8, 6],
+      ["person", "Greaser", "TownsfolkSimple", 242, 0, 32, 160, { "groups": ["Person3"] }],
+      ["vent", 228, -2, 26, 1],
+
+      ["bounds", 148, 286, -14, 26, 8, 52], ["bounds", 282, 312, -14, 114, 15, 52], ["bounds", 252, 270, -14, 114, 14, 30]
+    ] }
+  ]
+}

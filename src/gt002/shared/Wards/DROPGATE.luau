@@ -81,7 +81,7 @@ return {
 		["quest.THE_FIRST_DROP.say.2.2"] = "Nobody upstairs ever asked how. You're the first who came to listen.",
 
 		["sign.undercounter"] = "UNDERCOUNTER  ·  DISPATCH",
-		["sign.divide"] = "THE DIVIDE  ·  CLOSED",
+		["sign.divide"] = "THE DIVIDE  ·  NEUTRAL GROUND",
 		["sign.belldrop.down"] = "BELL DROP  ·  DOWN ONLY",
 		["sign.straphoist.up"] = "STRAP HOIST  ·  UP ONLY",
 		["sign.to.bazaar"] = "TIN BAZAAR",
@@ -120,7 +120,7 @@ return {
 		["say.sallow.talk1"] = "It rings before. Think about that.",
 		["say.sallow.talk2"] = "I've no clock. What would I do with a clock?",
 		["say.sallow.talk3"] = "Four of us used to ring her. Now she mostly rings herself.",
-		["say.wick.talk1"] = "The Divide's shut. It's always been shut. I sweep it anyway.",
+		["say.wick.talk1"] = "The Divide was shut so long I swept it out of habit. Now it's open, and it needs sweeping.",
 		["say.wick.talk2"] = "Shaft for down, hoist for up, stairs for thinking.",
 		["say.tinker.talk1"] = "Everything here fell from somewhere. I just find out what it was.",
 		["say.tinker.talk2"] = "That wheel? No idea. Turns lovely, though.",

@@ -1,0 +1,63 @@
+{
+  "id": "BRIDGE_MARKET",
+  "district": "THE_DIVIDE",
+  "style": "DIVIDE_HIGH",
+  "about": "The market where both halves of the city trade, 112 studs under the signal box of Uptown. World axes: x east, z south; y 0 is -90. The covered stair and the shaft up to the Tramshed stand in this plan; the ways down stand in the plan of the Inspection Bridge. References: REF-003 D (market, awnings, watch towers), REF-008 A.",
+  "sections": [
+    { "frame": [0, -90, 0, 0], "do": [
+      ["portal", "SIGNAL_EDGE", 238, 112, 16, "+z", 7, 9],
+      ["gate", "TRAM_STAIR", "TRAMSHED", "BRIDGE_MARKET", [238, 112, 12], [238, 112, 20], [234.4, 241.6, 111.4, 121.4, 16, 17.2]],
+      ["hall", "SignalStairHead", "SIGNAL_STAIR_TOP", "SIGNAL_EDGE", {}],
+      ["tower", "SignalStair", 238, 37, 0, 112, [[0, "-z", "SIGNAL_STAIR_FOOT", 5, 238], [13, "-z", "SIGNAL_STAIR_TOP", 5, 238]], { "start": 0, "half": 13, "rise": 8.615, "mat": "BrickCream" }],
+      ["hall", "SignalStairFoot", "SIGNAL_STAIR_FOOT", "SOUTH_STAIR", {}], ["lantern", 238, 122, 28], ["lantern", 238, 10, 28],
+
+      ["floor", "SignalDropFoot", 245, 259, 0, -44, -30, {}],
+      ["drop", "SignalDrop", 245, 259, 0, 124, -44, -30, [["+z", 245, 259, 111, 123], ["+z", 245, 259, -1, 11]], { "ground": true }],
+      ["gate", "TRAM_DROP", "TRAMSHED", "BRIDGE_MARKET", [252, 112, -26], [252, 112, -35], [245, 259, 111.4, 123.4, -31.2, -30], { "leap": true }],
+      ["border", "UPTOWN", 234, 242, 111, 122, 17.2, 17.8], ["border", "UPTOWN", 245, 259, 111, 124, -30.7, -30.1],
+      ["shortcut", "DOWN", [252, 112, -28], [252, 0, -26]], ["shortcut", "UP", [252, 0, -28], [252, 112, -26]],
+      ["prop", "ShaftHoop", 252, 24, -37, 0, {}], ["prop", "ShaftHoop", 252, 48, -37, 0, {}], ["prop", "ShaftHoop", 252, 72, -37, 0, {}], ["prop", "ShaftHoop", 252, 96, -37, 0, {}],
+
+      ["deck", "Market", 0, 22, [
+        ["open", 214, 308, -12, 4, { "lamps": 31, "rings": 26 }],
+        ["cover", 214, 308, 4, 16, {}],
+        ["cover", 214, 308, -22, -12, {}],
+        ["cover", 245, 259, -30, -22, {}],
+        ["cover", 250, 262, -12, 4, { "look": "glass" }],
+        ["cover", 208, 214, -22, 16, {}],
+        ["row", 214, 245, -38, -22, { "dir": "+z", "types": ["NA", "NB"] }],
+        ["room", 259, 285, -40, -22, { "dir": "+z", "door": 272, "high": 12, "wide": 7 }],
+        ["row", 285, 308, -38, -22, { "dir": "+z", "types": ["NC"] }],
+        ["open", 308, 336, -17, 8, { "rings": 20 }],
+        ["cover", 308, 336, 8, 16, {}],
+        ["cover", 308, 336, -30, -17, {}],
+        ["cover", 336, 346, -30, 16, { "look": "glass" }]
+      ], { "portals": [["SOUTH_STAIR", 238, 16, "+z", 7, 9], ["SPAN_DROP_HEAD", 261, 16, "+z", 14, 10], ["SPAN_STAIR_HEAD", 297, 16, "+z", 7, 9], ["SIGNAL_DROP_FOOT", 252, -30, "-z", 14, 10], ["LIFT_HEAD", 208, 7, "-x", 10, 10]] }],
+      ["gate", "SPAN_STAIR", "BRIDGE_MARKET", "INSPECTION_BRIDGE", [297, 0, 12], [297, 0, 20], [293.4, 300.6, -0.6, 9.4, 16, 17.2]],
+      ["gate", "SPAN_DROP", "BRIDGE_MARKET", "INSPECTION_BRIDGE", [261, 0, 12], [261, 0, 21], [254, 268, -0.6, 11.4, 16, 17.2], { "leap": true }],
+      ["gate", "FREIGHT_LIFT", "BRIDGE_MARKET", "LIFT_EXCHANGE", [212, 0, 7], [201, -210, 18], [207, 208.2, -0.6, 9.4, 2, 12], { "leap": true }],
+      ["pier", "MarketPier", 216, 226, -60, -1.4, -10, 0], ["pier", "MarketPier", 268, 278, -60, -1.4, -10, 0], ["pier", "MarketPier", 316, 326, -60, -1.4, -10, 0],
+
+      ["prop", "MarkEdge", 252, 0, -29.6, 180, {}], ["sign", "sign.signaldrop.up", 252, 11.2, -29.2, 180, 12, 1.2], ["prop", "MarkEdge", 261, 0, 15.6, 0, {}], ["sign", "sign.spandrop.down", 261, 11.2, 15.2, 0, 12, 1.2],
+      ["sign", "sign.to.uptown", 238, 9.6, 15.4, 0, 8, 1.2], ["sign", "sign.to.bridge", 297, 9.6, 15.4, 0, 8, 1.2], ["sign", "sign.divide.market", 213.6, 9.4, -4, -90, 12, 1.6], ["sign", "sign.market.lift", 208.6, 11.2, 7, 90, 10, 1.2],
+
+      ["box", "Counter", 267, 277, 0, 3, -31, -29.2, { "look": "counter" }], ["terminal", "ARBITERS_DESK", 272, 0, -26], ["person", "Odile", "CafeRegular", 272, 0, -34, 180, {}], ["prop", "SortShelf", 262, 0, -39.2, 0, {}], ["prop", "BookShelf", 280, 0, -39, 0, {}], ["prop", "Desk", 263, 0, -30, 90, {}], ["prop", "GoodsShelf", 282, 0, -27, -90, {}],
+      ["lantern", 266, 12, -26], ["lantern", 278, 12, -26], ["lantern", 272, 12, -35], ["sign", "sign.arbiters", 272, 10.7, -21.6, 180, 14, 1.4],
+
+      ["cover", "PostHouse", 316, 328, 0, 9, -28, -22.2, { "look": "room" }], ["box", "Counter", 317, 327, 0, 3, -26, -24.2, { "look": "counter" }], ["terminal", "PLAZA_POST", 322, 0, -21], ["person", "Pell", "Greengrocer", 322, 0, -28, 180, {}], ["sign", "sign.plazapost", 322, 10.7, -23.8, 0, 12, 1.4], ["lantern", 316, 9, -24], ["lantern", 328, 9, -24],
+
+      ["prop", "PlumbFrame", 322, 0, -7, 0, {}], ["live", "PlumbBob", 322, 15, -7, 0],
+
+      ["prop", "StallFruit", 224, 0, -9.6, 180, {}], ["prop", "StallGoods", 238, 0, -9.6, 180, {}], ["prop", "StallFlowers", 284, 0, -9.6, 180, {}], ["prop", "LowStallCloth", 226, 0, 1.6, 0, { "solid": [[0, 2, 0, 8, 4, 3]] }], ["prop", "LowStallLamp", 276, 0, 1.6, 0, { "solid": [[0, 2, 0, 8, 4, 3]] }], ["prop", "LowStallScrap", 292, 0, 1.6, 0, { "solid": [[0, 2, 0, 8, 4, 3]] }],
+      ["prop", "Bunting", 232, 20, -4, 90, {}], ["prop", "Bunting", 282, 20, -4, 90, {}], ["prop", "LowDrapes", 300, 20, -4, 90, {}],
+      ["prop", "Bench", 340, 0, -6, -90, {}], ["prop", "Bench", 340, 0, -20, -90, {}], ["prop", "Telescope", 342, 0, 6, 90, {}], ["prop", "Planter", 312, 0, 5.6, 0, {}], ["prop", "Planter", 332, 0, 5.6, 0, {}], ["prop", "CrateStack", 211, 0, -18, 30, {}], ["prop", "Barrels", 304, 0, -19.6, 0, {}], ["prop", "Sacks", 218, 0, 13.6, 180, {}],
+      ["lantern", 222, 10, 10], ["lantern", 250, 10, 10], ["lantern", 280, 10, 10], ["lantern", 306, 10, 10], ["lantern", 226, 10, -17], ["lantern", 252, 10, -20], ["lantern", 296, 10, -17], ["lantern", 211, 10, -4], ["lantern", 256, 10, -4], ["lantern", 341, 10, -14], ["lantern", 341, 10, 8], ["lantern", 322, 10, 12],
+      ["checkpoint", "CP_BRIDGE_MARKET", 240, 0.1, 9, 8, 6], ["checkpoint", "CP_MARKET_PLAZA", 322, 0.1, 12, 8, 6], ["sign", "sign.divide.safe", 322, 8.6, 8.2, 180, 9, 1.2],
+      ["person", "Trader", "TownsfolkSimple", 232, 0, -17, 20, { "groups": ["Person2"] }], ["person", "Runner", "TownsfolkSimple", 286, 0, 9, 200, { "groups": ["Person4"] }], ["person", "Watcher", "TownsfolkSimple", 340.6, 0, 1, 90, { "groups": ["Person1"] }],
+      ["prop", "WatchTower", 203, -8, -28, 0, {}], ["prop", "WatchTower", 203, -8, 22, 0, {}],
+      ["vent", 236, 22, -34, 1], ["vent", 300, 1, -39, 1],
+
+      ["bounds", 206, 350, -14, 28, -44, 18], ["bounds", 223, 253, -14, 128, 15, 52], ["bounds", 243, 261, -14, 128, -46, -27]
+    ] }
+  ]
+}

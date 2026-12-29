@@ -8,7 +8,7 @@
 param([string]$Ward = '*', [switch]$Routes, [switch]$Alone, [double[]]$Probe)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'WardCheck.cs', 'WardArt.cs', 'LowerCity.cs', 'EquipmentKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'WardCheck.cs', 'WardArt.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'EquipmentKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions
 [OldUptown]::LoadKit((Join-Path $root 'src/gt002/art/ward-kit.json'))
 $bad = 0
 # what stands around a ward: the founding block of the last build, and the other wards
@@ -16,6 +16,13 @@ $around = New-Object Collections.Generic.List[WardPiece]
 if (-not $Alone) { foreach ($name in 'world', 'lab') { $model = Join-Path $root "build/art/$name.model.json"; if (Test-Path -LiteralPath $model) { $around.AddRange([WardPlan]::SolidsOf($model)) } } }
 $plans = [ordered]@{}
 foreach ($file in (Get-ChildItem (Join-Path $root 'src/gt002/art/wards') -Filter '*.json' | Sort-Object Name)) { $plans[$file.Name] = [WardPlan]::Load($file.FullName) }
+# one name, one gate: the guide keeps the first of two that are called the same
+$named = @{}
+foreach ($plan in $plans.Values) { foreach ($gate in $plan.Gates) {
+    $ends = "$($gate.From) - $($gate.To)"
+    if ($named[$gate.Id] -and $named[$gate.Id] -ne $ends) { "PROBLEM the gate $($gate.Id) joins $ends and also $($named[$gate.Id])"; $bad++ }
+    $named[$gate.Id] = $ends
+} }
 foreach ($file in (Get-ChildItem (Join-Path $root 'src/gt002/art/wards') -Filter "$Ward.json" | Sort-Object Name)) {
     $watch = [Diagnostics.Stopwatch]::StartNew()
     $plan = $plans[$file.Name]

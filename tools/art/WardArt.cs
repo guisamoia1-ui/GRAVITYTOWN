@@ -24,7 +24,11 @@ public static partial class OldUptown
         { "SCRAPMARKET", new Style { Floor = "LowPaving", Wall = "LowBrick", Trim = "LowTrim", Top = "LowSheet", Under = "WoodDark", Beam = "LowIron", Edge = "LowRust", Pier = "LowRock", Far = "#5e3a34" } },
         { "RUST_DISTRICT", new Style { Floor = "LowPaving", Wall = "LowSheet", Trim = "LowTrim", Top = "LowSheetWine", Under = "WoodDark", Beam = "LowIron", Edge = "LowRust", Pier = "LowBrickDark", Far = "#6a4436" } },
         { "BLACK_RAIL", new Style { Floor = "LowTrim", Wall = "LowBrickDark", Trim = "LowIron", Top = "LowSheet", Under = "LowIron", Beam = "LowIron", Edge = "LowRust", Pier = "LowBrickDark", Far = "#4a3a38" } },
-        { "THE_HOLLOWS", new Style { Floor = "LowPaving", Wall = "LowRockDark", Trim = "LowTrim", Top = "LowSheetTeal", Under = "WoodDark", Beam = "LowIron", Edge = "BrassMetal", Pier = "LowRock", Far = "#46424a" } }
+        { "THE_HOLLOWS", new Style { Floor = "LowPaving", Wall = "LowRockDark", Trim = "LowTrim", Top = "LowSheetTeal", Under = "WoodDark", Beam = "LowIron", Edge = "BrassMetal", Pier = "LowRock", Far = "#46424a" } },
+        // neutral ground (DivideKit.cs): stone and brass at the top, brick and iron at the bottom, by the `style` of the plan
+        { "DIVIDE_HIGH", new Style { Floor = "StonePaving", Wall = "BrickCream", Trim = "Stone", Top = "RoofMetal", Under = "WoodLight", Beam = "IronDark", Edge = "BrassMetal", Pier = "Stone", Far = "#a59d8c" } },
+        { "DIVIDE_SPAN", new Style { Floor = "StonePaving", Wall = "Stone", Trim = "IronDark", Top = "RoofMetal", Under = "WoodDark", Beam = "IronDark", Edge = "CopperMetal", Pier = "Stone", Far = "#857d72" } },
+        { "DIVIDE_LOW", new Style { Floor = "LowPaving", Wall = "LowBrickDark", Trim = "LowTrim", Top = "LowSheetTeal", Under = "WoodDark", Beam = "LowIron", Edge = "LowCopper", Pier = "LowRock", Far = "#544a48" } }
     };
 
     // --- the kit file -----------------------------------------------------------------------------------------------
@@ -54,8 +58,8 @@ public static partial class OldUptown
     {
         CityKit k = new CityKit(); k.F = KitFrame.Facing(0, 0, 0, 0, false); k.Seed(name.Length * 31 + name[0]);
         if (name.StartsWith("House")) { House h = HouseTypes[name.Substring(5)]; HouseModule(k, h, HouseBacks[name.Substring(5)], 16); if (h.Low) Skin(k); }
-        else if (name.StartsWith("Low")) { if (!ThingLow(k, name.Substring(3))) Thing(k, name.Substring(3)); Skin(k); }
-        else Thing(k, name);
+        else if (name.StartsWith("Low")) { if (!ThingLow(k, name.Substring(3)) && !ThingDivide(k, name.Substring(3))) Thing(k, name.Substring(3)); Skin(k); }
+        else if (!ThingDivide(k, name)) Thing(k, name);
         return Finish(k);
     }
 
@@ -86,7 +90,7 @@ public static partial class OldUptown
 
     public static CityKit Shell(WardPlan plan)
     {
-        CityKit k = new CityKit(); Style s = Styles[plan.District]; k.Seed(plan.Id.Length * 77 + 5);
+        CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 77 + 5);
         foreach (WardPiece p in plan.Pieces)
         {
             k.F = p.F; double x = p.X, y = p.Y, z = p.Z; string mat = p.Material == null || p.Material == "" ? null : p.Material, look = p.Look ?? "";
@@ -230,7 +234,7 @@ public static partial class OldUptown
 
     public static CityKit Silhouette(WardPlan plan)
     {
-        CityKit k = new CityKit(); Style s = Styles[plan.District]; k.Seed(plan.Id.Length * 13); string[] roofs = plan.Below ? new string[] { "#4a3a34", "#5c2a30", "#3f4a48", "#3a302c" } : new string[] { "#a85a3f", "#8f4a38", "#5f7f7c", "#7a5648" }; string air = plan.Below ? "#4a5058" : "#c6b9c0";
+        CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 13); string[] roofs = plan.Below ? new string[] { "#4a3a34", "#5c2a30", "#3f4a48", "#3a302c" } : new string[] { "#a85a3f", "#8f4a38", "#5f7f7c", "#7a5648" }; string air = plan.Below ? "#4a5058" : "#c6b9c0";
         foreach (WardPiece p in plan.Pieces)
         {
             k.F = p.F; double x = p.X, y = p.Y, z = p.Z; double size = Math.Max(x, Math.Max(y, z)) * 2;

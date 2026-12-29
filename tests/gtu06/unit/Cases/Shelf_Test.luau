@@ -18,13 +18,16 @@ return function(t: any)
 		ArtShelf.load()
 		for _, name in index.shelf do
 			expect.truthy(string.find(name, "^Gear") == nil) -- what people wear comes first
-			if string.find(name, "^Far") then -- a horizon belongs to one side of the city (GT-D02)
+			if string.find(name, "^Far") then -- a horizon belongs to one side of the city (GT-D02); what is seen of or from neutral ground, to both (GT-W01)
 				local side: string? = nil
 				for _, ward in ArtShelf.wardsOf(name) do
-					side = side or CityMap.regionOf(ward)
-					expect.equal(CityMap.regionOf(ward), side)
+					local region = CityMap.regionOf(ward)
+					if region ~= "NEUTRAL" and CityMap.regionOf(string.sub(name, 4)) ~= "NEUTRAL" then
+						side = side or region
+						expect.equal(region, side)
+					end
 				end
-				expect.truthy(side ~= nil)
+				expect.truthy(#ArtShelf.wardsOf(name) > 0)
 			end
 		end
 		local first, later = 0, 0

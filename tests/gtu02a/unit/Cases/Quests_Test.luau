@@ -89,7 +89,7 @@ return function(t: any)
 			local account = Ledger.new(quest.region)
 			local other = Ledger.new(if quest.region == "UPTOWN" then "DOWNTOWN" else "UPTOWN")
 			other.licenses, other.delivered = setmetatable({}, { __index = function() return 1 end }) :: any, setmetatable({}, { __index = function() return 1 end }) :: any
-			expect.equal(Quests.isOpen(other, id), false) -- nobody of the other side hears of it
+			expect.equal(Quests.isOpen(other, id), quest.region == "NEUTRAL") -- nobody of the other side hears of it, unless it is told on neutral ground
 			if quest.needs.license then
 				expect.equal(Quests.isOpen(account, id), false)
 				account.licenses[quest.needs.license] = 1

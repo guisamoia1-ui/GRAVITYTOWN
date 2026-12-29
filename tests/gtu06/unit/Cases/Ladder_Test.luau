@@ -60,7 +60,7 @@ return function(t: any)
 				if not opened[template.district][template.license] then
 					error(`{id} in {template.district} asks for {template.license}`)
 				end
-			else
+			elseif template.region ~= "NEUTRAL" then -- between the cities nobody is asked for a licence (GT-W01)
 				expect.equal(template.district, if template.region == "UPTOWN" then "OLD_UPTOWN" else "SCRAPMARKET") -- the five of each first shift
 			end
 		end
@@ -100,7 +100,7 @@ return function(t: any)
 	test("work of a kind comes with the licence that trusts one with it", function()
 		local kinds = {}
 		for id, template in DeliveryConfig.Templates do
-			if template.kind ~= "NORMAL" then
+			if template.kind ~= "NORMAL" and template.region ~= "NEUTRAL" then
 				kinds[id] = `{template.kind} {template.license}`
 			end
 		end

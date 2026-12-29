@@ -5,7 +5,8 @@
 --
 -- What a client may do is name a model. Everything else is decided here (GT-U07):
 --   * only the drawings of wards near the avatar are given, by the position the server knows, the nearest ward first, and
---     only of its own side of the city: nobody downloads both;
+--     only of its own side of the city and of the neutral ground: nobody downloads both. What an opposite city looks like
+--     from there is its silhouettes, and those are given to whoever is near enough to the neutral ground to look;
 --   * each player has a budget of bytes that fills up again with time. It belongs to the account, so leaving and coming back
 --     does not fill it;
 --   * the pieces go out one after the other at a steady pace, for each player and for the whole server;
@@ -99,11 +100,11 @@ function ArtShelf.wardsOf(name: string): { string }
 	return if models[name] then table.clone(models[name].wards) else {}
 end
 
--- How far this point is from the nearest ward that is drawn with the model; with `region`, of that side of the city.
+-- How far this point is from the nearest ward that is drawn with the model; with `region`, for a courier of that side.
 function ArtShelf.distance(name: string, point: Vector3, region: string?): number
 	local best = math.huge
 	for _, ward in models[name].wards do
-		if region == nil or CityMap.regionOf(ward) == region then
+		if region == nil or Regions.mayVisit(region, CityMap.regionOf(ward)) then
 			best = math.min(best, Atlas.distanceTo(ward, point))
 		end
 	end
@@ -279,16 +280,19 @@ local function readWards()
 		add(name, HomeWard.id)
 	end
 	for ward in index.wards do
-		for other in index.wards do -- silhouettes are seen from everywhere on their side, and only there
-			if CityMap.regionOf(other) == CityMap.regionOf(ward) then
+		local region = CityMap.regionOf(ward)
+		for other in index.wards do -- silhouettes are seen from everywhere on their side; from and on the neutral ground, by both
+			local from = CityMap.regionOf(other)
+			if from == region or from == Regions.NEUTRAL or region == Regions.NEUTRAL then
 				add(`Far{ward}`, other)
 			end
 		end
-		if CityMap.regionOf(ward) == "DOWNTOWN" then
+		if region ~= "UPTOWN" then
 			for _, name in index.below or {} do
 				add(name, ward)
 			end
-		else
+		end
+		if region ~= "DOWNTOWN" then
 			add(`Far{ward}`, HomeWard.id)
 		end
 		add(`Shell{ward}`, ward)

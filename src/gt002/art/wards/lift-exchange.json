@@ -1,0 +1,60 @@
+{
+  "id": "LIFT_EXCHANGE",
+  "district": "THE_DIVIDE",
+  "style": "DIVIDE_LOW",
+  "about": "Where the crossing touches Downtown: the engine house of the freight lift, cut into the rock beside Dropgate. World axes: x east, z south; y 0 is -300. The covered stair and the shaft up to the bridge, the shaft of the lift and the walk to Dropgate stand in this plan. References: REF-003 A (lattice lift), REF-006 A (basket and winch), REF-008 C.",
+  "sections": [
+    { "frame": [0, -300, 0, 0], "do": [
+      ["portal", "SPAN_WEST_EDGE", 150, 110, 37, "-x", 7, 9],
+      ["gate", "EXCHANGE_STAIR", "INSPECTION_BRIDGE", "LIFT_EXCHANGE", [154, 110, 37], [146, 110, 37], [148.8, 150, 109.4, 119.4, 33.4, 40.6]],
+      ["hall", "ExchangeStairHead", "EXCHANGE_STAIR_TOP", "SPAN_WEST_EDGE", {}],
+      ["tower", "ExchangeStair", 129, 37, 0, 110, [[0, "+x", "EXCHANGE_STAIR_FOOT", 5, 37], [13, "+x", "EXCHANGE_STAIR_TOP", 5, 37]], { "start": 1, "half": 13, "rise": 8.4615, "mat": "LowBrickDark" }],
+      ["hall", "ExchangeStairFoot", "EXCHANGE_STAIR_FOOT", "WEST_STAIR", {}], ["lantern", 138, 120, 37], ["lantern", 138, 9.6, 37],
+      ["pier", "ExchangeStairPier", 120, 138, -90, -1, 28, 46],
+
+      ["floor", "ExchangeDropFoot", 170, 184, 0, 50, 64, {}],
+      ["drop", "ExchangeDrop", 170, 184, 0, 122, 50, 64, [["-z", 170, 184, 109, 121], ["-z", 170, 184, -1, 11]], { "ground": true }],
+      ["gate", "EXCHANGE_DROP", "INSPECTION_BRIDGE", "LIFT_EXCHANGE", [177, 110, 46], [177, 110, 55], [170, 184, 109.4, 121.4, 50, 51.2], { "leap": true }],
+      ["shortcut", "DOWN", [177, 110, 48], [177, 0, 46]], ["shortcut", "UP", [177, 0, 48], [177, 110, 46]],
+      ["prop", "ShaftHoop", 177, 24, 57, 0, {}], ["prop", "ShaftHoop", 177, 52, 57, 0, {}], ["prop", "ShaftHoop", 177, 80, 57, 0, {}],
+
+      ["portal", "DROPGATE_EDGE", 240, 0, 22, "-x", 7, 9], ["hall", "DivideWalk", "DROPGATE_SIDE", "DROPGATE_EDGE", {}],
+      ["gate", "DIVIDE_GATE", "LIFT_EXCHANGE", "DROPGATE", [236, 0, 22], [244, 0, 22], [238.8, 240, -0.6, 9.4, 18.4, 25.6]],
+      ["border", "DOWNTOWN", 238.6, 239.2, -1, 10, 18, 26],
+
+
+      ["deck", "Exchange", 0, 22, [
+        ["open", 164, 218, -6, 38, { "lamps": 30, "rings": 24 }],
+        ["cover", 150, 164, -32, 50, {}],
+        ["cover", 164, 232, 38, 50, {}],
+        ["cover", 218, 232, -32, 38, {}],
+        ["cover", 164, 218, -14, -6, {}],
+        ["room", 164, 190, -32, -14, { "dir": "+z", "door": 177, "high": 12, "wide": 7 }],
+        ["room", 190, 218, -32, -14, { "dir": "+z", "door": 204, "high": 12, "wide": 8 }],
+        ["cover", 190, 218, 14, 22, {}],
+        ["void", 194, 208, 0, 14, {}]
+      ], { "piers": -130, "portals": [["WEST_STAIR", 150, 37, "-x", 7, 9], ["DROPGATE_SIDE", 232, 22, "+x", 7, 9], ["EXCHANGE_DROP_FOOT", 177, 50, "+z", 14, 10], ["LIFT_FOOT", 201, 14, "-z", 10, 10]] }],
+
+      ["floor", "LiftPit", 194, 208, -1.2, 0, 14, { "mat": "LowIron" }],
+      ["drop", "LiftShaft", 194, 208, 22, 224, 0, 14, [["+x", 2, 12, 209, 220]], { "ground": true }],
+      ["gate", "FREIGHT_LIFT", "BRIDGE_MARKET", "LIFT_EXCHANGE", [212, 210, 7], [201, 0, 18], [207, 208.2, 209.4, 219.4, 2, 12], { "leap": true }],
+      ["prop", "LiftFrame", 201, 22, 7, 0, {}], ["box", "LiftGateLow", 196, 206, 0, 7, 13.8, 14.2, { "look": "bare" }], ["box", "LiftGateHigh", 207.8, 208.2, 210, 217, 2, 12, { "look": "bare" }], ["prop", "GateClosed", 201, 0, 14, 0, {}], ["prop", "GateClosed", 208, 210, 7, 90, {}], ["prop", "LiftFrame", 201, 62.4, 7, 0, {}], ["prop", "LiftFrame", 201, 102.8, 7, 0, {}], ["prop", "LiftFrame", 201, 143.2, 7, 0, {}], ["prop", "LiftFrame", 201, 183.6, 7, 0, {}], ["prop", "LiftWheel", 201, 225, 7, 0, {}],
+      ["sign", "sign.lift.low", 201, 11.2, 14.4, 0, 10, 1.2],
+
+      ["prop", "HazardEdge", 177, 0, 49.6, 0, {}], ["sign", "sign.exchangedrop.up", 177, 11.2, 49.2, 0, 12, 1.2],
+      ["sign", "sign.to.span.up", 150.6, 9.6, 37, -90, 8, 1.2], ["sign", "sign.to.downtown", 231.4, 9.6, 22, 90, 8, 1.2], ["sign", "sign.exchange", 217.6, 9.4, 30, 90, 11, 1.4],
+
+      ["box", "Counter", 172, 182, 0, 3, -23, -21.2, { "look": "counter" }], ["terminal", "EXCHANGE_DESK", 177, 0, -18], ["person", "Greta", "Greengrocer", 177, 0, -27, 180, {}], ["prop", "MailShelf", 169, 0, -31.2, 0, {}], ["prop", "GoodsShelf", 185, 0, -31.2, 0, {}], ["prop", "Safe", 187.6, 0, -20, -90, {}], ["lantern", 171, 12, -18], ["lantern", 183, 12, -18], ["sign", "sign.exchangedesk", 177, 10.7, -13.6, 180, 13, 1.4],
+      ["prop", "FlyWheel", 210, 0, -27, 0, {}], ["prop", "RopeDrum", 197, 0, -28, 0, {}], ["prop", "GaugeWall", 192, 0, -22, 90, {}], ["terminal", "ENGINE_HOUSE", 201, 0, -18.4], ["box", "Bench", 197.6, 199.4, 0, 3, -24, -18, { "look": "counter" }], ["person", "Brannock", "CafeRegular", 201.6, 0, -23.6, 180, {}], ["lantern", 198, 12, -18], ["lantern", 212, 12, -20], ["sign", "sign.enginehouse", 204, 10.7, -13.6, 180, 12, 1.4],
+
+      ["prop", "LanternTree", 180, 0, 16, 0, {}], ["prop", "CrateStack", 222, 0, -26, 0, {}], ["prop", "CrateStack", 168, 0, 34, 15, {}], ["prop", "WagonCage", 176, 0, 4, 0, {}], ["prop", "Barrels", 154, 0, -28, 0, {}], ["prop", "Bench", 153, 0, 8, 90, {}], ["prop", "PipeRun", 204, 14.6, 38.6, 0, {}], ["prop", "Puddle", 186, 0, 28, 0, {}], ["prop", "Drapes", 180, 21, 24, 0, {}],
+      ["lantern", 157, 10, -20], ["lantern", 157, 10, 8], ["lantern", 157, 10, 37], ["lantern", 177, 10, 43], ["lantern", 201, 10, 44], ["lantern", 225, 10, 44], ["lantern", 225, 10, 22], ["lantern", 225, 10, -2], ["lantern", 201, 10, 18], ["lantern", 190, 10, -10],
+      ["checkpoint", "CP_EXCHANGE_WEST", 157, 0.1, 26, 8, 6], ["checkpoint", "CP_EXCHANGE_EAST", 225, 0.1, 34, 8, 6],
+      ["person", "Loader", "TownsfolkSimple", 222, 0, 8, -90, { "groups": ["Person1"] }], ["person", "Plimm", "TownsfolkSimple", 160, 0, -8, 90, { "groups": ["Person0"] }],
+      ["vent", 208, 14, -33, 1.2], ["vent", 162, -1, 52, 1],
+
+      ["cliff", 200, 237, -110, 75, -74, -44, {}], ["cliff", 206, 238, -110, -20, -44, 60, {}], ["cliff", 212, 237, 46, 78, -44, 72, {}],
+      ["bounds", 146, 244, -14, 26, -34, 52], ["bounds", 114, 152, -14, 124, 22, 52], ["bounds", 168, 186, -14, 124, 48, 66], ["bounds", 192, 210, -14, 228, -2, 16]
+    ] }
+  ]
+}

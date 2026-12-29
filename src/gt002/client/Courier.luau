@@ -97,7 +97,7 @@ end
 
 -- Leads to a ward until it is reached, or nowhere. Work in hand always comes first.
 function Courier.setLead(wardId: string?)
-	lead = if wardId and CityMap.isOpen(wardId) and CityMap.regionOf(wardId) == Regions.of(Side.get()).id then wardId else nil
+	lead = if wardId and CityMap.isOpen(wardId) and Regions.mayVisit(Side.get(), CityMap.regionOf(wardId)) then wardId else nil
 end
 
 function Courier.getLead(): string?
@@ -156,9 +156,8 @@ function Courier.view(): View?
 	local position = root.Position
 	local heights: { [string]: number } = {}
 	local nearestBoard, nearest = "", math.huge
-	local region = Regions.of(snapshot.faction).id
 	for id, terminal in DeliveryConfig.Terminals do
-		local part = if terminal.region == region then Terminals.getPart(id) else nil
+		local part = if Regions.mayVisit(snapshot.faction, terminal.region) then Terminals.getPart(id) else nil
 		if part then
 			heights[id] = part.Position.Y
 			local distance = (part.Position - position).Magnitude

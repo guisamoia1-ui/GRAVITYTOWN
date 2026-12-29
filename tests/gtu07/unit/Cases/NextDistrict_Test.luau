@@ -20,6 +20,10 @@ return function(t: any)
 		local ward = Fixtures.FixtureWard:Clone()
 		ward.Name = "FIXTURE_GATE"
 		ward.Parent = town.Wards
+		local regions = town.Regions :: ModuleScript -- and one word: whose half of the city the new district lies in
+		regions.Source = string.gsub(regions.Source, '"SKY_CAPITAL" }', '"SKY_CAPITAL", "FIXTURE_DISTRICT" }')
+		local map = town.CityMap :: ModuleScript -- and its line on the map, which every ward has
+		map.Source = string.gsub(map.Source, "local wards: any = {", '%0 FIXTURE_GATE = { id = "FIXTURE_GATE", district = "FIXTURE_DISTRICT", status = "PLANNED" },')
 		town.Parent = game.ServerStorage
 		local DeliveryConfig, Quests = require(town.DeliveryConfig) :: any, require(town.Quests) :: any
 		local Atlas, Strings = require(town.Atlas) :: any, require(town.UptownStrings) :: any

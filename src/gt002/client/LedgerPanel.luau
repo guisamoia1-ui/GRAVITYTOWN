@@ -1,6 +1,6 @@
 --!strict
 -- LedgerPanel: the courier's own book. LICENCES says in full what the next one still takes, job by job; STORY holds the
--- pages of the chapter (Chapter) and what to do for the next. It only reads the last state of the server.
+-- pages of the chapter (Chapter) and what to do for the next, and THE DIVIDE those that both sides may write. It only reads the last state of the server.
 
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -31,10 +31,11 @@ local LedgerPanel = {}
 
 local ladder: Licenses.Catalog = Licenses.of(nil) -- of this courier's side
 local pages: { Chapter.Page } = {}
+local TABS = { "LICENCES", "STORY", "DIVIDE" }
 local panel: Frame
 local fitScale: UIScale
-local tab: "LICENCES" | "STORY" = "LICENCES"
-local rows: { [string]: { [string]: TextButton } } = { LICENCES = {}, STORY = {} }
+local tab: "LICENCES" | "STORY" | "DIVIDE" = "LICENCES"
+local rows: { [string]: { [string]: TextButton } } = { LICENCES = {}, STORY = {}, DIVIDE = {} }
 local chosen: { [string]: string? } = {} -- nil follows the courier: the next licence, the next page
 local lead: string? = nil -- where the button leads
 
@@ -117,8 +118,8 @@ function LedgerPanel.isOpen(): boolean
 	return panel ~= nil and panel.Visible
 end
 
--- Opens the book at one of its two parts.
-function LedgerPanel.show(name: "LICENCES" | "STORY")
+-- Opens the book at one of its parts.
+function LedgerPanel.show(name: "LICENCES" | "STORY" | "DIVIDE")
 	if not LedgerPanel.isOpen() then
 		LedgerPanel.toggle()
 	end
@@ -160,7 +161,7 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 	fitScale.Parent = panel
 
 	local tabs: { [string]: TextButton } = {}
-	for _, name in { "LICENCES", "STORY" } do
+	for _, name in TABS do
 		local button = UiKit.button(panel, name, 14)
 		button.Text = UptownStrings.get(`ledger.tab.{name}`)
 		button.Activated:Connect(function()
@@ -189,6 +190,9 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 	end
 	for _, page in pages do
 		addRow("STORY", page.id)
+	end
+	for _, page in Chapter.Shared do
+		addRow("DIVIDE", page.id)
 	end
 
 	local heading = UiKit.text(panel, "Heading", 17, true, C.gold)
@@ -226,9 +230,13 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 		for index, page in pages do
 			place("STORY", index, page.id)
 		end
-		for index, name in { "LICENCES", "STORY" } do
-			tabs[name].Position = UDim2.fromOffset((index - 1) * (if portrait then 108 else 150), 0)
-			tabs[name].Size = UDim2.fromOffset(if portrait then 104 else 144, 38)
+		for index, page in Chapter.Shared do
+			place("DIVIDE", index, page.id)
+		end
+		for index, name in TABS do
+			tabs[name].Position = UDim2.fromOffset((index - 1) * (if portrait then 74 else 150), 0)
+			tabs[name].Size = UDim2.fromOffset(if portrait then 70 else 144, 38)
+			tabs[name].TextSize = if portrait then 11 else 14
 		end
 		close.Size = UDim2.fromOffset(if portrait then 92 else 104, 38)
 		local left = if portrait then 0 else LIST + 12
@@ -260,7 +268,12 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 		local progress = Licenses.progress(record)
 		local _, open = Chapter.progress(record)
 		local last = pages[#pages]
+		local shared = Chapter.Shared[#Chapter.Shared]
+		for index = #Chapter.Shared, 1, -1 do
+			shared = if Chapter.isDone(record, Chapter.Shared[index]) then shared else Chapter.Shared[index]
+		end
 		local current: { [string]: string } = {
+			DIVIDE = chosen.DIVIDE or shared.id,
 			LICENCES = chosen.LICENCES or (if progress then progress.id else ladder.Order[#ladder.Order]),
 			STORY = chosen.STORY or (open or last).id,
 		}
@@ -276,12 +289,14 @@ function LedgerPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 			row.BackgroundColor3 = if id == current.LICENCES then C.copper elseif held then C.green else C.disabled
 		end
 		local shown = last
-		for _, page in pages do
-			local done = Chapter.isDone(record, page)
-			local row = rows.STORY[page.id]
-			row.Text = (if done then "■ " else "□ ") .. UptownStrings.get(`ledger.{page.id}`)
-			row.BackgroundColor3 = if page.id == current.STORY then C.copper elseif done then C.green else C.disabled
-			shown = if page.id == current.STORY then page else shown
+		for name, list in { STORY = pages, DIVIDE = Chapter.Shared } :: { [string]: { Chapter.Page } } do
+			for _, page in list do
+				local done, chosenNow = Chapter.isDone(record, page), page.id == current[name]
+				local row = rows[name][page.id]
+				row.Text = (if done then "■ " else "□ ") .. UptownStrings.get(`ledger.{page.id}`)
+				row.BackgroundColor3 = if chosenNow then C.copper elseif done then C.green else C.disabled
+				shown = if chosenNow and name == tab then page else shown
+			end
 		end
 		lead = nil
 		if tab == "LICENCES" then

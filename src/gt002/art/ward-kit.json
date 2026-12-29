@@ -2,6 +2,7 @@
   "about": "The house types of every ward but Clockgate. tools/art/WardArt.cs draws each type once, tools/art/WardPlan.cs places copies. wide: studs along the street. shop: bread, goods, clocks, fruit, flowers; without a shop a door colour makes it a home. Rule: at least 22 studs high, so that the net over a street always meets a wall.",
   "propsAbout": "The solid boxes of the street things: x, y, z of the middle and the three sizes. A plan may give others with its own option solid; an empty list makes a thing one can walk through.",
   "props": {
+    "Counterweight": [], "GreatCargo": [], "LiftCar": [], "LiftFrame": [], "LiftWheel": [], "LowHazardEdge": [], "Manifest": [], "ManifestStand": [[0, 0.5, 0, 4.4, 1, 4.4]], "MarkEdge": [], "PlumbBob": [], "PlumbFrame": [[-5.6, 0.6, -5.6, 1.8, 1.2, 1.8], [5.6, 0.6, -5.6, 1.8, 1.2, 1.8], [-5.6, 0.6, 5.6, 1.8, 1.2, 1.8], [5.6, 0.6, 5.6, 1.8, 1.2, 1.8]], "Reclaimer": [], "ShaftHoop": [], "ShieldDisc": [], "SpanArch": [], "StandDowntown": [[0, 0.7, 0, 5.2, 1.4, 5.2], [0, 6, -2.6, 0.8, 12, 0.8]], "StandUptown": [[0, 0.7, 0, 5.2, 1.4, 5.2], [0, 6, -2.6, 0.8, 12, 0.8]], "SteadyPost": [[0, 1.6, 0, 1.8, 3.2, 1.8]], "TetherWand": [], "WatchTower": [],
     "Anvil": [[0.4, 1.35, 0, 3.2, 2.7, 1.8]], "Barrels": [[0, 1.2, -0.4, 4.4, 2.4, 3.6]], "Bench": [[0, 0.8, 0, 4, 1.7, 1.6]], "Bollard": [[0, 1.1, 0, 1.4, 2.2, 1.4]],
     "BookShelf": [[0, 5, -0.9, 9, 10, 1.7]], "BreadRack": [[0, 4, -0.9, 7, 8, 1.7]], "Buffer": [[0, 1.5, 0, 4, 3, 1.2]], "Bush": [[0, 1, 0, 2.6, 2, 2.6]],
     "CafeTable": [[0, 1.4, 0, 4.4, 2.8, 4.4]], "Cart": [[1, 1.4, 0, 6.4, 2.8, 3]], "Chimney": [[0, 8, 0, 3.4, 16, 3.4]], "CisternTank": [[0, 17, 0, 13, 34, 13]],
@@ -58,6 +59,9 @@
     "SC": { "low": true, "wide": 16, "wall": "LowSheet", "shop": "clocks", "floors": 2, "bays": 4, "canvas": "LowTarp", "roof": "shed", "arched": false },
     "SD": { "low": true, "wide": 20, "wall": "LowBrickDark", "shop": "goods", "floors": 3, "bays": 5, "canvas": "LowCream", "balcony": 2, "roof": "tank", "arched": false },
     "SE": { "low": true, "wide": 14, "wall": "LowSheetWine", "door": "#3f5f5b", "floors": 4, "bays": 3, "balcony": 3, "roof": "shed", "arched": false },
-    "SF": { "low": true, "wide": 10, "wall": "LowBrick", "door": "#74563a", "floors": 3, "bays": 2, "roof": "stack", "arched": false }
+    "SF": { "low": true, "wide": 10, "wall": "LowBrick", "door": "#74563a", "floors": 3, "bays": 2, "roof": "stack", "arched": false },
+    "NA": { "wide": 15, "wall": "BrickCream", "shop": "clocks", "floors": 2, "bays": 3, "canvas": "CanvasStripeTeal", "arched": true },
+    "NB": { "wide": 16, "wall": "BrickRed", "shop": "fruit", "floors": 2, "bays": 4, "canvas": "LowWine", "arched": true },
+    "NC": { "wide": 23, "wall": "BrickCream", "shop": "goods", "floors": 2, "bays": 5, "canvas": "CanvasStripeTeal", "arched": true }
   }
 }

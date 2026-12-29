@@ -44,7 +44,7 @@ return function(t: any)
 					expect.truthy(Strings.has(key))
 					expect.equal(Objective.current(snapshot(1, {}, contract), situation("DISPATCH_GROUND", phase)).hintKey, key)
 				end
-				if template.license == nil then -- the square has an open street; a ward further on may be covered all the way
+				if template.license == nil and template.region ~= "NEUTRAL" then -- the square has an open street; a ward further on may be covered all the way
 					expect.truthy(template.levelHints.DOWN ~= template.levelHints.UP)
 				end
 			end

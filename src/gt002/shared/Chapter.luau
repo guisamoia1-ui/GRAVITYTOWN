@@ -39,6 +39,11 @@ local downtown: { Page } = {
 	{ id = "UNSENT_LETTER", quest = "THE_UNSENT_LETTER" },
 }
 
+-- What both sides may write, about the ground between them. It comes on top: the chapter of each side is complete without it.
+Chapter.Shared = {
+	{ id = "BOTH_HALVES", quest = "BOTH_HALVES" },
+} :: { Page }
+
 function Chapter.pagesOf(faction: string?): { Page }
 	return if faction == "DOWNTOWN" then downtown else Chapter.Pages
 end

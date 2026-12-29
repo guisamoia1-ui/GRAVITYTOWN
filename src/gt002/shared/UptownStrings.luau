@@ -230,6 +230,9 @@ local en: { [string]: string } = {
 	["contract.UPPER.about"] = "To Roof 7. Ride gravity UP from Launch.",
 	["contract.RETURN.about"] = "To Dispatch. Drop back when gravity is DOWN.",
 
+	["ledger.BOTH_HALVES"] = "Both Halves",
+	["ledger.BOTH_HALVES.page"] = "UP ONLY on paper, DOWN ONLY on tin: one receipt. It was whole when it was weighed on the Inspection Bridge, for a blue door. The line with the address is cut out.",
+	["ledger.tab.DIVIDE"] = "THE DIVIDE",
 	["ledger.title.earned"] = "Uptown Courier",
 	["ledger.tab.LICENCES"] = "LICENCES",
 	["ledger.tab.STORY"] = "STORY",

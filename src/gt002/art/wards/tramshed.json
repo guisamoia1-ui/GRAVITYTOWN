@@ -50,13 +50,17 @@
         ["open", 242, 262, -30, 16, { "lamps": 24, "rings": 22 }],
         ["cover", 210, 234, -4, 8, {}],
         ["cover", 234, 242, -30, 16, {}],
+        ["cover", 242, 262, -30, -20, {}],
         ["cover", 242, 262, -12, -4, { "look": "glass" }],
         ["room", 262, 280, -20, 4, { "dir": "-x", "door": -8, "high": 12 }]
-      ], { "piers": -140, "portals": [["SIGNAL_IN", 234, -22, "-x", 7, 9], ["LIFT_TOP", 210, 2, "-x", 12, 10]] }],
+      ], { "piers": -140, "portals": [["SIGNAL_IN", 234, -22, "-x", 7, 9], ["LIFT_TOP", 210, 2, "-x", 12, 10], ["DIVIDE_STAIR", 238, 16, "+z", 7, 9], ["DIVIDE_DROP", 252, -30, "-z", 14, 10]] }],
+      ["gate", "TRAM_STAIR", "TRAMSHED", "BRIDGE_MARKET", [238, 22, 12], [238, 22, 20], [234.4, 241.6, 21.4, 31.4, 16, 17.2]],
+      ["gate", "TRAM_DROP", "TRAMSHED", "BRIDGE_MARKET", [252, 22, -26], [252, 22, -35], [245, 259, 21.4, 33.4, -31.2, -30], { "leap": true }],
+      ["prop", "MarkEdge", 252, 22, -29.6, 180, {}], ["sign", "sign.divide.down", 252, 33.2, -29.2, 180, 12, 1.2], ["sign", "sign.divide.stair", 238, 31.6, 15.4, 0, 8, 1.2], ["lantern", 252, 32, -25],
       ["box", "Counter", 268, 270, 22, 25, -13, -3, { "look": "counter" }], ["terminal", "SIGNAL_BOX", 265.4, 22, -8],
       ["prop", "Desk", 276.6, 22, 0.6, 90, {}], ["prop", "SortShelf", 278.4, 22, -14, -90, {}], ["lantern", 267, 34, -14], ["lantern", 267, 34, -2],
       ["person", "Rufus", "CafeRegular", 272.4, 22, -8, 90, {}], ["sign", "sign.signalbox", 261.7, 32.8, -8, 90, 11, 1.4],
-      ["prop", "Telescope", 252, 22, 9, 160, {}], ["prop", "Windsock", 256, 22, -25, 0, {}], ["prop", "Bench", 246, 22, -26, 0, {}], ["prop", "Planter", 246, 22, 4, 0, {}],
+      ["prop", "Telescope", 252, 22, 9, 160, {}], ["prop", "Windsock", 260, 22, 13, 0, {}], ["prop", "Bench", 246, 22, 13, 180, {}], ["prop", "Planter", 246, 22, 4, 0, {}],
       ["checkpoint", "CP_SIGNAL", 238, 22.1, -16, 6, 8], ["sign", "sign.signal", 234.4, 30.4, -22, 90, 7, 1.2],
 
       ["bounds", 12, 92, -10, 20, -34, -14], ["bounds", 76, 218, -12, 40, -52, 42], ["bounds", 190, 288, 6, 58, -38, 24]

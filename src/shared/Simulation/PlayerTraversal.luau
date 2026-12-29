@@ -57,8 +57,14 @@ local function release(state: State, now: number, cooldown: number)
 	state.AnchorReadyAt = now + cooldown
 end
 
-local function startRecovery(state: State, root: BasePart, now: number, cooldown: number)
-	local checkpoint = WorldRegistry.resolveCheckpoint(state.CheckpointId)
+-- The half of the city that is this player's own, written by the server (Arrival); nil in a world without sides.
+local function sideOf(player: Player): string?
+	local side = player:GetAttribute("Side")
+	return if type(side) == "string" then side else nil
+end
+
+local function startRecovery(state: State, root: BasePart, now: number, cooldown: number, side: string?)
+	local checkpoint = WorldRegistry.resolveCheckpoint(state.CheckpointId, side)
 	if checkpoint == nil then
 		return -- no checkpoint in the world: the engine's fall limit and respawn are the last resort
 	end
@@ -173,9 +179,10 @@ function PlayerTraversal.step(
 
 	-- 1. Recovery comes first: no other state may keep an avatar outside the world.
 	if state.State ~= "RECOVERING" then
-		local outside = WorldRegistry.isOutside(root.Position)
+		local side = sideOf(player)
+		local outside = WorldRegistry.isOutside(root.Position, side)
 		if outside or (recoverPressed and now >= state.RecoverReadyAt) then
-			startRecovery(state, root, now, stats.AnchorCooldown)
+			startRecovery(state, root, now, stats.AnchorCooldown, side)
 		end
 	end
 	if state.State == "RECOVERING" then

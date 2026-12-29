@@ -1,0 +1,236 @@
+--!strict
+-- WorldKit: what the scenes of WorldClient share. Work goes through the requests of the game; only where a step starts is
+-- set by the server.
+
+local LogService = game:GetService("LogService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
+local GravityState = require(GravityLab:WaitForChild("GravityState"))
+local Terminals = require(GravityTown:WaitForChild("Terminals"))
+local player = Players.LocalPlayer
+local town = player:WaitForChild("PlayerScripts"):WaitForChild("GravityTownClient")
+local ChoiceScreen = require(town:WaitForChild("ChoiceScreen")) :: any
+local Courier = require(town:WaitForChild("Courier")) :: any
+
+local folder = ReplicatedStorage:WaitForChild("WorldTest")
+local report = folder:WaitForChild("Report") :: RemoteEvent
+local ask = folder:WaitForChild("Ask") :: RemoteFunction
+local request = GravityTown:WaitForChild("Net"):WaitForChild("Request") :: RemoteEvent
+
+local T = {}
+T.HIP = Vector3.new(0, 3, 0)
+T.Courier = Courier
+T.player = player
+T.town = town
+T.refusals = {} :: { string }
+T.receipts = {} :: { any }
+T.notices = {} :: { { kind: string, data: any } }
+
+-- A stick that only this suite moves.
+local moveBinding: any = Instance.new("InputBinding")
+moveBinding.Name = "TestBinding"
+moveBinding.Type = Enum.InputBindingType.Scriptable
+moveBinding.Parent = player:WaitForChild("InputContexts"):WaitForChild("CharacterContext"):WaitForChild("MoveAction")
+local function push(direction: Vector3)
+	local camera, flat = workspace.CurrentCamera.CFrame, direction * Vector3.new(1, 0, 1)
+	if flat.Magnitude < 0.01 then
+		moveBinding:Fire(Vector2.zero)
+		return
+	end
+	local forward, right = (camera.LookVector * Vector3.new(1, 0, 1)).Unit, (camera.RightVector * Vector3.new(1, 0, 1)).Unit
+	moveBinding:Fire(Vector2.new(flat.Unit:Dot(right), flat.Unit:Dot(forward)))
+end
+
+local role = player:GetAttribute("TestRole")
+while role == nil do
+	task.wait()
+	role = player:GetAttribute("TestRole")
+end
+T.role = role :: string
+T.other = if role == "ABOVE" then "BELOW" else "ABOVE"
+T.side = if role == "BELOW" then "DOWNTOWN" else "UPTOWN"
+
+LogService.MessageOut:Connect(function(message, kind)
+	if kind == Enum.MessageType.MessageError and not string.find(message, "CoreGui", 1, true) and not string.find(message, "Script Context", 1, true) then
+		report:FireServer("problem", message)
+	end
+end)
+Courier.onNotice(function(kind: string, data: any)
+	table.insert(T.notices, { kind = kind, data = data })
+	if kind == "REFUSED" then
+		table.insert(T.refusals, data.reason)
+	elseif kind == "RECEIPT" then
+		table.insert(T.receipts, data)
+	end
+end)
+
+function T.check(id: string, name: string, pass: any, detail: any?)
+	report:FireServer("check", id, name, pass and true or false, tostring(if detail == nil then "" else detail))
+end
+function T.say(text: string)
+	report:FireServer("diary", text)
+end
+function T.measure(name: string, value: any)
+	report:FireServer("measure", name, value)
+end
+function T.ask(what: string, value: any?): any
+	return ask:InvokeServer(what, value)
+end
+function T.until_(seconds: number, ready: () -> any): boolean
+	local deadline = os.clock() + seconds
+	while os.clock() < deadline do
+		if ready() then
+			return true
+		end
+		task.wait()
+	end
+	return false
+end
+
+-- Marks: how the two clients wait for each other.
+function T.mark(name: string, value: any?)
+	report:FireServer("mark", name, value)
+end
+function T.await(name: string, seconds: number?): any
+	local key = `{T.other}_{name}`
+	local came = T.until_(seconds or 60, function()
+		return folder:GetAttribute(key) ~= nil
+	end)
+	if not came then
+		T.check("SETUP", `"{T.other} {name}" in time`, false, `within {seconds or 60} s`)
+	end
+	return folder:GetAttribute(key)
+end
+function T.meet(name: string, seconds: number?)
+	T.mark(name)
+	T.await(name, seconds)
+end
+
+function T.root(): BasePart
+	local character = player.Character or player.CharacterAdded:Wait()
+	return character:WaitForChild("HumanoidRootPart") :: BasePart
+end
+function T.humanoid(): Humanoid
+	return (player.Character :: Model):FindFirstChildOfClass("Humanoid") :: Humanoid
+end
+function T.motion(): string
+	return tostring(T.root():GetAttribute("GT_State"))
+end
+function T.place(point: Vector3): boolean
+	T.ask("place", point)
+	return T.until_(2.5, function()
+		return (T.root().Position - point).Magnitude < 6
+	end) and T.until_(3, function()
+		return T.motion() == "GROUNDED"
+	end)
+end
+function T.at(terminal: string): Vector3
+	T.until_(20, function() -- the world arrives piece by piece
+		return Terminals.getPart(terminal) ~= nil
+	end)
+	return (Terminals.getPart(terminal) :: BasePart).Position + T.HIP
+end
+-- Walks towards a point in a straight line. Returns whether it came within `near`.
+function T.walk(point: Vector3, seconds: number, near: number?): boolean
+	local reached = false
+	local deadline = os.clock() + seconds
+	while os.clock() < deadline and not reached do
+		local offset = (point - T.root().Position) * Vector3.new(1, 0, 1)
+		reached = offset.Magnitude < (near or 3)
+		push(if reached then Vector3.zero else offset.Unit)
+		RunService.PreRender:Wait()
+	end
+	push(Vector3.zero)
+	return reached
+end
+
+function T.send(action: string, id: any): string
+	local since = #T.refusals
+	request:FireServer(action, id)
+	T.until_(0.9, function()
+		return #T.refusals > since
+	end)
+	return T.refusals[since + 1] or ""
+end
+function T.fire(action: string, id: any?)
+	request:FireServer(action, id)
+end
+function T.snapshot(): any
+	return Courier.getSnapshot()
+end
+function T.contract(): any
+	local snapshot = Courier.getSnapshot()
+	return snapshot and snapshot.contract
+end
+function T.status(status: string?, seconds: number?): boolean
+	return T.until_(seconds or 2.5, function()
+		local contract = T.contract()
+		return (if contract then contract.status else nil) == status
+	end)
+end
+function T.phase(): any
+	return GravityState.resolve(time())
+end
+function T.awaitPhase(phase: string, seconds: number, left: number?)
+	T.until_(seconds, function()
+		local clock = T.phase()
+		return clock and clock.phase == phase and clock.remaining > (left or 0)
+	end)
+end
+-- Takes a contract where it starts, and holds it.
+function T.take(id: string): any
+	T.place(T.at(DeliveryConfig.Templates[id].origin))
+	T.until_(40, function() -- some orders come once in each phase
+		request:FireServer("ACCEPT", id)
+		return T.status("ACCEPTED", 0.8)
+	end)
+	local contract = T.contract()
+	if contract then
+		request:FireServer("PICK_UP", contract.id)
+		T.status("IN_TRANSIT")
+	end
+	return contract
+end
+-- The whole of it, delivered three times over. Returns whether exactly its pay came.
+function T.work(id: string): boolean
+	local template, before = DeliveryConfig.Templates[id], T.snapshot()
+	local contract = T.take(id)
+	if contract == nil then
+		return false
+	end
+	T.place(T.at(template.destination))
+	for _ = 1, 3 do
+		request:FireServer("DELIVER", contract.id)
+	end
+	T.status(nil)
+	task.wait(0.4)
+	local after = T.snapshot()
+	return after.credits == before.credits + template.credits and after.reputation == before.reputation + template.reputation
+end
+
+-- A new courier chooses a side; then the home ward is there.
+function T.arrive()
+	T.until_(30, function()
+		return Courier.getSave().choice == "OPEN" or Courier.getSnapshot() ~= nil
+	end)
+	if Courier.getSnapshot() == nil then
+		ChoiceScreen.pick(T.side)
+		ChoiceScreen.join()
+	end
+	T.check("A01", `a new courier of {T.side} arrives`, T.until_(25, function()
+		return Courier.getSnapshot() ~= nil and player.Character and player:GetAttribute("Side") == T.side
+	end), player:GetAttribute("Side"))
+	T.until_(10, function()
+		return T.motion() == "GROUNDED"
+	end)
+	if T.role ~= "LATE" then
+		T.meet("arrived", 60)
+	end
+end
+
+return T

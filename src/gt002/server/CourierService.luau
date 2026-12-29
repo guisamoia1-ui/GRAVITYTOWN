@@ -28,6 +28,7 @@ local ContractRules = require(GravityTown.ContractRules)
 local DeliveryConfig = require(GravityTown.DeliveryConfig)
 local FirstShift = require(GravityTown.FirstShift)
 local Gear = require(GravityTown.Gear)
+local Objective = require(GravityTown.Objective)
 local Quests = require(GravityTown.Quests)
 local Regions = require(GravityTown.Regions)
 local Terminals = require(GravityTown.Terminals)
@@ -220,7 +221,7 @@ local actions: { [string]: Action } = {}
 
 function actions.ACCEPT(player, session, avatar, templateId, account)
 	local template = DeliveryConfig.Templates[templateId]
-	if template == nil or template.region ~= Regions.of(account.faction).id then
+	if template == nil or not Regions.mayVisit(account.faction, template.region) then
 		return "UNKNOWN"
 	elseif session.contract then
 		return "BUSY"
@@ -232,6 +233,8 @@ function actions.ACCEPT(player, session, avatar, templateId, account)
 	elseif template.license and account.licenses[template.license] == nil then
 		return "NEEDS_LICENSE"
 	elseif template.oncePerPhase and session.deliveredInPhase[templateId] == currentPhase() then
+		return "NOT_YET"
+	elseif template.region == Regions.NEUTRAL and Objective.neutralSpent(session.deliveredInPhase, currentPhase()) then
 		return "NOT_YET"
 	end
 	session.contract = ContractRules.new(HttpService:GenerateGUID(false), template, time())

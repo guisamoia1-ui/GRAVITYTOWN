@@ -36,7 +36,7 @@ public class WardPiece
 }
 
 public class WardPoint { public string Kind, Id, Look; public double[] P; public double Yaw; public double[] S; public Dictionary<string, object> More = new Dictionary<string, object>(); }
-public class WardModule { public string Name; public double[] P; public double Yaw; public double[] S = { 1, 1, 1 }; public string Swap = ""; }
+public class WardModule { public string Name; public double[] P; public double Yaw; public double[] S = { 1, 1, 1 }; public string Swap = ""; public bool Live; /* drawn from the library, moved by the game: LiveProps.luau */ }
 public class WardGate { public bool Leap; /* only gravity carries through it: a shaft */ public string Id, From, To, License; public double[] A, B; public WardPiece Box; }
 public class WardPortal { public string Name; public double[] P; public double Yaw, Wide, High; } // yaw: looking out of the deck
 
@@ -44,13 +44,16 @@ public class WardPlan
 {
     public string Id, District, About;
     // Downtown: its street things are the same ones in other materials ("Low" before their names, LowerCity.cs).
-    public bool Below { get { return District == "SCRAPMARKET" || District == "RUST_DISTRICT" || District == "BLACK_RAIL" || District == "THE_HOLLOWS"; } }
+    // `style` in a plan names its look when that is not the one of its district: The Divide goes from one to the other.
+    public string StyleName { get { return Str(Raw, "style", District); } }
+    public bool Below { get { return StyleName == "DIVIDE_LOW" || District == "SCRAPMARKET" || District == "RUST_DISTRICT" || District == "BLACK_RAIL" || District == "THE_HOLLOWS"; } }
     public List<WardPiece> Pieces = new List<WardPiece>();
     public List<WardPoint> Points = new List<WardPoint>();
     public List<WardModule> Modules = new List<WardModule>();
     public List<WardGate> Gates = new List<WardGate>();
     public Dictionary<string, WardPortal> Portals = new Dictionary<string, WardPortal>();
     public List<WardPiece> Bounds = new List<WardPiece>();
+    public List<WardPiece> Borders = new List<WardPiece>();
     public Dictionary<string, object> Raw;
     KitFrame frame; double yaw; int rings, serial;
 
@@ -537,6 +540,9 @@ public class WardPlan
             case "drop": Drop((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), D(a[7]), (object[])a[8], o); break;
             case "room": Room((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), (string)a[7], D(a[8]), o); break;
             case "prop": Module((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), o); break;
+            case "live": Module((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), o); Modules[Modules.Count - 1].Live = true; { WardPoint p = Point("LIVE", (string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), o); p.Look = Modules[Modules.Count - 1].Name; } break;
+            // solid only for couriers of the other side: `side` may pass (server/Border.luau)
+            case "border": { WardPiece p = Box("BORDER", (string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), D(a[7]), null); Pieces.Remove(p); Borders.Add(p); break; }
             case "ring": Ring(D(a[1]), D(a[2]), D(a[3])); break;
             case "anchor": Point("ANCHOR", (string)a[1], D(a[2]), D(a[3]), D(a[4]), 0, o); break;
             case "checkpoint": { WardPoint p = Point("CHECKPOINT", (string)a[1], D(a[2]), D(a[3]), D(a[4]), 0, o); p.S = new double[] { D(a[5]), 0.2, D(a[6]) }; break; }
@@ -607,6 +613,7 @@ public class WardPlan
             KitFrame f = KitFrame.Facing(p.P[0], p.P[1], p.P[2], p.Yaw, false); double[] dot = { 0.2, 0.2, 0.2 };
             if (p.Kind == "SIGN") Part(signs, "Sign", f, p.S, (Below ? PlateBelow : Plate) + ",\"Tags\":[\"UptownSign\"]", "\"TextKey\":" + Q(p.Id), null);
             else if (p.Kind == "TERMINAL") Part(terminals, p.Id, f, new double[] { 1, 0.2, 1 }, Ghost + ",\"Tags\":[\"DeliveryTerminal\"]", "\"Id\":" + Q(p.Id), null);
+            else if (p.Kind == "LIVE") Part(folders, p.Id, f, dot, Ghost + ",\"Tags\":[\"LiveProp\"]", "\"Model\":" + Q(p.Look) + ",\"Ward\":" + Q(Id), null);
             else if (p.Kind == "VENT") Part(vents, "Vent", f, dot, Ghost + ",\"Tags\":[\"UptownVent\"]", "\"Scale\":" + N(p.S[0]), null);
             else if (p.Kind == "LIGHT") Part(lights, "Light", f, dot, Ghost, null, "{\"name\":\"PointLight\",\"className\":\"PointLight\",\"properties\":{\"Color\":[1,0.698,0.369],\"Range\":" + N(p.S[0]) + ",\"Brightness\":" + N(p.S[1]) + ",\"Shadows\":false}}");
             else if (p.Kind == "PERSON" || p.Kind == "ASSET")
@@ -630,6 +637,7 @@ public class WardPlan
     {
         StringBuilder s = new StringBuilder(); int n = 0;
         foreach (WardPiece p in Pieces) if (p.Kind == "ZONE") { n++; string id = "SZ_" + Id + "_" + n; Part(s, id, p.F, Twice(p), Ghost + ",\"Tags\":[\"StableZone\"]", "\"Id\":" + Q(id), null); }
+        foreach (WardPiece p in Borders) Part(s, "Border", p.F, Twice(p), ",\"CanQuery\":false,\"CanTouch\":false,\"CastShadow\":false,\"Transparency\":1,\"Tags\":[\"SideBorder\"]", "\"Side\":" + Q(p.Name), null);
         foreach (WardPoint p in Points)
         {
             KitFrame f = KitFrame.Facing(p.P[0], p.P[1], p.P[2], p.Yaw, false);
@@ -658,7 +666,7 @@ public class WardPlan
         List<string> names = new List<string>(), swaps = new List<string>(); StringBuilder s = new StringBuilder(); double[] low = { 1e9, 1e9, 1e9 }, high = { -1e9, -1e9, -1e9 };
         foreach (WardModule m in Modules)
         {
-            int n = names.IndexOf(m.Name); if (n < 0) { n = names.Count; names.Add(m.Name); } int w = 0; if (m.Swap != "") { w = swaps.IndexOf(m.Swap); if (w < 0) { w = swaps.Count; swaps.Add(m.Swap); } w++; }
+            int n = names.IndexOf(m.Name); if (n < 0) { n = names.Count; names.Add(m.Name); } if (m.Live) continue; int w = 0; if (m.Swap != "") { w = swaps.IndexOf(m.Swap); if (w < 0) { w = swaps.Count; swaps.Add(m.Swap); } w++; }
             if (s.Length > 0) s.Append(","); s.Append("[").Append(n + 1).Append(",").Append(N(m.P[0])).Append(",").Append(N(m.P[1])).Append(",").Append(N(m.P[2])).Append(",").Append(N(m.Yaw)); bool scaled = m.S[0] != 1 || m.S[1] != 1 || m.S[2] != 1;
             if (scaled || w > 0) s.Append(",").Append(w); if (scaled) s.Append(",").Append(N(m.S[0])).Append(",").Append(N(m.S[1])).Append(",").Append(N(m.S[2])); s.Append("]");
         }

@@ -13,7 +13,7 @@ local Wards = require(script.Parent.Wards)
 export type Quest = {
 	id: string,
 	ward: string,
-	region: string, -- only a courier of this side hears of it
+	region: string, -- only a courier who may work there hears of it (Regions.mayVisit)
 	key: string, -- its name in the flags; a quest that is rewritten gets a new version and starts again
 	giver: string,
 	steps: { Wards.QuestStep },
@@ -112,7 +112,7 @@ function Quests.isOpen(record: Record, id: string): boolean
 	local quest = Quests.List[id]
 	local needs = quest.needs
 	return progress(record, quest) == 0
-		and quest.region == Regions.of(record.faction).id
+		and Regions.mayVisit(record.faction, quest.region)
 		and (needs.license == nil or (record.licenses ~= nil and record.licenses[needs.license] ~= nil))
 		and Quests.missing(record, id) == nil
 		and (needs.delivered == nil or (record.delivered ~= nil and (record.delivered[needs.delivered] or 0) > 0))

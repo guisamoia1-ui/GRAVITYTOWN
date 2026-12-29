@@ -33,12 +33,15 @@ local dirty: { [string]: () -> () } = {} -- lists to rebuild before the next que
 local anchorGrid: SpatialGrid.Grid<AnchorRules.Candidate> = {}
 local zoneGrid: SpatialGrid.Grid<ZoneRules.Zone> = {}
 local checkpointGrid: SpatialGrid.Grid<Checkpoint> = {}
-local limits: { ZoneRules.Zone }? = nil
-local limitGrid: SpatialGrid.Grid<ZoneRules.Zone> = {}
+-- `side`: only players of this side may be in it (their attribute Side); nil is everybody.
+export type Limit = { cframe: CFrame, size: Vector3, side: string? }
+local limits: { Limit }? = nil
+local limitGrid: SpatialGrid.Grid<Limit> = {}
+local homes: { [string]: string } = {} -- side -> the checkpoint where it starts
 
 local ANCHOR_REACH = Vector3.one * GearStats.Limits.AnchorRange.max -- the longest line there is; each avatar has its own range
 
-local function extentOf(zone: ZoneRules.Zone): (Vector3, Vector3)
+local function extentOf(zone: any): (Vector3, Vector3)
 	return zone.cframe.Position, SpatialGrid.halfOf(zone.cframe, zone.size)
 end
 
@@ -170,17 +173,27 @@ end
 
 -- Where a player may be: any of these volumes. nil is the single box of GravityConfig. A city gives one or more per ward
 -- and per crossing, so leaving one ward for the next is not leaving the world, and falling beside a bridge is.
--- Both sides must be given the same volumes before anybody plays.
-function WorldRegistry.setLimits(volumes: { ZoneRules.Zone }?)
+-- Server and client must be given the same volumes before anybody plays.
+function WorldRegistry.setLimits(volumes: { Limit }?, homeOfSide: { [string]: string }?)
 	limits = volumes
+	homes = homeOfSide or {}
 	limitGrid = SpatialGrid.build(volumes or {}, extentOf)
 end
 
-function WorldRegistry.isOutside(point: Vector3): boolean
+-- For a player of this side, or without one: somebody who has none yet may be anywhere.
+function WorldRegistry.isOutside(point: Vector3, side: string?): boolean
 	if limits == nil then
 		return ZoneRules.outOfBounds(point, GravityConfig.Bounds) ~= nil
 	end
-	return point ~= point or not ZoneRules.containsAny(SpatialGrid.at(limitGrid, point), point)
+	if point ~= point then
+		return true
+	end
+	for _, limit in SpatialGrid.at(limitGrid, point) do
+		if (limit.side == nil or side == nil or limit.side == side) and ZoneRules.contains(limit :: any, point) then
+			return false
+		end
+	end
+	return true
 end
 
 function WorldRegistry.getCheckpoints(): { Checkpoint }
@@ -198,18 +211,22 @@ function WorldRegistry.getBodies(): { BasePart }
 	return bodies
 end
 
--- The checkpoint with this id, else the default one, else any.
-function WorldRegistry.resolveCheckpoint(id: string): Checkpoint?
+-- The checkpoint with this id, unless it lies where this side may not be; else where the side starts, else the default one,
+-- else any.
+function WorldRegistry.resolveCheckpoint(id: string, side: string?): Checkpoint?
 	refresh(GravityConfig.Tags.Checkpoint)
-	local fallback: Checkpoint? = checkpoints[1]
+	local home = if side then homes[side] else nil
+	local fallback: Checkpoint?, own: Checkpoint? = checkpoints[1], nil
 	for _, checkpoint in checkpoints do
-		if checkpoint.id == id then
+		if checkpoint.id == id and (side == nil or id == home or not WorldRegistry.isOutside(checkpoint.zone.cframe.Position, side)) then
 			return checkpoint
+		elseif checkpoint.id == home then
+			own = checkpoint
 		elseif checkpoint.isDefault then
 			fallback = checkpoint
 		end
 	end
-	return fallback
+	return own or fallback
 end
 
 return WorldRegistry
