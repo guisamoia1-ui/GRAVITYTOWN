@@ -336,8 +336,8 @@ function PlayerTraversal.step(
 		local fallRamp = if stable or clock.phaseId == 1 then 1 else ramp
 		local target = GravityMotion.nextVerticalSpeed(speed, "DOWN", fallRamp, deltaTime, workspace.Gravity, MOTION)
 		if state.HoldPoint ~= Vector3.zero then
-			-- As gentle as the way up, and at once: over the rail the humanoid pushes itself up from it.
-			target = math.clamp(target, -VAULT.LiftSpeed, 0)
+			-- Gently, and at once: over the rail the humanoid pushes itself up from it.
+			target = math.clamp(target, -VAULT.DropSpeed, 0)
 		end
 		applyVertical(root, target, deltaTime)
 	else

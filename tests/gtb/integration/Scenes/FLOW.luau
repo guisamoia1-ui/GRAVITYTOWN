@@ -100,6 +100,9 @@ local function play(T: any)
 	ready(FROM)
 	dash(spot(FROM + 40), 4, 3)
 	list = dash(spot(FROM), 4)
+	while #list > 0 and list[1].speed > FLOW.Speed / 2 do -- what is left of the way there
+		table.remove(list, 1)
+	end
 	T.check("F02", "whoever turns back sprints again only after a moment", (when(list, FLOW.SprintSpeed - 0.7) or 9) > 0.6, when(list, FLOW.SprintSpeed - 0.7))
 	T.check("F02", "and is at a run before that", (when(list, FLOW.Speed - 1) or 9) < 0.8, when(list, FLOW.Speed - 1))
 

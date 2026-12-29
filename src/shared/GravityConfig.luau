@@ -30,7 +30,8 @@ export type VaultConfig = {
 	LeadSeconds: number, -- ... and this much earlier for whoever is fast
 	EndStuds: number, -- free space each side of the hands at the ends of a rail
 	Clearance: number, -- between the rail and the body
-	LiftSpeed: number, -- up and down again; below CargoRules.IMPACT_SPEED, so that no landing after it is a hard one
+	LiftSpeed: number, -- up
+	DropSpeed: number, -- and down again; gravity adds two or three steps of its own at the floor, and no landing after a vault may be a hard one (CargoRules.IMPACT_SPEED)
 	LandStuds: number, -- the floor behind the rail is looked for up to here
 	MaxDrop: number, -- that floor may be this much lower
 	MaxRise: number, -- or higher
@@ -119,6 +120,7 @@ GravityConfig.Vault = {
 	EndStuds = 0.8,
 	Clearance = 0.3,
 	LiftSpeed = 25,
+	DropSpeed = 17,
 	LandStuds = 3,
 	MaxDrop = 0.2,
 	MaxRise = 0.8,

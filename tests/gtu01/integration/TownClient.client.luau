@@ -234,7 +234,7 @@ local function walker()
 	arrived = follow({
 		Vector2.new(-80, 30), Vector2.new(-83, 25), Vector2.new(-83, -14), Vector2.new(-80, -16), Vector2.new(-72, -17), Vector2.new(-72, -26),
 		Vector2.new(-57, -28), Vector2.new(-52.4, -28.6), Vector2.new(-50.5, -33), Vector2.new(-45.5, -33), Vector2.new(-43, -28.8), Vector2.new(3, -28.8), Vector2.new(4.6, -24.6), Vector2.new(8, -21.5), Vector2.new(8, -12),
-		Vector2.new(4, 0), Vector2.new(0, 5),
+		Vector2.new(5, -2.5), Vector2.new(-6, -4.6),
 	}, 18)
 	watch:Disconnect()
 	report:FireServer("measure", "secondsUnderRoofs", time() - startedAt)
