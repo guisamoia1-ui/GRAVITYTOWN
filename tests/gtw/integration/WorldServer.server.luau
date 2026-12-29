@@ -74,7 +74,7 @@ report.OnServerEvent:Connect(function(player, kind, a, b, c, d)
 	elseif kind == "mark" then
 		local signal = signals:FindFirstChild(`{role}_{a}`) or Instance.new("Configuration") -- one thing for each: the attributes of one instance have 1024 bytes
 		signal.Name = `{role}_{a}`
-		signal:SetAttribute("Value", b or true)
+		signal:SetAttribute("Value", if b == nil then true else b) -- a "no" is an answer too
 		signal.Parent = signals
 	elseif kind == "measure" then
 		measures[a] = b

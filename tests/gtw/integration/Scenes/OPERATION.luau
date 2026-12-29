@@ -138,10 +138,10 @@ local function play(T: any)
 	T.until_(0.7, function()
 		return load() == "PAGE"
 	end)
-	local got = load() == "PAGE"
+	local got, held = load() == "PAGE", T.ask("pages_held")
 	T.mark("got", got)
 	local other = T.await("got")
-	T.check("G03", "one page goes to one courier", got ~= other, string.format("%s %s, asked at %.2f, now %.2f %s, machine seen %s took %s", tostring(got), tostring(other), fired, time(), tostring(load()), tostring(T.told("yard.seen")), tostring(T.told("yard.took"))))
+	T.check("G03", "one page goes to one courier", got ~= other and held == 1, string.format("%s %s, %d held, asked at %.2f, now %.2f %s, machine seen %s took %s", tostring(got), tostring(other), held, fired, time(), tostring(load()), tostring(T.told("yard.seen")), tostring(T.told("yard.took"))))
 	if above then
 		T.check("G03", "a page counts once", bring(1) and op().mine == 1 and op().up == 1, `{op().mine} {op().up}`)
 		for index = 2, 5 do

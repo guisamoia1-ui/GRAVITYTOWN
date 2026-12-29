@@ -74,6 +74,14 @@ return function(answers: { [string]: (player: Player, value: any) -> any }, _: a
 		end
 		CourierService.refresh(player)
 	end
+	-- How many couriers have a page in hand, as the server knows it.
+	function answers.pages_held()
+		local held = 0
+		for _, courier in game:GetService("Players"):GetPlayers() do
+			held += if SalvageYard.loadOf(courier) == "PAGE" then 1 else 0
+		end
+		return held
+	end
 	function answers.round()
 		local round = Operation.round()
 		return { id = round.id, phase = round.phase, mode = round.mode, winner = round.winner, count = OperationRules.count(round), score = round.score }
