@@ -4,6 +4,7 @@
 return function(t: any)
 	local ArtPost = require(game.StarterPlayer.StarterPlayerScripts.GravityTownClient.ArtPost)
 	local ArtShelf = require(game.ServerScriptService.GravityTownServer.ArtShelf)
+	local CityMap = require(game.ReplicatedStorage.GravityTown.CityMap)
 	local test, expect = t.test, t.expect
 	local data, shelf = game.ReplicatedStorage.GT002ArtData, game.ServerStorage.GT002ArtShelf
 	local index = game:GetService("HttpService"):JSONDecode(data.Index.Value)
@@ -14,8 +15,17 @@ return function(t: any)
 			expect.truthy(ArtShelf.modelOf(piece.Name))
 			expect.equal(data:FindFirstChild(piece.Name), nil)
 		end
+		ArtShelf.load()
 		for _, name in index.shelf do
-			expect.truthy(string.find(name, "^Far") == nil and string.find(name, "^Gear") == nil) -- the horizon and what people wear come first
+			expect.truthy(string.find(name, "^Gear") == nil) -- what people wear comes first
+			if string.find(name, "^Far") then -- a horizon belongs to one side of the city (GT-D02)
+				local side: string? = nil
+				for _, ward in ArtShelf.wardsOf(name) do
+					side = side or CityMap.regionOf(ward)
+					expect.equal(CityMap.regionOf(ward), side)
+				end
+				expect.truthy(side ~= nil)
+			end
 		end
 		local first, later = 0, 0
 		for _, piece in data:GetChildren() do

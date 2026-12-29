@@ -276,7 +276,7 @@ public class WardPlan
                 if (Str(opts[n], "posts", "True") == "True") Posts(name, r[n][0], r[n][1], y, y + tall, r[n][2], r[n][3], 12);
             }
         for (int n = 0; n < r.Count; n++) if (kinds[n] == "room" && Num(opts[n], "high", 12) + 1 < high) Box("BOX", name + "Over" + n, r[n][0], r[n][1], y + Num(opts[n], "high", 12) + 1, y + high + 0.5, r[n][2], r[n][3], Plain("look", "storey")); // the floors above it, up to the net
-        if (o.ContainsKey("piers")) for (int n = 0; n < r.Count; n++) if (kinds[n] != "void" && r[n][1] - r[n][0] > 24 && r[n][3] - r[n][2] > 9)
+        if (o.ContainsKey("piers")) for (int n = 0; n < r.Count; n++) if (kinds[n] != "void" && Str(opts[n], "piers", "") != "False" && r[n][1] - r[n][0] > 24 && r[n][3] - r[n][2] > 9)
                 for (double px = r[n][0] + 8; px <= r[n][1] - 8; px += Math.Max(16, (r[n][1] - r[n][0] - 16) / Math.Max(1, Math.Round((r[n][1] - r[n][0] - 16) / 40)))) { double pz = (r[n][2] + r[n][3]) / 2, h = Math.Min(5, (r[n][3] - r[n][2]) / 2 - 1); Box("PIER", name + "Pier", px - 5, px + 5, Num(o, "piers", -140), y - Slab, pz - h, pz + h, null); }
         // portals: [name, x, z, direction out, width, height]
         List<object[]> doors = new List<object[]>(); object v2;

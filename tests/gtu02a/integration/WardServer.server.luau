@@ -73,7 +73,10 @@ end)
 local folder = Instance.new("Folder")
 folder.Name = "WardTest"
 folder:SetAttribute("Ward", wardId)
-folder:SetAttribute("Only", args.only or "")
+local only = Instance.new("StringValue") -- LINKS: these gates alone
+only.Name = "Only"
+only.Value = args.only or ""
+only.Parent = folder
 local jobs = Instance.new("StringValue") -- JOURNEY: only these contracts, one after the other, for `minutes`; an attribute holds 50 letters at most
 jobs.Name = "Jobs"
 jobs.Value = args.jobs or ""
@@ -238,7 +241,8 @@ local delivered: { { id: string, worth: number } } = {} -- contracts and quests,
 
 local function run()
 	waitFor("COURIER/ready", 60)
-	if not touring or args.gear == "BOTH" then
+	local alone = links and byRole.WANDERER == nil -- one client crosses with half the cargos
+	if not alone and (not touring or args.gear == "BOTH") then
 		waitFor("WANDERER/ready", 30)
 	end
 	task.wait(1)
@@ -250,7 +254,9 @@ local function run()
 		end
 		folder:SetAttribute("Started", true)
 		waitFor("COURIER/route", 2400)
-		waitFor("WANDERER/route", 900)
+		if not alone then
+			waitFor("WANDERER/route", 900)
+		end
 		return
 	end
 	if routes then

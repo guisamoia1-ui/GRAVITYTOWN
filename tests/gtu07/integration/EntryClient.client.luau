@@ -150,7 +150,8 @@ task.spawn(function()
 	while Courier.getSnapshot() == nil do
 		task.wait()
 	end
-	report:InvokeServer("counter", "DISPATCH_GROUND")
+	local first = if player:GetAttribute("Side") == "DOWNTOWN" then { counter = "UNDERCOUNTER", contract = "FIRST_DROP" } else { counter = "DISPATCH_GROUND", contract = "LOCAL" }
+	report:InvokeServer("counter", first.counter)
 	local deadline = os.clock() + 20
 	local placedAfter = 0
 	while carriedAt == nil and os.clock() < deadline do
@@ -159,10 +160,10 @@ task.spawn(function()
 		local last = refused[#refused]
 		if last and string.find(last, "WRONG_PLACE", 1, true) and #refused > placedAfter then
 			placedAfter = #refused
-			report:InvokeServer("counter", "DISPATCH_GROUND") -- the others who join pushed it away
+			report:InvokeServer("counter", first.counter) -- the others who join pushed it away
 		end
 		if contract == nil then
-			request:FireServer("ACCEPT", "LOCAL")
+			request:FireServer("ACCEPT", first.contract)
 		elseif contract.status == "ACCEPTED" then
 			request:FireServer("PICK_UP", contract.id)
 		else

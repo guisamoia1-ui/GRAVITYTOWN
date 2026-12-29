@@ -29,12 +29,17 @@
         ["cover", 12, 26, -162, -24, { "posts": "False" }],
         ["row", 26, 40, -40, -24, { "dir": "+z", "types": ["SB"] }],
         ["cover", 40, 52, -40, -24, {}],
+        ["cover", 52, 179, -28, -14, { "posts": "False", "piers": "False" }],
         ["row", -40, -26, 22, 38, { "types": ["SE"] }],
         ["room", -26, 2, 22, 44, { "door": -12, "high": 14, "wide": 8 }],
         ["row", 2, 40, 22, 38, { "types": ["SD", "SF", 8] }],
         ["solid", 32, 40, 22, 38, {}],
         ["room", 40, 60, -14, 10, { "dir": "-x", "door": -2, "high": 11, "wide": 7 }]
-      ], { "piers": -140, "portals": [["LANDING_STAIR", -91.5, -34, "-z", 7, 9], ["HOIST_HEAD", -72, -83, "-z", 14, 10], ["AWNING_HEAD", 19, -162, "-z", 14, 10], ["CLOTH_HEAD", 46, -40, "-z", 7, 9]] }],
+      ], { "piers": -140, "portals": [["LANDING_STAIR", -91.5, -34, "-z", 7, 9], ["HOIST_HEAD", -72, -83, "-z", 14, 10], ["AWNING_HEAD", 19, -162, "-z", 14, 10], ["CLOTH_HEAD", 46, -40, "-z", 7, 9], ["BELT_HEAD", 52, -35, "+x", 7, 9], ["BELT_DROP_HEAD", 179, -21, "+x", 14, 10]] }],
+      ["gate", "BELT_BRIDGE", "RIVET_YARD", "ROPEWORKS", [48, 0, -35], [56, 0, -35], [52, 53.2, -0.6, 9.4, -38.6, -31.4]],
+      ["gate", "BELT_DROP", "RIVET_YARD", "ROPEWORKS", [175, 0, -21], [184, 0, -21], [179, 180.2, -0.6, 11.4, -28, -14], { "leap": true }],
+      ["prop", "HazardEdge", 178.6, 0, -21, 90, {}], ["sign", "sign.beltdrop.down", 178, 11.2, -21, 90, 12, 1.2], ["sign", "sign.to.ropeworks", 51.4, 9.6, -35, 90, 8, 1.2],
+      ["lantern", 70, 10, -21], ["lantern", 96, 10, -21], ["lantern", 122, 10, -21], ["lantern", 148, 10, -21], ["lantern", 170, 10, -21], ["prop", "BeltDrive", 88, 13, -13.6, 0, {}], ["prop", "BeltDrive", 140, 13, -13.6, 0, {}],
       ["box", "SheetStore", 32, 40, 0, 24, 22, 38, { "look": "block", "mat": "LowSheet" }],
 
       ["portal", "BAZAAR_EDGE", 46, -75, -190, "+z", 7, 9],
@@ -58,11 +63,11 @@
       ["checkpoint", "CP_PANTRY", 44.5, 0.1, 1.5, 5, 5], ["lantern", 48, 11, -7], ["lantern", 48, 11, 4], ["sign", "sign.pantry", 39.6, 10.2, -2, 90, 13, 1.4],
 
       ["prop", "FlyWheel", 18, 0, 8.6, 0, {}], ["prop", "FlyWheel", -26, 0, 9, 180, { "scale": 0.8 }], ["prop", "BeltDrive", -20, 15, -13.4, 0, {}], ["prop", "BeltDrive", 20, 15, 13.4, 0, {}], ["prop", "ScrapHeap", 12, 0, -9, 0, {}], ["prop", "Lashed", -14, 0, -9.6, 0, {}], ["prop", "CrateStack", 22, 0, -10, 15, {}], ["lantern", 35, 10, -8], ["lantern", 35, 10, 8], ["prop", "Spools", -34, 0, -10, 0, {}],
-      ["prop", "Banner2", -40, 18, 4, 90, {}], ["prop", "Puddle", -10, 0, 4, 0, {}], ["prop", "PipeRun", -20, 14, -24.4, 180, {}], ["prop", "Bench", 19, 0, -19, 180, {}], ["prop", "GateClosed", 51.4, 0, -19, -90, {}], ["sign", "sign.belt.soon", 50.8, 9.4, -19, 90, 9, 1.2],
+      ["prop", "Banner2", -40, 18, 4, 90, {}], ["prop", "Puddle", -10, 0, 4, 0, {}], ["prop", "PipeRun", -20, 14, -24.4, 180, {}], ["prop", "Bench", 19, 0, -19, 180, {}], ["sign", "sign.beltbridge", 53, 9.4, -21, 90, 9, 1.4],
       ["person", "Riveter", "TownsfolkSimple", 8, 0, 18, 10, { "groups": ["Person1"] }], ["person", "Beltboy", "TownsfolkSimple", -30, 0, -19, 200, { "groups": ["Person4"] }], ["vent", 28, 22, 26, 1], ["vent", -12, 16, 40, 1],
 
-      ["cliff", -70, 76, -120, 80, 47, 92, {}], ["cliff", 64, 104, -120, 70, -46, 50, {}],
-      ["bounds", -116, -36, -54, 24, -102, -10], ["bounds", -44, 64, -14, 26, -44, 48], ["bounds", 8, 54, -90, 24, -194, -34]
+      ["cliff", -70, 76, -120, 80, 47, 92, {}], ["cliff", 64, 104, -70, 70, -4, 50, {}],
+      ["bounds", -116, -36, -54, 24, -102, -10], ["bounds", -44, 64, -14, 26, -44, 48], ["bounds", 8, 54, -90, 24, -194, -34], ["bounds", 64, 180, -14, 24, -30, -12]
     ] }
   ]
 }

@@ -31,6 +31,8 @@ Chapter.Pages = {
 local downtown: { Page } = {
 	{ id = "FIRST_DROP", quest = "THE_FIRST_DROP" },
 	{ id = "TIN_RECEIPT", quest = "THE_TIN_RECEIPT" },
+	{ id = "COPPER_DEBT", quest = "COPPER_DEBT" },
+	{ id = "UNDER_THE_NET", quest = "UNDER_THE_NET" },
 }
 
 function Chapter.pagesOf(faction: string?): { Page }

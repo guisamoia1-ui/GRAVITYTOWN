@@ -35,7 +35,9 @@
         ["row", 16, 32, 17, 33, { "types": ["SC"] }],
         ["cover", 32, 40, 17, 40, {}],
         ["row", 40, 60, 17, 33, { "types": ["SD"] }]
-      ], { "piers": -140, "portals": [["LANDING_STAIR", -100.5, 36, "+z", 7, 9], ["BELL_DROP_FOOT", -82, 83, "+z", 14, 10], ["AWNING_FOOT", 9, 52, "+z", 14, 10], ["CLOTH_FOOT", 36, 40, "+z", 7, 9]] }],
+      ], { "piers": -140, "portals": [["LANDING_STAIR", -100.5, 36, "+z", 7, 9], ["BELL_DROP_FOOT", -82, 83, "+z", 14, 10], ["AWNING_FOOT", 9, 52, "+z", 14, 10], ["CLOTH_FOOT", 36, 40, "+z", 7, 9], ["SLAG_HEAD", 60, -11, "+x", 7, 9], ["CHUTE_HEAD", 60, 10, "+x", 14, 10]] }],
+      ["gate", "SLAG_STAIR", "TIN_BAZAAR", "FURNACE_ROW", [56, 0, -11], [64, 0, -11], [60, 61.2, -0.6, 9.4, -14.6, -7.4]],
+      ["gate", "SLAG_CHUTE", "TIN_BAZAAR", "FURNACE_ROW", [56, 0, 10], [65, 0, 10], [60, 61.2, -0.6, 11.4, 3, 17], { "leap": true }],
       ["gate", "CLOTH_WALK", "TIN_BAZAAR", "RIVET_YARD", [36, 0, 36], [36, 0, 44], [32.4, 39.6, -0.6, 9.4, 40, 41.2]],
       ["gate", "AWNING_DROP", "TIN_BAZAAR", "RIVET_YARD", [9, 0, 48], [9, 0, 57], [2, 16, -0.6, 11.4, 52, 53.2], { "leap": true }],
       ["shortcut", "UP", [9, 0, 50], [9, 75, 72]],
@@ -54,7 +56,7 @@
       ["lantern", -68, 10, 0], ["lantern", -86, 10, 26], ["lantern", -106, 10, 26], ["lantern", -82, 10, 50], ["lantern", -82, 10, 72], ["lantern", 9, 10, 26], ["lantern", 9, 10, 44], ["lantern", 36, 10, 28], ["lantern", -40, 10, 13], ["lantern", -26, 10, -13], ["lantern", 24, 10, 13], ["lantern", 30, 10, -13],
       ["checkpoint", "CP_BELL_LANDING", -94, 0.1, 27, 8, 6],
 
-      ["prop", "Bench", 50, 0, 7, 0, {}], ["prop", "Bench", 50, 0, -7, 180, {}], ["lantern", 53, 10, 0], ["checkpoint", "CP_LANTERN_WELL", 53, 0.1, 0, 8, 6], ["prop", "GateClosed", 59, 0, 0, -90, {}], ["sign", "sign.slag.soon", 58.4, 9.4, 0, 90, 9, 1.2],
+      ["prop", "Bench", 50, 0, -2, 180, {}], ["lantern", 53, 10, 0], ["checkpoint", "CP_LANTERN_WELL", 53, 0.1, 0, 8, 6], ["prop", "HazardEdge", 59.6, 0, 10, 90, {}], ["sign", "sign.slagchute.down", 59, 11.2, 10, 90, 12, 1.2], ["sign", "sign.to.furnace", 59.4, 9.6, -11, 90, 8, 1.2],
       ["person", "Hawker", "TownsfolkSimple", -34, 0, -12, 20, { "groups": ["Person2"] }], ["person", "Customer", "TownsfolkSimple", 20, 0, 12, 200, { "groups": ["Person0"] }], ["person", "Lampman", "TownsfolkSimple", -20, 0, 12, 170, { "groups": ["Person3"] }],
       ["vent", 12, 8, -34, 1], ["vent", -46, 20, 24, 1],
 

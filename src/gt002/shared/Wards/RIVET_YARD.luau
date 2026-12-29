@@ -68,7 +68,6 @@ return {
 		["sign.rivetyard"] = "RIVET YARD",
 		["sign.beltworkshop"] = "DOV HASK  ·  BELTS",
 		["sign.pantry"] = "SMITHS' PANTRY",
-		["sign.belt.soon"] = "BELT BRIDGE  ·  CLOSED",
 
 		["speaker.Dov"] = "DOV",
 		["speaker.Smith"] = "HOLLIS",
@@ -88,6 +87,6 @@ return {
 		["say.riveter.talk1"] = "Four hundred rivets a shift. I hear them in my sleep. They're cheerful.",
 		["say.riveter.talk2"] = "On UP we work on the underside. Same yard, different boots.",
 		["say.beltboy.talk1"] = "I race the big wheel. The wheel's winning.",
-		["say.beltboy.talk2"] = "The bridge east is shut. Dov says soon. Dov always says soon.",
+		["say.beltboy.talk2"] = "The bridge east goes to the rope people. They let you fall into a net first. For manners.",
 	},
 }

@@ -321,6 +321,11 @@ function WardArt.start()
 			end)
 		end
 		local eager = os.clock()
+		local silhouettes = {}
+		for _, state in states do
+			table.insert(silhouettes, `Far{state.id}`)
+		end
+		UptownArt.bring(silhouettes) -- one that does not come is missing from the view, and nothing else
 		for _, state in states do
 			local ok, meshes = pcall(UptownArt.getMeshes, `Far{state.id}`)
 			for _, mesh in if ok then meshes else {} do

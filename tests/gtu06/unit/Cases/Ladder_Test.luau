@@ -44,9 +44,12 @@ return function(t: any)
 			local catalog = Licenses.of(side)
 			for _, id in catalog.Order do
 				for _, district in catalog.List[id].districts do
-					expect.equal(opened[district], nil)
 					expect.equal(Regions.ofDistrict(district), side)
-					opened[district] = id
+					if side == "UPTOWN" then
+						expect.equal(opened[district], nil) -- above, one licence opens one district
+					end
+					opened[district] = opened[district] or {}
+					opened[district][id] = true
 				end
 			end
 		end
@@ -54,7 +57,7 @@ return function(t: any)
 		for id, template in DeliveryConfig.Templates do
 			count += if template.region == "UPTOWN" then 1 else 0
 			if template.license then
-				if template.license ~= opened[template.district] then
+				if not opened[template.district][template.license] then
 					error(`{id} in {template.district} asks for {template.license}`)
 				end
 			else
@@ -106,8 +109,12 @@ return function(t: any)
 		expect.equal(kinds.HARBOR_FLOUR, "HEAVY HARBOR_COURIER")
 		expect.equal(kinds.SEALED_CRATE, "HEAVY HARBOR_COURIER")
 		local count = 0
-		for _ in kinds do
-			count += 1
+		for id, kind in kinds do
+			if DeliveryConfig.Templates[id].region == "UPTOWN" then
+				count += 1
+			else
+				expect.truthy(kind == "FRAGILE FREERUNNER" or kind == "HEAVY ENFORCER" or kind == "FRAGILE UNDERLORD")
+			end
 		end
 		expect.equal(count, 4)
 	end)

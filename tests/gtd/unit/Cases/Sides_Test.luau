@@ -298,7 +298,9 @@ return function(t: any)
 			local home = Regions.List[side].home
 			local entry = common
 			for name, size in bytes do
-				entry += if table.find(ArtShelf.wardsOf(name), home) then size else 0
+				if not string.find(name, "^Far") then -- the horizon is asked for when the home is there (WardArt)
+					entry += if table.find(ArtShelf.wardsOf(name), home) then size else 0
+				end
 			end
 			print(string.format("[Sides_Test] %s: %.1f MB until its home is drawn, %.1f of them common", side, entry / 1e6, common / 1e6))
 			expect.truthy(entry < 25e6)

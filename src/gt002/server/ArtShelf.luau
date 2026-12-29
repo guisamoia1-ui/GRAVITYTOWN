@@ -278,10 +278,19 @@ local function readWards()
 	for _, name in index.home do
 		add(name, HomeWard.id)
 	end
-	for _, name in index.below or {} do
-		add(name, Regions.List.DOWNTOWN.home)
-	end
 	for ward in index.wards do
+		for other in index.wards do -- silhouettes are seen from everywhere on their side, and only there
+			if CityMap.regionOf(other) == CityMap.regionOf(ward) then
+				add(`Far{ward}`, other)
+			end
+		end
+		if CityMap.regionOf(ward) == "DOWNTOWN" then
+			for _, name in index.below or {} do
+				add(name, ward)
+			end
+		else
+			add(`Far{ward}`, HomeWard.id)
+		end
 		add(`Shell{ward}`, ward)
 		for _, name in HttpService:JSONDecode((data:WaitForChild(`Ward.{ward}`) :: StringValue).Value).modules do
 			add(name, ward)

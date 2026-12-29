@@ -559,7 +559,7 @@ local function cycle()
 	local geared = player:GetAttribute("TestRole") == "WANDERER"
 	ask:InvokeServer("everything", geared)
 	task.wait(0.5)
-	local id = folder:GetAttribute("Only") :: string
+	local id = (folder:WaitForChild("Only") :: StringValue).Value
 	local template = DeliveryConfig.Templates[id]
 	local from, to = (Terminals.getPart(template.origin) :: BasePart).Position, (Terminals.getPart(template.destination) :: BasePart).Position
 	for _, plan in { { "DOWN", "guide" }, { "UP", "guide" }, { "DOWN", "covered" }, { "UP", "covered" } } do
@@ -634,7 +634,7 @@ local function links()
 			return template.express
 		end) }
 	end
-	local onlyGates = folder:GetAttribute("Only") :: string -- LINKS: these gates alone, or all of this side
+	local onlyGates = (folder:WaitForChild("Only") :: StringValue).Value -- LINKS: these gates alone, or all of this side
 	for turn, id in wanted do
 		local template = DeliveryConfig.Templates[id]
 		place((Terminals.getPart(template.origin) :: BasePart).Position + HIP)
@@ -778,7 +778,7 @@ local function courier()
 	local licensed = false
 	for _, id in ids do
 		local template = DeliveryConfig.Templates[id]
-		local only = folder:GetAttribute("Only")
+		local only = (folder:WaitForChild("Only") :: StringValue).Value
 		if only ~= "" and only ~= id then
 			continue
 		end

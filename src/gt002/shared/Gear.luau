@@ -40,9 +40,11 @@ Gear.List = {
 	-- Downtown: the same places on the body and the same numbers, from another workshop.
 	SCRAP_DIAL = { id = "SCRAP_DIAL", faction = "DOWNTOWN", slot = "CONTROL", price = 300, motion = { AirControl = 1.15 }, asset = "GearScrapDial" },
 	RIVETLINE = { id = "RIVETLINE", faction = "DOWNTOWN", slot = "ANCHOR", price = 650, license = "SMUGGLER", motion = { AnchorRange = 15, AnchorCooldown = 0.65 }, asset = "GearRivetline" },
+	DUAL_COIL = { id = "DUAL_COIL", faction = "DOWNTOWN", slot = "CONTROL", price = 1100, license = "FREERUNNER", motion = { AirControl = 1.3 }, asset = "GearDualCoil" },
+	SHOCK_CRATE = { id = "SHOCK_CRATE", faction = "DOWNTOWN", slot = "CARGO", price = 1300, license = "FREERUNNER", motion = {}, impact = 0.5, asset = "GearShockCrate" },
 } :: { [string]: Item }
 
-local DOWNTOWN = { "SCRAP_DIAL", "RIVETLINE" } -- only what a counter sells already
+local DOWNTOWN = { "SCRAP_DIAL", "RIVETLINE", "DUAL_COIL", "SHOCK_CRATE" } -- only what a counter sells already
 
 -- The pieces of one side, in the order of the catalogue.
 function Gear.orderOf(faction: string?): { string }

@@ -1,0 +1,66 @@
+{
+  "id": "FURNACE_ROW",
+  "district": "RUST_DISTRICT",
+  "about": "A square in front of a furnace that has never been let out. Measured from its middle: x east, z south, y 0 is -405. The Slag Stair and the Slag Chute come down in the north; the way to the sump and the corridor to the Ropeworks leave in the south. Links are written in world coordinates.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "BAZAAR_EDGE", 505, -335, -126, "+x", 7, 9],
+      ["gate", "SLAG_STAIR", "TIN_BAZAAR", "FURNACE_ROW", [501, -335, -126], [509, -335, -126], [505, 506.2, -335.6, -325.6, -129.6, -122.4]],
+      ["hall", "SlagStair", "BAZAAR_EDGE", "SLAG_LANDING", {}],
+      ["floor", "SlagChuteFoot", 505, 519, -405, -112, -98, {}],
+      ["drop", "SlagChute", 505, 519, -405, -323, -112, -98, [["-x", -112, -98, -336, -324], ["+x", -112, -98, -406, -394]], { "ground": true }],
+      ["gate", "SLAG_CHUTE", "TIN_BAZAAR", "FURNACE_ROW", [501, -335, -105], [510, -335, -105], [505, 506.2, -335.6, -323.6, -112, -98], { "leap": true }],
+      ["shortcut", "DOWN", [503, -335, -105], [523, -405, -105]], ["shortcut", "UP", [523, -405, -105], [501, -335, -105]],
+      ["prop", "ShaftRing", 512, -389, -105, 0, {}], ["prop", "ShaftRing", 512, -372, -105, 0, {}], ["prop", "ShaftRing", 512, -355, -105, 0, {}],
+      ["lantern", 530, -341, -126], ["lantern", 556, -358, -126], ["lantern", 582, -375, -126], ["lantern", 606, -393, -126]
+    ] },
+    { "frame": [600, -405, -60, 0], "do": [
+      ["deck", "Row", 0, 22, [
+        ["open", -40, 40, -18, 14, { "lamps": 26, "rings": 24 }],
+        ["cover", -60, -40, -28, 24, {}],
+        ["cover", 40, 60, -28, 24, {}],
+        ["cover", -40, 40, 14, 24, {}],
+        ["cover", -40, -14, -28, -18, {}],
+        ["cover", 14, 40, -28, -18, {}],
+        ["solid", -14, 14, -44, -18, {}],
+        ["row", -46, -14, -44, -28, { "dir": "+z", "types": ["SA", "SD"] }],
+        ["cover", -60, -46, -44, -28, {}],
+        ["cover", -81, -60, -52, -28, {}],
+        ["cover", 14, 28, -72, -28, {}],
+        ["row", 28, 60, -44, -28, { "dir": "+z", "types": ["SD", "SA"] }],
+        ["row", -60, -40, 24, 40, { "types": ["SD"] }],
+        ["cover", -40, -26, 24, 40, {}],
+        ["room", -26, 0, 24, 43, { "door": -12, "high": 13, "wide": 8 }],
+        ["cover", 0, 14, 24, 40, {}],
+        ["room", 14, 36, 24, 43, { "door": 25, "high": 12, "wide": 7 }],
+        ["row", 36, 48, 24, 40, { "types": ["SA"] }],
+        ["cover", 48, 60, 24, 40, {}]
+      ], { "piers": -120, "portals": [["SLAG_LANDING", 14, -66, "-x", 7, 9], ["CHUTE_FOOT", -81, -45, "-x", 14, 10], ["OVERFLOW_HEAD", -33, 40, "+z", 14, 10], ["SUMP_HEAD", 7.5, 40, "+z", 7, 9], ["CABLE_FOOT", 55, 40, "+z", 7, 9]] }],
+      ["gate", "SUMP_STAIR", "FURNACE_ROW", "COPPER_SUMP", [7.5, 0, 36], [7.5, 0, 44], [3.9, 11.1, -0.6, 9.4, 40, 41.2]],
+      ["gate", "OVERFLOW", "FURNACE_ROW", "COPPER_SUMP", [-33, 0, 36], [-33, 0, 45], [-40, -26, -0.6, 11.4, 40, 41.2], { "leap": true }],
+      ["gate", "CABLE_CORRIDOR", "FURNACE_ROW", "ROPEWORKS", [55, 0, 36], [55, 0, 44], [51.4, 58.6, -0.6, 9.4, 40, 41.2]],
+      ["shortcut", "DOWN", [-33, 0, 38], [-33, -85, 58]],
+
+      ["box", "FurnaceWall", -14, -11.4, 0, 23, -44, -18.6, { "look": "block", "mat": "LowBrickDark" }], ["box", "FurnaceWall", 11.4, 14, 0, 23, -44, -18.6, { "look": "block", "mat": "LowBrickDark" }], ["box", "FurnaceWall", -11.4, 11.4, 0, 23, -44, -41.7, { "look": "block", "mat": "LowBrickDark" }],
+      ["prop", "BlastFurnace", 0, 0, -30.2, 0, {}], ["light", 0, 5, -14, 34, 1.6], ["vent", 0, 60, -30, 2.4],
+      ["prop", "HazardEdge", -80.6, 0, -45, -90, {}], ["sign", "sign.slagchute.up", -80, 11.2, -45, -90, 12, 1.2], ["prop", "HazardEdge", -33, 0, 39.6, 0, {}], ["sign", "sign.overflow.down", -33, 11.2, 39, 0, 12, 1.2],
+      ["sign", "sign.rust.to.bazaar", 14.6, 9.6, -66, -90, 8, 1.2], ["sign", "sign.to.sump", 7.5, 9.6, 39.4, 0, 7.4, 1.2], ["sign", "sign.to.ropeworks", 55, 9.6, 39.4, 0, 8, 1.2], ["sign", "sign.furnacerow", 0, 11.4, -17.7, 0, 13, 1.6],
+
+      ["box", "Counter", -17, -7, 0, 3, 31.2, 33, { "look": "counter" }], ["terminal", "SHIFT_HUT", -12, 0, 28], ["person", "Harl", "CafeRegular", -12, 0, 36, 0, {}], ["prop", "GoodsShelf", -22, 0, 41.6, 180, {}], ["prop", "GaugeWall", -9, 0, 42, 180, { "scale": 0.9 }], ["prop", "Desk", -22.6, 0, 33, 90, {}],
+      ["lantern", -17, 13, 29], ["lantern", -7, 13, 29], ["sign", "sign.shifthut", -12, 11.4, 23.6, 0, 14, 1.4],
+      ["box", "Counter", 20, 30, 0, 3, 31.2, 33, { "look": "counter" }], ["terminal", "ASH_TABLE", 25, 0, 28], ["prop", "Oven", 21, 0, 40.4, 180, {}], ["prop", "BreadRack", 31, 0, 41.4, 180, {}], ["prop", "CafeTable", 17.8, 0, 28.4, 0, {}],
+      ["lantern", 20, 12, 29], ["lantern", 30, 12, 29], ["sign", "sign.ashtable", 25, 10.7, 23.6, 0, 13, 1.4],
+
+      ["prop", "SlagLadle", -22, 0, -6, 0, {}], ["prop", "SlagLadle", 22, 0, -7, 0, {}], ["prop", "CoalHeap", -33, 0, -11, 20, {}], ["prop", "CoalHeap", 34, 0, -12, 140, { "scale": 1.2 }], ["prop", "Cart", -30, 0, 6, 60, {}], ["prop", "Barrels", 33, 0, 7, 0, {}], ["prop", "Anvil", 12, 0, 6, 30, {}], ["prop", "ScrapHeap", -14, 0, 8, 0, { "scale": 0.8 }],
+      ["prop", "Bench", -52, 0, 20, 180, {}], ["prop", "Bench", 52, 0, -24, 0, {}], ["prop", "PipeRun", -30, 15, -27.4, 180, {}], ["prop", "PipeRun", 44, 14, -27.4, 180, {}], ["prop", "SteamPipe", -57.6, 0, -10, 0, {}], ["prop", "SteamPipe", 57.6, 0, 12, 0, {}], ["prop", "Banner2", -40, 20, -4, 90, {}], ["prop", "Banner2", 40, 20, -4, -90, {}],
+      ["prop", "GateClosed", 59, 0, -4, -90, {}], ["sign", "sign.oreline.soon", 58.4, 9.4, -4, 90, 9, 1.2],
+      ["lantern", -50, 10, -14], ["lantern", -50, 10, 6], ["lantern", 50, 10, -14], ["lantern", 50, 10, 8], ["lantern", -30, 10, 19], ["lantern", 30, 10, 19], ["lantern", 7, 10, 32], ["lantern", -33, 10, 32], ["lantern", 54, 10, 30], ["lantern", 21, 10, -36], ["lantern", 21, 10, -58], ["lantern", -53, 10, -36], ["lantern", -70, 10, -40], ["lantern", -28, 10, -23], ["lantern", 30, 10, -23],
+      ["checkpoint", "CP_SLAG_LANDING", 21, 0.1, -34, 8, 6], ["checkpoint", "CP_FURNACE", 50, 0.1, 14, 8, 6],
+      ["person", "Stoker", "TownsfolkSimple", -24, 0, -23, 180, { "groups": ["Person1"] }], ["person", "Ashgirl", "TownsfolkSimple", 34, 0, 18, 20, { "groups": ["Person4"] }], ["person", "Tallyman", "TownsfolkSimple", -52, 0, -2, 250, { "groups": ["Person3"] }],
+      ["vent", -34, 26, -36, 1], ["vent", 42, 24, -36, 1.2],
+
+      ["cliff", 34, 104, -60, 74, -112, -48, {}],
+      ["bounds", -84, 64, -14, 64, -54, 46], ["bounds", 12, 30, -14, 24, -76, -50], ["bounds", -98, 16, -12, 88, -76, -54], ["bounds", -98, -80, -12, 88, -56, -34]
+    ] }
+  ]
+}

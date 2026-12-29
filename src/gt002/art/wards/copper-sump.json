@@ -1,0 +1,71 @@
+{
+  "id": "COPPER_SUMP",
+  "district": "RUST_DISTRICT",
+  "about": "The lowest place of the Rust District: pumps and gauges around a cistern whose water falls up. Measured from the cistern: x east, z south, y 0 is -490. The Sump Stair and the Overflow come down in the north, the Winch Stair and the Winch Shaft in the south. Links are written in world coordinates.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "FURNACE_EDGE", 607.5, -405, -20, "+z", 7, 9],
+      ["gate", "SUMP_STAIR", "FURNACE_ROW", "COPPER_SUMP", [607.5, -405, -24], [607.5, -405, -16], [603.9, 611.1, -405.6, -395.6, -20, -18.8]],
+      ["tower", "SumpStair", 598, -2, -490, -405, [[0, "+z", "SUMP_STAIR_FOOT"], [10, "-z", "SUMP_STAIR_TOP"]], { "start": 1, "half": 13, "rise": 8.5, "mat": "LowBrick" }],
+      ["hall", "SumpStairHead", "FURNACE_EDGE", "SUMP_STAIR_TOP", {}], ["hall", "SumpStairFoot", "SUMP_STAIR_FOOT", "STAIR_LANDING", {}], ["lantern", 598, -394.5, -2],
+      ["pier", "SumpStairPier", 590, 606, -600, -491, -10, 6],
+      ["floor", "OverflowFoot", 560, 574, -490, -20, -6, {}],
+      ["drop", "Overflow", 560, 574, -490, -393, -20, -6, [["-z", 560, 574, -406, -394], ["+z", 560, 574, -491, -479]], { "ground": true }],
+      ["gate", "OVERFLOW", "FURNACE_ROW", "COPPER_SUMP", [567, -405, -24], [567, -405, -15], [560, 574, -405.6, -393.6, -20, -18.8], { "leap": true }],
+      ["shortcut", "UP", [567, -490, -4], [567, -405, -22]],
+      ["prop", "ShaftRing", 567, -474, -13, 0, {}], ["prop", "ShaftRing", 567, -457, -13, 0, {}], ["prop", "ShaftRing", 567, -440, -13, 0, {}], ["prop", "ShaftRing", 567, -423, -13, 0, {}],
+
+      ["portal", "ROPEWORKS_EDGE", 550, -350, 132.5, "-x", 7, 9],
+      ["gate", "WINCH_STAIR", "ROPEWORKS", "COPPER_SUMP", [554, -350, 132.5], [546, -350, 132.5], [548.8, 550, -350.6, -340.6, 128.9, 136.1]],
+      ["tower", "WinchStair", 523, 123, -490, -350, [[0, "-z", "WINCH_STAIR_FOOT"], [17, "+x", "WINCH_STAIR_TOP"]], { "start": 3, "half": 13, "rise": 8.24, "mat": "LowSheet" }],
+      ["hall", "WinchStairHead", "ROPEWORKS_EDGE", "WINCH_STAIR_TOP", {}], ["hall", "WinchStairFoot", "WINCH_STAIR_FOOT", "WINCH_LANDING", {}], ["lantern", 523, -339.5, 123],
+      ["pier", "WinchStairPier", 515, 531, -600, -491, 115, 131],
+      ["floor", "WinchShaftFoot", 590, 604, -490, 113, 127, {}],
+      ["drop", "WinchShaft", 590, 604, -490, -338, 113, 127, [["+z", 590, 604, -351, -339], ["-z", 590, 604, -491, -479]], { "ground": true }],
+      ["gate", "WINCH_SHAFT", "ROPEWORKS", "COPPER_SUMP", [597, -350, 131], [597, -350, 122], [590, 604, -350.6, -338.6, 125.8, 127], { "leap": true }],
+      ["shortcut", "UP", [597, -490, 111], [597, -350, 129]],
+      ["prop", "ShaftRing", 597, -472, 120, 0, {}], ["prop", "ShaftRing", 597, -452, 120, 0, {}], ["prop", "ShaftRing", 597, -432, 120, 0, {}], ["prop", "ShaftRing", 597, -412, 120, 0, {}], ["prop", "ShaftRing", 597, -392, 120, 0, {}], ["prop", "ShaftRing", 597, -370, 120, 0, {}]
+    ] },
+    { "frame": [560, -490, 60, 0], "do": [
+      ["deck", "Sump", 0, 22, [
+        ["open", -30, 30, -19, 19, { "lamps": 28, "rings": 24 }],
+        ["cover", -50, -30, -27, 27, {}],
+        ["cover", 30, 50, -27, 27, {}],
+        ["cover", -30, 30, -27, -19, {}],
+        ["cover", -30, 30, 19, 27, {}],
+        ["row", -50, 0, -43, -27, { "dir": "+z", "types": ["SD", "SC", "SB"] }],
+        ["cover", 0, 14, -66, -27, {}],
+        ["solid", 14, 22, -43, -27, {}],
+        ["cover", 22, 36, -43, -27, {}],
+        ["row", 36, 50, -43, -27, { "dir": "+z", "types": ["SE"] }],
+        ["row", -50, -34, 27, 43, { "types": ["SC"] }],
+        ["cover", -34, -20, 27, 43, {}],
+        ["room", -20, 6, 27, 48, { "door": -7, "high": 13, "wide": 8 }],
+        ["row", 6, 30, 27, 43, { "types": ["SB", "SF"] }],
+        ["cover", 30, 44, 27, 53, {}],
+        ["solid", 44, 50, 27, 43, {}],
+        ["room", 50, 72, -12, 12, { "dir": "-x", "door": 0, "high": 11, "wide": 7 }]
+      ], { "piers": -110, "portals": [["STAIR_LANDING", 28.5, -43, "-z", 7, 9], ["OVERFLOW_FOOT", 7, -66, "-z", 14, 10], ["WINCH_LANDING", -27.5, 43, "+z", 7, 9], ["WINCH_FOOT", 37, 53, "+z", 14, 10]] }],
+      ["box", "PipeStore", 14, 22, 0, 22, -43, -27, { "look": "block", "mat": "LowSheet" }], ["box", "ValveStore", 44, 50, 0, 20, 27, 43, { "look": "block", "mat": "LowSheet" }],
+
+      ["prop", "Cistern", 0, 0, 0, 0, {}],
+      ["prop", "HazardEdge", 7, 0, -65.6, 180, {}], ["sign", "sign.overflow.up", 7, 11.2, -65, 180, 12, 1.2], ["prop", "HazardEdge", 37, 0, 52.6, 0, {}], ["sign", "sign.winchshaft.up", 37, 11.2, 52, 0, 12, 1.2],
+      ["sign", "sign.sump.to.furnace", 28.5, 9.6, -42.4, 180, 9, 1.2], ["sign", "sign.sump.to.ropes", -27.5, 9.6, 42.4, 0, 8, 1.2], ["sign", "sign.coppersump", 0, 9.4, -26.6, 180, 13, 1.4],
+
+      ["box", "Counter", -12, -2, 0, 3, 34.2, 36, { "look": "counter" }], ["terminal", "PUMP_HOUSE", -7, 0, 31], ["person", "Ysolde", "CafeRegular", -7, 0, 39, 0, {}], ["prop", "GaugeWall", -7, 0, 47, 180, {}], ["prop", "Pump", 3, 0, 41, 180, { "scale": 0.8 }], ["prop", "GoodsShelf", -16.6, 0, 46.4, 180, {}],
+      ["lantern", -12, 13, 32], ["lantern", -2, 13, 32], ["sign", "sign.pumphouse", -7, 11.4, 26.6, 0, 14, 1.4],
+      ["terminal", "LENS_BENCH", 56, 0, 0], ["box", "Counter", 60.2, 62, 0, 3, -6, 6, { "look": "counter" }], ["prop", "GoodsShelf", 70.6, 0, -6, 90, {}], ["prop", "GoodsShelf", 70.6, 0, 6, 90, {}], ["prop", "JarShelf", 56, 0, -10.8, 0, {}], ["person", "Glazier", "TownsfolkSimple", 57.4, 0, 7.6, 60, { "groups": ["Person2"] }],
+      ["lantern", 57, 11, -7], ["lantern", 57, 11, 7], ["sign", "sign.lensbench", 49.6, 10.2, 0, 90, 13, 1.4],
+
+      ["prop", "Pump", -22, 0, -13, 0, {}], ["prop", "Pump", 22, 0, 13, 180, {}], ["prop", "PipeRun", -20, 15, -26.4, 180, {}], ["prop", "PipeRun", 18, 15, 26.4, 0, {}], ["prop", "SteamPipe", -47.6, 0, -16, 0, {}], ["prop", "SteamPipe", 47.6, 0, -22, 0, {}], ["prop", "Barrels", -38, 0, -21, 0, {}], ["prop", "CisternTank", -43, 0, 20, 0, { "scale": 0.8 }], ["prop", "Puddle", -18, 0, 9, 0, {}], ["prop", "Puddle", 17, 0, -10, 0, {}], ["prop", "Puddle", -36, 0, 4, 0, {}], ["prop", "ScrapHeap", 24, 0, -15, 0, { "scale": 0.7 }], ["prop", "Bench", -46, 0, 2, 90, {}],
+      ["prop", "GateClosed", 49, 0, 20, -90, {}], ["sign", "sign.copperdeep.soon", 48.4, 9.4, 20, 90, 9, 1.2],
+      ["lantern", -40, 10, -10], ["lantern", -40, 10, 12], ["lantern", 40, 10, -14], ["lantern", 40, 10, 8], ["lantern", 0, 10, -23], ["lantern", 0, 10, 23], ["lantern", 7, 10, -38], ["lantern", 7, 10, -56], ["lantern", 29, 10, -35], ["lantern", -27, 10, 35], ["lantern", 37, 10, 34], ["lantern", 37, 10, 46], ["light", 0, 10, 0, 30, 1.1],
+      ["checkpoint", "CP_SUMP_STAIR", 29, 0.1, -32, 8, 6], ["checkpoint", "CP_SUMP_WINCH", -27, 0.1, 32, 8, 6],
+      ["person", "Drainer", "TownsfolkSimple", -36, 0, -12, 160, { "groups": ["Person0"] }], ["person", "Gaugeboy", "TownsfolkSimple", 26, 0, 23, 30, { "groups": ["Person4"] }],
+      ["vent", -30, 24, -35, 1], ["vent", 18, 24, 35, 1],
+
+      ["cliff", -98, -58, -60, 72, -46, 30, {}],
+      ["bounds", -54, 74, -14, 34, -68, 55], ["bounds", -2, 54, -12, 102, -84, -43], ["bounds", -52, -9, -12, 156, 43, 78], ["bounds", 28, 46, -12, 156, 43, 69]
+    ] }
+  ]
+}

@@ -113,7 +113,6 @@ return {
 		["sign.bazaar"] = "TIN BAZAAR",
 		["sign.scales"] = "THE SCALES  ·  TIN",
 		["sign.pims"] = "PIM'S OVEN  ·  NO CREDIT",
-		["sign.slag.soon"] = "TO THE RUST  ·  CLOSED",
 
 		["speaker.Marguerite"] = "MARGUERITE",
 		["speaker.Pim"] = "PIM",

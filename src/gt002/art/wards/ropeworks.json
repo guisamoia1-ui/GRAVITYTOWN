@@ -1,0 +1,68 @@
+{
+  "id": "ROPEWORKS",
+  "district": "RUST_DISTRICT",
+  "about": "One long shed where every net of the lower city is made. Measured from its middle: x east, z south, y 0 is -350. The Belt stair and the Belt Drop come down in the north, the corridor from the furnace comes up in the north-east; the Winch Stair and the Winch Shaft go down to the sump. Links are written in world coordinates.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "YARD_EDGE", 487, -260, 80, "+x", 7, 9],
+      ["gate", "BELT_BRIDGE", "RIVET_YARD", "ROPEWORKS", [483, -260, 80], [491, -260, 80], [487, 488.2, -260.6, -250.6, 76.4, 83.6]],
+      ["hall", "BeltBridgeStair", "YARD_EDGE", "BELT_LANDING", {}],
+      ["floor", "BeltDropFoot", 614, 628, -350, 87, 101, {}],
+      ["drop", "BeltDrop", 614, 628, -350, -248, 87, 101, [["-x", 87, 101, -261, -249], ["+x", 87, 101, -351, -339]], { "ground": true }],
+      ["gate", "BELT_DROP", "RIVET_YARD", "ROPEWORKS", [610, -260, 94], [619, -260, 94], [614, 615.2, -260.6, -248.6, 87, 101], { "leap": true }],
+      ["shortcut", "DOWN", [612, -260, 94], [632, -350, 94]], ["shortcut", "UP", [632, -350, 94], [610, -260, 94]],
+      ["prop", "ShaftRing", 621, -334, 94, 0, {}], ["prop", "ShaftRing", 621, -316, 94, 0, {}], ["prop", "ShaftRing", 621, -298, 94, 0, {}], ["prop", "ShaftRing", 621, -280, 94, 0, {}],
+      ["lantern", 515, -266, 80], ["lantern", 547, -287, 80], ["lantern", 580, -309, 80], ["lantern", 612, -331, 80],
+
+      ["portal", "FURNACE_EDGE", 655, -405, -20, "+z", 7, 9],
+      ["gate", "CABLE_CORRIDOR", "FURNACE_ROW", "ROPEWORKS", [655, -405, -24], [655, -405, -16], [651.4, 658.6, -405.6, -395.6, -20, -18.8]],
+      ["hall", "CableCorridor", "FURNACE_EDGE", "CORRIDOR_LANDING", {}],
+      ["lantern", 655, -390, 10], ["lantern", 655, -378, 42], ["lantern", 655, -366, 74], ["lantern", 655, -354, 106]
+    ] },
+    { "frame": [625, -350, 160, 0], "do": [
+      ["deck", "Shed", 0, 22, [
+        ["cover", -75, -61, -33, 17, {}],
+        ["cover", -61, 3, -17, -9, {}],
+        ["cover", 3, 37, -33, -9, {}],
+        ["cover", 37, 61, -17, -9, {}],
+        ["cover", 61, 75, -17, 17, {}],
+        ["cover", 3, 20, -86, -33, {}],
+        ["row", -61, -35, -33, -17, { "dir": "+z", "types": ["SC", "SF"] }],
+        ["cover", -35, -21, -33, -17, {}],
+        ["row", -21, 3, -33, -17, { "dir": "+z", "types": ["SB", "SF"] }],
+        ["row", 37, 75, -33, -17, { "dir": "+z", "types": ["SC", "SA", "SF"] }],
+        ["open", -61, 61, -9, 9, { "lamps": 30, "rings": 24 }],
+        ["cover", -5, 5, -9, 9, {}],
+        ["cover", -61, 61, 9, 17, {}],
+        ["row", -75, -55, 17, 33, { "types": ["SD"] }],
+        ["room", -55, -29, 17, 38, { "door": -42, "high": 13, "wide": 8 }],
+        ["row", -29, -5, 17, 33, { "types": ["SB", "SF"] }],
+        ["open", -5, 47, 17, 31, { "lamps": 24, "rings": 20 }],
+        ["room", 47, 73, 17, 38, { "door": 60, "high": 12, "wide": 7 }]
+      ], { "piers": -90, "portals": [["BELT_LANDING", 3, -80, "-x", 7, 9], ["BELT_FOOT", 3, -66, "-x", 14, 10], ["CORRIDOR_LANDING", 30, -33, "-z", 7, 9], ["WINCH_HEAD", -75, -27.5, "-x", 7, 9], ["WINCH_SHAFT_HEAD", -28, -33, "-z", 14, 10]] }],
+      ["gate", "WINCH_STAIR", "ROPEWORKS", "COPPER_SUMP", [-71, 0, -27.5], [-79, 0, -27.5], [-76.2, -75, -0.6, 9.4, -31.1, -23.9]],
+      ["gate", "WINCH_SHAFT", "ROPEWORKS", "COPPER_SUMP", [-28, 0, -29], [-28, 0, -38], [-35, -21, -0.6, 11.4, -34.2, -33], { "leap": true }],
+      ["shortcut", "DOWN", [-28, 0, -31], [-28, -140, -51]],
+
+      ["prop", "HazardEdge", 3.4, 0, -66, -90, {}], ["sign", "sign.beltdrop.up", 4, 11.2, -66, -90, 12, 1.2], ["prop", "HazardEdge", -28, 0, -32.6, 180, {}], ["sign", "sign.winchshaft.down", -28, 11.2, -32, 180, 12, 1.2],
+      ["sign", "sign.ropes.to.yard", 3.6, 9.6, -80, -90, 8, 1.2], ["sign", "sign.ropes.to.furnace", 30, 9.6, -32.4, 180, 9, 1.2], ["sign", "sign.ropes.to.sump", -74.4, 9.6, -27.5, -90, 8, 1.2], ["sign", "sign.ropeworks", 0, 9.4, -9.4, 0, 9, 1.4],
+
+      ["box", "Counter", -47, -37, 0, 3, 24.2, 26, { "look": "counter" }], ["terminal", "LONG_SHED", -42, 0, 21], ["person", "Nell", "Greengrocer", -42, 0, 29, 0, {}], ["prop", "RopeShelf", -48, 0, 36.6, 180, {}], ["prop", "RopeShelf", -37, 0, 36.6, 180, {}], ["prop", "Spools", -52, 0, 23, 0, {}],
+      ["lantern", -47, 13, 22], ["lantern", -37, 13, 22], ["sign", "sign.longshed", -42, 11.4, 16.6, 0, 14, 1.4],
+      ["box", "Counter", 55, 65, 0, 3, 24.2, 26, { "look": "counter" }], ["terminal", "SPLICE", 60, 0, 21], ["person", "Binder", "TownsfolkSimple", 51.4, 0, 22, 250, { "groups": ["Person3"] }], ["prop", "GoodsShelf", 55, 0, 36.6, 180, {}], ["prop", "RopeShelf", 65, 0, 36.6, 180, {}], ["prop", "Lashed", 69, 0, 22, 0, {}],
+      ["lantern", 55, 12, 22], ["lantern", 65, 12, 22], ["sign", "sign.splice", 60, 10.7, 16.6, 0, 13, 1.4],
+
+      ["prop", "RopeWalk", -33, 0, 0, 0, {}], ["prop", "RopeWalk", 32, 0, 0, 180, {}],
+      ["prop", "NetRack", 8, 0, 25, 0, {}], ["prop", "NetRack", 20, 0, 22, 12, {}], ["prop", "Winch", 31, 0, 28, 180, {}], ["prop", "RopeDrum", 41, 0, 25, 20, {}], ["prop", "RopeDrum", -68, 0, -4, 90, {}], ["prop", "Winch", -68, 0, 9, 90, {}], ["prop", "RopeDrum", 11.4, 0, -40, 90, { "scale": 0.8 }], ["prop", "Spools", 26, 0, -22, 0, {}], ["prop", "Crane", 45, 0, 29, 0, { "scale": 0.7 }],
+      ["prop", "PipeRun", -48, 15, -17.4, 180, {}], ["prop", "PipeRun", -16, 15, 17.4, 0, {}], ["prop", "Drapes", -50, 21, 0, 90, {}], ["prop", "Drapes", -16, 20, 0, 90, {}], ["prop", "Drapes", 16, 21, 0, 90, {}], ["prop", "Drapes", 50, 20, 0, 90, {}], ["prop", "Banner2", 61, 20, 6, -90, {}], ["prop", "Bench", 14, 0, -13, 180, {}],
+      ["prop", "GateClosed", 74, 0, 0, -90, {}], ["sign", "sign.spangate.soon", 73.4, 9.4, 0, 90, 9, 1.2],
+      ["lantern", -68, 10, -24], ["lantern", -68, 10, 3], ["lantern", -28, 10, -26], ["lantern", -48, 10, -13], ["lantern", -14, 10, -13], ["lantern", 11, 10, -26], ["lantern", 11, 10, -50], ["lantern", 11, 10, -70], ["lantern", 30, 10, -26], ["lantern", 48, 10, -13], ["lantern", 68, 10, -8], ["lantern", 68, 10, 10], ["lantern", -20, 10, 13], ["lantern", 20, 10, 13], ["lantern", 44, 10, 13],
+      ["checkpoint", "CP_BELT_LANDING", 12, 0.1, -28, 8, 6], ["checkpoint", "CP_WINCH_HEAD", -68, 0.1, -16, 8, 6],
+      ["person", "Backwalker", "TownsfolkSimple", -20, 0, -13, 180, { "groups": ["Person0"] }], ["person", "Netgirl", "TownsfolkSimple", 14, 0, 13, 0, { "groups": ["Person1"] }],
+      ["vent", -48, 24, -25, 1], ["vent", 56, 24, -25, 1],
+
+      ["cliff", 46, 110, -60, 64, -104, -38, {}],
+      ["bounds", -78, 78, -14, 34, -36, 40], ["bounds", 1, 22, -12, 30, -88, -36], ["bounds", -140, 1, -12, 106, -88, -75], ["bounds", -12, 5, -12, 106, -75, -57], ["bounds", 24, 36, -60, 14, -182, -36]
+    ] }
+  ]
+}
