@@ -55,6 +55,9 @@ end)
 local folder = Instance.new("Folder")
 folder.Name = "WorldTest"
 folder:SetAttribute("Scenes", args.scenes or "DIVIDE")
+local signals = Instance.new("Folder")
+signals.Name = "Signals"
+signals.Parent = folder
 folder:SetAttribute("Real", args.half == 0) -- the clock of the game, which no scene may set: every wait for a turn is longer
 local report = Instance.new("RemoteEvent")
 report.Name = "Report"
@@ -69,7 +72,10 @@ report.OnServerEvent:Connect(function(player, kind, a, b, c, d)
 	if kind == "check" then
 		check(a, `{role}: {b}`, c == true, tostring(d))
 	elseif kind == "mark" then
-		folder:SetAttribute(`{role}_{a}`, b or true)
+		local signal = signals:FindFirstChild(`{role}_{a}`) or Instance.new("Configuration") -- one thing for each: the attributes of one instance have 1024 bytes
+		signal.Name = `{role}_{a}`
+		signal:SetAttribute("Value", b or true)
+		signal.Parent = signals
 	elseif kind == "measure" then
 		measures[a] = b
 	elseif kind == "diary" then
@@ -181,11 +187,8 @@ folder.Parent = ReplicatedStorage
 task.spawn(function()
 	local limit = os.clock() + (args.seconds or 900)
 	local quiet, last = os.clock(), 0
-	while folder:GetAttribute("ABOVE_end") == nil or (byRole.BELOW and byRole.BELOW.Parent and folder:GetAttribute("BELOW_end") == nil) do
-		local marks = 0
-		for _ in folder:GetAttributes() do
-			marks += 1
-		end
+	while signals:FindFirstChild("ABOVE_end") == nil or (byRole.BELOW and byRole.BELOW.Parent and signals:FindFirstChild("BELOW_end") == nil) do
+		local marks = #signals:GetChildren()
 		if marks + #checks + #diary ~= last then
 			quiet, last = os.clock(), marks + #checks + #diary
 		end

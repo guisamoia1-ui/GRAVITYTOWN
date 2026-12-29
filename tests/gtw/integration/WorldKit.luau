@@ -109,16 +109,20 @@ end
 function T.mark(name: string, value: any?)
 	report:FireServer("mark", signal(name), value)
 end
+function T.heard(key: string): any
+	local came = folder:WaitForChild("Signals"):FindFirstChild(key)
+	return came and came:GetAttribute("Value")
+end
 function T.await(name: string, seconds: number?): any
 	local key = `{T.other}_{signal(name)}`
 	local limit = (seconds or 60) * T.slow
 	local came = T.until_(limit, function()
-		return folder:GetAttribute(key) ~= nil
+		return T.heard(key) ~= nil
 	end)
 	if not came then
 		T.check("SETUP", `"{T.other} {name}" in time`, false, `within {limit} s`)
 	end
-	return folder:GetAttribute(key)
+	return T.heard(key)
 end
 function T.meet(name: string, seconds: number?)
 	T.mark(name)
