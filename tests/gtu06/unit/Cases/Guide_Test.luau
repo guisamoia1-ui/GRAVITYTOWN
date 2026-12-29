@@ -43,7 +43,7 @@ return function(t: any)
 		expect.truthy((step.point - places.upper).Magnitude < 1)
 	end)
 
-	test("who is out on the street when it turns is led along it to the next roof", function()
+	test("who is out on the street when it turns is led along it to the next roof, or to a pad that lifts them on", function()
 		local roofs = { places.dispatch, places.mara, places.clock, places.garden, places.marketFront, places.shelter, places.awning, places.mouth, places.mouthWest, places.porch }
 		for _, target in { Vector3.new(-246, 91, -55), Vector3.new(90, 0, -21), Vector3.new(-160, -16, 73) } do
 			local way = Wayfinder.to(Atlas.map, target, "UP") :: any
@@ -61,6 +61,7 @@ return function(t: any)
 					for _, roof in roofs do
 						arrived = arrived or ((at - HIP - roof) * Vector3.new(1, 0, 1)).Magnitude < 2
 					end
+					arrived = arrived or (step.leap == "UP" and (step.point + HIP - at).Magnitude < 2)
 					if arrived then
 						break
 					end

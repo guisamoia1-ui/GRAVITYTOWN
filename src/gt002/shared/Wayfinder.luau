@@ -45,6 +45,7 @@ local FLATTEN = Vector3.new(1, STOREY, 1)
 local LEVEL = Vector3.new(1, 0, 1)
 local AHEAD = 4 -- studs
 local ON_STREET = 1.5 -- studs from the middle of a street: closer than this one is on it, and past its corner
+local PAD_REACH = 4 -- somebody this close to the middle of an open street is on the way to the pad at its end
 local RISE = 4 -- studs: a street that starts or ends on a slope runs this much above or below the floor
 local STRAY_COST = 12 -- of a stud away from the street, against one along it: the next street may be behind the houses
 local OPEN_COST = 5 -- of a stud on a street that this phase does not hold, against one under cover: out of it by the short way
@@ -256,10 +257,13 @@ end
 -- other choice could gain, so the marker does not swing to and fro. The third answer is true for whoever is out on a street of
 -- the other phase, when gravity is about to turn or has turned: that street leads to the next roof, a straight line may not.
 -- Whoever is under cover is never sent out on such a street, however short it is: they wait for the turn where they are.
+-- A street may also end at a pad where the turn itself lifts one on: whoever is on that street goes to the pad, and whoever is
+-- already in the air above the pad goes on to where the flight ends.
 local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector3): (number?, Vector3, boolean)
 	local best: number?, least, rest = nil, math.huge, 0 -- over streets that hold now
 	local place, covered = feet, false
 	local exit: number?, exitLeast, exitRest, exitPlace = nil, math.huge, 0, feet -- over streets that do not
+	local pad: number?, padLeast, padPlace = nil, math.huge, feet
 	local function look(streets: { Stretch })
 		for _, stretch in streets do
 			local out = stretch.phase ~= nil and stretch.phase ~= way.phase
@@ -277,6 +281,17 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 				local total = if out then stray + on * OPEN_COST + way.cover[index] else stray + on + way.left[index]
 				-- Where a street ends at a door, its end and what lies behind the door cost the same: the end comes first.
 				if out then
+					local flight = way.by[index]
+					local leads = flight ~= nil and flight.leap and flight.phase == way.phase and (off * LEVEL).Magnitude < PAD_REACH
+					local through = on * OPEN_COST + way.left[index]
+					if flight and leads and through < padLeast then
+						local risen = -off.Y
+						if math.abs(risen) < RISE then
+							pad, padLeast, padPlace = index, through, back
+						elseif risen > 0 and risen < map.points[flight.to].Y - back.Y and on < PAD_REACH * 2 then
+							pad, padLeast, padPlace = flight.to, through, feet
+						end
+					end
 					if total < exitLeast - TIE or (total < exitLeast + TIE and on < exitRest) then
 						exit, exitLeast, exitRest, exitPlace = index, total, on, back
 					end
@@ -293,6 +308,9 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 		for _, streets in map.streets do
 			look(streets)
 		end
+	end
+	if not covered and pad and padLeast < math.min(exitLeast, least) then
+		return pad, padPlace, false
 	end
 	if not covered and (exitLeast < least - TIE or (exitLeast < least + TIE and exitRest < rest)) then
 		return exit, exitPlace, true

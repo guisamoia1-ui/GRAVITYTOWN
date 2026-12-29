@@ -129,6 +129,37 @@ return function(t: any)
 		end
 	end)
 
+	test("GT-B01-F5 on the launch pad, before the turn, the dotted way goes up and not back indoors", function()
+		local places = HomeWard.places
+		local target = (Terminals.getPart("ROOF7_UPPER") :: BasePart).Position
+		local way = Wayfinder.to(Atlas.map, target, "UP") :: any
+		for _, off in { Vector3.zero, Vector3.new(-3, 0, 2), Vector3.new(2, 0, -2), Vector3.new(6, 0, 0) } do
+			local line, left = Wayfinder.trace(Atlas.map, way, places.launch + off + HIP, 5000)
+			expect.truthy(left < 90) -- the flight alone is 74 studs; the way indoors was more than 800
+			local rises = false
+			for index = 2, #line do
+				rises = rises or (line[index - 1] - places.launch).Magnitude < 0.1 and (line[index] - places.roofEdge).Magnitude < 0.1
+			end
+			expect.truthy(rises)
+		end
+		expect.equal((Wayfinder.step(Atlas.map, way, places.launch + HIP) :: any).leap, "UP")
+		-- In the air above the pad nothing leads down again.
+		for height = 6, 56, 5 do
+			for _, off in { Vector3.zero, Vector3.new(3, 0, 1), Vector3.new(-2, 0, -2) } do
+				local feet = places.launch + off + Vector3.new(0, height, 0)
+				for _, point in (Wayfinder.trace(Atlas.map, way, feet + HIP, 5000)) do
+					expect.truthy(point.Y >= height - 0.1)
+				end
+			end
+		end
+		-- Whoever is still indoors waits there: the pad is out of reach once gravity points up.
+		for _, from in { places.mouthWest, places.awning, places.dispatch, places.porch } do
+			for _, point in (Wayfinder.trace(Atlas.map, way, from + HIP, 60)) do
+				expect.truthy((point - places.launch).Magnitude > 1)
+			end
+		end
+	end)
+
 	test("GT-W-G3 in the freight lift the way begins at the dock that is nearer", function()
 		local upper, lower = Atlas.wardAt(lift.High + HIP), Atlas.wardAt(lift.Low + HIP)
 		expect.truthy(upper and lower and upper ~= lower)
