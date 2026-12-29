@@ -323,9 +323,17 @@ local function play(T: any)
 				now = T.contract()
 				T.check("H11", "a jump from the roof still does", now and now.condition < 100, now and now.condition)
 			else
-				local room, needed = T.ask("room"), #"RECOVERING" + #"ANCHOR_SQUARE_NE" + #"NO_TARGET"
-				T.check("H11", "the state of an avatar has room", room >= needed, `{room} free`)
-				T.measure("hook.BELOW.room", room)
+				-- What is predicted may hold 1024 bytes of attributes: the longest names of the city have to fit as well.
+				local room, needed = T.ask("room"), #"RECOVERING" + #"HOOK_AREA" - #T.motion() - #state("RejectReason")
+				for tag, attribute in { GravityAnchor = "AnchorId", GravityCheckpoint = "CheckpointId" } do
+					local longest = 0
+					for _, thing in CollectionService:GetTagged(tag) do
+						longest = math.max(longest, #tostring(thing:GetAttribute(attribute) or thing:GetAttribute("Id") or ""))
+					end
+					needed += longest - #tostring(state(attribute) or "")
+				end
+				T.check("H11", "the state of an avatar has room for every name", room >= needed, `{room} free, {needed} needed`)
+				T.measure("hook.BELOW.room", `{room} of {needed}`)
 			end
 			T.fire("CANCEL", now and now.id)
 			T.status(nil)

@@ -152,6 +152,17 @@ local function play(T: any)
 		local _, passed, vaulted = crossing(rail)
 		T.check("F05", `{name} is not vaulted`, not passed and not vaulted, `{passed} {vaulted}, x {T.root().Position.X}`)
 	end
+	-- The body of a runner is solid: a pose that touched a wall would shake whoever runs against it.
+	T.ask("rail", { at = at, height = 9, tagged = false })
+	ready(FROM + 6)
+	local pushed = dash(spot(RAIL + 12), 2.6)
+	local from, to = math.huge, -math.huge
+	for _, sample in pushed do
+		if sample.t > 1.9 then
+			from, to = math.min(from, sample.at.X), math.max(to, sample.at.X)
+		end
+	end
+	T.check("F05", "whoever runs against a wall stands still there", to - from < 0.15 and to < RAIL, `{to - from} studs`)
 	T.meet("rails")
 	T.ask("tune", { vault = false })
 	GravityConfig.Vault.Enabled = false

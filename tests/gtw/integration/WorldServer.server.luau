@@ -57,6 +57,9 @@ local folder = Instance.new("Folder")
 folder.Name = "WorldTest"
 folder:SetAttribute("Scenes", args.scenes or "DIVIDE")
 folder:SetAttribute("Side", args.side) -- both couriers of this side of the city; nil is one of each
+if args.side then -- the store of a session outlives a run: these are other people
+	KEYS = { ABOVE = "User_11", BELOW = "User_12", LATE = "User_13" }
+end
 local signals = Instance.new("Folder")
 signals.Name = "Signals"
 signals.Parent = folder

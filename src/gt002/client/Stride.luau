@@ -19,6 +19,7 @@ local GravityConfig = require(GravityLab:WaitForChild("GravityConfig"))
 local GearStats = require(GravityLab:WaitForChild("GearStats"))
 local GravityState = require(GravityLab:WaitForChild("GravityState"))
 local GroundRun = require(GravityLab:WaitForChild("GroundRun"))
+local HookWorld = require(GravityLab:WaitForChild("Simulation"):WaitForChild("HookWorld"))
 local WorldRegistry = require(GravityLab:WaitForChild("WorldRegistry"))
 local Town = ReplicatedStorage:WaitForChild("GravityTown")
 local RunCycle = require(Town:WaitForChild("RunCycle"))
@@ -49,6 +50,7 @@ type Runner = {
 	sprint: number,
 	flying: number,
 	vaulting: number,
+	room: number, -- 1 while nothing stands before the chest, 0 at a wall
 	giving: number,
 	loaded: number,
 	air: number, -- seconds since the last floor
@@ -71,6 +73,7 @@ local NAMES = {
 }
 local SEEN_FROM = 95 -- studs from the camera, for the others
 local LOOK_AGAIN_SECONDS = 0.5
+local CHEST, CHEST_RADIUS, ROOM_STUDS, ROOM_SECONDS = Vector3.new(0, 0.9, 0), 0.5, 1.1, 0.12
 local DIP_SECONDS = 0.28
 local FLIGHT_AFTER = 0.2 -- seconds in the air; a kerb is no flight
 local LEAP_AFTER = 0.07
@@ -186,6 +189,7 @@ local function rest(runner: Runner)
 	end
 end
 
+local VAULT_LIFT = 0.42 -- studs the hips come up over a rail
 -- What an arm does on the cable that does not hold the launcher, and what the legs do.
 local HANG_ARM = { pitch = math.rad(-30), spread = math.rad(38), elbow = math.rad(42) }
 local HANG_LEAD, HANG_FOLLOW = { thigh = math.rad(58), knee = math.rad(-86) }, { thigh = math.rad(-10), knee = math.rad(-34) }
@@ -196,12 +200,14 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 	local air, hang = runner.leaping, runner.hanging
 	local own = math.clamp(run + air + hang, 0, 1)
 	runner.posed = true
-	local chest, hips, shoulders = pose.chest, run * (cycle.hips + runner.lead), run * (cycle.chest - runner.lead * 0.75)
-	local pitch = pose.pitch + hang * runner.hang.pitch
-	bend(joints.root, CFrame.new(0, -pose.drop - run * cycle.drop * runner.size, 0) * turn(0, hang * runner.hang.yaw, 0) * turn(pitch, 0, pose.roll) * turn(0, hips, 0), own)
+	local chest, hips, shoulders = pose.chest * runner.room, run * runner.room * (cycle.hips + runner.lead), run * runner.room * (cycle.chest - runner.lead * 0.75)
+	local pitch, roll = pose.pitch * runner.room + hang * runner.hang.pitch, pose.roll * runner.room
+	-- The torso is solid and its pose is real: tilted over a rail it would touch what the avatar itself clears.
+	local sink = (pose.drop + run * cycle.drop * runner.size) * (1 - runner.vaulting) - VAULT_LIFT * runner.vaulting
+	bend(joints.root, CFrame.new(0, -sink, 0) * turn(0, hang * runner.hang.yaw, 0) * turn(pitch, 0, roll) * turn(0, hips, 0), own)
 	bend(joints.waist, turn(chest, shoulders, 0), own)
 	local bent = if joints.waist then pitch + chest else pitch
-	bend(joints.neck, turn(-bent * 0.7 + hang * math.rad(18), -(hips + shoulders) * 0.8, -pose.roll * 0.5), own)
+	bend(joints.neck, turn(-bent * 0.7 + hang * math.rad(18), -(hips + shoulders) * 0.8, -roll * 0.5), own)
 
 	local still = math.max(own, pose.calm)
 	local giving = 1 - runner.giving -- hands that hold something out do nothing else
@@ -281,7 +287,7 @@ local function runnerOf(player: Player): Runner?
 		runner = {
 			character = character, root = root, humanoid = humanoid, joints = {}, lookAgainAt = 0, last = root.AssemblyLinearVelocity, pull = Vector3.zero,
 			size = 1, run = 0, phase = 0, lead = 0, first = 1, leaping = 0, hanging = 0, hang = StrideRules.hang(Vector3.zero),
-			sprint = 0, flying = 0, vaulting = 0, giving = 0, loaded = 0, air = 0, fall = 0, landedAt = 0, landed = 0, puffAt = 0,
+			sprint = 0, flying = 0, vaulting = 0, room = 1, giving = 0, loaded = 0, air = 0, fall = 0, landedAt = 0, landed = 0, puffAt = 0,
 			wind = newWind(root), state = "", posed = false,
 		} :: Runner
 		runners[player] = runner
@@ -294,6 +300,16 @@ local function runnerOf(player: Player): Runner?
 		found.size = if humanoid.RigType == Enum.HumanoidRigType.R15 then math.clamp(humanoid.HipHeight / 2, 0.6, 1.8) else 1
 	end
 	return found
+end
+
+-- Whether a runner may lean: the chest is solid, and it would meet a wall before the server's upright one does.
+local function hasRoom(runner: Runner, speed: number): boolean
+	local way = runner.humanoid.MoveDirection * FLAT
+	if way.Magnitude < 0.1 then
+		return true
+	end
+	local params = HookWorld.withoutAvatars()
+	return workspace:Spherecast(runner.root.Position + CHEST, CHEST_RADIUS, way.Unit * (ROOM_STUDS + speed * ROOM_SECONDS), params) == nil
 end
 
 -- How deep the knees are bent `since` seconds after a landing: quickly down, slowly up.
@@ -344,6 +360,7 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 	local sprint = if run and grounded then GroundRun.sprintShare(flat.Magnitude, control, run) else 0
 	runner.sprint = towards(runner.sprint, sprint, 7, deltaTime)
 	runner.vaulting = towards(runner.vaulting, if vaults then 1 else 0, if vaults then 26 else 12, deltaTime)
+	runner.room = towards(runner.room, if isSelf and grounded and not hasRoom(runner, flat.Magnitude) then 0 else 1, 24, deltaTime)
 	-- In the air: a leap while the ground pulls, a flight where the sky does.
 	local free = state == "FREE" and not vaults
 	local flies = isUp and not WorldRegistry.isStable(root.Position)
