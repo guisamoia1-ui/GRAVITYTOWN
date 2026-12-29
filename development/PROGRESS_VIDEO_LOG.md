@@ -203,4 +203,15 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-29_GT-W03_a19480f_v01_great-cargo-lift-operation.mp4`, 23.1 MB, SHA-256 `d34328a9e97c9f9fc763b1a8b6f412bb283115d7c0212ba1c632eb4e5fe89a1e`.
 - **Original:** the full-quality take and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-29 — GT-B01 / build T1 v01 terminal-first-shift
+- **Capture:** real Studio test, one server and one client on the same PC, default 60 s + 60 s cycle. **One uncut take**: only the ends are trimmed. 1 min 1 s, 1412×794, no audio, no filters, nothing sped up or slowed down. About 52 different frames per second in the recording.
+- **Takes:** four before this one. In two, the script missed the turn of gravity or waited too long. The third showed a real defect, GT-B01-F5: on the launch pad the guide sent the courier back indoors. It is fixed in this build. In the fourth, the script pushed towards Roof 7 too early and stopped under its deck; a player can do the same, see GT-B01-V3 in the [backlog](BACKLOG.md).
+- **Controls:** a script walks the courier and turns the camera; it knows the way and does not read. The account starts empty and nothing is given. This is not a manual playtest, and these are not the times of a new player. The player list and the Studio header are out of the picture, so the account name is not public.
+- **Timeline (film time):** 0:00 choice of side · 0:03 the cover, while the terminal is drawn · 0:08 arrival in the Grand Dispatch Terminal · 0:15 the player has control · 0:18 first parcel in hand · 0:20 delivered at Mara's, +100 Credits · 0:23 parcel for Roof 7 · 0:27 first brass rail · 0:34 second and third · 0:35 large map · 0:44 launch pad · 0:52 gravity turns UP · 0:57 delivered on Roof 7, +140 Credits.
+- **Seen in the footage:** at 0:28 the script stands for three seconds against the sorting machine, its own mistake. From 0:44 to 0:52 it waits for the turn, as the game asks.
+- **Not shown:** Downtown, the stair and the gallery, the heavy cargo, the Assist Mode, touch, gamepad, a physical phone, a published experience.
+- **Build:** the delivered build T1 (code `9af3850`), plus the recording scripts.
+- **File:** `2026-12-29_GT-B01_9af3850_v01_terminal-first-shift-roof7.mp4`, 23.5 MB, SHA-256 `f9894c6c93129234446b80aae5eb242648607f1ff8721094e8b17cec63e53d33`.
+- **Original:** the full-quality take and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.
