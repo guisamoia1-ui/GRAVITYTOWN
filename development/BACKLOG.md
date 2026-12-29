@@ -175,3 +175,15 @@ O equipamento quase não encurta as rotas de hoje (GT-U06-G1). A resposta é des
 | Freight Harness | Farinha pelo Grain Hoist com saída no meio | sair do poço para o lado com 0,90 em vez de 0,75 de controle |
 | Windrunner | Meridian Lift até a cúpula, com relógio de tempo | subir 30 studs/s e errar menos para os lados |
 | Windrunner | The True Hour em UP: do observatório à torre do relógio por três poços | a subida mais rápida compensa a volta maior |
+
+
+## Fase 3 / M a P (29/12 — Downtown; [QA](qa/GT-D-QA.md))
+| ID | Prioridade | Pendência |
+|---|---|---|
+| GT-D-F1 | P2 | O arquivo do jogo tem 100,3 MB, e o GitHub recusa acima de 104,8 MB (100 MiB). A próxima região passa disso. Medido: compactado (zip), o mesmo arquivo tem 31 MB. Proposta para a fase 4: guardar as builds novas compactadas, sem custo, serviço novo ou mudança nas antigas. |
+| GT-D-G1 | P3 | Rotas de desafio por equipamento: aros no Slag Chute, argolas sob a Belt Bridge, Overflow com carga frágil, Crane Drop com carga pesada e parada no meio do Drain. Opcionais no despacho, não feitas. |
+| GT-D-G2 | P3 | O Tether Core como freio de queda perto de uma argola, a ideia do plano. Só com protótipo separado. |
+| GT-D-016 | decisão | Trocar de lado, ou ter dois perfis: continua com os criadores (D-016). |
+| GT-D-T1 | P1 | Celular físico, salvamento real e oito jogadores: NOT RUN, como em Uptown. |
+| GT-D-T2 | P2 | Um jogador novo, sem ler nada, entende por que se começa embaixo? Só um playtest responde. |
+| GT-D-U1 | P3 | Quem larga o primeiro turno no meio e vai para bairros distantes continua vendo o cartão "FIRST SHIFT", com um marcador apontando de volta ao começo. Dá para fechar em SKIP. Já era assim em Uptown na L. Ideia: recolher o cartão sozinho depois da primeira licença. |

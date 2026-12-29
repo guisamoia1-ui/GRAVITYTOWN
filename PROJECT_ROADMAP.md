@@ -40,9 +40,17 @@ Após J, K local: licenças, equipamentos, cargas, narrativa, UX e escala. [Prom
 ### GT-U07 / L — candidata ao U-GATE (28/12)
 Entregue como candidata local: estabilidade, segurança, desempenho e salvamento de Uptown, sem conteúdo novo. [QA](development/qa/GT-U07-QA.md) · [playtest único](development/GT-U07-GATE-PLAYTEST.md). **O U-GATE continua fechado** e depende de quatro coisas que só acontecem fora do Studio: jogo publicado em privado, celular físico, salvamento real e a palavra dos criadores.
 
-| Depois do U-GATE | Entrega | Plano |
+### GT-D01 a GT-D04 / M a P — Downtown, candidata local (29/12)
+| Etapa | Entrega | Estado |
 |---|---|---|
-| M | Scrapmarket, com Dropgate como primeiro bairro de Downtown | [topologia](world/DOWNTOWN_TOPOLOGY.md), plantas de GT-D01 |
-| N · O · P | Rust District · Black Rail · The Hollows | [progressão](systems/GT-D-PROGRESSION-PLAN.md) |
+| M | Escolha de lado e Scrapmarket: Dropgate, Tin Bazaar, Rivet Yard | IN_REVIEW, local |
+| N | Rust District: Furnace Row, Copper Sump, Ropeworks | IN_REVIEW, local |
+| O | Black Rail: Switchyard, Iron Span, Freight Vaults | IN_REVIEW, local |
+| P | The Hollows: Lantern Ward, Deep Foundry, Echo Archive, e o fim da história de Downtown | IN_REVIEW, local |
+
+Feitas por ordem direta (D-NIGHT-02), sem esperar o U-GATE, que **continua pendente**. Nada foi publicado. [QA](development/qa/GT-D-QA.md).
+
+| Ainda no papel | Entrega | Plano |
+|---|---|---|
 | Q · R · S | The Divide · cooperação · Gravity Operations | [fila de produção](development/PHASES-3-5-PRODUCTION_PLAN.md) |
 | T em diante | Beta e fase 5 | idem |

@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.15.0-downtown-alpha — 2026-12-29 (GT-D01 a GT-D04 / builds M a P, candidata local; aguardando os criadores)
+Downtown inteira, jogável do primeiro acesso ao último degrau. Uptown não mudou de conteúdo, preço ou física.
+
+**Added**
+- **Escolha de lado** no primeiro acesso: Uptown ou Downtown, uma vez. Perfis antigos continuam em Uptown, sem pergunta e sem perda (formato do perfil: versão 3).
+- **M, Scrapmarket:** Dropgate, Tin Bazaar e Rivet Yard, com o primeiro turno de Downtown.
+- **N, Rust District:** Furnace Row, Copper Sump e Ropeworks.
+- **O, Black Rail:** Switchyard, Iron Span e Freight Vaults, com a carga pesada e a expressa de Downtown.
+- **P, The Hollows:** Lantern Ward, Deep Foundry e Echo Archive, com o fim da história: uma carta que o jogador decide guardar, devolver ou dar ao sino.
+- 48 contratos, 12 missões, 8 páginas, 5 licenças e 6 equipamentos com silhueta própria.
+- Suíte `SIDES` (escolha de lado com dois jogadores) e uma verificação de plantas para os bairros de Downtown.
+
+**Changed**
+- O servidor confere o lado do jogador em contratos, compras e missões.
+- A silhueta de longe de um bairro só é enviada a quem é daquele lado. O limite de entrada continua em 25 MB.
+- `LINKS` atravessa os portões de Downtown, com dois jogadores ao mesmo tempo.
+
+**Tests:** [relatório](development/qa/GT-D-QA.md). As builds anteriores não mudaram.
+
+
 ## v0.14.0-uptown-gate-candidate — 2026-12-28 (GT-U07 / build L, candidata ao U-GATE; aguardando os criadores)
 Etapa de estabilidade. Nenhum bairro, contrato, equipamento, preço ou licença mudou.
 

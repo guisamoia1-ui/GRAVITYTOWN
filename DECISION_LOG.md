@@ -205,6 +205,20 @@ A pedido do criador: revisar K e seguir desenvolvimento até Beta; corrigir impe
 | D-093 | EXPERIMENTO | No máximo 300 KB de arte viajam para um jogador de cada vez. A próxima peça sai quando o cliente diz que as anteriores chegaram. | Um ritmo fixo de 1,5 MB por segundo enche a fila de quem tem rede lenta, e o jogo inteiro espera atrás dela: até 16 s na build K e 3,7 s nas primeiras versões da L. | Numa rede ruim o jogo responde como se não houvesse arte, e os bairros vizinhos demoram mais para aparecer (cerca de 55 s em vez de 30 s, do mais perto ao mais longe). Na rede boa nada muda. |
 | D-094 | EXPERIMENTO | Um pedido feito em movimento, e recusado só pelo lugar, espera até 0,6 s pelo próprio personagem. Quem está parado no lugar errado continua sendo recusado na hora. | Com 0,3 s de atraso o servidor vê o personagem alguns studs atrás. O primeiro aperto de um jogador novo no balcão se perdia. Aumentar o alcance deixaria dois balcões ao alcance de uma vez. | A regra é a mesma, com a posição que o servidor conhece. Pedidos seguintes esperam a vez, na ordem, e três entregas pedidas juntas pagam uma vez. |
 
+
+### Decisões de execução da fase 3, M a P (29/12/2026, reversíveis)
+| ID | Tipo | Decisão | Motivo | Consequência |
+|---|---|---|---|---|
+| D-095 | EXPERIMENTO | O lado (Uptown ou Downtown) é escolhido uma vez, no primeiro acesso, e fica no perfil (versão 3 do formato). Quem já tinha perfil é de Uptown, sem pergunta e sem perda. | O despacho pede uma escolha única nesta Alpha. | **D-016 continua aberta**: trocar de lado, ou ter um segundo perfil, ainda é decisão dos criadores. |
+| D-096 | EXPERIMENTO | Os dois lados usam o mesmo código. Licença, equipamento, contrato, página e missão dizem a que lado pertencem. | Duplicar sistemas dobraria os defeitos. | Um bairro novo é uma planta e um arquivo de dados. O servidor recusa trabalho, compra e missão do outro lado. |
+| D-097 | EXPERIMENTO | A silhueta de longe de um bairro só vai para quem é daquele lado. | Com os doze bairros novos, a entrada de Uptown passaria do limite de 25 MB. | O limite não mudou. Uptown entra com 25,0 MB e Downtown com 11,9 MB. |
+| D-098 | EXPERIMENTO | Safe Door, Crane Chain e Brake Blocks dão 2 de Reputação, e não 1. | No papel sobrava 1 ponto antes do último degrau: quem pulasse uma missão teria de repetir trabalho. | Fazendo tudo uma vez, chega-se a 69 dos 65 pedidos. |
+| D-099 | EXPERIMENTO | O Tether Core usa os mesmos números do Windrunner (sobe até 30, anda no ar a 18), com aparência e texto próprios. | Frear a queda perto de uma argola mudaria a física de todos os poços e pediria um protótipo separado. | Nenhum número novo de movimento. A ideia original fica no backlog. |
+| D-100 | EXPERIMENTO | A escolha da última carta é guardada no perfil como número, uma vez, e só muda o que Sallow e Severin dizem. | O plano pede uma escolha que não mude progresso nem pagamento. | As três respostas pagam igual e fecham a mesma página. |
+| D-101 | EXPERIMENTO | As duas encomendas expressas têm 90 s (Last Train) e 200 s (No Address) para o bônus. Atrasada, paga o normal. | O prazo tem de caber no caminho coberto, com a gravidade em qualquer lado. | Medido nas duas fases; ver o QA. |
+| D-102 | PROPOSTA | As rotas de desafio de cada peça de equipamento de Downtown ficam para depois. | Eram opcionais, e a fila pedia primeiro os doze bairros funcionando. | Registradas no backlog como GT-D-G1. |
+| D-103 | EXPERIMENTO | Só o último candidato vira arquivo congelado. M, N e O ficam como commits que refazem o mesmo arquivo. | Cada arquivo pesa cerca de 100 MB, e o GitHub recusa acima de 100 MiB. | A próxima região passaria do limite; compactado, o mesmo arquivo cai para 31 MB (GT-D-F1). |
+
 **D-016 (trocar de facção) continua aberta.** O GDD descreve a escolha de lado como parte da visão final. O plano de Downtown foi desenhado para funcionar com qualquer resposta: proibir, permitir uma vez ou dar um segundo perfil.
 
 
