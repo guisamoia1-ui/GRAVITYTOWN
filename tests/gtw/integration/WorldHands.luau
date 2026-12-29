@@ -10,10 +10,12 @@ local field = town:WaitForChild("Field")
 local FreightLift = require(field:WaitForChild("FreightLift")) :: any
 local SalvageYard = require(field:WaitForChild("SalvageYard")) :: any
 local ProfileService = require(town:WaitForChild("Profile"):WaitForChild("ProfileService"))
+local Operation = require(field:WaitForChild("Operation")) :: any
 local CourierService = require(town:WaitForChild("CourierService")) :: any
 local Ledger = require(town:WaitForChild("Ledger")) :: any
 local shared = game:GetService("ReplicatedStorage"):WaitForChild("GravityTown")
 local FieldConfig = require(shared.FieldConfig)
+local OperationRules = require(shared.OperationRules)
 local Quests = require(shared.Quests)
 
 return function(answers: { [string]: (player: Player, value: any) -> any }, _: any, byRole: { [string]: Player })
@@ -71,6 +73,10 @@ return function(answers: { [string]: (player: Player, value: any) -> any }, _: a
 			account.flags[Quests.List[other].key] = #Quests.List[other].steps + 1
 		end
 		CourierService.refresh(player)
+	end
+	function answers.round()
+		local round = Operation.round()
+		return { id = round.id, phase = round.phase, mode = round.mode, winner = round.winner, count = OperationRules.count(round), score = round.score }
 	end
 	-- Bytes of attributes that the root of this avatar could still take: what is predicted may hold 1024.
 	function answers.room(player)

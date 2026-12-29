@@ -7,6 +7,7 @@
 -- its own pages; a record without a faction reads those of Uptown.
 
 local DeliveryConfig = require(script.Parent.DeliveryConfig)
+local FieldConfig = require(script.Parent.FieldConfig)
 local Quests = require(script.Parent.Quests)
 local Regions = require(script.Parent.Regions)
 
@@ -42,6 +43,8 @@ local downtown: { Page } = {
 -- What both sides may write, about the ground between them. It comes on top: the chapter of each side is complete without it.
 Chapter.Shared = {
 	{ id = "BOTH_HALVES", quest = "BOTH_HALVES" },
+	{ id = "GREAT_CARGO", delivered = "GREAT_CARGO" },
+	{ id = "SAME_MANIFEST", quest = "SAME_MANIFEST" },
 } :: { Page }
 
 function Chapter.pagesOf(faction: string?): { Page }
@@ -84,8 +87,10 @@ function Chapter.isComplete(record: Quests.Record): boolean
 end
 
 local function delivery(record: Quests.Record, templateId: string): Need
-	local template = DeliveryConfig.Templates[templateId]
-	if template.license and not holds(record, template.license) then
+	local template, place = DeliveryConfig.Templates[templateId], FieldConfig.Places[templateId]
+	if place then -- work in the field
+		return { kind = "DELIVER", id = templateId, ward = place.ward }
+	elseif template.license and not holds(record, template.license) then
 		return { kind = "LICENSE", id = template.license }
 	end
 	return { kind = "DELIVER", id = templateId, ward = DeliveryConfig.Terminals[template.origin].ward or Regions.List.UPTOWN.home }

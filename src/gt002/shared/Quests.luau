@@ -134,12 +134,12 @@ function Quests.matterOf(record: Record, person: string): string?
 	return nil
 end
 
--- The quests whose open step is this contract.
+-- The quests whose open step is this contract, or this work in the field.
 function Quests.waitingFor(record: Record, templateId: string): { string }
 	local list = {}
 	for _, id in Quests.Order do
 		local step = Quests.step(record, id)
-		if step and step.deliver == templateId then
+		if step and (step.deliver == templateId or step.field == templateId) then
 			table.insert(list, id)
 		end
 	end

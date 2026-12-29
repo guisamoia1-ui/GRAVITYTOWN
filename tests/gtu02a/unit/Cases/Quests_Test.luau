@@ -8,8 +8,10 @@ return function(t: any)
 	local Atlas = require(GravityTown.Atlas)
 	local ContractRules = require(GravityTown.ContractRules)
 	local DeliveryConfig = require(GravityTown.DeliveryConfig)
+	local FieldConfig = require(GravityTown.FieldConfig)
 	local Licenses = require(GravityTown.Licenses)
 	local Quests = require(GravityTown.Quests)
+	local Spots = require(GravityTown.Spots)
 	local Strings = require(GravityTown.UptownStrings)
 	local Terminals = require(GravityTown.Terminals)
 	local Wards = require(GravityTown.Wards)
@@ -56,7 +58,7 @@ return function(t: any)
 			expect.truthy(from and canTalk[quest.giver])
 			for index, step in quest.steps do
 				need(`quest.{id}.todo.{index}`)
-				expect.truthy((step.talk == nil) ~= (step.deliver == nil))
+				expect.equal((if step.talk then 1 else 0) + (if step.deliver then 1 else 0) + (if step.field then 1 else 0), 1)
 				local to: Vector3
 				if step.talk then
 					local asked: { string }? = nil -- from a question on, every answer has its own words
@@ -70,6 +72,11 @@ return function(t: any)
 						error(`{id}: nobody can talk to {step.talk}`)
 					end
 					to = Quests.whereIs(step.talk :: string) :: Vector3
+				elseif step.field then
+					local place = FieldConfig.Places[step.field :: string]
+					need(`contract.{step.field}`)
+					need(`spot.{place.spot}`)
+					to = Spots.get(place.spot) :: Vector3
 				else
 					to = (Terminals.getPart(DeliveryConfig.Templates[step.deliver :: string].destination) :: BasePart).Position
 				end
@@ -89,7 +96,7 @@ return function(t: any)
 			local account = Ledger.new(quest.region)
 			local other = Ledger.new(if quest.region == "UPTOWN" then "DOWNTOWN" else "UPTOWN")
 			other.licenses, other.delivered = setmetatable({}, { __index = function() return 1 end }) :: any, setmetatable({}, { __index = function() return 1 end }) :: any
-			expect.equal(Quests.isOpen(other, id), quest.region == "NEUTRAL") -- nobody of the other side hears of it, unless it is told on neutral ground
+			expect.equal(Quests.isOpen(other, id), quest.region == "NEUTRAL" and Quests.missing(other, id) == nil) -- nobody of the other side hears of it, unless it is told on neutral ground
 			if quest.needs.license then
 				expect.equal(Quests.isOpen(account, id), false)
 				account.licenses[quest.needs.license] = 1
@@ -114,7 +121,7 @@ return function(t: any)
 				if step.talk then
 					expect.equal(Quests.matterOf(account, step.talk), id)
 				else
-					expect.truthy(table.find(Quests.waitingFor(account, step.deliver :: string), id))
+					expect.truthy(table.find(Quests.waitingFor(account, step.deliver or step.field :: any), id))
 				end
 				expect.equal(Ledger.advance(account, id), index == #quest.steps)
 			end

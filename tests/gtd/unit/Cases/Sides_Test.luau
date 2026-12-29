@@ -10,6 +10,7 @@ return function(t: any)
 	local CityMap = require(Town.CityMap)
 	local ContractRules = require(Town.ContractRules)
 	local DeliveryConfig = require(Town.DeliveryConfig)
+	local FieldConfig = require(Town.FieldConfig)
 	local FirstShift = require(Town.FirstShift)
 	local Gear = require(Town.Gear)
 	local GearStats = require(game.ReplicatedStorage.GravityLab.GearStats)
@@ -248,7 +249,11 @@ return function(t: any)
 		for _, page in Chapter.Shared do
 			need(`ledger.{page.id}`)
 			need(`ledger.{page.id}.page`)
-			expect.equal(Quests.List[page.quest :: string].region, Regions.NEUTRAL)
+			if page.quest then
+				expect.equal(Quests.List[page.quest].region, Regions.NEUTRAL)
+			else -- work in the field: either side may do it
+				expect.truthy(FieldConfig.Places[page.delivered :: string])
+			end
 		end
 	end)
 
