@@ -118,7 +118,6 @@ return {
 		["sign.ropeworks"] = "ROPEWORKS",
 		["sign.longshed"] = "THE LONG SHED  ·  NETS",
 		["sign.splice"] = "SPLICE BENCH",
-		["sign.spangate.soon"] = "SPAN GATE  ·  CLOSED",
 
 		["speaker.Nell"] = "NELL",
 		["speaker.Binder"] = "WALT",

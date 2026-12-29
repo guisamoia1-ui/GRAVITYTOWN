@@ -35,7 +35,9 @@
         ["room", 14, 36, 24, 43, { "door": 25, "high": 12, "wide": 7 }],
         ["row", 36, 48, 24, 40, { "types": ["SA"] }],
         ["cover", 48, 60, 24, 40, {}]
-      ], { "piers": -120, "portals": [["SLAG_LANDING", 14, -66, "-x", 7, 9], ["CHUTE_FOOT", -81, -45, "-x", 14, 10], ["OVERFLOW_HEAD", -33, 40, "+z", 14, 10], ["SUMP_HEAD", 7.5, 40, "+z", 7, 9], ["CABLE_FOOT", 55, 40, "+z", 7, 9]] }],
+      ], { "piers": -120, "portals": [["SLAG_LANDING", 14, -66, "-x", 7, 9], ["CHUTE_FOOT", -81, -45, "-x", 14, 10], ["OVERFLOW_HEAD", -33, 40, "+z", 14, 10], ["SUMP_HEAD", 7.5, 40, "+z", 7, 9], ["CABLE_FOOT", 55, 40, "+z", 7, 9], ["ORE_HEAD", 60, 14.5, "+x", 7, 9], ["ORE_DROP_HEAD", 60, -21, "+x", 14, 10]] }],
+      ["gate", "ORE_LINE", "FURNACE_ROW", "SWITCHYARD", [56, 0, 14.5], [64, 0, 14.5], [60, 61.2, -0.6, 9.4, 10.9, 18.1]],
+      ["gate", "ORE_DROP", "FURNACE_ROW", "SWITCHYARD", [56, 0, -21], [65, 0, -21], [60, 61.2, -0.6, 11.4, -28, -14], { "leap": true }],
       ["gate", "SUMP_STAIR", "FURNACE_ROW", "COPPER_SUMP", [7.5, 0, 36], [7.5, 0, 44], [3.9, 11.1, -0.6, 9.4, 40, 41.2]],
       ["gate", "OVERFLOW", "FURNACE_ROW", "COPPER_SUMP", [-33, 0, 36], [-33, 0, 45], [-40, -26, -0.6, 11.4, 40, 41.2], { "leap": true }],
       ["gate", "CABLE_CORRIDOR", "FURNACE_ROW", "ROPEWORKS", [55, 0, 36], [55, 0, 44], [51.4, 58.6, -0.6, 9.4, 40, 41.2]],
@@ -52,8 +54,8 @@
       ["lantern", 20, 12, 29], ["lantern", 30, 12, 29], ["sign", "sign.ashtable", 25, 10.7, 23.6, 0, 13, 1.4],
 
       ["prop", "SlagLadle", -22, 0, -6, 0, {}], ["prop", "SlagLadle", 22, 0, -7, 0, {}], ["prop", "CoalHeap", -33, 0, -11, 20, {}], ["prop", "CoalHeap", 34, 0, -12, 140, { "scale": 1.2 }], ["prop", "Cart", -30, 0, 6, 60, {}], ["prop", "Barrels", 33, 0, 7, 0, {}], ["prop", "Anvil", 12, 0, 6, 30, {}], ["prop", "ScrapHeap", -14, 0, 8, 0, { "scale": 0.8 }],
-      ["prop", "Bench", -52, 0, 20, 180, {}], ["prop", "Bench", 52, 0, -24, 0, {}], ["prop", "PipeRun", -30, 15, -27.4, 180, {}], ["prop", "PipeRun", 44, 14, -27.4, 180, {}], ["prop", "SteamPipe", -57.6, 0, -10, 0, {}], ["prop", "SteamPipe", 57.6, 0, 12, 0, {}], ["prop", "Banner2", -40, 20, -4, 90, {}], ["prop", "Banner2", 40, 20, -4, -90, {}],
-      ["prop", "GateClosed", 59, 0, -4, -90, {}], ["sign", "sign.oreline.soon", 58.4, 9.4, -4, 90, 9, 1.2],
+      ["prop", "Bench", -52, 0, 20, 180, {}], ["prop", "Bench", 52, 0, -4, 90, {}], ["prop", "PipeRun", -30, 15, -27.4, 180, {}], ["prop", "PipeRun", 44, 14, -27.4, 180, {}], ["prop", "SteamPipe", -57.6, 0, -10, 0, {}], ["prop", "SteamPipe", 57.6, 0, -4, 0, {}], ["prop", "Banner2", -40, 20, -4, 90, {}], ["prop", "Banner2", 40, 20, -4, -90, {}],
+      ["prop", "HazardEdge", 59.6, 0, -21, 90, {}], ["sign", "sign.oredrop.down", 59, 11.2, -21, 90, 12, 1.2], ["sign", "sign.to.switchyard", 59.4, 9.6, 14.5, 90, 8, 1.2],
       ["lantern", -50, 10, -14], ["lantern", -50, 10, 6], ["lantern", 50, 10, -14], ["lantern", 50, 10, 8], ["lantern", -30, 10, 19], ["lantern", 30, 10, 19], ["lantern", 7, 10, 32], ["lantern", -33, 10, 32], ["lantern", 54, 10, 30], ["lantern", 21, 10, -36], ["lantern", 21, 10, -58], ["lantern", -53, 10, -36], ["lantern", -70, 10, -40], ["lantern", -28, 10, -23], ["lantern", 30, 10, -23],
       ["checkpoint", "CP_SLAG_LANDING", 21, 0.1, -34, 8, 6], ["checkpoint", "CP_FURNACE", 50, 0.1, 14, 8, 6],
       ["person", "Stoker", "TownsfolkSimple", -24, 0, -23, 180, { "groups": ["Person1"] }], ["person", "Ashgirl", "TownsfolkSimple", 34, 0, 18, 20, { "groups": ["Person4"] }], ["person", "Tallyman", "TownsfolkSimple", -52, 0, -2, 250, { "groups": ["Person3"] }],

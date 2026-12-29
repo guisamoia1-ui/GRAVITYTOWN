@@ -33,6 +33,7 @@ local downtown: { Page } = {
 	{ id = "TIN_RECEIPT", quest = "THE_TIN_RECEIPT" },
 	{ id = "COPPER_DEBT", quest = "COPPER_DEBT" },
 	{ id = "UNDER_THE_NET", quest = "UNDER_THE_NET" },
+	{ id = "MANIFEST", quest = "SWITCHYARD_MANIFEST" },
 }
 
 function Chapter.pagesOf(faction: string?): { Page }

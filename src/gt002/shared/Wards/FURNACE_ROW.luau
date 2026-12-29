@@ -129,7 +129,6 @@ return {
 		["sign.furnacerow"] = "FURNACE ROW  ·  LIT SINCE BEFORE",
 		["sign.shifthut"] = "SHIFT HUT  ·  H. VENN",
 		["sign.ashtable"] = "THE ASH TABLE",
-		["sign.oreline.soon"] = "ORE LINE  ·  CLOSED",
 
 		["speaker.Harl"] = "HARL",
 		["speaker.Stoker"] = "BRAM",

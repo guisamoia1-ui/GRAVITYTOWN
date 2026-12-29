@@ -58,6 +58,10 @@ local en: { [string]: string } = {
 	["license.FREERUNNER.short"] = "FREERUNNER",
 	["license.FREERUNNER.open"] = "They hand you glass now. The Copper Sump, and all of the Rust District.",
 	["license.FREERUNNER.soon"] = "They hand you glass now.",
+	["license.ENFORCER"] = "Enforcer",
+	["license.ENFORCER.short"] = "ENFORCER",
+	["license.ENFORCER.open"] = "What you carry arrives. Black Rail is yours, and the heavy work with it.",
+	["license.ENFORCER.soon"] = "What you carry arrives.",
 
 	["ledger.title.earned.DOWNTOWN"] = "Keeper of the Undertow",
 	["ledger.rookie.DOWNTOWN"] = "Everybody starts here: five jobs around the bell, one shaft down and one hoist up.",
@@ -70,6 +74,8 @@ local en: { [string]: string } = {
 	["ledger.COPPER_DEBT.page"] = "The bell says the ninth, and so does the furnace. The water left on the eighth. Ysolde has never been wrong about water.",
 	["ledger.UNDER_THE_NET"] = "Under the Net",
 	["ledger.UNDER_THE_NET.page"] = "Forty nets, paid for on the seventh, for a city that had never needed one. Nell hopes whoever ordered them was only careful.",
+	["ledger.MANIFEST"] = "Switchyard Manifest",
+	["ledger.MANIFEST.page"] = "A third wagon came in sealed, its address scraped off, neatly. Conrad has signed for it. Address: to follow.",
 
 	["gear.SCRAP_DIAL"] = "Scrap Dial",
 	["gear.SCRAP_DIAL.about"] = "Built from three broken ones. You turn and brake harder in the air.",
@@ -83,6 +89,9 @@ local en: { [string]: string } = {
 	["gear.SHOCK_CRATE"] = "Shock Crate",
 	["gear.SHOCK_CRATE.about"] = "A sprung frame for your back. A hard landing takes half as much from fragile cargo.",
 	["gear.SHOCK_CRATE.trade"] = "Only one frame fits on your back.",
+	["gear.RAIL_HARNESS"] = "Rail Harness",
+	["gear.RAIL_HARNESS.about"] = "Cut from a brakeman's belt. Heavy cargo hangs still, and you steer almost as if it weren't there.",
+	["gear.RAIL_HARNESS.trade"] = "Does nothing for fragile cargo. Only one frame fits on your back.",
 
 	["hint.first.DOWNTOWN"] = "Bettany's counter is right here.",
 	["hint.first.far.DOWNTOWN"] = "The Undercounter is on the west side of the square, by the bell.",
