@@ -1,5 +1,7 @@
 # GRAVITYTOWN — Política de repositório, builds e arquivo audiovisual
 
+> **D-FAST-02 / D-WORLD-01 — direção atual, após P (29/12/2026):** fases 1–3 implementadas localmente; próxima fila **Q–S World Alpha**, autorizada para execução local isolada após o despacho do criador, sem revisão intermediária. [Despacho](../prompts/GT-W-AUTONOMOUS-Q-S-WORLD-ALPHA.md) · [Padrão enxuto](PRODUCTION_EFFICIENCY_V2.md) · [Revisão P](GT-D-REVIEW-WORLD-ALPHA.md). Prevalece sobre esperas de gate para início local de Q–S e cadência antiga de QA/vídeos/builds. U/D/W-GATE externos pendentes; não publicar, settings/API, DataStore real, gastos, merge main ou exclusão. P0/P1 crítico local bloqueia dependência. Um ZIP final, vídeo curto se viável. Fase 5 T+ ainda não iniciada.
+
 > **D-FAST-01 29/12:** L contém ~1,195 GB lógicos (não pack/clone), 16 MP4. Nesta fila M–P, versionar código/arte fonte + manifests por marco e **um único novo binário final reconstruível e um MP4 curto**; guardar intermediários localmente se realmente gerados, registrar hash/commit/acesso. [Política de produção eficiente](PRODUCTION_EFFICIENCY_STANDARD.md). Sem deletar builds/vídeos antigos, sem migrar/rewrite ou custos.
 26/12/2026 · Complemento D-SCALE-01. **Manutenção preventiva**, não migração executada. GitHub mantém memória e coordenação MISTERS + Claude + ChatGPT. Não eliminar, reescrever ou publicar dados inadvertidamente.
 

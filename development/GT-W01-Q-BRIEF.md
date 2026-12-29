@@ -1,5 +1,9 @@
 # GT-W01 / Q, The Divide — resumo para a próxima fase
 
+**Resoluções provisórias da Alpha (D-WORLD-01):** 1) rep neutra à própria facção sem eliminar pré-requisitos de rank; 2) acesso apenas neutral e retorno à própria cidade, sem circulação rival irrestrita; 3) manter escolha única, D-016 final aberta; 4) ZIP único final conforme D-FAST-02. O despacho Q–S especifica arquitetura e aceite. Não pedir decisões intermediárias locais. As perguntas abaixo são registro histórico.
+
+> **D-FAST-02 / D-WORLD-01 — direção atual, após P (29/12/2026):** fases 1–3 implementadas localmente; próxima fila **Q–S World Alpha**, autorizada para execução local isolada após o despacho do criador, sem revisão intermediária. [Despacho](../prompts/GT-W-AUTONOMOUS-Q-S-WORLD-ALPHA.md) · [Padrão enxuto](PRODUCTION_EFFICIENCY_V2.md) · [Revisão P](GT-D-REVIEW-WORLD-ALPHA.md). Prevalece sobre esperas de gate para início local de Q–S e cadência antiga de QA/vídeos/builds. U/D/W-GATE externos pendentes; não publicar, settings/API, DataStore real, gastos, merge main ou exclusão. P0/P1 crítico local bloqueia dependência. Um ZIP final, vídeo curto se viável. Fase 5 T+ ainda não iniciada.
+
 **Só planejamento, 29/12/2026.** Nada daqui existe no jogo. A fase 4 começa com uma ordem nova dos criadores. Escopo de direção: [fases 3 a 5](PHASES-3-5-PRODUCTION_PLAN.md).
 
 ## O que a build P já deixa pronto

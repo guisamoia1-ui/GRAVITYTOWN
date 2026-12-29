@@ -1,5 +1,7 @@
 # Progress video archive — GRAVITYTOWN
 
+> **D-FAST-02 / D-WORLD-01 — direção atual, após P (29/12/2026):** fases 1–3 implementadas localmente; próxima fila **Q–S World Alpha**, autorizada para execução local isolada após o despacho do criador, sem revisão intermediária. [Despacho](../prompts/GT-W-AUTONOMOUS-Q-S-WORLD-ALPHA.md) · [Padrão enxuto](PRODUCTION_EFFICIENCY_V2.md) · [Revisão P](GT-D-REVIEW-WORLD-ALPHA.md). Prevalece sobre esperas de gate para início local de Q–S e cadência antiga de QA/vídeos/builds. U/D/W-GATE externos pendentes; não publicar, settings/API, DataStore real, gastos, merge main ou exclusão. P0/P1 crítico local bloqueia dependência. Um ZIP final, vídeo curto se viável. Fase 5 T+ ainda não iniciada.
+
 > **D-FAST-01, 29/12 — cadência atual:** durante fila autônoma M–P, apenas **um vídeo real de 60–120s** do último candidato verificável no término, mais screenshots simples quando úteis. Preservar todos os MP4/masters anteriores e registros honestos, não excluir/reescrever. Sem refilmar comparativos, montagem ou capturas por microbuild. Se captura indisponível, log e continuar. [Política](PRODUCTION_EFFICIENCY_STANDARD.md) prevalece sobre frequência histórica abaixo; filmar marcos maiores e comparações na Beta/marketing sem simular o passado.
 
 ## Purpose
