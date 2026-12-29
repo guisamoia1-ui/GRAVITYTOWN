@@ -30,6 +30,7 @@ T.town = town
 T.refusals = {} :: { string }
 T.answers = {} :: { { action: string, reason: string } }
 T.states = 0
+T.slow = if folder:GetAttribute("Real") then 4 else 1
 T.receipts = {} :: { any }
 T.notices = {} :: { { kind: string, data: any, at: number } }
 
@@ -62,7 +63,8 @@ LogService.MessageOut:Connect(function(message, kind)
 		report:FireServer("problem", message)
 	end
 end)
-(request.Parent :: any).State.OnClientEvent:Connect(function()
+local stateEvent = GravityTown.Net:WaitForChild("State") :: RemoteEvent
+stateEvent.OnClientEvent:Connect(function()
 	T.states += 1
 end)
 Courier.onNotice(function(kind: string, data: any)
@@ -104,11 +106,12 @@ function T.mark(name: string, value: any?)
 end
 function T.await(name: string, seconds: number?): any
 	local key = `{T.other}_{name}`
-	local came = T.until_(seconds or 60, function()
+	local limit = (seconds or 60) * T.slow
+	local came = T.until_(limit, function()
 		return folder:GetAttribute(key) ~= nil
 	end)
 	if not came then
-		T.check("SETUP", `"{T.other} {name}" in time`, false, `within {seconds or 60} s`)
+		T.check("SETUP", `"{T.other} {name}" in time`, false, `within {limit} s`)
 	end
 	return folder:GetAttribute(key)
 end
@@ -216,7 +219,7 @@ function T.phase(): any
 	return GravityState.resolve(time())
 end
 function T.awaitPhase(phase: string, seconds: number, left: number?)
-	T.until_(seconds, function()
+	T.until_(seconds * T.slow, function()
 		local clock = T.phase()
 		return clock and clock.phase == phase and clock.remaining > (left or 0)
 	end)

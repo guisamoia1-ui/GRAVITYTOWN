@@ -55,6 +55,7 @@ end)
 local folder = Instance.new("Folder")
 folder.Name = "WorldTest"
 folder:SetAttribute("Scenes", args.scenes or "DIVIDE")
+folder:SetAttribute("Real", args.half == 0) -- the clock of the game, which no scene may set: every wait for a turn is longer
 local report = Instance.new("RemoteEvent")
 report.Name = "Report"
 report.Parent = folder
@@ -120,6 +121,9 @@ function answers.stored(player)
 	return raw and raw.data
 end
 function answers.clock(_, value)
+	if args.half == 0 then
+		return
+	end
 	dev:SetAttribute("DownSeconds", value.down)
 	dev:SetAttribute("UpSeconds", value.up)
 	dev:SetAttribute("Enabled", value.down > 0)
@@ -185,7 +189,7 @@ task.spawn(function()
 		if marks + #checks + #diary ~= last then
 			quiet, last = os.clock(), marks + #checks + #diary
 		end
-		if os.clock() - quiet > PATIENCE * 1.5 or os.clock() > limit then
+		if os.clock() - quiet > PATIENCE * (if args.half == 0 then 4 else 1.5) or os.clock() > limit then
 			check("SETUP", "the scenes ran to their end", false, `nothing was heard for {math.floor(os.clock() - quiet)} s; {table.concat(diary, " / ", math.max(1, #diary - 5))}`)
 			break
 		end
