@@ -1,5 +1,7 @@
 # Progress video archive — GRAVITYTOWN
 
+> **D-FAST-01, 29/12 — cadência atual:** durante fila autônoma M–P, apenas **um vídeo real de 60–120s** do último candidato verificável no término, mais screenshots simples quando úteis. Preservar todos os MP4/masters anteriores e registros honestos, não excluir/reescrever. Sem refilmar comparativos, montagem ou capturas por microbuild. Se captura indisponível, log e continuar. [Política](PRODUCTION_EFFICIENCY_STANDARD.md) prevalece sobre frequência histórica abaixo; filmar marcos maiores e comparações na Beta/marketing sem simular o passado.
+
 ## Purpose
 Save actual gameplay footage from the earliest functional prototypes onward. Every clip has two uses: (1) evidence for technical/gameplay review, (2) future organic marketing and before/after edits. Use real builds, not cinematic simulations passed off as gameplay. Do not delay the actual development task to produce polished ads.
 

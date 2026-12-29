@@ -1,5 +1,7 @@
 # GT-U07 — preflight da fase 3: como Downtown entra sem duplicar código
 
+> **Atualização 29/12 D-NIGHT-02:** este preflight é especificação técnica para execução local M agora; [despacho](../prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md) e [QA proporcional](../development/PRODUCTION_EFFICIENCY_STANDARD.md) prevalecem sobre repetir todas as suites após cada pequena alteração. Manter testes fortes de schema/faction/clock, proteção e migração, **não tocar DataStore real**. Os critérios de ligar v3 em ambiente publicado NÃO foram liberados. U-GATE real pendente.
+
 > **Só documento.** Nenhum bairro, licença, facção ou perfil de Downtown existe no jogo. O que está escrito aqui como *provado* roda em testes, com peças fictícias que nunca saem deles ([`tests/gtu07/unit`](../tests/gtu07/unit/)).
 > Plano de conteúdo: [topologia](../world/DOWNTOWN_TOPOLOGY.md) · [progressão e trabalho](GT-D-PROGRESSION-PLAN.md).
 

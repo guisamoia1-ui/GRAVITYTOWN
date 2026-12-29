@@ -1,5 +1,7 @@
 # DOWNTOWN — licenças, trabalho, história e equipamento
 
+> **Atualização 29/12 D-NIGHT-02:** executar os dados existentes localmente conforme [M–P](../prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md); U-GATE externo pendente. Números e Tether Core hipóteses, preferir variante equivalente de stats seguros em vez de atrasar P com novo sistema. Não criar moeda, loja ou progressão paga. Testes proporcionais [D-FAST-01](../development/PRODUCTION_EFFICIENCY_STANDARD.md).
+
 > **Planejamento da fase 3, 28/12/2026.** Nada daqui existe no jogo, nem como dado escondido. Começa só depois do U-GATE. Os números vêm de [`downtown-plan.json`](../world/plans/downtown-plan.json), conferidos por [`check-downtown-plan.ps1`](../tools/check-downtown-plan.ps1).
 > Mapa e bairros: [topologia](../world/DOWNTOWN_TOPOLOGY.md) · Código: [preflight](GT-U07-PHASE-3-PREFLIGHT.md).
 

@@ -1,5 +1,7 @@
 # DOWNTOWN — topologia, plantas e direção visual
 
+> **Atualização 29/12 D-NIGHT-02:** posição, profundidade, nomes e IDs do plano adotados provisoriamente na Alpha local; não pedir as quatro respostas durante a noite. M–P execução local isolada conforme [despacho](../prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md), U-GATE externo não aprovado. D-016: escolha única persistente sem troca nesta Alpha; decisão final futura. [QA proporcional](../development/PRODUCTION_EFFICIENCY_STANDARD.md) substitui três capturas/validações estéticas longas por ward. Os dados continuam planejamento até comprovada construção.
+
 > **Planejamento da fase 3, 28/12/2026.** Nada daqui existe no jogo. Downtown só começa depois da aprovação explícita do U-GATE. Executa o [plano de produção](../development/PHASES-3-5-PRODUCTION_PLAN.md); nomes e números são hipóteses, IDs passam a valer quando o bairro abrir.
 > Os dados estão em [`world/plans/downtown-plan.json`](plans/downtown-plan.json), fora do código do jogo. [`tools/check-downtown-plan.ps1`](../tools/check-downtown-plan.ps1) confere e desenha: hoje, **0 problemas**.
 > Trabalho, licenças, missões e equipamento: [progressão](../systems/GT-D-PROGRESSION-PLAN.md). Código: [preflight](../systems/GT-U07-PHASE-3-PREFLIGHT.md).

@@ -1,4 +1,6 @@
 # GRAVITYTOWN — Política de repositório, builds e arquivo audiovisual
+
+> **D-FAST-01 29/12:** L contém ~1,195 GB lógicos (não pack/clone), 16 MP4. Nesta fila M–P, versionar código/arte fonte + manifests por marco e **um único novo binário final reconstruível e um MP4 curto**; guardar intermediários localmente se realmente gerados, registrar hash/commit/acesso. [Política de produção eficiente](PRODUCTION_EFFICIENCY_STANDARD.md). Sem deletar builds/vídeos antigos, sem migrar/rewrite ou custos.
 26/12/2026 · Complemento D-SCALE-01. **Manutenção preventiva**, não migração executada. GitHub mantém memória e coordenação MISTERS + Claude + ChatGPT. Não eliminar, reescrever ou publicar dados inadvertidamente.
 
 ## Snapshot atual (leitura GitHub, 26/12/2026)
