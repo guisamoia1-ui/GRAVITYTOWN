@@ -1,0 +1,69 @@
+{
+  "id": "ECHO_ARCHIVE",
+  "district": "THE_HOLLOWS",
+  "about": "The lowest address there is: shelves for everything that was sent and never arrived. Measured from its middle: x east, z south, y 0 is -760. The Quiet Stair and the Echo Well come down in the south, the Archive Hoist and the Paper Drop in the north. Links are written in world coordinates.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "LANTERN_EDGE", 880, -660, 204.5, "+x", 7, 9],
+      ["gate", "QUIET_STAIR", "LANTERN_WARD", "ECHO_ARCHIVE", [876, -660, 204.5], [884, -660, 204.5], [880, 881.2, -660.6, -650.6, 200.9, 208.1]],
+      ["tower", "QuietStair", 913, 214, -760, -660, [[0, "-z", "QUIET_STAIR_FOOT"], [12, "-x", "QUIET_STAIR_TOP"]], { "start": 2, "half": 13, "rise": 8.34, "mat": "LowSheetTeal" }],
+      ["hall", "QuietStairHead", "LANTERN_EDGE", "QUIET_STAIR_TOP", {}], ["hall", "QuietStairFoot", "QUIET_STAIR_FOOT", "QUIET_LANDING", {}], ["lantern", 913, -649.5, 214], ["lantern", 903.5, -751, 184],
+      ["pier", "QuietStairPier", 905, 921, -870, -761, 206, 222],
+      ["floor", "EchoWellFoot", 880, 894, -760, 183, 197, {}],
+      ["drop", "EchoWell", 880, 894, -760, -648, 183, 197, [["-x", 183, 197, -661, -649], ["-z", 880, 894, -761, -749]], { "ground": true }],
+      ["gate", "ECHO_WELL", "LANTERN_WARD", "ECHO_ARCHIVE", [876, -660, 190], [885, -660, 190], [880, 881.2, -660.6, -648.6, 183, 197], { "leap": true }],
+      ["shortcut", "UP", [887, -760, 181], [876, -660, 190]],
+      ["prop", "ShaftRing", 887, -743, 190, 0, {}], ["prop", "ShaftRing", 887, -725, 190, 0, {}], ["prop", "ShaftRing", 887, -705, 190, 0, {}], ["prop", "ShaftRing", 887, -682, 190, 0, {}],
+
+      ["portal", "VAULT_EDGE", 1006, -540, 45, "+z", 7, 9],
+      ["gate", "ARCHIVE_HOIST", "FREIGHT_VAULTS", "ECHO_ARCHIVE", [1006, -540, 41], [1006, -540, 49], [1002.4, 1009.6, -540.6, -530.6, 45, 46.2]],
+      ["tower", "ArchiveHoist", 996.5, 75, -760, -540, [[0, "-x", "HOIST_STAIR_FOOT"], [26, "-z", "HOIST_STAIR_TOP"]], { "start": 1, "half": 13, "rise": 8.47, "mat": "LowSheetTeal" }],
+      ["hall", "ArchiveHoistHead", "VAULT_EDGE", "HOIST_STAIR_TOP", {}], ["hall", "ArchiveHoistFoot", "HOIST_STAIR_FOOT", "HOIST_LANDING", {}], ["lantern", 996.5, -529.5, 75],
+      ["pier", "ArchiveHoistPier", 988.5, 1004.5, -870, -761, 67, 83],
+      ["floor", "PaperDropFoot", 948, 962, -760, 45, 59, {}],
+      ["drop", "PaperDrop", 948, 962, -760, -528, 45, 59, [["-z", 948, 962, -541, -529], ["+z", 948, 962, -761, -749]], { "ground": true }],
+      ["gate", "PAPER_DROP", "FREIGHT_VAULTS", "ECHO_ARCHIVE", [955, -540, 41], [955, -540, 50], [948, 962, -540.6, -528.6, 45, 46.2], { "leap": true }],
+      ["shortcut", "DOWN", [955, -540, 43], [955, -760, 61]], ["shortcut", "UP", [955, -760, 61], [955, -540, 41]],
+      ["prop", "ShaftRing", 955, -743, 52, 0, {}], ["prop", "ShaftRing", 955, -724, 52, 0, {}], ["prop", "ShaftRing", 955, -704, 52, 0, {}], ["prop", "ShaftRing", 955, -683, 52, 0, {}], ["prop", "ShaftRing", 955, -661, 52, 0, {}], ["prop", "ShaftRing", 955, -638, 52, 0, {}], ["prop", "ShaftRing", 955, -614, 52, 0, {}], ["prop", "ShaftRing", 955, -589, 52, 0, {}], ["prop", "ShaftRing", 955, -564, 52, 0, {}]
+    ] },
+    { "frame": [925, -760, 120, 0], "do": [
+      ["deck", "Shelves", 0, 22, [
+        ["open", -26, 22, -18, 18, { "lamps": 24, "rings": 22 }],
+        ["cover", -55, 48, -29, -18, {}],
+        ["cover", -55, -26, -18, 29, {}],
+        ["cover", 22, 48, -18, 29, {}],
+        ["cover", -26, 22, 18, 29, {}],
+        ["row", -55, -29, -45, -29, { "dir": "+z", "types": ["SC", "SF"] }],
+        ["room", -29, -3, -50, -29, { "dir": "+z", "door": -16, "high": 13, "wide": 8 }],
+        ["room", -3, 19, -48, -29, { "dir": "+z", "door": 8, "high": 12, "wide": 7 }],
+        ["solid", 19, 23, -45, -29, {}],
+        ["cover", 23, 48, -45, -29, {}],
+        ["cover", 23, 37, -61, -45, {}],
+        ["row", -55, -45, 29, 45, { "types": ["SF"] }],
+        ["cover", -45, -31, 29, 63, {}],
+        ["cover", -31, -11, 29, 45, {}],
+        ["row", -11, 23, 29, 45, { "types": ["SD", "SB"] }],
+        ["row", 23, 48, 29, 45, { "types": ["SB", 1, "SF"] }]
+      ], { "piers": -110, "portals": [["QUIET_LANDING", -21.5, 45, "+z", 7, 9], ["WELL_FOOT", -38, 63, "+z", 14, 10], ["HOIST_LANDING", 48, -35.5, "+x", 7, 9], ["PAPER_FOOT", 30, -61, "-z", 14, 10]] }],
+      ["box", "LedgerStack", 19, 23, 0, 22, -45, -29, { "look": "block", "mat": "LowSheetTeal" }],
+
+      ["prop", "MailShelf", -17, 0, -8, 90, {}], ["prop", "MailShelf", -17, 0, 7, 90, {}], ["prop", "MailShelf", -7, 0, -8, 90, {}], ["prop", "MailShelf", -7, 0, 7, 90, {}], ["prop", "MailShelf", 3, 0, -8, 90, {}], ["prop", "MailShelf", 3, 0, 7, 90, {}], ["prop", "MailShelf", 13, 0, 7, 90, {}], ["prop", "LetterPile", 14, 0, -8, 0, {}], ["light", -2, 14, 0, 36, 1.2],
+      ["prop", "HazardEdge", -38, 0, 62.6, 0, {}], ["sign", "sign.echowell.up", -38, 11.2, 62, 0, 12, 1.2], ["prop", "HazardEdge", 30, 0, -60.6, 180, {}], ["sign", "sign.paperdrop.up", 30, 11.2, -60, 180, 12, 1.2],
+      ["sign", "sign.archive.to.lanterns", -21.5, 9.6, 44.4, 0, 8, 1.2], ["sign", "sign.archive.to.vaults", 47.4, 9.6, -35.5, 90, 8, 1.2], ["sign", "sign.echoarchive", 0, 9.4, 18.4, 0, 12, 1.4],
+
+      ["box", "Counter", -21, -11, 0, 3, -38, -36.2, { "look": "counter" }], ["terminal", "RETURNS_DESK", -16, 0, -33], ["person", "Severin", "CafeRegular", -16, 0, -41, 180, {}], ["prop", "MailShelf", -16, 0, -48.2, 0, {}], ["prop", "LetterPile", -25, 0, -44, 0, { "scale": 0.8 }], ["prop", "Desk", -6.6, 0, -43, 90, {}],
+      ["lantern", -21, 13, -34], ["lantern", -11, 13, -34], ["sign", "sign.returnsdesk", -16, 11.4, -28.6, 180, 14, 1.4],
+      ["box", "Counter", 3, 13, 0, 3, -38, -36.2, { "look": "counter" }], ["terminal", "READING_ROOM", 8, 0, -33], ["prop", "MailShelf", 8, 0, -46.4, 0, {}], ["prop", "CafeTable", 0.4, 0, -33, 0, {}],
+      ["lantern", 3, 12, -34], ["lantern", 13, 12, -34], ["sign", "sign.readingroom", 8, 10.7, -28.6, 180, 13, 1.4],
+
+      ["prop", "LetterPile", -48, 0, 20, 0, {}], ["prop", "Sacks", 42, 0, 6, 0, {}], ["prop", "SortShelf", 45, 0, -8, -90, {}], ["prop", "Bench", -50, 0, -4, 90, {}], ["prop", "Bench", 30, 0, 26, 180, {}], ["prop", "Cart", 40, 0, 20, 20, {}], ["prop", "PipeRun", -42, 14, -28.4, 180, {}], ["prop", "Banner2", -26, 20, 0, 90, {}], ["prop", "Banner2", 22, 20, 0, -90, {}],
+      ["lantern", -40, 10, -23], ["lantern", -16, 10, -23], ["lantern", 8, 10, -23], ["lantern", 35, 10, -23], ["lantern", 35, 10, -37], ["lantern", 30, 10, -53], ["lantern", -40, 10, 2], ["lantern", -40, 10, 23], ["lantern", -38, 10, 38], ["lantern", -38, 10, 54], ["lantern", -21, 10, 38], ["lantern", 35, 10, 0], ["lantern", 35, 10, 22], ["lantern", 0, 10, 24],
+      ["checkpoint", "CP_QUIET_LANDING", -24, 0.1, 24, 8, 6], ["checkpoint", "CP_ARCHIVE_NORTH", 42, 0.1, -24, 6, 6],
+      ["person", "Sorter", "TownsfolkSimple", 28, 0, -10, 260, { "groups": ["Person2"] }], ["person", "Listener", "TownsfolkSimple", -32, 0, 12, 90, { "groups": ["Person3"] }], ["person", "Stampgirl", "TownsfolkSimple", 14, 0, 24, 10, { "groups": ["Person4"] }],
+      ["vent", -42, 24, -37, 1], ["vent", 6, 24, 37, 1],
+
+      ["cliff", -120, -64, -70, 90, -60, 30, {}],
+      ["bounds", -59, 52, -14, 34, -54, 49], ["bounds", -49, 6, -12, 124, 43, 112], ["bounds", 19, 41, -12, 236, -80, -43], ["bounds", 44, 90, -12, 236, -80, -26]
+    ] }
+  ]
+}

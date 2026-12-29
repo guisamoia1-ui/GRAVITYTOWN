@@ -62,6 +62,10 @@ local en: { [string]: string } = {
 	["license.ENFORCER.short"] = "ENFORCER",
 	["license.ENFORCER.open"] = "What you carry arrives. Black Rail is yours, and the heavy work with it.",
 	["license.ENFORCER.soon"] = "What you carry arrives.",
+	["license.UNDERLORD"] = "Underlord",
+	["license.UNDERLORD.short"] = "UNDERLORD",
+	["license.UNDERLORD.open"] = "No door in the Undertow is shut to you. The Hollows leave a light on.",
+	["license.UNDERLORD.soon"] = "No door in the Undertow is shut to you.",
 
 	["ledger.title.earned.DOWNTOWN"] = "Keeper of the Undertow",
 	["ledger.rookie.DOWNTOWN"] = "Everybody starts here: five jobs around the bell, one shaft down and one hoist up.",
@@ -76,6 +80,12 @@ local en: { [string]: string } = {
 	["ledger.UNDER_THE_NET.page"] = "Forty nets, paid for on the seventh, for a city that had never needed one. Nell hopes whoever ordered them was only careful.",
 	["ledger.MANIFEST"] = "Switchyard Manifest",
 	["ledger.MANIFEST.page"] = "A third wagon came in sealed, its address scraped off, neatly. Conrad has signed for it. Address: to follow.",
+	["ledger.LAMPS"] = "The Lamps",
+	["ledger.LAMPS.page"] = "Twelve lamps with the names of streets. One street is on no map. Mother Quill lights that one first, every night.",
+	["ledger.MISSING_ADDRESS"] = "The Missing Address",
+	["ledger.MISSING_ADDRESS.page"] = "The street was there. Marguerite has a receipt, and remembers a blue door. Somebody took it off both maps. Forty-one people wrote anyway.",
+	["ledger.UNSENT_LETTER"] = "The Unsent Letter",
+	["ledger.UNSENT_LETTER.page"] = "The forty-second letter had a sender and was never sent. I carried it as far as the bell. What falls must be carried. So must what never left.",
 
 	["gear.SCRAP_DIAL"] = "Scrap Dial",
 	["gear.SCRAP_DIAL.about"] = "Built from three broken ones. You turn and brake harder in the air.",
@@ -92,6 +102,9 @@ local en: { [string]: string } = {
 	["gear.RAIL_HARNESS"] = "Rail Harness",
 	["gear.RAIL_HARNESS.about"] = "Cut from a brakeman's belt. Heavy cargo hangs still, and you steer almost as if it weren't there.",
 	["gear.RAIL_HARNESS.trade"] = "Does nothing for fragile cargo. Only one frame fits on your back.",
+	["gear.TETHER_CORE"] = "Tether Core",
+	["gear.TETHER_CORE.about"] = "Wound from the bell's old rope. It pulls when gravity turns UP: you rise faster than the city.",
+	["gear.TETHER_CORE.trade"] = "You drift more slowly sideways, up and down.",
 
 	["hint.first.DOWNTOWN"] = "Bettany's counter is right here.",
 	["hint.first.far.DOWNTOWN"] = "The Undercounter is on the west side of the square, by the bell.",

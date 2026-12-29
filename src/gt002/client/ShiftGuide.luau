@@ -26,6 +26,7 @@ local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
 local SyncGate = require(lab:WaitForChild("SyncGate"))
 local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
+local DecisionPanel = require(script.Parent.DecisionPanel)
 local Dialogue = require(script.Parent.Dialogue)
 local Side = require(script.Parent.Side)
 local Townsfolk = require(script.Parent.Townsfolk)
@@ -235,7 +236,11 @@ local function talk()
 		host, lines = folkAt(view.position)
 	end
 	local snapshot = Courier.getSnapshot()
-	if host and snapshot and Quests.matterOf(snapshot, host) then
+	local questId = if host and snapshot then Quests.matterOf(snapshot, host) else nil
+	local step = if questId and snapshot then Quests.step(snapshot, questId) else nil
+	if host and questId and step and step.decide then
+		DecisionPanel.open(questId, host, step.decide)
+	elseif host and questId then
 		Courier.request("TALK", host) -- the server answers with a notice, and that is when it is said
 	elseif host then
 		local index = (talked[host] or 0) % lines + 1
@@ -256,6 +261,8 @@ local function tell(data: any)
 	end
 	for _, more in { "", ".2" } do
 		local key = `quest.{data.questId}.say.{step}{more}`
+		local answered = `quest.{data.questId}.say.{step}.{data.answer}{more}`
+		key = if data.answer and UptownStrings.has(answered) then answered else key
 		if speaker and UptownStrings.has(key) then
 			Dialogue.say(speaker, key)
 		end

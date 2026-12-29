@@ -108,6 +108,12 @@ function Ledger.advance(account: Account, questId: string): boolean
 	return true
 end
 
+-- Answers what a quest asks, and closes that step. Once: from then on nothing asks for it.
+function Ledger.decide(account: Account, questId: string, index: number): boolean
+	account.flags[`{Quests.List[questId].key}.answer`] = index
+	return Ledger.advance(account, questId)
+end
+
 -- Buys a piece of equipment. nil when it was bought: once, and never charged again. Wearing it is another matter.
 -- A piece of the other side is not on offer, whoever asks.
 function Ledger.buy(account: Account, gearId: string): ("UNKNOWN" | "OWNED" | "NEEDS_LICENSE" | "NOT_ENOUGH")?

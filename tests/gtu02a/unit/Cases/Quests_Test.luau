@@ -59,7 +59,13 @@ return function(t: any)
 				expect.truthy((step.talk == nil) ~= (step.deliver == nil))
 				local to: Vector3
 				if step.talk then
-					need(`quest.{id}.say.{index}`)
+					local asked: { string }? = nil -- from a question on, every answer has its own words
+					for at = 1, index do
+						asked = quest.steps[at].decide or asked
+					end
+					for _, answer in asked or { "" } do
+						need(if asked then `quest.{id}.say.{index}.{answer}` else `quest.{id}.say.{index}`)
+					end
 					if not canTalk[step.talk :: string] then
 						error(`{id}: nobody can talk to {step.talk}`)
 					end

@@ -27,13 +27,16 @@ Chapter.Pages = {
 	{ id = "LAST_PAGE", quest = "LAST_PAGE" },
 } :: { Page }
 
--- "What Falls Must Be Carried". It holds only the pages whose district exists.
+-- "What Falls Must Be Carried".
 local downtown: { Page } = {
 	{ id = "FIRST_DROP", quest = "THE_FIRST_DROP" },
 	{ id = "TIN_RECEIPT", quest = "THE_TIN_RECEIPT" },
 	{ id = "COPPER_DEBT", quest = "COPPER_DEBT" },
 	{ id = "UNDER_THE_NET", quest = "UNDER_THE_NET" },
 	{ id = "MANIFEST", quest = "SWITCHYARD_MANIFEST" },
+	{ id = "LAMPS", quest = "THE_LAMPS" },
+	{ id = "MISSING_ADDRESS", quest = "THE_MISSING_ADDRESS" },
+	{ id = "UNSENT_LETTER", quest = "THE_UNSENT_LETTER" },
 }
 
 function Chapter.pagesOf(faction: string?): { Page }

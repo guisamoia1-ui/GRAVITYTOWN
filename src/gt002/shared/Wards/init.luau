@@ -30,8 +30,10 @@ export type Counter = {
 	host: string?, -- who stands there: the name of a PERSON of the plan
 }
 
--- One step of a quest: a talk with a person of the town, or a contract delivered while the step is open.
-export type QuestStep = { talk: string?, deliver: string? }
+-- One step of a quest: a talk with a person of the town, or a contract delivered while the step is open. With `decide` the
+-- talk is a question: its words are quest.<ID>.ask and quest.<ID>.ask.<ANSWER>, and what is said from there on may have
+-- the answer behind its key. No answer changes a reward or what comes next.
+export type QuestStep = { talk: string?, deliver: string?, decide: { string }? }
 export type QuestNeeds = { license: string?, quest: string?, quests: { string }?, delivered: string? } -- `quests` is for more than one
 -- Its words are quest.<ID> (the title), quest.<ID>.todo.<step>, and what is said: quest.<ID>.say.<step>, where step 0 is
 -- the giver's opening; a second line of the same person has the same key with .2.

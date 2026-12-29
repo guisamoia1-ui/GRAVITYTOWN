@@ -43,9 +43,10 @@ Gear.List = {
 	DUAL_COIL = { id = "DUAL_COIL", faction = "DOWNTOWN", slot = "CONTROL", price = 1100, license = "FREERUNNER", motion = { AirControl = 1.3 }, asset = "GearDualCoil" },
 	SHOCK_CRATE = { id = "SHOCK_CRATE", faction = "DOWNTOWN", slot = "CARGO", price = 1300, license = "FREERUNNER", motion = {}, impact = 0.5, asset = "GearShockCrate" },
 	RAIL_HARNESS = { id = "RAIL_HARNESS", faction = "DOWNTOWN", slot = "CARGO", price = 1800, license = "ENFORCER", motion = {}, heavyControl = 0.9, asset = "GearRailHarness" },
+	TETHER_CORE = { id = "TETHER_CORE", faction = "DOWNTOWN", slot = "CORE", price = 2800, license = "UNDERLORD", motion = { RiseSpeedCap = 30, AirSpeed = 18 }, asset = "GearTether" },
 } :: { [string]: Item }
 
-local DOWNTOWN = { "SCRAP_DIAL", "RIVETLINE", "DUAL_COIL", "SHOCK_CRATE", "RAIL_HARNESS" } -- only what a counter sells already
+local DOWNTOWN = { "SCRAP_DIAL", "RIVETLINE", "DUAL_COIL", "SHOCK_CRATE", "RAIL_HARNESS", "TETHER_CORE" }
 
 -- The pieces of one side, in the order of the catalogue.
 function Gear.orderOf(faction: string?): { string }

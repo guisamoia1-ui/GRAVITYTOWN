@@ -1,0 +1,60 @@
+{
+  "id": "LANTERN_WARD",
+  "district": "THE_HOLLOWS",
+  "about": "A square lit by twelve lamps that have the names of streets. Measured from its middle: x east, z south, y 0 is -660. Lamplighter's Way and the Lamp Well come down in the north; the Foundry Arch leaves in the west, the Quiet Stair in the east. The Abyss is behind a gate in the south. Links are written in world coordinates.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "SPAN_EDGE", 790.5, -470, 130, "+z", 7, 9],
+      ["gate", "LAMPLIGHTER", "IRON_SPAN", "LANTERN_WARD", [790.5, -470, 125], [790.5, -470, 134], [786.9, 794.1, -470.6, -460.6, 130, 131.2]],
+      ["tower", "Lamplighter", 781, 155, -660, -470, [[0, "+z", "LAMP_STAIR_FOOT"], [23, "-z", "LAMP_STAIR_TOP"]], { "start": 0, "half": 13, "rise": 8.27, "mat": "LowSheetWine" }],
+      ["hall", "LamplighterHead", "SPAN_EDGE", "LAMP_STAIR_TOP", { "lap": 1.6 }], ["hall", "LamplighterFoot", "LAMP_STAIR_FOOT", "LAMP_LANDING", {}], ["lantern", 781, -459.5, 155],
+      ["pier", "LamplighterPier", 773, 789, -770, -661, 147, 163],
+      ["floor", "LampWellFoot", 834, 848, -660, 130, 144, {}],
+      ["drop", "LampWell", 834, 848, -660, -458, 130, 144, [["-z", 834, 848, -471, -459], ["+z", 834, 848, -661, -649]], { "ground": true }],
+      ["gate", "LAMP_WELL", "IRON_SPAN", "LANTERN_WARD", [841, -470, 126], [841, -470, 135], [834, 848, -470.6, -458.6, 130, 131.2], { "leap": true }],
+      ["shortcut", "DOWN", [841, -470, 128], [841, -660, 146]], ["shortcut", "UP", [841, -660, 146], [841, -470, 126]],
+      ["prop", "ShaftRing", 841, -643, 137, 0, {}], ["prop", "ShaftRing", 841, -624, 137, 0, {}], ["prop", "ShaftRing", 841, -604, 137, 0, {}], ["prop", "ShaftRing", 841, -583, 137, 0, {}], ["prop", "ShaftRing", 841, -561, 137, 0, {}], ["prop", "ShaftRing", 841, -538, 137, 0, {}], ["prop", "ShaftRing", 841, -514, 137, 0, {}], ["prop", "ShaftRing", 841, -489, 137, 0, {}]
+    ] },
+    { "frame": [815, -660, 215, 0], "do": [
+      ["deck", "Square", 0, 22, [
+        ["open", -36, 36, -24, 22, { "lamps": 30, "rings": 24 }],
+        ["cover", -65, 65, -36, -24, {}],
+        ["cover", -65, -36, -24, 34, {}],
+        ["cover", 36, 65, -24, 34, {}],
+        ["cover", -36, 36, 22, 34, {}],
+        ["cover", 19, 33, -71, -36, {}],
+        ["row", -18, 18, -52, -36, { "dir": "+z", "types": ["SD", "SC"] }],
+        ["row", -65, -35, 34, 50, { "types": ["SD", "SF"] }],
+        ["room", -35, -11, 34, 53, { "door": -23, "high": 13, "wide": 8 }],
+        ["cover", -11, 3, 34, 56, {}],
+        ["room", 3, 25, 34, 52, { "door": 14, "high": 12, "wide": 7 }],
+        ["row", 25, 65, 34, 50, { "types": ["SD", "SD"] }]
+      ], { "piers": -120, "portals": [["LAMP_LANDING", -24.5, -36, "-z", 7, 9], ["LAMP_FOOT", 26, -71, "-z", 14, 10], ["ARCH_HEAD", -65, -20, "-x", 7, 9], ["EMBER_HEAD", -65, -5, "-x", 14, 10], ["QUIET_HEAD", 65, -10.5, "+x", 7, 9], ["WELL_HEAD", 65, -25, "+x", 14, 10]] }],
+      ["gate", "FOUNDRY_ARCH", "LANTERN_WARD", "DEEP_FOUNDRY", [-61, 0, -20], [-69, 0, -20], [-66.2, -65, -0.6, 9.4, -23.6, -16.4]],
+      ["gate", "EMBER_FLUE", "LANTERN_WARD", "DEEP_FOUNDRY", [-61, 0, -5], [-70, 0, -5], [-66.2, -65, -0.6, 11.4, -12, 2], { "leap": true }],
+      ["gate", "QUIET_STAIR", "LANTERN_WARD", "ECHO_ARCHIVE", [61, 0, -10.5], [69, 0, -10.5], [65, 66.2, -0.6, 9.4, -14.1, -6.9]],
+      ["gate", "ECHO_WELL", "LANTERN_WARD", "ECHO_ARCHIVE", [61, 0, -25], [70, 0, -25], [65, 66.2, -0.6, 11.4, -32, -18], { "leap": true }],
+      ["shortcut", "DOWN", [-63, 0, -5], [-81, -60, -5]], ["shortcut", "DOWN", [63, 0, -25], [72, -100, -34]],
+
+      ["prop", "LanternTree", 0, 0, -2, 0, {}], ["light", 0, 14, -2, 46, 1.5],
+      ["prop", "Waterfall", 49, 0, -52, 0, {}], ["prop", "Waterfall", -56, 0, -52, 0, {}],
+      ["prop", "HazardEdge", 26, 0, -70.6, 180, {}], ["sign", "sign.lampwell.up", 26, 11.2, -70, 180, 12, 1.2], ["prop", "HazardEdge", -64.6, 0, -5, -90, {}], ["sign", "sign.emberflue.down", -64, 11.2, -5, -90, 12, 1.2], ["prop", "HazardEdge", 64.6, 0, -25, 90, {}], ["sign", "sign.echowell.down", 64, 11.2, -25, 90, 12, 1.2],
+      ["sign", "sign.lanterns.to.span", -24.5, 9.6, -35.4, 180, 8, 1.2], ["sign", "sign.lanterns.to.foundry", -64.4, 9.6, -20, -90, 7.6, 1.2], ["sign", "sign.lanterns.to.archive", 64.4, 9.6, -10.5, 90, 7.6, 1.2], ["sign", "sign.lanternward", 0, 9.4, -24.4, 180, 11, 1.4],
+      ["prop", "GateClosed", -4, 0, 55, 180, {}], ["sign", "sign.abyss", -4, 9.4, 54.4, 0, 9, 1.2],
+
+      ["box", "Counter", -28, -18, 0, 3, 41.2, 43, { "look": "counter" }], ["terminal", "LANTERN_HALL", -23, 0, 38], ["person", "Quill", "Greengrocer", -23, 0, 46, 0, {}], ["prop", "JarShelf", -29, 0, 51.4, 180, {}], ["prop", "GoodsShelf", -19, 0, 51.6, 180, {}],
+      ["lantern", -28, 13, 39], ["lantern", -18, 13, 39], ["sign", "sign.lanternhall", -23, 11.4, 33.6, 0, 14, 1.4],
+      ["box", "Counter", 9, 19, 0, 3, 41.2, 43, { "look": "counter" }], ["terminal", "WICK_SHOP", 14, 0, 38], ["prop", "RopeShelf", 9, 0, 50.4, 180, {}], ["prop", "JarShelf", 19, 0, 50.4, 180, {}],
+      ["lantern", 9, 12, 39], ["lantern", 19, 12, 39], ["sign", "sign.wickshop", 14, 10.7, 33.6, 0, 13, 1.4],
+
+      ["prop", "StallLamp", -20, 0, -10, 90, {}], ["prop", "StallLamp", 20, 0, -12, -90, {}], ["prop", "StallCloth", 22, 0, 10, -120, {}], ["prop", "Bench", -14, 0, 13, 180, {}], ["prop", "Bench", 12, 0, 14, 180, {}], ["prop", "Bench", -50, 0, 30, 180, {}], ["prop", "Bench", 52, 0, 30, 180, {}], ["prop", "Puddle", 46, 0, -28, 0, {}], ["prop", "Puddle", -52, 0, -27, 0, {}], ["prop", "Barrels", -58, 0, 14, 0, {}], ["prop", "CrateStack", 58, 0, 14, 10, {}],
+      ["prop", "Banner2", -36, 20, 4, 90, {}], ["prop", "Banner2", 36, 20, 4, -90, {}], ["prop", "Drapes", -20, 20, 22, 0, {}], ["prop", "Drapes", 20, 20, 22, 0, {}],
+      ["lantern", -50, 10, -30], ["lantern", -24, 10, -30], ["lantern", 0, 10, -30], ["lantern", 26, 10, -30], ["lantern", 50, 10, -30], ["lantern", 26, 10, -46], ["lantern", 26, 10, -62], ["lantern", -50, 10, -6], ["lantern", -50, 10, 18], ["lantern", 50, 10, -6], ["lantern", 50, 10, 18], ["lantern", -24, 10, 28], ["lantern", 0, 10, 28], ["lantern", 24, 10, 28], ["lantern", -4, 10, 46],
+      ["checkpoint", "CP_LAMP_LANDING", -36, 0.1, -30, 8, 6], ["checkpoint", "CP_LANTERNS", 50, 0.1, 26, 8, 6],
+      ["person", "Wickman", "TownsfolkSimple", -10, 0, -27, 180, { "groups": ["Person1"] }], ["person", "Latecomer", "TownsfolkSimple", 40, 0, 28, 300, { "groups": ["Person3"] }], ["person", "Threadwife", "TownsfolkSimple", -42, 0, 10, 100, { "groups": ["Person4"] }],
+      ["vent", 0, 24, -44, 1], ["vent", 45, 24, 42, 1],
+
+      ["bounds", -69, 69, -14, 40, -56, 60], ["bounds", -48, -20, -12, 212, -88, -34], ["bounds", 15, 37, -12, 212, -88, -34]
+    ] }
+  ]
+}

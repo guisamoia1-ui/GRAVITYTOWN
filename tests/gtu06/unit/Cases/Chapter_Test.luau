@@ -29,8 +29,9 @@ return function(t: any)
 		Ledger.license(account)
 	end
 
-	test("following the book from page to page fills it", function()
-		local account = Ledger.new()
+	for side, everyday in { UPTOWN = "TOWER", DOWNTOWN = "FIRST_DROP" } do
+	test(`{side}: following the book from page to page fills it`, function()
+		local account = Ledger.new(side)
 		local turns = 0
 		while not Chapter.isComplete(account) and turns < 400 do
 			turns += 1
@@ -38,14 +39,14 @@ return function(t: any)
 			local need = Chapter.need(account, page :: Chapter.Page) :: Chapter.Need
 			if need.kind == "LICENSE" then
 				-- The panel shows what that licence takes: the first job on it that is not done, or any for the Reputation.
-				local progress = Licenses.progress(account) :: any
+				local progress = Licenses.progress(account, Licenses.of(side)) :: any
 				local job: string? = nil
 				for _, list in { progress.contracts, if progress.including and not progress.including.done then progress.including.contracts else {}, if progress.choice and progress.choice.have < progress.choice.count then progress.choice.contracts else {} } do
 					for _, mark in list do
 						job = job or if mark.done then nil else mark.id
 					end
 				end
-				deliver(account, job or "TOWER")
+				deliver(account, job or everyday)
 			elseif need.kind == "DELIVER" then
 				expect.truthy(need.ward)
 				deliver(account, need.id)
@@ -61,11 +62,12 @@ return function(t: any)
 				end
 			end
 		end
-		print(`[Chapter_Test] full after {turns} things, {account.deliveries} deliveries, {account.reputation} Rep, {account.credits} Cr`)
+		print(`[Chapter_Test] {side} full after {turns} things, {account.deliveries} deliveries, {account.reputation} Rep, {account.credits} Cr`)
 		expect.truthy(Chapter.isComplete(account))
 		expect.equal(next(account.upgrades), nil)
-		expect.equal((Chapter.progress(account)), #Chapter.Pages)
+		expect.equal((Chapter.progress(account)), #Chapter.pagesOf(side))
 	end)
+	end
 
 	test("work done before the book existed counts, in any order", function()
 		local account = Ledger.new()
@@ -84,13 +86,13 @@ return function(t: any)
 	end)
 
 	test("every page and every need has its words", function()
-		for _, page in Chapter.Pages do
+		for _, page in table.move(Chapter.pagesOf("DOWNTOWN"), 1, 100, #Chapter.Pages + 1, table.clone(Chapter.Pages)) do
 			for _, key in { `ledger.{page.id}`, `ledger.{page.id}.page` } do
 				if not Strings.has(key) then
 					error(key)
 				end
 			end
-			expect.truthy(page.license == nil or Licenses.List[page.license])
+			expect.truthy(page.license == nil or Licenses.List[page.license] or Licenses.of("DOWNTOWN").List[page.license])
 			expect.truthy(page.delivered == nil or DeliveryConfig.Templates[page.delivered])
 			expect.truthy(page.quest == nil or Quests.List[page.quest])
 		end

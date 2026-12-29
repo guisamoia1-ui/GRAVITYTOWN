@@ -1,0 +1,69 @@
+{
+  "id": "DEEP_FOUNDRY",
+  "district": "THE_HOLLOWS",
+  "about": "The hall where a new bell has been cast eleven times. Measured from its middle: x east, z south, y 0 is -720. The Foundry Arch and the Ember Flue come down in the east, Copper Deep and the Drain in the north. Links are written in world coordinates.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["portal", "LANTERN_EDGE", 750, -660, 195, "-x", 7, 9],
+      ["gate", "FOUNDRY_ARCH", "LANTERN_WARD", "DEEP_FOUNDRY", [754, -660, 195], [746, -660, 195], [748.8, 750, -660.6, -650.6, 191.4, 198.6]],
+      ["tower", "FoundryArch", 730, 185.5, -720, -660, [[0, "-x", "ARCH_STAIR_FOOT"], [7, "+x", "ARCH_STAIR_TOP"]], { "start": 1, "half": 13, "rise": 8.58, "mat": "LowSheet" }],
+      ["hall", "FoundryArchHead", "LANTERN_EDGE", "ARCH_STAIR_TOP", {}], ["hall", "FoundryArchFoot", "ARCH_STAIR_FOOT", "ARCH_LANDING", {}], ["lantern", 730, -649.5, 185.5],
+      ["pier", "FoundryArchPier", 722, 738, -830, -721, 177.5, 193.5],
+      ["floor", "EmberFlueFoot", 736, 750, -720, 203, 217, {}],
+      ["drop", "EmberFlue", 736, 750, -720, -648, 203, 217, [["+x", 203, 217, -661, -649], ["-x", 203, 217, -721, -709]], { "ground": true }],
+      ["gate", "EMBER_FLUE", "LANTERN_WARD", "DEEP_FOUNDRY", [754, -660, 210], [745, -660, 210], [748.8, 750, -660.6, -648.6, 203, 217], { "leap": true }],
+      ["shortcut", "UP", [734, -720, 210], [754, -660, 210]],
+      ["prop", "ShaftRing", 743, -704, 210, 0, {}], ["prop", "ShaftRing", 743, -686, 210, 0, {}],
+
+      ["portal", "SUMP_EDGE", 610, -490, 80, "+x", 7, 9],
+      ["gate", "COPPER_DEEP", "COPPER_SUMP", "DEEP_FOUNDRY", [606, -490, 80], [614, -490, 80], [610, 611.2, -490.6, -480.6, 76.4, 83.6]],
+      ["tower", "CopperDeep", 648, 70.5, -720, -490, [[0, "+z", "DEEP_STAIR_FOOT"], [28, "-x", "DEEP_STAIR_TOP"]], { "start": 1, "half": 13, "rise": 8.22, "mat": "LowSheet" }],
+      ["hall", "CopperDeepHead", "SUMP_EDGE", "DEEP_STAIR_TOP", {}], ["hall", "CopperDeepFoot", "DEEP_STAIR_FOOT", "COPPER_LANDING", {}], ["lantern", 648, -479.5, 70.5], ["lantern", 622, -481, 80], ["lantern", 638.5, -711, 102],
+      ["pier", "CopperDeepPier", 640, 656, -830, -721, 62.5, 78.5],
+      ["floor", "DrainFoot", 610, 624, -720, 33.5, 47.5, {}],
+      ["drop", "Drain", 610, 624, -720, -478, 33.5, 47.5, [["-x", 33.5, 47.5, -491, -479], ["+z", 610, 624, -721, -709]], { "ground": true }],
+      ["gate", "THE_DRAIN", "COPPER_SUMP", "DEEP_FOUNDRY", [606, -490, 40.5], [615, -490, 40.5], [610, 611.2, -490.6, -478.6, 33.5, 47.5], { "leap": true }],
+      ["shortcut", "DOWN", [608, -490, 40.5], [617, -720, 50]], ["shortcut", "UP", [617, -720, 50], [606, -490, 40.5]],
+      ["prop", "ShaftRing", 617, -703, 40.5, 0, {}], ["prop", "ShaftRing", 617, -684, 40.5, 0, {}], ["prop", "ShaftRing", 617, -664, 40.5, 0, {}], ["prop", "ShaftRing", 617, -643, 40.5, 0, {}], ["prop", "ShaftRing", 617, -621, 40.5, 0, {}], ["prop", "ShaftRing", 617, -598, 40.5, 0, {}], ["prop", "ShaftRing", 617, -574, 40.5, 0, {}], ["prop", "ShaftRing", 617, -549, 40.5, 0, {}], ["prop", "ShaftRing", 617, -523, 40.5, 0, {}], ["prop", "ShaftRing", 617, -505, 40.5, 0, {}]
+    ] },
+    { "frame": [655, -720, 170, 0], "do": [
+      ["deck", "Hall", 0, 22, [
+        ["open", -30, 30, -24, 20, { "lamps": 28, "rings": 24 }],
+        ["cover", -55, 55, -34, -24, {}],
+        ["cover", -55, -30, -24, 34, {}],
+        ["cover", 30, 55, -24, 47, {}],
+        ["cover", -30, 30, 20, 34, {}],
+        ["cover", -45, -31, -122.5, -34, {}],
+        ["cover", -23, -10, -50, -34, {}],
+        ["cover", 55, 81, 33, 47, {}],
+        ["row", -55, -45, -50, -34, { "dir": "+z", "types": ["SF"] }],
+        ["solid", -31, -23, -50, -34, {}],
+        ["row", -10, 55, -50, -34, { "dir": "+z", "types": ["SD", "SC", 1, "SB", "SE"] }],
+        ["row", -50, -30, 34, 50, { "types": ["SD"] }],
+        ["room", -30, -4, 34, 55, { "door": -17, "high": 15, "wide": 8 }],
+        ["row", -4, 8, 34, 50, { "types": ["SA"] }],
+        ["room", 8, 30, 34, 53, { "door": 19, "high": 12, "wide": 7 }]
+      ], { "piers": -110, "portals": [["ARCH_LANDING", 55, 25, "+x", 7, 9], ["EMBER_FOOT", 81, 40, "+x", 14, 10], ["COPPER_LANDING", -16.5, -50, "-z", 7, 9], ["DRAIN_FOOT", -38, -122.5, "-z", 14, 10]] }],
+      ["box", "SandStore", -31, -23, 0, 22, -50, -34, { "look": "block", "mat": "LowBrickDark" }],
+
+      ["prop", "BellMould", 0, 0, -3, 0, {}], ["prop", "Crucible", -18, 0, 6, 25, {}], ["prop", "Crucible", 18, 0, 7, -25, {}], ["light", 0, 10, 8, 40, 1.6],
+      ["prop", "HazardEdge", 80.6, 0, 40, 90, {}], ["sign", "sign.emberflue.up", 80, 11.2, 40, 90, 12, 1.2], ["prop", "HazardEdge", -38, 0, -122, 180, {}], ["sign", "sign.drain.up", -38, 11.2, -121.5, 180, 12, 1.2],
+      ["sign", "sign.foundry.to.lanterns", 54.4, 9.6, 25, 90, 8, 1.2], ["sign", "sign.foundry.to.sump", -16.5, 9.6, -49.4, 180, 8, 1.2], ["sign", "sign.deepfoundry", 0, 9.4, -24.4, 180, 11, 1.4],
+
+      ["box", "Counter", -22, -12, 0, 3, 41.2, 43, { "look": "counter" }], ["terminal", "BELL_FLOOR", -17, 0, 38], ["person", "Garrick", "CafeRegular", -17, 0, 46, 0, {}], ["prop", "Anvil", -26, 0, 46, 40, {}], ["prop", "GoodsShelf", -17, 0, 53.6, 180, {}], ["prop", "Desk", -7, 0, 47, -90, {}],
+      ["lantern", -22, 14, 39], ["lantern", -12, 14, 39], ["sign", "sign.bellfloor", -17, 11.8, 33.6, 0, 14, 1.4],
+      ["box", "Counter", 14, 24, 0, 3, 41.2, 43, { "look": "counter" }], ["terminal", "PATTERN_LOFT", 19, 0, 38], ["prop", "RopeShelf", 14, 0, 51.4, 180, {}], ["prop", "GoodsShelf", 24, 0, 51.6, 180, {}],
+      ["lantern", 14, 12, 39], ["lantern", 24, 12, 39], ["sign", "sign.patternloft", 19, 10.7, 33.6, 0, 13, 1.4],
+
+      ["prop", "CoalHeap", -25, 0, -14, 10, {}], ["prop", "CoalHeap", 25, 0, -14, 160, {}], ["prop", "SlagLadle", 24, 0, 15, 0, {}], ["prop", "Hoist", -22, 0, 15, 0, {}], ["prop", "Cart", -48, 0, 2, 80, {}], ["prop", "Barrels", 48, 0, -10, 0, {}], ["prop", "Lashed", 48, 0, 8, 0, {}], ["prop", "ScrapHeap", -46, 0, 20, 0, { "scale": 0.8 }], ["prop", "Bench", -34, 0, 30, 180, {}], ["prop", "Bench", 34, 0, -31, 0, {}],
+      ["prop", "PipeRun", -46, 15, -33.4, 180, {}], ["prop", "PipeRun", 30, 15, -33.4, 180, {}], ["prop", "Banner2", -30, 21, 0, 90, {}], ["prop", "Banner2", 30, 21, 0, -90, {}],
+      ["lantern", -38, 10, -108], ["lantern", -38, 10, -88], ["lantern", -38, 10, -68], ["lantern", -38, 10, -48], ["lantern", -16, 10, -42], ["lantern", -42, 10, -14], ["lantern", -42, 10, 12], ["lantern", 42, 10, -14], ["lantern", 42, 10, 12], ["lantern", 42, 10, 38], ["lantern", 68, 10, 40], ["lantern", -20, 10, 27], ["lantern", 12, 10, 27], ["lantern", 0, 10, -29], ["lantern", 30, 10, -29],
+      ["checkpoint", "CP_COPPER_LANDING", -14, 0.1, -29, 8, 6], ["checkpoint", "CP_FOUNDRY", 46, 0.1, 28, 6, 6],
+      ["person", "Pourer", "TownsfolkSimple", -36, 0, 24, 120, { "groups": ["Person1"] }], ["person", "Sandboy", "TownsfolkSimple", 14, 0, -28, 180, { "groups": ["Person2"] }], ["person", "Tuner", "TownsfolkSimple", 36, 0, 26, 250, { "groups": ["Person0"] }],
+      ["vent", -27, 24, -42, 1.4], ["vent", 0, 20, -3, 1.6],
+
+      ["cliff", -120, -62, -80, 80, -40, 60, {}],
+      ["bounds", -59, 59, -14, 40, -54, 59], ["bounds", 50, 99, -12, 86, -4, 51], ["bounds", -49, -7, -12, 24, -128, -48], ["bounds", -49, 10, -12, 254, -138, -82]
+    ] }
+  ]
+}

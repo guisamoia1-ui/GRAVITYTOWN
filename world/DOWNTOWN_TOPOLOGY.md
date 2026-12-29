@@ -2,7 +2,7 @@
 
 > **Atualização 29/12 D-NIGHT-02:** posição, profundidade, nomes e IDs do plano adotados provisoriamente na Alpha local; não pedir as quatro respostas durante a noite. M–P execução local isolada conforme [despacho](../prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md), U-GATE externo não aprovado. D-016: escolha única persistente sem troca nesta Alpha; decisão final futura. [QA proporcional](../development/PRODUCTION_EFFICIENCY_STANDARD.md) substitui três capturas/validações estéticas longas por ward. Os dados continuam planejamento até comprovada construção.
 
-> **Planejamento da fase 3, 28/12/2026.** Nada daqui existe no jogo. Downtown só começa depois da aprovação explícita do U-GATE. Executa o [plano de produção](../development/PHASES-3-5-PRODUCTION_PLAN.md); nomes e números são hipóteses, IDs passam a valer quando o bairro abrir.
+> **Construído localmente em 29/12/2026 (M a P).** Os 12 bairros e as 18 ligações deste plano existem no jogo, numa candidata local. Não publicada, e o U-GATE continua pendente. Estado e testes: [QA](../development/qa/GT-D-QA.md). O que ficou diferente do papel está na seção 9. Executa o [plano de produção](../development/PHASES-3-5-PRODUCTION_PLAN.md); nomes e números são hipóteses, IDs passam a valer quando o bairro abrir.
 > Os dados estão em [`world/plans/downtown-plan.json`](plans/downtown-plan.json), fora do código do jogo. [`tools/check-downtown-plan.ps1`](../tools/check-downtown-plan.ps1) confere e desenha: hoje, **0 problemas**.
 > Trabalho, licenças, missões e equipamento: [progressão](../systems/GT-D-PROGRESSION-PLAN.md). Código: [preflight](../systems/GT-U07-PHASE-3-PREFLIGHT.md).
 
@@ -107,3 +107,27 @@ Cada bairro passa por: blocos cinza jogáveis e medidos → planta com 0 problem
 2. As profundidades jogáveis (−260 a −760) no lugar dos números do lore, como foi feito em Uptown.
 3. Os nomes dos doze bairros e dos moradores.
 4. Trocar de lado depois da primeira escolha: proibir, permitir uma vez ou dar um segundo perfil (D-016).
+
+## 9. Como ficou, depois de construído (29/12/2026)
+Cada bairro é uma planta em `src/gt002/art/wards/` e um arquivo de dados em `src/gt002/shared/Wards/`. As coordenadas abaixo são o centro de cada um; y é a altura.
+
+| Bairro | Centro (x, y, z) | O que se reconhece de longe |
+|---|---|---|
+| Dropgate | 300, −300, 0 | o sino da Bell Drop |
+| Tin Bazaar | 445, −335, −115 | os toldos e as balanças |
+| Rivet Yard | 435, −260, 115 | a roda da oficina de correias |
+| Furnace Row | 600, −405, −60 | a torre do forno |
+| Ropeworks | 625, −350, 160 | as redes e os tambores de cabo |
+| Copper Sump | 560, −490, 60 | a cisterna |
+| Switchyard | 780, −520, −90 | a locomotiva parada e a caixa-d'água |
+| Iron Span | 815, −470, 110 | a ponte de ferro sobre o vão |
+| Freight Vaults | 955, −540, −10 | a porta redonda do cofre |
+| Lantern Ward | 815, −660, 215 | a árvore com doze lanternas |
+| Deep Foundry | 655, −720, 170 | o sino novo dentro do molde |
+| Echo Archive | 925, −760, 120 | as estantes de cartas devolvidas |
+
+**Diferenças do papel**
+- The Divide, em Dropgate, e The Abyss, em Lantern Ward, são portões fechados, com placa. Nenhum marcador do guia aponta para eles.
+- Os trens são peças paradas. Nenhum anda, e nenhum texto promete que andem.
+- As águas de Lantern Ward são tiras fixas, sem efeito que se mexa.
+- As rotas de desafio de cada equipamento não foram feitas (GT-D-G1 no backlog).

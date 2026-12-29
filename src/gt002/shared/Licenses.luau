@@ -74,7 +74,7 @@ Licenses.List = {
 
 -- Downtown. Nobody there prints a card: a rank is what people say about you. It holds only the ranks whose district exists.
 local downtown: Catalog = {
-	Order = { "STREET_RUNNER", "SMUGGLER", "FREERUNNER", "ENFORCER" },
+	Order = { "STREET_RUNNER", "SMUGGLER", "FREERUNNER", "ENFORCER", "UNDERLORD" },
 	List = {
 		STREET_RUNNER = { id = "STREET_RUNNER", reputation = 0, contracts = {}, districts = {} },
 		SMUGGLER = {
@@ -109,6 +109,18 @@ local downtown: Catalog = {
 			including = { "GAUGE_GLASS", "SUMP_LENSES", "MERCURY_VIALS" }, -- fragile
 			districts = { "BLACK_RAIL" },
 			opens = "SWITCHYARD",
+		},
+		UNDERLORD = {
+			id = "UNDERLORD",
+			reputation = 65,
+			contracts = {},
+			choice = {
+				count = 4,
+				of = { "SIGNAL_OIL", "RAIL_CHAIRS", "SPAN_BOLTS", "SAFE_DOOR", "NIGHT_WAYBILL", "BRAKE_BLOCKS", "VAULT_LEDGER", "CRANE_CHAIN", "LAST_TRAIN", "BUFFER_GREASE" },
+			},
+			including = { "RAIL_CHAIRS", "SAFE_DOOR", "CRANE_CHAIN" }, -- heavy
+			districts = { "THE_HOLLOWS" },
+			opens = "LANTERN_WARD",
 		},
 	},
 }

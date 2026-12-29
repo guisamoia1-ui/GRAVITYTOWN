@@ -2,7 +2,7 @@
 
 > **Atualização 29/12 D-NIGHT-02:** executar os dados existentes localmente conforme [M–P](../prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md); U-GATE externo pendente. Números e Tether Core hipóteses, preferir variante equivalente de stats seguros em vez de atrasar P com novo sistema. Não criar moeda, loja ou progressão paga. Testes proporcionais [D-FAST-01](../development/PRODUCTION_EFFICIENCY_STANDARD.md).
 
-> **Planejamento da fase 3, 28/12/2026.** Nada daqui existe no jogo, nem como dado escondido. Começa só depois do U-GATE. Os números vêm de [`downtown-plan.json`](../world/plans/downtown-plan.json), conferidos por [`check-downtown-plan.ps1`](../tools/check-downtown-plan.ps1).
+> **Construído localmente em 29/12/2026 (M a P).** Licenças, 48 contratos, 12 missões, 8 páginas e 6 peças estão no jogo, numa candidata local e não publicada. O U-GATE continua pendente. [QA](../development/qa/GT-D-QA.md). O que mudou do papel está na seção 7. Os números vêm de [`downtown-plan.json`](../world/plans/downtown-plan.json), conferidos por [`check-downtown-plan.ps1`](../tools/check-downtown-plan.ps1).
 > Mapa e bairros: [topologia](../world/DOWNTOWN_TOPOLOGY.md) · Código: [preflight](GT-U07-PHASE-3-PREFLIGHT.md).
 
 ## 1. A escada do Undertow
@@ -150,3 +150,13 @@ Seis peças, nos mesmos quatro lugares do corpo e com os mesmos seis números qu
 2. Um jogador novo entende por que se começa embaixo, sem ler nada antes.
 3. A mesma conta de Credits por minuto dos dois lados, com roteiro automático igual ao `JOURNEY`.
 4. O Tether Core num mapa de teste separado.
+
+## 7. O que mudou do papel para o jogo (29/12/2026)
+| Tema | No papel | No jogo | Motivo |
+|---|---|---|---|
+| Reputação de Safe Door, Crane Chain e Brake Blocks | 1 | **2** | Sobrava 1 ponto antes do último degrau. Agora são 69 pontos disponíveis para os 65 pedidos (D-098) |
+| Tether Core | freio de queda, em protótipo | os mesmos números do Windrunner, com aparência própria (D-099) | Nenhuma física nova sem protótipo separado |
+| Last Train e No Address | sem prazo definido | bônus até 90 s e 200 s; depois, pagamento normal (D-101) | O prazo cabe no caminho coberto |
+| The Missing Address | pede a página 5 | pede também a página 6 | As páginas são lidas na ordem |
+| The Unsent Letter | três respostas | guardar, devolver ou dar ao sino. Guardada uma vez no perfil; muda quatro falas e nada mais (D-100) | Era o combinado |
+| Nomes de balcão | Signal Box | **Yard Office** | Tramshed, em Uptown, já tem um Signal Box |

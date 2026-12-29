@@ -36,7 +36,11 @@
         ["cover", -15, -1, -146, -20, { "posts": "False", "piers": "False" }],
         ["room", -12, 12, 20, 40, { "door": 0, "high": 13, "wide": 8 }],
         ["room", 40, 62, 20, 38, { "door": 51, "high": 12, "wide": 7 }]
-      ], { "piers": -110, "portals": [["SPAN_LANDING", -60.5, 20, "+z", 7, 9], ["COUNTER_FOOT", -108, 33, "+z", 14, 10], ["SIGNAL_HEAD", -55, -20, "-z", 7, 9], ["LIFT_HEAD", -8, -146, "-z", 14, 10], ["CRANE_HEAD", 99.5, -20, "-z", 7, 9], ["CRANE_DROP_HEAD", 66, -20, "-z", 14, 10]] }],
+      ], { "piers": -110, "portals": [["SPAN_LANDING", -60.5, 20, "+z", 7, 9], ["COUNTER_FOOT", -108, 33, "+z", 14, 10], ["SIGNAL_HEAD", -55, -20, "-z", 7, 9], ["LIFT_HEAD", -8, -146, "-z", 14, 10], ["CRANE_HEAD", 99.5, -20, "-z", 7, 9], ["CRANE_DROP_HEAD", 66, -20, "-z", 14, 10], ["LAMP_HEAD", -24.5, 20, "+z", 7, 9], ["LAMP_WELL_HEAD", 26, 20, "+z", 14, 10]] }],
+      ["gate", "LAMPLIGHTER", "IRON_SPAN", "LANTERN_WARD", [-24.5, 0, 15], [-24.5, 0, 24], [-28.1, -20.9, -0.6, 9.4, 20, 21.2]],
+      ["gate", "LAMP_WELL", "IRON_SPAN", "LANTERN_WARD", [26, 0, 16], [26, 0, 25], [19, 33, -0.6, 11.4, 20, 21.2], { "leap": true }],
+      ["shortcut", "DOWN", [26, 0, 18], [26, -190, 36]],
+      ["prop", "HazardEdge", 26, 0, 19.6, 0, {}], ["sign", "sign.lampwell.down", 26, 11.2, 19, 0, 12, 1.2], ["sign", "sign.span.to.lanterns", -24.5, 9.6, 19.4, 0, 8, 1.2],
       ["gate", "CRANE_STAIR", "IRON_SPAN", "FREIGHT_VAULTS", [99.5, 0, -16], [99.5, 0, -24], [95.9, 103.1, -0.6, 9.4, -21.2, -20]],
       ["gate", "CRANE_DROP", "IRON_SPAN", "FREIGHT_VAULTS", [66, 0, -16], [66, 0, -25], [59, 73, -0.6, 11.4, -21.2, -20], { "leap": true }],
       ["shortcut", "DOWN", [66, 0, -18], [66, -70, -36]],
@@ -53,11 +57,11 @@
       ["box", "Counter", 46, 56, 0, 3, 27.2, 29, { "look": "counter" }], ["terminal", "BOLT_STORE", 51, 0, 24], ["prop", "GoodsShelf", 46, 0, 36.6, 180, {}], ["prop", "Barrels", 57.6, 0, 33, 0, {}],
       ["lantern", 46, 12, 25], ["lantern", 56, 12, 25], ["sign", "sign.boltstore", 51, 10.7, 19.6, 0, 13, 1.4],
 
-      ["prop", "RailCrane", 92, 0, 3, 90, { "scale": 0.75 }], ["prop", "Lashed", -76, 0, 14, 0, {}], ["prop", "CrateStack", 74, 0, 14, 20, {}], ["prop", "Spools", 30, 0, 16, 0, {}], ["prop", "Bench", -34, 0, -17.6, 0, {}], ["prop", "Bench", 28, 0, -17.6, 0, {}], ["prop", "Banner2", -20, 20, 8, 0, {}], ["prop", "Banner2", 38, 20, 8, 0, {}], ["prop", "PipeRun", -36, 14, 19.4, 0, {}],
+      ["prop", "RailCrane", 92, 0, 3, 90, { "scale": 0.75 }], ["prop", "Lashed", -76, 0, 14, 0, {}], ["prop", "CrateStack", 74, 0, 14, 20, {}], ["prop", "Bench", -34, 0, -17.6, 0, {}], ["prop", "Bench", 28, 0, -17.6, 0, {}], ["prop", "Banner2", -20, 20, 8, 0, {}], ["prop", "Banner2", 38, 20, 8, 0, {}], ["prop", "PipeRun", -36, 14, 19.4, 0, {}],
       ["lantern", -108, 10, 20], ["lantern", -92, 10, 12], ["lantern", -72, 10, 14], ["lantern", -46, 10, 14], ["lantern", -22, 10, 14], ["lantern", 22, 10, 14], ["lantern", 68, 10, 14], ["lantern", 95, 10, 14], ["lantern", -72, 10, -15], ["lantern", -46, 10, -15], ["lantern", -8, 10, -26], ["lantern", -8, 10, -54], ["lantern", -8, 10, -82], ["lantern", -8, 10, -110], ["lantern", -8, 10, -136], ["lantern", 20, 10, -15], ["lantern", 46, 10, -15], ["lantern", 95, 10, -14],
       ["checkpoint", "CP_SPAN_GATE", -76, 0.1, -14, 8, 6], ["checkpoint", "CP_SPAN_EAST", 88, 0.1, 14, 6, 6],
       ["person", "Riverman", "TownsfolkSimple", -36, 0, 14, 0, { "groups": ["Person1"] }], ["person", "Kettle", "TownsfolkSimple", 40, 0, -14, 180, { "groups": ["Person4"] }],
-      ["vent", -36, 1, 30, 1], ["vent", 2, 14, 36, 0.8],
+      ["vent", 2, 14, 36, 0.8],
 
       ["bounds", -118, 108, -14, 36, -24, 44], ["bounds", -118, -82, -12, 134, 30, 48], ["bounds", -116, -54, -12, 134, 30, 62], ["bounds", -62, -48, -54, 26, -164, -20], ["bounds", -18, 2, -54, 26, -164, -20]
     ] }

@@ -34,11 +34,16 @@
         ["cover", -67, -55, 41, 55, {}],
         ["cover", -81, -67, 41, 86, {}],
         ["room", -33, -7, 39, 60, { "door": -20, "high": 13, "wide": 8 }],
-        ["row", -7, 23, 39, 55, { "types": ["SB", "SC"] }],
+        ["cover", -7, 7, 39, 55, {}],
+        ["row", 7, 23, 39, 55, { "types": ["SC"] }],
         ["room", 23, 47, 39, 58, { "door": 35, "high": 12, "wide": 7 }],
-        ["solid", 47, 55, 39, 55, {}]
-      ], { "piers": -110, "portals": [["VAULT_LANDING", -55, -45, "-x", 7, 9], ["CRANE_LANDING", -40.5, 55, "+z", 7, 9], ["CRANE_FOOT", -74, 86, "+z", 14, 10]] }],
-      ["box", "VaultBlock", -19, 19, 0, 25, -55, -43, { "look": "block", "mat": "LowBrickDark" }], ["box", "CageStore", 47, 55, 0, 20, 39, 55, { "look": "block", "mat": "LowSheet" }],
+        ["cover", 47, 55, 39, 55, {}]
+      ], { "piers": -110, "portals": [["VAULT_LANDING", -55, -45, "-x", 7, 9], ["CRANE_LANDING", -40.5, 55, "+z", 7, 9], ["CRANE_FOOT", -74, 86, "+z", 14, 10], ["HOIST_HEAD", 51, 55, "+z", 7, 9], ["PAPER_HEAD", 0, 55, "+z", 14, 10]] }],
+      ["gate", "ARCHIVE_HOIST", "FREIGHT_VAULTS", "ECHO_ARCHIVE", [51, 0, 51], [51, 0, 59], [47.4, 54.6, -0.6, 9.4, 55, 56.2]],
+      ["gate", "PAPER_DROP", "FREIGHT_VAULTS", "ECHO_ARCHIVE", [0, 0, 51], [0, 0, 60], [-7, 7, -0.6, 11.4, 55, 56.2], { "leap": true }],
+      ["shortcut", "DOWN", [0, 0, 53], [0, -220, 71]],
+      ["prop", "HazardEdge", 0, 0, 54.6, 0, {}], ["sign", "sign.paperdrop.down", 0, 11.2, 54, 0, 12, 1.2], ["sign", "sign.vaults.to.archive", 51, 9.6, 54.4, 0, 7.4, 1.2], ["lantern", 0, 10, 46], ["lantern", 51, 10, 44],
+      ["box", "VaultBlock", -19, 19, 0, 25, -55, -43, { "look": "block", "mat": "LowBrickDark" }],
       ["prop", "VaultDoor", 0, 0, -39.2, 0, {}], ["light", 0, 10, -34, 30, 1.2],
 
       ["prop", "HazardEdge", -74, 0, 85.6, 0, {}], ["sign", "sign.cranedrop.up", -74, 11.2, 85, 0, 12, 1.2],
@@ -54,7 +59,7 @@
       ["lantern", -47, 10, -46], ["lantern", -47, 10, -30], ["lantern", -20, 10, -30], ["lantern", 24, 10, -30], ["lantern", 46, 10, -30], ["lantern", -48, 10, -12], ["lantern", -48, 10, 12], ["lantern", 49, 10, -14], ["lantern", 49, 10, 10], ["lantern", -44, 10, 34], ["lantern", -44, 10, 48], ["lantern", -61, 10, 48], ["lantern", -74, 10, 56], ["lantern", -74, 10, 76], ["lantern", 6, 10, 32], ["lantern", 35, 10, 32],
       ["checkpoint", "CP_VAULT_LANDING", -46, 0.1, -34, 8, 6], ["checkpoint", "CP_VAULT_EAST", 50, 0.1, 28, 6, 6],
       ["person", "Cagehand", "TownsfolkSimple", -36, 0, 18, 100, { "groups": ["Person2"] }], ["person", "Filer", "TownsfolkSimple", 34, 0, 18, 250, { "groups": ["Person3"] }],
-      ["vent", -29, 24, -47, 1], ["vent", 8, 22, 47, 1],
+      ["vent", -29, 24, -47, 1], ["vent", 15, 22, 47, 1],
 
       ["cliff", 62, 110, -70, 80, -60, -8, {}],
       ["bounds", -59, 59, -14, 34, -59, 64], ["bounds", -98, -52, -14, 34, -52, -38], ["bounds", -84, -52, -14, 34, 38, 90], ["bounds", -84, -65, -12, 86, 82, 104], ["bounds", -66, -34, -12, 88, 58, 104]

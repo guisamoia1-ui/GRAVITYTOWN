@@ -259,30 +259,53 @@ local function grantLicenses(player: Player, account: Ledger.Account): boolean
 	return granted[1] ~= nil
 end
 
--- Opens a quest or closes the step it is on, and tells its owner.
-local function advanceQuest(player: Player, account: Ledger.Account, questId: string)
+-- Opens a quest or closes the step it is on, with the answer if it asks for one, and tells its owner.
+local function advanceQuest(player: Player, account: Ledger.Account, questId: string, answer: number?)
 	local quest = Quests.List[questId]
-	local done = Ledger.advance(account, questId)
+	local done = if answer then Ledger.decide(account, questId, answer) else Ledger.advance(account, questId)
 	notify(player, "QUEST", {
 		questId = questId,
 		step = account.flags[quest.key] - 1, -- the one that was closed; 0 is the start
 		done = done,
+		answer = Quests.answerOf(account, questId),
 		credits = if done then quest.credits else 0,
 		reputation = if done then quest.reputation else 0,
 	})
+end
+
+local function isWith(avatar: Avatar, person: string): boolean
+	local place, terminalId = Quests.whereIs(person), Terminals.at(avatar.root.Position, true)
+	local near = place ~= nil and (place + Vector3.new(0, 3, 0) - avatar.root.Position).Magnitude <= TALK_STUDS
+	return near or (terminalId ~= nil and DeliveryConfig.Terminals[terminalId].host == person)
 end
 
 function actions.TALK(player, _, avatar, person, account)
 	local questId = Quests.matterOf(account, person)
 	if questId == nil then
 		return "UNKNOWN"
-	end
-	local place, terminalId = Quests.whereIs(person), Terminals.at(avatar.root.Position, true)
-	local near = place ~= nil and (place + Vector3.new(0, 3, 0) - avatar.root.Position).Magnitude <= TALK_STUDS
-	if not near and not (terminalId and DeliveryConfig.Terminals[terminalId].host == person) then
+	elseif not isWith(avatar, person) then
 		return "WRONG_PLACE"
 	end
+	local step = Quests.step(account, questId)
+	if step and step.decide then
+		return "DECIDE" -- it waits for an answer, not for a word
+	end
 	advanceQuest(player, account, questId)
+	grantLicenses(player, account)
+	ProfileService.changed(player, true)
+	return nil
+end
+
+function actions.DECIDE(player, _, avatar, answer, account)
+	local questId, index = Quests.asking(account, answer)
+	if questId == nil then
+		return "UNKNOWN"
+	end
+	local step = Quests.step(account, questId) :: { talk: string? }
+	if not isWith(avatar, step.talk :: string) then
+		return "WRONG_PLACE"
+	end
+	advanceQuest(player, account, questId, index)
 	grantLicenses(player, account)
 	ProfileService.changed(player, true)
 	return nil

@@ -425,6 +425,7 @@ local en: { [string]: string } = {
 	["refused.LOADING"] = "Your courier file is not here yet.",
 	["refused.ELSEWHERE"] = "Your courier file is open in another server.",
 	["refused.UNKNOWN"] = "That is not on offer.",
+	["refused.DECIDE"] = "They are waiting for your answer.",
 	["refused.BUSY"] = "Finish or cancel your contract first.",
 	["refused.WRONG_PLACE"] = "Go to the right counter for that.",
 	["refused.NEEDS_LICENSE"] = "That work needs a licence. The menu says what is missing.",

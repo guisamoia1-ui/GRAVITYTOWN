@@ -33,6 +33,7 @@ local Terminals = require(GravityTown:WaitForChild("Terminals"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
 local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
 local WorldRegistry = require(GravityLab:WaitForChild("WorldRegistry"))
+local ZoneRules = require(GravityLab:WaitForChild("ZoneRules"))
 local request = GravityTown:WaitForChild("Net"):WaitForChild("Request") :: RemoteEvent
 local report = folder:WaitForChild("Report") :: RemoteEvent
 local ask = folder:WaitForChild("Ask") :: RemoteFunction
@@ -726,10 +727,17 @@ local function quests()
 					check("W09", `{id}: {person} has to be visited`, send("TALK", person) == "WRONG_PLACE" and stepOf(id) == 1, refusals[#refusals])
 				end
 				beside(person)
-				for _ = 1, 4 do
-					request:FireServer("TALK", person)
+				if step.decide then
+					check("W09", `{id}: {person} waits for an answer, not for a word`, send("TALK", person) == "DECIDE" and stepOf(id) == index, refusals[#refusals])
+					check("W09", `{id}: an answer that is not on the list is refused`, send("DECIDE", "BURN") == "UNKNOWN" and stepOf(id) == index, refusals[#refusals])
+				end
+				for number = 1, 4 do
+					request:FireServer(if step.decide then "DECIDE" else "TALK", if step.decide then step.decide[number] or step.decide[1] else person)
 				end
 				task.wait(0.4)
+				if step.decide then
+					check("W09", `{id}: the first answer stays`, Quests.answerOf(Courier.getSnapshot(), id) == step.decide[1], tostring(Quests.answerOf(Courier.getSnapshot(), id)))
+				end
 			else
 				local contractId = step.deliver :: string
 				local template = DeliveryConfig.Templates[contractId]
@@ -940,9 +948,9 @@ local function late()
 	end
 	place(point + HIP)
 	place(farthest + HIP + Vector3.new(0, 0.3, 0))
-	local taken = point -- another checkpoint of the ward may stand on that corner
+	local taken = point -- another checkpoint of the ward may be under that corner: it counts for whoever stands on its pad, as in the game
 	for _, checkpoint in WorldRegistry.getCheckpoints() do
-		if (checkpoint.part.Position - farthest).Magnitude < 14 then
+		if ZoneRules.contains(checkpoint.zone, root().Position) then
 			taken = checkpoint.part.Position
 		end
 	end

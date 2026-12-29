@@ -67,6 +67,30 @@ function Quests.step(record: Record, id: string): (Wards.QuestStep?, number)
 	return quest.steps[index], index
 end
 
+-- What this courier answered in a quest that asks something, or nil. It is kept as the number of the answer.
+function Quests.answerOf(record: Record, id: string): string?
+	local quest = Quests.List[id]
+	local index = if record.flags then record.flags[`{quest.key}.answer`] else nil
+	for _, step in if index then quest.steps else {} do
+		if step.decide then
+			return step.decide[index]
+		end
+	end
+	return nil
+end
+
+-- The quest that waits for this answer now, and where the answer stands in its list.
+function Quests.asking(record: Record, answer: string): (string?, number?)
+	for _, id in Quests.Order do
+		local step = Quests.step(record, id)
+		local index = if step and step.decide then table.find(step.decide, answer) else nil
+		if index then
+			return id, index
+		end
+	end
+	return nil, nil
+end
+
 -- The quests that come before this one.
 function Quests.before(id: string): { string }
 	local needs = Quests.List[id].needs
