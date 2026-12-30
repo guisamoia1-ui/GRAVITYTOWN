@@ -185,15 +185,15 @@ function CourierHud.start()
 	Courier.onNotice(function(kind, data)
 		if kind == "RECEIPT" then
 			local contractKey = `contract.{data.templateId}`
-			local about: { string } = {}
-			if UptownStrings.has(contractKey) then
-				table.insert(about, UptownStrings.get(contractKey))
-			end
+			local about: { string } = {} -- what changed the pay comes first: a long name is cut off at the end
 			if data.condition and data.condition < 100 then
 				table.insert(about, UptownStrings.get("toast.condition", { condition = tostring(data.condition) }))
 			end
 			if data.bonus and data.bonus > 0 then
 				table.insert(about, UptownStrings.get("toast.express", { bonus = tostring(data.bonus) }))
+			end
+			if UptownStrings.has(contractKey) then
+				table.insert(about, UptownStrings.get(contractKey))
 			end
 			local reward = UptownStrings.get("reward", { credits = tostring(data.credits), reputation = tostring(data.reputation) })
 			toasts.receipt(data.contractId, "+" .. reward, table.concat(about, "  ·  "))

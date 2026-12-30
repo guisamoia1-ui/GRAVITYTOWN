@@ -121,7 +121,7 @@ public static partial class OldUptown
 
     static void Retain(CityKit k, WardPiece p, double x, double y, double z, Style s)
     {
-        string out_ = WardPlan.Str(p.More, "out", "+z"); bool ends = out_[1] == 'x'; double sign = out_[0] == '+' ? 1 : -1, half = ends ? z : x, deep = ends ? x : z, tall = Math.Min(y * 2, 25); string stone = s.Trim == "WhiteStone" ? "WhiteStone" : "Ashlar";
+        string out_ = WardPlan.Str(p.More, "out", "+z"); bool ends = out_[1] == 'x'; double sign = out_[0] == '+' ? 1 : -1, half = ends ? z : x, deep = ends ? x : z, tall = Math.Min(y * 2, 25); string stone = s.Trim == "WhiteStone" ? "WhiteAshlar" : "Ashlar";
         k.F = Side(p.F, ends ? sign * x : 0, y - tall, ends ? 0 : sign * z, ends ? sign * 90 : sign > 0 ? 0 : 180); // u along the wall, w out of it, v from the foot, or from where the hillside has covered it (Rock.Columns): lower down it would come out of the cliff again
         k.Box(s.Trim, -half, tall - 0.55, -deep * 2, half, tall + 1.02, 0.55, "td"); k.Box(s.Trim, -half, tall - 1.1, -0.2, half, tall - 0.55, 0.25, "tb"); if (tall < 2) return;
         if (tall < 7 || half < 5) { k.Face(stone, V(-half, 0, 0), V(half, 0, 0), V(half, tall - 0.5, 0), V(-half, tall - 0.5, 0)); Hang(k, half, tall, 0.05, tall); return; }
@@ -175,7 +175,7 @@ public static partial class OldUptown
     // A stone pillar with half an arch to each side.
     static void Pillar(CityKit k, WardPiece p, double x, double y, double z, Style s)
     {
-        string stone = s.Trim == "WhiteStone" ? "WhiteStone" : "Ashlar"; k.Box(stone, -x, -y, -z, x, y, z, "td"); k.Box(s.Trim, -x - 0.3, -y, -z - 0.3, x + 0.3, -y + 1.2, z + 0.3, "d"); bool alongX = WardPlan.Str(p.More, "axis", "x") == "x"; if (!alongX) k.F = Side(p.F, 0, 0, 0, 90); double half = alongX ? z : x; string end = WardPlan.Str(p.More, "end", "");
+        string stone = s.Trim == "WhiteStone" ? "WhiteAshlar" : "Ashlar"; k.Box(stone, -x, -y, -z, x, y, z, "td"); k.Box(s.Trim, -x - 0.3, -y, -z - 0.3, x + 0.3, -y + 1.2, z + 0.3, "d"); bool alongX = WardPlan.Str(p.More, "axis", "x") == "x"; if (!alongX) k.F = Side(p.F, 0, 0, 0, 90); double half = alongX ? z : x; string end = WardPlan.Str(p.More, "end", "");
         double reach = Math.Max(0.5, p.Tall / 2 - 0.9), rise = Math.Min(reach, 4.6), spring = y - rise - 0.5; k.Box(s.Trim, -1.15, spring - 0.5, -half - 0.25, 1.15, spring, half + 0.25);
         // in this frame u runs along the cover; when it was turned, plus and minus change places
         for (int e = -1; e <= 1; e += 2)
@@ -234,7 +234,7 @@ public static partial class OldUptown
 
     static void Viaduct(CityKit k, WardPiece p, Style s)
     {
-        List<double[]> line = (List<double[]>)p.More["line"]; double foot = WardPlan.Num(p.More, "foot", -40), span = WardPlan.Num(p.More, "span", 40), length = WardPlan.Num(p.More, "length", 100), half = p.X - 0.5; string stone = s.Trim == "WhiteStone" ? "WhiteStone" : "Ashlar";
+        List<double[]> line = (List<double[]>)p.More["line"]; double foot = WardPlan.Num(p.More, "foot", -40), span = WardPlan.Num(p.More, "span", 40), length = WardPlan.Num(p.More, "length", 100), half = p.X - 0.5; string stone = s.Trim == "WhiteStone" ? "WhiteAshlar" : "Ashlar";
         double[] o = p.F.Point(V(0, -p.Y, -p.Z)); double low = p.Y * 2 - 1, climb = line[line.Count - 1][1]; double[] start = p.F.Point(V(0, -p.Y + (climb < 0 ? low - 0 : 1), -p.Z)); k.F = new KitFrame(start[0], climb < 0 ? o[1] + 1 - climb : o[1] + 1, start[2], p.F.U, p.F.W); // y 0 is the paving at the near end
         Func<double, double> deck = delegate(double z) { for (int i = 1; i < line.Count; i++) if (z <= line[i][0]) return line[i - 1][1] + (line[i][1] - line[i - 1][1]) * (z - line[i - 1][0]) / Math.Max(0.01, line[i][0] - line[i - 1][0]); return climb; };
         int bays = Math.Max(1, (int)Math.Round(length / span)); double bay = length / bays, pier = Math.Min(3.6, bay * 0.11); int steps = distant ? 6 : 12;

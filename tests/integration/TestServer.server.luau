@@ -127,6 +127,7 @@ for _, part in arena:GetDescendants() do
 	end
 end
 
+local ride = { rise = 0, samples = 0 } -- the rider in the air while gravity is UP, as the server has it
 local extremes = { rise = 0, fall = 0, fallAt = "", outsideSeconds = 0, badStates = 0, samples = 0 }
 local outsideSince: { [Player]: number } = {}
 local crates = { looseMax = -math.huge, looseMin = math.huge, tiedMax = -math.huge }
@@ -191,6 +192,11 @@ RunService.PostSimulation:Connect(function()
 		end
 		if player:GetAttribute("TestRole") == "RIDER" then
 			sampleSteering(root, state :: string)
+			local clock = GravityState.resolve(time())
+			if state == "FREE" and clock and clock.phase == "UP" and root.Position.Y > 8 then
+				ride.samples += 1
+				ride.rise = math.max(ride.rise, root.AssemblyLinearVelocity.Y)
+			end
 		end
 		extremes.samples += 1
 		extremes.rise = math.max(extremes.rise, root.AssemblyLinearVelocity.Y)
@@ -299,6 +305,7 @@ local function run()
 	local motion = GravityConfig.Motion
 	check("G04", "rise and fall speeds stay within the caps", extremes.rise <= 52 and extremes.fall >= -motion.FallSpeedCap - 5,
 		string.format("max up %.1f (a normal jump starts at 50), max down %.1f (%s), %d samples", extremes.rise, extremes.fall, extremes.fallAt, extremes.samples))
+	check("G04", "rise is capped on the server, where it counts", ride.samples > 60 and ride.rise <= motion.RiseSpeedCap + 1, string.format("max rise %.2f in %d samples", ride.rise, ride.samples))
 	check("G04", "air steering is gradual", steering.max > motion.AirAcceleration * 0.5 and steering.max <= motion.AirAcceleration * 1.2 and steering.step <= STEER_STEP_LIMIT,
 		string.format("%.1f studs/s2 over 0.3 s (configured %.0f), largest single step %.2f studs/s; largest between two samples %.2f in %.1f steps", steering.max, motion.AirAcceleration, steering.step, steering.raw, steering.rawSeconds / SIMULATION_STEP))
 	check("G06", "no impossible state on the server", extremes.badStates == 0, `{extremes.badStates} bad samples`)

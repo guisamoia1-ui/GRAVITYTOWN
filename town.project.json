@@ -17,7 +17,7 @@
       "Terrain": {
         "$className": "Terrain",
         "$smoothGrid": "build/art/terrain.txt",
-        "$materialColors": { "Rock": "#a09f9c", "Basalt": "#88847f", "Limestone": "#b2ada3", "Grass": "#6f9150", "LeafyGrass": "#4f7d4c" },
+        "$materialColors": { "Rock": "#a09f9c", "Basalt": "#88847f", "Slate": "#b9ad84", "Grass": "#6f9150", "LeafyGrass": "#4f7d4c" },
         "Clouds": { "$className": "Clouds", "$properties": { "Cover": 0.52, "Density": 0.6, "Color": [1, 0.98, 0.957] } }
       },
       "GravityLab": { "$path": "build/art/lab.model.json" },

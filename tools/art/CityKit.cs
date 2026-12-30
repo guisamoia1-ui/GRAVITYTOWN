@@ -200,14 +200,15 @@ public partial class CityKit
     // A ball, or an egg: three radii.
     public void Ball(string m, double u, double v, double w, double ru, double rv, double rw, int sides, int rings)
     {
-        GltfMesh mesh = Mesh(m);
+        GltfMesh mesh = Mesh(m); double tile; if (!StudsPerTile.TryGetValue(m, out tile)) tile = 4;
+        double turns = Math.Max(2, Math.Round(Math.PI * (ru + rw) / tile)), rows = Math.Max(1, Math.PI * (ru + rv) / 2 / tile);
         int first = mesh.Positions.Count;
         for (int j = 0; j <= rings; j++)
             for (int i = 0; i <= sides; i++)
             {
                 double g = i * 2 * Math.PI / sides, h = Math.PI * j / rings - Math.PI / 2;
                 double x = Math.Cos(h) * Math.Sin(g), y = Math.Sin(h), z = Math.Cos(h) * Math.Cos(g);
-                Add(mesh, V(u + x * ru, v + y * rv, w + z * rw), Unit(V(x / ru, y / rv, z / rw)), (double)i / sides * 2, -(double)j / rings);
+                Add(mesh, V(u + x * ru, v + y * rv, w + z * rw), Unit(V(x / ru, y / rv, z / rw)), i * turns / sides, -j * rows / rings);
             }
         for (int j = 0; j < rings; j++)
             for (int i = 0; i < sides; i++)
@@ -225,18 +226,19 @@ public partial class CityKit
         double[] d = Unit(axis), help = Math.Abs(d[1]) < 0.9 ? V(0, 1, 0) : V(1, 0, 0);
         double[] s = Unit(V(help[1] * d[2] - help[2] * d[1], help[2] * d[0] - help[0] * d[2], help[0] * d[1] - help[1] * d[0]));
         double[] t = V(d[1] * s[2] - d[2] * s[1], d[2] * s[0] - d[0] * s[2], d[0] * s[1] - d[1] * s[0]);
-        GltfMesh mesh = Mesh(m);
+        GltfMesh mesh = Mesh(m); double tile; if (!StudsPerTile.TryGetValue(m, out tile)) tile = 4;
+        double widest = 0, run = 0; foreach (double[] ring in profile) widest = Math.Max(widest, ring[0]); double turns = Math.Max(1, Math.Round(2 * Math.PI * widest / tile)); // the texture at its real size
         for (int j = 0; j + 1 < profile.Length; j++)
         {
-            double r0 = profile[j][0], h0 = profile[j][1], r1 = profile[j + 1][0], h1 = profile[j + 1][1], out_ = h1 - h0, up = r0 - r1;
+            double r0 = profile[j][0], h0 = profile[j][1], r1 = profile[j + 1][0], h1 = profile[j + 1][1], out_ = h1 - h0, up = r0 - r1, from = run / tile; run += Math.Sqrt(out_ * out_ + up * up);
             int first = mesh.Positions.Count;
             for (int i = 0; i <= sides; i++)
             {
                 double g = i * 2 * Math.PI / sides, x = Math.Cos(g), y = Math.Sin(g);
                 double[] o = V(s[0] * x + t[0] * y, s[1] * x + t[1] * y, s[2] * x + t[2] * y);
                 double[] n = Unit(V(o[0] * out_ + d[0] * up, o[1] * out_ + d[1] * up, o[2] * out_ + d[2] * up));
-                Add(mesh, V(at[0] + o[0] * r0 + d[0] * h0, at[1] + o[1] * r0 + d[1] * h0, at[2] + o[2] * r0 + d[2] * h0), n, (double)i / sides, 0);
-                Add(mesh, V(at[0] + o[0] * r1 + d[0] * h1, at[1] + o[1] * r1 + d[1] * h1, at[2] + o[2] * r1 + d[2] * h1), n, (double)i / sides, 1);
+                Add(mesh, V(at[0] + o[0] * r0 + d[0] * h0, at[1] + o[1] * r0 + d[1] * h0, at[2] + o[2] * r0 + d[2] * h0), n, i * turns / sides, from);
+                Add(mesh, V(at[0] + o[0] * r1 + d[0] * h1, at[1] + o[1] * r1 + d[1] * h1, at[2] + o[2] * r1 + d[2] * h1), n, i * turns / sides, run / tile);
             }
             for (int i = 0; i < sides; i++)
             {
@@ -252,8 +254,10 @@ public partial class CityKit
     public void Sweep(string m, double[][] points, double[] up, double high, double wide, int sides, bool closed)
     {
         GltfMesh mesh = Mesh(m); int count = points.Length, rings = closed ? count + 1 : count, first = mesh.Positions.Count;
+        double tile, run = 0; if (!StudsPerTile.TryGetValue(m, out tile)) tile = 4; double turns = Math.Max(1, Math.Round(Math.PI * (high + wide) / tile));
         for (int j = 0; j < rings; j++)
         {
+            if (j > 0) { double[] here = points[j % count], last = points[j - 1]; run += Math.Sqrt((here[0] - last[0]) * (here[0] - last[0]) + (here[1] - last[1]) * (here[1] - last[1]) + (here[2] - last[2]) * (here[2] - last[2])); }
             double[] p = points[j % count], a = points[closed ? (j + count - 1) % count : Math.Max(0, j - 1)], b = points[closed ? (j + 1) % count : Math.Min(count - 1, j + 1)];
             double[] d = Unit(V(b[0] - a[0], b[1] - a[1], b[2] - a[2])); double along = up[0] * d[0] + up[1] * d[1] + up[2] * d[2];
             double[] s = Unit(V(up[0] - d[0] * along, up[1] - d[1] * along, up[2] - d[2] * along)), t = V(d[1] * s[2] - d[2] * s[1], d[2] * s[0] - d[0] * s[2], d[0] * s[1] - d[1] * s[0]);
@@ -261,7 +265,7 @@ public partial class CityKit
             {
                 double g = (i + 0.5) * 2 * Math.PI / sides, x = Math.Cos(g), y = Math.Sin(g);
                 Add(mesh, V(p[0] + s[0] * x * high + t[0] * y * wide, p[1] + s[1] * x * high + t[1] * y * wide, p[2] + s[2] * x * high + t[2] * y * wide),
-                    Unit(V(s[0] * x / high + t[0] * y / wide, s[1] * x / high + t[1] * y / wide, s[2] * x / high + t[2] * y / wide)), (double)i / sides, j);
+                    Unit(V(s[0] * x / high + t[0] * y / wide, s[1] * x / high + t[1] * y / wide, s[2] * x / high + t[2] * y / wide)), i * turns / sides, run / tile);
             }
         }
         for (int j = 0; j + 1 < rings; j++)

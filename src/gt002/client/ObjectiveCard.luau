@@ -222,7 +222,7 @@ function ObjectiveCard.create(gui: ScreenGui): Card
 		if anyLine then
 			-- Beside the lower tip of the diamond, so the two never meet.
 			below.Position = UDim2.fromOffset(badge / 2 + 6, bottom + 4)
-			below.Size = UDim2.fromOffset(math.clamp(plateWidth - 12, math.min(200, width - badge / 2 - 8), 320), 0)
+			below.Size = UDim2.fromOffset(math.clamp(plateWidth - 12, math.min(260, width - badge / 2 - 8), 320), 0)
 			bottom += 4 + below.AbsoluteSize.Y
 		end
 		card.Position = UDim2.fromOffset(at.X, at.Y)

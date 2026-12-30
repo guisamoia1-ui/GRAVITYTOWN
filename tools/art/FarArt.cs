@@ -12,7 +12,7 @@ public static partial class OldUptown
     static CityKit FarOpen(WardPlan plan) { distant = true; try { return FarOpenOf(plan); } finally { distant = false; } }
     static CityKit FarOpenOf(WardPlan plan)
     {
-        CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 13 + 1); string stone = s.Trim == "WhiteStone" ? "WhiteStone" : "Ashlar";
+        CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 13 + 1); string stone = s.Trim == "WhiteStone" ? "WhiteAshlar" : "Ashlar";
         weighed = 0; foreach (WardPiece p in plan.Pieces)
         {
             k.F = p.F; double x = p.X, y = p.Y, z = p.Z, size = Math.Max(x, z) * 2; string look = p.Look ?? "", mat = p.Material == null || p.Material == "" ? null : p.Material;
@@ -79,7 +79,7 @@ public static partial class OldUptown
             string name = e.Key; if (name == "Mist" || name == "GlassBelow" || name == "Leaves" || name == "Shade") continue; if (name == "Glow" || name == "LampLit" || name.StartsWith("WindowLit")) { Take(k, name, e.Value, none, one); continue; }
             byte[] c; if (name == "Glass") c = new byte[] { 132, 176, 178, 255 }; else if (name == "Recess") c = new byte[] { 118, 106, 90, 255 }; else if (!CityKit.Colours.TryGetValue(name, out c)) c = new byte[] { 190, 180, 165, 255 };
             // up close the grain of a material takes some of its light away; without that a far ward is a white cut-out
-            double dim = name == "WhiteStone" ? 0.8 : name == "Stone" || name == "Ashlar" ? 0.88 : 0.93; c = new byte[] { (byte)(c[0] * dim), (byte)(c[1] * dim), (byte)(c[2] * Math.Min(1, dim + 0.02)), 255 };
+            double dim = name == "WhiteStone" || name == "WhiteAshlar" ? 0.8 : name == "Stone" || name == "Ashlar" ? 0.88 : 0.93; c = new byte[] { (byte)(c[0] * dim), (byte)(c[1] * dim), (byte)(c[2] * Math.Min(1, dim + 0.02)), 255 };
             GltfMesh m = e.Value; if (!m.HasColor) { m.HasColor = true; m.Colors.Clear(); for (int i = 0; i < m.Positions.Count; i++) m.Colors.Add(c); } Take(k, CityKit.Paint, Large(m, 3), none, one);
         }
         return k;

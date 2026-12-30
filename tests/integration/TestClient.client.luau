@@ -185,9 +185,14 @@ local function rider()
 	local starts
 	starts, ends = phaseWindow(2)
 	waitUntil(starts)
-	local maxRise = 0
+	local maxRise, frames, over, highest = 0, 0, 0, ""
 	local docked = drive(ends, function()
-		maxRise = math.max(maxRise, root().AssemblyLinearVelocity.Y)
+		local rise = root().AssemblyLinearVelocity.Y
+		frames += 1
+		over += if rise > MOTION.RiseSpeedCap + 0.05 then 1 else 0
+		if rise > maxRise then
+			maxRise, highest = rise, string.format("y=%.1f, %s, %.2f s into the ride", root().Position.Y, stateOf(), time() - starts)
+		end
 		local y = root().Position.Y
 		if y > 63 then
 			steer(Vector3.new(-1, 0, 0), 1.5)
@@ -198,7 +203,8 @@ local function rider()
 		return stateOf() == "GROUNDED" and root().Position.Y > 55
 	end)
 	check("G04", "UP carries a loose avatar to the upper dock", docked, string.format("after %.1f s at y=%.1f", time() - starts, root().Position.Y))
-	check("G04", "rise is capped on the client too", maxRise <= MOTION.RiseSpeedCap + 1, string.format("max rise %.1f", maxRise))
+	check("G04", "rise is capped on the client too", maxRise <= MOTION.RiseSpeedCap + 1,
+		string.format("max rise %.1f (%s); above %.0f in %d of %d frames", maxRise, highest, MOTION.RiseSpeedCap, over, frames))
 	if folder:GetAttribute("Quick") then
 		return
 	end

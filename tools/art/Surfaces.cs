@@ -189,7 +189,7 @@ public static class Surfaces
 
     public static void All(string folder)
     {
-        Slabs(folder); Brick(folder, "BrickOldRed", new string[] { "#a3523c", "#964733", "#ad6146", "#85402f", "#9e5a45", "#6f3a30" }, "#b9a58c", 3); Brick(folder, "BrickOldCream", new string[] { "#d8c3a0", "#ccb48f", "#e0cfb0", "#c3a683", "#d2bb9b", "#b69c7c" }, "#b5a690", 211);
+        Slabs(folder); Brick(folder, "BrickOldRed", new string[] { "#a3523c", "#964733", "#ad6146", "#85402f", "#9e5a45", "#7a4236" }, "#a48571", 3); Brick(folder, "BrickOldCream", new string[] { "#d8c3a0", "#ccb48f", "#e0cfb0", "#c3a683", "#d2bb9b", "#bea585" }, "#bfae92", 211);
         Slates(folder); Planks(folder); Marble(folder); Lawn(folder); Plaster(folder); Iron(folder); Bronze(folder);
     }
 }

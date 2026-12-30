@@ -16,8 +16,8 @@ public partial class CityKit
 {
     public const string Leaves = "Leaves";
     public const int Spray = 0, Strand = 1, Tuft = 2, Bloom = 3; // cells of the sheet
-    public static readonly string[] Fresh = { "#a3c46a", "#93b95f", "#b1cb77", "#86ad58" }, Deep = { "#7da35a", "#6f9753", "#88aa62", "#64894c" }, Olive = { "#a9b47a", "#9ca96f", "#b6bd8a", "#8e9c66" },
-        Rose = { "#f3b3bd", "#eda1b0", "#f7c6c9", "#e58fa2" }, Gold = { "#e3c069", "#d9b058", "#ebcf83", "#cc9f4c" }, Cypress = { "#6c9161", "#5f8557", "#789b6a", "#55784e" };
+    public static readonly string[] Fresh = { "#8dbb5c", "#7cae52", "#9cc56a", "#6fa04b" }, Deep = { "#6d9c54", "#5f8f4d", "#7aa65d", "#558146" }, Olive = { "#96ab70", "#889f66", "#a5b680", "#7b925d" },
+        Rose = { "#f3b3bd", "#eda1b0", "#f7c6c9", "#e58fa2" }, Gold = { "#efc863", "#e4b650", "#f5d780", "#d6a344" }, Cypress = { "#6c9161", "#5f8557", "#789b6a", "#55784e" };
 
     uint dice = 90121; // of their own, so that every window and flower pot stays as it was drawn before
     double Roll() { dice = dice * 1664525u + 1013904223u; return (dice >> 8) / 16777216.0; }
@@ -42,7 +42,7 @@ public partial class CityKit
         mesh.Triangles.Add(new int[] { first, first + 1, first + 2 }); mesh.Triangles.Add(new int[] { first, first + 2, first + 3 });
     }
 
-    static string CoreOf(string[] palette) { return palette == Rose ? "#6b3b47" : palette == Gold ? "#644d20" : palette == Olive ? "#424a32" : palette == Cypress ? "#1f2f1d" : palette == Deep ? "#233620" : "#30461f"; }
+    static string CoreOf(string[] palette) { return palette == Rose ? "#6b3b47" : palette == Gold ? "#846126" : palette == Olive ? "#424a32" : palette == Cypress ? "#1f2f1d" : palette == Deep ? "#233620" : "#30461f"; }
 
     // Cards all around an egg, over a dark core: the crown of a tree, a clipped hedge, a bush.
     public void Crown(double u, double v, double w, double ru, double rv, double rw, int count, double size, string[] palette, double core)
@@ -253,7 +253,7 @@ public static partial class OldUptown
             k.Tube(CityKit.Wood, V(x, y, z), V(x, y + 8 * s, z), 0.36 * s, 0.26 * s, 9, false); k.Colour("#213220"); k.Ball(CityKit.Paint, x, y + 9.6 * s, z, 1.75 * s, 1.65 * s, 1.75 * s, 8, 6); k.Crown(x, y + 9.6 * s, z, 2.55 * s, 2.4 * s, 2.55 * s, 46, 0.95 * s, CityKit.Deep, 0);
             k.Colour("#213220"); k.Ball(CityKit.Paint, x, y + 5.2 * s, z, 0.85 * s, 0.55 * s, 0.85 * s, 7, 5); k.Crown(x, y + 5.2 * s, z, 1.35 * s, 0.9 * s, 1.35 * s, 16, 0.75 * s, CityKit.Deep, 0); return;
         }
-        string[] tones = kind == "TreeRose" ? CityKit.Rose : kind == "TreeGold" ? CityKit.Gold : kind == "TreeOlive" ? CityKit.Olive : kind == "TreeDeep" ? CityKit.Deep : CityKit.Fresh; string dark = kind == "TreeRose" ? "#5e333e" : kind == "TreeGold" ? "#58431c" : kind == "TreeOlive" ? "#39402b" : kind == "TreeDeep" ? "#1f301b" : "#2c3f1d";
+        string[] tones = kind == "TreeRose" ? CityKit.Rose : kind == "TreeGold" ? CityKit.Gold : kind == "TreeOlive" ? CityKit.Olive : kind == "TreeDeep" ? CityKit.Deep : CityKit.Fresh; string dark = kind == "TreeRose" ? "#5e333e" : kind == "TreeGold" ? "#7a5a22" : kind == "TreeOlive" ? "#39402b" : kind == "TreeDeep" ? "#1f301b" : "#2c3f1d";
         bool wide = kind == "TreeOlive" || kind == "TreeRose"; double high = (wide ? 8.4 : kind == "TreeDeep" ? 10.8 : 9.6) * s; double[] top = k.Trunk(x, y, z, high, (wide ? 0.6 : 0.52) * s, (wide ? 3.2 : 2.6) * s, wide ? 5 : 4);
         // clumps of leaves at the ends of the branches, one on the crown; between them one sees the sky and the wood
         int n = wide ? 6 : 5; double out_ = (wide ? 3.2 : 2.4) * s, tallest = kind == "TreeDeep" ? 1.25 : 1;
