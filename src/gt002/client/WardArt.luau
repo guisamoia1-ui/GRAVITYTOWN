@@ -345,15 +345,16 @@ local function showOpposite(side: string, dress: Instance)
 		end
 		if near < OPPOSITE_STUDS and not asked then
 			asked = true
-			UptownArt.bring(names)
-			for _, name in names do
-				local ok, meshes = pcall(UptownArt.getMeshes, name)
-				for _, mesh in if ok then meshes else {} do
-					local part = mesh:Clone()
-					part.CastShadow = false
-					part.Parent = folder
-				end
-				UptownArt.breathe()
+			for _, name in names do -- each of them stands there as soon as it has arrived: a horizon that fills, not an empty one
+				task.spawn(function()
+					UptownArt.bring({ name })
+					local ok, meshes = pcall(UptownArt.getMeshes, name)
+					for _, mesh in if ok and era == mine then meshes else {} do
+						local part = mesh:Clone()
+						part.CastShadow = false
+						part.Parent = folder
+					end
+				end)
 			end
 		end
 		folder.Parent = if near < OPPOSITE_STUDS then dress else nil

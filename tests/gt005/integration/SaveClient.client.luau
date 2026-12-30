@@ -383,7 +383,7 @@ function roles.DAMAGED()
 	goTo(-6, 5)
 	takeContract(1, "LOCAL")
 	goTo(-6, -5)
-	check("P02", "a guest can work, and nothing ever claims to be saved", deliver() and credits() == 100 and not Courier.getSave().saved, describe())
+	check("P02", "a guest can work, and nothing ever claims to be saved", deliver() and credits() == 100 and not Courier.getSave().saved, `{describe()}; {lastTake}`)
 	report:FireServer("done", "route")
 	leave()
 end

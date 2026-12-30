@@ -272,12 +272,13 @@ A GT-B01-V3 (parar embaixo do telhado de Roof 7 na subida) continua aberta. O ga
 | GT-B02-W1 | P1 artístico | Downtown não foi refeita: ainda tem a arte da fase 3, as redes douradas e nenhum morador andando. Espera a revisão de Uptown (T2.C) |
 | GT-B02-W2 | P2 | Clockgate, o quarteirão do começo, só mudou nos arredores, na rocha e nas fachadas de trás. O miolo é o da T1.5 |
 | GT-B02-W3 | P2 | Quanto mais longe do centro, mais memória o jogo usa no computador de quem joga. Os limites de entrega da arte (`ArtShelf`) são os da cidade antiga |
-| GT-B02-W4 | P2 | Os tempos e pagamentos das entregas expressas foram calculados para as distâncias antigas. As rotas cresceram |
+| GT-B02-W4 | P2 | Os pagamentos foram calculados para as distâncias antigas, e as rotas cresceram. Os prazos das duas expressas de Uptown já foram refeitos (95 s e 250 s), pelo ritmo das de Downtown; falta sentir isso jogando |
 | GT-B02-W5 | P3 | Em 7 de 998.772 pontos conferidos, a seta do guia corta a quina de uma casa, perto de Net Loft e Number Seven |
 | GT-B02-H1 | P2 | O gancho não prende em rampas inclinadas, só nos patamares delas |
 | GT-B02-N1 | P2 | Dois jogadores lado a lado não veem os mesmos moradores (D-T2AX-04) |
 | GT-B02-V1 | P3 | O marcador do próximo ponto pode ficar por cima do cartão de conversa |
 | GT-B02-V2 | P3 | Num bairro de telhado inclinado, a régua de andares do minimapa pode mostrar um andar estranho |
+| GT-B02-K2 | P3 | No celular emulado, o mapa grande cabe na tela, mas as letras ficam pequenas |
 | GT-B02-K1 | P3 | O aviso do Studio "Attempting to use Path2D with invalid parent" apareceu uma vez em 163 s, sem efeito visível |
 | GT-B02-C1 | P2 | Metas, tempos e pagamento da Convergence são hipóteses (D-T2AX-12 a D-T2AX-14). Só foi jogada por roteiro, com dois jogadores |
 | GT-B02-F1 | P2 | A troca de facção é só cálculo. Preço, frequência e o que se perde são decisões dos criadores |

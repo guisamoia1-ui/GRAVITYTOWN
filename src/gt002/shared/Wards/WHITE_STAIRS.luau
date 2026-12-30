@@ -54,7 +54,7 @@ return {
 			destination = "OBSERVATORY",
 			credits = 210,
 			reputation = 2,
-			express = 50,
+			express = 95, -- 840 studs by the streets: the same pace as the other express jobs
 			license = "CAPITAL_COURIER",
 			levelHints = { DOWN = "hint.skyletter.down", UP = "hint.skyletter.up" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.observatory" },

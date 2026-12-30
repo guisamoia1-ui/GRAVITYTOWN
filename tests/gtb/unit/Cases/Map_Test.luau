@@ -170,6 +170,30 @@ return function(t: any)
 		expect.equal(Atlas.wardAt(Vector3.new(0, 12, -110) + HIP), "TANNERS_STEPS")
 	end)
 
+	test("GT-B02-F12 the shaft of the founding block is open down to the lower platform, and so is the cave around it", function()
+		local rock = RaycastParams.new()
+		rock.FilterType = Enum.RaycastFilterType.Include
+		rock.FilterDescendantsInstances = { workspace.Terrain }
+		local shut = {}
+		for x = 26, 42, 4 do -- the shaft
+			for z = -8, 8, 4 do
+				local hit = workspace:Raycast(Vector3.new(x, 6, z), Vector3.new(0, -76, 0), rock)
+				if hit then
+					table.insert(shut, `shaft {hit.Position}`)
+				end
+			end
+		end
+		for y = -66, -10, 8 do -- the room over the platform, and out to the east where one falls off it
+			for z = -24, 24, 8 do
+				local hit = workspace:Raycast(Vector3.new(-10, y, z), Vector3.new(120, 0, 0), rock)
+				if hit then
+					table.insert(shut, `cave {hit.Position}`)
+				end
+			end
+		end
+		expect.equal(table.concat(shut, "; "), "")
+	end)
+
 	test("GT-B02-A no rail, wall or person stands in a gate between two wards", function()
 		local params = RaycastParams.new()
 		params.RespectCanCollide = true

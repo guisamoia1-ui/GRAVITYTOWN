@@ -898,7 +898,9 @@ local function wanderer()
 	end
 	local random = Random.new(#nodes)
 	local count = math.min(26, #nodes)
-	local lost, turned = {}, 0
+	local lost, turned, broughtBack = {}, 0, 0
+	-- Since GT-B02 no net hangs over Uptown: whoever rises into its sky is brought back to firm ground. Elsewhere nobody may need it.
+	local openSky = CityMap.regionOf(ward.id) == "UPTOWN"
 	local before = ask:InvokeServer("truth").recoverCount
 	for index = 1, count do
 		local node = nodes[math.floor((index - 0.5) * #nodes / count) + 1]
@@ -917,12 +919,19 @@ local function wanderer()
 		end)
 		turned += if clock().phaseId ~= phaseId then 1 else 0
 		local count_ = ask:InvokeServer("truth").recoverCount
-		if not rested or count_ ~= before then
+		local back = openSky and rested and count_ == before + 1 and waitUntil(6, function()
+			return root():GetAttribute("GT_State") == "GROUNDED"
+		end)
+		if back then
+			broughtBack += 1
+			before = count_
+		elseif not rested or count_ ~= before then
 			table.insert(lost, string.format("from (%.0f, %.0f, %.0f) towards (%.1f, %.1f): %s", node.X, node.Y, node.Z, direction.X, direction.Z, tostring(root().Position)))
 			before = count_
 		end
 	end
-	check("W06", `pushing outwards from {count} places never leaves the ward, in both phases and through {turned} turns`, #lost == 0, table.concat(lost, "; "))
+	check("W06", `pushing outwards from {count} places always ends on something, in both phases and through {turned} turns`, #lost == 0, `{broughtBack} brought back from the sky; {table.concat(lost, "; ")}`)
+	report:FireServer("measure", "broughtBackFromTheSky", broughtBack)
 	report:FireServer("done", "route")
 end
 

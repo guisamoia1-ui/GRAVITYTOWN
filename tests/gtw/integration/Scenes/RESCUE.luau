@@ -75,7 +75,8 @@ local function play(T: any)
 		local left = T.ask("leftovers")
 		T.check("R07", "nothing is left of it in the street or on a back", not string.find(left.things, "Crate") or T.snapshot().field.lost == nil, left.things)
 	else
-		-- The helper, of the other side.
+		-- The helper, of the other side. Another scene may have been played before this one.
+		local wrote = T.ask("counts") or {}
 		T.place(Vector3.new(250, -87, 9))
 		T.meet("lost")
 		T.check("R02", "the call arrives", T.until_(8, function()
@@ -121,7 +122,7 @@ local function play(T: any)
 		end)
 		task.wait(0.5)
 		T.check("R05", "the helper is paid once, when the owner has delivered", T.snapshot().credits == before + 45, T.snapshot().credits - before)
-		T.check("R05", "and nothing of the owner's work is written to the helper", (T.ask("counts") or {}).MARKET_RATES == nil and (T.ask("counts") or {}).CARGO_RESCUE == 1)
+		T.check("R05", "and nothing of the owner's work is written to the helper", (T.ask("counts") or {}).MARKET_RATES == wrote.MARKET_RATES and (T.ask("counts") or {}).CARGO_RESCUE == (wrote.CARGO_RESCUE or 0) + 1)
 		T.mark("counted")
 		T.meet("rescue_end", 90)
 	end

@@ -9,7 +9,7 @@ Uma Uptown quase nova, com mais que o dobro de chão para explorar, e um começo
 - **The Courier's Trial:** três provas antes de escolher um lado, com recomendação, comparação e confirmação gratuita.
 - **The Last Counterweight:** a queda até Downtown, para quem escolhe o lado de baixo.
 - **Gravity Convergence:** no Salvage Yard, os dois lados correm para domar um contrapeso solto, com seis postos. Sozinho ou só com um lado, vira cooperação.
-- Contrato **STATION_GLASS**: carga frágil com rota coberta ou pelos telhados.
+- Contrato **STATION_GLASS**: carga frágil com rota coberta ou pelos telhados. As encomendas de vidro têm caixa própria, com o vidro à vista.
 - Protótipo de troca de facção, **desligado**, sem preço nem loja.
 
 **Changed**
@@ -18,6 +18,7 @@ Uma Uptown quase nova, com mais que o dobro de chão para explorar, e um começo
 - **Minimapa:** uma planta colorida da cidade, com os caminhos cobertos, os andares e a rota.
 - A caixa balança nas costas, e um tranco forte aparece no corpo e na placa da carga.
 - As redes douradas saíram de Uptown. Downtown ainda tem as dela.
+- Os prazos de dois contratos expressos cresceram com as ruas: `SKY_LETTER` tem 95 s, e `TRUE_HOUR` tem 250 s.
 
 **Fixed**
 - Os defeitos achados nesta etapa estão no [relatório](development/qa/GT-B02-T2AX-QA.md).

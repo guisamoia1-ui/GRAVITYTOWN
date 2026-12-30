@@ -118,8 +118,23 @@ local function play(T: any)
 	T.ask("weigh", 1)
 
 	-- Rails.
+	-- A rail of the city has stood there long before anybody runs at it. The one of this test is new every time: the run
+	-- begins when this client has it too, and how long that took is written down.
+	local latest = 0
 	local function crossing(rail: any): ({ Sample }, boolean, boolean)
 		T.ask("rail", rail)
+		local asked = os.clock()
+		local here = T.until_(8, function()
+			for _, folder in workspace:GetChildren() do
+				local part = if folder.Name == "TestRail" then folder:FindFirstChildWhichIsA("BasePart") else nil
+				if part and (part.Position - rail.at - Vector3.new(0, rail.height / 2, 0)).Magnitude < 0.05 then
+					return true
+				end
+			end
+			return false
+		end)
+		latest = math.max(latest, os.clock() - asked)
+		T.check("F04", `a rail of {rail.height} studs has reached this client`, here, `{os.clock() - asked} s`)
 		ready(FROM + 6)
 		local samples = dash(spot(RAIL + 12), 2.6)
 		local vaulted = false
@@ -144,6 +159,7 @@ local function play(T: any)
 		T.check("F04", `{height}: and it is over`, T.motion() == "GROUNDED" and T.root():GetAttribute("GT_HoldPoint") == Vector3.zero, T.motion())
 	end
 	T.measure(`flow.{T.role}.vault`, "1.6, 3 and 3.4 studs")
+	T.measure(`flow.{T.role}.rail`, string.format("%.2f s until a new rail had reached the client, at most", latest))
 	for name, rail in {
 		["a rail that nobody marked"] = { at = at, height = 3, tagged = false },
 		["a rail that is too high"] = { at = at, height = 4.6 },

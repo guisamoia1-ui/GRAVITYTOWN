@@ -45,7 +45,7 @@ return {
 			destination = "TOWER_CLOCK",
 			credits = 420,
 			reputation = 4,
-			express = 150,
+			express = 250, -- 2,200 studs by the streets: the same pace as the other express jobs
 			license = "CAPITAL_COURIER",
 			levelHints = { DOWN = "hint.truehour.down", UP = "hint.truehour.up" },
 			cargo = { asset = "CrateMedium", labelKey = "cargo.tower" },
