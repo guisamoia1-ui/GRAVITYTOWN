@@ -49,7 +49,7 @@ public static partial class OldUptown
                 DoorLeft = WardPlan.Str(o, "doorLeft", "False") == "True", Shutters = WardPlan.Str(o, "shutters", "False") == "True", Shop = WardPlan.Str(o, "shop", null), Canvas = WardPlan.Str(o, "canvas", "CanvasStripeTeal"), Flower = WardPlan.Str(o, "flower", "#f3ead6"),
                 Roof = WardPlan.Str(o, "roof", "mansard"), Balcony = (int)WardPlan.Num(o, "balcony", 0), FloorHeight = WardPlan.Num(o, "floorHeight", 6.3), Seed = (int)WardPlan.Num(o, "seed", seed), Low = WardPlan.Str(o, "low", "") != ""
             };
-            HouseTypes[entry.Key] = h; HouseBacks[entry.Key] = WardPlan.Str(o, "door", ""); WardPlan.Houses[entry.Key] = new double[] { h.Wide, Height(h) };
+            HouseTypes[entry.Key] = h; HouseBacks[entry.Key] = WardPlan.Str(o, "door", ""); WardPlan.Houses[entry.Key] = new double[] { h.Wide, Height(h) }; WardPlan.Roofs[entry.Key] = h.Low ? "" : h.Roof;
         }
     }
 

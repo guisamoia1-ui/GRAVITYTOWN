@@ -50,11 +50,11 @@ return {
 		["contract.TINCTURE"] = "Tincture",
 		["contract.TINCTURE.about"] = "To the still, across the physic garden.",
 		["contract.WIND_CURE"] = "Cure for Wind",
-		["contract.WIND_CURE.about"] = "Down the Herb Lift, to the Wind House.",
+		["contract.WIND_CURE.about"] = "Down the Herb Viaduct, to the Wind House.",
 
-		["hint.tincture"] = "Under the glass crossing, then down the cloister on the right.",
-		["hint.cure.down"] = "Gravity is DOWN: the open shaft beside the Herb Lift drops you to Kite Green.",
-		["hint.cure.up"] = "The stair inside the Herb Lift, at the end of the garden.",
+		["hint.tincture"] = "Under the cloister, across the physic garden.",
+		["hint.cure.down"] = "South out of the garden, down the long viaduct to Windmill Rise.",
+		["hint.cure.up"] = "South out of the garden, down the covered side of the long viaduct.",
 
 		["quest.THREE_SIMPLES"] = "Three Simples",
 		["quest.THREE_SIMPLES.todo.1"] = "Ask Basil, in the Nursery, for feverfew.",
@@ -72,9 +72,9 @@ return {
 		["sign.stillhouse"] = "THE STILLHOUSE",
 		["sign.physic"] = "PHYSIC GARDEN",
 		["sign.to.glasshouse"] = "GLASSHOUSE TERRACES",
-		["sign.herb.up"] = "HERB LIFT  ·  UP ONLY",
-		["sign.herb.down"] = "HERB LIFT  ·  DOWN ONLY",
-		["sign.gate.highline"] = "HIGH LINE  ·  CLOSED",
+		["sign.herb.up"] = "HERB HOIST  ·  UP ONLY",
+		["sign.herb.down"] = "HERB HOIST  ·  DOWN ONLY",
+		["sign.gate.highline"] = "HERB VIADUCT  ·  KITE GREEN",
 
 		["speaker.Quillon"] = "QUILLON",
 		["speaker.Rosalind"] = "ROSALIND",

@@ -22,6 +22,7 @@ local UPRIGHT = 0.999
 local FLAT = Vector3.new(1, 0, 1)
 local FACING = 0.4 -- studs: an avatar must stand this far outside the edge, or it would be pulled through the beam
 local LEAST_HALF = 1.2 -- studs: nobody lands on anything narrower
+local SIGHT = 24 -- studs above the length of the cable: an edge higher than that is not even called too far
 
 local HookRules = {}
 
@@ -101,8 +102,9 @@ function HookRules.candidates(beams: { Beam }, position: Vector3, feet: number, 
 	local found: { Grip }, far = {}, false
 	local least = if pulledUp then -config.DropInUp else config.MinRise
 	for _, beam in beams do
-		if beam.top - (position.Y - feet) < least then
-			continue
+		local rise = beam.top - (position.Y - feet)
+		if rise < least or rise > config.Range + SIGHT then
+			continue -- a district above or below this one
 		end
 		for _, side in beam.sides do
 			if (position - side.middle):Dot(side.out) < FACING then

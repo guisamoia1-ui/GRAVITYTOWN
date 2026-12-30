@@ -301,7 +301,7 @@ local function rookie()
 	goTo(-78, -6, 3)
 	press(anchorBinding)
 	waitUntil(phaseStart(2) + 1)
-	check("S04", "holds the ring through the turn: the lesson is done", stateOf() == "ANCHORED" and progress() == "ACTIVE 4/7" and says("shift.clip.hang"), `{stateOf()}; {progress()}; {hud("Objective")}`)
+	check("S04", "holds the ring through the turn: the lesson is done", stateOf() == "ANCHORED" and progress() == "ACTIVE 4/7" and says("shift.clip.stay"), `{stateOf()}; {progress()}; {hud("Objective")}`)
 	press(anchorBinding)
 	drive(4, function()
 		return root().Position.Y > 36

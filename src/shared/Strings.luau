@@ -33,7 +33,7 @@ local en: { [string]: string } = {
 	["reject.HOOK_NONE"] = "Nothing to hook there. Look at a roof or a wall",
 	["reject.HOOK_FAR"] = "Too far for the cable",
 	["reject.HOOK_WALL"] = "The cable has no free way",
-	["reject.HOOK_AREA"] = "The hook is only licensed in Clockgate",
+	["reject.HOOK_AREA"] = "Nothing to hook around here",
 
 	["label.spawn"] = "SAFE ZONE\nGravity stays DOWN in here",
 	["label.launch"] = "LAUNCH\nLet go here when gravity flips UP",

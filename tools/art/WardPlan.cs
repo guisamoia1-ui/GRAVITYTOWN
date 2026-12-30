@@ -61,6 +61,7 @@ public partial class WardPlan
 
     // The house types of ward-kit.json: name -> { Wide, Height } for the plan; OldUptown draws them.
     public static Dictionary<string, double[]> Houses = new Dictionary<string, double[]>();
+    public static Dictionary<string, string> Roofs = new Dictionary<string, string>(); // mansard, garden, none; empty in the lower city
     public static Dictionary<string, object[]> Props = new Dictionary<string, object[]>(); // the solid boxes of the street things
 
     public static WardPlan Load(string path)
@@ -233,9 +234,18 @@ public partial class WardPlan
             p.More = new Dictionary<string, object>(p.More); p.More["deep"] = deep; p.More["wide"] = wide;
             KitFrame f = alongX ? At(corner, y, at, turn) : At(at, y, corner, turn);
             p.More["front"] = f;
+            string roof; if (!Roofs.TryGetValue(parts[0], out roof)) roof = "";
+            if (roof == "mansard") Deck(name + index, f, 0.8, wide - 0.8, tall, tall + 4.6, -9.1 * deep / 16, -1.1 * deep / 16);
             Modules.Add(new WardModule { Name = "House" + parts[0], P = f.O, Yaw = yaw + turn, S = new double[] { stretch, 1, deep / 16 } }); // one model per type, 16 deep
             from = to;
         }
+    }
+
+    // The flat top of a drawn mansard: whoever comes there by the hook stands on it and not in it.
+    void Deck(string name, KitFrame f, double u0, double u1, double v0, double v1, double w0, double w1)
+    {
+        KitFrame c = new KitFrame(0, 0, 0, f.U, f.W); c.O = f.Point(new double[] { (u0 + u1) / 2, (v0 + v1) / 2, (w0 + w1) / 2 });
+        Pieces.Add(new WardPiece { Kind = "BOX", Name = name + "Deck", F = c, X = (u1 - u0) / 2, Y = (v1 - v0) / 2, Z = (w1 - w0) / 2 });
     }
 
     // --- decks ------------------------------------------------------------------------------------------------------
@@ -613,6 +623,21 @@ public partial class WardPlan
 
     static double[] Twice(WardPiece p) { return new double[] { p.X * 2, p.Y * 2, p.Z * 2 }; }
 
+    // The barrel of a drawn canopy is higher than its flat box: who stands on it stands on the glass and not in it.
+    double Crown(WardPiece p)
+    {
+        if (!Open || p.Kind != "ROOF" || p.Look == "riser" || p.Look == "room" || p.Look == "tower" || p.Look == "arcade") return 0;
+        return Math.Max(0, Math.Min(2.1, Math.Min(p.X, p.Z) * 0.34) * 0.75 - 0.53);
+    }
+
+    // What the Gravity Hook takes in every ward: the top edge of houses, roofs, decks and thick walls, and of boxes as big as
+    // a shed; not flower pots, steps and rails. Whether there is room to land is asked in the game (HookWorld).
+    static bool Hookable(WardPiece p)
+    {
+        if (Math.Abs(p.F.U[1]) < 0.9995 || Math.Min(p.X, p.Z) < 1.25 || p.Look == "riser") return false; // half sizes
+        return p.Kind == "HOUSE" || p.Kind == "ROOF" || p.Kind == "FLOOR" || p.Kind == "WALL" || p.Kind == "BOX" && p.Y >= 2 && Math.Min(p.X, p.Z) >= 2;
+    }
+
     // The folder of the ward: solid boxes, people, signs, terminals, lamps and vents.
     public string WorldJson()
     {
@@ -622,7 +647,9 @@ public partial class WardPlan
             if (!p.Solid) continue;
             bool wall = (p.Kind == "HOUSE" || p.Kind == "WALL" || p.Kind == "BOX") && p.Y >= 3.5 && Math.Max(p.X, p.Z) >= 2 && Math.Min(p.X, p.Z) > 0.35 || p.Kind == "ROOF" && p.Look != "riser"
                 || p.Kind == "RAMP" || p.Kind == "FLOOR"; // going down a stair, the camera would end up under it
-            Part(solid, p.Kind, p.F, Twice(p), SolidLook + (wall ? ",\"Tags\":[\"UptownWall\"]" : ""), null, null);
+            string tags = (wall ? "\"UptownWall\"" : "") + (Hookable(p) ? (wall ? "," : "") + "\"GravityHook\"" : "");
+            KitFrame at = p.F; double[] size = Twice(p); double crown = Crown(p); if (crown > 0) { at = new KitFrame(0, 0, 0, p.F.U, p.F.W); at.O = p.F.Point(new double[] { 0, crown / 2, 0 }); size[1] += crown; }
+            Part(solid, p.Kind, at, size, SolidLook + (tags != "" ? ",\"Tags\":[" + tags + "]" : ""), null, null);
         }
         foreach (WardPoint p in Points)
         {

@@ -6,6 +6,7 @@
 -- when the world changes and rebuilt when somebody asks for it: a joining client receives the world piece by piece.
 
 local CollectionService = game:GetService("CollectionService")
+local RunService = game:GetService("RunService")
 
 local AnchorRules = require(script.Parent.AnchorRules)
 local GearStats = require(script.Parent.GearStats)
@@ -24,6 +25,7 @@ export type Checkpoint = {
 
 local WorldRegistry = {}
 
+local IS_SERVER = RunService:IsServer()
 local anchors: { AnchorRules.Candidate } = {}
 local anchorsById: { [string]: AnchorRules.Candidate } = {}
 local zones: { ZoneRules.Zone } = {}
@@ -46,6 +48,7 @@ local homes: { [string]: string } = {} -- side -> the checkpoint where it starts
 local ANCHOR_REACH = Vector3.one * GearStats.Limits.AnchorRange.max -- the longest line there is; each avatar has its own range
 local VAULT_REACH = Vector3.one * 6 -- studs around a rail in which a run may already begin to go over it
 local HOOK_REACH = Vector3.one * (GravityConfig.Hook.Range + 2)
+local HOOK_PAUSE = 0.25 -- seconds between two new lists of edges on a client while a street arrives (streaming)
 
 local function extentOf(zone: any): (Vector3, Vector3)
 	return zone.cframe.Position, SpatialGrid.halfOf(zone.cframe, zone.size)
@@ -143,18 +146,27 @@ local function rebuildVaults()
 	end)
 end
 
+-- Every ward has them: some two thousand. What has been read once is kept, for they never move.
+local readBeams: { [BasePart]: { cframe: CFrame, size: Vector3, beam: HookRules.Beam? } } = setmetatable({}, { __mode = "k" }) :: any
+local hooksAt = -math.huge
 local function rebuildHooks()
 	local beams: { HookRules.Beam } = {}
 	for _, part in CollectionService:GetTagged(GravityConfig.Tags.Hook) do
 		if part:IsA("BasePart") and part:IsDescendantOf(workspace) then
-			local beam = HookRules.read(part.CFrame, part.Size, part)
-			if beam then
-				table.insert(beams, beam)
-			else
-				warn(`[GravityLab] {part:GetFullName()} is nothing to hook: tilted, or too narrow to stand on`)
+			local known = readBeams[part]
+			if known == nil or known.cframe ~= part.CFrame or known.size ~= part.Size then
+				known = { cframe = part.CFrame, size = part.Size, beam = HookRules.read(part.CFrame, part.Size, part) }
+				readBeams[part] = known
+				if known.beam == nil then
+					warn(`[GravityLab] {part:GetFullName()} is nothing to hook: tilted, or too narrow to stand on`)
+				end
+			end
+			if known.beam then
+				table.insert(beams, known.beam)
 			end
 		end
 	end
+	hooksAt = os.clock()
 	hookGrid = SpatialGrid.build(beams, function(beam)
 		return beam.centre, beam.half + HOOK_REACH
 	end)
@@ -259,7 +271,9 @@ end
 
 -- What a hook might reach from here; none at all is a place where it is not in use yet.
 function WorldRegistry.getHooksNear(point: Vector3): { HookRules.Beam }
-	refresh(GravityConfig.Tags.Hook)
+	if IS_SERVER or os.clock() - hooksAt > HOOK_PAUSE then
+		refresh(GravityConfig.Tags.Hook)
+	end
 	return SpatialGrid.at(hookGrid, point)
 end
 

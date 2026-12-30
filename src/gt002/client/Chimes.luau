@@ -6,7 +6,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 
-export type Name = "LOCK" | "PASS" | "STAMP" | "PAID" | "REFUSED" | "VAULT" | "HOOK" | "BITE" | "OVER"
+export type Name = "LOCK" | "PASS" | "STAMP" | "PAID" | "REFUSED" | "VAULT" | "HOOK" | "BITE" | "OVER" | "THUD"
 type Note = { file: string, speed: number, volume: number, after: number }
 
 local SCORE: { [string]: { Note } } = {
@@ -38,6 +38,11 @@ local SCORE: { [string]: { Note } } = {
 		{ file = "action_falling.ogg", speed = 1.7, volume = 0.1, after = 0.05 },
 	},
 	OVER = { { file = "action_jump_land.mp3", speed = 1.15, volume = 0.26, after = 0.05 } },
+	THUD = { -- something in the box has moved
+		{ file = "action_jump_land.mp3", speed = 0.6, volume = 0.42, after = 0 },
+		{ file = "action_jump_land.mp3", speed = 2.6, volume = 0.18, after = 0.06 },
+		{ file = "action_jump_land.mp3", speed = 3, volume = 0.12, after = 0.13 },
+	},
 }
 local VOICES = 2 -- of one note at the same time
 

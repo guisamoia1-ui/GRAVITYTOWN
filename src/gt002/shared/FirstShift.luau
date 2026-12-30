@@ -141,7 +141,7 @@ local function ring(situation: Situation, memory: Memory): Guidance
 	local title, hint, stage = "shift.clip", "shift.clip.near", "CLIP"
 	if situation.anchored then
 		if situation.phase == "UP" then
-			title, hint, stage = "shift.clip.hang", "shift.clip.hang.hint", "CLIP.HUNG"
+			title, hint, stage = "shift.clip.stay", "shift.clip.stay.hint", "CLIP.HUNG"
 		else
 			title, hint, stage = "shift.clip.keep", "shift.clip.keep.hint", "CLIP.HELD"
 		end
@@ -170,8 +170,8 @@ function FirstShift.current(snapshot: Objective.Snapshot, situation: Situation, 
 				step = "CLIP",
 				stage = if hanging then "CLIP.HUNG" else "CLIP.GRIPPED",
 				target = "RING",
-				titleKey = if hanging then "shift.clip.hang" else "shift.clip.good",
-				hintKey = if hanging then "shift.clip.hang.hint" else "shift.clip.good.hint",
+				titleKey = if hanging then "shift.clip.stay" else "shift.clip.good",
+				hintKey = if hanging then "shift.clip.stay.hint" else "shift.clip.good.hint",
 				recommend = nil,
 				action = nil,
 			}

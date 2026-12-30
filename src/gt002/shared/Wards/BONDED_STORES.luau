@@ -68,10 +68,10 @@ return {
 		["cargo.store9"] = "STORE 9",
 		["cargo.market"] = "MARKET",
 
-		["hint.harborflour.down"] = "The Grain Hoist lifts only on UP. On DOWN the way round is long: wait for the turn, on the lower race.",
-		["hint.harborflour.up"] = "Gravity is UP: the Grain Hoist, at the west end of the lower race.",
-		["hint.sealed"] = "Under the arch across the street, then through the glass crossing of the Cage.",
-		["hint.tea.down"] = "Gravity is DOWN: the Grain Hoist, at the east end of the street, drops you to Millrace.",
+		["hint.harborflour.down"] = "The Grain Hoist lifts only on UP. The way round is long: wait for the turn at the west end of the mill quay.",
+		["hint.harborflour.up"] = "Gravity is UP: the Grain Hoist, at the west end of the mill quay.",
+		["hint.sealed"] = "South along Bond Street, then through the Cage.",
+		["hint.tea.down"] = "Gravity is DOWN: the Grain Hoist, at the east end of the street, drops you to the mill quay.",
 		["hint.tea.up"] = "The Grain Hoist falls only on DOWN. Wait for the turn at the east end of the street.",
 
 		["quest.UNCLAIMED"] = "Unclaimed",

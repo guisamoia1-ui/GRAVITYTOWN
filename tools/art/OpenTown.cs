@@ -192,7 +192,11 @@ public partial class WardPlan
         Shop(b, y, q, dir, Num(q, "door", (dir[1] == 'z' ? b[0] + b[1] : b[2] + b[3]) / 2));
         if (q.TryGetValue("pool", out over)) { b = (double[])b.Clone(); Dictionary<string, object> top = Plain("dir", dir); top["pool"] = over; top["foot"] = 0; Furnish("row", b, y + high + Slab, Choose(b, top, name), name + "Over", null); }
         else if (q.TryGetValue("over", out over)) { b = (double[])b.Clone(); Dictionary<string, object> top = Plain("dir", dir); top["types"] = over; top["foot"] = 0; Furnish("row", b, y + high + Slab, top, name + "Over", null); }
-        else if (Str(q, "bare", "") == "") Box("BOX", name + "Attic", b[0], b[1], y + high + Slab, y + high + 9, b[2], b[3], Plain("look", "attic"));
+        else if (Str(q, "bare", "") == "")
+        {
+            Box("BOX", name + "Attic", b[0], b[1], y + high + Slab, y + high + 9, b[2], b[3], Plain("look", "attic")); double lean = Math.Min(3.4, Math.Min(b[1] - b[0], b[3] - b[2]) / 4); // as OpenArt.Attic draws it
+            Box("BOX", name + "AtticDeck", b[0] + lean, b[1] - lean, y + high + 9, y + high + 15.2, b[2] + lean, b[3] - lean, null);
+        }
     }
 
     // Columns under the edges of a cover. Those that would stand in a door, in a wall or in a way are taken away by Clean().

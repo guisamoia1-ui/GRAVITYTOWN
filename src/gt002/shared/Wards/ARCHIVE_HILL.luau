@@ -62,14 +62,14 @@ return {
 		["contract.CATALOGUE_CARDS"] = "Catalogue Cards",
 		["contract.CATALOGUE_CARDS.about"] = "To the Archive under the dome. Keep them in order.",
 		["contract.COPIED_CHARTS"] = "Copied Charts",
-		["contract.COPIED_CHARTS.about"] = "Down the hill and up the Star Steps to the Observatory.",
+		["contract.COPIED_CHARTS.about"] = "Down the hill and over the Star Bridge to the Observatory.",
 		["cargo.index"] = "INDEX",
 		["cargo.archive"] = "ARCHIVE",
 
-		["hint.files"] = "Up the steps to the square, then the first steps on its west side.",
-		["hint.cards.down"] = "Through the Reading Court to the Story Terrace, and up the steps to the dome.",
+		["hint.files"] = "Up the north stair to the White Square, then the archive steps on its west side.",
+		["hint.cards.down"] = "Through the Reading Court and up to the Story Terrace. The Archive is under the dome.",
 		["hint.cards.up"] = "Gravity is UP: the Page Lift, at the back corner of the Reading Court.",
-		["hint.charts"] = "Down to the Story Terrace, then the Star Steps on its south side.",
+		["hint.charts"] = "Down to the Reading Court, south over the Star Bridge, then up the Star Steps.",
 
 		["quest.OLD_HOURS"] = "The Old Hours",
 		["quest.OLD_HOURS.todo.1"] = "Ask Magnus on the Story Terrace who kept the old hours.",

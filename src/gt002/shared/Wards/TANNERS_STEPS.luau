@@ -61,9 +61,9 @@ return {
 		["cargo.cordwainer"] = "CORDWAINER",
 
 		["hint.steps"] = "Through the lane behind the glass arcade. The steps are covered all the way.",
-		["hint.hides.down"] = "Up the steps past No. 7, then right to the top landing.",
-		["hint.hides.up"] = "Gravity is UP: the hoistway beside the yard carries you to the top landing.",
-		["hint.resoled.down"] = "Gravity is DOWN: the hoistway drops you into the yard.",
+		["hint.hides.down"] = "Up the Middle Steps past No. 7, then the last flight to the top landing.",
+		["hint.hides.up"] = "Gravity is UP: the hoistway beside the yard carries you to the Middle Steps. Then one more flight.",
+		["hint.resoled.down"] = "One flight down. Gravity is DOWN: the hoistway drops you into the yard.",
 		["hint.resoled.up"] = "Down the covered steps, landing by landing.",
 
 		["sign.tanners"] = "TANNER'S STEPS",

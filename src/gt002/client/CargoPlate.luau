@@ -2,6 +2,7 @@
 -- CargoPlate: the load in hand, in the lower left corner (board GT-B01-HUD-03): the parcel, CARGO and 1 / 1, and under the
 -- word what is worth knowing about it: an open lock, its condition, the time of an express. Only there while carrying.
 
+local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
@@ -10,7 +11,15 @@ local BrassKit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):W
 
 local LARGE, SMALL = Vector2.new(236, 60), Vector2.new(168, 42)
 
+local JOLT_SECONDS = 0.55
+
 local CargoPlate = {}
+local joltedAt = -10
+
+-- The load took a hard landing: the plate shakes once and its line burns red for a moment.
+function CargoPlate.jolt()
+	joltedAt = os.clock()
+end
 
 -- Returns the function that shows it: `detail` is the small line ("" for none), nil when nothing is carried. On a phone it
 -- hangs under the card at `under`, because the lower left corner is the thumb's. It says where it ends.
@@ -65,9 +74,11 @@ function CargoPlate.create(gui: ScreenGui): (detail: string?, alarm: boolean, un
 			plate.AnchorPoint = Vector2.new(0, 1)
 			plate.Position = UDim2.new(0, 14, 1, -14)
 		end
+		local jolt = math.clamp(1 - (os.clock() - joltedAt) / JOLT_SECONDS, 0, 1)
+		plate.Rotation = if GuiService.ReducedMotionEnabled then 0 else 5 * jolt * math.sin(os.clock() * 48)
 		line.Text = detail
 		line.Visible = detail ~= ""
-		line.TextColor3 = if alarm then theme.alarm else theme.wine
+		line.TextColor3 = if alarm or jolt > 0 then theme.alarm else theme.wine
 		local room = fieldRight - fieldLeft
 		local share = if line.Visible then 0.56 else 1
 		word.Position, word.Size = UDim2.fromOffset(fieldLeft, if line.Visible then 3 else 0), UDim2.new(0, room, share, 0)

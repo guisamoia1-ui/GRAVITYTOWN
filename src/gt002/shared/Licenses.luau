@@ -45,7 +45,7 @@ Licenses.List = {
 		id = "GARDEN_RUNNER",
 		reputation = 18,
 		contracts = {},
-		choice = { count = 3, of = { "ROPE_LOFT", "NUMBER_THREE", "EMPTY_SPOOLS", "FLOUR", "HOOPS", "SILK_LINE", "WIND_REPORT", "AXLE", "MILL_FLOUR" } },
+		choice = { count = 3, of = { "ROPE_LOFT", "STATION_GLASS", "NUMBER_THREE", "EMPTY_SPOOLS", "FLOUR", "HOOPS", "SILK_LINE", "WIND_REPORT", "AXLE", "MILL_FLOUR" } },
 		districts = { "HANGING_GARDENS" },
 		opens = "GLASSHOUSE_TERRACES",
 	},

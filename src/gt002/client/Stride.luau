@@ -25,6 +25,7 @@ local Town = ReplicatedStorage:WaitForChild("GravityTown")
 local RunCycle = require(Town:WaitForChild("RunCycle"))
 local StrideRules = require(Town:WaitForChild("StrideRules"))
 local DisplayClock = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("DisplayClock"))
+local CargoSway = require(script.Parent.CargoSway)
 local Chimes = require(script.Parent.Chimes)
 local HookLook = require(script.Parent.HookLook)
 local Quality = require(script.Parent.Quality)
@@ -32,6 +33,7 @@ local Vista = require(script.Parent.Vista)
 
 type Joint = { joint: any, frame: CFrame, base: CFrame, written: CFrame?, turn: CFrame?, calm: number }
 type Runner = {
+	sway: CargoSway.Sway, -- of the box on the back
 	character: Model,
 	root: BasePart,
 	humanoid: Humanoid,
@@ -287,7 +289,7 @@ local function runnerOf(player: Player): Runner?
 		runner = {
 			character = character, root = root, humanoid = humanoid, joints = {}, lookAgainAt = 0, last = root.AssemblyLinearVelocity, pull = Vector3.zero,
 			size = 1, run = 0, phase = 0, lead = 0, first = 1, leaping = 0, hanging = 0, hang = StrideRules.hang(Vector3.zero),
-			sprint = 0, flying = 0, vaulting = 0, room = 1, giving = 0, loaded = 0, air = 0, fall = 0, landedAt = 0, landed = 0, puffAt = 0,
+			sprint = 0, flying = 0, vaulting = 0, room = 1, giving = 0, loaded = 0, air = 0, fall = 0, landedAt = 0, landed = 0, puffAt = 0, sway = CargoSway.new(),
 			wind = newWind(root), state = "", posed = false,
 		} :: Runner
 		runners[player] = runner
@@ -367,7 +369,8 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 	runner.flying = towards(runner.flying, if free and (flies or not cycles) and runner.air > FLIGHT_AFTER and not still then 1 else 0, if grounded then 16 else 7, deltaTime)
 	runner.leaping = towards(runner.leaping, if free and cycles and not flies and runner.air > LEAP_AFTER then 1 else 0, if grounded then 20 else 15, deltaTime)
 	runner.giving = towards(runner.giving, if isSelf and now < giveUntil then 1 else 0, 16, deltaTime)
-	runner.loaded = towards(runner.loaded, if runner.character:FindFirstChild("CarriedCargo") then 1 else 0, 8, deltaTime)
+	local cargo = runner.character:FindFirstChild("CarriedCargo")
+	runner.loaded = towards(runner.loaded, if cargo then 1 else 0, 8, deltaTime)
 
 	local seat = root.CFrame.Rotation:Inverse()
 	local edge = HookLook.edgeOf(player)
@@ -406,6 +409,7 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 	local dip = if still then 0 else runner.landed * dipAt(now - runner.landedAt)
 	local share = if still then 0.35 else 1
 	local held = edge ~= nil or state == "ANCHORED" or state == "RIDING" or state == "RECOVERING"
+	CargoSway.step(runner.sway, cargo, seat * runner.pull * share, dip, deltaTime)
 	local motion: StrideRules.Motion = {
 		velocity = seat * velocity,
 		pull = if held then Vector3.zero else seat * runner.pull * share,
@@ -434,6 +438,14 @@ end
 -- The hands of this player's avatar are held out for a moment: something is handed over.
 function Stride.give(seconds: number)
 	giveUntil = os.clock() + seconds
+end
+
+-- The box on this player's back took a landing that was too hard for it.
+function Stride.jolt()
+	local runner = runners[Players.LocalPlayer]
+	if runner then
+		CargoSway.kick(runner.sway)
+	end
 end
 
 function Stride.start()
