@@ -70,6 +70,17 @@ return function(t: any)
 		expect.equal(guidance.recommend, "TOWER")
 	end)
 
+	test("above the street while gravity pulls up: the net has the courier, or the hook does", function()
+		local aloft = { phase = "UP", height = 33 }
+		local inNet = FirstShift.current(snapshot({ "LOCAL" }), at(aloft), memory()) :: any
+		expect.equal(inNet.hintKey, "shift.net")
+		expect.equal(inNet.stage, "NET")
+		local hanging = FirstShift.current(snapshot({ "LOCAL" }), at({ phase = "UP", height = 33, hooked = true }), memory()) :: any
+		expect.equal(hanging.hintKey, "shift.hooked")
+		assert(Strings.has(hanging.hintKey), "no text")
+		assert(hanging.stage ~= "NET", "the Keeper speaks of a net")
+	end)
+
 	test("the contract in hand is what is guided, whatever step it belongs to", function()
 		local guidance = FirstShift.current(snapshot({}, contract("UPPER", "IN_TRANSIT")), at(), memory()) :: any
 		expect.equal(guidance.step, "LOCAL")

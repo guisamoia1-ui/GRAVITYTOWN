@@ -256,7 +256,7 @@ public static partial class OldUptown
         {
             Flat(k, CityKit.Iron, -25, z - 0.3, 24, z + 0.3, 0.075); Flat(k, CityKit.Brass, -25, z - 0.13, 24, z + 0.13, 0.095);
         }
-        for (double x = -23.4; x < -12.5; x += 2.6) { k.Face(CityKit.Brass, V(x + 0.55, 0.09, 0.9), V(x - 0.35, 0.09, 0), V(x + 0.55, 0.09, -0.9), V(x + 0.95, 0.09, -0.9), V(x + 0.05, 0.09, 0)); k.Face(CityKit.Brass, V(x + 0.55, 0.09, 0.9), V(x + 0.95, 0.09, 0.9), V(x + 0.05, 0.09, 0)); }
+        for (double x = -23.4; x < -12.5; x += 2.6) { k.Face(CityKit.Brass, V(x + 0.55, 0.09, 0.9), V(x + 0.95, 0.09, 0.9), V(x + 0.05, 0.09, 0), V(x - 0.35, 0.09, 0)); k.Face(CityKit.Brass, V(x - 0.35, 0.09, 0), V(x + 0.05, 0.09, 0), V(x + 0.95, 0.09, -0.9), V(x + 0.55, 0.09, -0.9)); }
         // drains
         foreach (double x in new double[] { -46, -20, 18 })
             for (int s = -1; s <= 1; s += 2) { Flat(k, CityKit.Copper, x - 1.5, s * 8.6 - 0.8, x + 1.5, s * 8.6 + 0.8, 0.075); for (int i = 0; i < 8; i++) Flat(k, CityKit.Iron, x - 1.3 + i * 0.34, s * 8.6 - 0.62, x - 1.12 + i * 0.34, s * 8.6 + 0.62, 0.085); }

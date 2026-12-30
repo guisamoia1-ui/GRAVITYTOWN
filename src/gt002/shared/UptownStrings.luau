@@ -81,6 +81,7 @@ local en: { [string]: string } = {
 	["shift.clip.good"] = "Good grip. Let go",
 	["shift.clip.good.hint"] = "Press {hold} again. No need to wait for the turn.",
 	["shift.net"] = "The net has you. {safe} returns you to the tower, or wait for DOWN.",
+	["shift.hooked"] = "The hook has you: stay until DOWN, or let go with {hook}.",
 	["shift.take.PRODUCE"] = "See Pip at the market",
 	["shift.take.PRODUCE.hint"] = "The market hall is on the far side of the square.",
 	["shift.take.PRODUCE.up"] = "Gravity is UP: go in beside the counter, then under the garden roof.",

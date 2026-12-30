@@ -33,6 +33,7 @@ export type Situation = {
 	ward: string?, -- where the avatar is
 	phaseId: number,
 	anchored: boolean,
+	hooked: boolean?, -- on the cable or at an edge the Gravity Hook holds
 }
 
 export type Action = "DELIVER" | "PICK_UP" | "OPEN_BOARD" | "LOOK" | "TALK" -- the last two only show something; the server hears of a talk when a quest is in it

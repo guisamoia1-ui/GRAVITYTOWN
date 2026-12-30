@@ -214,7 +214,7 @@ function FirstShift.current(snapshot: Objective.Snapshot, situation: Situation, 
 		hint = if snapshot.credits >= mk2.price and not snapshot.upgrades.MK2 then "shift.take.UPPER.mk2" else "shift.take.UPPER.spare"
 	end
 	if isAloft(situation) then
-		hint, stage = "shift.net", "NET"
+		hint, stage = if situation.hooked then "shift.hooked" else "shift.net", if situation.hooked then stage else "NET"
 	end
 	return { step = step, stage = stage, target = target, titleKey = title, hintKey = hint, recommend = recommend, action = action }
 end

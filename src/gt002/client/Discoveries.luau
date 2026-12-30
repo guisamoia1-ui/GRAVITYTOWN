@@ -44,10 +44,9 @@ local PLACES: { Place } = {
 		middle = Vector3.new(-73.5, 33.5, -25.5),
 		half = Vector3.new(8, 4, 3.5),
 		still = 0.7,
-		-- Over Tanner's Steps and the roofs of the town, then along the skyline to the Windlass.
+		-- One turn of the head: Tanner's Steps over the roofs, then down the street to the terminal.
 		shots = {
-			shot(Vector3.new(-70.6, 36, -27.5), Vector3.new(0, 24, -110), Vector3.new(-71.4, 36.8, -27.6), Vector3.new(-50, 30, -140), 3.8, 60),
-			shot(Vector3.new(-72.2, 36.4, -27.6), Vector3.new(-150, 44, -150), Vector3.new(-72.4, 35.6, -27.4), Vector3.new(-140, 54, -84), 3, 62),
+			shot(Vector3.new(-71.4, 36.8, -27.6), Vector3.new(-6, 27, -130), Vector3.new(-69.6, 36.6, -27.8), Vector3.new(70, 25, -78), 5.4, 62),
 		},
 	},
 }

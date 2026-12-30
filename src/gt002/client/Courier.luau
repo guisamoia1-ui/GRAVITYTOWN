@@ -173,7 +173,7 @@ function Courier.view(): View?
 	if nearestBoard == "" then
 		return nil
 	end
-	local terminalId = Terminals.at(position)
+	local terminalId, state = Terminals.at(position), root:GetAttribute("GT_State")
 	local situation: FirstShift.Situation = {
 		terminalId = terminalId,
 		nearestBoard = nearestBoard,
@@ -183,7 +183,8 @@ function Courier.view(): View?
 		phase = clock.phase,
 		ward = Atlas.wardAt(position),
 		phaseId = clock.phaseId,
-		anchored = root:GetAttribute("GT_State") == "ANCHORED",
+		anchored = state == "ANCHORED",
+		hooked = state == "HOOKED" or state == "LEDGE",
 		remaining = clock.remaining,
 	}
 	local guidance = if guide then guide.guide(snapshot, situation) else nil
