@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.18.0-freedom-of-movement — 2026-12-29 (GT-B01 / build T1.5, candidata local; aguardando os criadores)
+Uma cidade para correr e escalar. Contém a T1 inteira. Contratos, preços, licenças, facções, salvamento e o relógio da gravidade não mudaram.
+
+**Added**
+- **Gravity Hook**, no piloto de Clockgate: olhe para um telhado e use `G`, `R2` ou o botão Hook. Com a gravidade para baixo, ele leva até a beirada e põe em pé; para cima, segura o corpo. Funciona com carga, e o servidor confere tudo.
+- **Lamplighters' Walk**, a rota pelos telhados: escada de incêndio, passarelas, jardim, passagem atrás do relógio e o mirante **North Dial**, com atalho até Upper Street e Roof 7.
+- Lançador de latão no braço, cabo, marca discreta de onde o gancho pega e sons próprios.
+- Avisos de descoberta, e uma vista da cidade na primeira parada no mirante.
+
+**Changed**
+- **Corrida:** passos desenhados pela distância percorrida, sem patinar; corpo, braços e ombros acompanham arrancada, freada e curva; pose de salto e joelhos que cedem no pouso.
+- O minimapa mostra os telhados e o andar em que eles ficam.
+
+**Fixed**
+- GT-B01-F6: com a pose nova, pular a mureta perdia velocidade.
+- GT-B01-F7: correr contra uma parede fazia o avatar tremer.
+- GT-B01-F11: as setas de latão até Launch apareciam pela metade e pretas, desde a T1.
+- GT-B01-F12: num celular deitado e muito largo, a imagem de entrada não cobria as laterais, desde a T1.
+
+**Tests:** [relatório](development/qa/GT-B01-T15-QA.md). As builds anteriores não mudaram.
+
 ## v0.17.0-experience-t1 — 2026-12-29 (GT-B01 / build T1, candidata local; aguardando os criadores)
 A primeira etapa da fase 5: menos coisa nova para fazer, e mais prazer em fazer. Contratos, preços, licenças, facções e o relógio da gravidade não mudaram.
 

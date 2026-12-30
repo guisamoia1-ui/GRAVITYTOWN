@@ -214,4 +214,15 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-29_GT-B01_9af3850_v01_terminal-first-shift-roof7.mp4`, 23.5 MB, SHA-256 `f9894c6c93129234446b80aae5eb242648607f1ff8721094e8b17cec63e53d33`.
 - **Original:** the full-quality take and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-29 — GT-B01 / build T1.5 v01 run-hook-lookout
+- **Capture:** real Studio test, one server and one client on the same PC, default 60 s + 60 s cycle. **One uncut take**: only the ends are trimmed. 48 s, 1412×794, no audio, no filters, nothing sped up or slowed down. About 52 different frames per second in the recording, with other programs using the graphics card.
+- **Takes:** two before this one, and a rehearsal. The first ran whole, but showed too little running and too much waiting. In the second, the script walked into a wall of the hall, its own mistake.
+- **Controls:** a script walks the courier and turns the camera, sometimes in front of or beside the runner, to show the run; it knows the way and does not read. The first parcel, 100 Credits, was delivered before the film. This is not a manual playtest, and these are not the times of a new player. The player list and the Studio header are out of the picture, so the account name is not public.
+- **Timeline (film time):** 0:00 contract for Roof 7 · 0:02 the run, through the hall · 0:05 first brass rail · 0:07 the same rail, seen from the front · 0:11 across the square: front, side, a jump and a turn · 0:15 first hook, street to roof · 0:17 Lamplighters' Walk · 0:18 North Dial and its look over the town · 0:25 garden · 0:27 second hook, to Upper Street · 0:30 delivered, +140 Credits · 0:33 leap down to the street · 0:41 gravity turns UP, the hook catches the courier and holds.
+- **Seen in the footage:** from 0:35 to 0:41 the courier stands still and waits for the turn. The courier's hint still names the Launch rail while they climb by hook; both ways lead to Roof 7.
+- **Not shown:** the walk without the hook (stairs and iron escape), the heavy and the fragile cargo, the switches, Downtown, touch, gamepad, a physical phone, a published experience.
+- **Build:** the delivered build T1.5 (code `ca2218d`), plus the recording scripts.
+- **File:** `2026-12-29_GT-B01-T15_ca2218d_v01_run-hook-lookout-roof7.mp4`, 23.1 MB, SHA-256 `1567dc4b8cd9db6debcdd72a26bdc71395d83e9f5f78ebda49159a85a3bd862b`.
+- **Original:** the full-quality take and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

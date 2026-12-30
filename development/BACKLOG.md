@@ -1,6 +1,6 @@
 # Backlog primário
 
-> **D-EXPERIENCE-01:** GT-W01–03 local IN_REVIEW; GT-B01 T1 IN_REVIEW, candidata local à espera do [playtest dos criadores](GT-B01-T1-PLAYTEST.md) (locomoção base, HUD, minimapa, entrega e terminal); GT-B02 T2 PLANNED após feedback (ilhas, distritos e arte/coop/resgate), GT-B03 T3 PLANNED (balance/mobile/QA real). [Experience Bible](../systems/GT-B01-EXPERIENCE-BIBLE.md), [prompt](../prompts/GT-B01-T1-PLAYABLE-EXPERIENCE.md). GT-W-G3 e GT-W-A1 priorizados em T1, GT-W-T3 avaliar em T2/T3; P1 real GT-W-T1 pendente. Não classificar planos como implementação.
+> **D-EXPERIENCE-01:** GT-W01–03 local IN_REVIEW; GT-B01 T1 IN_REVIEW e **T1.5 IN_REVIEW** (corrida, gancho e rota nos telhados), candidatas locais à espera do [playtest dos criadores](GT-B01-T15-PLAYTEST.md) (locomoção base, HUD, minimapa, entrega e terminal); GT-B02 T2 PLANNED após feedback (ilhas, distritos e arte/coop/resgate), GT-B03 T3 PLANNED (balance/mobile/QA real). [Experience Bible](../systems/GT-B01-EXPERIENCE-BIBLE.md), [prompt](../prompts/GT-B01-T1-PLAYABLE-EXPERIENCE.md). GT-W-G3 e GT-W-A1 priorizados em T1, GT-W-T3 avaliar em T2/T3; P1 real GT-W-T1 pendente. Não classificar planos como implementação.
 
 **Estado corrente (não confundir com linhas históricas):** GT-D01–04 M–P e GT-W01–03 Q–S implementadas localmente / IN_REVIEW, não gate externo ([QA de Q–S](qa/GT-W-QA.md)); T+ planejado, à espera de nova direção. GT-D-T1 P1 real: testes/QA externa pendentes; GT-D-F1 resolvido na S: a build é guardada compactada; GT-D-T2: onboarding humano pendente; GT-D-V1 P2/T: diferenciar silhuetas, iluminação, materiais e redes visíveis de Downtown sem perder segurança; GT-W-ARCH P1 Q: separar região física da facção persistente, incluir validação de acesso/recompensa. GT-D-G1 e Tether frenagem opcional continuam backlog; não interromper a fila por estética.
 
@@ -221,3 +221,17 @@ O equipamento quase não encurta as rotas de hoje (GT-U06-G1). A resposta é des
 | GT-B01-K1 | P3 | A suíte `SIDES` ficou parada uma vez sem começar; repetida, passou. Causa desconhecida |
 | GT-B01-K2 | P3 | `GT005` falhou uma vez (29/35) no arquivo final: um cliente ficou parado por 8 s com a caixa na mão, com o PC quase sem memória. Repetida, 35/35 duas vezes. Se aparecer num playtest, vira P1 |
 | GT-B01-V1 | P3 | As poses são feitas por código. Animação própria depende de enviar arquivos ao Roblox, o que não está autorizado |
+
+## GT-B01: o que ficou da T1.5 (29/12)
+| ID | Gravidade | O quê |
+|---|---|---|
+| GT-B01-T3 | P1 | Corrida, gancho e rota com gente jogando: **NOT RUN**. É o [playtest de 8 a 12 minutos](GT-B01-T15-PLAYTEST.md), que cobre a T1 e a T1.5. A T2 espera por ele |
+| GT-B01-T4 | P1 | Gancho em celular físico, toque e gamepad: **NOT RUN**. As telas foram vistas só no simulador do Studio |
+| GT-B01-A3 | P2 | A peça central do avatar tem 50 bytes livres, e o pior caso pede 49. **Nenhum estado novo cabe** antes de juntar os números do equipamento num só atributo (GT-W-A1, D-112) |
+| GT-B01-M2 | P2 | Alcance, velocidade, ajuda de mira e espera do gancho são hipóteses (D-T15-01 a D-T15-04). Todos ficam em `GravityConfig.Hook` |
+| GT-B01-V4 | P2 | Do mirante, os bairros mais distantes ainda são blocos simples até alguém se aproximar. T2 |
+| GT-B01-V5 | P3 | Quem mira num telhado quase na vertical vê o próprio avatar de perto, porque a câmera encosta no chão. É a câmera padrão do Roblox. Observar no playtest se incomoda |
+| GT-B01-V7 | P3 | O gancho não solta rastro de ar na subida, como na prancha FLOW-02 C |
+| GT-B01-V8 | P3 | Com a encomenda de Roof 7 na mão, a dica fala só da argola de Launch, mesmo quando o jogador já está subindo pelos telhados com o gancho. As duas rotas funcionam |
+
+A GT-B01-V3 (parar embaixo do telhado de Roof 7 na subida) continua aberta. O gancho dá outra forma de sair, mas esse caso exato não foi testado.
