@@ -149,7 +149,11 @@ public static partial class OldUptown
         bool alongX = WardPlan.Str(p.More, "along", "") == "z" ? false : x >= z; if (!alongX) { k.F = Side(p.F, 0, 0, 0, 90); double t = x; x = z; z = t; } // now u runs along the cover
         if (look == "arcade")
         {
-            k.Box(s.Trim, -x, -y, -z, x, y, z, "t"); k.Face(s.Floor, V(-x, y, z), V(x, y, z), V(x, y, -z), V(-x, y, -z)); foreach (double e in new double[] { -1, 1 }) { double w = e * z; k.Box(s.Trim, -x, y - 0.3, e < 0 ? w - 0.45 : w - 0.3, x, y + 0.35, e < 0 ? w + 0.3 : w + 0.45, "d"); } return;
+            // its underside is a boarded ceiling in stone mouldings: under pull UP people walk on it
+            k.Box(s.Trim, -x, -y, -z, x, y, z, "td"); k.Face("WoodLight", V(-x, -y, -z), V(x, -y, -z), V(x, -y, z), V(-x, -y, z));
+            int panels = Math.Max(1, (int)Math.Round(x * 2 / 5.0)); for (int n = 0; n <= panels; n++) { double u = -x + x * 2 * n / panels, w = n == 0 || n == panels ? 0.6 : 0.3; k.Box(s.Trim, Math.Max(-x, u - w), -y - 0.14, -z, Math.Min(x, u + w), -y, z, "t"); }
+            foreach (double w in new double[] { -z + 0.45, z - 0.45 }) k.Box(s.Trim, -x, -y - 0.16, w - 0.45, x, -y, w + 0.45, "t");
+            k.Face(s.Floor, V(-x, y, z), V(x, y, z), V(x, y, -z), V(-x, y, -z)); foreach (double e in new double[] { -1, 1 }) { double w = e * z; k.Box(s.Trim, -x, y - 0.3, e < 0 ? w - 0.45 : w - 0.3, x, y + 0.35, e < 0 ? w + 0.3 : w + 0.45, "d"); } return;
         }
         // a flat barrel of iron ribs: lined with wood towards the houses, glass towards the open (WORLD-04 C)
         const int parts = 6; double lift = Math.Min(2.1, z * 0.34); double[][] c = new double[parts + 1][]; for (int i = 0; i <= parts; i++) { double t = -1 + 2.0 * i / parts; c[i] = V(0, -y + 0.35 + lift * (1 - t * t), t * z); }
