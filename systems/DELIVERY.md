@@ -1,5 +1,7 @@
 # Delivery & contracts
 
+> **D-ART-04 — [LIVING CITY / circulação monumental](../world/GT-B02-LIVING-CITY-ROUTES.md)**: nova direção do criador complementa D-ART-03, sem substituir o escopo de reconstrução dos 5 distritos. Vias grandes exploráveis, multidões NPC em circulação adaptada à inversão e fragilidade da carga como desafio de rota/pouso. Reutilize regras/arte e siga os gates; não presumir implementação. Leia antes de executar.
+
 **Loop central:** escolher → retirar → proteger/transportar → navegar → entregar/recuperar → recompensa → novo contrato. Nenhum prêmio apenas por entrar em zona sem contrato válido.
 
 ## Esquema lógico proposto

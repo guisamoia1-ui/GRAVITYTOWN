@@ -1,5 +1,7 @@
 # D-ART-02 — World Art Direction: uma metrópole no céu, não plataformas soltas
 
+> **D-ART-04 — [LIVING CITY / circulação monumental](../world/GT-B02-LIVING-CITY-ROUTES.md)**: nova direção do criador complementa D-ART-03, sem substituir o escopo de reconstrução dos 5 distritos. Vias grandes exploráveis, multidões NPC em circulação adaptada à inversão e fragilidade da carga como desafio de rota/pouso. Reutilize regras/arte e siga os gates; não presumir implementação. Leia antes de executar.
+
 > **D-ART-03 (30/12) — LEIA PRIMEIRO: [FULL UPTOWN REBUILD](../world/GT-B02-UPTOWN-FULL-REBUILD-SCOPE.md).** Esta instrução posterior substitui toda limitação deste documento a rota exemplar, total de wards sem mudança espacial, T2.B de propagação depois de aprovação, ou parada para gate intermediário. Reconstruir e expandir os 5 distritos completos de Uptown; piloto é checkpoint interno, preservar conteúdo funcional e IDs, permitir layout novo/coord migration. Seguir B/C/D do BIG PROMPT; nenhuma expansão global Downtown ou publicação. Se incompleto, reportar explicitamente; não chamar piloto de reforma integral.
 
 **Estado:** direção artística de reconstrução após reprovação humana T1.5; proposta de design operacional, execução e aprovação do resultado ainda pendentes. Data 29/12/2026. Complementa D-ART-01 (Visual Canon Lock); os três GT-B01 aprovados continuam obrigatórios. Quando um desenho antigo de rede ou suporte entra em conflito com a visão atual, prevalece o objetivo funcional + esta nova direção estética; mudança de regras exige validação. 

@@ -281,3 +281,7 @@ Feedback humano: gancho restrito, confusão temporal/minimapa e desejo de loop a
 
 ## D-ART-03 — BASELINE de escopo (2026-12-30 BRT, MISTERS + ChatGPT)
 Criador esclarece que a reforma deve ser praticamente um novo mapa e maior, não correção exemplar. Decisão: [FULL UPTOWN REBUILD](world/GT-B02-UPTOWN-FULL-REBUILD-SCOPE.md) substitui restrição de escopo de D-ART-02/T2.A; reconstrução integral dos cinco distritos e ampliação funcional. Meta de +50% de área útil é proposta mensurável, não compromisso de tamanho fixo. T2.B de propagação passa para bloco A do BIG PROMPT. B/C/D e gates externos preservados. Não há implementação runtime nesta decisão.
+
+
+## D-ART-04 — BASELINE (2026-12-30 BRT, MISTERS + ChatGPT)
+Criador reforça fidelidade à referência original e metrópole em escala RPG com rampas/avenidas longas e de verdade, habitantes circulando com respostas à gravidade e carga frágil que exige cuidado. [Living City](world/GT-B02-LIVING-CITY-ROUTES.md) integra bloco A do FULL UPTOWN REBUILD, preserva B/C/D, CargoRules e server authority. Números de largura, duração/densidade são hipóteses de design, não valores fixos. NPC ambiente visual e não colidente, não dano de carga por decoração. Design não executado/validado nesta decisão; preservar gates externos.

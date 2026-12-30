@@ -1,5 +1,7 @@
 # Backlog primário
 
+> **D-ART-04** — GT-B02-LIVING-ROUTES (P1, READY após despacho): [especificação](../world/GT-B02-LIVING-CITY-ROUTES.md). Integra a reforma A1–A3: vias monumentais com destinos e abrigos reais, NPCs móveis/reação a fases, rota DELIVERY FRAGILE memorável e feedback; validação perf/coverage. Não adiar a reconstrução integral; gate final humano, não nova etapa isolada.
+
 > **D-ART-03:** GT-B02-T2AX-FULL-UPTOWN (READY após despacho) — reconstrução e expansão integral de todos os cinco distritos; A1 masterplan, A2 todos os wards e conexões, A3 acabamento e smoke. [Escopo e gate](../world/GT-B02-UPTOWN-FULL-REBUILD-SCOPE.md). T2.B de propagação absorvido no A; B/C/D seguem conforme plano, T2.C/T3 aguardam review. Se parcial, informar cobertura e não chamar reforma concluída.
 
 > **D-PLAY-02 / T2.A-X**: [spec](../systems/GT-B02-EXPERIENCE-EVOLUTION.md), [despacho](../prompts/GT-B02-T2AX-NIGHT-WORLD-EXPERIENCE.md). Prioridade A = T2.A artístico (não removida); depois B/C/D na mesma sessão local, sem aprovações intermediárias, checkpoint saudável e gate humano final.
