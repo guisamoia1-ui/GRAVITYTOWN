@@ -9,6 +9,8 @@ Como a cidade ficou no arquivo entregue. O pedido está em [FULL UPTOWN REBUILD]
 
 Verde-azulado: caminho coberto, seguro com a gravidade para baixo ou para cima. Areia: praça ou rua aberta. Marrom claro: rampa ou ponte. Vermelho: casas. Os dois desenhos saem do próprio mapa do jogo, com `tools/draw-map.ps1`.
 
+![Uptown vista de cima, no jogo](../development/qa/gtb02/city-above.jpg)
+
 ## Tamanho
 Chão em que se anda nos 15 bairros refeitos: de **237.808 para cerca de 526.000 studs²**, ou **2,2 vezes**. A meta sugerida era 1,5. Clockgate não entra nessa conta: o miolo dele foi mantido.
 

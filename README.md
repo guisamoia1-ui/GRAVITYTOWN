@@ -19,9 +19,9 @@
 | [development/BACKLOG.md](development/BACKLOG.md) | Tarefas ordenadas com dependências |
 | [prompts/GT-001-PROTOTYPE.md](prompts/GT-001-PROTOTYPE.md) | Primeiro prompt de implementação |
 | [development/GT-001-RUNBOOK.md](development/GT-001-RUNBOOK.md) | Abrir, jogar e testar o protótipo Gravity Lab |
-| [development/GT-U07-GATE-PLAYTEST.md](development/GT-U07-GATE-PLAYTEST.md) | **Jogar a build atual (L)**, Uptown inteira |
+| [development/GT-B02-T2AX-PLAYTEST.md](development/GT-B02-T2AX-PLAYTEST.md) | **Jogar a build atual (T2.A-X)**, Uptown reconstruída, 20 a 25 min |
 | [development/qa/GT-001-QA.md](development/qa/GT-001-QA.md) | Resultados de teste do protótipo |
-| [development/qa/GT-U07-QA.md](development/qa/GT-U07-QA.md) | Resultados de teste da build atual |
+| [development/qa/GT-B02-T2AX-QA.md](development/qa/GT-B02-T2AX-QA.md) | Resultados de teste da build atual |
 | [build/BUILD_MANIFEST.md](build/BUILD_MANIFEST.md) | Todas as builds, com hash e como refazer |
 | [development/TESTING.md](development/TESTING.md) | Testes e evidências obrigatórias |
 | [development/TECHNICAL_ARCHITECTURE.md](development/TECHNICAL_ARCHITECTURE.md) | Arquitetura proposta e limites técnicos |

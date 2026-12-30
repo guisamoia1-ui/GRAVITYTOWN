@@ -225,4 +225,15 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-29_GT-B01-T15_ca2218d_v01_run-hook-lookout-roof7.mp4`, 23.1 MB, SHA-256 `1567dc4b8cd9db6debcdd72a26bdc71395d83e9f5f78ebda49159a85a3bd862b`.
 - **Original:** the full-quality take and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-30 — GT-B02 / build T2.A-X v01 square-turn-grand-ascent-glass-rooftop
+- **Capture:** real Studio test, one server and one client on the same PC, default 60 s + 60 s cycle. **One take, one declared cut** at 1:13, which leaves out twelve seconds of walking and waiting for the turn after the delivery. 1 min 22 s, 1280×720, no audio, no filters, nothing sped up or slowed down. Other programs were using the graphics card.
+- **Takes:** three before this one, and a rehearsal. In the first, a citizen stopped right at the camera and filled a third of the picture: a real defect, GT-B02-F17, fixed before the next take. In the second and third the script reached the square too late to show the citizens in the turn.
+- **Controls:** a script walks the courier, uses the hook and turns the camera, and in the turn it looks for whoever holds a ring; it knows the way and does not read. The account starts empty; the recording copy set its side to Uptown and opened every licence, so the trial does not appear. This is not a manual playtest, and these are not the times of a new player. The player list and the Studio header are out of the picture, so the account name is not public.
+- **Timeline (film time):** 0:00 contract STATION_GLASS at Dispatch · 0:04 through the terminal, glass on the back · 0:10 Station Square, citizens strolling · 0:15 the warning, a citizen looks up · 0:18 everybody to cover · 0:24 gravity turns UP, a citizen hangs from a ring · 0:29 along the arcade · 0:43 the covered side of the Grand Ascent · 0:53 Crown Square · 1:03 the Ridge Ramp · 1:10 delivered at Rooflight Station with the glass at 100 %, +260 Credits · 1:13 the cut · 1:14 hook to the glass roof, and the view.
+- **Seen in the footage:** the camera is the one of the game: in the arcades it passes behind pillars, and a railing covers a corner of the picture during the turn. Only one hanging citizen is well in view, half behind a lamp post.
+- **Not shown:** the trial and the choice of side, The Last Counterweight, the Gravity Convergence, the bold route with the glass, the Hanging Gardens, Cloud Harbor and Sky Capital, Downtown, a second player, touch, gamepad, a physical phone, a published experience.
+- **Build:** the delivered build T2.A-X (code `9111a63`), plus the recording scripts.
+- **File:** `2026-12-30_GT-B02-T2AX_9111a63_v01_square-turn-grand-ascent-glass-rooftop.mp4`, 23.8 MB, SHA-256 `0f51d66d870b5321ff1c1ad252081ea654b0331ee55cd1b8e5d279fa3c15d6cf`.
+- **Original:** the full-quality take and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

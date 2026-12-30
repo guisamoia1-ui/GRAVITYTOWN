@@ -1,7 +1,7 @@
 # GT-B02 / T2.A-X — QA da Night of Convergence
 
 **Estado:** implementado e testado no Studio, por roteiro. Nada foi publicado, e nenhum gate externo está aprovado. **Se a cidade ficou bonita e se é gostoso explorar, só os criadores podem dizer:** [playtest de 20 a 25 minutos](../GT-B02-T2AX-PLAYTEST.md).
-**Arquivo final:** `build/GravityTown-GTB02-T2AX-preview.zip`, com um único `.rbxlx` dentro. SHA-256 do lugar: `@PLACE@`; do ZIP: `@ZIP@`. Código do commit `@CODE@`.
+**Arquivo final:** `build/GravityTown-GTB02-T2AX-preview.zip`, com um único `.rbxlx` dentro. SHA-256 do lugar: `ebdc7383e6e9e4671f9b26b6ddcab8684397ac7c7ae240e1ed3f2b0bb1cc55ed`; do ZIP: `733ccfc8402060a977159e3ecfadcfa025544dd3a54cdd8e23ce210de7bdecaf`. Código do commit `9111a63`.
 **Pedido:** [prompt T2.A-X](../../prompts/GT-B02-T2AX-NIGHT-WORLD-EXPERIENCE.md) · [reconstrução integral](../../world/GT-B02-UPTOWN-FULL-REBUILD-SCOPE.md) · [cidade viva](../../world/GT-B02-LIVING-CITY-ROUTES.md)
 **Base:** a T1.5, commit `32b4d20`. O arquivo da T1.5 não mudou.
 **Ambiente:** 30/12/2026, Windows 11, Roblox Studio, RTX 3060, 16 GB. Até dois jogadores, neste mesmo computador, com outros programas pesados abertos.
@@ -27,26 +27,36 @@
 ## Testes
 | Teste | Resultado |
 |---|---|
-| Textos (`check-strings`) | @STRINGS@ |
-| Planos dos 30 bairros e redes de caminhos | @PLANS@ |
-| Unitários | @UNITS@ |
-| `WORLD` CONVERGENCE, um jogador de cada lado | @CONVERGENCE@ |
-| `LINKS`, cada portão entre bairros, ida e volta, com quatro tipos de carga | @LINKS@ |
-| `TOUR`, os 15 bairros de Uptown a pé, seguindo o guia, com a gravidade virando | @TOUR@ |
-| `ENTRY`, os primeiros segundos | @ENTRY@ |
-| `TAPS`, toques curtos | @TAPS@ |
-| `GT002ART`, a arte chega inteira | @ART@ |
-| `WORLD` HOOK, o gancho com dois jogadores | @HOOK@ |
-| `WORLD` FLOW e LIFT, corrida e elevador | @FLOWLIFT@ |
-| `SIDES`, os dois lados | @SIDES@ |
-| `GT004U`, primeiro turno | @GT004U@ |
-| `GTU01`, o quarteirão do começo | @GTU01@ |
-| `WORLD` OPERATION, a operação que já existia | @OPERATION@ |
-| `WORLD` DIVIDE, CREW e RESCUE | @DIVIDE@ |
-| `GTU06`, licenças, equipamento e cargas | @GTU06@ |
-| `GT001`, física e relógio | @GT001@ |
-| `GT002LOOP`, contrato, carga e pagamento | @LOOP@ |
-| `GT005`, salvar e voltar (memória do Studio) | @GT005@ |
+| Textos (`check-strings`) | PASS. 2.573 textos, nenhum errado |
+| Planos dos 30 bairros e redes de caminhos | PASS nos 30 planos e nas 31 redes de caminhos |
+| Unitários | **344 de 345.** 317/317 nas dez pastas rápidas, no arquivo final, e 27/28 na pasta do mapa. **FAIL:** em 7 de 1.000.474 pontos, a seta do guia corta a quina de uma casa (GT-B02-W5) |
+| `WORLD` CONVERGENCE, um jogador de cada lado | PASS, 60/60. Cada jogador recebeu uma vez só |
+| `LINKS`, cada portão entre bairros, ida e volta, com quatro tipos de carga | PASS no fim. Na varredura inteira, 120/128: as 8 falhas eram os dois arcos da Station Square, fechados por uma mureta (GT-B02-F1). Com eles abertos, 16/16. Os portões mexidos por último também: 16/16 |
+| `TOUR`, os 15 bairros de Uptown a pé, seguindo o guia, com a gravidade virando | PASS, 47/47, em 551 s |
+| `ENTRY`, os primeiros segundos | PASS, 5/5, três vezes |
+| `TAPS`, toques curtos | PASS, 8/8 |
+| `GT002ART`, a arte chega inteira | PASS, 29/29. Antes deu 27/29, com um terceiro jogador que ainda recebia a arte |
+| `WORLD` HOOK, o gancho com dois jogadores | PASS, 81/81 |
+| `WORLD` FLOW e LIFT, corrida e elevador | PASS, 130/130, depois das correções abaixo |
+| `SIDES`, os dois lados | PASS, 66/66 |
+| `GT004U`, primeiro turno | PASS, 37/37 |
+| `GTU01`, o quarteirão do começo | PASS, 25/25 |
+| `WORLD` OPERATION, a operação que já existia | PASS, 68/68 |
+| `WORLD` DIVIDE, CREW e RESCUE | PASS, 113/113, depois das correções abaixo |
+| `GTU06`, licenças, equipamento e cargas | PASS, 106/106 |
+| `GT001`, física e relógio | **45/46.** O ponto que falta está explicado abaixo |
+| `GT002LOOP`, contrato, carga e pagamento | PASS, 52/52 |
+| `GT005`, salvar e voltar (memória do Studio) | **Intermitente:** 35/35 em três de dez corridas. Explicado abaixo |
+| `WARD`, um bairro inteiro (Roofline), as quatro encomendas dele | PASS, 37/37 |
+| `TRIAL`, sair no meio da prova inicial, voltar, escolher, sair e voltar | PASS, 29/29. O passo, a caixa e a resposta estavam lá; a prova não se repete; quem já tinha um lado não a vê |
+
+**Em que versão cada um rodou.** A cidade e os sistemas ficaram prontos no commit `62cda9d`. Depois dele só entraram correções, e cada uma repetiu os testes do que tocava.
+- **No arquivo final, `9111a63`:** textos e as dez pastas rápidas de unitários. O arquivo do ZIP é idêntico, byte por byte, ao que abriu e rodou.
+- **Um commit antes, `20236ea`:** planos, pasta do mapa, `TRIAL` e os portões mexidos por último. O que mudou depois foi só a transparência de um morador colado na câmera.
+- **`d6b57e3`:** `CONVERGENCE`, `DIVIDE`, `ENTRY` e `GT005`. **`45e8693`:** `FLOW`, `LIFT`, `HOOK`, `GTU06` e `WARD`. **`171363e`:** `GT001`.
+- **`62cda9d` ou pouco antes:** `GT002ART`, `GT004U`, `GTU01`, `OPERATION`, `GT002LOOP`, `SIDES`, `TOUR`, `TAPS` e a varredura dos portões.
+
+A suíte antiga `CROWD`, de avatares amontoados, não foi repetida: BASELINE.
 
 **Corridas que falharam, e por quê.**
 - `GT001` deu 40/46: a rocha nova tapava o poço da plataforma de baixo (GT-B02-F12). Com o poço aberto, deu 45/46. O ponto que resta é uma leitura de um quadro, no jogo do cliente, de 27,6 studs/s de subida, contra o limite de 27. Ela já aparece no [relatório da build L](GT-U07-QA.md), onde o servidor, que é quem decide, nunca passou de 26,0. Não mexi no limite do teste.
@@ -75,7 +85,20 @@ Um roteiro conduziu o jogador com os comandos de verdade. Não é playtest manua
 | Station Glass pelos telhados, com o vidro na mão | **NOT RUN** por inteiro. O poço dos cabos foi atravessado com outra encomenda, em 3,5 s |
 
 ## Números
-@NUMBERS@
+| O que | Medida |
+|---|---|
+| Da entrada no jogo à cidade desenhada | 15,0 s, com o chão e o primeiro passo em 5,6 s; 46,1 MB recebidos |
+| Do Dispatch até Rooflight, a pé, sem gancho | cerca de 55 s |
+| Poço dos cabos, da rua ao telhado | 3,5 s |
+| Prédio em prédio com o gancho, de Clockgate a Roof 7 | 5,1 s |
+| Subida pelo gancho | 1,3 s em DOWN e 0,9 s em UP; 48 studs/s com carga pesada, 58 sem |
+| Station Square, com 24 moradores à vista | 60 quadros por segundo; quadro típico 16,7 ms, 99 % abaixo de 19,6 ms; 651 mil triângulos |
+| A mesma câmera, sem moradores | 60 quadros por segundo; 99 % abaixo de 19,0 ms; 647 mil triângulos |
+| Andando pelos bairros | quadro típico 16,9 ms, 99 % abaixo de 18 a 30 ms, com picos raros de 86 a 124 ms quando um bairro é montado |
+| A cidade inteira na tela | 60 quadros por segundo; 1,12 milhão de triângulos |
+| Memória | 2,3 a 3,9 GB no Studio, com o editor junto |
+
+O jogo está travado em 60 quadros por segundo, então "sem diferença" quer dizer abaixo desse teto. Não medi a T1.5 na mesma câmera: a praça de Millrace não existia nela.
 
 Os tempos são de um roteiro, que sabe o caminho. **Não são os de um jogador novo.** O desenho foi medido neste PC, e não diz nada sobre um celular.
 
@@ -90,6 +113,28 @@ Pranchas abertas de novo: WORLD-04 e WORLD-01.
 | WORLD-01 A: interior do Grand Clockgate | é o terminal da T1, mantido | não mudou nesta entrega |
 | WORLD-01 B: arquipélago vertical | cinco distritos, da cota −18 à 352 | as ilhas ficam mais próximas umas das outras que na prancha |
 | WORLD-01 C e D: Downtown e The Divide | **não foram refeitos** | é a próxima revisão |
+
+## Imagens e vídeo
+Tiradas no Studio, com o jogo rodando. Onde há painéis na tela, é a tela do jogador. As vistas de cima, de baixo e da Sky Capital usam uma câmera livre, com os painéis escondidos.
+
+| | |
+|---|---|
+| ![Uptown vista de cima](gtb02/city-above.jpg) | ![A rocha vista de baixo](gtb02/city-below.jpg) |
+| Os cinco distritos, vistos de cima | A rocha de Clockgate, Millrace e do porto, vista de baixo |
+| ![Sky Capital](gtb02/sky-capital.jpg) | ![Grand Ascent](gtb02/grand-ascent.jpg) |
+| White Stairs, na Sky Capital | A Grand Ascent |
+| ![Telhados](gtb02/roofs-over-uptown.jpg) | ![North Dial](gtb02/before-north-dial.jpg) |
+| Agora: do telhado da Rooflight Station, chegando com o gancho | Antes, na T1.5: North Dial, com as redes. É outro ponto da cidade, só para comparar o estilo |
+| ![Antes da virada](gtb02/neighbours-hurry.jpg) | ![Na virada](gtb02/neighbours-in-the-turn.jpg) |
+| Moradores correm para um abrigo | Uma moradora se segura na argola, com a gravidade para cima |
+| ![Relógio](gtb02/clock-up.jpg) | ![Convergence](gtb02/convergence.jpg) |
+| O relógio e o minimapa | Gravity Convergence |
+| ![The Last Counterweight](gtb02/last-counterweight.jpg) | ![Downtown](gtb02/downtown-revealed.jpg) |
+| The Last Counterweight | Downtown aparece no fim da queda |
+| ![Prova no celular](gtb02/trial-phone.jpg) | ![Escolha no celular](gtb02/choice-phone.jpg) |
+| A prova, numa tela de celular emulada | A escolha, na mesma tela |
+
+**Vídeo:** [1 min 22 s](../../progress-videos/2026-12-30_GT-B02-T2AX_9111a63_v01_square-turn-grand-ascent-glass-rooftop.mp4). A praça antes, durante e depois da virada, a Grand Ascent inteira com vidro na mão, a entrega e o gancho até o telhado. Tem um corte, declarado no [registro](../PROGRESS_VIDEO_LOG.md).
 
 ## Defeitos achados e corrigidos
 | ID | Gravidade | O que acontecia | Conserto |
