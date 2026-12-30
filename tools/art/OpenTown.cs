@@ -131,6 +131,66 @@ public partial class WardPlan
 
     class Wish { public string What; public double X, Y, Z, Turn, Room; public KitFrame F; public double Yaw; public Ground G; public int Rect; }
     readonly List<Wish> wishes = new List<Wish>();
+    // The sets of tools/art/Crafts.cs: how wide and deep each is, and who is at work or at rest there: x, z, turn, what they
+    // do, their trade (Citizens.luau). Two who TALK stand face to face.
+    class SetPlan { public double Wide, Deep; public object[][] Folk; }
+    static SetPlan Setting(double wide, double deep, params object[][] folk) { return new SetPlan { Wide = wide, Deep = deep, Folk = folk }; }
+    static object[] Soul(double x, double z, double turn, string act, int trade) { return new object[] { x, z, turn, act, trade }; }
+    static readonly Dictionary<string, SetPlan> Sets = new Dictionary<string, SetPlan>
+    {
+        { "SetCafe", Setting(18, 12, Soul(-4.2, -5.2, 0, "SERVE", 3), Soul(-1.6, 0.4, -60, "TALK", 1), Soul(-3.6, 1.5, 120, "TALK", 2)) }, { "SetCafeWarm", Setting(18, 12, Soul(-4.2, -5.2, 0, "SERVE", 3), Soul(3.2, 0.9, 50, "TALK", 2), Soul(5.4, -0.2, -130, "TALK", 1)) },
+        { "SetWorkshop", Setting(16, 10, Soul(-2.4, -0.3, 180, "HAMMER", 0), Soul(4.4, 0.6, 180, "TEND", 5)) }, { "SetLookout", Setting(14, 9, Soul(-1.9, -3.2, 180, "LOOK", 2), Soul(2.6, -2.6, 170, "LOOK", 1)) },
+        { "SetGardenA", Setting(13, 10, Soul(4.6, 4.0, 200, "TEND", 7)) }, { "SetGardenB", Setting(13, 10, Soul(-4.4, 4.0, 150, "TEND", 7)) }, { "SetGardenC", Setting(13, 10, Soul(4.4, 3.9, -70, "TALK", 1), Soul(2.2, 4.5, 110, "TALK", 7)) },
+        { "SetMarket", Setting(18, 9, Soul(-4.4, -3.4, 0, "SERVE", 3), Soul(4.4, -3.4, 0, "SERVE", 1), Soul(4.0, 1.4, 180, "LOOK", 2)) }, { "SetPost", Setting(14, 8, Soul(-1.0, -0.4, 180, "COUNT", 4), Soul(0.0, 2.6, 60, "TALK", 6), Soul(1.0, 3.6, -120, "TALK", 4)) },
+        { "SetRigger", Setting(16, 10, Soul(-3.3, -0.3, 230, "WIND", 5), Soul(4.0, -1.9, 180, "TEND", 5)) }, { "SetCargo", Setting(16, 10, Soul(3.0, 4.0, 160, "COUNT", 6), Soul(-1.4, -0.2, 200, "TALK", 5), Soul(-3.0, 0.8, 20, "TALK", 0)) },
+        { "SetNursery", Setting(16, 9, Soul(-3.6, -0.9, 180, "TEND", 7), Soul(4.4, -0.2, 180, "TEND", 7)) }, { "SetParterre", Setting(18, 14, Soul(0.6, 5.0, 180, "TEND", 7), Soul(-0.7, -4.2, 0, "LOOK", 1)) },
+        { "SetReading", Setting(15, 9, Soul(0.8, 2.9, 180, "READ", 6), Soul(-2.2, 3.2, 90, "TALK", 2), Soul(-0.2, 3.9, -100, "TALK", 6)) }, { "SetKites", Setting(16, 9, Soul(-3.2, 3.0, 180, "WIND", 4), Soul(3.4, 2.3, 180, "TEND", 1)) },
+        { "SetPlatform", Setting(16, 8, Soul(0.0, -0.4, 180, "LOOK", 2), Soul(3.6, 2.4, -80, "TALK", 0), Soul(1.6, 2.8, 100, "TALK", 1)) }
+    };
+    readonly List<Wish> zones = new List<Wish>(); readonly List<WardPiece> stages = new List<WardPiece>(); public static readonly List<string> Crowded = new List<string>();
+
+    // Finds the room for the sets of a square, before lamps and benches look for theirs: at its edges, with their back to the
+    // wall or to the drop, never in a way, a door, before a terminal or a checkpoint, and with `lane` studs left free before them.
+    // An item of `zones` is a name, or [name, x, z, turn] for one that has to stand there.
+    void Settle()
+    {
+        KitFrame oldFrame = frame; double oldYaw = yaw; List<WardPiece> ramps = Pieces.FindAll(delegate(WardPiece p) { return p.Kind == "RAMP" || p.Kind == "FLOOR"; });
+        foreach (Wish w in zones)
+        {
+            frame = w.F; yaw = w.Yaw; double[] b = w.G.R[w.Rect]; Dictionary<string, object> o = w.G.Opts[w.Rect]; double lane = Num(o, "lane", 13); SetPlan plan = Sets[w.What];
+            List<WardPiece> near = Pieces.FindAll(delegate(WardPiece p) { return p.Solid && p.Kind != "FLOOR" && p.Kind != "RAMP" && p.Kind != "ROOF" || p.Kind == "DRAW" && (p.Look == "rails" || p.Look == "water" || p.Look == "fall"); }), rails = near.FindAll(delegate(WardPiece p) { return p.Kind == "RAIL"; });
+            Func<double, double, double, bool> fits = delegate(double x, double z, double turn)
+            {
+                double a = turn * Math.PI / 180, c = Math.Cos(a), s = Math.Sin(a); int nx = (int)Math.Ceiling(plan.Wide / 2.2), nz = (int)Math.Ceiling(plan.Deep / 2.2);
+                for (int i = 0; i <= nx; i++) for (int j = 0; j <= nz; j++)
+                    {
+                        double u = -plan.Wide / 2 + plan.Wide * i / nx, d = -plan.Deep / 2 + plan.Deep * j / nz, px = x + c * u + s * d, pz = z - s * u + c * d; if (RectAt(w.G, px, pz) != w.Rect) return false; double[] at = frame.Point(new double[] { px, w.Y, pz }), body = { at[0], at[1] + 2, at[2] };
+                        foreach (WardPoint p in Points) if ((p.Kind == "TERMINAL" || p.Kind == "PERSON" || p.Kind == "CHECKPOINT" || p.Kind == "ANCHOR" || p.Kind == "ASSET" || p.Kind == "SPOT") && Math.Abs(p.P[1] - at[1]) < 7 && Math.Sqrt(Math.Pow(p.P[0] - at[0], 2) + Math.Pow(p.P[2] - at[2], 2)) < (p.Kind == "CHECKPOINT" ? 6 : 3.5)) return false;
+                        foreach (WardPiece v in Passages) if (Holds(v, body, 1.5)) return false; foreach (WardPiece p in near) if (Holds(p, body, p.Kind == "RAIL" ? 0.2 : p.Look == "rails" ? 2.6 : 0.6)) return false; foreach (WardPiece p in stages) if (Holds(p, body, 2.5)) return false;
+                        foreach (WardPiece r in ramps) { double? top = TopAt(r, at[0], at[2]); if (top != null && top > at[1] + 0.3 && top < at[1] + 14) return false; }
+                    }
+                return true;
+            };
+            double bestX = 0, bestZ = 0, bestTurn = 0, best = -1e9; bool fixed_ = w.Room < 0;
+            if (fixed_) { bestX = w.X; bestZ = w.Z; bestTurn = w.Turn; if (fits(bestX, bestZ, bestTurn)) best = 1; }
+            else for (int side = 0; side < 4; side++) // 0 its back to the low z, 1 to the high z, 2 to the low x, 3 to the high x
+                {
+                    bool alongX = side < 2; double from = alongX ? b[0] : b[2], to = alongX ? b[1] : b[3], across = alongX ? b[3] - b[2] : b[1] - b[0], turn = new double[] { 0, 180, 90, -90 }[side]; if (across - plan.Deep - 0.6 < lane) continue;
+                    for (double a = from + plan.Wide / 2 + 0.6; a <= to - plan.Wide / 2 - 0.5; a += 1.5)
+                    {
+                        double off = 0.6 + plan.Deep / 2, x = alongX ? a : side == 2 ? b[0] + off : b[1] - off, z = !alongX ? a : side == 0 ? b[2] + off : b[3] - off; double[] back = frame.Point(new double[] { alongX ? a : side == 2 ? b[0] : b[1], w.Y + 1.5, !alongX ? a : side == 0 ? b[2] : b[3] }), at = frame.Point(new double[] { x, w.Y, z });
+                        bool drop = false; foreach (WardPiece r in rails) if (Holds(r, back, 2.4)) { drop = true; break; } double score = (drop == (w.What == "SetLookout" || w.What.StartsWith("SetGarden") || w.What == "SetKites" || w.What == "SetRigger")) ? 30 : 0, apart = 60; foreach (WardPiece p in stages) apart = Math.Min(apart, Math.Sqrt(Math.Pow(p.F.O[0] - at[0], 2) + Math.Pow(p.F.O[2] - at[2], 2))); score += apart * 0.8 - Math.Abs(a - (from + to) / 2) * 0.05;
+                        if (score > best && fits(x, z, turn)) { best = score; bestX = x; bestZ = z; bestTurn = turn; }
+                    }
+                }
+            if (best <= -1e8) { Crowded.Add(string.Format(CultureInfo.InvariantCulture, "{0} {1}: no room for {2}", Id, w.G.Name, w.What)); if (!fixed_) continue; }
+            Module(w.What, bestX, w.Y, bestZ, bestTurn, null); KitFrame f = At(bestX, w.Y, bestZ, bestTurn); double[] mid = f.Point(new double[] { 0, 3, 0 }); stages.Add(new WardPiece { Kind = "STAGE", Name = w.What, F = KitFrame.Facing(mid[0], mid[1], mid[2], yaw + bestTurn, false), X = plan.Wide / 2, Y = 5, Z = plan.Deep / 2 });
+            foreach (object[] s in plan.Folk) if ((string)s[3] == "TALK") foreach (object[] t in plan.Folk) if (t != s && (string)t[3] == "TALK") s[2] = Math.Atan2((double)t[0] - (double)s[0], (double)t[1] - (double)s[1]) * 180 / Math.PI; // face to face
+            int n = 0; foreach (object[] s in plan.Folk) { double[] p = f.Point(new double[] { (double)s[0], 0.07, (double)s[1] }); WardPoint q = new WardPoint { Kind = "FOLK", Id = w.What + stages.Count + "_" + n++, P = p, Yaw = yaw + bestTurn + (double)s[2], Look = (string)s[3], S = new double[] { (int)s[4] } }; Points.Add(q); }
+        }
+        frame = oldFrame; yaw = oldYaw;
+    }
+
     // Options of an open rect: rings, lamps, trees, benches, planters, beds, bollards: studs from one to the next along both
     // long sides; `middle`: things along the middle line, by name, in turn, `middleStep` studs apart.
     void Dress(Ground g, int rect, double[] b, double y, Dictionary<string, object> o)
@@ -142,11 +202,12 @@ public partial class WardPlan
             double step = Num(o, keys[k], 0); if (step <= 0) continue; int n = 0; for (double a = from + step * phase[k]; a < to - 2; a += step, n++) for (int side = -1; side <= 1; side += 2)
                 { if (half < 9 && (n % 2 == 0) != (side < 0)) continue; double s = mid + side * (half - off[k]); wishes.Add(new Wish { What = things[k], X = alongX ? a : s, Y = y, Z = alongX ? s : a, Turn = alongX ? (side < 0 ? 0 : 180) : (side < 0 ? 90 : -90), Room = need[k], F = frame, Yaw = yaw, G = g, Rect = rect }); }
         }
-        object v; if (o.TryGetValue("middle", out v)) { object[] list = (object[])v; double step = Num(o, "middleStep", 30); int n = Math.Max(1, (int)Math.Round((to - from) / step)); for (int i = 0; i < n; i++) { double a = from + (to - from) * (i + 0.5) / n; wishes.Add(new Wish { What = (string)list[i % list.Length], X = alongX ? a : mid, Y = y, Z = alongX ? mid : a, Turn = alongX ? 0 : 90, Room = 4.5, F = frame, Yaw = yaw, G = g, Rect = rect }); } }
+        object v; if (o.TryGetValue("zones", out v)) foreach (object item in (object[])v) { object[] a = item as object[]; zones.Add(a == null ? new Wish { What = (string)item, Y = y, F = frame, Yaw = yaw, G = g, Rect = rect } : new Wish { What = (string)a[0], X = D(a[1]), Z = D(a[2]), Turn = D(a[3]), Y = y, F = frame, Yaw = yaw, G = g, Rect = rect, Room = -1 }); }
+        if (o.TryGetValue("middle", out v)) { object[] list = (object[])v; double step = Num(o, "middleStep", 30); int n = Math.Max(1, (int)Math.Round((to - from) / step)); for (int i = 0; i < n; i++) { double a = from + (to - from) * (i + 0.5) / n; wishes.Add(new Wish { What = (string)list[i % list.Length], X = alongX ? a : mid, Y = y, Z = alongX ? mid : a, Turn = alongX ? 0 : 90, Room = 4.5, F = frame, Yaw = yaw, G = g, Rect = rect }); } }
     }
     void Grant()
     {
-        KitFrame oldFrame = frame; double oldYaw = yaw; List<double[]> taken = new List<double[]>();
+        Settle(); KitFrame oldFrame = frame; double oldYaw = yaw; List<double[]> taken = new List<double[]>();
         foreach (WardPoint p in Points) if (p.Kind == "TERMINAL" || p.Kind == "PERSON" || p.Kind == "CHECKPOINT" || p.Kind == "ANCHOR" || p.Kind == "ASSET" || p.Kind == "SPOT") taken.Add(new double[] { p.P[0], p.P[1], p.P[2], p.Kind == "CHECKPOINT" ? 5 : 2 });
         List<WardPiece> near = Pieces.FindAll(delegate(WardPiece p) { return p.Solid && p.Kind != "FLOOR" && p.Kind != "RAMP" && p.Kind != "ROOF" || p.Kind == "DRAW" && p.Look == "rails"; }), ramps = Pieces.FindAll(delegate(WardPiece p) { return p.Kind == "RAMP" || p.Kind == "FLOOR"; });
         foreach (Wish w in wishes)
@@ -154,6 +215,7 @@ public partial class WardPlan
             frame = w.F; yaw = w.Yaw; double[] at = frame.Point(new double[] { w.X, w.Y, w.Z }), body = { at[0], at[1] + 2, at[2] }; bool ok = RectAt(w.G, w.X, w.Z) == w.Rect; if (!ok) continue;
             foreach (double[] t in taken) if (Math.Abs(t[1] - at[1]) < 6 && Math.Sqrt(Math.Pow(t[0] - at[0], 2) + Math.Pow(t[2] - at[2], 2)) < t[3] + w.Room) { ok = false; break; }
             if (ok) foreach (WardPiece v in Passages) if (Holds(v, body, w.Room * 0.8)) { ok = false; break; }
+            if (ok) foreach (WardPiece v in stages) if (Holds(v, body, w.Room * 0.6 + 0.6)) { ok = false; break; }
             if (ok) foreach (WardPiece p in near) if (Holds(p, body, p.Kind == "RAIL" ? 0.4 : p.Look == "rails" ? 2.4 : w.Room * 0.75)) { ok = false; break; }
             if (ok) foreach (WardPiece r in ramps) { double? top = TopAt(r, at[0], at[2]); if (top != null && top > at[1] + 0.3 && top < at[1] + 14) { ok = false; break; } }
             if (!ok) continue; taken.Add(new double[] { at[0], at[1], at[2], w.Room });

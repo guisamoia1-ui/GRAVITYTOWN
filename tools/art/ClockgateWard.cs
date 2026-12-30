@@ -113,32 +113,38 @@ public static partial class OldUptown
     }
 
     // A tree in a ring of stone, with a round bench of its edge.
-    static void SquareTree(CityKit k, double x, double z, double size)
+    static void SquareTree(CityKit k, double x, double z, double size) { SquareTree(k, x, z, size, "Tree"); }
+    static void SquareTree(CityKit k, double x, double z, double size, string kind)
     {
         double y = 0.05;
         k.Tube(CityKit.Stone, V(x, y, z), V(x, y + 1.5, z), 2.5 * size, 2.5 * size, 16, false); k.Tube(CityKit.Stone, V(x, y + 1.5, z), V(x, y + 1.75, z), 2.75 * size, 2.75 * size, 16, true); k.Tube(CityKit.Wood, V(x, y + 1.76, z), V(x, y + 1.8, z), 2.1 * size, 2.1 * size, 14, true);
-        k.Tube(CityKit.Wood, V(x, y + 1.6, z), V(x + 0.3, y + 9.5 * size, z + 0.2), 0.55 * size, 0.3 * size, 8, false);
-        for (int i = 0; i < 3; i++) { double g = i * 2.1 + 0.4; k.Tube(CityKit.Wood, V(x + 0.2, y + (6.8 + i * 0.6) * size, z + 0.1), V(x + Math.Cos(g) * 2.6 * size, y + (10.2 + i * 0.4) * size, z + Math.Sin(g) * 2.6 * size), 0.24 * size, 0.1 * size, 6, false); }
-        // the crown: a few big clumps and many small ones over them, high enough to walk and look under
-        for (int i = 0; i < 7; i++)
-        {
-            double g = i * 1.05, d = i == 6 ? 0 : 2.3 * size, r = (i == 6 ? 2.6 : k.Between(1.9, 2.2)) * size;
-            k.Ball(CityKit.Leaf, x + 0.3 + Math.Cos(g) * d, y + (i == 6 ? 12.4 : 10.9 + k.Between(-0.3, 0.5)) * size, z + 0.2 + Math.Sin(g) * d, r, r * 0.78, r, 12, 8);
-        }
-        for (int i = 0; i < 16; i++)
-        {
-            double g = i * 2.4, up = k.Between(-0.35, 0.95), d = (3.6 - Math.Max(0, up) * 1.7) * size, r = k.Between(0.85, 1.3) * size;
-            k.Ball(CityKit.Leaf, x + 0.3 + Math.Cos(g) * d, y + (11.3 + up * 2.5) * size, z + 0.2 + Math.Sin(g) * d, r, r * 0.8, r, 9, 6);
-        }
-        for (int i = 0; i < 7; i++) { double g = i * 0.9; k.Bush(x + Math.Cos(g) * 1.35 * size, y + 1.6, z + Math.Sin(g) * 1.35 * size, 0.55, i % 2 == 0 ? Flowers[k.Pick(4)] : null); }
+        TreeOf(k, kind, x, y + 1.7, z, size); // the crown is high enough to walk and look under
+        for (int i = 0; i < 6; i++) { double g = i * 1.047; if (i % 3 == 2) k.Grass(x + Math.Cos(g) * 1.4 * size, y + 1.7, z + Math.Sin(g) * 1.4 * size, 0.9, CityKit.Fresh); else k.Bush(x + Math.Cos(g) * 1.4 * size, y + 1.55, z + Math.Sin(g) * 1.4 * size, 0.6, i % 2 == 0 ? Flowers[k.Pick(4)] : null); }
     }
 
     // A brass ring on an enamel post: the couriers' anchor, at the height the hand finds it. The gameplay part is separate.
     static void RingPost(CityKit k, double x, double z)
     {
-        k.Box(CityKit.Stone, x - 0.5, 0, z - 0.5, x + 0.5, 0.5, z + 0.5, "d"); k.Tube(CityKit.Petrol, V(x, 0.5, z), V(x, 3.6, z), 0.2, 0.16, 8, false); k.Ball(CityKit.Brass, x, 3.7, z, 0.26, 0.26, 0.26, 8, 5);
+        // the foot: a cut stone, a plate that is bolted to it and four webs that carry the pull into the plate
+        k.Box(CityKit.Stone, x - 0.62, 0, z - 0.62, x + 0.62, 0.3, z + 0.62, "d"); k.Box(CityKit.Stone, x - 0.5, 0.3, z - 0.5, x + 0.5, 0.5, z + 0.5, "d"); k.Box(CityKit.Copper, x - 0.42, 0.5, z - 0.42, x + 0.42, 0.58, z + 0.42, "d");
+        foreach (double a in new double[] { -0.31, 0.31 }) foreach (double b in new double[] { -0.31, 0.31 }) k.Tube(CityKit.Brass, V(x + a, 0.58, z + b), V(x + a, 0.67, z + b), 0.075, 0.065, 6, true);
+        k.Box(CityKit.Petrol, x - 0.34, 0.58, z - 0.035, x + 0.34, 0.86, z + 0.035, "d"); k.Box(CityKit.Petrol, x - 0.035, 0.58, z - 0.34, x + 0.035, 0.86, z + 0.34, "d");
+        k.Tube(CityKit.Petrol, V(x, 0.58, z), V(x, 1.05, z), 0.25, 0.18, 10, false); k.Tube(CityKit.Petrol, V(x, 1.05, z), V(x, 3.42, z), 0.17, 0.15, 10, false); k.Tube(CityKit.Brass, V(x, 1.02, z), V(x, 1.16, z), 0.24, 0.24, 10, true); k.Tube(CityKit.Brass, V(x, 3.3, z), V(x, 3.5, z), 0.24, 0.2, 10, true);
         KitFrame before = k.F; At(k, x, 4.5, z, 90, false);
-        k.Ring(CityKit.Brass, 0, 0, 0.52, 0.78, -0.13, 0.13, 0, 360, 16, 1); k.F = KitFrame.Facing(x, 4.5, z, -90, false); k.Ring(CityKit.Brass, 0, 0, 0.52, 0.78, -0.13, 0.13, 0, 360, 16, 1);
+        // the guide: a cradle of bronze under the ring with two horns, so that the hook finds it without looking; the ring is round, for a hand and for a rope
+        k.Ring(CityKit.Copper, 0, 0, 0.84, 0.99, -0.16, 0.16, 205, 335, 10, 1); foreach (double g in new double[] { 205, 335 }) k.Ball(CityKit.Brass, Math.Cos(g * Math.PI / 180) * 0.915, Math.Sin(g * Math.PI / 180) * 0.915, 0, 0.13, 0.13, 0.2, 7, 5);
+        k.Box(CityKit.Copper, -0.13, -1.05, -0.13, 0.13, -0.74, 0.13); k.Sweep(CityKit.Brass, Arc(V(0, 0, 0), V(1, 0, 0), V(0, 1, 0), 0.66, 0.66, 0, 360, 22), V(0, 0, 1), 0.125, 0.125, 8, false);
+        // the safety plate on both sides: enamel in a bronze frame, a ring over a line and the two ways that down can be
+        for (int side = 0; side < 2; side++)
+        {
+            At(k, x, 2.32, z, side == 0 ? 90 : -90, false); k.Box(CityKit.Copper, -0.33, -0.45, 0.13, 0.33, 0.45, 0.19, "b"); k.Colour("#f1e6cd"); k.Face(CityKit.Paint, V(-0.28, -0.4, 0.194), V(0.28, -0.4, 0.194), V(0.28, 0.4, 0.194), V(-0.28, 0.4, 0.194));
+            Little(k, delegate
+            {
+                k.Colour("#17585c"); k.Ring(CityKit.Paint, 0, 0, 0.09, 0.145, 0.194, 0.2, 0, 360, 12, 1); k.Box(CityKit.Paint, -0.22, -0.02, 0.194, -0.17, 0.02, 0.2, "b"); k.Box(CityKit.Paint, 0.17, -0.02, 0.194, 0.22, 0.02, 0.2, "b");
+                foreach (double e in new double[] { -1, 1 }) { double[] tip = V(0, 0.33 * e, 0.199), l = V(-0.11, 0.21 * e, 0.199), r = V(0.11, 0.21 * e, 0.199); if (e > 0) k.Face(CityKit.Paint, l, r, tip); else k.Face(CityKit.Paint, r, l, tip); }
+                foreach (double a in new double[] { -0.29, 0.29 }) foreach (double b in new double[] { -0.41, 0.41 }) k.Ball(CityKit.Brass, a, b, 0.19, 0.03, 0.03, 0.02, 5, 3);
+            });
+        }
         k.F = before;
     }
 
@@ -216,7 +222,7 @@ public static partial class OldUptown
         for (int i = 0; i < 34; i++)
         {
             double z = k.Between(-23, 27), x = k.Between(-87, -81), s = k.Between(0.8, 1.35);
-            k.Ball(CityKit.Leaf, x, top + 1.05, z, s * 1.2, s * 0.5, s * 1.2, 7, 4);
+            k.Crown(x, top + 1.05, z, s * 1.2, s * 0.5, s * 1.2, 7, 0.8, i % 3 == 0 ? CityKit.Deep : CityKit.Fresh, 0); if (i % 5 == 0) { KitFrame here = k.F; k.F = KitFrame.Facing(x, top + 0.7, z, k.Lot(0, 180), false); k.Ivy(0, 0, 0, k.Lot(1.2, 2.6), 1.2); k.F = here; }
             if (i % 2 == 0) { k.Colour(i % 4 == 0 ? "#c9a4d8" : "#f3ead6"); double fall = k.Between(0.6, 1.3); k.Tube(CityKit.Paint, V(x, top + 0.6, z), V(x, top + 0.6 - fall, z), 0.24, 0.05, 6, false); }
         }
         foreach (double z in new double[] { -9.5, 8.6, 17.5 }) k.Bush(-86.7, 1.3, z + 3.1, 0.9, "#f3ead6");

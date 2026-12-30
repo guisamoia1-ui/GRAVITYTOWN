@@ -11,7 +11,7 @@
       ["way", "VineViaduct", [-488, 96, -150.6], [-488, 150, -330], { "wide": 26, "cover": "l", "coverWide": 10, "landings": 2, "lamps": 28, "rings": 20, "arches": 30, "span": 36 }],
       ["ground", "Glass", 150, [
         ["cover", -560, -400, -342, -330, {}],
-        ["open", -548, -412, -430, -342, { "lamps": 30, "trees": 26, "beds": 28, "benches": 30, "rings": 22 }],
+        ["open", -548, -412, -430, -342, { "zones": ["SetNursery", "SetCafe", "SetGardenC", "SetGardenA"], "lamps": 30, "trees": 26, "beds": 28, "benches": 30, "rings": 22 }],
         ["cover", -560, -548, -430, -342, {}], ["cover", -412, -400, -430, -342, {}],
         ["cover", -560, -400, -442, -430, { "look": "arcade" }],
         ["row", -560, -502, -458, -442, { "dir": "+z" }],
@@ -29,7 +29,7 @@
       ["ground", "Nursery", 172, [
         ["cover", -420, -400, -500, -472, {}],
         ["cover", -560, -400, -516, -500, {}],
-        ["lawn", -548, -412, -568, -516, { "lamps": 30, "trees": 30, "beds": 26, "benches": 30, "rings": 22 }],
+        ["lawn", -548, -412, -568, -516, { "zones": ["SetNursery", "SetGardenB"], "lamps": 30, "trees": 30, "beds": 26, "benches": 30, "rings": 22 }],
         ["open", -512, -488, -568, -516, {}], ["open", -548, -412, -546, -538, {}],
         ["cover", -560, -548, -568, -516, {}], ["cover", -412, -400, -568, -516, {}],
         ["cover", -560, -400, -580, -568, {}],

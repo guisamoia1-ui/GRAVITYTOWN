@@ -279,6 +279,12 @@ local function readWards()
 	for _, name in index.home do
 		add(name, HomeWard.id)
 	end
+	for family in index.reliefs or {} do -- how the surfaces stand out, the same everywhere (Relief)
+		add(`Relief{family}`, HomeWard.id)
+		for ward in index.wards do
+			add(`Relief{family}`, ward)
+		end
+	end
 	for _, name in index.people or {} do -- the people who walk through Uptown and the neutral ground (Citizens)
 		add(name, HomeWard.id)
 		for ward in index.wards do

@@ -1,5 +1,5 @@
 --!strict
--- LiveProps: single models of a ward that move: the plumb bob of Bridge Market. The plan says where one stands (`live`), its
+-- LiveProps: single models of a ward that move: the plumb bob of Bridge Market, the sails of the mills on Windmill Rise. The plan says where one stands (`live`), its
 -- ward brings its drawing with the others (WardArt), and this module puts one copy of it there and turns it every frame. All
 -- of it is a picture on this client; nothing stands on a live prop and nothing asks where it is.
 
@@ -15,6 +15,7 @@ local WardArt = require(script.Parent.WardArt)
 
 local TAG = "LiveProp"
 local SHOW_STUDS = 260
+local SAIL_SPEED = 0.42 -- radians a second in a steady wind
 
 type Prop = { origin: BasePart, parts: { [BasePart]: CFrame }, folder: Folder, angle: number, speed: number }
 type Mover = (prop: Prop, clock: any, deltaTime: number) -> CFrame -- from the origin
@@ -32,6 +33,18 @@ local movers: { [string]: Mover } = {
 		prop.angle += prop.speed * step
 		local tremble = if clock and clock.remaining < 10 then math.sin(os.clock() * 23) * 0.03 * (1 - clock.remaining / 10) else 0
 		return CFrame.Angles(0, 0, prop.angle + tremble)
+	end,
+	-- Sails turn with the wind and its gusts; when gravity turns, the draught over the island does too, and they run back.
+	MillSails = function(prop, clock, deltaTime)
+		local place, now = prop.origin.Position.X, os.clock()
+		if prop.angle == 0 then
+			prop.angle, prop.speed = place % (math.pi / 2), SAIL_SPEED
+		end
+		local gust = 1 + 0.35 * math.sin(now * 0.23 + place) + 0.15 * math.sin(now * 0.71 + place * 2)
+		local wanted = SAIL_SPEED * gust * (if clock and clock.phase == "UP" then -1 else 1)
+		prop.speed += (wanted - prop.speed) * (1 - math.exp(-0.5 * deltaTime))
+		prop.angle += prop.speed * deltaTime
+		return CFrame.Angles(0, 0, prop.angle)
 	end,
 }
 

@@ -15,7 +15,7 @@
     { "frame": [0, 0, 0, 0], "do": [
       ["way", "LowerSteps", [7.6, 3.2, -54.4], [7.6, 12, -76], { "wide": 10, "level": 2, "cover": "all", "skirt": 9, "stairs": true }],
       ["ground", "Tanyard", 12, [
-        ["open", -56, 52, -122, -90, { "lamps": 28, "rings": 20, "trees": 40 }],
+        ["open", -56, 52, -122, -90, { "zones": ["SetWorkshop", "SetCafeWarm"], "lamps": 28, "rings": 20, "trees": 40 }],
         ["cover", -66, 62, -90, -76, {}],
         ["cover", -66, 62, -132, -122, { "look": "arcade" }],
         ["cover", -66, -56, -122, -90, {}], ["cover", 52, 62, -122, -90, {}],
@@ -35,7 +35,7 @@
       ["well", "Hoistway", 53, -159, 12, 28, "+z", "-z", { "up": "sign.hoist.up", "down": "sign.hoist.down", "floor": true }],
       ["ground", "Middle", 28, [
         ["cover", -86, 72, -184, -172, {}], ["cover", 46, 60, -172, -166, { "look": "glass" }],
-        ["open", -74, 72, -212, -184, { "lamps": 27, "rings": 20, "benches": 30, "planters": 36 }],
+        ["open", -74, 72, -212, -184, { "zones": ["SetMarket", "SetGardenB"], "lamps": 27, "rings": 20, "benches": 30, "planters": 36 }],
         ["cover", -86, -74, -222, -184, {}],
         ["cover", -86, 72, -222, -212, { "look": "arcade" }],
         ["row", -86, -52, -238, -222, { "dir": "+z" }],
@@ -51,7 +51,7 @@
       ["cover", "UpperFoot", 20, 29, 28, 11, -231, -221.9, { "look": "glass" }],
       ["ground", "Upper", 44, [
         ["cover", -92, 76, -274, -262, {}],
-        ["open", -80, 64, -302, -274, { "lamps": 28, "rings": 21, "trees": 30 }],
+        ["open", -80, 64, -302, -274, { "zones": ["SetPost", "SetLookout"], "lamps": 28, "rings": 21, "trees": 30 }],
         ["cover", -92, -80, -312, -274, {}], ["cover", 64, 76, -312, -274, {}],
         ["cover", -92, 76, -312, -302, { "look": "arcade" }],
         ["row", -92, -40, -328, -312, { "dir": "+z" }],

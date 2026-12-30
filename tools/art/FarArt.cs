@@ -32,11 +32,21 @@ public static partial class OldUptown
         foreach (WardModule m in plan.Modules)
         {
             if (m.Live) continue; k.F = KitFrame.Facing(m.P[0], m.P[1], m.P[2], m.Yaw, false); double w = m.S[0], h = m.S[1];
-            if (m.Name == "Tree" || m.Name == "PalmPot" || m.Name == "LanternTree") { k.Box(CityKit.Wood, -0.4 * w, 0, -0.4 * w, 0.4 * w, 6 * h, 0.4 * w, "td"); k.Ball(CityKit.Leaf, 0, 9 * h, 0, 4.6 * w, 3.2 * h, 4.6 * w, 6, 4); }
-            else if (Skyline.Contains(m.Name)) { CityKit from = Module(m.Name); foreach (KeyValuePair<string, GltfMesh> e in from.Meshes) Take(k, e.Key, e.Value, k.F, m.S); }
+            if (m.Name.StartsWith("Tree")) { FarTree(k, m.Name, w, h); Weigh(k, "far module " + m.Name); continue; }
+            if (m.Name == "PalmPot" || m.Name == "LanternTree") { k.Box(CityKit.Wood, -0.4 * w, 0, -0.4 * w, 0.4 * w, 6 * h, 0.4 * w, "td"); k.Ball(CityKit.Leaf, 0, 9 * h, 0, 4.6 * w, 3.2 * h, 4.6 * w, 6, 4); }
+            else if (Skyline.Contains(m.Name)) { CityKit from = Module(m.Name); foreach (KeyValuePair<string, GltfMesh> e in from.Meshes) Take(k, e.Key, e.Value, k.F, m.S); if (m.Name == "WindmillSmall") foreach (KeyValuePair<string, GltfMesh> e in Module("MillSails").Meshes) Take(k, e.Key, e.Value, Side(k.F, 0, 8.9 * h, 2.1 * w, 0), new double[] { 1, 1, 1 }); }
             Weigh(k, "far module " + m.Name);
         }
         return Flat(Finish(k));
+    }
+
+    // Three clumps in the colour of the species, or a cypress.
+    static void FarTree(CityKit k, string kind, double w, double h)
+    {
+        string dark = kind == "TreeRose" ? "#cf8f9b" : kind == "TreeGold" ? "#b8954a" : kind == "TreeOlive" ? "#87935f" : kind == "TreeDeep" || kind == "TreeClipped" ? "#5c7d48" : kind == "TreeCypress" ? "#46663f" : "#7a9c50"; k.Colour(dark);
+        if (kind == "TreeCypress") { k.Tube(CityKit.Paint, V(0, 1.5 * h, 0), V(0, 6 * h, 0), 0.9 * w, 1.35 * w, 6, false); k.Tube(CityKit.Paint, V(0, 6 * h, 0), V(0, 13 * h, 0), 1.35 * w, 0.1 * w, 6, false); return; }
+        k.Box(CityKit.Wood, -0.35 * w, 0, -0.35 * w, 0.35 * w, 6.5 * h, 0.35 * w, "td"); if (kind == "TreeClipped") { k.Ball(CityKit.Paint, 0, 8 * h, 0, 2.2 * w, 2.1 * h, 2.2 * w, 7, 5); return; }
+        k.Ball(CityKit.Paint, 0, 9.4 * h, 0, 2.6 * w, 2.2 * h, 2.6 * w, 6, 4); k.Dim(0.86); k.Ball(CityKit.Paint, 2.2 * w, 8 * h, 1.1 * w, 2.1 * w, 1.6 * h, 2.1 * w, 6, 4); k.Ball(CityKit.Paint, -1.9 * w, 7.8 * h, -1.4 * w, 2.2 * w, 1.6 * h, 2.2 * w, 6, 4);
     }
 
     // Four walls with windows on two of them and the mansard roof.
@@ -66,8 +76,10 @@ public static partial class OldUptown
         CityKit k = new CityKit(); KitFrame none = KitFrame.Facing(0, 0, 0, 0, false); double[] one = { 1, 1, 1 };
         foreach (KeyValuePair<string, GltfMesh> e in from.Meshes)
         {
-            string name = e.Key; if (name == "Mist" || name == "GlassBelow") continue; if (name == "Glow" || name == "LampLit" || name.StartsWith("WindowLit")) { Take(k, name, e.Value, none, one); continue; }
+            string name = e.Key; if (name == "Mist" || name == "GlassBelow" || name == "Leaves" || name == "Shade") continue; if (name == "Glow" || name == "LampLit" || name.StartsWith("WindowLit")) { Take(k, name, e.Value, none, one); continue; }
             byte[] c; if (name == "Glass") c = new byte[] { 132, 176, 178, 255 }; else if (name == "Recess") c = new byte[] { 118, 106, 90, 255 }; else if (!CityKit.Colours.TryGetValue(name, out c)) c = new byte[] { 190, 180, 165, 255 };
+            // up close the grain of a material takes some of its light away; without that a far ward is a white cut-out
+            double dim = name == "WhiteStone" ? 0.8 : name == "Stone" || name == "Ashlar" ? 0.88 : 0.93; c = new byte[] { (byte)(c[0] * dim), (byte)(c[1] * dim), (byte)(c[2] * Math.Min(1, dim + 0.02)), 255 };
             GltfMesh m = e.Value; if (!m.HasColor) { m.HasColor = true; m.Colors.Clear(); for (int i = 0; i < m.Positions.Count; i++) m.Colors.Add(c); } Take(k, CityKit.Paint, Large(m, 3), none, one);
         }
         return k;

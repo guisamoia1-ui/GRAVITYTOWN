@@ -1,0 +1,14 @@
+{
+ "name": "UPT_DeckPlanks",
+ "kind": "tile",
+ "about": "weathered deck planks with iron nails, WORLD-04 B freight deck",
+ "generator": "tools/art/Surfaces.cs",
+ "studsPerTile": 9.0,
+ "resolution": 1024,
+ "baseMaterial": "WoodPlanks",
+ "maps": [
+  "DeckPlanks_Color.jpg",
+  "DeckPlanks_Normal.jpg",
+  "DeckPlanks_Roughness.jpg"
+ ]
+}

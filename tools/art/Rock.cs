@@ -170,10 +170,18 @@ public class Rock
         int layer = NX * NZ; Solid = 0;
         for (int j = 0; j < NY; j++) for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++)
                 {
-                    int a = At(i, j, k); if (Full[a] == 0) continue; Solid++; double x = X0 + i * Cell, y = Y0 + j * Cell, z = Z0 + k * Cell; int band = (int)Math.Floor(y / 13 + 0.35 * Noise(x / 90, 2, z / 90)); double h = Hash(band, 9, 2) + 0.18 * Noise(x / 24, y / 24, z / 24); byte kind = h < 0.24 ? Dark : h > 0.72 ? Light : Stone;
+                    int a = At(i, j, k); if (Full[a] == 0) continue; Solid++; double x = X0 + i * Cell, y = Y0 + j * Cell, z = Z0 + k * Cell; int band = (int)Math.Floor(y / 17 + 1.1 * Noise(x / 70, 2, z / 70) + 0.3 * Noise(x / 21, 5, z / 21)); double h = 0.49 + 0.3 * (Hash(band, 9, 2) - 0.5) + 0.62 * Noise(x / 52, y / 34, z / 52) + 0.34 * Noise(x / 17, y / 11, z / 17); byte kind = h < 0.3 ? Dark : h > 0.7 ? Light : Stone;
                     bool sky = true; for (int up = 1; up <= 7 && sky; up++) if (a + layer * up < Full.Length && Full[a + layer * up] > 120) sky = up == 1 && false; int c = Col(i, k);
-                    if (sky && (a + layer >= Full.Length || Full[a + layer] < 60)) { bool under = foot[c] && y > top[c] - 6; if (!under) kind = region[c] && y > top[c] - 9 ? Grass : Noise(x / 15, y / 15, z / 15) > -0.15 ? Leaf : kind; } Kind[a] = kind;
+                    if (sky && (a + layer >= Full.Length || Full[a + layer] < 60)) { bool under = foot[c] && y > top[c] - 6; if (kind == Light) kind = Stone; if (!under) kind = region[c] && y > top[c] - 9 ? Grass : Noise(x / 15, y / 15, z / 15) > -0.3 ? Leaf : kind; } Kind[a] = kind;
                 }
+        Hang(layer);
+    }
+
+    // What grows on a ledge hangs over its lip: a few cubes down the face of the rock, more in some places than in others.
+    void Hang(int layer)
+    {
+        List<int> green = new List<int>(); for (int k = 1; k < NZ - 1; k++) for (int j = 1; j < NY; j++) for (int i = 1; i < NX - 1; i++) { int a = At(i, j, k); if (Full[a] == 0 || Kind[a] != Leaf && Kind[a] != Grass) continue; if (Full[At(i - 1, j, k)] == 0 || Full[At(i + 1, j, k)] == 0 || Full[At(i, j, k - 1)] == 0 || Full[At(i, j, k + 1)] == 0) green.Add(a); }
+        foreach (int a in green) { int j = a / layer; double x = a % layer, n = Noise(x / 7.3, 3, j / 9.0) + 0.5 * Noise(x / 2.9, 8, j / 5.0); int deep = (int)Math.Round(1 + 7 * n); for (int d = 1; d <= deep && a - layer * d >= 0; d++) { int b = a - layer * d; if (Full[b] == 0 || Kind[b] == Grass) break; Kind[b] = Leaf; } }
     }
 
     // --- output --------------------------------------------------------------------------------------------------------------

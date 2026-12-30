@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 public class RasterLook
 {
-    public float R = 200, G = 200, B = 200, See = 1; public bool Glow; public List<byte[]> Mips = new List<byte[]>(); public int Size;
+    public float R = 200, G = 200, B = 200, See = 1; public bool Glow, Both; /* Both: seen from both sides, with holes where the picture is clear */ public List<byte[]> Mips = new List<byte[]>(); public int Size;
     public void Texture(byte[] file, double[] tint)
     {
         using (MemoryStream s = new MemoryStream(file)) using (Bitmap a = new Bitmap(s))
@@ -139,7 +139,7 @@ public class Raster
 
     void Fill(float[] s, int a, int b, int c, int[] t, Item it, float[] depth, float[] pix, int wide, int high, int top, int bottom, float focal, float ex, float ey, float ez, bool glass, float hazeFrom, float hazeTo)
     {
-        float area = (s[b] - s[a]) * (s[c + 1] - s[a + 1]) - (s[c] - s[a]) * (s[b + 1] - s[a + 1]); if (area >= -1e-5f) return; // turned away
+        float area = (s[b] - s[a]) * (s[c + 1] - s[a + 1]) - (s[c] - s[a]) * (s[b + 1] - s[a + 1]); if (it.Look.Both && area > 0) { Fill(s, a, c, b, new int[] { t[0], t[2], t[1] }, it, depth, pix, wide, high, top, bottom, focal, ex, ey, ez, glass, hazeFrom, hazeTo); return; } if (area >= -1e-5f) return; // turned away
         int y0 = Math.Max(top, (int)Math.Floor(Math.Min(s[a + 1], Math.Min(s[b + 1], s[c + 1])))), y1 = Math.Min(bottom, (int)Math.Ceiling(Math.Max(s[a + 1], Math.Max(s[b + 1], s[c + 1])))); if (y0 > y1) return;
         int x0 = Math.Max(0, (int)Math.Floor(Math.Min(s[a], Math.Min(s[b], s[c])))), x1 = Math.Min(wide - 1, (int)Math.Ceiling(Math.Max(s[a], Math.Max(s[b], s[c])))); if (x0 > x1) return;
         GltfMesh m = it.Mesh; RasterLook k = it.Look; float ia = 1 / s[a + 2], ib = 1 / s[b + 2], ic = 1 / s[c + 2]; float[] ua = m.Uvs[t[0]], ub = m.Uvs[t[1]], uc = m.Uvs[t[2]], na = m.Normals[t[0]], nb = m.Normals[t[1]], nc = m.Normals[t[2]]; byte[] ca = null, cb = null, cc = null; if (m.HasColor) { ca = m.Colors[t[0]]; cb = m.Colors[t[1]]; cc = m.Colors[t[2]]; }
@@ -148,9 +148,9 @@ public class Raster
         for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++)
             {
                 float px = x + 0.5f, py = y + 0.5f, w0 = ((s[b] - px) * (s[c + 1] - py) - (s[c] - px) * (s[b + 1] - py)) / area; if (w0 < 0) continue; float w1 = ((s[c] - px) * (s[a + 1] - py) - (s[a] - px) * (s[c + 1] - py)) / area; if (w1 < 0) continue; float w2 = 1 - w0 - w1; if (w2 < 0) continue;
-                float iz = w0 * ia + w1 * ib + w2 * ic, z = 1 / iz; int at = y * wide + x; if (z >= depth[at]) continue; if (!glass) depth[at] = z; w0 *= ia * z; w1 *= ib * z; w2 *= ic * z;
+                float iz = w0 * ia + w1 * ib + w2 * ic, z = 1 / iz; int at = y * wide + x; if (z >= depth[at]) continue; if (!glass && !k.Both) depth[at] = z; w0 *= ia * z; w1 *= ib * z; w2 *= ic * z; float see = m.HasAlpha ? (w0 * ca[3] + w1 * cb[3] + w2 * cc[3]) / 255 : k.See;
                 float R = k.R, G = k.G, B = k.B;
-                if (k.Mips.Count > 0) { int size = k.Size >> mip; float uu = w0 * ua[0] + w1 * ub[0] + w2 * uc[0], vv = w0 * ua[1] + w1 * ub[1] + w2 * uc[1]; int tx = (int)((uu - Math.Floor(uu)) * size), ty = (int)((vv - Math.Floor(vv)) * size); int q = (Math.Min(size - 1, ty) * size + Math.Min(size - 1, tx)) * 4; byte[] tex = k.Mips[mip]; R = tex[q + 2]; G = tex[q + 1]; B = tex[q]; }
+                if (k.Mips.Count > 0) { int size = k.Size >> mip; float uu = w0 * ua[0] + w1 * ub[0] + w2 * uc[0], vv = w0 * ua[1] + w1 * ub[1] + w2 * uc[1]; int tx = (int)((uu - Math.Floor(uu)) * size), ty = (int)((vv - Math.Floor(vv)) * size); int q = (Math.Min(size - 1, ty) * size + Math.Min(size - 1, tx)) * 4; byte[] tex = k.Mips[mip]; if (k.Both) { if (tex[q + 3] < 110) continue; depth[at] = z; } R = tex[q + 2]; G = tex[q + 1]; B = tex[q]; }
                 if (ca != null) { R = R * (w0 * ca[0] + w1 * cb[0] + w2 * cc[0]) / 255; G = G * (w0 * ca[1] + w1 * cb[1] + w2 * cc[1]) / 255; B = B * (w0 * ca[2] + w1 * cb[2] + w2 * cc[2]) / 255; }
                 float wx = w0 * s[a + 3] + w1 * s[b + 3] + w2 * s[c + 3], wy = w0 * s[a + 4] + w1 * s[b + 4] + w2 * s[c + 4], wz = w0 * s[a + 5] + w1 * s[b + 5] + w2 * s[c + 5];
                 if (!k.Glow)
@@ -160,7 +160,7 @@ public class Raster
                     R *= 0.3f + 0.2f * sky + 0.86f * sun; G *= 0.32f + 0.22f * sky + 0.8f * sun; B *= 0.36f + 0.27f * sky + 0.68f * sun;
                 }
                 float far = Math.Max(0, Math.Min(1, (z - hazeFrom) / (hazeTo - hazeFrom))); far = 1 - (1 - far) * (1 - far); far *= 0.85f; float hr, hg, hb; SkyAt((wy - ey) / Math.Max(1, z), out hr, out hg, out hb); R += (hr - R) * far; G += (hg - G) * far; B += (hb - B) * far;
-                int o = at * 3; if (glass) { pix[o] += (R - pix[o]) * k.See; pix[o + 1] += (G - pix[o + 1]) * k.See; pix[o + 2] += (B - pix[o + 2]) * k.See; } else { pix[o] = R; pix[o + 1] = G; pix[o + 2] = B; }
+                int o = at * 3; if (glass) { pix[o] += (R - pix[o]) * see; pix[o + 1] += (G - pix[o + 1]) * see; pix[o + 2] += (B - pix[o + 2]) * see; } else { pix[o] = R; pix[o + 1] = G; pix[o + 2] = B; }
             }
     }
 }

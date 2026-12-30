@@ -35,7 +35,7 @@ public class Opening
     public double Spring { get { return V1 - Rise; } }
 }
 
-public class CityKit
+public partial class CityKit
 {
     public static Dictionary<string, double> StudsPerTile = new Dictionary<string, double>();
 
@@ -396,36 +396,6 @@ public class CityKit
                 double v0 = o.V0 + 0.15 + k * (o.V1 - o.V0) / 2, v1 = v0 + (o.V1 - o.V0) / 2 - 0.3;
                 Box(Petrol, a + 0.12, v0, w + 0.1, a + wide - 0.12, v1, w + 0.17, "b");
             }
-        }
-    }
-
-    // Leaves with a few flowers, on something that is already there.
-    public void Bush(double u, double v, double w, double r, string flower)
-    {
-        int parts = r > 0.7 ? 4 : 3;
-        for (int i = 0; i < parts; i++)
-        {
-            double g = i * 2.4 + Next(), d = r * 0.42;
-            double s = r * Between(0.55, 0.75);
-            Ball(Leaf, u + Math.Cos(g) * d, v + r * Between(0.35, 0.75), w + Math.Sin(g) * d, s, s * 0.9, s, 6, 4);
-        }
-        if (flower == null) return;
-        Colour(flower);
-        for (int i = 0; i < 4; i++)
-        {
-            double g = i * 1.6 + Next(), h = Between(0.2, 1.1);
-            Ball(Paint, u + Math.Cos(g) * r * 0.85 * Math.Cos(h), v + r * 0.55 + Math.Sin(h) * r * 0.75, w + Math.Sin(g) * r * 0.85 * Math.Cos(h), r * 0.17, r * 0.17, r * 0.17, 5, 3);
-        }
-    }
-
-    // Ivy that hangs down a wall.
-    public void Ivy(double u, double v, double w, double drop, double wide)
-    {
-        int n = (int)Math.Ceiling(drop / 0.7);
-        for (int i = 0; i < n; i++)
-        {
-            double s = 0.45 * (1 - 0.55 * i / n), at = u + (Next() - 0.5) * wide * (1 - 0.6 * i / n);
-            Ball(Leaf, at, v - i * 0.7, w + 0.1, s * 1.25, s * 1.1, 0.3, 6, 3);
         }
     }
 

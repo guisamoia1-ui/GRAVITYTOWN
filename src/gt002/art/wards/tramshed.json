@@ -16,7 +16,7 @@
       ["ground", "Yard", 0, [
         ["open", 66, 200, -112, -44, { "rings": 25, "lamps": 34 }],
         ["cover", 66, 76, -124, 18, {}],
-        ["open", 76, 200, -44, 8, { "lamps": 30, "rings": 21, "trees": 32, "benches": 32 }],
+        ["open", 76, 200, -44, 8, { "zones": ["SetPlatform", "SetMarket", "SetGardenC"], "lamps": 30, "rings": 21, "trees": 32, "benches": 32 }],
         ["cover", 66, 200, 8, 18, {}],
         ["cover", 66, 200, -124, -112, { "look": "arcade" }],
         ["cover", 188, 200, -124, 18, {}],
@@ -44,7 +44,7 @@
         ["cover", 234, 242, -30, 16, {}],
         ["cover", 240, 244, -54, -30, { "posts": false }],
         ["cover", 242, 262, -30, -20, {}],
-        ["open", 242, 270, -20, 16, { "lamps": 24, "rings": 20, "benches": 24 }],
+        ["open", 242, 270, -20, 16, { "zones": ["SetLookout"], "lamps": 24, "rings": 20, "benches": 24 }],
         ["cover", 242, 270, -12, -4, { "look": "glass" }],
         ["room", 270, 288, -22, 4, { "dir": "-x", "terminal": "SIGNAL_BOX", "person": ["Rufus", "CafeRegular"], "sign": "sign.signalbox", "goods": ["SortShelf", "Desk", "SortShelf"], "sides": ["GaugeWall", "Safe"], "pool": "UB UC TB UE" }],
         ["row", 270, 288, 4, 16, { "dir": "-x" }],

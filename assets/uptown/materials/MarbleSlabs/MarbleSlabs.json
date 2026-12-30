@@ -1,0 +1,14 @@
+{
+ "name": "UPT_MarbleSlabs",
+ "kind": "tile",
+ "about": "polished slabs with corner stones and brass strips, WORLD-04 C and WORLD-01 A",
+ "generator": "tools/art/Surfaces.cs",
+ "studsPerTile": 16.0,
+ "resolution": 1024,
+ "baseMaterial": "Marble",
+ "maps": [
+  "MarbleSlabs_Color.jpg",
+  "MarbleSlabs_Normal.jpg",
+  "MarbleSlabs_Roughness.jpg"
+ ]
+}

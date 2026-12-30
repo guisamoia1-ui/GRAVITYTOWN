@@ -12,7 +12,7 @@ public static partial class OldUptown
         {
             case "GreatClock": GreatClock(k); return true;
             case "SortingHall": SortingHall(k); return true;
-            case "GrandFountain": GrandFountain(k); return true;
+            case "GrandFountain": GrandFountainOf(k); return true;
             case "MailWagon": MailWagon(k); return true;
             case "AscentGate": AscentGate(k); return true;
         }

@@ -14,7 +14,7 @@ public static class Preview
     {
         Raster r = new Raster(); Dictionary<string, CityKit> known = new Dictionary<string, CityKit>();
         Func<string, RasterLook> look = delegate(string name) { RasterLook l; if (looks.TryGetValue(name, out l)) return l; return new RasterLook { R = 255, G = 255, B = 255 }; };
-        Func<string, CityKit> module = delegate(string name) { CityKit k; if (!known.TryGetValue(name, out k)) { k = OldUptown.Module(name); known[name] = k; } return k; };
+        Func<string, CityKit> module = delegate(string name) { CityKit k; if (!known.TryGetValue(name, out k)) { k = Array.IndexOf(OldUptown.Equipment, name) >= 0 ? OldUptown.DrawEquipment(name) : OldUptown.Module(name); known[name] = k; } return k; };
         if (modules != null && modules.Length > 0)
         {
             int rows = (modules.Length + columns - 1) / columns; CityKit floor = new CityKit(); floor.Colour("#b9b2a4"); floor.Face("Paint", new double[] { -cell, 0, rows * cell * 1.3 }, new double[] { columns * cell, 0, rows * cell * 1.3 }, new double[] { columns * cell, 0, -cell }, new double[] { -cell, 0, -cell }); r.Add(floor, look, new double[] { 0, 0, 0 }, 0, One);

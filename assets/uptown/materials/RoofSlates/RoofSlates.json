@@ -1,0 +1,14 @@
+{
+ "name": "UPT_RoofSlates",
+ "kind": "tile",
+ "about": "overlapping slates in courses, WORLD-04 A mansards",
+ "generator": "tools/art/Surfaces.cs",
+ "studsPerTile": 6.0,
+ "resolution": 1024,
+ "baseMaterial": "Slate",
+ "maps": [
+  "RoofSlates_Color.jpg",
+  "RoofSlates_Normal.jpg",
+  "RoofSlates_Roughness.jpg"
+ ]
+}

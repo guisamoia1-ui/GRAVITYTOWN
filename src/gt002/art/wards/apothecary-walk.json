@@ -14,13 +14,13 @@
       ["ground", "Physic", 190, [
         ["cover", -770, -620, -362, -350, {}],
         ["cover", -632, -620, -520, -362, {}], ["cover", -770, -758, -520, -362, {}],
-        ["lawn", -758, -632, -430, -362, { "lamps": 30, "trees": 28, "beds": 26, "benches": 32, "rings": 22 }],
+        ["lawn", -758, -632, -430, -362, { "zones": ["SetNursery", "SetGardenA"], "lamps": 30, "trees": 28, "beds": 26, "benches": 32, "rings": 22 }],
         ["open", -712, -680, -430, -362, {}], ["open", -758, -632, -402, -388, {}],
         ["cover", -758, -632, -442, -430, { "look": "arcade" }],
         ["row", -758, -738, -458, -442, { "dir": "+z" }],
         ["room", -738, -712, -460, -442, { "dir": "+z", "terminal": "APOTHECARY", "person": ["Quillon", "CafeRegular"], "sign": "sign.apothecary", "goods": ["JarShelf", "JarShelf", "JarShelf"], "sides": ["Desk", "Still"], "pool": "GA GB GC" }],
         ["row", -712, -690, -458, -442, { "dir": "+z" }],
-        ["open", -758, -632, -508, -458, { "lamps": 28, "trees": 28, "benches": 30, "planters": 30, "rings": 21 }],
+        ["open", -758, -632, -508, -458, { "zones": ["SetCafe", "SetMarket"], "lamps": 28, "trees": 28, "benches": 30, "planters": 30, "rings": 21 }],
         ["cover", -690, -670, -508, -442, { "look": "glass" }],
         ["row", -670, -632, -458, -442, { "dir": "+z" }],
         ["cover", -758, -632, -520, -508, {}],
@@ -40,7 +40,7 @@
       ["ground", "Belvedere", 214, [
         ["cover", -730, -710, -576, -550, {}],
         ["cover", -770, -640, -588, -576, {}],
-        ["lawn", -758, -652, -628, -588, { "lamps": 30, "trees": 26, "beds": 24, "benches": 30, "rings": 21 }],
+        ["lawn", -758, -652, -628, -588, { "zones": ["SetLookout", "SetGardenB"], "lamps": 30, "trees": 26, "beds": 24, "benches": 30, "rings": 21 }],
         ["open", -724, -686, -628, -588, {}],
         ["cover", -770, -758, -640, -588, {}], ["cover", -652, -640, -640, -588, {}],
         ["cover", -758, -652, -640, -628, {}]

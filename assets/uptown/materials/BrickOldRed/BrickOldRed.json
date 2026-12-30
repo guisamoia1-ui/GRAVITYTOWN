@@ -1,0 +1,14 @@
+{
+ "name": "UPT_BrickOldRed",
+ "kind": "tile",
+ "about": "hand-made brick with recessed joints, WORLD-04 A and C",
+ "generator": "tools/art/Surfaces.cs",
+ "studsPerTile": 7.2,
+ "resolution": 1024,
+ "baseMaterial": "Brick",
+ "maps": [
+  "BrickOldRed_Color.jpg",
+  "BrickOldRed_Normal.jpg",
+  "BrickOldRed_Roughness.jpg"
+ ]
+}

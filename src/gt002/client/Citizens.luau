@@ -2,7 +2,9 @@
 -- Citizens: the people who live in the city (D-ART-04). They stroll along the ways of WalkNet, carry boxes, stop and look
 -- around. When gravity is about to turn they look up, hurry to the nearest roof or take hold of a brass ring; while it
 -- pulls UP those under cover walk on and those outside hang from their rings, feet to the sky; afterwards they let go and
--- take up their walk again. Everything follows the replicated clock and is drawn on this client alone: nothing collides,
+-- take up their walk again. Two of five have work or company in one of the sets of a square (a "FolkSpot" of the place):
+-- they serve, hammer, count, read, tend or talk there, leave it for cover like everybody else, and come back to it.
+-- Everything follows the replicated clock and is drawn on this client alone: nothing collides,
 -- nothing can be asked by a ray, no cargo, pay or physics knows of them. Who has something to say to a courier is one of
 -- the residents who stand under cover (Townsfolk).
 
@@ -20,7 +22,10 @@ local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
 local Quality = require(script.Parent.Quality)
 local UptownArt = require(script.Parent.UptownArt)
 
-local COUNT = { LOW = 8, BALANCED = 16, HIGH = 24 } :: { [string]: number }
+local COUNT = { LOW = 10, BALANCED = 22, HIGH = 34 } :: { [string]: number }
+local SPOT = "FolkSpot"
+local SPOT_FAR = 110 -- a spot farther from the eye than this waits for somebody nearer
+local WAY_STUDS = 34 -- from a spot to the nearest point of the way
 local NEAR, FAR, GONE = 26, 130, 175 -- studs from the eye: they appear between the first two and leave at the last
 local TALL = 60 -- and no farther than this above or below
 local WALK, HURRY, HURRY_MOST = 6.6, 12.5, 18 -- studs a second
@@ -45,7 +50,8 @@ local CROWDS = {
 } :: { [string]: { number } }
 
 type Figure = { kind: number, limbs: { [string]: BasePart }, rests: { [string]: CFrame }, pivots: { [string]: CFrame }, load: BasePart?, loadKind: string? }
-type Mode = "WALK" | "PAUSE" | "ALARM" | "HURRY" | "GRIP" | "HOLD"
+type Mode = "WALK" | "PAUSE" | "ALARM" | "HURRY" | "GRIP" | "HOLD" | "WORK" | "BACK"
+type Spot = { place: Vector3, facing: number, act: string, trade: number, ward: string, id: string }
 type Citizen = {
 	figure: Figure?,
 	mode: Mode,
@@ -68,6 +74,8 @@ type Citizen = {
 	loads: boolean,
 	building: boolean,
 	veil: number, -- 0 drawn in full, 1 not at all
+	spot: Spot?, -- where they belong
+	back: { number }, -- the way to it from the roof they fled to
 }
 
 local Citizens = {}
@@ -76,6 +84,8 @@ local net = WalkNet.new()
 local people: { Citizen } = {}
 local spare: { [number]: { Figure } } = {}
 local taken: { [Vector3]: Citizen } = {} -- the rings that somebody holds
+local manned: { [Vector3]: Citizen } = {} -- the spots that are somebody's
+local spots: { Spot } = {}
 local folder: Folder
 local random = Random.new()
 local warned = false
@@ -173,6 +183,10 @@ local function putAway(person: Citizen)
 		taken[person.ring] = nil
 		person.ring = nil
 	end
+	if person.spot then
+		manned[person.spot.place] = nil
+		person.spot = nil
+	end
 	if figure then
 		for _, part in figure.limbs do
 			part.CFrame = AWAY
@@ -183,6 +197,19 @@ local function putAway(person: Citizen)
 		spare[figure.kind] = spare[figure.kind] or {}
 		table.insert(spare[figure.kind], figure)
 	end
+end
+
+-- The point of the way that is nearest to a place on the same floor.
+local function nearestPoint(place: Vector3): number?
+	local found: number?, best = nil, WAY_STUDS
+	for _, index in WalkNet.around(net, place, WAY_STUDS) do
+		local offset = net.at[index] - place
+		local far = offset.Magnitude + math.abs(offset.Y) * 3
+		if far < best then
+			found, best = index, far
+		end
+	end
+	return found
 end
 
 local function nextStroll(person: Citizen, dry: boolean)
@@ -218,7 +245,11 @@ local function clearTo(from: Vector3, to: Vector3): boolean
 end
 
 local function alarm(person: Citizen, remaining: number, now: number)
-	if net.covered[person.at] and (#person.way == 0 or net.covered[person.way[1]]) then
+	if person.spot then -- the way they were on is still the way back
+		local rest = if person.mode == "BACK" then person.way else {}
+		person.back = { person.at }
+		table.move(rest, 1, #rest, 2, person.back)
+	elseif net.covered[person.at] and (#person.way == 0 or net.covered[person.way[1]]) then
 		-- under a roof already: a look at the sky, then on, but not out
 		person.look = now
 		for _, index in person.way do
@@ -235,6 +266,12 @@ local function alarm(person: Citizen, remaining: number, now: number)
 		taken[ring] = person
 	else
 		person.way = WalkNet.toShelter(net, person.at)
+		if person.spot then
+			for _, index in person.way do
+				table.insert(person.back, 1, index)
+			end
+			table.insert(person.way, 1, person.at) -- from the set to the way first
+		end
 	end
 	person.look = now
 	person.mode = "ALARM"
@@ -292,6 +329,45 @@ local function appear(person: Citizen, eye: CFrame, dry: boolean): boolean
 	return false
 end
 
+-- Gives somebody the nearest free spot; false if there is none around.
+local function appearAtSpot(person: Citizen, eye: CFrame): boolean
+	local best: Spot?, nearest = nil, SPOT_FAR
+	for _, spot in spots do
+		local offset = spot.place - eye.Position
+		local far = offset.Magnitude
+		if far < nearest and math.abs(offset.Y) < TALL * 0.6 and manned[spot.place] == nil then
+			local seen = far > 1 and eye.LookVector:Dot(offset.Unit) > 0.5
+			if not seen or far > 48 then
+				best, nearest = spot, far
+			end
+		end
+	end
+	local point = if best then nearestPoint(best.place) else nil
+	if best == nil or point == nil then
+		return false
+	end
+	local kind = best.trade + (if dice() < 0.5 then KINDS else 0)
+	manned[best.place] = person
+	person.spot, person.building = best, true
+	person.at, person.way, person.position = point, {}, best.place
+	table.clear(person.back)
+	person.floor = nil
+	person.pace, person.side = 0.88 + dice() * 0.26, 0.4 + dice() * 1.1
+	person.size = 0.94 + dice() * 0.12
+	person.step, person.speed, person.swing, person.loads = dice() * 6, 0, 0, false
+	person.facing = best.facing
+	person.mode = "WORK"
+	task.spawn(function()
+		local figure = figureOf(kind)
+		if figure then
+			loadOf(figure, "Parcel")
+			person.figure = figure
+		end
+		person.building = false
+	end)
+	return true
+end
+
 local function turnTo(person: Citizen, direction: Vector3, delta: number)
 	local wanted = math.atan2(-direction.X, -direction.Z)
 	local off = (wanted - person.facing + math.pi) % (2 * math.pi) - math.pi
@@ -343,7 +419,7 @@ end
 local function think(person: Citizen, clock: any, now: number, delta: number, avatar: Vector3?)
 	local up = clock ~= nil and clock.phase == "UP"
 	local soon = clock ~= nil and not up and clock.remaining < ALARM_SECONDS
-	if soon and (person.mode == "WALK" or person.mode == "PAUSE") and person.turnedAt ~= clock.phaseId and clock.remaining < ALARM_SECONDS - person.pace * 2 + 1.6 then
+	if soon and (person.mode == "WALK" or person.mode == "PAUSE" or person.mode == "WORK" or person.mode == "BACK") and person.turnedAt ~= clock.phaseId and clock.remaining < ALARM_SECONDS - person.pace * 2 + 1.6 then
 		person.turnedAt = clock.phaseId
 		alarm(person, clock.remaining, now)
 	end
@@ -360,7 +436,41 @@ local function think(person: Citizen, clock: any, now: number, delta: number, av
 	elseif mode == "PAUSE" then
 		person.speed = 0
 		if now > person.until_ then
+			if person.spot and not up and not soon then
+				person.mode, person.way = "BACK", table.clone(person.back)
+			elseif person.spot == nil then
+				nextStroll(person, up or soon)
+			end
+		end
+	elseif mode == "BACK" then
+		local spot = person.spot
+		if spot == nil then
 			nextStroll(person, up or soon)
+		elseif #person.way > 0 then
+			walk(person, WALK * person.pace, delta, avatar)
+		else
+			local offset = Vector3.new(spot.place.X - person.position.X, 0, spot.place.Z - person.position.Z)
+			local far = offset.Magnitude
+			if far < 0.3 then
+				person.mode, person.speed, person.position = "WORK", 0, spot.place
+				person.at = nearestPoint(spot.place) or person.at
+			else
+				person.speed += (WALK * person.pace - person.speed) * (1 - math.exp(-5 * delta))
+				turnTo(person, offset.Unit, delta)
+				local move = math.min(person.speed * delta, far)
+				person.position = Vector3.new(person.position.X + offset.X / far * move, person.position.Y + (spot.place.Y - person.position.Y) * math.min(1, move / far), person.position.Z + offset.Z / far * move)
+				person.step += move * 0.78 / person.size
+			end
+		end
+	elseif mode == "WORK" then
+		person.speed = 0
+		if up then
+			putAway(person) -- the world turned while nobody looked
+			return
+		end
+		if person.spot then
+			local facing = person.spot.facing
+			turnTo(person, Vector3.new(-math.sin(facing), 0, -math.cos(facing)), delta)
 		end
 	elseif mode == "ALARM" then
 		person.speed = 0
@@ -398,7 +508,11 @@ local function think(person: Citizen, clock: any, now: number, delta: number, av
 		if up then
 			person.mode = "HOLD"
 		elseif not soon then
-			nextStroll(person, false)
+			if person.spot then
+				person.mode, person.way = "BACK", {}
+			else
+				nextStroll(person, false)
+			end
 		end
 	elseif mode == "HOLD" then
 		if up then
@@ -410,10 +524,44 @@ local function think(person: Citizen, clock: any, now: number, delta: number, av
 					taken[person.ring] = nil
 				end
 				person.swing = 0
-				nextStroll(person, false)
+				if person.spot then
+					person.ring = nil
+					person.mode, person.way = "BACK", {}
+				else
+					nextStroll(person, false)
+				end
 			end
 		end
 	end
+end
+
+-- What the hands and the back do at work: lean of the body, left arm, right arm, nod and turn of the head. `t` is the time
+-- of this person. Pure.
+function Citizens.work(act: string, t: number): (number, CFrame, CFrame, number, number)
+	if act == "HAMMER" then
+		local beat = t * 1.1 % 1
+		local lift = if beat < 0.62 then math.sin(beat / 0.62 * math.pi * 0.5) else math.cos((beat - 0.62) / 0.12 * math.pi * 0.5)
+		return -0.1, CFrame.Angles(0.95, 0, 0.12), CFrame.Angles(0.85 + 1.25 * math.clamp(lift, 0, 1), 0, -0.1), -0.35, 0
+	elseif act == "SERVE" then
+		local wipe = math.sin(t * 1.7)
+		return -0.06, CFrame.Angles(0.8 + 0.12 * math.sin(t * 0.9), 0, 0.15), CFrame.Angles(0.95, wipe * 0.35, 0.05), -0.12 + 0.08 * math.sin(t * 0.5), 0.45 * math.sin(t * 0.37)
+	elseif act == "TEND" then
+		local reach = math.sin(t * 1.3)
+		return -0.42, CFrame.Angles(1.0 + 0.2 * reach, 0, 0.1), CFrame.Angles(1.05 - 0.22 * reach, 0, -0.1), -0.25, 0.15 * math.sin(t * 0.6)
+	elseif act == "COUNT" then
+		return -0.04, CFrame.Angles(1.25, 0, 0.35), CFrame.Angles(1.15 + 0.07 * math.sin(t * 9) * math.clamp(math.sin(t * 0.9) * 3, 0, 1), 0, -0.3), -0.35 + 0.3 * math.clamp(math.sin(t * 0.45) * 4 - 2.6, 0, 1), 0.25 * math.clamp(math.sin(t * 0.45) * 4 - 2.6, 0, 1)
+	elseif act == "WIND" then
+		local turn = t * 2.6
+		return -0.12 + 0.05 * math.sin(turn), CFrame.Angles(1.05 + 0.32 * math.sin(turn), 0, 0.05), CFrame.Angles(1.05 + 0.32 * math.sin(turn + 0.5), 0, -0.05), -0.15, 0
+	elseif act == "READ" then
+		return 0, CFrame.Angles(1.15, 0, 0.28), CFrame.Angles(1.15 + 0.35 * math.clamp(math.sin(t * 0.4) * 12 - 11, 0, 1), 0, -0.28), -0.42, 0.06 * math.sin(t * 0.8)
+	elseif act == "LOOK" then
+		local shade = math.clamp(math.sin(t * 0.31) * 5 - 1.5, 0, 1)
+		return 0.02, CFrame.Angles(-0.1, 0, -0.06), CFrame.Angles(2.45 * shade, 0, -0.35 * shade + 0.05), 0.08, 0.5 * math.sin(t * 0.33)
+	end
+	-- TALK: now one speaks with the hands, now the other nods
+	local mine = math.clamp(math.sin(t * 0.8) * 2.5, 0, 1)
+	return 0.01, CFrame.Angles((0.75 + 0.22 * math.sin(t * 3.1)) * mine, 0, -0.05 - 0.15 * mine), CFrame.Angles((0.9 + 0.28 * math.sin(t * 2.3 + 1)) * mine, 0, 0.05 + 0.18 * mine), 0.05 * math.sin(t * 2.4) * (1 - mine) + 0.03, 0.12 * math.sin(t * 0.9)
 end
 
 local function pose(person: Citizen, figure: Figure, now: number, avatar: Vector3?, parts: { BasePart }, frames: { CFrame })
@@ -431,6 +579,13 @@ local function pose(person: Citizen, figure: Figure, now: number, avatar: Vector
 	end
 	local breath = 0.015 * math.sin(now * 1.8 + person.pace * 20)
 	local head, nod = 0, breath
+	local workLeft: CFrame?, workRight: CFrame? = nil, nil
+	if person.mode == "WORK" and person.spot then
+		local talks = person.spot.act == "TALK" -- of a pair one begins while the other listens
+		local lean
+		lean, workLeft, workRight, nod, head = Citizens.work(person.spot.act, now + (if talks then (if string.sub(person.spot.id, -1) == "1" then 0 else math.pi / 0.8) else person.pace * 90))
+		root *= CFrame.Angles(lean, 0, 0)
+	end
 	local since = now - person.look
 	if since < 2.6 then -- a look at the sky
 		nod = 0.5 * math.sin(math.clamp(since / 2.6, 0, 1) * math.pi)
@@ -444,7 +599,9 @@ local function pose(person: Citizen, figure: Figure, now: number, avatar: Vector
 		if flat < 13 and math.abs(toAvatar.Y - 3) < 5 then
 			local yaw = math.atan2(-toAvatar.X, -toAvatar.Z)
 			if math.abs(yaw) < 1.7 then
-				head = math.clamp(yaw, -1, 1)
+				if person.mode ~= "WORK" or flat < 7 then
+					head = math.clamp(yaw, -1, 1)
+				end
 				if person.mode == "PAUSE" and now - person.waved > 25 then
 					person.waved = now
 				end
@@ -465,6 +622,10 @@ local function pose(person: Citizen, figure: Figure, now: number, avatar: Vector
 			turn = CFrame.Angles(-swing, 0, 0)
 		elseif raised then
 			turn = CFrame.Angles(raised, 0, if name == "ArmL" then -0.2 else 0.2)
+		elseif workLeft and name == "ArmL" then
+			turn = workLeft
+		elseif workRight and name == "ArmR" and wave == 0 then
+			turn = workRight
 		elseif name == "ArmL" then
 			turn = if person.loads then CFrame.Angles(math.rad(68), 0, -0.12) else CFrame.Angles(-swing * 0.8, 0, -0.04 - breath)
 		elseif name == "ArmR" then
@@ -487,6 +648,17 @@ local function pose(person: Citizen, figure: Figure, now: number, avatar: Vector
 		table.insert(parts, figure.load)
 		table.insert(frames, if person.loads and not raised then root * CFrame.new(0, 3.1 * size + 0.02 * math.sin(person.step * 2), -1.75 * size) else AWAY)
 	end
+end
+
+-- Two who talk near this place, for whoever gives them a voice: where they stand and which of them speaks.
+function Citizens.talkers(from: Vector3, reach: number): { { place: Vector3, id: string, trade: number } }
+	local found = {}
+	for _, person in people do
+		if person.figure and person.mode == "WORK" and person.spot and person.spot.act == "TALK" and (person.position - from).Magnitude < reach then
+			table.insert(found, { place = person.position, id = person.spot.id, trade = person.spot.trade })
+		end
+	end
+	return found
 end
 
 -- For tests and for the notes of a build: how many walk, hurry, hold a ring or stand under cover right now.
@@ -525,6 +697,23 @@ function Citizens.start()
 			table.insert(names, `Citizen{kind}`)
 		end
 		UptownArt.bring(names)
+		local function learn(spot: Instance)
+			if spot:IsA("BasePart") then
+				local look = spot.CFrame.LookVector
+				table.insert(spots, {
+					place = spot.Position,
+					facing = math.atan2(look.X, look.Z), -- the front of a set is +z, that of a figure -z
+					act = tostring(spot:GetAttribute("Act")),
+					trade = tonumber(spot:GetAttribute("Trade")) or 0,
+					ward = tostring(spot:GetAttribute("Ward")),
+					id = spot.Name,
+				})
+			end
+		end
+		CollectionService:GetInstanceAddedSignal(SPOT):Connect(learn)
+		for _, spot in CollectionService:GetTagged(SPOT) do
+			learn(spot)
+		end
 		local turn = 0
 		RunService.Heartbeat:Connect(function(delta) -- people come and go: one a step
 			local camera = workspace.CurrentCamera
@@ -551,7 +740,7 @@ function Citizens.start()
 				rayParams.FilterDescendantsInstances = others
 			end
 			if turn > #people and #people < wanted then
-				table.insert(people, { figure = nil, mode = "PAUSE", at = 0, way = {}, position = Vector3.zero, facing = 0, speed = 0, pace = 1, side = 0, size = 1, step = 0, until_ = 0, ring = nil, swing = 0, turnedAt = 0, look = -9, waved = -99, floor = nil, loads = false, building = false, veil = 0 })
+				table.insert(people, { figure = nil, mode = "PAUSE", at = 0, way = {}, position = Vector3.zero, facing = 0, speed = 0, pace = 1, side = 0, size = 1, step = 0, until_ = 0, ring = nil, swing = 0, turnedAt = 0, look = -9, waved = -99, floor = nil, loads = false, building = false, veil = 0, spot = nil, back = {} })
 			end
 			local person = people[turn]
 			if person == nil or person.building then
@@ -565,7 +754,10 @@ function Citizens.start()
 				end
 			elseif turn <= wanted then
 				local clock = GravityState.resolve(DisplayClock.now())
-				appear(person, eye, clock ~= nil and (clock.phase == "UP" or clock.remaining < ALARM_SECONDS + 2))
+				local dry = clock ~= nil and (clock.phase == "UP" or clock.remaining < ALARM_SECONDS + 2)
+				if turn % 5 > 1 or not dry and not appearAtSpot(person, eye) and turn % 5 == 1 then -- one of five waits for the next square
+					appear(person, eye, dry)
+				end
 			end
 		end)
 		local frame = 0

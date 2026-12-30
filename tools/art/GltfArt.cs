@@ -27,7 +27,7 @@ public class GltfMesh
     public List<float[]> Uvs = new List<float[]>();
     public List<byte[]> Colors = new List<byte[]>();
     public List<int[]> Triangles = new List<int[]>();
-    public bool HasColor;
+    public bool HasColor, HasAlpha; // HasAlpha: the fourth byte of the colours counts
     public double[] Center = new double[3];
     public double[] Size = new double[3];
 
@@ -78,9 +78,9 @@ public class GltfMesh
         for (int a = 0; a < 2; a++) w.Write(uvMin[a]);
         for (int a = 0; a < 2; a++) w.Write(uvMax[a] - uvMin[a]);
         Dictionary<int, int> palette = new Dictionary<int, int>(); List<byte[]> paints = new List<byte[]>();
-        if (HasColor) foreach (int v in used) { byte[] c = Colors[v]; int key = c[0] | c[1] << 8 | c[2] << 16; if (!palette.ContainsKey(key)) { palette[key] = paints.Count; paints.Add(c); } }
-        bool few = paints.Count <= 256;
-        w.Write((byte)(!HasColor ? 0 : few ? 1 : 2)); w.Write((byte)0); w.Write((ushort)(few ? paints.Count : 0));
+        if (HasColor) foreach (int v in used) { byte[] c = Colors[v]; int key = c[0] | c[1] << 8 | c[2] << 16 | (HasAlpha ? c[3] << 24 : 0); if (!palette.ContainsKey(key)) { palette[key] = paints.Count; paints.Add(c); } }
+        bool few = paints.Count <= 256; if (HasAlpha && !few) throw new InvalidDataException("too many shades in a see-through mesh");
+        w.Write((byte)(!HasColor ? 0 : HasAlpha ? 3 : few ? 1 : 2)); w.Write((byte)0); w.Write((ushort)(few ? paints.Count : 0));
         foreach (int v in used)
         {
             for (int a = 0; a < 3; a++) w.Write(Quantize(Positions[v][a], min[a], max[a]));
@@ -89,8 +89,8 @@ public class GltfMesh
         }
         if (HasColor && few)
         {
-            foreach (byte[] c in paints) w.Write(c, 0, 3);
-            foreach (int v in used) { byte[] c = Colors[v]; w.Write((byte)palette[c[0] | c[1] << 8 | c[2] << 16]); }
+            foreach (byte[] c in paints) w.Write(c, 0, HasAlpha ? 4 : 3);
+            foreach (int v in used) { byte[] c = Colors[v]; w.Write((byte)palette[c[0] | c[1] << 8 | c[2] << 16 | (HasAlpha ? c[3] << 24 : 0)]); }
         }
         else if (HasColor) foreach (int v in used) w.Write(Colors[v], 0, 3);
         int next = 0;

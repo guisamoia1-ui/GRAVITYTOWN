@@ -18,7 +18,7 @@ foreach ($item in $catalog.kit.materials.PSObject.Properties) {
     $v = $item.Value; $l = New-Object RasterLook; $texture = $v.texture; $see = $v.transparency; if ($null -ne $see) { $l.See = 1 - $see }; $l.Glow = $v.material -eq 'Neon'
     foreach ($family in $catalog.kit.families.PSObject.Properties) { if ($family.Value.of -contains $item.Name -and $family.Value.grain -and -not $texture) { $texture = $family.Value.grain } }
     $tint = if ($v.tint) { Rgb $v.tint } elseif ($v.color) { Rgb $v.color } else { $null }
-    if ($texture) { $l.Texture([IO.File]::ReadAllBytes((Join-Path $root "assets/uptown/materials/$texture/${texture}_Color.jpg")), $tint) } elseif ($tint) { $l.R = $tint[0]; $l.G = $tint[1]; $l.B = $tint[2] } else { $l.R = 255; $l.G = 255; $l.B = 255 }
+    if ($item.Name -eq 'Leaves') { $l.Texture([LeafArt]::Sheet(), $null); $l.R = 255; $l.G = 255; $l.B = 255; $l.Both = $true } elseif ($texture) { $l.Texture([IO.File]::ReadAllBytes((Join-Path $root "assets/uptown/materials/$texture/${texture}_Color.jpg")), $tint) } elseif ($tint) { $l.R = $tint[0]; $l.G = $tint[1]; $l.B = $tint[2] } else { $l.R = 255; $l.G = 255; $l.B = 255 }
     $looks[$item.Name] = $l
     if ($v.tile) { [CityKit]::StudsPerTile[$item.Name] = [double]$v.tile } elseif ($v.texture) { $j = [IO.File]::ReadAllText((Join-Path $root "assets/uptown/materials/$($v.texture)/$($v.texture).json")) | ConvertFrom-Json; if ($j.studsPerTile) { [CityKit]::StudsPerTile[$item.Name] = [double]$j.studsPerTile } else { [CityKit]::StudsPerTile[$item.Name] = 4 } }
     [CityKit]::Colours[$item.Name] = [byte[]]@([byte]$l.R, [byte]$l.G, [byte]$l.B, 255)

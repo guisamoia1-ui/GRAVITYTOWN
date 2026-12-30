@@ -173,7 +173,7 @@ public static class MeshPacker
     static GltfMesh Copy(GltfMesh mesh)
     {
         GltfMesh result = new GltfMesh(); // the same vertices; ToBlob keeps only those in use
-        result.Positions = mesh.Positions; result.Normals = mesh.Normals; result.Uvs = mesh.Uvs; result.Colors = mesh.Colors; result.HasColor = mesh.HasColor;
+        result.Positions = mesh.Positions; result.Normals = mesh.Normals; result.Uvs = mesh.Uvs; result.Colors = mesh.Colors; result.HasColor = mesh.HasColor; result.HasAlpha = mesh.HasAlpha;
         return result;
     }
 

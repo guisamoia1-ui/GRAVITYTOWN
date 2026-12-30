@@ -11,7 +11,7 @@ using System.Collections.Generic;
 
 public static partial class OldUptown
 {
-    public static readonly string[] Equipment = { "GearMk2", "GearMk3", "GearLinekeeper", "GearCradle", "GearFreight", "GearFreightPack", "GearWindrunner", "GearWindrunnerRings", "CrateFragile", "CrateGlass", "CrateHeavy", "ParcelFragile", "ParcelGlass", "GearScrapDial", "GearRivetline", "GearDualCoil", "GearShockCrate", "GearRailHarness", "GearRailPack", "GearTether", "GearTetherRings", "GearHook", "GearHookClaw", "GearHookHolster" };
+    public static readonly string[] Equipment = { "GearMk2", "GearMk3", "GearLinekeeper", "GearCradle", "GearFreight", "GearFreightPack", "GearWindrunner", "GearWindrunnerRings", "CrateFragile", "CrateGlass", "CrateHeavy", "ParcelFragile", "ParcelGlass", "GearScrapDial", "GearRivetline", "GearDualCoil", "GearShockCrate", "GearRailHarness", "GearRailPack", "GearTether", "GearTetherRings", "GearHook", "GearHookClaw", "GearHookHolster", "GearHarness", "GearHarnessClip" };
 
     const string P = CityKit.Paint;
     static string Teal = "#38717a", TealWorn = "#84b2ae", TealDark = "#234d52", Gold = "#c39544", GoldLight = "#ecca80", GoldDark = "#83602a";
@@ -36,7 +36,7 @@ public static partial class OldUptown
             case "CrateHeavy": CrateHeavy(k); break;
             case "ParcelFragile": Seedling(k, 0, 0, 0, 1.0, 3); break;
             case "ParcelGlass": Lens(k, 0, 0, 0, 1.0); break;
-            default: if (!DrawHook(k, name) && !DrawLowEquipment(k, name)) throw new ArgumentException("no equipment named " + name); break;
+            default: if (!DrawHook(k, name) && !DrawHarness(k, name) && !DrawLowEquipment(k, name)) throw new ArgumentException("no equipment named " + name); break;
         }
         return k;
     }

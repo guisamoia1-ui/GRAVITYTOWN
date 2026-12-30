@@ -18,7 +18,7 @@ public static partial class OldUptown
         { "OLD_UPTOWN", new Style { Floor = "StonePaving", Wall = "BrickRed", Trim = "Stone", Top = "RoofMetal", Under = "WoodLight", Beam = "EnamelTeal", Edge = "CopperMetal", Pier = "BrickRed", Far = "#a5644a" } },
         { "UPPER_DISTRICT", new Style { Floor = "StonePaving", Wall = "BrickCream", Trim = "Stone", Top = "RoofMetal", Under = "WoodLight", Beam = "EnamelTeal", Edge = "CopperMetal", Pier = "BrickCream", Far = "#c9a783" } },
         { "HANGING_GARDENS", new Style { Floor = "StonePaving", Wall = "PlasterTeal", Trim = "Stone", Top = "Glass", Under = null, Beam = "EnamelTeal", Edge = "BrassMetal", Pier = "BrickCream", Far = "#8fa88a" } },
-        { "CLOUD_HARBOR", new Style { Floor = "WoodDark", Wall = "PlasterOchre", Trim = "Stone", Top = "RoofMetal", Under = "WoodDark", Beam = "IronDark", Edge = "BrassMetal", Pier = "WoodDark", Far = "#a98d68" } },
+        { "CLOUD_HARBOR", new Style { Floor = "DeckPlanks", Wall = "PlasterOchre", Trim = "Stone", Top = "RoofMetal", Under = "WoodDark", Beam = "IronDark", Edge = "BrassMetal", Pier = "WoodDark", Far = "#a98d68" } },
         { "SKY_CAPITAL", new Style { Floor = "MarblePaving", Wall = "WhiteStone", Trim = "WhiteStone", Top = "CopperMetal", Under = "PlasterCream", Beam = "BrassMetal", Edge = "BrassMetal", Pier = "WhiteStone", Far = "#e6ddd0" } },
         // Downtown (LowerCity.cs)
         { "SCRAPMARKET", new Style { Floor = "LowPaving", Wall = "LowBrick", Trim = "LowTrim", Top = "LowSheet", Under = "WoodDark", Beam = "LowIron", Edge = "LowRust", Pier = "LowRock", Far = "#5e3a34" } },
@@ -60,6 +60,7 @@ public static partial class OldUptown
         if (name.StartsWith("House")) { House h = HouseTypes[name.Substring(5)]; HouseModule(k, h, HouseBacks[name.Substring(5)], 16); if (h.Low) Skin(k); }
         else if (name.StartsWith("Low")) { if (!ThingLow(k, name.Substring(3)) && !ThingDivide(k, name.Substring(3))) Thing(k, name.Substring(3)); Skin(k); }
         else if (!Landmark(k, name) && !Monument(k, name) && !ThingDivide(k, name)) Thing(k, name);
+        if (!name.StartsWith("House")) Ground(k);
         return Finish(k);
     }
 
@@ -135,18 +136,22 @@ public static partial class OldUptown
     static void Water(CityKit k, double x, double y, double z, string bank)
     {
         bool east = x >= z; double length = east ? x : z, half = east ? z : x;
-        k.Colour("#4b929b"); k.Box(CityKit.Paint, -x, -y, -z, x, y, z, "b");
+        double deep = Math.Min(y * 2 - 0.02, 0.24); k.Colour("#23484a"); k.Box(CityKit.Paint, -x, -y, -z, x, y - deep, z, "b"); k.Face("Water", V(-x, y, z), V(x, y, z), V(x, y, -z), V(-x, y, -z));
         foreach (double at in new double[] { -half, half - 0.7 }) if (east) k.Box(bank, -x, y, at, x, y + 0.05, at + 0.7, "b"); else k.Box(bank, at, y, -z, at + 0.7, y + 0.05, z, "b");
-        k.Colour("#86c3c4");
-        for (double u = -length + 2; u < length - 1; u += 2.3)
+        // leaves of water lilies near the banks, some with a flower; the light on the water is the work of the client (Waters.luau)
+        if (half < 1.6) return; string[] pads = { "#5f8a4a", "#6f9a52", "#4f7a44" };
+        Little(k, delegate
         {
-            double wide = 0.6 + k.Pick(4) * 0.2, across = (k.Pick(9) - 4) / 4.0 * (half - 1.1 - wide), h = y + 0.03;
-            for (int i = 0; i < 4; i++)
+            for (double u = -length + 2.5; u < length - 2; u += k.Between(3.5, 9))
             {
-                double t0 = i / 2.0 - 1, t1 = t0 + 0.5, a0 = u - t0 * t0 * 0.45, a1 = u - t1 * t1 * 0.45, b0 = a0 + 0.17 * (1 - t0 * t0) + 0.02, b1 = a1 + 0.17 * (1 - t1 * t1) + 0.02, w0 = across + t0 * wide, w1 = across + t1 * wide;
-                if (east) k.Face(CityKit.Paint, V(a0, h, w0), V(a1, h, w1), V(b1, h, w1), V(b0, h, w0)); else k.Face(CityKit.Paint, V(w0, h, b0), V(w1, h, b1), V(w1, h, a1), V(w0, h, a0));
+                double side = k.Pick(2) == 0 ? -1 : 1; for (int i = 0, n = 2 + k.Pick(3); i < n; i++)
+                {
+                    double a = u + k.Between(-1.2, 1.2), b = side * (half - 1.2 - k.Between(0.2, Math.Max(0.3, Math.Min(2.2, half * 0.5)))), r = k.Between(0.28, 0.5), turn = k.Between(0, 6.28), px = east ? a : b, pz = east ? b : a, h = y + 0.02 + i * 0.004; double[][] leaf = new double[9][]; leaf[0] = V(px, h, pz);
+                    for (int c = 0; c < 8; c++) { double g = turn - c * 5.6 / 7; leaf[c + 1] = V(px + Math.Cos(g) * r, h, pz + Math.Sin(g) * r); } k.Colour(pads[k.Pick(3)]); for (int c = 1; c < 8; c++) k.Face(CityKit.Paint, leaf[0], leaf[c], leaf[c + 1]);
+                    if (i == 0 && k.Pick(3) == 0) { k.Colour(k.Pick(2) == 0 ? "#f0d3da" : "#f6efe2"); for (int c = 0; c < 5; c++) { double g = c * 1.257; k.Ball(CityKit.Paint, px + Math.Cos(g) * 0.13, h + 0.12, pz + Math.Sin(g) * 0.13, 0.09, 0.13, 0.09, 5, 3); } k.Colour("#e2b04a"); k.Ball(CityKit.Paint, px, h + 0.13, pz, 0.07, 0.09, 0.07, 5, 3); }
+                }
             }
-        }
+        });
     }
 
     static void BoxOf(CityKit k, double x, double y, double z, string look, string mat, Style s)
@@ -318,7 +323,7 @@ public static partial class OldUptown
 
     static void Thing(CityKit k, string name)
     {
-        switch (name)
+        if (Craft(k, name)) return; switch (name)
         {
             // everywhere
             case "RingPost": RingPost(k, 0, 0); break;
@@ -329,7 +334,7 @@ public static partial class OldUptown
             case "CrateStack": Crate(k, -1.1, 0, 0, 1.0, 8); Crate(k, 1.2, 0, 0.2, 0.85, -12); Crate(k, 0, 1.8, 0, 0.8, 30); break;
             case "Barrels": Barrel(k, -1, 0, 0.95, false); Barrel(k, 1.05, 0.3, 0.85, false); Barrel(k, 0.1, -1.6, 0.9, true); break;
             case "Planter": Planter(k, 0, 0); break;
-            case "Tree": SquareTree(k, 0, 0, 0.8); break;
+            case "Tree": case "TreeDeep": case "TreeOlive": case "TreeRose": case "TreeGold": case "TreeCypress": case "TreeClipped": SquareTree(k, 0, 0, 0.8, name); break;
             case "Cart": Cart(k, 0, 0, 0); break;
             case "StallFruit": Stall(k, 0, 0, 0, "CanvasStripeTeal", "fruit", 8); break;
             case "StallFlowers": Stall(k, 0, 0, 0, "CanvasStripeCopper", "flowers", 8); break;
@@ -359,7 +364,7 @@ public static partial class OldUptown
             case "Anvil": k.Tube(CityKit.Wood, V(0, 0, 0), V(0, 1.5, 0), 0.9, 0.8, 10, true); k.Box(CityKit.Iron, -0.9, 1.5, -0.45, 0.9, 2.5, 0.45); k.Tube(CityKit.Iron, V(0.9, 2.2, 0), V(2.0, 2.3, 0), 0.32, 0.05, 8, false); k.Box(CityKit.Iron, -1.2, 2.3, -0.5, 1.0, 2.65, 0.5); break;
             case "Kite": k.Bar(CityKit.Wood, V(0, -3, 0), V(0, 2, 0), 0.12); k.Bar(CityKit.Wood, V(-2, 0, 0), V(2, 0, 0), 0.12); string[] q = { "#c9553a", "#1f6a6e", "#e8c25a", "#f3ead6" }; double[][] e = { V(0, 2, 0), V(2, 0, 0), V(0, -3, 0), V(-2, 0, 0) }; for (int i = 0; i < 4; i++) { double[] a = e[i], b = e[(i + 1) % 4]; k.Colour(q[i]); k.Face(CityKit.Paint, V(0, 0, 0.05), b, a); k.Face(CityKit.Paint, V(0, 0, -0.05), a, b); } for (int i = 0; i < 5; i++) { double y = -3 - i * 1.1; k.Bar(CityKit.Brass, V(Math.Sin(i) * 0.4, y, 0), V(Math.Sin(i + 1.0) * 0.4, y - 1.1, 0), 0.05); k.Colour(q[i % 4]); k.Box(CityKit.Paint, Math.Sin(i) * 0.4 - 0.45, y - 0.2, -0.04, Math.Sin(i) * 0.4 + 0.45, y + 0.15, 0.04); } break;
             case "KiteFrame": k.Box(CityKit.Wood, -4, 0, -0.2, -3.6, 9, 0.2, "d"); k.Box(CityKit.Wood, 3.6, 0, -0.2, 4, 9, 0.2, "d"); k.Box(CityKit.Wood, -4, 8.6, -0.2, 4, 9, 0.2); for (int i = 0; i < 3; i++) { double c = -2.4 + i * 2.4; k.Colour(new string[] { "#c9553a", "#e8c25a", "#1f6a6e" }[i]); k.Face(CityKit.Paint, V(c, 2, 0.05), V(c + 1.1, 5, 0.05), V(c, 7.6, 0.05), V(c - 1.1, 5, 0.05)); k.Face(CityKit.Paint, V(c - 1.1, 5, -0.05), V(c, 7.6, -0.05), V(c + 1.1, 5, -0.05), V(c, 2, -0.05)); k.Bar(CityKit.Brass, V(c, 7.6, 0), V(c, 8.6, 0), 0.05); } break;
-            case "VegBed": k.Box(CityKit.Wood, -4, 0, -2, 4, 1.1, 2, "d"); k.Colour("#5a3f2a"); k.Box(CityKit.Paint, -3.8, 1.0, -1.8, 3.8, 1.15, 1.8, "d"); for (int i = 0; i < 12; i++) { double u = -3.2 + (i % 6) * 1.28, w = i < 6 ? -0.8 : 0.8; k.Ball(CityKit.Leaf, u, 1.5, w, 0.55, 0.5, 0.55, 7, 5); if (i % 3 == 0) { k.Colour("#c9553a"); k.Ball(CityKit.Paint, u + 0.2, 1.85, w + 0.2, 0.2, 0.2, 0.2, 6, 4); } } break;
+            case "VegBed": k.Box(CityKit.Wood, -4, 0, -2, 4, 1.1, 2, "d"); k.Colour("#5a3f2a"); k.Box(CityKit.Paint, -3.8, 1.0, -1.8, 3.8, 1.15, 1.8, "d"); for (int i = 0; i < 12; i++) { double u = -3.2 + (i % 6) * 1.28, w = i < 6 ? -0.8 : 0.8; if (i % 4 == 1) k.Grass(u, 1.1, w, 1.2, CityKit.Olive); else k.Bush(u, 1.05, w, 0.62, null); if (i % 3 == 0) { k.Colour("#c9553a"); k.Ball(CityKit.Paint, u + 0.2, 1.85, w + 0.2, 0.2, 0.2, 0.2, 6, 4); } } break;
             case "WindmillSmall": k.Bar(CityKit.Wood, V(0, 0, 0), V(0, 13, 0), 0.6); k.Box(CityKit.Wood, -0.7, 12.2, -1.2, 0.7, 13.6, 0.8); for (int i = 0; i < 6; i++) { double g = i * Math.PI / 3, c = Math.Cos(g), s = Math.Sin(g); k.Bar(CityKit.Wood, V(0, 13, 1), V(c * 5, 13 + s * 5, 1), 0.16); k.Colour(i % 2 == 0 ? "#f3ead6" : "#1f6a6e"); k.Face(CityKit.Paint, V(c * 1, 13 + s * 1, 1.05), V(c * 5, 13 + s * 5, 1.05), V(c * 4.6 - s * 1.5, 13 + s * 4.6 + c * 1.5, 1.05), V(c * 1.2 - s * 0.7, 13 + s * 1.2 + c * 0.7, 1.05)); } break;
             // Old Uptown: trams, mill, steps
             case "Tram": Tram(k, 0, 0); break;
@@ -371,12 +376,12 @@ public static partial class OldUptown
             case "Vat": k.Tube(CityKit.Wood, V(0, 0, 0), V(0, 2.8, 0), 1.9, 2.1, 14, false); foreach (double v in new double[] { 0.4, 2.1 }) k.Tube(CityKit.Copper, V(0, v, 0), V(0, v + 0.25, 0), 2.08, 2.12, 14, false); k.Colour("#8a4f2c"); k.Tube(CityKit.Paint, V(0, 2.4, 0), V(0, 2.5, 0), 1.95, 1.95, 14, true); break;
             case "Waterwheel": Wheel(k, 0, 0, -1.4, 11, 8, CityKit.Wood); Wheel(k, 0, 0, 1.4, 11, 8, CityKit.Wood); for (int i = 0; i < 16; i++) { double g = i * Math.PI / 8, c = Math.Cos(g), s = Math.Sin(g); k.Face("WoodLight", V(c * 9.4, s * 9.4, 1.5), V(c * 11.6, s * 11.6, 1.5), V(c * 11.6, s * 11.6, -1.5), V(c * 9.4, s * 9.4, -1.5)); k.Face("WoodLight", V(c * 9.4, s * 9.4, -1.5), V(c * 11.6, s * 11.6, -1.5), V(c * 11.6, s * 11.6, 1.5), V(c * 9.4, s * 9.4, 1.5)); } k.Bar(CityKit.Iron, V(0, 0, -4), V(0, 0, 4), 0.8); break;
             case "Millstone": k.Tube(CityKit.Stone, V(0, 0, 0), V(0, 1.6, 0), 2.8, 2.8, 18, true); k.Tube(CityKit.Stone, V(0, 1.7, 0), V(0, 2.7, 0), 2.5, 2.5, 18, true); k.Bar(CityKit.Iron, V(0, 2.7, 0), V(0, 10, 0), 0.4); k.F = KitFrame.Facing(0, 0, 0, 0, false); k.Tube(CityKit.Wood, V(0, 6.5, 0), V(0, 7.1, 0), 2.2, 2.2, 14, true); break;
-            case "Waterfall": k.Colour("#8fc7c6"); for (int i = 0; i < 4; i++) { double u = -3 + i * 1.5; k.Box(CityKit.Paint, u, -30, -0.2 + (i % 2) * 0.25, u + 1.42, 0, 0.1 + (i % 2) * 0.25, "d"); } k.Colour("#dff0ea"); for (int i = 0; i < 6; i++) k.Ball(CityKit.Paint, -2.6 + i, -29.6, 0.3, 0.9, 0.6, 0.8, 7, 5); break;
+            case "Waterfall": Cascade(k, -3, 3, 0, 0, 30, 0.9); break;
             // Hanging Gardens
             case "GlassVault": // ten studs of greenhouse roof, twelve wide, standing on the walls
                 for (int i = 0; i <= 2; i++) k.Ring(CityKit.Petrol, 0, 0, 5.8, 6.05, -5 + i * 5 - 0.12, -5 + i * 5 + 0.12, 0, 180, 12, 1); for (int i = 0; i < 6; i++) { double a = i * Math.PI / 6, b = (i + 1) * Math.PI / 6; double[] p = V(Math.Cos(a) * 6, Math.Sin(a) * 6, 5), r = V(Math.Cos(b) * 6, Math.Sin(b) * 6, 5); k.Face("Glass", p, V(p[0], p[1], -5), V(r[0], r[1], -5), r); k.Face("GlassBelow", r, V(r[0], r[1], -5), V(p[0], p[1], -5), p); k.Bar(i == 3 ? CityKit.Copper : CityKit.Petrol, p, V(p[0], p[1], -5), 0.16); } break;
-            case "PlantBed": k.Box("BrickCream", -4, 0, -1.6, 4, 1.8, 1.6, "d"); k.Box(CityKit.Brass, -4.12, 1.6, -1.72, 4.12, 1.85, 1.72); for (int i = 0; i < 5; i++) { double u = -3.2 + i * 1.6, h = k.Between(1.4, 3.6); k.Bar(CityKit.Wood, V(u, 1.7, 0), V(u, 1.7 + h, 0), 0.14); k.Ball(CityKit.Leaf, u, 2.2 + h, 0, 1.0, 0.85, 1.0, 8, 6); k.Bush(u + 0.5, 1.8, 0.8, 0.6, Flowers[k.Pick(4)]); } break;
-            case "PalmPot": k.Tube(CityKit.Copper, V(0, 0, 0), V(0, 1.8, 0), 1.0, 1.35, 12, true); k.Tube(CityKit.Wood, V(0, 1.8, 0), V(0.3, 7.5, 0), 0.35, 0.2, 7, false); for (int i = 0; i < 8; i++) { double g = i * Math.PI / 4, c = Math.Cos(g), s = Math.Sin(g); k.Face(CityKit.Leaf, V(0.3, 7.5, 0), V(0.3 + c * 1.8 - s * 0.6, 8.4, s * 1.8 + c * 0.6), V(0.3 + c * 3.8, 7.0, s * 3.8), V(0.3 + c * 1.8 + s * 0.6, 8.4, s * 1.8 - c * 0.6)); k.Face(CityKit.Leaf, V(0.3 + c * 1.8 + s * 0.6, 8.35, s * 1.8 - c * 0.6), V(0.3 + c * 3.8, 6.95, s * 3.8), V(0.3 + c * 1.8 - s * 0.6, 8.35, s * 1.8 + c * 0.6), V(0.3, 7.45, 0)); } break;
+            case "PlantBed": k.Box("BrickCream", -4, 0, -1.6, 4, 1.8, 1.6, "d"); k.Box(CityKit.Brass, -4.12, 1.6, -1.72, 4.12, 1.85, 1.72); for (int i = 0; i < 5; i++) { double u = -3.2 + i * 1.6, h = k.Between(1.4, 3.6); k.Bar(CityKit.Wood, V(u, 1.7, 0), V(u, 1.7 + h, 0), 0.14); k.Crown(u, 2.2 + h, 0, 1.05, 0.9, 1.05, 14, 0.75, i % 2 == 0 ? CityKit.Deep : CityKit.Olive, 0.8); k.Bush(u + 0.5, 1.8, 0.8, 0.6, Flowers[k.Pick(4)]); } break;
+            case "PalmPot": k.Tube(CityKit.Copper, V(0, 0, 0), V(0, 1.8, 0), 1.0, 1.35, 12, true); PalmOf(k, 0, 1.7, 0, 5.8, 1); k.Bush(0.3, 1.6, 0.2, 0.75, null); break;
             case "IvyWall": k.F = KitFrame.Facing(0, 0, 0, 0, false); for (int i = 0; i < 4; i++) k.Ivy(-4.5 + i * 3, 0, 0.15, k.Between(6, 10), 2.6); break;
             case "Fountain": k.Tube(CityKit.Stone, V(0, 0, 0), V(0, 1.4, 0), 5, 5, 20, false); k.Tube(CityKit.Stone, V(0, 1.4, 0), V(0, 1.7, 0), 5.2, 5.2, 20, true); k.Colour("#5fa9ad"); k.Tube(CityKit.Paint, V(0, 1.7, 0), V(0, 1.72, 0), 4.6, 4.6, 20, true); k.Tube(CityKit.Stone, V(0, 1.7, 0), V(0, 5, 0), 0.7, 0.45, 10, false); k.Tube(CityKit.Copper, V(0, 5, 0), V(0, 5.8, 0), 0.6, 2.3, 16, true); k.Colour("#bfe3de"); for (int i = 0; i < 8; i++) { double g = i * Math.PI / 4; k.Bar(CityKit.Paint, V(Math.Cos(g) * 2.2, 5.8, Math.Sin(g) * 2.2), V(Math.Cos(g) * 3.0, 1.8, Math.Sin(g) * 3.0), 0.16); } k.Ball(CityKit.Brass, 0, 6.8, 0, 0.7, 0.9, 0.7, 10, 7); break;
             case "JarShelf": Shelves(k, 8, 10, delegate(double u, double v) { k.Colour(new string[] { "#7fa04a", "#d9675a", "#e8c25a", "#5f9ab0", "#a878b0" }[k.Pick(5)]); double h = k.Between(0.8, 1.5); k.Tube(CityKit.Paint, V(u, v, -0.8), V(u, v + h, -0.8), 0.4, 0.4, 8, false); k.Tube(CityKit.Brass, V(u, v + h, -0.8), V(u, v + h + 0.25, -0.8), 0.34, 0.3, 8, true); }); break;

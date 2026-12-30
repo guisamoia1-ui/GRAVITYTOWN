@@ -10,7 +10,7 @@
       ["gate", "WINDLASS_GARDEN", "CLOCKGATE", "ROOFLINE", [-84, 0, -19], [-90.5, 0, -19], [-88.2, -86.6, -1.5, 11.2, -24, 23]],
       ["gate", "WINDLASS_GALLERY", "CLOCKGATE", "ROOFLINE", [-76, 60, -16], [-83, 60, -16], [-79.8, -78.4, 58.5, 71, -21, -11]],
       ["ground", "Court", 0, [
-        ["open", -132, -99, -34, 26, { "lamps": 26, "rings": 16, "trees": 24, "benches": 24 }],
+        ["open", -132, -99, -34, 26, { "zones": ["SetCafe"], "lamps": 26, "rings": 16, "trees": 24, "benches": 24 }],
         ["cover", -99, -87.4, -44, 26, {}],
         ["cover", -132, -87.4, -44, -34, {}],
         ["cover", -132, -122, -42, -24, { "look": "glass" }]
@@ -38,7 +38,7 @@
         ["cover", -190, -146, -42, -30, {}],
         ["cover", -158, -146, -42, -6, {}],
         ["cover", -190, -172, -58, -42, {}],
-        ["open", -318, -172, -122, -70, { "lamps": 28, "trees": 24, "rings": 21, "benches": 28 }],
+        ["open", -318, -172, -122, -70, { "zones": ["SetMarket", "SetLookout", "SetGardenA"], "lamps": 28, "trees": 24, "rings": 21, "benches": 28 }],
         ["cover", -330, -172, -70, -58, {}],
         ["open", -246, -226, -58, -42, {}], ["cover", -226, -216, -70, -42, {}], ["open", -246, -226, -70, -58, {}],
         ["cover", -330, -172, -134, -122, { "look": "arcade" }],

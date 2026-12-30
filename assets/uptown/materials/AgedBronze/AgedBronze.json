@@ -1,0 +1,14 @@
+{
+ "name": "UPT_AgedBronze",
+ "kind": "tile",
+ "about": "polished bronze with patina in the hollows, WORLD-04 A bronze balls",
+ "generator": "tools/art/Surfaces.cs",
+ "studsPerTile": 4.0,
+ "resolution": 1024,
+ "baseMaterial": "Metal",
+ "maps": [
+  "AgedBronze_Color.jpg",
+  "AgedBronze_Normal.jpg",
+  "AgedBronze_Roughness.jpg"
+ ]
+}

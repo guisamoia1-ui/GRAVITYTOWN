@@ -202,6 +202,7 @@ public partial class WardPlan
             double[] b = Row(item); for (int i = 0; i < 6; i++) b[i] *= m.S[i % 3]; double[] c = f.Point(new double[] { b[0], b[1], b[2] });
             Pieces.Add(new WardPiece { Kind = "BOX", Name = name, F = KitFrame.Facing(c[0], c[1], c[2], yaw + turn, false), X = b[3] / 2, Y = b[4] / 2, Z = b[5] / 2 });
         }
+        if (name == "Tree" && !Below) m.Name = OldUptown.TreeAt(StyleName, m.P); // its species; what is solid of it is the same
         Modules.Add(m); Shelter(name, f, yaw + turn, m.S);
     }
     void Ring(double x, double y, double z)
@@ -657,6 +658,7 @@ public partial class WardPlan
             if (p.Kind == "SIGN") Part(signs, "Sign", f, p.S, (Below ? PlateBelow : Plate) + (p.More.ContainsKey("style") ? ",\"Transparency\":1" : "") + ",\"Tags\":[\"UptownSign\"]", "\"TextKey\":" + Q(p.Id) + (p.More.ContainsKey("style") ? ",\"Style\":" + Q((string)p.More["style"]) : ""), null); // with a style it writes on a board that is already drawn
             else if (p.Kind == "TERMINAL") Part(terminals, p.Id, f, new double[] { 1, 0.2, 1 }, Ghost + ",\"Tags\":[\"DeliveryTerminal\"]", "\"Id\":" + Q(p.Id), null);
             else if (p.Kind == "SPOT") Part(terminals, p.Id, f, dot, Ghost + ",\"Tags\":[\"FieldSpot\"]", "\"Id\":" + Q(p.Id), null);
+            else if (p.Kind == "FOLK") Part(folders, p.Id, f, dot, Ghost + ",\"Tags\":[\"FolkSpot\"]", "\"Act\":" + Q(p.Look) + ",\"Trade\":" + N(p.S[0]) + ",\"Ward\":" + Q(Id), null);
             else if (p.Kind == "LIVE") Part(folders, p.Id, f, dot, Ghost + ",\"Tags\":[\"LiveProp\"]", "\"Model\":" + Q(p.Look) + ",\"Ward\":" + Q(Id), null);
             else if (p.Kind == "VENT") Part(vents, "Vent", f, dot, Ghost + ",\"Tags\":[\"UptownVent\"]", "\"Scale\":" + N(p.S[0]), null);
             else if (p.Kind == "LIGHT") Part(lights, "Light", f, dot, Ghost, null, "{\"name\":\"PointLight\",\"className\":\"PointLight\",\"properties\":{\"Color\":[1,0.698,0.369],\"Range\":" + N(p.S[0]) + ",\"Brightness\":" + N(p.S[1]) + ",\"Shadows\":false}}");

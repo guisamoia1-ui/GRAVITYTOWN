@@ -37,11 +37,14 @@ export type GroupInfo = {
 	color: { number }?,
 	pivot: { number }?,
 	transparency: number?,
+	cut: boolean?, -- its texture has holes: leaves, seen from both sides
+	relief: string?, -- the family of its surface (Relief)
 	far: boolean?, -- part of the horizon: no shadows
 	near: boolean?, -- small things nobody misses from afar: no shadows, and LookControl shows them from near only
 }
+export type Surface = { pieces: number, metal: number, texture: string?, shade: number? }
 type AssetInfo = { groups: { [string]: GroupInfo }, attachments: { [string]: { number } } }
-type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number }, wards: { [string]: number }, later: { string }, shelf: { string }, home: { string } }
+type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number }, reliefs: { [string]: Surface }, wards: { [string]: number }, later: { string }, shelf: { string }, home: { string } }
 
 local ORIGIN_TAG = "UptownArtOrigin"
 local SLICE_SHARE = 0.25 -- building may use this much of each frame: as much of a second on a slow device as on a quick one
@@ -253,6 +256,12 @@ local function buildPart(assetName: string, groupName: string, info: GroupInfo, 
 	if info.texture then
 		part.TextureContent = getTexture(info.texture)
 	end
+	if info.cut then
+		(part :: any).DoubleSided = true
+	end
+	if info.relief then
+		part:SetAttribute("Relief", info.relief)
+	end
 	if info.pivot then
 		part.PivotOffset = CFrame.new(vector(info.pivot) - vector(info.center))
 	end
@@ -291,6 +300,31 @@ local getMeshes, forgetMeshes = once(function(assetName: string): { MeshPart }
 	return meshes
 end)
 UptownArt.getMeshes = getMeshes
+
+-- The families of surfaces that have a relief, those that fill the view first.
+function UptownArt.reliefs(): ({ string }, { [string]: Surface })
+	local list = {}
+	for family in index.reliefs do
+		table.insert(list, family)
+	end
+	table.sort(list, function(a, b)
+		local x, y = index.reliefs[a].pieces, index.reliefs[b].pieces
+		return x > y or (x == y and a < b)
+	end)
+	return list, index.reliefs
+end
+
+-- The pixels of a texture of the place. Yields.
+function UptownArt.pixels(name: string): (buffer, Vector2)
+	return ArtDecoder.texture(readBlob(`t.{name}`, index.textures[name]), breathe)
+end
+
+-- The packed relief of a family, or nil when it does not come. Yields.
+function UptownArt.relief(family: string): buffer?
+	local info = index.reliefs[family]
+	local parcel = if info and not blocked then ArtPost.fetch(`Relief{family}`) else nil
+	return if parcel then readBlob(`m.Relief{family}.Map`, info.pieces, parcel) else nil
+end
 
 -- Brings the data of these models here, without building anything. False when some of it does not come.
 function UptownArt.bring(assetNames: { string }): boolean

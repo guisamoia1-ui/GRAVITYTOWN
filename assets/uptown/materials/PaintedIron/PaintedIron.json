@@ -1,0 +1,14 @@
+{
+ "name": "UPT_PaintedIron",
+ "kind": "tile",
+ "about": "brushed enamel on wrought iron, WORLD-04 A rails",
+ "generator": "tools/art/Surfaces.cs",
+ "studsPerTile": 5.0,
+ "resolution": 1024,
+ "baseMaterial": "Metal",
+ "maps": [
+  "PaintedIron_Color.jpg",
+  "PaintedIron_Normal.jpg",
+  "PaintedIron_Roughness.jpg"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "UPT_PlasterWorn",
+ "kind": "tile",
+ "about": "trowelled lime plaster with hairline cracks and worn patches",
+ "generator": "tools/art/Surfaces.cs",
+ "studsPerTile": 9.0,
+ "resolution": 1024,
+ "baseMaterial": "Plaster",
+ "maps": [
+  "PlasterWorn_Color.jpg",
+  "PlasterWorn_Normal.jpg",
+  "PlasterWorn_Roughness.jpg"
+ ]
+}

@@ -15,6 +15,7 @@ export type Look = {
 	shadows: boolean, -- buildings cast shadows
 	lights: number, -- lamps that light their surroundings, the nearest first
 	extras: boolean, -- steam
+	relief: boolean, -- joints, grain and gloss of the surfaces (Relief)
 }
 export type AutoState = {
 	level: Level,
@@ -26,9 +27,9 @@ export type AutoState = {
 local Quality = {}
 
 Quality.Looks = {
-	LOW = { detail = 38, shadows = false, lights = 8, extras = false },
-	BALANCED = { detail = 72, shadows = true, lights = 20, extras = true },
-	HIGH = { detail = 130, shadows = true, lights = 43, extras = true },
+	LOW = { detail = 38, shadows = false, lights = 8, extras = false, relief = false },
+	BALANCED = { detail = 72, shadows = true, lights = 20, extras = true, relief = true },
+	HIGH = { detail = 130, shadows = true, lights = 43, extras = true, relief = true },
 } :: { [string]: Look }
 
 local ORDER: { Level } = { "LOW", "BALANCED", "HIGH" }

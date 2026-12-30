@@ -1,0 +1,14 @@
+{
+ "name": "UPT_LawnGrass",
+ "kind": "tile",
+ "about": "short lawn, blade by blade, with dry tips",
+ "generator": "tools/art/Surfaces.cs",
+ "studsPerTile": 8.0,
+ "resolution": 1024,
+ "baseMaterial": "Grass",
+ "maps": [
+  "LawnGrass_Color.jpg",
+  "LawnGrass_Normal.jpg",
+  "LawnGrass_Roughness.jpg"
+ ]
+}

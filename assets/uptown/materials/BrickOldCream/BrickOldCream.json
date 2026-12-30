@@ -1,0 +1,14 @@
+{
+ "name": "UPT_BrickOldCream",
+ "kind": "tile",
+ "about": "hand-made brick with recessed joints, WORLD-04 A and C",
+ "generator": "tools/art/Surfaces.cs",
+ "studsPerTile": 7.2,
+ "resolution": 1024,
+ "baseMaterial": "Brick",
+ "maps": [
+  "BrickOldCream_Color.jpg",
+  "BrickOldCream_Normal.jpg",
+  "BrickOldCream_Roughness.jpg"
+ ]
+}

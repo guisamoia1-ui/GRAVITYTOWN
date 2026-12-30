@@ -19,6 +19,7 @@ local Regions = require(GravityTown:WaitForChild("Regions"))
 local LookControl = require(script.Parent.LookControl)
 local PlainTown = require(script.Parent.PlainTown)
 local Quality = require(script.Parent.Quality)
+local Relief = require(script.Parent.Relief)
 local Side = require(script.Parent.Side)
 local UptownArt = require(script.Parent.UptownArt)
 
@@ -34,7 +35,9 @@ local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street f
 local HYSTERESIS_STUDS = 10
 local HOUSE = "^House"
 local GRAND_STUDS = 24 -- a thing this large belongs to the view of the city: drawn as long as its ward is, like the houses
-local NO_SHADOW = { Lights = true, Metals = true, Glazing = true, Foliage = true, DetailStreet = true }
+local NO_SHADOW = { Lights = true, Metals = true, Bronzes = true, Glazing = true, Foliage = true, DetailStreet = true, Leaves = true, Shade = true }
+local TREE = "^Tree" -- small, but a street without the shade of its trees looks like a table with models on it
+local TREE_SHADOW = { Paint = true, Woods = true } -- the dark heart of its crown, and the trunk
 
 type Pack = { ward: string, modules: { string }, place: { { number } } }
 type Small = { parts: { BasePart }, groups: { [string]: any }, position: Vector3, shown: boolean }
@@ -177,13 +180,13 @@ end
 -- Puts clones of a model at `frame`, stretched by `size`. Returns them. Small things cast no shadow, and of a house only
 -- its big surfaces do: the rest would cost a draw call each for a shadow nobody can tell apart.
 local function put(name: string, frame: CFrame, size: Vector3, parent: Instance, small: boolean): { BasePart }
-	local parts = {}
+	local parts, tree = {}, string.find(name, TREE) ~= nil
 	local groups = (UptownArt.info(name) :: any).groups
 	for _, mesh in UptownArt.getMeshes(name) do
 		local part = mesh:Clone()
 		part.Size *= size
 		part.CFrame = frame * CFrame.new(mesh.Position * size)
-		if small or NO_SHADOW[part.Name] then
+		if (small and not (tree and TREE_SHADOW[part.Name])) or NO_SHADOW[part.Name] then
 			part.CastShadow = false
 		end
 		part.Parent = parent
@@ -281,6 +284,9 @@ local function updateSmall(state: State, eye: Vector3, abroad: boolean)
 			entry.shown = shown
 			for _, part in entry.parts do
 				part.Parent = if shown then state.folder else nil
+				if shown then
+					Relief.refresh(part) -- its family may have come meanwhile
+				end
 				if shown and entry.groups[part.Name].near then -- who hides goods seen from afar forgot it meanwhile
 					part.LocalTransparencyModifier = 0
 					UptownArt.announce(part, entry.groups[part.Name], true)

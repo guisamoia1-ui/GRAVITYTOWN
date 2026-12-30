@@ -14,7 +14,7 @@
 
       ["ground", "NorthCourt", 250, [
         ["cover", -972, -960, -430, -330, {}], ["cover", -1080, -1068, -430, -330, {}],
-        ["open", -1068, -972, -418, -342, { "lamps": 28, "trees": 24, "benches": 28, "beds": 26, "rings": 20 }],
+        ["open", -1068, -972, -418, -342, { "zones": ["SetReading", "SetPost"], "lamps": 28, "trees": 24, "benches": 28, "beds": 26, "rings": 20 }],
         ["cover", -1068, -972, -430, -418, {}], ["cover", -1068, -972, -342, -330, {}],
         ["row", -1080, -1033, -446, -430, { "dir": "+z" }],
         ["room", -1033, -1007, -448, -430, { "dir": "+z", "terminal": "REGISTRY", "person": ["Septima", "CafeRegular"], "sign": "sign.registry", "goods": ["BookShelf", "SortShelf", "BookShelf"], "sides": ["Desk", "Safe"], "pool": "CA CB CC" }],
@@ -28,7 +28,7 @@
         ["cover", -1150, -960, -240, -228, {}],
         ["cover", -972, -960, -228, -5, {}],
         ["cover", -1150, -960, -17, -5, {}],
-        ["open", -1138, -972, -228, -17, { "lamps": 34, "trees": 30, "benches": 34, "beds": 32, "rings": 22 }],
+        ["open", -1138, -972, -228, -17, { "zones": ["SetParterre", "SetCafe", "SetReading"], "lamps": 34, "trees": 30, "benches": 34, "beds": 32, "rings": 22 }],
         ["open", -1100, -1080, -176, -68, {}],
         ["cover", -1150, -1138, -228, -178, {}], ["cover", -1150, -1138, -66, -17, {}],
         ["open", -1150, -1080, -178, -66, {}],
@@ -47,7 +47,7 @@
 
       ["ground", "SouthCourt", 250, [
         ["cover", -972, -960, 85, 185, {}], ["cover", -1080, -1068, 85, 185, {}],
-        ["open", -1068, -972, 97, 173, { "lamps": 28, "trees": 24, "benches": 28, "beds": 26, "rings": 20 }],
+        ["open", -1068, -972, 97, 173, { "zones": ["SetPost", "SetGardenC"], "lamps": 28, "trees": 24, "benches": 28, "beds": 26, "rings": 20 }],
         ["cover", -1068, -972, 85, 97, {}], ["cover", -1068, -972, 173, 185, {}],
         ["row", -1080, -1033, 185, 201, { "dir": "-z" }],
         ["room", -1033, -1007, 185, 203, { "dir": "-z", "terminal": "LETTER_HALL", "person": ["Osgood", "Nico"], "sign": "sign.letterhall", "goods": ["SortShelf", "MailShelf", "SortShelf"], "sides": ["Desk", "LetterPile"], "pool": "CA CC CB" }],

@@ -50,7 +50,7 @@ local LookControl = {}
 -- than the avatar.
 LookControl.ABROAD_STUDS = 100
 local OWN_STUDS = 140
-local FITTINGS = { Metals = true, Foliage = true, Paint = true, Woods = true, Glazing = true, CanvasStripeTeal = true, CanvasStripeCopper = true, LowCloths = true }
+local FITTINGS = { Metals = true, Bronzes = true, Leaves = true, Shade = true, Foliage = true, Paint = true, Woods = true, Glazing = true, CanvasStripeTeal = true, CanvasStripeCopper = true, LowCloths = true }
 local LANDMARKS = { ClockTower = true, Ironwork = true, SquareNet = true, Airship = true }
 local TRINKET_STUDS = 14 -- the longest side of a small thing
 
@@ -167,6 +167,11 @@ end
 -- How much of Downtown's light belongs to this height on the neutral ground. Pure.
 function LookControl.duskAt(height: number): number
 	return math.clamp((DUSK_TOP - height) / (DUSK_TOP - DUSK_BOTTOM), 0, 1)
+end
+
+-- How much of Downtown's light is on now, or nil before the first look.
+function LookControl.dusk(): number?
+	return dusk
 end
 
 local function mix(a: any, b: any, t: number): any

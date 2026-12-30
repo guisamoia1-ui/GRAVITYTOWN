@@ -29,7 +29,7 @@ public static partial class OldUptown
             switch (p.Kind)
             {
                 case "FLOOR":
-                    if (look == "lawn") { k.Face("Lawn", V(-x, y - 0.35, z), V(x, y - 0.35, z), V(x, y - 0.35, -z), V(-x, y - 0.35, -z)); break; }
+                    if (look == "lawn") { k.Face("Lawn", V(-x, y - 0.35, z), V(x, y - 0.35, z), V(x, y - 0.35, -z), V(-x, y - 0.35, -z)); Verge(k, x, y - 0.35, z); break; }
                     if (look == "way") { Road(k, x, y, z, WardPlan.Num(p.More, "skirt", 3), mat ?? s.Floor, s); break; }
                     k.Box(mat ?? s.Floor, -x, -y, -z, x, y, z, "d"); if (x > 7 && z > 7 && mat == null) Bands(k, x, y, z, s.Trim); break;
                 case "RAMP": if (p.More.ContainsKey("stairs")) Steps(k, p, mat ?? s.Floor, s); else Road(k, x, y, z, WardPlan.Num(p.More, "skirt", 3), mat ?? s.Floor, s); break;
@@ -43,10 +43,23 @@ public static partial class OldUptown
             }
             Weigh(k, "shell " + p.Kind + " " + (p.Kind == "BOX" || p.Kind == "ROOF" || p.Kind == "WALL" || p.Kind == "DRAW" || p.Kind == "FLOOR" ? look : ""));
         }
+        FootShade(k, plan); Weigh(k, "shell shade");
         return Finish(k);
     }
 
     // --- the ground ---------------------------------------------------------------------------------------------------
+
+    // The edge of a lawn: a kerb, and grass and flowers that grow against it and here and there in the middle.
+    static void Verge(CityKit k, double x, double y, double z)
+    {
+        k.Box("Ashlar", -x, y - 0.3, z - 0.55, x, y + 0.42, z, "d"); k.Box("Ashlar", -x, y - 0.3, -z, x, y + 0.42, -z + 0.55, "d"); k.Box("Ashlar", -x, y - 0.3, -z + 0.55, -x + 0.55, y + 0.42, z - 0.55, "dfb"); k.Box("Ashlar", x - 0.55, y - 0.3, -z + 0.55, x, y + 0.42, z - 0.55, "dfb"); if (x < 2 || z < 2) return;
+        bool was = k.Small; k.Small = true; int around = (int)((x + z) * 4 / 2.6); for (int i = 0; i < around; i++)
+        {
+            double t = (i + k.Next() * 0.8) / around * 4 * (x + z), u, w, inset = k.Lot(0.85, 1.5); if (t < 2 * x) { u = -x + t; w = z - inset; } else if (t < 4 * x) { u = -x + t - 2 * x; w = -z + inset; } else if (t < 4 * x + 2 * z) { u = -x + inset; w = -z + t - 4 * x; } else { u = x - inset; w = -z + t - 4 * x - 2 * z; }
+            if (Math.Abs(u) > x - 0.7 || Math.Abs(w) > z - 0.7) continue; int kind = k.Pick(9); if (kind == 0) k.Bush(u, y, w, k.Lot(0.45, 0.7), Flowers[k.Pick(4)]); else if (kind == 1) k.Bush(u, y, w, k.Lot(0.45, 0.75), "#a9b6e6"); else k.Grass(u, y, w, k.Lot(0.6, 1.25), kind < 5 ? CityKit.Olive : CityKit.Fresh);
+        }
+        int inside = Math.Min(60, (int)(x * z / 14)); for (int i = 0; i < inside; i++) k.Grass(k.Lot(-x + 2, x - 2), y, k.Lot(-z + 2, z - 2), k.Lot(0.4, 0.75), i % 3 == 0 ? CityKit.Olive : CityKit.Fresh); k.Small = was;
+    }
 
     // Lighter bands along the edges of a square, as in WORLD-04 C, and one across every 24 studs.
     static void Bands(CityKit k, double x, double y, double z, string trim)
@@ -108,8 +121,8 @@ public static partial class OldUptown
 
     static void Retain(CityKit k, WardPiece p, double x, double y, double z, Style s)
     {
-        string out_ = WardPlan.Str(p.More, "out", "+z"); bool ends = out_[1] == 'x'; double sign = out_[0] == '+' ? 1 : -1, half = ends ? z : x, deep = ends ? x : z, tall = y * 2; string stone = s.Trim == "WhiteStone" ? "WhiteStone" : "Ashlar";
-        k.F = Side(p.F, ends ? sign * x : 0, -y, ends ? 0 : sign * z, ends ? sign * 90 : sign > 0 ? 0 : 180); // u along the wall, w out of it, v from the foot
+        string out_ = WardPlan.Str(p.More, "out", "+z"); bool ends = out_[1] == 'x'; double sign = out_[0] == '+' ? 1 : -1, half = ends ? z : x, deep = ends ? x : z, tall = Math.Min(y * 2, 25); string stone = s.Trim == "WhiteStone" ? "WhiteStone" : "Ashlar";
+        k.F = Side(p.F, ends ? sign * x : 0, y - tall, ends ? 0 : sign * z, ends ? sign * 90 : sign > 0 ? 0 : 180); // u along the wall, w out of it, v from the foot, or from where the hillside has covered it (Rock.Columns): lower down it would come out of the cliff again
         k.Box(s.Trim, -half, tall - 0.55, -deep * 2, half, tall + 1.02, 0.55, "td"); k.Box(s.Trim, -half, tall - 1.1, -0.2, half, tall - 0.55, 0.25, "tb"); if (tall < 2) return;
         if (tall < 7 || half < 5) { k.Face(stone, V(-half, 0, 0), V(half, 0, 0), V(half, tall - 0.5, 0), V(-half, tall - 0.5, 0)); Hang(k, half, tall, 0.05, tall); return; }
         int bays = Math.Max(1, (int)Math.Round(half * 2 / 15)); double bay = half * 2 / bays, pier = 1.5; List<Opening> holes = new List<Opening>(); bool arched = tall > 9.5 && bay > 9;
@@ -124,7 +137,7 @@ public static partial class OldUptown
     // green that hangs over the coping
     static void Hang(CityKit k, double half, double tall, double w, double most)
     {
-        for (double u = -half + k.Between(1, 9); u < half - 1.5; u += k.Between(7, 20)) { double wide = k.Between(2.2, 5); if (distant) { k.Ball(CityKit.Leaf, u, tall - 0.2, w + 0.35, wide * 0.6, k.Between(1.4, 2.6), 0.9, 5, 2); continue; } for (double a = -wide / 2; a < wide / 2; a += 2.1) { double r = k.Between(0.85, 1.3); k.Ball(CityKit.Leaf, u + a, tall + 0.6, w + 0.35, r * 1.5, r * 0.85, r, 6, 3); double drop = Math.Min(most, k.Between(2, 8)), at = u + a; for (double v = 0.4; v < drop; v += 1.15) { double q = 0.78 * (1 - 0.55 * v / drop); at += k.Between(-0.35, 0.35); k.Ball(CityKit.Leaf, at, tall - v, w + 0.4, q, 0.95, q * 0.55, 5, 2); } } }
+        for (double u = -half + k.Between(1, 9); u < half - 1.5; u += k.Between(7, 20)) { double wide = k.Between(2.2, 5); if (distant) { k.Ball(CityKit.Leaf, u, tall - 0.2, w + 0.35, wide * 0.6, k.Between(1.4, 2.6), 0.9, 5, 2); continue; } Overhang(k, u, tall + 0.5, w + 0.4, wide, Math.Min(most, k.Between(2.5, 8.5))); }
     }
 
     // --- covers -------------------------------------------------------------------------------------------------------------
@@ -246,7 +259,7 @@ public static partial class OldUptown
         }
         foreach (double e in new double[] { -1, 1 }) Hang2(k, e, half, length, deck);
     }
-    static void Hang2(CityKit k, double e, double half, double length, Func<double, double> deck) { KitFrame f = k.F; for (double z = k.Between(4, 30); z < length - 4; z += k.Between(26, 60)) { k.F = Side(f, e * (half + 0.5), deck(z) - 0.6, z, e * 90); for (int i = 0; i < 3; i++) { double r = k.Between(0.7, 1.2); k.Ball(CityKit.Leaf, i * 1.5 - 1.5, 0, 0.2, r * 1.2, r * 0.8, r, 6, 4); k.Ivy(i * 1.5 - 1.5, -0.3, 0.2, k.Between(2, 7), 1.4); } } k.F = f; }
+    static void Hang2(CityKit k, double e, double half, double length, Func<double, double> deck) { KitFrame f = k.F; for (double z = k.Between(4, 30); z < length - 4; z += k.Between(26, 60)) { k.F = Side(f, e * (half + 0.5), deck(z) - 0.6, z, e * 90); if (distant) { k.Ball(CityKit.Leaf, 0, -1, 0.2, 2.6, 2, 0.8, 5, 3); continue; } Overhang(k, 0, 0, 0.25, k.Between(3, 5.5), k.Between(3, 9)); } k.F = f; }
 
     // --- things that are only drawn ----------------------------------------------------------------------------------------------------------
 
@@ -263,7 +276,7 @@ public static partial class OldUptown
             for (int i = 0; i < 8; i++) { double g = i * Math.PI / 4, c = Math.Cos(g), d = Math.Sin(g), l = r * (i % 2 == 0 ? 0.96 : 0.7), w = r * 0.09; k.Face(i % 2 == 0 ? CityKit.Petrol : CityKit.Copper, V(c * l, d * l, 0.045), V(-d * w + c * r * 0.18, c * w + d * r * 0.18, 0.045), V(0, 0, 0.045), V(d * w + c * r * 0.18, -c * w + d * r * 0.18, 0.045)); } k.F = f;
         }
         else if (look == "water") Water(k, x, y, z, s.Trim);
-        else if (look == "fall") { k.Colour("#9fd6dd"); k.Box(CityKit.Paint, -x, -y, -z, x, y, z, "t"); k.Colour("#e8f6f6"); for (double u = -x + 0.7; u < x; u += 1.7) k.Box(CityKit.Paint, u - 0.2, -y, z, u + 0.2 + k.Next() * 0.4, y, z + 0.12, "bt"); }
+        else if (look == "fall") Cascade(k, -x, x, y, z, y * 2, 0.8);
         else k.Box(mat ?? s.Trim, -x, -y, -z, x, y, z);
     }
 }

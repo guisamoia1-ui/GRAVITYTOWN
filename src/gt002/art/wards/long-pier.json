@@ -13,7 +13,7 @@
       ["prop", "Locomotive", -483.7, 96.1, 118, 90, {}], ["prop", "MailWagon", -483.7, 96.1, 90, 90, {}], ["prop", "MailWagon", -483.7, 96.1, 70, 90, {}],
       ["ground", "Quay", 96, [
         ["cover", -610, -380, 190, 202, {}],
-        ["open", -598, -392, 202, 288, { "lamps": 32, "rings": 21, "bollards": 26, "benches": 40 }],
+        ["open", -598, -392, 202, 288, { "zones": ["SetRigger", "SetCafe", "SetCargo", "SetMarket"], "lamps": 32, "rings": 21, "bollards": 26, "benches": 40 }],
         ["cover", -610, -598, 202, 300, {}], ["cover", -392, -380, 202, 300, {}],
         ["cover", -598, -392, 288, 300, {}],
         ["row", -610, -530, 174, 190, { "dir": "+z" }],
@@ -34,7 +34,7 @@
       ["prop", "SkyShip", -438, 88, 382, 90, {}], ["prop", "SkyShip", -544, 88, 420, 90, {}],
       ["ground", "PierHead", 96, [
         ["cover", -546, -434, 450, 462, {}],
-        ["open", -534, -446, 462, 500, { "lamps": 26, "rings": 17, "bollards": 22, "benches": 28 }],
+        ["open", -534, -446, 462, 500, { "zones": ["SetLookout"], "lamps": 26, "rings": 17, "bollards": 22, "benches": 28 }],
         ["cover", -546, -534, 462, 512, {}], ["cover", -446, -434, 462, 512, {}],
         ["cover", -534, -446, 500, 512, {}],
         ["row", -546, -503, 512, 528, { "dir": "-z" }],
@@ -48,7 +48,7 @@
       ["way", "LedgeSteps", [-588, 96, 300], [-588, 70, 348], { "wide": 14, "cover": "all", "level": 2.5, "skirt": 10 }],
       ["ground", "Ledge", 70, [
         ["cover", -604, -530, 347.4, 360, {}],
-        ["open", -604, -530, 360, 400, { "lamps": 26, "rings": 24, "bollards": 20 }]
+        ["open", -604, -530, 360, 400, { "zones": ["SetRigger"], "lamps": 26, "rings": 24, "bollards": 20 }]
       ], { "wall": 30 }],
       ["prop", "Crane", -590, 70, 384, 0, {}], ["prop", "GreatCargo", -560, 70, 380, 0, {}], ["prop", "CrateStack", -542, 70, 390, 15, {}],
       ["gate", "RIGGER_STAIR", "LONG_PIER", "RIGGERS_REST", [-607, 96, 284], [-614, 96, 284], [-611.2, -609.9, 95.4, 107, 262, 288]],

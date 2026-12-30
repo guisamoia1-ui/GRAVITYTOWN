@@ -1,0 +1,14 @@
+{
+ "name": "UPT_StreetSlabs",
+ "kind": "tile",
+ "about": "split street slabs with worn edges and moss in the joints, WORLD-04 C",
+ "generator": "tools/art/Surfaces.cs",
+ "studsPerTile": 12.0,
+ "resolution": 1024,
+ "baseMaterial": "Pavement",
+ "maps": [
+  "StreetSlabs_Color.jpg",
+  "StreetSlabs_Normal.jpg",
+  "StreetSlabs_Roughness.jpg"
+ ]
+}
