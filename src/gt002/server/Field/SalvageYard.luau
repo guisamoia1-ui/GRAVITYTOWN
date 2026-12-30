@@ -59,6 +59,10 @@ SalvageYard.onPageLost = function(_: Player, _: Vector3) end
 SalvageYard.quiet = function(): boolean -- are the racks closed now?
 	return false
 end
+SalvageYard.works = function(_: Player): boolean -- has this courier their hands on something the machine wants?
+	return false
+end
+SalvageYard.onShaken = function(_: Player) end
 
 local function where(part: BasePart): Vector3
 	local now = time()
@@ -195,7 +199,7 @@ local function runMachine(now: number)
 	for player, hand in hands do
 		local avatar = CourierService.avatarOf(player)
 		if avatar and SalvageYard.holds(avatar.root.Position) then
-			table.insert(seen, { key = tostring(player.UserId), offset = avatar.root.Position - FEET - foot, carries = hand.load ~= nil, shielded = now < hand.shieldTill })
+			table.insert(seen, { key = tostring(player.UserId), offset = avatar.root.Position - FEET - foot, carries = hand.load ~= nil or SalvageYard.works(player), shielded = now < hand.shieldTill })
 		end
 	end
 	local event, key = WatchRules.step(watch, now, seen)
@@ -208,8 +212,9 @@ local function runMachine(now: number)
 		end
 	elseif event == "TOOK" and target and hands[target] then
 		stop("REST", nil)
+		CourierService.tell(target, "FIELD", { key = if hands[target].load then "yard.took" else "yard.shaken" })
 		lose(target, hands[target], foot)
-		CourierService.tell(target, "FIELD", { key = "yard.took" })
+		SalvageYard.onShaken(target)
 		CourierService.refresh(target)
 	elseif event == "BLOCKED" and target then
 		stop("STUNNED", nil)

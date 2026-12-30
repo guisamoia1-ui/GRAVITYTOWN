@@ -25,6 +25,9 @@ FieldConfig.Awards = {
 	SALVAGE_RUN = { credits = 90, reputation = 1, cooldown = 240, counts = { "SALVAGE_RUN", "MANIFEST_PAGE" } },
 	OPERATION = { credits = 110, reputation = 2, cooldown = 300, counts = { "OPERATION", "MANIFEST_PAGE" } },
 	OPERATION_WON = { credits = 130, reputation = 2, cooldown = 300, counts = { "OPERATION", "MANIFEST_PAGE" } },
+	-- The same pay and the same clock as any operation: going from one to the other earns nothing more.
+	CONVERGENCE = { credits = 110, reputation = 2, cooldown = 300, counts = { "OPERATION", "CONVERGENCE" } },
+	CONVERGENCE_WON = { credits = 130, reputation = 2, cooldown = 300, counts = { "OPERATION", "CONVERGENCE" } },
 } :: { [string]: Award }
 
 -- Where the guide leads for what counts under these names.
@@ -32,6 +35,7 @@ FieldConfig.Places = {
 	GREAT_CARGO = { spot = "GREAT_BAY", ward = "LIFT_EXCHANGE" },
 	SALVAGE_RUN = { spot = "YARD_DESK", ward = "LIFT_EXCHANGE" },
 	OPERATION = { spot = "YARD_DESK", ward = "LIFT_EXCHANGE" },
+	CONVERGENCE = { spot = "YARD_DESK", ward = "LIFT_EXCHANGE" },
 	MANIFEST_PAGE = { spot = "YARD_DESK", ward = "LIFT_EXCHANGE" },
 } :: { [string]: { spot: string, ward: string } }
 
@@ -108,6 +112,34 @@ FieldConfig.Operation = {
 	HoldSeconds = 2, -- at the stand
 	Rise = 16, -- studs: with gravity UP the loose pages hang under the net
 	Stands = { UPTOWN = "STAND_UPTOWN", DOWNTOWN = "STAND_DOWNTOWN" },
+}
+
+-- The other kind of operation: a counterweight that has broken loose (ConvergenceRules). Sign-up, length and result are
+-- those of FieldConfig.Operation.
+FieldConfig.Convergence = {
+	Enabled = true,
+	Stations = {
+		REGULATOR_WEST = { work = "REGULATOR", mark = 5.6 }, -- `mark`: how high above the spot its ring hangs
+		REGULATOR_EAST = { work = "REGULATOR", mark = 5.6 },
+		TURBINE_NORTH = { work = "TURBINE", mark = 4.6 },
+		TURBINE_SOUTH = { work = "TURBINE", mark = 4.6 },
+		VALVE_WEST = { work = "VALVE", mark = 7.4 },
+		VALVE_EAST = { work = "VALVE", mark = 7.4 },
+	} :: { [string]: { work: string, mark: number } },
+	Work = {
+		REGULATOR = { seconds = 2, together = nil, easy = "DOWN" },
+		TURBINE = { seconds = 2, together = nil, easy = "UP" },
+		VALVE = { seconds = 3.2, together = 1.2, easy = nil },
+	} :: { [string]: { seconds: number, together: number?, easy: string? } },
+	Need = 7, -- pieces of work for each courier of a side: more than the six stations, so a round sees two phases or good company
+	NeedTogether = 6, -- when there is only one side
+	RestSeconds = 5, -- of a station, for the side that worked there; the other side may use it at once
+	IdleSeconds = 50, -- without any work, then a courier is out of the round
+	MinWork = 2, -- pieces of work to be paid
+	FlagSeconds = 300, -- the colours of the side that won hang in the Lift Exchange
+	Pivot = "WEIGHT_PIVOT", -- where the weight hangs from
+	Alarms = { "ALARM_DOOR", "ALARM_DESK" },
+	Flag = "FLAG_POLE",
 }
 
 return FieldConfig

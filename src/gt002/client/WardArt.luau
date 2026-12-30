@@ -47,11 +47,13 @@ type State = {
 	small: { Small },
 	asked: boolean, -- its data is here or on its way
 	neutral: boolean,
+	gone: boolean, -- its courier has left for the other side of the city
 }
 
 local WardArt = {}
 
 local states: { State } = {}
+local era = 0 -- counts the sides that were drawn: whoever played the trial may leave Uptown for the other one
 local shownHandlers: { (wardId: string, shown: boolean) -> () } = {}
 
 -- Is this ward drawn in full now?
@@ -66,7 +68,7 @@ end
 
 -- Is the place where couriers of this side arrive drawn by now?
 function WardArt.isHomeShown(): boolean
-	local home = Regions.of(Side.get()).home
+	local home = Regions.of(Side.world()).home
 	return UptownArt.isReady() and (home == HomeWard.id or WardArt.isShown(home))
 end
 
@@ -191,6 +193,22 @@ local function put(name: string, frame: CFrame, size: Vector3, parent: Instance,
 	return parts
 end
 
+local function remove(state: State)
+	state.stage = "READY"
+	setFar(state, true)
+	table.clear(state.small)
+	for _, origin in originsOf(state) do
+		UptownArt.undress(origin)
+	end
+	if state.folder then
+		state.folder:Destroy()
+		state.folder = nil
+	end
+	for _, handler in shownHandlers do
+		handler(state.id, false)
+	end
+end
+
 local function place(state: State)
 	state.stage = "PLACING"
 	local folder = Instance.new("Folder")
@@ -227,21 +245,8 @@ local function place(state: State)
 	for _, handler in shownHandlers do
 		handler(state.id, true)
 	end
-end
-
-local function remove(state: State)
-	state.stage = "READY"
-	setFar(state, true)
-	table.clear(state.small)
-	for _, origin in originsOf(state) do
-		UptownArt.undress(origin)
-	end
-	if state.folder then
-		state.folder:Destroy()
-		state.folder = nil
-	end
-	for _, handler in shownHandlers do
-		handler(state.id, false)
+	if state.gone then
+		remove(state)
 	end
 end
 
@@ -329,7 +334,8 @@ local function showOpposite(side: string, dress: Instance)
 		end
 	end
 	local asked = false
-	while true do
+	local mine = era
+	while era == mine do
 		local camera = workspace.CurrentCamera
 		local near = math.huge
 		for _, state in if camera then states else {} do
@@ -353,6 +359,99 @@ local function showOpposite(side: string, dress: Instance)
 		folder.Parent = if near < OPPOSITE_STUDS then dress else nil
 		task.wait(CHECK_SECONDS)
 	end
+	folder:Destroy()
+end
+
+-- Starts to draw the wards of a side, once the block where everybody arrives is there.
+local function open(side: string, dress: Instance, eye: Vector3)
+	era += 1
+	local mine = era
+	for _, id in UptownArt.wards() do
+		if Regions.mayVisit(side, CityMap.regionOf(id)) then
+			table.insert(states, {
+				id = id,
+				pack = UptownArt.pack(id),
+				stage = "FAR" :: any,
+				folder = nil,
+				far = {},
+				small = {},
+				asked = false,
+				neutral = CityMap.regionOf(id) == Regions.NEUTRAL,
+				gone = false,
+			})
+		end
+	end
+	while not UptownArt.isReady() do
+		task.wait(0.25)
+	end
+	if PlainTown.isShown() then
+		for _, state in states do
+			state.stage = "PLAIN"
+			PlainTown.showWard(state.id)
+		end
+		return
+	end
+	if side == "DOWNTOWN" then
+		task.spawn(function() -- the rock that its four districts hang between
+			local ok, meshes = pcall(function()
+				return if UptownArt.bring({ "Chasm" }) then UptownArt.getMeshes("Chasm") else {}
+			end)
+			for _, mesh in if ok then meshes else {} do
+				local part = mesh:Clone()
+				part.CastShadow = false
+				part.Parent = dress
+			end
+		end)
+	end
+	local eager = os.clock()
+	local nearest = table.clone(states)
+	table.sort(nearest, function(a, b)
+		return Atlas.distanceTo(a.id, eye) < Atlas.distanceTo(b.id, eye)
+	end)
+	local waiting = #nearest
+	for _, state in nearest do -- each appears as soon as it is here, the nearest first
+		local name = `Far{state.id}`
+		task.spawn(function()
+			local ok, meshes = pcall(function()
+				return if UptownArt.bring({ name }) then UptownArt.getMeshes(name) else {}
+			end)
+			for _, mesh in if ok and not state.gone then meshes else {} do -- one that does not come is missing from the view, and nothing else
+				local part = mesh:Clone()
+				part.CastShadow = false
+				part.LocalTransparencyModifier = if state.stage == "SHOWN" then 1 else 0
+				part.Parent = dress
+				table.insert(state.far, part)
+			end
+			waiting -= 1
+		end)
+	end
+	while waiting > 0 do
+		task.wait()
+	end
+	if era ~= mine then
+		return
+	end
+	task.spawn(showOpposite, side, dress)
+	if RunService:IsStudio() then
+		print(string.format("[WardArt] %d silhouettes in %.2f s", #states, os.clock() - eager))
+	end
+end
+
+-- Whoever played the trial in Uptown and goes down: everything of the first city leaves the world and the memory.
+local function leave(old: { State })
+	for _, state in old do
+		state.gone = true
+		if state.stage == "SHOWN" then
+			remove(state)
+		end
+		for _, part in state.far do
+			part:Destroy()
+		end
+		table.clear(state.far)
+		release(state)
+		UptownArt.breathe()
+	end
+	UptownArt.leaveHome()
 end
 
 function WardArt.start()
@@ -360,73 +459,16 @@ function WardArt.start()
 	dress.Name = "WardDress"
 	dress.Parent = workspace
 	task.spawn(function()
-		local side = Side.await()
-		for _, id in UptownArt.wards() do
-			if Regions.mayVisit(side, CityMap.regionOf(id)) then
-				table.insert(states, {
-					id = id,
-					pack = UptownArt.pack(id),
-					stage = "FAR" :: any,
-					folder = nil,
-					far = {},
-					small = {},
-					asked = false,
-					neutral = CityMap.regionOf(id) == Regions.NEUTRAL,
-				})
-			end
-		end
-		while not UptownArt.isReady() do
-			task.wait(0.25) -- the block where everybody arrives comes first
-		end
-		if PlainTown.isShown() then
-			for _, state in states do
-				state.stage = "PLAIN"
-				PlainTown.showWard(state.id)
-			end
-			return
-		end
-		if side == "DOWNTOWN" then
-			task.spawn(function() -- the rock that its four districts hang between
-				local ok, meshes = pcall(function()
-					return if UptownArt.bring({ "Chasm" }) then UptownArt.getMeshes("Chasm") else {}
-				end)
-				for _, mesh in if ok then meshes else {} do
-					local part = mesh:Clone()
-					part.CastShadow = false
-					part.Parent = dress
-				end
-			end)
-		end
-		local eager = os.clock()
+		local world = Side.awaitWorld()
 		local camera = workspace.CurrentCamera
-		local eye = if camera then camera.CFrame.Position else Vector3.zero
-		local nearest = table.clone(states)
-		table.sort(nearest, function(a, b)
-			return Atlas.distanceTo(a.id, eye) < Atlas.distanceTo(b.id, eye)
-		end)
-		local waiting = #nearest
-		for _, state in nearest do -- each appears as soon as it is here, the nearest first
-			local name = `Far{state.id}`
-			task.spawn(function()
-				local ok, meshes = pcall(function()
-					return if UptownArt.bring({ name }) then UptownArt.getMeshes(name) else {}
-				end)
-				for _, mesh in if ok then meshes else {} do -- one that does not come is missing from the view, and nothing else
-					local part = mesh:Clone()
-					part.CastShadow = false
-					part.LocalTransparencyModifier = if state.stage == "SHOWN" then 1 else 0
-					part.Parent = dress
-					table.insert(state.far, part)
-				end
-				waiting -= 1
-			end)
-		end
-		while waiting > 0 do
-			task.wait()
-		end
-		task.spawn(showOpposite, side, dress)
-		if RunService:IsStudio() then
-			print(string.format("[WardArt] %d silhouettes in %.2f s", #states, os.clock() - eager))
+		task.spawn(open, world, dress, if camera then camera.CFrame.Position else Vector3.zero)
+		local side = Side.await()
+		if side ~= world then
+			local old = table.clone(states)
+			table.clear(states)
+			local pad = Atlas.map.charts[Regions.of(side).home]
+			task.spawn(open, side, dress, if pad then pad.nodes[1] else Vector3.zero)
+			leave(old)
 		end
 	end)
 	local since = CHECK_SECONDS
@@ -437,7 +479,7 @@ function WardArt.start()
 			return
 		end
 		since = 0
-		update(camera.CFrame.Position, camera.Focus.Position)
+		update(if UptownArt.watched then UptownArt.watched else camera.CFrame.Position, UptownArt.focus())
 	end)
 end
 

@@ -10,7 +10,8 @@
 -- The account comes from Profile/ and goes back there. A contract, the cargo, the place where somebody stood and the clock
 -- are never saved: whoever leaves with a cargo has lost the contract, and everybody starts at the arrival of their side.
 --
--- A new courier has no side yet: no account, no avatar and nothing to earn until one of the two was chosen and stored.
+-- A new courier has no side yet: no account and nothing to earn until one of the two was chosen and stored. Before the choice
+-- they play the Courier's Trial (Trial), which only leads to it.
 --
 -- Work that is not a contract of a counter (server/Field) comes in through register, hook, addState, resume and award: it
 -- goes through the same requests with the same checks, and what it pays is written here like everything else.
@@ -43,12 +44,14 @@ local GearArt = require(script.Parent.GearArt)
 local LandingWatch = require(script.Parent.LandingWatch)
 local Ledger = require(script.Parent.Ledger)
 local ProfileService = require(script.Parent.Profile.ProfileService)
+local Trial = require(script.Parent.Trial)
+local TrialRules = require(GravityTown.TrialRules)
 
 export type Avatar = { character: Model, root: BasePart, humanoid: Humanoid }
 type Request = { action: string, id: string, giveUpAt: number }
 type Session = {
 	account: Ledger.Account?, -- nil until the profile is loaded and has a side
-	choice: ("OPEN" | "SAVING" | "FAILED")?, -- while a new courier has not chosen one
+	choice: ("TRIAL" | "OPEN" | "SAVING" | "FAILED")?, -- while a new courier has not chosen one
 	contract: ContractRules.Contract?,
 	avatar: Avatar?, -- the avatar that accepted the contract
 	recoverCount: number, -- its recoveries at that moment
@@ -160,6 +163,11 @@ end
 local function sendState(player: Player)
 	local save: any = ProfileService.getState(player)
 	save.choice = if sessions[player] then sessions[player].choice else nil
+	save.trial = Trial.stateOf(player)
+	local account = ProfileService.getAccount(player)
+	if save.choice and account then
+		save.leaning, save.picks = TrialRules.leaning(account.flags), TrialRules.picks(account.flags)
+	end
 	stateEvent:FireClient(player, CourierService.getSnapshot(player), save)
 end
 
@@ -499,6 +507,45 @@ end
 
 local settle: (player: Player) -> ()
 
+-- A step of the trial was made: it is kept, and after the last one the choice is open.
+local function trialMoved(player: Player, session: Session)
+	local account = ProfileService.getAccount(player)
+	ProfileService.changed(player, true)
+	if account and TrialRules.isOver(account.flags) then
+		Trial.close(player)
+		session.choice = "OPEN"
+	end
+	sendState(player)
+end
+
+local function askTrial(player: Player, session: Session, step: string)
+	if session.choice ~= "TRIAL" then
+		return
+	end
+	local beat = Trial.stateOf(player)
+	local reason = Trial.step(player, avatarOf(player), step)
+	if reason then
+		notify(player, "REFUSED", { action = "TRIAL", reason = reason })
+	else
+		notify(player, "TRIAL", { beat = if beat then beat.beat + 1 else 0, step = step })
+		trialMoved(player, session)
+	end
+end
+
+local function watchTrial(player: Player, session: Session)
+	if session.choice ~= "TRIAL" then
+		return
+	end
+	local seen = Trial.watch(player, avatarOf(player))
+	if seen then
+		local state = Trial.stateOf(player)
+		notify(player, "TRIAL", { beat = if state then state.beat else 0, step = seen })
+		if seen == "GRIP" then
+			trialMoved(player, session)
+		end
+	end
+end
+
 -- Runs every step.
 local function answerEarly(player: Player, session: Session)
 	while session.early[1] and answer(player, session, session.early[1]) do
@@ -537,6 +584,11 @@ local function onRequest(player: Player, action: unknown, id: unknown)
 	elseif action == "CHOOSE" then
 		if Regions.isFaction(id) then
 			choose(player, session, id :: string)
+		end
+		return
+	elseif action == "TRIAL" then
+		if type(id) == "string" and #id <= MAX_ID_LENGTH then
+			askTrial(player, session, id)
 		end
 		return
 	end
@@ -610,6 +662,10 @@ local function onCharacter(player: Player, character: Model)
 	end
 	if sessions[player] == session and player.Character == character then
 		wearGear(player, session)
+		local avatar = avatarOf(player)
+		if avatar then
+			Trial.dress(player, avatar)
+		end
 	end
 end
 
@@ -649,6 +705,10 @@ function settle(player: Player)
 			if given then
 				choose(player, session, given)
 				return
+			elseif Trial.isNeeded(account.flags) then
+				session.choice = "TRIAL"
+				Trial.open(player, account.flags)
+				Arrival.trial(player)
 			end
 		end
 	elseif session.account == nil and account then
@@ -699,6 +759,7 @@ local function close(player: Player)
 			ContractRules.close(session.contract, "CANCELLED", "LEFT", time())
 		end
 		dropRig(session)
+		Trial.close(player)
 		for _, tell in hooks.left do
 			tell(player)
 		end
@@ -817,6 +878,7 @@ function CourierService.start()
 			answerEarly(player, session)
 			watchLessons(player, session)
 			watchLanding(player, session)
+			watchTrial(player, session)
 		end
 	end)
 end

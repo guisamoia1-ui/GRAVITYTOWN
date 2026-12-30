@@ -7,6 +7,8 @@
 --   LIFT    the car of a Carriage
 --   WALK    along a straight line: From, To, StartAt, Duration; it looks where it goes, or along Yaw
 --   PAGE    on the floor while gravity is DOWN and under the net while it is UP: Rise studs higher
+--   SWAY    hangs from where the part is and swings: Swing degrees, less of it the higher Calm is (0 to 1); it lifts by Rise
+--           while gravity is UP
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -45,6 +47,11 @@ function FieldMotion.at(part: BasePart, now: number, clock: any): CFrame
 	elseif motion == "PAGE" then
 		local rise = part:GetAttribute("Rise")
 		return part.CFrame + Vector3.new(0, FieldMotion.risen(clock) * (if type(rise) == "number" then rise else 0), 0)
+	elseif motion == "SWAY" then
+		local rise, swing, calm = part:GetAttribute("Rise"), part:GetAttribute("Swing"), part:GetAttribute("Calm")
+		local wild = if type(swing) == "number" and type(calm) == "number" then math.rad(swing) * (1 - calm) else 0
+		local lift = Vector3.new(0, FieldMotion.risen(clock) * (if type(rise) == "number" then rise else 0), 0)
+		return (part.CFrame + lift) * CFrame.Angles(math.sin(now * 0.83) * wild, math.sin(now * 0.31) * wild * 2, math.sin(now * 1.07 + 1) * wild)
 	end
 	return part.CFrame
 end

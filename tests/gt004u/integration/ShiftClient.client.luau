@@ -306,8 +306,7 @@ local function rookie()
 	drive(4, function()
 		return root().Position.Y > 36
 	end)
-	task.wait(1.5)
-	check("S04", "lets go and rests in the net", root().Position.Y > 38 and root().Position.Y < 46, tostring(root().Position))
+	check("S04", "lets go and rises over the open square: its net is gone since GT-B02", root().Position.Y > 36 and stateOf() == "FREE", `{root().Position}; {stateOf()}`)
 	press(recoverBinding)
 	check("S04", "Back to Safety returns to the tower, with everything kept", drive(2, function()
 		return (root().Position * Vector3.new(1, 0, 1) - Vector3.new(-72, 0, -8.5)).Magnitude < 6 and stateOf() == "GROUNDED"

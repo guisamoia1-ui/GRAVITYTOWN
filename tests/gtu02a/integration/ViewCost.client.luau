@@ -19,7 +19,7 @@ local Atlas = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild
 local MAX_DRAWS, MAX_TRIANGLES = 300, 400000 -- the budget of a joint view, in the prompt of the functional alpha
 local EYE = Vector3.new(0, 8, 0)
 local APART_STUDS = 20
-local SHOW_STUDS = 72 -- closer than this a ward is drawn in full (WardArt)
+local SHOW_STUDS = 80 -- closer than this a ward is drawn in full at every level of quality (WardArt)
 local PATIENCE_SECONDS = 30
 
 while ReplicatedStorage:GetAttribute("ViewCost") == nil do

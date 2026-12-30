@@ -3,6 +3,9 @@
 -- in the lobby; everybody else is not in it, whatever happens. Two sides look for the pages of the same old manifest and
 -- bring them to their own stand; the machine takes from both. OperationRules counts, this module shows and pays.
 --
+-- The desk calls two kinds of it. In a Gravity Convergence nothing is carried: a counterweight has broken loose over the
+-- yard, and both sides work at the same six stations, in both phases of gravity (ConvergenceRules, Stations).
+--
 -- What a round never does: move a courier, hold one, hurt one, take anything that is theirs, or count anyone's equipment.
 -- One can walk out or press LEAVE at any second. Couriers interfere with each other by being faster at a loose page.
 
@@ -12,6 +15,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GravityState = require(ReplicatedStorage:WaitForChild("GravityLab").GravityState)
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local ConvergenceRules = require(GravityTown.ConvergenceRules)
 local FieldConfig = require(GravityTown.FieldConfig)
 local FieldMotion = require(GravityTown.FieldMotion)
 local OperationRules = require(GravityTown.OperationRules)
@@ -19,7 +23,9 @@ local Spots = require(GravityTown.Spots)
 local CourierService = require(script.Parent.Parent.CourierService)
 local Props = require(script.Parent.Props)
 local SalvageYard = require(script.Parent.SalvageYard)
+local Stations = require(script.Parent.Stations)
 
+local CV = FieldConfig.Convergence
 local OP, YARD = FieldConfig.Operation, FieldConfig.Yard
 local REACH = FieldConfig.HAND_STUDS + FieldConfig.SLACK_STUDS
 local LYING = Vector3.new(0, 1.1, 0)
@@ -31,6 +37,7 @@ local places: { [string]: { prop: Part?, backAt: number } } = {} -- the pages th
 local loose: { [Part]: number } = {} -- pages somebody lost, and until when they lie there
 local holds: { [Player]: { till: number } } = {} -- at a stand
 local awayAt: { [Player]: number } = {} -- since when a member is out of the yard
+local turn = 0 -- the phase of gravity that was seen last
 local AWAY_SECONDS = 12
 
 local function keyOf(player: Player): string
@@ -89,6 +96,7 @@ end
 -- Ends a member's part: at once, and with nothing in their hands that belongs to the round.
 local function release(player: Player)
 	holds[player], awayAt[player] = nil, nil
+	Stations.release(player)
 	if SalvageYard.loadOf(player) == "PAGE" then
 		SalvageYard.give(player, nil)
 	end
@@ -104,18 +112,26 @@ local function leave(player: Player)
 end
 
 local function onPhase(phase: OperationRules.Phase, going: { Player })
+	local own = if round.kind == "CONVERGENCE" then "cv" else "op" -- the words of this kind
 	if phase == "ACTIVE" then
-		tellAll(if round.mode == "CONTEST" then "op.go" else "op.go.together")
+		tellAll(if round.mode == "CONTEST" then `{own}.go` else `{own}.go.together`)
+		if round.kind == "CONVERGENCE" then
+			Stations.open()
+		end
 		for _, player in members() do
 			SalvageYard.give(player, nil) -- a crate of the yard is not part of it
 			CourierService.dress(player) -- equal equipment
 		end
 	elseif phase == "RESULT" then
 		clearPages()
+		Stations.finish(round.winner ~= "NOBODY")
+		if round.kind == "CONVERGENCE" and (round.winner == "UPTOWN" or round.winner == "DOWNTOWN") then
+			Stations.raise(round.winner, time())
+		end
 		for _, player in members() do
 			local kind = OperationRules.earned(round, keyOf(player))
 			local side = round.members[keyOf(player)]
-			CourierService.tell(player, "FIELD", { key = if round.winner == "BOTH" then "op.both" elseif round.winner == "NOBODY" then "op.nobody" elseif round.winner == side then "op.won" else "op.lost" })
+			CourierService.tell(player, "FIELD", { key = if round.winner == "BOTH" then `{own}.both` elseif round.winner == "NOBODY" then `{own}.nobody` elseif round.winner == side then `{own}.won` else `{own}.lost` })
 			-- The round is the occurrence, and it is paid here and nowhere else.
 			if kind and not CourierService.award(player, kind, round.id, round.startedAt) then
 				CourierService.tell(player, "FIELD", { key = "op.unpaid" })
@@ -126,6 +142,7 @@ local function onPhase(phase: OperationRules.Phase, going: { Player })
 		end
 	elseif phase == "RESET" or phase == "IDLE" then
 		clearPages()
+		Stations.close()
 		for _, player in going do
 			release(player)
 		end
@@ -150,8 +167,32 @@ local function keepPages(now: number)
 	end
 end
 
+-- The hands at the stations of a Convergence.
+local function keepStations(now: number)
+	local work = round.work :: ConvergenceRules.State
+	for _, player in members() do
+		if ConvergenceRules.sleeps(work, round.pages[keyOf(player)] or 0, now) then
+			CourierService.tell(player, "FIELD", { key = "cv.idle" })
+			leave(player)
+		end
+	end
+	local clock = GravityState.resolve(now)
+	local changed, any = Stations.step(round, clock.phaseId, now)
+	if round.phase == "RESULT" then
+		onPhase("RESULT", members())
+	elseif any or clock.phaseId ~= turn then -- what is open changes with every piece of work and every turn of gravity
+		refreshAll()
+	else
+		for _, player in changed do
+			CourierService.refresh(player)
+		end
+	end
+	turn = clock.phaseId
+end
+
 -- Runs a few times a second.
 function Operation.step(now: number)
+	Stations.keepFlag(now)
 	local going = members()
 	local phase = OperationRules.step(round, now)
 	if phase then
@@ -172,6 +213,8 @@ function Operation.step(now: number)
 	end
 	if round.phase ~= "ACTIVE" then
 		return
+	elseif round.kind == "CONVERGENCE" then
+		return keepStations(now)
 	end
 	keepPages(now)
 	for player, hold in table.clone(holds) do
@@ -209,6 +252,11 @@ function Operation.start()
 		dropPage(page)
 		return SalvageYard.give(player, "PAGE")
 	end
+	-- The machine sees hands at work as it sees something carried, and shakes them off: the work begins again.
+	SalvageYard.works = Stations.isWorking
+	SalvageYard.onShaken = function(player: Player)
+		Stations.release(player)
+	end
 	SalvageYard.onPageLost = function(_: Player, at: Vector3)
 		if round.phase == "ACTIVE" then
 			local home = Spots.get("PAGE_1") or at
@@ -230,8 +278,24 @@ function Operation.start()
 		end
 		local side, hold = round.members[keyOf(player)], holds[player]
 		local shift = workspace:GetServerTimeNow() - time()
+		local heldTill, station = Stations.holdOf(round, player)
+		local work, open = round.work, nil :: { [string]: number }?
+		if work and side then -- the stations that wait for this courier, and from when
+			open = {}
+			local mine = work.done[keyOf(player)] or {}
+			for id in CV.Stations do
+				if mine[id] ~= GravityState.resolve(time()).phaseId then
+					(open :: any)[id] = (work.restTill[side][id] or 0) + shift
+				end
+			end
+		end
 		return {
 			id = round.id,
+			kind = round.kind,
+			needUp = if work then work.need.BOTH or work.need.UPTOWN else nil,
+			needDown = if work then work.need.BOTH or work.need.DOWNTOWN else nil,
+			open = open,
+			station = station,
 			phase = round.phase,
 			till = round.till + shift,
 			side = side, -- nil for whoever only watches
@@ -243,12 +307,12 @@ function Operation.start()
 			count = OperationRules.count(round),
 			winner = round.winner,
 			pays = CourierService.mayEarn(player, "OPERATION"),
-			heldTill = if hold then hold.till + shift else nil,
+			heldTill = if hold then hold.till + shift elseif heldTill then heldTill + shift else nil,
 		}
 	end)
 
 	-- At the desk: opens a round, or joins the one that gathers.
-	CourierService.register("OP_JOIN", function(player, avatar)
+	CourierService.register("OP_JOIN", function(player, avatar, kind)
 		local account = CourierService.accountOf(player)
 		if not CourierService.isFree(player) or account == nil then
 			return "BUSY"
@@ -258,7 +322,10 @@ function Operation.start()
 			return "OP_RUNNING"
 		end
 		if round.phase == "IDLE" then
-			round = OperationRules.open(HttpService:GenerateGUID(false), time(), os.time())
+			round = OperationRules.open(HttpService:GenerateGUID(false), time(), os.time(), if kind == "CONVERGENCE" and CV.Enabled then "CONVERGENCE" else "MANIFEST")
+			if round.kind == "CONVERGENCE" then
+				Stations.warn()
+			end
 		end
 		if not OperationRules.join(round, keyOf(player), account.faction) then
 			return "GONE"
@@ -286,6 +353,13 @@ function Operation.start()
 			return "FULL"
 		end
 		return if SalvageYard.onPageTaken(player, best) then nil else "NOT_READY"
+	end)
+	CourierService.register("OP_WORK", function(player, _, station)
+		local reason = Stations.take(round, player, station, GravityState.resolve(time()).phaseId, time())
+		if reason == nil then
+			CourierService.refresh(player)
+		end
+		return reason
 	end)
 	CourierService.register("OP_BRING", function(player, avatar)
 		local side = round.members[keyOf(player)]

@@ -40,9 +40,9 @@
       ["way", "SignalSteps", [200, 0, -46], [240, 22, -46], { "wide": 16, "cover": "r", "coverWide": 8, "level": 2, "skirt": 9 }],
       ["well", "CarLift", 227, -5, 0, 22, "-x", "+x", { "up": "sign.lift.up", "down": "sign.lift.down", "floor": true }],
       ["ground", "Signal", 22, [
-        ["open", 240, 245, -38, -30, {}],
+        ["open", 234, 244, -38, -30, {}],
         ["cover", 234, 242, -30, 16, {}],
-        ["cover", 240, 245, -54, -30, { "posts": false }],
+        ["cover", 240, 244, -54, -30, { "posts": false }],
         ["cover", 242, 262, -30, -20, {}],
         ["open", 242, 270, -20, 16, { "lamps": 24, "rings": 20, "benches": 24 }],
         ["cover", 242, 270, -12, -4, { "look": "glass" }],

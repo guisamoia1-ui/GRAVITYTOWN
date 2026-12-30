@@ -228,13 +228,18 @@ local function play(T: any)
 	T.check("F07", "with the speed of the run, which the air then brakes", kept > 17 and list[#list].speed < 23, `{kept}, later {list[#list].speed}`)
 	T.awaitPhase("DOWN", 40, 5)
 
-	-- The Gravity Hook belongs to its pilot streets in Uptown.
+	-- The Gravity Hook works everywhere since GT-B02: here too it either holds something, or says why not.
 	ready(FROM)
+	local held = false
 	hook:Fire(true)
 	task.wait(0.05)
 	hook:Fire(false)
-	task.wait(0.4)
-	T.check("F08", "here a hook is refused, and says so", T.motion() == "GROUNDED" and T.root():GetAttribute("GT_RejectReason") == "HOOK_AREA", T.root():GetAttribute("GT_RejectReason"))
+	T.until_(0.6, function()
+		held = held or T.motion() == "HOOKED"
+		return held
+	end)
+	local reason = T.root():GetAttribute("GT_RejectReason")
+	T.check("F08", "the hook answers in this ward too", held or (T.motion() == "GROUNDED" and type(reason) == "string" and string.find(reason, "^HOOK_") ~= nil and reason ~= "HOOK_AREA"), `{held} {reason}`)
 
 	-- Outside the world.
 	ready(FROM)

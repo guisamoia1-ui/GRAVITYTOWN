@@ -80,7 +80,7 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect 
 			marker.Visible, edge.Visible = false, false
 			return
 		end
-		local full = Assist.isOn()
+		local full = Assist.isOn() or view.trial ~= nil -- a first way through a city is shown in full
 		local width, height = EDGE, EDGE
 		if full then
 			name.Text = UptownStrings.get(view.pointKey)

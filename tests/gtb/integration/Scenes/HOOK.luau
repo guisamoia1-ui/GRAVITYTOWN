@@ -114,7 +114,8 @@ local function play(T: any)
 			HOOK_NONE = { street(), street() + Vector3.new(0, -8, 0.5) },
 			HOOK_WALL = { street(10), Vector3.new(10, 28, -13) },
 			HOOK_FAR = { Vector3.new(if above then -60 else -66, 0, -2) + T.HIP, Vector3.new(-62, 24, -44) },
-			HOOK_AREA = { T.at(if above then "APOTHECARY" else "ROOFLIGHT"), Vector3.new(0, 90, 0) },
+			-- since GT-B02 there is no ward without edges to hook: what is said there is that nothing lies where one looks
+			HOOK_NONE_ELSEWHERE = { T.at(if above then "APOTHECARY" else "ROOFLIGHT"), T.at(if above then "APOTHECARY" else "ROOFLIGHT") + Vector3.new(0, -8, 0.5) },
 		} :: { [string]: { Vector3 } }
 	do
 		T.awaitPhase("DOWN", 60, 4)
@@ -125,6 +126,7 @@ local function play(T: any)
 			return state("RejectAt") ~= before
 		end)
 		task.wait(0.3)
+		reason = string.gsub(reason, "_ELSEWHERE", "")
 		T.check("H02", `{reason} is said, and the courier stays where they are`, said and state("RejectReason") == reason and T.motion() == "GROUNDED" and (T.root().Position - at).Magnitude < 1, `{state("RejectReason")}, {T.motion()}`)
 		T.check("H02", `{reason}: no mark promised anything`, HookSight.getTarget() == nil)
 	end

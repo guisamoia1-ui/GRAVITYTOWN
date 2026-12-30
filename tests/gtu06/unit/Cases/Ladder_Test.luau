@@ -33,7 +33,7 @@ return function(t: any)
 			table.insert(needed, tostring(Licenses.List[id].reputation))
 		end
 		expect.equal(table.concat(needed, " "), "0 7 18 38 65")
-		expect.equal(#Licenses.List.GARDEN_RUNNER.choice.of, 9)
+		expect.equal(#Licenses.List.GARDEN_RUNNER.choice.of, 10) -- with STATION_GLASS of GT-B02
 		expect.equal(#Licenses.List.HARBOR_COURIER.choice.of, 8)
 		expect.equal(#Licenses.List.CAPITAL_COURIER.choice.of, 10)
 	end)
@@ -64,7 +64,7 @@ return function(t: any)
 				expect.equal(template.district, if template.region == "UPTOWN" then "OLD_UPTOWN" else "SCRAPMARKET") -- the five of each first shift
 			end
 		end
-		expect.equal(count, 56)
+		expect.equal(count, 57)
 	end)
 
 	test("no licence asks for work that it opens itself, or that a later one opens", function()
@@ -106,6 +106,8 @@ return function(t: any)
 		end
 		expect.equal(kinds.SEEDLINGS, "FRAGILE GARDEN_RUNNER")
 		expect.equal(kinds.POTTED_HERBS, "FRAGILE GARDEN_RUNNER")
+		expect.equal(kinds.STATION_GLASS, "FRAGILE CERTIFIED") -- the two of the Grand Ascent (GT-B02)
+		expect.equal(kinds.LENS_CASE, "FRAGILE CAPITAL_COURIER")
 		expect.equal(kinds.HARBOR_FLOUR, "HEAVY HARBOR_COURIER")
 		expect.equal(kinds.SEALED_CRATE, "HEAVY HARBOR_COURIER")
 		local count = 0
@@ -116,7 +118,7 @@ return function(t: any)
 				expect.truthy(kind == "FRAGILE FREERUNNER" or kind == "HEAVY ENFORCER" or kind == "FRAGILE UNDERLORD")
 			end
 		end
-		expect.equal(count, 4)
+		expect.equal(count, 6)
 	end)
 
 	test("a courier who never buys anything and only takes what is allowed reaches the top", function()

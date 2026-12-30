@@ -29,6 +29,7 @@ local Chimes = require(script.Parent.Chimes)
 local CityPlan = require(script.Parent.CityPlan)
 local ContractBoard = require(script.Parent.ContractBoard)
 local Courier = require(script.Parent.Courier)
+local Descent = require(script.Parent.Descent)
 local Dialogue = require(script.Parent.Dialogue)
 local Discoveries = require(script.Parent.Discoveries)
 local FieldHud = require(script.Parent.FieldHud)
@@ -41,6 +42,8 @@ local Side = require(script.Parent.Side)
 local Stride = require(script.Parent.Stride)
 local Toasts = require(script.Parent.Toasts)
 local TownMenu = require(script.Parent.TownMenu)
+local TrialGuide = require(script.Parent.TrialGuide)
+local TrialRules = require(GravityTown:WaitForChild("TrialRules"))
 local UiKit = require(script.Parent.UiKit)
 local Vista = require(script.Parent.Vista)
 local Waypoint = require(script.Parent.Waypoint)
@@ -108,6 +111,9 @@ function CourierHud.interact()
 	if view.prompt then
 		Courier.request(view.prompt.action, view.prompt.id)
 		return
+	elseif view.trial then
+		TrialGuide.act(view)
+		return
 	elseif ShiftGuide.act(view.action :: any) then
 		return
 	end
@@ -163,6 +169,8 @@ function CourierHud.start()
 	local showDialogue = Dialogue.create(gui)
 	local menuButton, placeMenu = TownMenu.create(gui)
 	menuButton.Activated:Connect(TownMenu.toggle)
+	local placeSkip = TrialGuide.create(gui)
+	local skipAt: Vector2? = nil
 
 	ShiftGuide.onFinished = function()
 		say(UptownStrings.get("shift.done"), UptownStrings.get("shift.done.about"), true, Toasts.SECONDS.long)
@@ -225,12 +233,19 @@ function CourierHud.start()
 	end
 
 	newAction("MenuAction", { Enum.KeyCode.M, Enum.KeyCode.DPadUp }, TownMenu.toggle)
+	newAction("SkipTrialAction", { Enum.KeyCode.K, Enum.KeyCode.DPadDown }, TrialGuide.skip)
 
 	local showField = FieldHud.create(gui, newAction)
 
 	ContractBoard.create(gui)
-	TownMenu.onMap = CityPlan.toggle
-	MiniMap.onTap = CityPlan.toggle
+	local placePanels: { (fit: ScreenFit.Fit, view: Courier.View?) -> () } = {}
+	local function toggleMap()
+		if #placePanels > 0 then -- the large map belongs to a side of the city
+			CityPlan.toggle()
+		end
+	end
+	TownMenu.onMap = toggleMap
+	MiniMap.onTap = toggleMap
 	TownMenu.onGear = GearPanel.toggle
 	TownMenu.onLedger = LedgerPanel.toggle
 	ContractBoard.onGear(function(gearId)
@@ -248,7 +263,6 @@ function CourierHud.start()
 
 	local ward: string?, wardSince, wardShown = nil, 0, ""
 	-- The map, the catalogue and the book show one side of the city, so they are made when this courier's side is known.
-	local placePanels: { (fit: ScreenFit.Fit, view: Courier.View?) -> () } = {}
 	local function makePanels(side: string)
 		UptownStrings.setFaction(side)
 		UiKit.setSide(side)
@@ -301,7 +315,9 @@ function CourierHud.start()
 		local side = if fit.compact or touch then ScreenFit.MENU else 36
 		if fit.compact and fit.portrait then
 			placeMenu(size.X - side - ScreenFit.GAP, map.Max.Y + 4, side, true)
+			skipAt = Vector2.new(size.X - TrialGuide.SKIP_WIDTH - ScreenFit.GAP, map.Max.Y + 4)
 		else
+			skipAt = Vector2.new(at.X + card.width() + ScreenFit.GAP, at.Y + (if fit.compact then 1 else 11))
 			placeMenu(at.X + card.width() + ScreenFit.GAP, at.Y + (if fit.compact then 1 else (58 - side) / 2), side, fit.compact)
 		end
 
@@ -414,14 +430,25 @@ function CourierHud.start()
 		end
 		local shift: string? = nil
 		local status, count, total = ShiftGuide.status()
-		if status == "ACTIVE" and view.guidance ~= nil then
+		if view.trial then
+			local before, whole = 0, 0
+			for index, beat in TrialRules.Beats do
+				if beat.act == view.trial.act then
+					whole += 1
+					before += if index < view.trial.beat then 1 else 0
+				end
+			end
+			shift = UptownStrings.get("trial.progress", { act = tostring(view.trial.act), name = UptownStrings.get(`trial.{view.trial.act}`), marks = string.rep("●", before) .. string.rep("○", whole - before) })
+		elseif status == "ACTIVE" and view.guidance ~= nil then
 			shift = UptownStrings.get("shift.progress", { marks = string.rep("●", count) .. string.rep("○", total - count) })
 		end
 		local snapshot = view.snapshot
 		local wallet = UptownStrings.get("wallet.credits", { credits = tostring(snapshot.credits) })
 			.. "   ·   "
 			.. UptownStrings.get("wallet.reputation", { reputation = tostring(snapshot.reputation) })
-		if wallet ~= purse then
+		if view.trial then
+			purse = nil
+		elseif wallet ~= purse then
 			purseUntil = if purse then now + WALLET_SECONDS else 0
 			purse = wallet
 		end
@@ -472,14 +499,15 @@ function CourierHud.start()
 		for _, place in placePanels do
 			place(fit, view)
 		end
-		local looking = Vista.isPlaying()
+		local looking = Vista.isPlaying() or Descent.isPlaying()
 		local pageOpen = CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen()
-		local boardOpen = ContractBoard.isOpen() or pageOpen
+		local boardOpen = ContractBoard.isOpen() or pageOpen or TrialGuide.isAsking()
 		-- On a phone the board takes the place of the card and of the messages, and the menu that of the card.
 		local roomForCard = not looking and not (fit.compact and boardOpen)
 		local menuOver = fit.compact and TownMenu.isOpen()
 		card.frame.Visible = (view ~= nil or loading) and roomForCard and not menuOver
-		menuButton.Visible = view ~= nil and roomForCard
+		menuButton.Visible = view ~= nil and roomForCard and view.trial == nil
+		placeSkip(if view and view.trial and roomForCard and not TrialGuide.isAsking() then skipAt else nil, fit.compact)
 		if not menuButton.Visible then
 			TownMenu.close()
 		end

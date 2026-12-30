@@ -137,14 +137,24 @@ return function(t: any)
 		expect.truthy(places > 500)
 	end)
 
-	test("what is open ends in a net: nobody who rises from the block leaves the world", function()
+	test("open sky is never called a shelter", function() -- the net over the square is gone since GT-B02: who rises there is brought back
+		local open = 0
 		for z = Z0, Z1 do
 			for x = X0, X1 do
-				if fits[cell(x, z)] and not covered[cell(x, z)] and x > -87 and not solidAbove(Vector3.new(x, 3.2, z), 100) then
-					error(`open sky over {x}, {z}`)
+				local here = Vector3.new(x, 3.2, z)
+				if fits[cell(x, z)] and x > -87 and not solidAbove(here, 100) then
+					open += 1
+					local inside = ZoneRules.containsAny(everyZone, here) -- a stud inside the edge, as above
+					for _, step in { Vector3.xAxis, -Vector3.xAxis, Vector3.zAxis, -Vector3.zAxis } do
+						inside = inside and ZoneRules.containsAny(everyZone, here + step * 1.5)
+					end
+					if inside then
+						error(`called a shelter without a roof: {x}, {z}`)
+					end
 				end
 			end
 		end
+		expect.truthy(open > 100)
 	end)
 
 	test("the block leaves the flight and the laboratory alone", function()

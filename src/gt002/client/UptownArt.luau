@@ -353,6 +353,12 @@ function UptownArt.announce(part: MeshPart, info: GroupInfo, furniture: boolean?
 end
 
 -- True once every placement that was in the world when this client started is drawn.
+-- Where the city is drawn for: what the camera looks at, or the place that somebody away from it will be shown next.
+UptownArt.watched = nil :: Vector3?
+function UptownArt.focus(): Vector3
+	return UptownArt.watched or workspace.CurrentCamera.Focus.Position
+end
+
 function UptownArt.isReady(): boolean
 	return ready
 end
@@ -441,7 +447,7 @@ end
 local function tryDress(origin: Instance)
 	-- What stands in a ward beyond the founding block is drawn with that ward.
 	if origin:IsA("BasePart") and origin:IsDescendantOf(workspace) and origin:GetAttribute("Ward") == nil then
-		if origin.Anchored and Side.get() ~= "UPTOWN" then
+		if origin.Anchored and Side.world() ~= "UPTOWN" then
 			return -- the founding block, for somebody who is not there
 		end
 		local plain = PlainTown.isShown()
@@ -462,6 +468,19 @@ local function tryDress(origin: Instance)
 			PlainTown.standIn(origin)
 			warn(`[UptownArt] {origin:GetFullName()} stays undressed: {message}`)
 		end
+	end
+end
+
+-- The founding block goes, and the memory of its models: this courier has left it for the other side of the city.
+function UptownArt.leaveHome()
+	for _, origin in CollectionService:GetTagged(ORIGIN_TAG) do
+		if origin:IsA("BasePart") and origin.Anchored and origin:GetAttribute("Ward") == nil then
+			UptownArt.undress(origin)
+			breathe()
+		end
+	end
+	for assetName in ofFoundingBlock do
+		UptownArt.release(assetName)
 	end
 end
 
@@ -515,7 +534,7 @@ function UptownArt.start()
 				end, assetName)
 			end
 		end
-		local side = Side.await()
+		local side = Side.awaitWorld()
 		startedAt = os.clock()
 		local origins, distances = {}, {}
 		if side == "UPTOWN" then

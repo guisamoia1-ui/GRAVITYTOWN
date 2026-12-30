@@ -14,7 +14,8 @@ local Regions = require(ReplicatedStorage:WaitForChild("GravityTown").Regions)
 
 local Arrival = {}
 
-type Place = { region: string, life: number } -- `life` counts the avatars, so that the end of an old one starts nothing new
+-- `life` counts the avatars, so that the end of an old one starts nothing new; `trial`: a guest of the terminal without a side
+type Place = { region: string, life: number, trial: boolean }
 local places: { [Player]: Place } = {}
 
 local function padOf(region: string): BasePart?
@@ -74,17 +75,37 @@ local function onCharacter(player: Player, character: Model)
 	end)
 end
 
--- Gives this player a first avatar on their side of the city. A second call changes nothing: a side is for good.
-function Arrival.enter(player: Player, region: string)
-	if places[player] then
-		return
-	end
-	places[player] = { region = region, life = 0 }
-	player:SetAttribute("Side", region)
+local function settle(player: Player, region: string, trial: boolean)
+	places[player] = { region = region, life = 0, trial = trial }
 	player.CharacterAdded:Connect(function(character)
 		onCharacter(player, character)
 	end)
 	task.spawn(load, player)
+end
+
+-- Gives this player a first avatar on their side of the city. A second call changes nothing: a side is for good. Whoever
+-- played the trial before starts anew on their own side, once.
+function Arrival.enter(player: Player, region: string)
+	local place = places[player]
+	if place and not place.trial then
+		return
+	end
+	player:SetAttribute("Side", region)
+	player:SetAttribute("Trial", nil)
+	if place then
+		place.region, place.trial = region, false
+		task.spawn(load, player)
+	else
+		settle(player, region, false)
+	end
+end
+
+-- Lets a new courier into the Grand Terminal for the trial, without a side (attribute Trial).
+function Arrival.trial(player: Player)
+	if places[player] == nil then
+		player:SetAttribute("Trial", true)
+		settle(player, Regions.DEFAULT, true)
+	end
 end
 
 -- The side a player is on and where they start, or nil before that is known.

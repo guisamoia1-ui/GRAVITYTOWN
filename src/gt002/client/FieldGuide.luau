@@ -192,7 +192,74 @@ local function nearestPage(position: Vector3): (BasePart?, Vector3?)
 	return best, point
 end
 
+-- The station a courier does best to go to now: near, waiting for them, and rather one that this phase of gravity helps with.
+local AGAINST_STUDS = 26
+local function bestStation(open: { [string]: number }, position: Vector3): (string?, Vector3?, boolean)
+	local phase, now = GravityState.resolve(DisplayClock.now()).phase, workspace:GetServerTimeNow()
+	local best, point, easy, least = nil :: string?, nil :: Vector3?, true, math.huge
+	for id, from in open do
+		local at, station = Spots.get(id), FieldConfig.Convergence.Stations[id]
+		if at and station then
+			local helps = FieldConfig.Convergence.Work[station.work].easy
+			local against = helps ~= nil and helps ~= phase
+			local cost = (at - position).Magnitude + math.max(0, from - now) * 12 + (if against then AGAINST_STUDS else 0)
+			if cost < least then
+				best, point, easy, least = id, at, not against, cost
+			end
+		end
+	end
+	return best, point, easy
+end
+
+local function convergence(state: any, position: Vector3, advice: Advice)
+	local words = { up = tostring(state.up), down = tostring(state.down), both = tostring(state.up + state.down), needUp = tostring(state.needUp or 0), needDown = tostring(state.needDown or 0), count = tostring(state.count), mine = tostring(state.mine), least = tostring(FieldConfig.Convergence.MinWork) }
+	local score = text(if state.mode == "CONTEST" then "cv.score" else "cv.score.together", words)
+	local leave = if state.side then { key = "button.leave", action = "OP_LEAVE", id = "" } else nil
+	if state.phase == "SIGNUP" then
+		local joins = state.side == nil and Spots.isAt(position, Spots.get("YARD_DESK"), HAND + 6)
+		advice.panel = {
+			title = text("cv.signup"),
+			line = text(if state.side then "cv.signup.in" else "cv.signup.about", words) .. (if state.pays then "" else " " .. text("op.signup.unpaid")),
+			till = state.till,
+			yes = if joins then { key = "button.join", action = "OP_JOIN", id = "" } else nil,
+			no = leave,
+		}
+		return
+	elseif state.phase ~= "ACTIVE" then
+		advice.panel = { title = text("cv.title"), line = if state.phase == "RESULT" then text(`cv.result.{state.winner or "NOBODY"}`, words) .. "\n" .. score else text("op.reset"), till = state.till }
+		return
+	end
+	advice.panel = { title = text("cv.title"), line = score .. "\n" .. text("op.watching"), till = state.till, no = leave }
+	if state.side == nil then
+		return
+	end
+	if state.heldTill then
+		local work = FieldConfig.Convergence.Stations[state.station].work
+		advice.panel.line = score .. "\n" .. text(`cv.hold.{work}.{state.side}`)
+		advice.lead = { target = `spot/{state.station}`, point = Spots.get(state.station) or position, pointKey = `spot.{work}`, titleKey = `cv.{work}.{state.side}`, hintKey = `cv.hold.{work}.{state.side}`, words = words }
+		return
+	end
+	local id, point, easy = bestStation(state.open or {}, position)
+	if id == nil or point == nil then
+		advice.panel.line = score .. "\n" .. text("cv.wait")
+		return
+	end
+	local work = FieldConfig.Convergence.Stations[id].work
+	local hint = if easy then `cv.{work}.hint` else `cv.{work}.against`
+	advice.panel.line = score .. "\n" .. text(hint)
+	advice.lead = { target = `spot/{id}`, point = point, pointKey = `spot.{work}`, titleKey = `cv.{work}.{state.side}`, hintKey = hint, words = words }
+	-- Whatever is in reach may be worked at, not only the one that was suggested.
+	for other, from in state.open do
+		if Spots.isAt(position, Spots.get(other), HAND) and from <= workspace:GetServerTimeNow() then
+			advice.prompt = { action = "OP_WORK", id = other }
+		end
+	end
+end
+
 local function operation(state: any, load: string?, position: Vector3, advice: Advice)
+	if state.kind == "CONVERGENCE" then
+		return convergence(state, position, advice)
+	end
 	local words = { up = tostring(state.up), down = tostring(state.down), both = tostring(state.up + state.down), target = tostring(state.target), mine = tostring(state.mine), count = tostring(state.count) }
 	local score = text(if state.mode == "CONTEST" then "op.score" else "op.score.together", words)
 	local leave = if state.side then { key = "button.leave", action = "OP_LEAVE", id = "" } else nil
@@ -289,7 +356,13 @@ function FieldGuide.read(snapshot: any, position: Vector3, ward: string?): Advic
 		yard(field.yard, position, advice)
 		-- The desk in the lobby calls the operations.
 		if snapshot.contract == nil and field.yard.load == nil and Spots.isAt(position, Spots.get("YARD_DESK"), HAND) then
-			advice.panel = { title = text("op.title"), line = text("op.offer"), yes = { key = "button.start", action = "OP_JOIN", id = "" } }
+			local both = FieldConfig.Convergence.Enabled
+			advice.panel = {
+				title = text("op.title"),
+				line = text(if both then "op.offer.both" else "op.offer"),
+				yes = { key = if both then "button.convergence" else "button.start", action = "OP_JOIN", id = if both then "CONVERGENCE" else "" },
+				no = if both then { key = "button.manifest", action = "OP_JOIN", id = "MANIFEST" } else nil,
+			}
 		end
 	elseif snapshot.contract == nil and Spots.isAt(position, Spots.get(FieldConfig.Crew.Start), HAND) then
 		advice.panel = {

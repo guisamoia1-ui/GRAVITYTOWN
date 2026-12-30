@@ -256,18 +256,14 @@ local function flyer()
 	press(anchorBinding)
 	local before = ask:InvokeServer("truth").recoverCount
 	local highest = 0
-	drive(6, function()
+	-- Since GT-B02 no net hangs over the square: whoever lets go rises into the sky, and is brought back.
+	local home = drive(25, function()
 		highest = math.max(highest, root().Position.Y)
-		return false
+		return highest > 60 and stateOf() == "GROUNDED"
 	end)
-	local position = root().Position
-	check("U06", "rises, and the net over the square holds them", highest > 38 and highest < 46 and position.Y > 38, string.format("highest %.1f, now %.1f", highest, position.Y))
-	waitUntil(phaseStart(3))
-	local landed = drive(5, function()
-		return stateOf() == "GROUNDED" and root().Position.Y < 6
-	end)
-	check("U06", "and falls back into the square when gravity is DOWN", landed and root().Position.X < -50, tostring(root().Position))
-	check("U06", "without a recovery", ask:InvokeServer("truth").recoverCount == before, `{before} -> {ask:InvokeServer("truth").recoverCount}`)
+	check("U06", "rises into the open sky, and is brought back to firm ground", home and highest > 60 and root().Position.Y < 40, string.format("highest %.1f, now %s", highest, tostring(root().Position)))
+	check("U06", "by one recovery", ask:InvokeServer("truth").recoverCount == before + 1, `{before} -> {ask:InvokeServer("truth").recoverCount}`)
+	waitUntil(phaseStart(3) + 1)
 
 	-- the porch of the tower is a checkpoint
 	ask:InvokeServer("place", Vector3.new(-72, 4, -16))

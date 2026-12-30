@@ -118,6 +118,11 @@ local ARRIVAL = {
 	shot(Vector3.new(12, 4.5, 20), Vector3.new(23, 7, 40), Vector3.new(3, 12, 26), Vector3.new(3, 30, 120), 3.8, 62),
 	shot(Vector3.new(-1, 15, 8), Vector3.new(1, 33, 120), Vector3.new(0, 9.4, -12.5), Vector3.new(0, 8.4, 0), 3, 66),
 }
+ShiftGuide.ARRIVAL = ARRIVAL -- also the first look of the Courier's Trial
+-- For whoever has seen all that in the trial: across the counter, where their name goes into the book.
+local ACCEPTED = {
+	shot(Vector3.new(5, 7.5, 15), Vector3.new(-3, 4.6, 5), Vector3.new(4.5, 6.4, 12), Vector3.new(-1.5, 4.8, 2), 3.4, 58),
+}
 local TOWER_LOOK = {
 	shot(Vector3.new(-74.5, 5, 22), Vector3.new(-72, 14, -10), Vector3.new(-75, 8, 17), Vector3.new(-71, 33, -10), 3.6, 60),
 	shot(Vector3.new(-52, 32, 0), Vector3.new(-67, 34, -14), Vector3.new(-51, 35, -3), Vector3.new(-67, 35, -15), 2.6, 50),
@@ -328,7 +333,8 @@ local function arrive()
 	local region = Regions.of(Side.await())
 	local startedAt = os.clock()
 	local walkedAt = -math.huge
-	while not (WardArt.isHomeShown() and SyncGate.isOpen() and Courier.view()) do
+	local before = if Side.wasTrial() then Players.LocalPlayer.Character else nil -- another one is on its way to the arrival
+	while not (WardArt.isHomeShown() and SyncGate.isOpen() and Courier.view() and Players.LocalPlayer.Character ~= before and not ShiftGuide.isHeld()) do
 		if os.clock() - startedAt > ARRIVAL_PATIENCE_SECONDS then
 			return
 		end
@@ -364,6 +370,18 @@ local function arrive()
 		return
 	end
 	local script = scriptOf()
+	if Side.wasTrial() then
+		if region.id == "UPTOWN" then
+			Dialogue.sayOnce("Clerk", "say.clerk.accepted")
+			Vista.play(ACCEPTED, function()
+				Dialogue.sayOnce(script.greeting.speaker, script.greeting.key, nil, true)
+			end)
+		else
+			Dialogue.sayOnce("Bettany", "say.bettany.accepted")
+			Dialogue.sayOnce(script.greeting.speaker, script.greeting.key, nil, true)
+		end
+		return
+	end
 	Dialogue.sayOnce("", script.welcome)
 	Vista.play(script.arrival, function()
 		if not memory.skipped then
@@ -406,7 +424,7 @@ function ShiftGuide.start()
 	local stage, since = "", 0
 	RunService.Heartbeat:Connect(function(deltaTime)
 		local view = Courier.view()
-		if view == nil then
+		if view == nil or view.trial then
 			return
 		end
 		meet(view.snapshot)
@@ -440,6 +458,11 @@ function ShiftGuide.start()
 	if not memory.skipped and Players.LocalPlayer then
 		task.spawn(arrive)
 	end
+end
+
+-- Replaced by whoever still has the camera at an arrival (Descent).
+function ShiftGuide.isHeld(): boolean
+	return false
 end
 
 -- Replaced by the HUD, which shows the end of the shift.

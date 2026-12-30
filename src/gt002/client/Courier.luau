@@ -7,6 +7,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local GravityClock = require(GravityLab:WaitForChild("GravityClock"))
 local GravityState = require(GravityLab:WaitForChild("GravityState"))
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local Atlas = require(GravityTown:WaitForChild("Atlas"))
@@ -17,6 +18,7 @@ local Regions = require(GravityTown:WaitForChild("Regions"))
 local FirstShift = require(GravityTown:WaitForChild("FirstShift"))
 local Quests = require(GravityTown:WaitForChild("Quests"))
 local Terminals = require(GravityTown:WaitForChild("Terminals"))
+local TrialRules = require(GravityTown:WaitForChild("TrialRules"))
 local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local DisplayClock = require(lab:WaitForChild("DisplayClock"))
@@ -41,10 +43,12 @@ export type View = {
 	advice: FieldGuide.Advice?, -- of the work in the field
 	prompt: FieldGuide.Request?, -- what `action` asks the server for, when it is one of the field
 	words: { [string]: string }?, -- for the title and the hint
+	trial: Trial?, -- set during the Courier's Trial, when there is no side, no contract and no purse
 }
+export type Trial = { act: number, beat: number, kind: string }
 
 -- How safe the progress is, from the server. `saved` is only true when the store confirmed the last change.
-export type Save = { status: "LOADING" | "WAITING" | "READY" | "RETRYING" | "GUEST" | "LOST", saved: boolean, durable: boolean, choice: ("OPEN" | "SAVING" | "FAILED")? }
+export type Save = { status: "LOADING" | "WAITING" | "READY" | "RETRYING" | "GUEST" | "LOST", saved: boolean, durable: boolean, choice: ("TRIAL" | "OPEN" | "SAVING" | "FAILED")?, trial: { beat: number, picks: { string } }?, leaning: string?, picks: { string }? }
 
 -- Something that may lead the courier instead of the ordinary objective. All displays then follow it together.
 export type Guide = {
@@ -68,6 +72,9 @@ local errand: string? = nil -- the quest that moved last
 local errandPaused = false
 local ways: { [string]: Wayfinder.Way } = {} -- to the last targets, by target and phase
 local waysKept = 0
+
+-- What a courier without a side has: nothing yet.
+local NOBODY: any = { credits = 0, reputation = 0, deliveries = 0, upgrades = {}, loadout = {}, delivered = {}, licenses = {}, lessons = {}, flags = {}, deliveredInPhase = {}, field = {} }
 
 function Courier.getSnapshot(): Objective.Snapshot?
 	return snapshot
@@ -150,10 +157,79 @@ function Courier.onNotice(handler: (kind: string, data: any) -> ())
 	table.insert(noticeHandlers, handler)
 end
 
+local ringAt: Vector3?, ringFrom = nil, Vector3.one * math.huge
+
+-- The floor under the nearest ring.
+local function nearestRing(position: Vector3): Vector3?
+	if (position - ringFrom).Magnitude > 4 then
+		local best = math.huge
+		ringFrom = position
+		for _, anchor in CollectionService:GetTagged("GravityAnchor") do
+			if anchor:IsA("BasePart") and (anchor.Position - position).Magnitude < best then
+				best, ringAt = (anchor.Position - position).Magnitude, anchor.Position - Vector3.new(0, 4.5, 0)
+			end
+		end
+	end
+	return ringAt
+end
+
+-- The same for a new courier in the Courier's Trial.
+local function trialView(root: BasePart, clock: GravityClock.Resolved, done: number): View?
+	local beat, position = TrialRules.Beats[done + 1], root.Position
+	if beat == nil then
+		return nil
+	end
+	local there = beat.kind ~= "GRIP" and TrialRules.isThere(beat, position)
+	local point = beat.at or nearestRing(position)
+	local target = `trial/{done + 1}`
+	local way = if point and beat.at then wayTo(target, point, position, clock.phase, clock.remaining) else nil
+	local hintKey = `trial.beat.{done + 1}.hint`
+	if way and way.leap == clock.phase then
+		hintKey = `hint.way.{way.leap}`
+	elseif way and way.wait then
+		hintKey = `hint.way.wait.{way.wait}`
+	end
+	local state = root:GetAttribute("GT_State")
+	return {
+		snapshot = NOBODY,
+		situation = {
+			terminalId = nil,
+			nearestBoard = "DISPATCH_GROUND",
+			position = position,
+			height = position.Y,
+			heights = {},
+			phase = clock.phase,
+			ward = Atlas.wardAt(position),
+			phaseId = clock.phaseId,
+			anchored = state == "ANCHORED",
+			hooked = state == "HOOKED" or state == "LEDGE",
+			remaining = clock.remaining,
+		} :: any,
+		position = position,
+		remaining = clock.remaining,
+		action = if there then `TRIAL_{beat.kind}` else nil,
+		target = target,
+		point = point,
+		way = way,
+		pointKey = `trial.beat.{done + 1}.place`,
+		titleKey = `trial.beat.{done + 1}`,
+		hintKey = hintKey,
+		recommend = nil,
+		guidance = nil,
+		advice = nil,
+		prompt = if there and beat.kind ~= "ASK" then { action = "TRIAL", id = "STEP" } else nil,
+		words = nil,
+		trial = { act = beat.act, beat = done + 1, kind = beat.kind },
+	}
+end
+
 -- Everything a display needs for this frame, or nil while there is no avatar, clock or state.
 function Courier.view(): View?
 	local root = LocalAvatar.getRoot()
 	local clock = GravityState.resolve(DisplayClock.now())
+	if save.choice == "TRIAL" and save.trial and root and clock then
+		return trialView(root, clock, save.trial.beat)
+	end
 	if snapshot == nil or root == nil or clock == nil then
 		return nil
 	end
@@ -269,7 +345,7 @@ function Courier.start()
 		end
 	end)
 	task.spawn(function()
-		while snapshot == nil and Players.LocalPlayer.Parent do
+		while snapshot == nil and save.choice == nil and Players.LocalPlayer.Parent do
 			requestEvent:FireServer("SYNC")
 			task.wait(SYNC_RETRY_SECONDS)
 		end

@@ -50,8 +50,14 @@ return {
 			reputation = 1,
 		},
 	},
-	folk = { Millhand = 2, Angler = 2 },
+	folk = { Millhand = 2, Angler = 2, Warden = 2, Sealkeeper = 2 },
 	text = {
+		["speaker.Warden"] = "WILLA  ·  COUNTERWEIGHTS",
+		["say.warden.talk1"] = "Every clock in this city hangs on a weight somebody has to look after. This one is mine.",
+		["say.warden.talk2"] = "When it turns, hold a ring. The ring holds you, and that is all there is to it.",
+		["speaker.Sealkeeper"] = "MAREK  ·  KEEPER OF THE SEAL",
+		["say.sealkeeper.talk1"] = "From here you see where every weight goes up. Where they go down, I only know from the sound.",
+		["say.sealkeeper.talk2"] = "The covered side of the Ascent is for whoever carries glass. The open side is for whoever is late.",
 		["ward.MILLRACE"] = "Millrace",
 		["ward.MILLRACE.about"] = "Station Square, the mills on the quay and the foot of the Grand Ascent",
 

@@ -79,11 +79,12 @@ local function checkArt()
 	report:FireServer("done", "art")
 end
 
-local function findHudCountdown(): TextLabel?
-	for _, instance in player:WaitForChild("PlayerGui"):GetDescendants() do
-		if instance:IsA("TextLabel") and string.match(instance.Text, "^Gravity %u+ in %d%d:%d%d$") then
-			return instance
-		end
+-- The clock of Gravity Instrument 2.0 (GT-B02): what comes next, and in how long.
+local function findHudCountdown(): { next: TextLabel, countdown: TextLabel }?
+	local panel = player:WaitForChild("PlayerGui"):FindFirstChild("ClockPanel", true)
+	local coming, countdown = panel and panel:FindFirstChild("Next"), panel and panel:FindFirstChild("Countdown")
+	if coming and countdown and string.match((countdown :: any).Text, "^%d%d:%d%d$") then
+		return { next = coming :: TextLabel, countdown = countdown :: TextLabel }
 	end
 	return nil
 end
@@ -102,8 +103,9 @@ local function checkBoards()
 	while os.clock() < deadline and not (flips >= 1 and frames > 600) do
 		-- After every RenderStepped callback of this frame, so both displays are written.
 		RunService.Heartbeat:Wait()
-		local direction, minutes, seconds = string.match(hud.Text, "^Gravity (%u+) in (%d+):(%d+)$")
-		if direction then
+		local direction = string.match(hud.next.Text, "^(%u+) IN$")
+		local minutes, seconds = string.match(hud.countdown.Text, "^(%d+):(%d+)$")
+		if direction and minutes then
 			local top = `GRAVITY {direction} IN`
 			local bottom = string.format("%02d SECONDS", tonumber(minutes) :: number * 60 + tonumber(seconds) :: number)
 			boards = 0
@@ -114,7 +116,7 @@ local function checkBoards()
 					local shown = `{(gui :: any).Top.Text.Text} / {(gui :: any).Bottom.Text.Text}`
 					if shown ~= `{top} / {bottom}` then
 						wrong += 1
-						sample = `board "{shown}", HUD "{hud.Text}"`
+						sample = `board "{shown}", HUD "{hud.next.Text} {hud.countdown.Text}"`
 					end
 				end
 			end

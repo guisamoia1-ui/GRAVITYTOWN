@@ -20,6 +20,10 @@ local CityMap = require(game:GetService("ReplicatedStorage"):WaitForChild("Gravi
 if ok and type(args) == "table" and args.suite and args.faction ~= "ASK" then
 	game:GetService("ServerStorage"):WaitForChild("GravityLabDev"):SetAttribute("Faction", args.faction or CityMap.regionOf(args.ward) or "UPTOWN")
 end
+-- A new courier plays the Courier's Trial before the choice; a suite asks for it with `trial = true`.
+if ok and type(args) == "table" and args.suite and not args.trial then
+	game:GetService("ServerStorage"):WaitForChild("GravityLabDev"):SetAttribute("Trial", false)
+end
 if ok and type(args) == "table" and OLDER[args.suite] then
 	game:GetService("ReplicatedStorage"):WaitForChild("GravityTown"):SetAttribute("FirstShift", false)
 end

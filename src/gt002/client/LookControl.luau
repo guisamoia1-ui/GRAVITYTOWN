@@ -254,13 +254,13 @@ function LookControl.start()
 		since += deltaTime
 		local camera = workspace.CurrentCamera
 		if since >= CHECK_SECONDS and camera then
-			local side = Side.get()
+			local side = Side.world()
 			if side then
-				updateDusk(side, camera.Focus.Position, since)
+				updateDusk(side, UptownArt.focus(), since)
 			end
 			since = 0
 			update(camera.CFrame.Position)
-			updateFittings(camera.CFrame.Position, camera.Focus.Position)
+			updateFittings(camera.CFrame.Position, UptownArt.focus())
 			watchShadows()
 		end
 	end)
