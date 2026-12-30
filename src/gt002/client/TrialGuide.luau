@@ -314,8 +314,7 @@ function TrialGuide.start()
 		elseif beat and beat.kind == "TAKE" then
 			Chimes.play("LOCK")
 		elseif data.step == "GRIP" then
-			Dialogue.clear() -- what Willa said about it is done
-			Chimes.play("LOCK")
+			Dialogue.clear() -- what Willa said about it is done; the click comes from the harness itself
 		end
 	end)
 	RunService.Heartbeat:Connect(function()

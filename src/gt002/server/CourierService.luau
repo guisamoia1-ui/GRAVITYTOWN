@@ -217,6 +217,9 @@ end
 local function wearGear(player: Player, session: Session)
 	applyMotion(player, session)
 	local avatar, account, contract = avatarOf(player), session.account, session.contract
+	if avatar then -- the belt is everybody's, from the first step into the city
+		GearArt.belt(avatar.character, account ~= nil and account.loadout.ANCHOR ~= nil)
+	end
 	if avatar and account then
 		local carried = if contract and ContractRules.hasCargo(contract) then contract.template.kind else nil
 		GearArt.dress(avatar.character, account.loadout, carried)

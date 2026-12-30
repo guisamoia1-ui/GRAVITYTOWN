@@ -639,6 +639,15 @@ public partial class WardPlan
         return p.Kind == "HOUSE" || p.Kind == "ROOF" || p.Kind == "FLOOR" || p.Kind == "WALL" || p.Kind == "BOX" && p.Y >= 2 && Math.Min(p.X, p.Z) >= 2;
     }
 
+    // What a step sounds like here (Footsteps): wood, metal or grass; stone needs no word.
+    string WalkOf(WardPiece p)
+    {
+        if (p.Kind != "FLOOR" && p.Kind != "RAMP" && p.Kind != "ROOF" && p.Kind != "NET" && p.Kind != "BOX") return null;
+        if (p.Look == "lawn") return "GRASS"; if (p.Kind == "NET") return "METAL"; if (p.Kind == "RAMP" && p.More.ContainsKey("stairs")) return null; // those are cut stone
+        string mat = p.Material ?? ""; if (mat == "") { if (p.Kind == "ROOF") return "METAL"; if (p.Kind == "BOX") return null; mat = OldUptown.FloorOf(StyleName); }
+        if (mat.Contains("Wood") || mat.Contains("Deck")) return "WOOD"; if (mat.Contains("Iron") || mat.Contains("Sheet") || mat.Contains("Metal") || mat.Contains("Net") || mat.Contains("Rust")) return "METAL"; return null;
+    }
+
     // The folder of the ward: solid boxes, people, signs, terminals, lamps and vents.
     public string WorldJson()
     {
@@ -650,8 +659,15 @@ public partial class WardPlan
                 || p.Kind == "RAMP" || p.Kind == "FLOOR"; // going down a stair, the camera would end up under it
             string tags = (wall ? "\"UptownWall\"" : "") + (Hookable(p) ? (wall ? "," : "") + "\"GravityHook\"" : "");
             KitFrame at = p.F; double[] size = Twice(p); double crown = Crown(p); if (crown > 0) { at = new KitFrame(0, 0, 0, p.F.U, p.F.W); at.O = p.F.Point(new double[] { 0, crown / 2, 0 }); size[1] += crown; }
-            Part(solid, p.Kind, at, size, SolidLook + (tags != "" ? ",\"Tags\":[" + tags + "]" : ""), null, null);
+            string walk = WalkOf(p); Part(solid, p.Kind, at, size, SolidLook + (tags != "" ? ",\"Tags\":[" + tags + "]" : ""), walk == null ? null : "\"Walk\":" + Q(walk), null);
         }
+        int heard = 0; // where water runs and where a mill turns, for the ears
+        foreach (WardModule m in Modules)
+        {
+            string kind = m.Name == "GrandFountain" || m.Name == "Fountain" ? "WATER" : m.Name == "WindmillSmall" ? "MILL" : null; if (kind == null) continue;
+            Part(folders, "Sound" + (++heard), KitFrame.Facing(m.P[0], m.P[1] + (kind == "MILL" ? 9 * m.S[1] : 3), m.P[2], 0, false), new double[] { 0.2, 0.2, 0.2 }, Ghost + ",\"Tags\":[\"SoundSpot\"]", "\"Kind\":" + Q(kind), null);
+        }
+        foreach (WardPiece p in Pieces) if (p.Kind == "DRAW" && p.Look == "fall") Part(folders, "Sound" + (++heard), KitFrame.Facing(p.F.O[0], p.F.O[1] - p.Y + 4, p.F.O[2], 0, false), new double[] { 0.2, 0.2, 0.2 }, Ghost + ",\"Tags\":[\"SoundSpot\"]", "\"Kind\":\"WATER\"", null);
         foreach (WardPoint p in Points)
         {
             KitFrame f = KitFrame.Facing(p.P[0], p.P[1], p.P[2], p.Yaw, false); double[] dot = { 0.2, 0.2, 0.2 };
@@ -674,7 +690,7 @@ public partial class WardPlan
                 folders.Append(",\n").Append(FolderOf(p.Id, parts));
             }
         }
-        return "{\"name\":" + Q(Id) + ",\"className\":\"Folder\",\"children\":[" + FolderOf("Solid", solid) + ",\n" + FolderOf("Signs", signs) + ",\n" + FolderOf("Terminals", terminals) + ",\n" + FolderOf("Lights", lights) + ",\n" + FolderOf("Vents", vents) + folders + "]}";
+        return "{\"name\":" + Q(Id) + ",\"className\":\"Folder\",\"children\":[" + FolderOf("Solid", solid) + ",\n" + FolderOf("Signs", signs) + ",\n" + FolderOf("Terminals", terminals) + ",\n" + FolderOf("Lights", lights) + ",\n" + FolderOf("Vents", vents) + (folders.Length > 0 && folders[0] != ',' ? ",\n" : "") + folders + "]}";
     }
     static string FolderOf(string name, StringBuilder children) { return "{\"name\":" + Q(name) + ",\"className\":\"Folder\",\"children\":[" + children + "]}"; }
 

@@ -14,6 +14,7 @@ local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local Licenses = require(GravityTown:WaitForChild("Licenses"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Assist = require(script.Parent.Assist)
+local Audio = require(script.Parent.Audio)
 local Courier = require(script.Parent.Courier)
 local Quality = require(script.Parent.Quality)
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
@@ -36,6 +37,8 @@ TownMenu.onMap = function() end
 TownMenu.onGear = function() end
 -- Replaced by the HUD: opens the courier's ledger.
 TownMenu.onLedger = function() end
+-- Replaced by the HUD: opens the sliders of the sound.
+TownMenu.onSound = function() end
 
 local panel: Frame
 local askedAt = -math.huge
@@ -186,15 +189,18 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	end
 	local shift = UiKit.button(panel, "Shift", 14)
 	local errand = UiKit.button(panel, "Errand", 13)
-	local display = Instance.new("Frame") -- the two choices of what is shown
+	local display = Instance.new("Frame") -- what is shown and what is heard
 	display.Name = "Display"
 	display.BackgroundTransparency = 1
 	display.Parent = panel
 	local visuals = UiKit.button(display, "Visuals", 12)
 	local assist = UiKit.button(display, "Assist", 12)
-	visuals.Size, assist.Size = UDim2.new(0.5, -2, 1, 0), UDim2.new(0.5, -2, 1, 0)
-	assist.Position = UDim2.new(0.5, 2, 0, 0)
-	visuals.TextWrapped, assist.TextWrapped = true, true
+	local sound = UiKit.button(display, "Sound", 12)
+	for index, choice in { visuals, assist, sound } do
+		choice.Position = UDim2.new((index - 1) / 3, (index - 1) * 2, 0, 0)
+		choice.Size = UDim2.new(1 / 3, -4, 1, 0)
+		choice.TextWrapped = true
+	end
 	for order, row in { places, errand, shift, display } :: { GuiObject } do
 		row.LayoutOrder = 10 + order
 		row.Size = UDim2.new(1, 0, 0, ROW)
@@ -218,6 +224,10 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	end)
 	visuals.Activated:Connect(Quality.nextChoice)
 	assist.Activated:Connect(Assist.toggle)
+	sound.Activated:Connect(function()
+		TownMenu.close()
+		TownMenu.onSound()
+	end)
 
 	return button, function(left, top, side, compact)
 		button.Position = UDim2.fromOffset(left, top)
@@ -250,6 +260,9 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		shift.Active, shift.AutoButtonColor = status ~= "DONE", status ~= "DONE"
 		visuals.Text = UptownStrings.get("menu.visuals", { level = UptownStrings.get(`quality.{Quality.getChoice()}`) })
 		assist.Text = UptownStrings.get(if Assist.isOn() then "menu.assist.on" else "menu.assist.off")
+		sound.Text = UptownStrings.get("menu.sound", {
+			level = if Audio.isMuted() then UptownStrings.get("menu.sound.off") else `{math.floor(Audio.getVolume("MASTER") * 10 + 0.5) * 10}%`,
+		})
 	end
 end
 

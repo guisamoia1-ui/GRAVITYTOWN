@@ -25,9 +25,13 @@ local Town = ReplicatedStorage:WaitForChild("GravityTown")
 local RunCycle = require(Town:WaitForChild("RunCycle"))
 local StrideRules = require(Town:WaitForChild("StrideRules"))
 local DisplayClock = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("DisplayClock"))
+local Audio = require(script.Parent.Audio)
 local CargoSway = require(script.Parent.CargoSway)
 local Chimes = require(script.Parent.Chimes)
+local Footsteps = require(script.Parent.Footsteps)
+local HarnessLook = require(script.Parent.HarnessLook)
 local HookLook = require(script.Parent.HookLook)
+local Nudge = require(script.Parent.Nudge)
 local Quality = require(script.Parent.Quality)
 local Vista = require(script.Parent.Vista)
 
@@ -49,6 +53,10 @@ type Runner = {
 	leaping: number,
 	hanging: number,
 	hang: StrideRules.Hang,
+	latching: number, -- the hand is at the ring
+	latchAim: Vector3,
+	drifting: number, -- held by the belt while gravity pulls up
+	patting: number, -- the hand feels for the clip
 	sprint: number,
 	flying: number,
 	vaulting: number,
@@ -194,16 +202,19 @@ end
 local VAULT_LIFT = 0.42 -- studs the hips come up over a rail
 -- What an arm does on the cable that does not hold the launcher, and what the legs do.
 local HANG_ARM = { pitch = math.rad(-30), spread = math.rad(38), elbow = math.rad(42) }
+local LATCH_ELBOW = math.rad(20)
+local DRIFT_LEAN = math.rad(9) -- backwards: the belt holds, the rest of the body wants to go on
 local HANG_LEAD, HANG_FOLLOW = { thigh = math.rad(58), knee = math.rad(-86) }, { thigh = math.rad(-10), knee = math.rad(-34) }
 
 -- `run`, `leap` and `hang` are how much of each picture is seen; they take the place of the animation under them.
 local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cycle, leap: StrideRules.Leap, run: number)
 	local joints, turn = runner.joints, CFrame.Angles
 	local air, hang = runner.leaping, runner.hanging
-	local own = math.clamp(run + air + hang, 0, 1)
+	local latch, drift = runner.latching * (1 - hang), runner.drifting
+	local own = math.clamp(run + air + hang + drift, 0, 1)
 	runner.posed = true
 	local chest, hips, shoulders = pose.chest * runner.room, run * runner.room * (cycle.hips + runner.lead), run * runner.room * (cycle.chest - runner.lead * 0.75)
-	local pitch, roll = pose.pitch * runner.room + hang * runner.hang.pitch, pose.roll * runner.room
+	local pitch, roll = pose.pitch * runner.room + hang * runner.hang.pitch + drift * DRIFT_LEAN, pose.roll * runner.room
 	-- The torso is solid and its pose is real: tilted over a rail it would touch what the avatar itself clears.
 	local sink = (pose.drop + run * cycle.drop * runner.size) * (1 - runner.vaulting) - VAULT_LIFT * runner.vaulting
 	bend(joints.root, CFrame.new(0, -sink, 0) * turn(0, hang * runner.hang.yaw, 0) * turn(pitch, 0, roll) * turn(0, hips, 0), own)
@@ -225,12 +236,16 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 			-- the launcher arm, straight to the claw
 			turned = turned:Lerp(StrideRules.pointAt(runner.hang.aim), hang)
 			fold *= 1 - hang
+			-- the hand with the clip: to the ring with a bent arm, or only to the belt where there is none
+			turned = (turned * turn(-runner.patting * math.rad(26), 0, runner.patting * math.rad(10))):Lerp(StrideRules.pointAt(runner.latchAim) * turn(-LATCH_ELBOW * 0.5, 0, 0), latch)
+			fold = fold * (1 - latch) + latch * LATCH_ELBOW + runner.patting * math.rad(72)
 		else
-			turned *= turn(hang * HANG_ARM.pitch, 0, -hang * HANG_ARM.spread)
-			fold += hang * HANG_ARM.elbow
+			turned *= turn(hang * HANG_ARM.pitch - drift * math.rad(16), 0, -(hang * HANG_ARM.spread + drift * math.rad(34)))
+			fold += hang * HANG_ARM.elbow + drift * math.rad(30)
 		end
-		bend(shoulder, turned, still)
-		bend(elbow, turn(fold, 0, 0), still)
+		local quiet = if side == 1 then math.max(still, latch, runner.patting) else still
+		bend(shoulder, turned, quiet)
+		bend(elbow, turn(fold, 0, 0), quiet)
 	end
 	arm(-1, joints.leftArm, joints.leftElbow, cycle.leftArm)
 	arm(1, joints.rightArm, joints.rightElbow, cycle.rightArm)
@@ -240,6 +255,8 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 		local leads = runner.first == side
 		local thigh = run * step.thigh + air * (if leads then leap.lead else leap.follow) + hang * (if side == 1 then HANG_FOLLOW.thigh else HANG_LEAD.thigh)
 		local shin = run * step.knee + air * (if leads then leap.leadKnee else leap.followKnee) + hang * (if side == 1 then HANG_FOLLOW.knee else HANG_LEAD.knee)
+		thigh += drift * (if side == 1 then math.rad(30) else math.rad(6))
+		shin -= drift * (if side == 1 then math.rad(62) else math.rad(26))
 		if knee == nil then -- a leg of one piece points to where its foot would be
 			thigh += shin * 0.5
 		end
@@ -289,6 +306,7 @@ local function runnerOf(player: Player): Runner?
 		runner = {
 			character = character, root = root, humanoid = humanoid, joints = {}, lookAgainAt = 0, last = root.AssemblyLinearVelocity, pull = Vector3.zero,
 			size = 1, run = 0, phase = 0, lead = 0, first = 1, leaping = 0, hanging = 0, hang = StrideRules.hang(Vector3.zero),
+			latching = 0, latchAim = Vector3.new(0, 1, 0), drifting = 0, patting = 0,
 			sprint = 0, flying = 0, vaulting = 0, room = 1, giving = 0, loaded = 0, air = 0, fall = 0, landedAt = 0, landed = 0, puffAt = 0, sway = CargoSway.new(),
 			wind = newWind(root), state = "", posed = false,
 		} :: Runner
@@ -349,13 +367,20 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 		if dip > 0 then
 			runner.landedAt, runner.landed = now, dip
 			puff(root.Position - Vector3.new(0, 2.9, 0), math.ceil(4 + 14 * dip))
+			Footsteps.land(root, isSelf, dip / StrideRules.MAX_DIP)
+			if isSelf and dip > 0.2 then
+				Nudge.dip(dip / StrideRules.MAX_DIP)
+			end
 		end
 		runner.fall = 0
 	else
 		runner.fall = 0
 	end
-	if vaults and runner.vaulting == 0 and isSelf then
-		Chimes.play("VAULT")
+	if vaults and runner.vaulting == 0 then
+		if isSelf then
+			Chimes.play("VAULT")
+		end
+		puff(hold :: Vector3, 5) -- dust off the rail, under the hand
 	end
 	runner.state = state
 
@@ -370,6 +395,9 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 	runner.leaping = towards(runner.leaping, if free and cycles and not flies and runner.air > LEAP_AFTER then 1 else 0, if grounded then 20 else 15, deltaTime)
 	runner.giving = towards(runner.giving, if isSelf and now < giveUntil then 1 else 0, 16, deltaTime)
 	local cargo = runner.character:FindFirstChild("CarriedCargo")
+	if cargo and runner.loaded == 0 then
+		Audio.at("CARGO_TAKE", root.Position, isSelf)
+	end
 	runner.loaded = towards(runner.loaded, if cargo then 1 else 0, 8, deltaTime)
 
 	local seat = root.CFrame.Rotation:Inverse()
@@ -378,6 +406,18 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 		runner.hang = StrideRules.hang(seat * (edge - root.Position))
 	end
 	runner.hanging = towards(runner.hanging, if edge then 1 else 0, if edge then 24 else 11, deltaTime)
+
+	-- The harness: the hand brings the clip to the ring. With gravity DOWN it lets go of it again, with gravity UP it stays.
+	local latch = HarnessLook.holdOf(player)
+	if latch and latch.reach > 0 then
+		local shoulder = root.CFrame:PointToWorldSpace(Vector3.new(1.2, 0.8, 0))
+		local grip = latch.ring:Lerp(root.CFrame:PointToWorldSpace(Vector3.new(0, -0.6, 0)), 0.46 * math.clamp(latch.locked / 0.35, 0, 1)) -- first the ring, then the middle of the strap
+		runner.latchAim = seat * (grip - shoulder)
+	end
+	local reaches = latch ~= nil and latch.reach > 0 and (isUp and not WorldRegistry.isStable(root.Position) or latch.locked < 0.55)
+	runner.latching = towards(runner.latching, if reaches then 1 else 0, if reaches then 26 else 9, deltaTime)
+	runner.drifting = towards(runner.drifting, if state == "ANCHORED" and isUp and not WorldRegistry.isStable(root.Position) then 1 else 0, 6, deltaTime)
+	runner.patting = if latch and not still then math.sin(math.pi * latch.pat) else 0
 
 	-- The steps: by the ground that was covered, and backwards for somebody who walks backwards.
 	local speed = flat.Magnitude / runner.size
@@ -394,11 +434,17 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 		if foot then
 			runner.first = foot
 		end
+		if foot or back and RunCycle.footfall(runner.phase, before) then
+			Footsteps.step(root, isSelf, runner.sprint)
+		end
 		if foot and runner.sprint > 0.25 then
 			puff(root.CFrame * Vector3.new(foot * 0.5, -2.9, 0.3), 2)
 		elseif runner.pull.Magnitude > SKID_PULL and flat.Magnitude > SKID_SPEED and now >= runner.puffAt then
 			runner.puffAt = now + SKID_PAUSE
 			puff(root.Position - Vector3.new(0, 2.9, 0), 3)
+			if isSelf then
+				Audio.play("SKID")
+			end
 		end
 	end
 	local windy = runner.flying > 0.5 and velocity.Magnitude > WIND_SPEED and not still and (isSelf or Quality.getLook().extras)
@@ -422,7 +468,7 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 		giving = runner.giving,
 		loaded = if held then 0 else runner.loaded,
 	}
-	local any = runner.run + runner.leaping + runner.hanging + runner.sprint + runner.flying + runner.vaulting + runner.giving + motion.loaded + dip
+	local any = runner.latching + runner.drifting + runner.patting + runner.run + runner.leaping + runner.hanging + runner.sprint + runner.flying + runner.vaulting + runner.giving + motion.loaded + dip
 	if any > 0.01 or motion.pull.Magnitude > 4 then
 		local cycle = RunCycle.pose(runner.phase, speed, runner.sprint, motion.loaded, if still then 1 else 0)
 		apply(runner, StrideRules.pose(motion), cycle, StrideRules.leap(velocity.Y, flat.Magnitude), runner.run * (1 - math.max(runner.vaulting, runner.hanging)))

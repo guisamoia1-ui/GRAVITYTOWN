@@ -485,7 +485,7 @@ function HudController.start()
 		anchorButton.Visible = ready or touch
 		local pressed = anchorButton.GuiState == Enum.GuiState.Press
 		gripRound.shade.BackgroundTransparency = if pressed then 0.75 elseif ready then 1 else 0.45
-		gripRound.text.Text = Strings.get(if anchored then "action.release" else "action.hold")
+		gripRound.text.Text = Strings.get(if anchored then "action.unlatch" else "action.hold")
 
 		local hanging = state.State == "HOOKED" or state.State == "LEDGE"
 		local another = state.State == "LEDGE" and HookSight.getTarget() ~= nil -- in UP the next edge may be taken from this one

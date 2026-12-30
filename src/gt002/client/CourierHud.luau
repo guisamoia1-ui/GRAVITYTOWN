@@ -35,6 +35,7 @@ local Discoveries = require(script.Parent.Discoveries)
 local FieldHud = require(script.Parent.FieldHud)
 local GearPanel = require(script.Parent.GearPanel)
 local LedgerPanel = require(script.Parent.LedgerPanel)
+local SoundPanel = require(script.Parent.SoundPanel)
 local MiniMap = require(script.Parent.MiniMap)
 local ObjectiveCard = require(script.Parent.ObjectiveCard)
 local ShiftGuide = require(script.Parent.ShiftGuide)
@@ -106,6 +107,9 @@ function CourierHud.interact()
 		return
 	elseif LedgerPanel.isOpen() then
 		LedgerPanel.close()
+		return
+	elseif SoundPanel.isOpen() then
+		SoundPanel.close()
 		return
 	end
 	if view.prompt then
@@ -248,6 +252,7 @@ function CourierHud.start()
 	MiniMap.onTap = toggleMap
 	TownMenu.onGear = GearPanel.toggle
 	TownMenu.onLedger = LedgerPanel.toggle
+	TownMenu.onSound = SoundPanel.toggle
 	ContractBoard.onGear(function(gearId)
 		ContractBoard.close()
 		GearPanel.open(gearId)
@@ -267,7 +272,7 @@ function CourierHud.start()
 		UptownStrings.setFaction(side)
 		UiKit.setSide(side)
 		wardShown = Regions.of(side).home -- everybody starts there and knows it
-		placePanels = { CityPlan.create(gui), GearPanel.create(gui), LedgerPanel.create(gui) }
+		placePanels = { CityPlan.create(gui), GearPanel.create(gui), LedgerPanel.create(gui), SoundPanel.create(gui) }
 	end
 	local unsavedSince: number? = nil
 	local purse: string?, purseUntil = nil, 0
@@ -500,7 +505,7 @@ function CourierHud.start()
 			place(fit, view)
 		end
 		local looking = Vista.isPlaying() or Descent.isPlaying()
-		local pageOpen = CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen()
+		local pageOpen = CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen() or SoundPanel.isOpen()
 		local boardOpen = ContractBoard.isOpen() or pageOpen or TrialGuide.isAsking()
 		-- On a phone the board takes the place of the card and of the messages, and the menu that of the card.
 		local roomForCard = not looking and not (fit.compact and boardOpen)

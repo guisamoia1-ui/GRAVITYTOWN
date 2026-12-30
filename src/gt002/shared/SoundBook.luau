@@ -1,0 +1,332 @@
+--!strict
+-- SoundBook: every sound of the town by name. Which group it belongs to, how far it carries, how often it may be heard, and
+-- of what it is made. Pure data and a few rules; Audio on each client plays it.
+--
+-- asset is the recorded sound of the final production and is empty until one exists with a licence and an upload that the
+-- creators have allowed (assets/audio/MANIFEST.json holds the queue with its prompts). Until then a cue is made here, out of
+-- the short sounds that every Roblox client carries (rbxasset://sounds): cut, played quicker or slower, filtered, and rung
+-- through a very short echo, which gives a dull knock the pitch of wood or brass. Nothing is uploaded for it.
+
+export type Group = "MUSIC" | "AMBIENCE" | "NPC_VOICE" | "FOLEY" | "ACTION" | "UI_ALERT" | "CINEMATIC"
+export type Layer = {
+	file: string,
+	speed: number,
+	volume: number,
+	after: number?, -- seconds
+	cut: { number }?, -- from and to, in seconds of the file
+	low: number?, -- keeps what is below this many Hz
+	high: number?, -- or what is above
+	ring: { number }?, -- Hz, and how much of it comes back (0 to 0.97)
+	fade: number?, -- seconds until it is gone, for what has no end of its own
+	glide: number?, -- the speed it moves to while it fades
+}
+export type Cue = {
+	group: Group,
+	takes: { { Layer } }, -- one of them each time, never the same twice in a row where there is more than one
+	asset: { string }?, -- of the final recording; nil: still to be made
+	near: number?, -- studs of full loudness
+	far: number?, -- studs after which it is silent
+	pause: number?, -- seconds before it may be heard again
+	loose: number?, -- how much its speed wanders, 0.06 is six per cent
+}
+
+local SoundBook = {}
+
+SoundBook.Groups = { "MUSIC", "AMBIENCE", "NPC_VOICE", "FOLEY", "ACTION", "UI_ALERT", "CINEMATIC" } :: { Group }
+-- What the sliders start with. Quiet: the hands and the warnings come first, music last.
+SoundBook.Defaults = { MASTER = 0.8, MUSIC = 0.45, AMBIENCE = 0.6, NPC_VOICE = 0.7, FOLEY = 0.7, ACTION = 0.8, UI_ALERT = 0.8, CINEMATIC = 0.7 } :: { [string]: number }
+-- What a player can move, in the order it is shown.
+SoundBook.Sliders = {
+	{ id = "MASTER", groups = { "MASTER" } },
+	{ id = "MUSIC", groups = { "MUSIC" } },
+	{ id = "AMBIENCE", groups = { "AMBIENCE" } },
+	{ id = "VOICES", groups = { "NPC_VOICE" } },
+	{ id = "EFFECTS", groups = { "ACTION", "FOLEY", "CINEMATIC" } },
+	{ id = "UI_ALERT", groups = { "UI_ALERT" } },
+} :: { { id: string, groups: { string } } }
+-- Voices that may sound at the same time in one group.
+SoundBook.Caps = { FOLEY = 10, ACTION = 14, UI_ALERT = 10, CINEMATIC = 8, AMBIENCE = 4, NPC_VOICE = 2, MUSIC = 0 } :: { [string]: number }
+
+local STEPS = "action_footsteps_plastic.mp3" -- four steps, each a heel and a sole
+local KNOCK, SPRING, RUSTLE = "action_jump_land.mp3", "action_jump.mp3", "action_get_up.mp3"
+local BELL, WIND, WATER, SPLASH, RUMBLE = "volume_slider.ogg", "action_falling.ogg", "action_swim.mp3", "impact_water.mp3", "impact_explosion_03.mp3"
+SoundBook.Files = { STEPS, KNOCK, SPRING, RUSTLE, BELL, WIND, WATER, SPLASH, RUMBLE }
+-- The files are not equally loud; with this, a volume means about the same for each of them.
+SoundBook.Gain = { [STEPS] = 1.6, [KNOCK] = 2.4, [SPRING] = 2, [RUSTLE] = 2.8, [BELL] = 0.9, [WIND] = 3, [WATER] = 3, [SPLASH] = 0.6, [RUMBLE] = 0.5 } :: { [string]: number }
+SoundBook.BELL_HZ = 390.2 -- the pitch of the bell when it is played as it is
+SoundBook.BELL, SoundBook.WIND, SoundBook.WATER = BELL, WIND, WATER
+
+local FEET = { { 0.045, 0.17 }, { 0.638, 0.795 }, { 1.236, 1.38 }, { 1.836, 1.975 } }
+
+-- One take for each of the four recorded steps.
+local function steps(make: (cut: { number }, index: number) -> { Layer }): { { Layer } }
+	local takes = {}
+	for index, cut in FEET do
+		table.insert(takes, make(cut, index))
+	end
+	return takes
+end
+
+SoundBook.Cues = {
+	-- the Gravity Lock Harness
+	GLH_LOCK = {
+		group = "ACTION", near = 6, far = 46, pause = 0.18, loose = 0.03,
+		takes = {
+			{
+				{ file = STEPS, cut = FEET[3], speed = 2.1, volume = 0.975, high = 700, ring = { 1000, 0.72 } },
+				{ file = KNOCK, speed = 2.5, volume = 0.546, after = 0.012, cut = { 0, 0.12 } },
+				{ file = STEPS, cut = FEET[1], speed = 1.55, volume = 0.78, after = 0.048, high = 400 },
+				{ file = BELL, speed = 3.9, volume = 0.0585, after = 0.05, fade = 0.2 },
+			},
+			{
+				{ file = STEPS, cut = FEET[2], speed = 2.25, volume = 0.975, high = 700, ring = { 960, 0.7 } },
+				{ file = KNOCK, speed = 2.7, volume = 0.52, after = 0.014, cut = { 0, 0.12 } },
+				{ file = STEPS, cut = FEET[4], speed = 1.6, volume = 0.78, after = 0.052, high = 400 },
+				{ file = BELL, speed = 4.1, volume = 0.052, after = 0.05, fade = 0.2 },
+			},
+			{
+				{ file = STEPS, cut = FEET[1], speed = 2.2, volume = 0.975, high = 700, ring = { 1000, 0.74 } },
+				{ file = KNOCK, speed = 2.4, volume = 0.546, after = 0.01, cut = { 0, 0.12 } },
+				{ file = STEPS, cut = FEET[2], speed = 1.5, volume = 0.78, after = 0.044, high = 400 },
+				{ file = BELL, speed = 3.7, volume = 0.0585, after = 0.05, fade = 0.2 },
+			},
+		},
+	},
+	GLH_RELEASE = {
+		group = "ACTION", near = 6, far = 38, pause = 0.18, loose = 0.04,
+		takes = {
+			{
+				{ file = STEPS, cut = FEET[4], speed = 2.9, volume = 1, high = 1500, ring = { 1000, 0.6 } },
+				{ file = SPRING, speed = 2.3, volume = 0.32, after = 0.03, high = 900 },
+				{ file = STEPS, cut = FEET[1], speed = 3.3, volume = 0.26, after = 0.09, high = 1500 },
+				{ file = STEPS, cut = FEET[2], speed = 3.3, volume = 0.22, after = 0.135, high = 1500 },
+				{ file = STEPS, cut = FEET[3], speed = 3.4, volume = 0.18, after = 0.185, high = 1500 },
+			},
+			{
+				{ file = STEPS, cut = FEET[2], speed = 3, volume = 1, high = 1500, ring = { 980, 0.62 } },
+				{ file = SPRING, speed = 2.45, volume = 0.32, after = 0.028, high = 900 },
+				{ file = STEPS, cut = FEET[3], speed = 3.2, volume = 0.26, after = 0.085, high = 1500 },
+				{ file = STEPS, cut = FEET[4], speed = 3.3, volume = 0.2, after = 0.14, high = 1500 },
+			},
+		},
+	},
+	GLH_TENSION = { -- a strap that slips a hair at a time
+		group = "FOLEY", near = 5, far = 24, pause = 3, loose = 0.08,
+		takes = {
+			{
+				{ file = STEPS, cut = FEET[4], speed = 1.2, volume = 0.3, low = 1500, ring = { 196, 0.9 }, fade = 0.3 },
+				{ file = STEPS, cut = FEET[3], speed = 1.1, volume = 0.22, after = 0.16, low = 1500, ring = { 207, 0.9 }, fade = 0.3 },
+				{ file = STEPS, cut = FEET[1], speed = 1.25, volume = 0.26, after = 0.27, low = 1500, ring = { 221, 0.9 }, fade = 0.35 },
+			},
+			{
+				{ file = STEPS, cut = FEET[2], speed = 1.15, volume = 0.28, low = 1500, ring = { 233, 0.9 }, fade = 0.3 },
+				{ file = STEPS, cut = FEET[4], speed = 1.2, volume = 0.24, after = 0.12, low = 1500, ring = { 214, 0.9 }, fade = 0.35 },
+			},
+		},
+	},
+	GLH_DENY = { group = "FOLEY", pause = 0.9, takes = { { { file = STEPS, cut = FEET[1], speed = 0.72, volume = 0.3, low = 900 } } } },
+
+	-- feet; one of them for every step that is drawn
+	FOOT_STONE = {
+		group = "FOLEY", near = 5, far = 34, loose = 0.06,
+		takes = steps(function(cut)
+			return { { file = STEPS, cut = cut, speed = 0.94, volume = 0.5, low = 5200 }, { file = KNOCK, cut = { 0, 0.09 }, speed = 1.5, volume = 0.05, low = 700 } }
+		end),
+	},
+	FOOT_WOOD = {
+		group = "FOLEY", near = 5, far = 36, loose = 0.06,
+		takes = steps(function(cut, index)
+			return { { file = STEPS, cut = cut, speed = 0.8, volume = 0.55, low = 2600, ring = { 128 + 9 * index, 0.62 }, fade = 0.24 }, { file = KNOCK, cut = { 0, 0.1 }, speed = 1.05, volume = 0.09, low = 600 } }
+		end),
+	},
+	FOOT_METAL = {
+		group = "FOLEY", near = 5, far = 40, loose = 0.05,
+		takes = steps(function(cut, index)
+			return { { file = STEPS, cut = cut, speed = 1.12, volume = 0.36, high = 350, ring = { 505 + 37 * index, 0.9 }, fade = 0.3 }, { file = STEPS, cut = cut, speed = 0.85, volume = 0.24, low = 1800 } }
+		end),
+	},
+	FOOT_GRASS = {
+		group = "FOLEY", near = 5, far = 26, loose = 0.1,
+		takes = {
+			{ { file = WATER, cut = { 0.42, 0.7 }, speed = 1.7, volume = 0.432, high = 1700, fade = 0.13 }, { file = KNOCK, cut = { 0, 0.09 }, speed = 0.9, volume = 0.108, low = 420 } },
+			{ { file = WATER, cut = { 1.6, 1.9 }, speed = 1.6, volume = 0.432, high = 1700, fade = 0.14 }, { file = KNOCK, cut = { 0, 0.09 }, speed = 0.96, volume = 0.108, low = 420 } },
+			{ { file = WATER, cut = { 3.1, 3.4 }, speed = 1.8, volume = 0.432, high = 1700, fade = 0.13 }, { file = KNOCK, cut = { 0, 0.09 }, speed = 0.86, volume = 0.108, low = 420 } },
+		},
+	},
+	LAND_SOFT = {
+		group = "FOLEY", near = 6, far = 40, pause = 0.15, loose = 0.06,
+		takes = { { { file = KNOCK, speed = 1.15, volume = 0.28, low = 2600 }, { file = STEPS, cut = FEET[2], speed = 0.8, volume = 0.476, after = 0.02, low = 4000 } } },
+	},
+	LAND_HARD = {
+		group = "FOLEY", near = 8, far = 60, pause = 0.2, loose = 0.05,
+		takes = {
+			{
+				{ file = KNOCK, speed = 0.78, volume = 0.72, low = 2200 },
+				{ file = RUMBLE, cut = { 0, 0.4 }, speed = 1.1, volume = 0.075, low = 160, fade = 0.28 },
+				{ file = STEPS, cut = FEET[3], speed = 2.4, volume = 0.24, after = 0.07, high = 1200, ring = { 940, 0.6 } },
+				{ file = STEPS, cut = FEET[1], speed = 2.7, volume = 0.15, after = 0.13, high = 1200, ring = { 1000, 0.6 } },
+			},
+		},
+	},
+	SKID = { group = "FOLEY", near = 5, far = 30, pause = 0.5, loose = 0.08, takes = { { { file = WATER, cut = { 0.9, 1.4 }, speed = 0.9, volume = 0.24, high = 700, fade = 0.24 } } } },
+
+	-- the hook
+	HOOK_CAST = {
+		group = "ACTION", pause = 0.1, loose = 0.03,
+		takes = {
+			{
+				{ file = SPRING, speed = 1.9, volume = 0.612, high = 300 },
+				{ file = STEPS, cut = FEET[2], speed = 2.6, volume = 0.612, high = 1200 },
+				{ file = WIND, cut = { 2, 2.6 }, speed = 2.4, volume = 0.54, high = 1500, fade = 0.3, glide = 3.4 },
+				{ file = STEPS, cut = FEET[3], speed = 3, volume = 0.18, after = 0.06, high = 1500 },
+				{ file = STEPS, cut = FEET[4], speed = 3.1, volume = 0.18, after = 0.1, high = 1500 },
+			},
+		},
+	},
+	HOOK_ATTACH = {
+		group = "ACTION", pause = 0.1, loose = 0.04,
+		takes = {
+			{
+				{ file = KNOCK, speed = 2.1, volume = 0.55, cut = { 0, 0.14 } },
+				{ file = STEPS, cut = FEET[1], speed = 1.7, volume = 0.55, high = 500, ring = { 780, 0.8 }, fade = 0.25 },
+				{ file = STEPS, cut = FEET[4], speed = 1.3, volume = 0.22, after = 0.05, low = 1200, ring = { 130, 0.93 }, fade = 0.5 },
+			},
+		},
+	},
+	HOOK_OVER = { group = "ACTION", pause = 0.1, loose = 0.05, takes = { { { file = KNOCK, speed = 1.15, volume = 0.26, after = 0.05 }, { file = RUSTLE, speed = 1.3, volume = 0.16 } } } },
+	VAULT = { group = "FOLEY", pause = 0.2, loose = 0.06, takes = { { { file = RUSTLE, speed = 1.45, volume = 0.396 }, { file = STEPS, cut = FEET[2], speed = 1, volume = 0.54, low = 2600, ring = { 150, 0.5 }, fade = 0.2 } } } },
+
+	-- parcels and paper
+	CARGO_TAKE = {
+		group = "ACTION", pause = 0.2, loose = 0.03,
+		takes = { { { file = KNOCK, speed = 1.5, volume = 0.312, ring = { 170, 0.5 }, fade = 0.22 }, { file = RUSTLE, speed = 1.25, volume = 0.264, after = 0.06 }, { file = STEPS, cut = FEET[3], speed = 2, volume = 0.24, after = 0.2, high = 900 } } },
+	},
+	CARGO_DROP = {
+		group = "ACTION", pause = 0.2, loose = 0.03,
+		takes = { { { file = KNOCK, speed = 0.95, volume = 0.4, low = 2400, ring = { 140, 0.55 }, fade = 0.26 }, { file = STEPS, cut = FEET[1], speed = 2.1, volume = 0.18, after = 0.11, high = 900 } } },
+	},
+	STAMP = {
+		group = "ACTION", pause = 0.1,
+		takes = { { { file = KNOCK, speed = 0.72, volume = 0.55, low = 3000 }, { file = STEPS, cut = FEET[2], speed = 1.9, volume = 0.35, high = 700 }, { file = RUSTLE, cut = { 0, 0.14 }, speed = 1.9, volume = 0.1, after = 0.08, high = 1500 } } },
+	},
+	PAID = {
+		group = "ACTION", pause = 0.2,
+		takes = { { { file = BELL, speed = 1.341, volume = 0.2, after = 0.06 }, { file = BELL, speed = 1.69, volume = 0.2, after = 0.15 }, { file = BELL, speed = 2.009, volume = 0.22, after = 0.24 }, { file = BELL, speed = 2.682, volume = 0.1, after = 0.34 } } },
+	},
+	REFUSED = { group = "UI_ALERT", pause = 0.25, takes = { { { file = BELL, speed = 0.62, volume = 0.22 }, { file = BELL, speed = 0.52, volume = 0.22, after = 0.13 } } } },
+	THUD = { -- something in the box has moved
+		group = "ACTION", pause = 0.2, loose = 0.05,
+		takes = { { { file = KNOCK, speed = 0.6, volume = 0.42, ring = { 120, 0.5 }, fade = 0.3 }, { file = KNOCK, speed = 2.6, volume = 0.18, after = 0.06 }, { file = KNOCK, speed = 3, volume = 0.12, after = 0.13 } } },
+	},
+	DIAL_LOCK = { group = "ACTION", takes = { { { file = KNOCK, speed = 1.9, volume = 0.18 }, { file = KNOCK, speed = 1.35, volume = 0.228, after = 0.07 }, { file = BELL, speed = 1.9, volume = 0.06, after = 0.09 } } } },
+	PASS = { group = "ACTION", takes = { { { file = RUSTLE, speed = 1.5, volume = 0.16 } } } },
+	PAGE = { group = "UI_ALERT", pause = 0.05, loose = 0.05, takes = { { { file = STEPS, cut = FEET[3], speed = 2.4, volume = 0.156, high = 900 } } } },
+
+	-- the clock of the town; once for every turn, whoever asks
+	CLOCK_WARN = {
+		group = "UI_ALERT", pause = 4,
+		takes = { { { file = BELL, speed = 0.671, volume = 0.3 }, { file = BELL, speed = 1.005, volume = 0.16, after = 0.01 }, { file = BELL, speed = 0.671, volume = 0.18, after = 0.72 } } },
+	},
+	CLOCK_BEAT = { group = "UI_ALERT", pause = 0.7, takes = { { { file = STEPS, cut = FEET[1], speed = 1.5, volume = 0.44, low = 3200, ring = { 330, 0.6 }, fade = 0.2 }, { file = BELL, speed = 0.503, volume = 0.11, fade = 0.4 } } } },
+	FLIP_UP = {
+		group = "CINEMATIC", pause = 5,
+		takes = {
+			{
+				{ file = WIND, cut = { 0, 4 }, speed = 0.7, volume = 1, low = 2400, fade = 1.7, glide = 1.9 },
+				{ file = RUMBLE, cut = { 0.1, 1.6 }, speed = 0.7, volume = 0.154, low = 130, fade = 1.3 },
+				{ file = BELL, speed = 0.503, volume = 0.352 },
+				{ file = BELL, speed = 0.754, volume = 0.308, after = 0.16 },
+				{ file = BELL, speed = 1.129, volume = 0.264, after = 0.32 },
+				{ file = RUSTLE, speed = 0.9, volume = 0.44, after = 0.1 },
+			},
+		},
+	},
+	FLIP_DOWN = {
+		group = "CINEMATIC", pause = 5,
+		takes = {
+			{
+				{ file = WIND, cut = { 4, 8 }, speed = 1.7, volume = 1, low = 2000, fade = 1.4, glide = 0.6 },
+				{ file = RUMBLE, cut = { 0.1, 1.6 }, speed = 0.62, volume = 0.198, low = 120, fade = 1.2 },
+				{ file = BELL, speed = 1.129, volume = 0.264 },
+				{ file = BELL, speed = 0.754, volume = 0.308, after = 0.16 },
+				{ file = BELL, speed = 0.503, volume = 0.396, after = 0.32 },
+			},
+		},
+	},
+
+	-- what stands in the town
+	MILL_TURN = {
+		group = "AMBIENCE", near = 12, far = 70, pause = 0.5, loose = 0.1,
+		takes = {
+			{ { file = STEPS, cut = FEET[1], speed = 0.62, volume = 0.5, low = 900, ring = { 92, 0.86 }, fade = 0.6 }, { file = WIND, cut = { 1, 2 }, speed = 0.8, volume = 0.5, low = 900, fade = 0.7 } },
+			{ { file = STEPS, cut = FEET[3], speed = 0.55, volume = 0.5, low = 900, ring = { 104, 0.88 }, fade = 0.7 }, { file = WIND, cut = { 5, 6 }, speed = 0.7, volume = 0.5, low = 900, fade = 0.8 } },
+		},
+	},
+	HAMMER = { group = "AMBIENCE", near = 7, far = 44, pause = 0.3, loose = 0.05, takes = { { { file = STEPS, cut = FEET[2], speed = 1.5, volume = 0.95, high = 400, ring = { 890, 0.88 }, fade = 0.4 }, { file = KNOCK, speed = 1.8, volume = 0.38 } } } },
+} :: { [string]: Cue }
+
+-- Rules ---------------------------------------------------------------------------------------------------------------
+
+-- Which step sounds on a floor: `walk` is what the ground says about itself, `material` the one of terrain.
+function SoundBook.footOn(walk: string?, material: Enum.Material?): string
+	if walk == "WOOD" or walk == "METAL" or walk == "GRASS" then
+		return "FOOT_" .. walk
+	elseif material == Enum.Material.Grass or material == Enum.Material.LeafyGrass or material == Enum.Material.Ground or material == Enum.Material.Mud then
+		return "FOOT_GRASS"
+	end
+	return "FOOT_STONE"
+end
+
+-- The take after `last`: any other one, `dice` from 0 to 1.
+function SoundBook.nextTake(count: number, last: number, dice: number): number
+	if count <= 1 then
+		return 1
+	end
+	local step = 1 + math.min(count - 2, math.floor(dice * (count - 1)))
+	return (last - 1 + step) % count + 1
+end
+
+-- What the clock says at this moment, once each: `said` is what it has said about the phase with this id.
+-- 10 to 6 seconds before the turn it warns, in the last five it beats, and at the turn it tells which way.
+export type Said = { phaseId: number, warned: boolean, beat: number }
+function SoundBook.clockSays(said: Said, phaseId: number, remaining: number, isUp: boolean): (Said, string?)
+	if phaseId ~= said.phaseId then
+		local first = said.phaseId < 0 -- somebody who has just come in did not see it turn
+		local follows = phaseId == said.phaseId + 1
+		local fresh = { phaseId = phaseId, warned = false, beat = 6 }
+		return fresh, if first or not follows then nil elseif isUp then "FLIP_UP" else "FLIP_DOWN"
+	end
+	if remaining <= 5 and remaining > 0 then
+		local beat = math.ceil(remaining)
+		if beat < said.beat then
+			return { phaseId = phaseId, warned = true, beat = beat }, "CLOCK_BEAT"
+		end
+	elseif remaining <= 10 and not said.warned then
+		return { phaseId = phaseId, warned = true, beat = said.beat }, "CLOCK_WARN"
+	end
+	return said, nil
+end
+
+-- Which piece of music fits: only after the wish has lasted, so that a hop over a rail changes nothing.
+export type Mood = { now: string, wish: string, since: number }
+function SoundBook.mood(mood: Mood, wish: string, deltaTime: number, patience: number): Mood
+	if wish == mood.now then
+		return { now = mood.now, wish = wish, since = 0 }
+	elseif wish ~= mood.wish then
+		return { now = mood.now, wish = wish, since = 0 }
+	end
+	local since = mood.since + deltaTime
+	return if since >= patience then { now = wish, wish = wish, since = 0 } else { now = mood.now, wish = wish, since = since }
+end
+
+-- Loudness at a distance: full within `near`, then falling, silent at `far`.
+function SoundBook.curve(near: number, far: number): { [number]: number }
+	local curve: { [number]: number } = {}
+	for step = 0, 8 do
+		local share = step / 8
+		curve[near + (far - near) * share] = (1 - share) ^ 2.2
+	end
+	return curve
+end
+
+return SoundBook

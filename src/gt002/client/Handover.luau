@@ -316,6 +316,7 @@ local function begin(receipt: any)
 	if carried then
 		Stride.give(HandoverRules.FLY_SECONDS)
 		Chimes.play("PASS")
+		task.delay(HandoverRules.FLY_SECONDS * 0.9, Chimes.play, "DROP")
 		task.spawn(bringParcel, show, carried.asset, carried.scale)
 	end
 end

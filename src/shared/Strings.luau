@@ -17,7 +17,8 @@ local en: { [string]: string } = {
 	["hud.sheltered"] = "SHELTERED",
 	["hud.syncing"] = "Syncing gravity…",
 
-	["action.hold"] = "Grip",
+	["action.hold"] = "Latch on",
+	["action.unlatch"] = "Unclip",
 	["action.release"] = "Let go",
 	["action.recover"] = "Back to safety",
 	["action.hook"] = "Hook",

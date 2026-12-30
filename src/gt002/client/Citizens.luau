@@ -661,6 +661,20 @@ function Citizens.talkers(from: Vector3, reach: number): { { place: Vector3, id:
 	return found
 end
 
+-- Those who do this work near this place, the nearest first.
+function Citizens.workers(from: Vector3, reach: number, act: string): { { place: Vector3, id: string } }
+	local found = {}
+	for _, person in people do
+		if person.figure and person.mode == "WORK" and person.spot and person.spot.act == act and (person.position - from).Magnitude < reach then
+			table.insert(found, { place = person.position, id = person.spot.id })
+		end
+	end
+	table.sort(found, function(a, b)
+		return (a.place - from).Magnitude < (b.place - from).Magnitude
+	end)
+	return found
+end
+
 -- For tests and for the notes of a build: how many walk, hurry, hold a ring or stand under cover right now.
 function Citizens.census(): { [string]: number }
 	local count: { [string]: number } = { shown = 0, covered = 0 }

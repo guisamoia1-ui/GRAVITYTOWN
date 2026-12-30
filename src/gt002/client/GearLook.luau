@@ -3,7 +3,7 @@
 -- the server keeps on the avatar and changes nothing but lamps, the plaque, the line and the rings on this screen.
 --
 --   wrist           the lamp is on while its courier steers through the air
---   belt            LOCKED and lit while the line holds a ring, OPEN otherwise; the line itself runs to that ring
+--   belt            LOCKED and lit while the line holds a ring, OPEN otherwise; the line itself is drawn by HarnessLook
 --   cradle          the lamp is on while something fragile is under the glass
 --   chest           the rings turn faster and leave two threads of wind behind while the core lifts
 
@@ -12,7 +12,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Gear = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Gear"))
-local WorldRegistry = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("WorldRegistry"))
+
 local UptownArt = require(script.Parent.UptownArt)
 local UptownStrings = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("UptownStrings"))
 
@@ -21,56 +21,21 @@ type Rig = {
 	gear: string,
 	lit: boolean?,
 	angle: number,
-	line: { beam: Beam, from: Attachment, to: Attachment, hook: BasePart }?,
-	reach: number, -- 0 the line is in the reel, 1 it is at the ring
-	ring: Vector3,
 	wind: { Trail },
 }
 
 local GEAR_TAG = "CourierGear"
 local SEEN_FROM = 140 -- studs; further away nobody can tell
 local LIT, UNLIT = Color3.fromRGB(255, 158, 38), Color3.fromRGB(150, 88, 28)
-local THROW_SECONDS, REEL_SECONDS = 0.1, 0.22
+
 local IDLE_TURN, LIFT_TURN = 0.5, 15 -- radians a second
 local LIFT_SPEED = 6 -- studs/s upwards
-local REEL_AT = Vector3.new(-0.6, 0.03, 0.8)
+
 
 local GearLook = {}
 
 local rigs: { [Instance]: Rig } = {}
 
-local function newLine(model: Model): any
-	local origin = model.PrimaryPart
-	if origin == nil then
-		return nil
-	end
-	local from = Instance.new("Attachment")
-	from.Name = "LineFrom"
-	from.Position = REEL_AT
-	from.Parent = origin
-	local hook = Instance.new("Part")
-	hook.Name = "LineHook"
-	hook.Size = Vector3.new(0.16, 0.34, 0.1)
-	hook.Color = Color3.fromRGB(199, 154, 75)
-	hook.Material = Enum.Material.Metal
-	hook.Anchored, hook.CanCollide, hook.CanQuery, hook.CanTouch, hook.CastShadow = true, false, false, false, false
-	hook.Transparency = 1
-	hook.Parent = model
-	local to = Instance.new("Attachment")
-	to.Parent = hook
-	local beam = Instance.new("Beam")
-	beam.Name = "Line"
-	beam.Attachment0, beam.Attachment1 = from, to
-	beam.Width0, beam.Width1 = 0.09, 0.09
-	beam.FaceCamera = true
-	beam.Segments = 1
-	beam.Color = ColorSequence.new(Color3.fromRGB(176, 180, 178))
-	beam.LightInfluence = 0.8
-	beam.Transparency = NumberSequence.new(0)
-	beam.Enabled = false
-	beam.Parent = hook
-	return { beam = beam, from = from, to = to, hook = hook }
-end
 
 local function newWind(model: Model): { Trail }
 	local trails: { Trail } = {}
@@ -112,27 +77,6 @@ local function light(rig: Rig, on: boolean)
 	end
 end
 
-local function drawLine(rig: Rig, root: BasePart, held: boolean, deltaTime: number)
-	local line = rig.line
-	if line == nil then
-		return
-	end
-	local anchor = if held then WorldRegistry.getAnchor(tostring(root:GetAttribute("GT_AnchorId"))) else nil
-	if anchor then
-		rig.ring = anchor.part.Position
-		rig.reach = math.min(1, rig.reach + deltaTime / THROW_SECONDS)
-	else
-		rig.reach = math.max(0, rig.reach - deltaTime / REEL_SECONDS)
-	end
-	local shown = rig.reach > 0
-	line.beam.Enabled = shown
-	line.hook.Transparency = if shown then 0 else 1
-	if shown then
-		local start = line.from.WorldPosition
-		local tip = start:Lerp(rig.ring, rig.reach)
-		line.hook.CFrame = if (rig.ring - start).Magnitude > 0.1 then CFrame.lookAt(tip, rig.ring) * CFrame.Angles(math.pi / 2, 0, 0) else CFrame.new(tip)
-	end
-end
 
 local function turnRings(rig: Rig, lifting: boolean, deltaTime: number)
 	rig.angle = (rig.angle + deltaTime * (if lifting then LIFT_TURN else IDLE_TURN)) % (2 * math.pi)
@@ -162,7 +106,7 @@ local function show(rig: Rig, deltaTime: number, from: Vector3)
 		return
 	elseif item.slot == "ANCHOR" then
 		light(rig, state == "ANCHORED")
-		drawLine(rig, root, state == "ANCHORED", deltaTime)
+
 	elseif item.slot == "CORE" then
 		local lifting = state == "FREE" and root.AssemblyLinearVelocity.Y > LIFT_SPEED
 		light(rig, lifting)
@@ -184,9 +128,7 @@ local function add(model: Instance)
 		model = model,
 		gear = gear,
 		angle = 0,
-		line = if slot == "ANCHOR" then newLine(model) else nil,
-		reach = 0,
-		ring = Vector3.zero,
+
 		wind = if slot == "CORE" then newWind(model) else {},
 	}
 end

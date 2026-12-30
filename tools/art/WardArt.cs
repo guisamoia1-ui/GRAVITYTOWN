@@ -13,6 +13,7 @@ using System.Web.Script.Serialization;
 public static partial class OldUptown
 {
     class Style { public string Floor, Wall, Trim, Top, Under, Beam, Edge, Pier; public string Far; }
+    public static string FloorOf(string style) { return Styles[style].Floor; }
     static readonly Dictionary<string, Style> Styles = new Dictionary<string, Style>
     {
         { "OLD_UPTOWN", new Style { Floor = "StonePaving", Wall = "BrickRed", Trim = "Stone", Top = "RoofMetal", Under = "WoodLight", Beam = "EnamelTeal", Edge = "CopperMetal", Pier = "BrickRed", Far = "#a5644a" } },

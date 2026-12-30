@@ -265,7 +265,7 @@ public static partial class OldUptown
     // A signal mast stands in a stone foot, held by a brass collar and four stays with their eyes in the ground.
     static void MastOf(CityKit k)
     {
-        k.Box(CityKit.Stone, -2, 0, -2, 2, 0.6, 2, "d"); k.Box(CityKit.Ashlar, -1.5, 0.6, -1.5, 1.5, 1.7, 1.5, "d"); k.Tube(CityKit.Brass, V(0, 1.7, 0), V(0, 2.4, 0), 1.0, 0.86, 12, true); foreach (double y in new double[] { 8, 20, 29 }) k.Tube(CityKit.Brass, V(0, y, 0), V(0, y + 0.45, 0), 0.72 - y * 0.008, 0.72 - y * 0.008, 10, true);
+        k.Box(CityKit.Stone, -2, 0, -2, 2, 0.6, 2, "d"); k.Box("Ashlar", -1.5, 0.6, -1.5, 1.5, 1.7, 1.5, "d"); k.Tube(CityKit.Brass, V(0, 1.7, 0), V(0, 2.4, 0), 1.0, 0.86, 12, true); foreach (double y in new double[] { 8, 20, 29 }) k.Tube(CityKit.Brass, V(0, y, 0), V(0, y + 0.45, 0), 0.72 - y * 0.008, 0.72 - y * 0.008, 10, true);
         k.Tube(CityKit.Wood, V(0, 1.7, 0), V(0, 34, 0), 0.66, 0.34, 12, false); k.Ball(CityKit.Brass, 0, 34.3, 0, 0.5, 0.6, 0.5, 9, 6);
         foreach (double y in new double[] { 14, 24 }) { double h = y == 14 ? 6 : 4.4; k.Tube(CityKit.Wood, V(-h, y, 0.5), V(h, y, 0.5), 0.26, 0.26, 8, true); foreach (double e in new double[] { -1, 1 }) { k.Tube(CityKit.Brass, V(e * h, y, 0.5), V(e * (h + 0.35), y, 0.5), 0.32, 0.2, 8, true); k.Bar(CityKit.Iron, V(e * h * 0.55, y, 0.5), V(0, y + 2.6, 0), 0.1); } }
         k.Colour("#cbb287"); foreach (double u in new double[] { -6, 6 }) { k.Tube(CityKit.Paint, V(u, 14, 0.5), V(u * 0.73, 24, 0.5), 0.06, 0.06, 5, false); k.Tube(CityKit.Paint, V(u * 0.73, 24, 0.5), V(0, 32.6, 0), 0.06, 0.06, 5, false); }

@@ -218,6 +218,52 @@ function GearArt.holster(character: Model)
 	rig.Parent = character
 end
 
+-- The Gravity Lock Harness of everybody: the belt with its reel, and the clip that HarnessLook sends to a ring. Whoever has
+-- bought a better belt wears that one instead and keeps the clip. It is no item of a slot and costs nothing.
+local CLIPPED = CFrame.new(0.58, -0.25, 0.71)
+
+function GearArt.belt(character: Model, bought: boolean)
+	local wanted = if bought then "CLIP" else "BELT"
+	local worn = character:FindFirstChild("GravityHarness")
+	if worn and worn:GetAttribute("Look") == wanted then
+		return
+	end
+	local limb = character:FindFirstChild("LowerTorso") or character:FindFirstChild("Torso")
+	if not (limb and limb:IsA("BasePart")) then
+		return
+	elseif worn then
+		worn:Destroy()
+	end
+	local fit = GearArt.fit(limb.Size, if limb.Name == "Torso" then Vector3.new(WAIST.X, limb.Size.Y, WAIST.Z) else WAIST)
+	local rig = Instance.new("Model")
+	rig.Name = "GravityHarness"
+	rig:SetAttribute("Look", wanted)
+	local origin = newPart("Origin", Vector3.one * 0.2)
+	origin.Transparency = 1
+	origin:SetAttribute("Fit", fit)
+	origin.Parent = rig
+	rig.PrimaryPart = origin
+	for _, mark in { { "Belt", "GearHarness", CFrame.identity }, { "Clip", "GearHarnessClip", CLIPPED } } :: { { any } } do
+		if mark[1] == "Belt" and bought then
+			continue
+		end
+		local place = newPart(mark[1], Vector3.one * 0.2)
+		place.Transparency = 1
+		place:SetAttribute("Asset", mark[2])
+		place:SetAttribute("Scale", if mark[1] == "Belt" then fit else (fit.X + fit.Z) / 2)
+		hang(origin, place, stretch(mark[3], fit))
+		CollectionService:AddTag(place, ORIGIN_TAG)
+	end
+	local place = CFrame.new(0, if limb.Name == "Torso" then -limb.Size.Y / 2 + 0.2 else 0, 0)
+	rig:PivotTo(limb.CFrame * place)
+	local weld = Instance.new("Weld")
+	weld.Name = "LimbWeld"
+	weld.Part0, weld.Part1 = limb, origin
+	weld.C0 = place
+	weld.Parent = origin
+	rig.Parent = character
+end
+
 -- What the back shows while a cargo of this kind is on it: nothing that would stand in the box, and no bedroll in its place.
 local function variantOf(gearId: string, carried: string?): string?
 	if carried == nil then

@@ -11,6 +11,7 @@ local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityConfig = require(GravityLab:WaitForChild("GravityConfig"))
 local HookRules = require(GravityLab:WaitForChild("HookRules"))
 local Chimes = require(script.Parent.Chimes)
+local Nudge = require(script.Parent.Nudge)
 local Quality = require(script.Parent.Quality)
 local UptownArt = require(script.Parent.UptownArt)
 
@@ -220,6 +221,7 @@ local function show(rig: Rig, isSelf: boolean, deltaTime: number)
 			spark(rig.edge)
 			if isSelf then
 				Chimes.play("BITE")
+				Nudge.dip(0.3)
 			end
 		end
 	else
