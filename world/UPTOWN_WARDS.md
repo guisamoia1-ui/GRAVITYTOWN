@@ -3,6 +3,8 @@
 > O que **existe e funciona** na build mais nova. O planejamento dos 16 bairros continua na [topologia](UPTOWN_TOPOLOGY.md).
 > `OPEN` quer dizer: tem rua, colisão, rotas de ida e volta, checkpoint e trabalho pago, e passou na suíte `WARD`. Não quer dizer aprovado pelos criadores.
 
+> **30/12/2026, GT-B02:** as plantas mudaram. Área, entradas e desenho atual de cada bairro estão em [Uptown reconstruída](GT-B02-UPTOWN-REBUILT.md). Os trabalhos e as pessoas desta tabela continuam os mesmos, com um a mais: **Glass for the Station**, que sai do Dispatch para a Rooflight Station.
+
 **Build L: 16 de 16 bairros abertos,** com os mesmos trabalhos da build K. Os 22 portões entre eles são percorridos pela suíte `LINKS` com carga normal, frágil, pesada e expressa.
 
 | Bairro | Distrito | Estado | Trabalho que sai dele | Pessoas com nome |

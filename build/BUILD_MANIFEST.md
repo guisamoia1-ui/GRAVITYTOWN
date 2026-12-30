@@ -22,6 +22,7 @@ Nenhuma destas é apagada, renomeada ou refeita. Uma correção gera outra build
 | Q · R | sem arquivo próprio | GT-W01 · GT-W02 | `46e350a` · `8208861` | não gerados à parte | só no Git (D-FAST-02) |
 | **S** | `GravityTown-GTW03-preview.zip` → `GravityTown-GTW03-preview.rbxlx` | GT-W03, com Q e R | `a19480f` | lugar `ed61ebf0fc2b1c13d60a308b71aa785e95ba5abdbe72b05d4b7a76c8b4ecc491` · ZIP `a6d2123d683b7cf005501a2156ab373882650e15464a7ba10dcdf89c7533dd3d` | candidata local: as duas cidades e The Divide |
 | **T1** | `GravityTown-GTB01-T1-preview.zip` → `GravityTown-GTB01-T1-preview.rbxlx` | GT-B01 / T1 | `9af3850` | lugar `23098ac5ca2c039dd01444d51bc189bf1b916a39b97ad596c65080a4792539ec` · ZIP `7541477c921dab66e7856752f608802401db470b134dfd72ddfc1c8a442573e7` | candidata local, para o playtest da T1 |
+| **T2.A-X** | `GravityTown-GTB02-T2AX-preview.zip` → `GravityTown-GTB02-T2AX-preview.rbxlx` | GT-B02 / T2.A-X | `@CODE@` | lugar `@PLACE@` · ZIP `@ZIP@` | candidata local: Uptown reconstruída, moradores, gancho nos 31 bairros, relógio e mapa novos, prólogo, queda e Gravity Convergence |
 | **T1.5** | `GravityTown-GTB01-T15-preview.zip` → `GravityTown-GTB01-T15-preview.rbxlx` | GT-B01 / T1.5 | `ca2218d` | lugar `1612f2c5389ac1acdf6ad32576360606997b560c59ebac20d6dff17cc766f73b` · ZIP `8c7bcf1b6d61b305f4ce5dac366a308feaff23f04b41e09c3886b396ae655514` | candidata local: a T1 inteira, com corrida nova, gancho e rota nos telhados |
 
 ## A partir da S, o arquivo vem compactado
@@ -33,6 +34,8 @@ O lugar passou de 104,8 MB, o limite do GitHub por arquivo. O repositório guard
 | `GravityTown-GTW03-preview.zip` (Deflate, .NET `ZipFile`, nível Optimal) | 32.848.199 | `a6d2123d683b7cf005501a2156ab373882650e15464a7ba10dcdf89c7533dd3d` |
 | `GravityTown-GTB01-T1-preview.rbxlx` | 80.196.107 | `23098ac5ca2c039dd01444d51bc189bf1b916a39b97ad596c65080a4792539ec` |
 | `GravityTown-GTB01-T1-preview.zip` (mesmo método) | 20.001.421 | `7541477c921dab66e7856752f608802401db470b134dfd72ddfc1c8a442573e7` |
+| `GravityTown-GTB02-T2AX-preview.rbxlx` | @PLACEB@ | `@PLACE@` |
+| `GravityTown-GTB02-T2AX-preview.zip` (mesmo método) | @ZIPB@ | `@ZIP@` |
 | `GravityTown-GTB01-T15-preview.rbxlx` | 81.118.952 | `1612f2c5389ac1acdf6ad32576360606997b560c59ebac20d6dff17cc766f73b` |
 | `GravityTown-GTB01-T15-preview.zip` (mesmo método) | 20.229.064 | `8c7bcf1b6d61b305f4ce5dac366a308feaff23f04b41e09c3886b396ae655514` |
 

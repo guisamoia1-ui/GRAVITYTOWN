@@ -44,7 +44,7 @@ return function(t: any)
 	end)
 
 	test("who is out on the street when it turns is led along it to the next roof, or to a pad that lifts them on", function()
-		local roofs = { places.dispatch, places.mara, places.clock, places.garden, places.marketFront, places.shelter, places.awning, places.mouth, places.mouthWest, places.porch }
+		local roofs = { places.dispatch, places.mara, places.clock, places.garden, places.marketFront, places.shelter, places.awning, places.mouth, places.mouthWest, places.porch, places.arcadeWest }
 		for _, target in { Vector3.new(-246, 91, -55), Vector3.new(90, 0, -21), Vector3.new(-160, -16, 73) } do
 			local way = Wayfinder.to(Atlas.map, target, "UP") :: any
 			for _, from in { places.street, places.launch, places.corner, places.square, Vector3.new(-44, 0, -4), Vector3.new(-44, 0, 3), Vector3.new(-22, 0, 0) } do

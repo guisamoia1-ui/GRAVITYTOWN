@@ -42,8 +42,8 @@ end
 TrialRules.Beats = {
 	-- First Dispatch: a sealed pouch, by hand, from the desk to the head porter deep in the hall.
 	beat(1, "TAKE", Vector3.new(-6, 0, 6.8), "Clerk", "POUCH"),
-	beat(1, "GIVE", Vector3.new(-32, 0, 71), "Hand10", ""),
-	beat(1, "ASK", Vector3.new(-32, 0, 71), "Hand10"),
+	beat(1, "GIVE", Vector3.new(-33.4, 0, 73.4), "Hand10", ""),
+	beat(1, "ASK", Vector3.new(-33.4, 0, 73.4), "Hand10"),
 	-- The Loose Parcel: up on the footbridge, by the hook or by the stair and the gallery.
 	beat(2, "TAKE", Vector3.new(-20, 22, 109.6), nil, "CRATE"),
 	beat(2, "GIVE", Vector3.new(-36, 0, 93), "Inspector", ""),
