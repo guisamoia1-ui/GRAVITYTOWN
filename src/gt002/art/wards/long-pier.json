@@ -8,7 +8,7 @@
   "sections": [
     { "frame": [0, 0, 0, 0], "do": [
       ["gate", "HARBOR_LINE", "ROOFLINE", "LONG_PIER", [-498, 96, 17], [-498, 96, 24], [-503, -477, 95.4, 107, 19.9, 21.2]],
-      ["way", "HarborViaduct", [-490, 96, 20.6], [-490, 96, 190], { "wide": 26, "cover": "l", "coverWide": 10, "lamps": 30, "rings": 34, "arches": -10, "span": 34 }],
+      ["way", "HarborViaduct", [-490, 96, 20.6], [-490, 96, 190], { "mat": "StonePaving", "wide": 26, "cover": "l", "coverWide": 10, "lamps": 30, "rings": 34, "arches": -10, "span": 34 }],
       ["draw", "rails", -487, -480.4, 95.5, 96.05, 22, 188, {}],
       ["prop", "Locomotive", -483.7, 96.1, 118, 90, {}], ["prop", "MailWagon", -483.7, 96.1, 90, 90, {}], ["prop", "MailWagon", -483.7, 96.1, 70, 90, {}],
       ["ground", "Quay", 96, [
@@ -21,7 +21,7 @@
         ["room", -476, -450, 172, 190, { "dir": "+z", "terminal": "CREW_MESS", "person": ["Dorrit", "CafeRegular"], "sign": "sign.crewmess", "goods": ["GoodsShelf", "Oven", "GoodsShelf"], "sides": ["Barrels", "Barrels"], "pool": "HA HB HD" }],
         ["row", -450, -380, 174, 190, { "dir": "+z" }],
         ["cover", -550, -530, 300, 333.4, {}]
-      ], { "wall": 46 }],
+      ], { "wall": 46, "mat": "StonePaving" }],
       ["prop", "Hangar", -556, 96, 246, 180, {}], ["prop", "HarborCrane", -424, 96, 268, 0, { "scale": 0.7 }],
       ["prop", "GreatCargo", -452, 96, 232, 0, {}], ["prop", "CrateStack", -470, 96, 246, 20, {}], ["prop", "CrateStack", -440, 96, 214, 0, {}], ["prop", "Lashed", -404, 96, 222, 90, {}], ["prop", "Cart", -500, 96, 222, 40, {}], ["prop", "NetRack", -404, 96, 250, 90, {}],
       ["draw", "rails", -487, -480.4, 95.5, 96.05, 204, 286, {}],
@@ -40,7 +40,7 @@
         ["row", -546, -503, 512, 528, { "dir": "-z" }],
         ["room", -503, -477, 512, 530, { "dir": "-z", "terminal": "BERTH_TWO", "person": ["Halloran", "Greengrocer"], "sign": "sign.berth2", "goods": ["RopeShelf", "GoodsShelf", "RopeShelf"], "sides": ["Desk", "Winch"], "pool": "HA HD HB" }],
         ["row", -477, -434, 512, 528, { "dir": "-z" }]
-      ], { "wall": 40 }],
+      ], { "wall": 40, "mat": "StonePaving" }],
       ["prop", "Lighthouse", -462, 96, 481, 0, {}], ["prop", "Windsock", -526, 96, 470, 0, {}],
       ["checkpoint", "CP_LONG_PIER", -508, 96.1, 456, 8, 6],
 

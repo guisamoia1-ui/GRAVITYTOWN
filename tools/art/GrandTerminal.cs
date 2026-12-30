@@ -556,7 +556,10 @@ public static partial class OldUptown
         foreach (double x in new double[] { HallWest - 2, HallEast + 2 }) { k.F = KitFrame.Facing(x, -62, x < 0 ? 44 : 150, x < 0 ? -90 : 90, false); List<Opening> four = new List<Opening>(); for (int i = 0; i < 4; i++) four.Add(new Opening(4 + i * 25.6, 25 + i * 25.6, 0, 48, 10.5)); k.Wall(Ashlar, 0, 0, 106, 53, 0, four); foreach (Opening o in four) { k.Reveal(Ashlar, o, 0, 6, false); k.Ring(Trim, (o.U0 + o.U1) / 2, o.Spring, 10.5, 11.6, 0, 0.6, 0, 180, 16, 1); } World(k); }
         // the viaducts of the two tracks
         foreach (double x in new double[] { 21.5, 42.4 }) { k.Box(Ashlar, x - 5.2, -7, 150, x + 5.2, -0.05, 300, "b"); Track(k, x, 130, 300); foreach (double s in new double[] { -5, 5 }) { k.Box(Trim, x + s - 0.5, -0.1, 132, x + s + 0.5, 2.6, 300, "d"); } }
-        for (double z = 162; z < 300; z += 26) k.Box(Ashlar, 15, -80, z - 2.6, 49, -7, z + 2.6, "td"); for (double z = 152; z < 298; z += 26) foreach (double x in new double[] { 15.5, 48.5 }) { k.F = KitFrame.Facing(x, -7, x < 30 ? z : z + 20, x < 30 ? -90 : 90, false); RingBoth(k, Trim, 10, -10, 9, 10.4, 0.5, 0, 180, 12, 1); World(k); }
+        for (double z = 162; z < 300; z += 26) k.Box(Ashlar, 15, -48, z - 2.6, 49, -7, z + 2.6, "td"); for (double z = 152; z < 298; z += 26) foreach (double x in new double[] { 15.5, 48.5 }) { k.F = KitFrame.Facing(x, -7, x < 30 ? z : z + 20, x < 30 ? -90 : 90, false); RingBoth(k, Trim, 10, -10, 9, 10.4, 0.5, 0, 180, 12, 1); World(k); }
+        // and the mouth of the tunnel in which they leave the city (WORLD-04 A: the line goes on into the next rock)
+        k.F = KitFrame.Facing(57, -9, 299, 180, false); List<Opening> mouths = new List<Opening> { new Opening(9.2, 20, 9, 25, 5.4), new Opening(30.1, 40.9, 9, 25, 5.4) }; k.Wall(Ashlar, 0, 0, 50, 36, 0, mouths); foreach (Opening o in mouths) { k.Reveal(Ashlar, o, 0, 4, false); k.Ring(Trim, (o.U0 + o.U1) / 2, o.Spring, 5.4, 7, 0, 0.5, 0, 180, 12, 1); }
+        World(k); k.Box(Dark, 10, -1, 304, 54, 20, 305, ""); k.Box(Ashlar, 6, -9, 299.2, 58, -7, 304, ""); k.Box(Trim, 6, 26.6, 298, 58, 28.4, 305, ""); foreach (double x in new double[] { 8, 32, 56 }) { k.Box(Trim, x - 1.6, -9, 297.6, x + 1.6, 30, 304, ""); k.Ball(Gilt, x, 31.4, 300.6, 1.5, 1.5, 1.5, 10, 7); }
     }
 
     static List<double[]> BeltPath()

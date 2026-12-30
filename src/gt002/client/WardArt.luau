@@ -25,8 +25,9 @@ local UptownArt = require(script.Parent.UptownArt)
 local CHECK_SECONDS = 0.25
 local FETCH_STUDS = 420 -- from here on its data is asked for, so that it is here before it is needed
 local NEUTRAL_STUDS = 190 -- the same two for a neutral ward: nobody who arrives in their own city waits for the drawings of another place
-local PREPARE_STUDS = 260 -- from here on its models are built: more than four seconds of the quickest way in
-local SHOW_STUDS, HIDE_STUDS = 72, 90
+local PREPARE_STUDS = 300 -- from here on its models are built: more than four seconds of the quickest way in
+local SHOW_STUDS = { LOW = 80, BALANCED = 120, HIGH = 160 } -- the terraces lie open to each other: one looks a long way across them
+local LEAVE_STUDS = 25 -- so much further away it is a silhouette again
 local OPPOSITE_STUDS = 24 -- from the neutral ground; on the way down to it one already looks out
 local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forgotten
 local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street furniture is drawn; houses always are
@@ -286,6 +287,7 @@ end
 
 local function update(eye: Vector3, avatar: Vector3)
 	local here = Atlas.wardAt(avatar)
+	local show = SHOW_STUDS[Quality.getLevel()]
 	local far: { [State]: number } = {}
 	for _, state in states do
 		far[state] = math.min(Atlas.distanceTo(state.id, eye), Atlas.distanceTo(state.id, avatar))
@@ -301,12 +303,12 @@ local function update(eye: Vector3, avatar: Vector3)
 			task.spawn(prepare, state)
 		elseif state.stage == "FAR" and distance < reach and not state.asked then
 			task.spawn(fetch, state)
-		elseif state.stage == "READY" and distance < SHOW_STUDS then
+		elseif state.stage == "READY" and distance < show then
 			task.spawn(place, state)
 		elseif state.stage == "READY" and distance > RELEASE_STUDS then
 			release(state)
 		elseif state.stage == "SHOWN" then
-			if distance > HIDE_STUDS then
+			if distance > show + LEAVE_STUDS then
 				remove(state)
 			else
 				updateSmall(state, eye, here ~= state.id)
@@ -396,20 +398,31 @@ function WardArt.start()
 			end)
 		end
 		local eager = os.clock()
-		local silhouettes = {}
-		for _, state in states do
-			table.insert(silhouettes, `Far{state.id}`)
+		local camera = workspace.CurrentCamera
+		local eye = if camera then camera.CFrame.Position else Vector3.zero
+		local nearest = table.clone(states)
+		table.sort(nearest, function(a, b)
+			return Atlas.distanceTo(a.id, eye) < Atlas.distanceTo(b.id, eye)
+		end)
+		local waiting = #nearest
+		for _, state in nearest do -- each appears as soon as it is here, the nearest first
+			local name = `Far{state.id}`
+			task.spawn(function()
+				local ok, meshes = pcall(function()
+					return if UptownArt.bring({ name }) then UptownArt.getMeshes(name) else {}
+				end)
+				for _, mesh in if ok then meshes else {} do -- one that does not come is missing from the view, and nothing else
+					local part = mesh:Clone()
+					part.CastShadow = false
+					part.LocalTransparencyModifier = if state.stage == "SHOWN" then 1 else 0
+					part.Parent = dress
+					table.insert(state.far, part)
+				end
+				waiting -= 1
+			end)
 		end
-		UptownArt.bring(silhouettes) -- one that does not come is missing from the view, and nothing else
-		for _, state in states do
-			local ok, meshes = pcall(UptownArt.getMeshes, `Far{state.id}`)
-			for _, mesh in if ok then meshes else {} do
-				local part = mesh:Clone()
-				part.CastShadow = false
-				part.LocalTransparencyModifier = if state.stage == "SHOWN" then 1 else 0
-				part.Parent = dress
-				table.insert(state.far, part)
-			end
+		while waiting > 0 do
+			task.wait()
 		end
 		task.spawn(showOpposite, side, dress)
 		if RunService:IsStudio() then

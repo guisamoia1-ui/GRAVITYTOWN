@@ -8,7 +8,7 @@
   "sections": [
     { "frame": [0, 0, 0, 0], "do": [
       ["gate", "BONDED_STAIR", "LONG_PIER", "BONDED_STORES", [-383, 96, 238.5], [-376, 96, 238.5], [-380.1, -378.8, 95.4, 107, 234, 256]],
-      ["way", "BondRamp", [-379.4, 96, 245], [-332, 80, 245], { "wide": 22, "cover": "r", "coverWide": 10, "level": 3, "lamps": 24, "rings": 22, "arches": 30, "span": 24 }],
+      ["way", "BondRamp", [-379.4, 96, 245], [-332, 80, 245], { "mat": "StonePaving", "wide": 22, "cover": "r", "coverWide": 10, "level": 3, "lamps": 24, "rings": 22, "arches": 30, "span": 24 }],
       ["ground", "Bond", 80, [
         ["cover", -332, -320, 190, 322, {}],
         ["open", -320, -231, 202, 310, { "lamps": 30, "rings": 32, "bollards": 28, "trees": 40 }],
@@ -22,7 +22,7 @@
         ["row", -332, -290, 322, 340, { "dir": "-z" }],
         ["room", -290, -262, 322, 342, { "dir": "-z", "terminal": "WAREHOUSE_NINE", "person": ["Ingram", "Greengrocer"], "sign": "sign.warehouse9", "goods": ["GoodsShelf", "CrateStack", "GoodsShelf"], "sides": ["CrateStack", "Sacks"], "pool": "HA HD" }],
         ["row", -262, -219, 322, 340, { "dir": "-z" }]
-      ], { "wall": 50 }],
+      ], { "wall": 50, "mat": "StonePaving" }],
       ["prop", "HarborCrane", -300, 80, 218, 0, { "scale": 0.62 }], ["prop", "GreatCargo", -262, 80, 226, 0, {}], ["prop", "GreatCargo", -276, 80, 288, 90, {}], ["prop", "CrateStack", -248, 80, 236, 10, {}], ["prop", "CrateStack", -306, 80, 280, 0, {}], ["prop", "Scales", -300, 80, 296, 0, {}], ["prop", "Lashed", -246, 80, 282, 0, {}],
       ["checkpoint", "CP_BOND_STREET", -290, 80.1, 196, 8, 6], ["checkpoint", "CP_THE_CAGE", -250, 80.1, 316, 8, 6],
       ["person", "Weigher", "TownsfolkSimple", -276, 80, 257, 0, { "groups": ["Person4"] }], ["person", "Porter", "TownsfolkSimple", -225, 80, 250, 90, { "groups": ["Person0"] }],

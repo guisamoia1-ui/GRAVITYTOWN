@@ -14,8 +14,14 @@ public static partial class OldUptown
         double a = turn * Math.PI / 180; double[] o = f.Point(V(x, y, z)), w = f.Turn(V(Math.Sin(a), 0, Math.Cos(a))); return new KitFrame(o[0], o[1], o[2], f.U, w);
     }
 
+    // How many triangles each kind of piece costs; tools/weigh-art.ps1 prints it.
+    public static readonly Dictionary<string, int> Weight = new Dictionary<string, int>();
+    static int weighed;
+    static void Weigh(CityKit k, string kind) { int n = 0; foreach (GltfMesh m in k.Meshes.Values) n += m.Triangles.Count; int was; Weight.TryGetValue(kind, out was); Weight[kind] = was + n - weighed; weighed = n; }
+
     static CityKit ShellOpen(WardPlan plan)
     {
+        weighed = 0;
         CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 77 + 5);
         foreach (WardPiece p in plan.Pieces)
         {
@@ -35,6 +41,7 @@ public static partial class OldUptown
                 case "SPAN": Viaduct(k, p, s); break;
                 case "DRAW": Drawn(k, x, y, z, look, mat, s, p); break;
             }
+            Weigh(k, "shell " + p.Kind + " " + (p.Kind == "BOX" || p.Kind == "ROOF" || p.Kind == "WALL" || p.Kind == "DRAW" || p.Kind == "FLOOR" ? look : ""));
         }
         return Finish(k);
     }
@@ -91,9 +98,9 @@ public static partial class OldUptown
         int n = Math.Max(1, (int)Math.Round(run / 10));
         for (int i = 0; i <= n; i++)
         {
-            double w = Math.Max(0.45, Math.Min(run - 0.45, run * i / n)), v = at(w); k.Box(post, -0.42, v + 0.5, w - 0.42, 0.42, v + tall + 0.1, w + 0.42, "d"); k.Box(CityKit.Brass, -0.5, v + tall + 0.05, w - 0.5, 0.5, v + tall + 0.25, w + 0.5, "d"); k.Ball(CityKit.Brass, 0, v + tall + 0.65, w, 0.42, 0.42, 0.42, 7, 5);
+            double w = Math.Max(0.45, Math.Min(run - 0.45, run * i / n)), v = at(w); k.Box(post, -0.42, v + 0.5, w - 0.42, 0.42, v + tall + 0.1, w + 0.42, "d"); k.Box(CityKit.Brass, -0.5, v + tall + 0.05, w - 0.5, 0.5, v + tall + 0.25, w + 0.5, "d"); k.Ball(CityKit.Brass, 0, v + tall + 0.65, w, 0.44, 0.44, 0.44, 6, 3);
             if (i == n || run < 6) continue; double step = run / n; for (int j = 1; j < 4; j++) { double m = Math.Min(run - 0.3, w + step * j / 4); k.Box(CityKit.Petrol, -0.1, at(m) + 0.6, m - 0.1, 0.1, at(m) + tall - 0.3, m + 0.1, "td"); }
-            if (i % 2 == 0) { double m = w + step * 0.375; KitFrame f = k.F; foreach (double turn in new double[] { 90, -90 }) { k.F = Side(f, 0, at(m) + tall * 0.55 - 0.62, m, turn); k.Ring(CityKit.Brass, 0, 0, 0.36, 0.52, -0.06, 0.08, 0, 360, 9, 1); } k.F = f; }
+            if (i % 2 == 0) { double m = w + step * 0.375; KitFrame f = k.F; foreach (double turn in new double[] { 90, -90 }) { k.F = Side(f, 0, at(m) + tall * 0.55 - 0.62, m, turn); k.Ring(CityKit.Brass, 0, 0, 0.36, 0.52, -0.06, 0.08, 0, 360, 7, 1); } k.F = f; }
         }
     }
 
@@ -107,15 +114,17 @@ public static partial class OldUptown
         if (tall < 7 || half < 5) { k.Face(stone, V(-half, 0, 0), V(half, 0, 0), V(half, tall - 0.5, 0), V(-half, tall - 0.5, 0)); Hang(k, half, tall, 0.05, tall); return; }
         int bays = Math.Max(1, (int)Math.Round(half * 2 / 15)); double bay = half * 2 / bays, pier = 1.5; List<Opening> holes = new List<Opening>(); bool arched = tall > 9.5 && bay > 9;
         if (arched) for (int i = 0; i < bays; i++) { double c = -half + bay * (i + 0.5), r = bay / 2 - pier - 0.6, rise = Math.Min(r, tall * 0.4); holes.Add(new Opening(c - r, c + r, 0, tall - 2.3, rise)); }
-        k.Wall(stone, -half, 0, half, tall - 0.5, 0, holes);
-        foreach (Opening h in holes) { k.Reveal(s.Trim, h, 0, 1.1, false); double[] q = { h.U0, h.U1 }; k.Face(stone, V(h.U0, 0, -1.1), V(h.U1, 0, -1.1), V(h.U1, tall - 1.4, -1.1), V(h.U0, tall - 1.4, -1.1)); double c = (h.U0 + h.U1) / 2, r = (h.U1 - h.U0) / 2; k.Ring(s.Trim, c, h.Spring, r, r + 0.75, 0, 0.22, 0, 180, 10, h.Rise / r); }
-        for (int i = 0; i <= bays; i++) { double c = Math.Max(-half + pier * 0.5, Math.Min(half - pier * 0.5, -half + bay * i)); k.Box(stone, c - pier * 0.5, 0, 0, c + pier * 0.5, tall - 1.2, 0.75, "bdt"); k.Box(s.Trim, c - pier * 0.5 - 0.15, tall - 1.7, 0, c + pier * 0.5 + 0.15, tall - 1.1, 0.95, "b"); }
+        if (distant) { k.Face(stone, V(-half, 0, 0), V(half, 0, 0), V(half, tall - 0.5, 0), V(-half, tall - 0.5, 0)); foreach (Opening h in holes) { double c = (h.U0 + h.U1) / 2, r = (h.U1 - h.U0) / 2; double[][] arch = new double[8][]; arch[0] = V(h.U0, 0, 0.12); arch[1] = V(h.U1, 0, 0.12); for (int i = 0; i < 6; i++) { double g = i * Math.PI / 5; arch[2 + i] = V(c + Math.Cos(g) * r, h.Spring + Math.Sin(g) * h.Rise, 0.12); } k.Face("Recess", arch); } }
+        else k.Wall(stone, -half, 0, half, tall - 0.5, 0, holes);
+        if (!distant) foreach (Opening h in holes) { k.Reveal(s.Trim, h, 0, 1.1, false); double[] q = { h.U0, h.U1 }; k.Face(stone, V(h.U0, 0, -1.1), V(h.U1, 0, -1.1), V(h.U1, tall - 1.4, -1.1), V(h.U0, tall - 1.4, -1.1)); double c = (h.U0 + h.U1) / 2, r = (h.U1 - h.U0) / 2; k.Ring(s.Trim, c, h.Spring, r, r + 0.75, 0, 0.22, 0, 180, 10, h.Rise / r); }
+        for (int i = 0; i <= bays; i++) { double c = Math.Max(-half + pier * 0.5, Math.Min(half - pier * 0.5, -half + bay * i)); k.Box(stone, c - pier * 0.5, 0, 0, c + pier * 0.5, tall - 1.2, 0.75, "bdt"); if (!distant) k.Box(s.Trim, c - pier * 0.5 - 0.15, tall - 1.7, 0, c + pier * 0.5 + 0.15, tall - 1.1, 0.95, "b"); }
         Hang(k, half, tall, 0.35, tall * 0.8);
     }
+    static bool distant; // drawn for the view from another ward
     // green that hangs over the coping
     static void Hang(CityKit k, double half, double tall, double w, double most)
     {
-        for (double u = -half + k.Between(1, 9); u < half - 1.5; u += k.Between(7, 20)) { double wide = k.Between(2.2, 5); for (double a = -wide / 2; a < wide / 2; a += 1.5) { double r = k.Between(0.8, 1.3); k.Ball(CityKit.Leaf, u + a, tall + 0.7, w + 0.35, r * 1.2, r * 0.8, r, 6, 4); k.Ivy(u + a, tall + 0.2, w + 0.35, Math.Min(most, k.Between(2, 8)), 1.6); } }
+        for (double u = -half + k.Between(1, 9); u < half - 1.5; u += k.Between(7, 20)) { double wide = k.Between(2.2, 5); if (distant) { k.Ball(CityKit.Leaf, u, tall - 0.2, w + 0.35, wide * 0.6, k.Between(1.4, 2.6), 0.9, 5, 2); continue; } for (double a = -wide / 2; a < wide / 2; a += 2.1) { double r = k.Between(0.85, 1.3); k.Ball(CityKit.Leaf, u + a, tall + 0.6, w + 0.35, r * 1.5, r * 0.85, r, 6, 3); double drop = Math.Min(most, k.Between(2, 8)), at = u + a; for (double v = 0.4; v < drop; v += 1.15) { double q = 0.78 * (1 - 0.55 * v / drop); at += k.Between(-0.35, 0.35); k.Ball(CityKit.Leaf, at, tall - v, w + 0.4, q, 0.95, q * 0.55, 5, 2); } } }
     }
 
     // --- covers -------------------------------------------------------------------------------------------------------------
@@ -144,10 +153,10 @@ public static partial class OldUptown
     // A teal column on a stone foot, with curved arms along the cover and into it.
     static void IronColumn(CityKit k, WardPiece p, double x, double y, double z, Style s)
     {
-        string beam = s.Beam; k.Box(s.Trim, -0.75, -y, -0.75, 0.75, -y + 1.3, 0.75, "d"); k.Tube(beam, V(0, -y + 1.3, 0), V(0, -y + 2.4, 0), 0.5, 0.33, 8, false); k.Tube(beam, V(0, -y + 2.4, 0), V(0, y, 0), 0.3, 0.26, 8, false);
-        foreach (double v in new double[] { -y + 2.4, y - 3.4 }) k.Tube(CityKit.Brass, V(0, v, 0), V(0, v + 0.24, 0), 0.42, 0.42, 8, true); k.Box(beam, -0.45, y - 0.5, -0.45, 0.45, y, 0.45, "t");
+        string beam = s.Beam; k.Box(s.Trim, -0.75, -y, -0.75, 0.75, -y + 1.3, 0.75, "d"); k.Tube(beam, V(0, -y + 1.3, 0), V(0, -y + 2.4, 0), 0.5, 0.33, 6, false); k.Tube(beam, V(0, -y + 2.4, 0), V(0, y, 0), 0.3, 0.26, 6, false);
+        foreach (double v in new double[] { -y + 2.4, y - 3.4 }) k.Tube(CityKit.Brass, V(0, v, 0), V(0, v + 0.24, 0), 0.42, 0.42, 6, true); k.Box(beam, -0.45, y - 0.5, -0.45, 0.45, y, 0.45, "t");
         bool alongX = WardPlan.Str(p.More, "axis", "x") == "x"; string into = WardPlan.Str(p.More, "in", ""); List<double[]> arms = new List<double[]>(); arms.Add(alongX ? V(1, 0, 0) : V(0, 0, 1)); arms.Add(alongX ? V(-1, 0, 0) : V(0, 0, -1)); if (into != "") { double e = into[0] == '+' ? 1 : -1; arms.Add(into[1] == 'x' ? V(e, 0, 0) : V(0, 0, e)); }
-        foreach (double[] a in arms) { double[] last = V(0, y - 3.2, 0); for (int i = 1; i <= 4; i++) { double g = i * Math.PI / 8, r = 2.7; double[] now = V(a[0] * r * (1 - Math.Cos(g)), y - 3.2 + 3.0 * Math.Sin(g), a[2] * r * (1 - Math.Cos(g))); k.Bar(beam, last, now, 0.17); last = now; } }
+        foreach (double[] a in arms) { double[] last = V(0, y - 3.2, 0); for (int i = 1; i <= 3; i++) { double g = i * Math.PI / 6, r = 2.7; double[] now = V(a[0] * r * (1 - Math.Cos(g)), y - 3.2 + 3.0 * Math.Sin(g), a[2] * r * (1 - Math.Cos(g))); k.Bar(beam, last, now, 0.17); last = now; } }
     }
 
     // A stone pillar with half an arch to each side.
@@ -159,9 +168,9 @@ public static partial class OldUptown
         for (int e = -1; e <= 1; e += 2)
         {
             if (end == (e < 0 == alongX ? "-" : "+")) continue; double[] from = V(e * 0.9, spring, 0);
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < 4; i++)
             {
-                double g0 = i * Math.PI / 12, g1 = (i + 1) * Math.PI / 12, u0 = e * (0.9 + reach * (1 - Math.Cos(g0))), u1 = e * (0.9 + reach * (1 - Math.Cos(g1))), v0 = spring + rise * Math.Sin(g0), v1 = spring + rise * Math.Sin(g1);
+                double g0 = i * Math.PI / 8, g1 = (i + 1) * Math.PI / 8, u0 = e * (0.9 + reach * (1 - Math.Cos(g0))), u1 = e * (0.9 + reach * (1 - Math.Cos(g1))), v0 = spring + rise * Math.Sin(g0), v1 = spring + rise * Math.Sin(g1);
                 foreach (double w in new double[] { -half, half }) { double[] a = V(u0, v0, w), b = V(u1, v1, w), c = V(u1, y, w), d = V(u0, y, w); if (e > 0 == w > 0) k.Face(stone, a, b, c, d); else k.Face(stone, d, c, b, a); }
                 double[] m = V(u0, v0, -half), n = V(u1, v1, -half), o = V(u1, v1, half), q = V(u0, v0, half); if (e > 0) k.Face(s.Trim, m, n, o, q); else k.Face(s.Trim, q, o, n, m);
             }
@@ -215,7 +224,7 @@ public static partial class OldUptown
         List<double[]> line = (List<double[]>)p.More["line"]; double foot = WardPlan.Num(p.More, "foot", -40), span = WardPlan.Num(p.More, "span", 40), length = WardPlan.Num(p.More, "length", 100), half = p.X - 0.5; string stone = s.Trim == "WhiteStone" ? "WhiteStone" : "Ashlar";
         double[] o = p.F.Point(V(0, -p.Y, -p.Z)); double low = p.Y * 2 - 1, climb = line[line.Count - 1][1]; double[] start = p.F.Point(V(0, -p.Y + (climb < 0 ? low - 0 : 1), -p.Z)); k.F = new KitFrame(start[0], climb < 0 ? o[1] + 1 - climb : o[1] + 1, start[2], p.F.U, p.F.W); // y 0 is the paving at the near end
         Func<double, double> deck = delegate(double z) { for (int i = 1; i < line.Count; i++) if (z <= line[i][0]) return line[i - 1][1] + (line[i][1] - line[i - 1][1]) * (z - line[i - 1][0]) / Math.Max(0.01, line[i][0] - line[i - 1][0]); return climb; };
-        int bays = Math.Max(1, (int)Math.Round(length / span)); double bay = length / bays, pier = Math.Min(3.6, bay * 0.11); const int steps = 12;
+        int bays = Math.Max(1, (int)Math.Round(length / span)); double bay = length / bays, pier = Math.Min(3.6, bay * 0.11); int steps = distant ? 6 : 12;
         for (int b = 0; b < bays; b++)
         {
             double z0 = bay * b + pier, z1 = bay * (b + 1) - pier, r = (z1 - z0) / 2, crown = Math.Min(deck(z0), deck(z1)) - 3, rise = Math.Min(r, bay > 90 ? r * 0.55 : r * 0.9); double spring = crown - rise, mid = (z0 + z1) / 2;
@@ -233,7 +242,7 @@ public static partial class OldUptown
         for (int b = 0; b <= bays; b++)
         {
             double z = bay * b, a = b == 0 ? 0 : z - pier, c = b == bays ? length : z + pier, top = deck(z) - 0.9, r = (bay - pier * 2) / 2, crownL = Math.Min(deck(Math.Max(0, z - bay + pier)), deck(z)) - 3, crownR = Math.Min(deck(z), deck(Math.Min(length, z + bay - pier))) - 3, spring = Math.Min(b == 0 ? 1e9 : crownL, b == bays ? 1e9 : crownR) - Math.Min(r, bay > 90 ? r * 0.55 : r * 0.9);
-            double bottom = Math.Min(foot, spring - 8); k.Box(stone, -half, bottom, a, half, top, c, "td"); k.Box(s.Trim, -half - 0.5, spring - 1.2, a - (b == 0 ? 0 : 0.4), half + 0.5, spring, c + (b == bays ? 0 : 0.4)); k.Box(stone, -half - 0.9, bottom, a - 0.2, half + 0.9, spring - 7, c + 0.2, "d"); if (spring - 7 < bottom) continue; k.Box(s.Trim, -half - 1.1, spring - 7.4, a - 0.4, half + 1.1, spring - 6.8, c + 0.4);
+            double bottom = Math.Min(Math.Max(foot, deck(z) - WardPlan.PierDeep), spring - 8); k.Box(stone, -half, bottom, a, half, top, c, "td"); k.Box(s.Trim, -half - 0.5, spring - 1.2, a - (b == 0 ? 0 : 0.4), half + 0.5, spring, c + (b == bays ? 0 : 0.4)); k.Box(stone, -half - 0.9, bottom, a - 0.2, half + 0.9, spring - 7, c + 0.2, "d"); if (spring - 7 < bottom) continue; k.Box(s.Trim, -half - 1.1, spring - 7.4, a - 0.4, half + 1.1, spring - 6.8, c + 0.4);
         }
         foreach (double e in new double[] { -1, 1 }) Hang2(k, e, half, length, deck);
     }

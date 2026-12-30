@@ -40,12 +40,12 @@ public class Rock
     public static Rock Grow(string root, List<WardPlan> open, List<WardPlan> others)
     {
         JavaScriptSerializer json = new JavaScriptSerializer(); Dictionary<string, object> extra = (Dictionary<string, object>)json.DeserializeObject(File.ReadAllText(Path.Combine(root, "src/gt002/art/rock.json"), Encoding.UTF8));
-        List<WardPiece> ground = new List<WardPiece>(), room = new List<WardPiece>(), around = new List<WardPiece>(); List<double[]> islets = new List<double[]>();
+        List<WardPiece> ground = new List<WardPiece>(), walls = new List<WardPiece>(), room = new List<WardPiece>(), around = new List<WardPiece>(); List<double[]> islets = new List<double[]>();
         foreach (object item in (object[])extra["ground"]) { double[] b = Row(item); ground.Add(Block(b[0], b[1], b[4] - 1, b[4], b[2], b[3])); }
         foreach (object item in (object[])extra["islets"]) islets.Add(Row(item));
         foreach (WardPlan plan in open)
         {
-            foreach (WardPiece p in plan.Pieces) { bool floor = p.Kind == "FLOOR" || p.Kind == "RAMP"; if (floor && WardPlan.Str(p.More, "rock", "") == "True") ground.Add(p); if (floor || p.Kind == "ZONE") room.Add(p); }
+            foreach (WardPiece p in plan.Pieces) { bool floor = p.Kind == "FLOOR" || p.Kind == "RAMP"; if (floor && WardPlan.Str(p.More, "rock", "") == "True") ground.Add(p); if (floor || p.Kind == "ZONE") room.Add(p); if (p.Kind == "WALL" && p.Look == "retain" && p.Y > 2) walls.Add(p); }
             islets.AddRange(plan.Islets); foreach (WardGate g in plan.Gates) room.Add(g.Box);
         }
         foreach (WardPlan plan in others) foreach (WardPiece p in plan.Pieces) if (p.Solid) around.Add(p);
@@ -53,7 +53,7 @@ public class Rock
         foreach (WardPiece p in ground) { double[] q = p.Reach(0); for (int a = 0; a < 3; a++) { low[a] = Math.Min(low[a], p.F.O[a] - q[a]); high[a] = Math.Max(high[a], p.F.O[a] + q[a]); } }
         foreach (double[] s in islets) { low[0] = Math.Min(low[0], s[0] - s[3]); high[0] = Math.Max(high[0], s[0] + s[3]); low[2] = Math.Min(low[2], s[2] - s[3]); high[2] = Math.Max(high[2], s[2] + s[3]); low[1] = Math.Min(low[1], s[1] - s[4]); high[1] = Math.Max(high[1], s[1]); }
         r.X0 = Math.Floor((low[0] - 60) / 16) * 16; r.Z0 = Math.Floor((low[2] - 60) / 16) * 16; r.Y0 = Math.Floor((low[1] - 330) / 16) * 16; r.NX = (int)((high[0] + 60 - r.X0) / Cell) + 1; r.NZ = (int)((high[2] + 60 - r.Z0) / Cell) + 1; r.NY = (int)((high[1] + 24 - r.Y0) / Cell) + 1; r.cols = r.NX * r.NZ;
-        r.Columns(ground); r.Fill(islets, D(extra["low"])); foreach (WardPiece p in room) r.Carve(p, 2.5, p.Kind == "ZONE" ? 1 : 15, 0); foreach (WardPiece p in around) r.Carve(p, 11, 11, 11);
+        r.Columns(ground, walls); r.Fill(islets, D(extra["low"])); foreach (WardPiece p in room) r.Carve(p, 2.5, p.Kind == "ZONE" ? 1 : 15, 0); foreach (WardPiece p in around) r.Carve(p, 11, 11, 11);
         foreach (object item in (object[])extra["carve"]) { double[] b = Row(item); r.Carve(Block(b[0], b[1], b[2], b[3], b[4], b[5]), 0, 0, 0); }
         r.Loose(); r.Dress(); return r;
     }
@@ -72,7 +72,7 @@ public class Rock
         return d;
     }
 
-    void Columns(List<WardPiece> ground)
+    void Columns(List<WardPiece> ground, List<WardPiece> walls)
     {
         foot = new bool[cols]; top = new double[cols]; for (int c = 0; c < cols; c++) top[c] = -1e9;
         foreach (WardPiece p in ground)
@@ -80,13 +80,25 @@ public class Rock
             double[] q = p.Reach(0); int i0 = (int)((p.F.O[0] - q[0] - X0) / Cell), i1 = (int)((p.F.O[0] + q[0] - X0) / Cell), k0 = (int)((p.F.O[2] - q[2] - Z0) / Cell), k1 = (int)((p.F.O[2] + q[2] - Z0) / Cell);
             for (int k = k0; k <= k1; k++) for (int i = i0; i <= i1; i++) { double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell; double? y = WardPlan.TopAt(p, x, z); if (y == null) continue; int c = Col(i, k); foot[c] = true; top[c] = Math.Max(top[c], y.Value - 4.2); }
         }
+        // Before a retaining wall the hillside begins at its foot, so that its arches are seen; behind it the rock stays clear of it.
+        double[] sill = new double[cols]; for (int c = 0; c < cols; c++) sill[c] = 1e9;
+        foreach (WardPiece p in walls)
+        {
+            string way = WardPlan.Str(p.More, "out", "+z"); bool ends = way[1] == 'x'; double sign = way[0] == '+' ? 1 : -1, deep = ends ? p.X : p.Z, half = ends ? p.Z : p.X, foot0 = p.F.O[1] - p.Y + 1.5, head = p.F.O[1] + p.Y; double[] q = p.Reach(12);
+            int i0 = Math.Max(0, (int)((p.F.O[0] - q[0] - X0) / Cell)), i1 = Math.Min(NX - 1, (int)((p.F.O[0] + q[0] - X0) / Cell)), k0 = Math.Max(0, (int)((p.F.O[2] - q[2] - Z0) / Cell)), k1 = Math.Min(NZ - 1, (int)((p.F.O[2] + q[2] - Z0) / Cell));
+            for (int k = k0; k <= k1; k++) for (int i = i0; i <= i1; i++)
+                {
+                    double[] l = p.Local(new double[] { X0 + (i + 0.5) * Cell, p.F.O[1], Z0 + (k + 0.5) * Cell }); double out_ = (ends ? l[0] : l[2]) * sign - deep, along = Math.Abs(ends ? l[2] : l[0]) - half; int c = Col(i, k); if (out_ < -5 || out_ > 9 || along > (out_ > 0 ? 3 : 0)) continue; double toe = Math.Max(foot0, head - 15 - 5 * Noise(i / 9.0, 21, k / 9.0));
+                    if (foot[c]) { if (top[c] > toe && top[c] < p.F.O[1] + p.Y + 2) top[c] = toe; } else sill[c] = Math.Min(sill[c], toe);
+                }
+        }
         int[] near = new int[cols]; double[] away = Distance(foot, near); const double close = 34; bool[] wide = new bool[cols], outside = new bool[cols]; for (int c = 0; c < cols; c++) { wide[c] = away[c] < close; outside[c] = !wide[c]; }
         double[] back = Distance(outside, null); region = new bool[cols]; for (int c = 0; c < cols; c++) { double x = c % NX, z = c / NX, more = 11 + 6 * Noise(x / 9, 3, z / 9) + 4 * Noise(x / 3.5, 7, z / 3.5); region[c] = foot[c] || wide[c] && back[c] > close - more; }
         // hillside: between terraces the height goes over from one to the other; at the rim it falls off
-        double[] h = new double[cols]; for (int c = 0; c < cols; c++) h[c] = foot[c] ? top[c] : top[near[c]];
-        for (int round = 0; round < 260; round++) { double[] next = (double[])h.Clone(); for (int c = 0; c < cols; c++) { if (foot[c] || !wide[c]) continue; double sum = 0; int n = 0; foreach (int e in new int[] { c - 1, c + 1, c - NX, c + NX }) if (e >= 0 && e < cols && wide[e]) { sum += h[e]; n++; } if (n > 0) next[c] = sum / n; } h = next; }
+        double[] h = new double[cols]; for (int c = 0; c < cols; c++) h[c] = foot[c] ? top[c] : sill[c] < 1e8 ? sill[c] : top[near[c]];
+        for (int round = 0; round < 260; round++) { double[] next = (double[])h.Clone(); for (int c = 0; c < cols; c++) { if (foot[c] || !wide[c] || sill[c] < 1e8) continue; double sum = 0; int n = 0; foreach (int e in new int[] { c - 1, c + 1, c - NX, c + NX }) if (e >= 0 && e < cols && wide[e]) { sum += h[e]; n++; } if (n > 0) next[c] = sum / n; } h = next; }
         bool[] beyond = new bool[cols]; for (int c = 0; c < cols; c++) beyond[c] = !region[c]; inner = Distance(beyond, null);
-        for (int c = 0; c < cols; c++) if (region[c] && !foot[c]) top[c] = h[c] - 5 * (1 - Math.Exp(-away[c] / 7)) - 6 * Math.Exp(-inner[c] / 5) + 1.8 * Noise(c % NX / 2.7, 11, c / NX / 2.7);
+        for (int c = 0; c < cols; c++) if (region[c] && !foot[c]) top[c] = h[c] - (sill[c] < 1e8 ? 0 : 5 * (1 - Math.Exp(-away[c] / 7))) - 6 * Math.Exp(-inner[c] / 5) + 1.8 * Noise(c % NX / 2.7, 11, c / NX / 2.7);
         // islands: how far in their middle is, and how high they stand
         int[] island = new int[cols]; int count = 0; List<double> most = new List<double>(); List<List<double>> tops = new List<List<double>>(); most.Add(0); tops.Add(null);
         for (int c = 0; c < cols; c++) if (region[c] && island[c] == 0) { count++; most.Add(0); tops.Add(new List<double>()); Queue<int> line = new Queue<int>(); line.Enqueue(c); island[c] = count; while (line.Count > 0) { int a = line.Dequeue(); most[count] = Math.Max(most[count], inner[a]); if (foot[a]) tops[count].Add(top[a]); foreach (int e in new int[] { a - 1, a + 1, a - NX, a + NX }) if (e >= 0 && e < cols && region[e] && island[e] == 0) { island[e] = count; line.Enqueue(e); } } }

@@ -9,10 +9,11 @@ public static partial class OldUptown
     // The great things that make the skyline are drawn in full; of the others only what is large.
     static readonly HashSet<string> Skyline = new HashSet<string>(new string[] { "GreatClock", "SortingHall", "AscentGate", "GlassDome", "GreatGlasshouse", "WhitePalace", "Observatory", "Hangar", "HarborCrane", "Airship", "SkyLift", "WindmillSmall", "WaterTower", "Lighthouse", "GrandStation", "StabiliserRing", "BellTower", "WhiteTower", "GreatFall", "Colonnade", "TriumphArch", "HeadHouse", "RailStation", "GreatChimney", "Rotunda" });
 
-    static CityKit FarOpen(WardPlan plan)
+    static CityKit FarOpen(WardPlan plan) { distant = true; try { return FarOpenOf(plan); } finally { distant = false; } }
+    static CityKit FarOpenOf(WardPlan plan)
     {
         CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 13 + 1); string stone = s.Trim == "WhiteStone" ? "WhiteStone" : "Ashlar";
-        foreach (WardPiece p in plan.Pieces)
+        weighed = 0; foreach (WardPiece p in plan.Pieces)
         {
             k.F = p.F; double x = p.X, y = p.Y, z = p.Z, size = Math.Max(x, z) * 2; string look = p.Look ?? "", mat = p.Material == null || p.Material == "" ? null : p.Material;
             switch (p.Kind)
@@ -21,17 +22,19 @@ public static partial class OldUptown
                 case "FLOOR": case "RAMP": if (look == "lawn") k.Box("Lawn", -x, -y, -z, x, y - 0.4, z, "dtfblr".Replace("t", "")); else k.Box(mat ?? s.Floor, -x, p.Kind == "RAMP" || look == "way" ? -y - Math.Min(9, WardPlan.Num(p.More, "skirt", 3)) : -y, -z, x, y, z); break;
                 case "WALL": if (look == "retain") Retain(k, p, x, y, z, s); else if (size > 9) k.Box(mat ?? s.Wall, -x, -y, -z, x, y, z, "d"); break;
                 case "ROOF": if (look == "riser" || size < 12) break; k.Box(look == "arcade" ? s.Trim : "RoofTeal", -x, -y, -z, x, y + (look == "arcade" ? 0 : 0.8), z); break;
-                case "BOX": if (look == "attic") Attic(k, x, y, z, mat ?? s.Wall, s); else if (look == "pillar" && size > 1) k.Box(stone, -x, -y, -z, x, y, z, "td"); break;
+                case "BOX": if (look == "attic") FarHouse(k, p, s); else if (look == "pillar" && size > 1) k.Box(stone, -x, -y, -z, x, y, z, "td"); break;
                 case "RAIL": if (Math.Max(x, z) > 6) k.Box(p.Tall == 0 ? CityKit.Petrol : s.Trim, -Math.Max(0.35, x), -y, -Math.Max(0.35, z), Math.Max(0.35, x), y, Math.Max(0.35, z), "d"); break;
                 case "SPAN": Viaduct(k, p, s); break;
                 case "DRAW": if (look == "water" || look == "fall") Drawn(k, x, y, z, look, mat, s, p); break;
             }
+            Weigh(k, "far " + p.Kind + " " + (p.Kind == "HOUSE" ? "" : look));
         }
         foreach (WardModule m in plan.Modules)
         {
             if (m.Live) continue; k.F = KitFrame.Facing(m.P[0], m.P[1], m.P[2], m.Yaw, false); double w = m.S[0], h = m.S[1];
-            if (m.Name == "Tree" || m.Name == "PalmPot" || m.Name == "LanternTree") { k.Box(CityKit.Wood, -0.4 * w, 0, -0.4 * w, 0.4 * w, 6 * h, 0.4 * w, "td"); k.Ball(CityKit.Leaf, 0, 9 * h, 0, 4.6 * w, 3.2 * h, 4.6 * w, 7, 5); }
+            if (m.Name == "Tree" || m.Name == "PalmPot" || m.Name == "LanternTree") { k.Box(CityKit.Wood, -0.4 * w, 0, -0.4 * w, 0.4 * w, 6 * h, 0.4 * w, "td"); k.Ball(CityKit.Leaf, 0, 9 * h, 0, 4.6 * w, 3.2 * h, 4.6 * w, 6, 4); }
             else if (Skyline.Contains(m.Name)) { CityKit from = Module(m.Name); foreach (KeyValuePair<string, GltfMesh> e in from.Meshes) Take(k, e.Key, e.Value, k.F, m.S); }
+            Weigh(k, "far module " + m.Name);
         }
         return Flat(Finish(k));
     }
@@ -39,7 +42,7 @@ public static partial class OldUptown
     // Four walls with windows on two of them and the mansard roof.
     static void FarHouse(CityKit k, WardPiece p, Style s)
     {
-        House h; HouseTypes.TryGetValue(p.Look ?? "", out h); double x = p.X, y = p.Y, z = p.Z; string wall = h == null ? s.Wall : h.Wall; k.Box(wall, -x, -y, -z, x, y, z, "td"); KitFrame f = k.F; bool flat = h != null && h.Roof == "flat";
+        House h; HouseTypes.TryGetValue(p.Look ?? "", out h); double x = p.X, y = p.Y, z = p.Z; string wall = h == null ? (string.IsNullOrEmpty(p.Material) ? s.Wall : p.Material) : h.Wall; k.Box(wall, -x, -y, -z, x, y, z, "td"); KitFrame f = k.F; bool flat = h != null && h.Roof == "flat";
         for (int side = 0; side < 4; side++)
         {
             double half = side % 2 == 0 ? x : z, off = side % 2 == 0 ? z : x; k.F = Side(f, side == 1 ? x : side == 3 ? -x : 0, -y, side == 0 ? z : side == 2 ? -z : 0, side == 3 ? -90 : side * 90);
@@ -64,9 +67,18 @@ public static partial class OldUptown
         foreach (KeyValuePair<string, GltfMesh> e in from.Meshes)
         {
             string name = e.Key; if (name == "Mist" || name == "GlassBelow") continue; if (name == "Glow" || name == "LampLit" || name.StartsWith("WindowLit")) { Take(k, name, e.Value, none, one); continue; }
-            byte[] c; if (name == "Glass") c = new byte[] { 132, 176, 178, 255 }; else if (!CityKit.Colours.TryGetValue(name, out c)) c = new byte[] { 190, 180, 165, 255 };
-            GltfMesh m = e.Value; if (!m.HasColor) { m.HasColor = true; m.Colors.Clear(); for (int i = 0; i < m.Positions.Count; i++) m.Colors.Add(c); } Take(k, CityKit.Paint, m, none, one);
+            byte[] c; if (name == "Glass") c = new byte[] { 132, 176, 178, 255 }; else if (name == "Recess") c = new byte[] { 118, 106, 90, 255 }; else if (!CityKit.Colours.TryGetValue(name, out c)) c = new byte[] { 190, 180, 165, 255 };
+            GltfMesh m = e.Value; if (!m.HasColor) { m.HasColor = true; m.Colors.Clear(); for (int i = 0; i < m.Positions.Count; i++) m.Colors.Add(c); } Take(k, CityKit.Paint, Large(m, 3), none, one);
         }
         return k;
+    }
+
+    // Without the pieces of less than so many square studs: rivets, mouldings and glazing bars that no eye finds from there.
+    static GltfMesh Large(GltfMesh from, double least)
+    {
+        int[] of = new int[from.Positions.Count]; for (int i = 0; i < of.Length; i++) of[i] = i; Func<int, int> root = null; root = delegate(int i) { while (of[i] != i) { of[i] = of[of[i]]; i = of[i]; } return i; };
+        foreach (int[] t in from.Triangles) { int a = root(t[0]); of[root(t[1])] = a; of[root(t[2])] = a; } double[] area = new double[of.Length];
+        foreach (int[] t in from.Triangles) { float[] a = from.Positions[t[0]], b = from.Positions[t[1]], c = from.Positions[t[2]]; double ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; area[root(t[0])] += Math.Sqrt(x * x + y * y + z * z) / 2; }
+        from.Triangles.RemoveAll(delegate(int[] t) { return area[root(t[0])] < least; }); return from;
     }
 }

@@ -244,10 +244,16 @@ public partial class WardPlan
         }
         double lamps = Num(o, "lamps", 0), rings = Num(o, "rings", 0), free = cover == "l" ? half - 1.6 : cover == "r" ? -half + 1.6 : 0; Func<double, double> height = delegate(double at) { for (int i = 1; i < line.Count; i++) if (at <= line[i][0]) return line[i - 1][1] + (line[i][1] - line[i - 1][1]) * (at - line[i - 1][0]) / Math.Max(0.01, line[i][0] - line[i - 1][0]); return climb; };
         if (cover != "all") { if (lamps > 0) for (double at = lamps / 2; at < length - 4; at += lamps) Run(new object[] { "lamp", free, height(at), at }); if (rings > 0) for (double at = rings; at < length - 4; at += rings) Ring(free, height(at), at); }
-        if (o.ContainsKey("arches")) { Dictionary<string, object> s = new Dictionary<string, object>(); s["line"] = line; s["foot"] = Num(o, "arches", -40) - a[1]; s["span"] = Num(o, "span", 40); s["length"] = length; WardPiece p = Box("SPAN", name, -half, half, Math.Min(0, climb) - 1, Math.Max(0, climb), 0, length, s); p.Look = "viaduct"; int bays = Math.Max(1, (int)Math.Round(length / Num(o, "span", 40))); for (int i = 1; i < bays; i++) { double at = length * i / bays, pier = Math.Min(3.6, length / bays * 0.11); Box("BOX", "Pier", -half + 0.5, half - 0.5, Num(o, "arches", -40) - a[1], height(at) - 2, at - pier, at + pier, null); } }
+        if (o.ContainsKey("arches")) { Dictionary<string, object> s = new Dictionary<string, object>(); s["line"] = line; s["foot"] = Num(o, "arches", -40) - a[1]; s["span"] = Num(o, "span", 40); s["length"] = length; WardPiece p = Box("SPAN", name, -half, half, Math.Min(0, climb) - 1, Math.Max(0, climb), 0, length, s); p.Look = "viaduct"; int bays = Math.Max(1, (int)Math.Round(length / Num(o, "span", 40))); for (int i = 1; i < bays; i++)
+                {
+                    double at = length * i / bays, pier = Math.Min(3.6, length / bays * 0.11), foot = Math.Max(Num(o, "arches", -40) - a[1], height(at) - PierDeep); Box("BOX", "Pier", -half + 0.5, half - 0.5, foot, height(at) - 2, at - pier, at + pier, null);
+                    double[] stand = frame.Point(new double[] { 0, foot + 3, at }); double r = Math.Max(half + 5, 14); Islets.Add(new double[] { stand[0], stand[1], stand[2], r, r * (i % 2 == 0 ? 2.6 : 2.0) }); // no pier ends in the air: each stands on a rock of its own or in the hillside
+                } }
         Passage(-half + 0.7, half - 0.7, -1, 10, -5, 4); Passage(-half + 0.7, half - 0.7, climb - 1, climb + 10, length - 4, length + 5);
         frame = oldFrame; yaw = oldYaw;
     }
+
+    public const double PierDeep = 46; // studs below its way at which a pier meets rock
 
     // A slab that follows a slope; the heights are those of its upper side.
     void Slant(string kind, string name, double x, double y0, double z0, double y1, double z1, double wide, Dictionary<string, object> o)

@@ -82,6 +82,8 @@ return {
 		["quest.STUCK_WHEEL.say.3"] = "There. Listen to it. I'll save you the second fish. The first one's mine.",
 
 		["sign.millrace"] = "MILLRACE",
+		["sign.station.square"] = "STATION SQUARE",
+		["sign.grand.ascent"] = "THE GRAND ASCENT  ·  UPPER DISTRICT",
 		["sign.quay"] = "MILL QUAY",
 		["sign.lowrace"] = "LOWER RACE",
 		["sign.to.race"] = "LOWER RACE",

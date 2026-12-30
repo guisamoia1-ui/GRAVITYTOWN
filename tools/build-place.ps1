@@ -35,7 +35,7 @@ $propertyTypes = @{
     ClockTime = 'time'
     CFrame = 'cframe'; Size = 'size'; Color = 'color3uint8'; Ambient = 'color3'; OutdoorAmbient = 'color3'
     ColorShift_Top = 'color3'; EnvironmentDiffuseScale = 'float'; EnvironmentSpecularScale = 'float'
-    Decay = 'color3'; Density = 'float'; Haze = 'float'; Glare = 'float'; Offset = 'float'
+    Decay = 'color3'; Density = 'float'; Haze = 'float'; Glare = 'float'; Offset = 'float'; Cover = 'float'
     Tags = 'tags'
     Value = 'string' # StringValue
     TopSurface = 'enum'; BottomSurface = 'enum'
@@ -44,7 +44,7 @@ $propertyTypes = @{
 }
 
 # The same name can have another type in another class.
-$classPropertyTypes = @{ 'Atmosphere.Color' = 'color3'; 'PointLight.Color' = 'color3'; 'BloomEffect.Size' = 'float' }
+$classPropertyTypes = @{ 'Atmosphere.Color' = 'color3'; 'PointLight.Color' = 'color3'; 'Clouds.Color' = 'color3'; 'BloomEffect.Size' = 'float' }
 
 $rollout = @{ Default = 0; Disabled = 1; Enabled = 2 }
 $enums = @{

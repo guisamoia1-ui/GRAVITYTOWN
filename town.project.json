@@ -17,7 +17,8 @@
       "Terrain": {
         "$className": "Terrain",
         "$smoothGrid": "build/art/terrain.txt",
-        "$materialColors": { "Rock": "#a3927a", "Basalt": "#776d61", "Limestone": "#bfae92", "Grass": "#6f9150", "LeafyGrass": "#4f7d4c" }
+        "$materialColors": { "Rock": "#a09f9c", "Basalt": "#88847f", "Limestone": "#b2ada3", "Grass": "#6f9150", "LeafyGrass": "#4f7d4c" },
+        "Clouds": { "$className": "Clouds", "$properties": { "Cover": 0.52, "Density": 0.6, "Color": [1, 0.98, 0.957] } }
       },
       "GravityLab": { "$path": "build/art/lab.model.json" },
       "GT002Art": { "$path": "build/art/world.model.json" },
@@ -36,24 +37,24 @@
         "Technology": "Unified",
         "LightingStyle": "Realistic",
         "PrioritizeLightingQuality": false,
-        "Ambient": [0.3, 0.262, 0.232],
-        "OutdoorAmbient": [0.5, 0.462, 0.455],
-        "Brightness": 3.4,
-        "ColorShift_Top": [0.2, 0.115, 0.025],
-        "EnvironmentDiffuseScale": 0.6,
-        "EnvironmentSpecularScale": 0.6,
-        "ClockTime": 8.6,
-        "GeographicLatitude": 63,
+        "Ambient": [0.298, 0.282, 0.298],
+        "OutdoorAmbient": [0.455, 0.447, 0.486],
+        "Brightness": 3,
+        "ColorShift_Top": [0.235, 0.149, 0.039],
+        "EnvironmentDiffuseScale": 0.55,
+        "EnvironmentSpecularScale": 0.7,
+        "ClockTime": 9.4,
+        "GeographicLatitude": 62,
         "ShadowSoftness": 0.3,
         "GlobalShadows": true
       },
       "Atmosphere": {
         "$className": "Atmosphere",
-        "$properties": { "Color": [1, 0.86, 0.68], "Decay": [0.93, 0.72, 0.52], "Density": 0.33, "Haze": 2.2, "Glare": 0.6, "Offset": 0.1 }
+        "$properties": { "Color": [0.804, 0.831, 0.91], "Decay": [0.431, 0.471, 0.706], "Density": 0.27, "Haze": 1, "Glare": 0.1, "Offset": 0.1 }
       },
       "Bloom": {
         "$className": "BloomEffect",
-        "$properties": { "Intensity": 0.45, "Size": 32, "Threshold": 1.2 }
+        "$properties": { "Intensity": 0.3, "Size": 32, "Threshold": 1.2 }
       },
       "ColorGrading": {
         "$className": "ColorGradingEffect",
@@ -61,7 +62,7 @@
       },
       "CanonGrade": {
         "$className": "ColorCorrectionEffect",
-        "$properties": { "Saturation": -0.12, "Contrast": 0.04, "TintColor": [1, 0.978, 0.935] }
+        "$properties": { "Saturation": 0.04, "Contrast": 0.1, "TintColor": [1, 0.98, 0.98] }
       },
       "SunRays": {
         "$className": "SunRaysEffect",
