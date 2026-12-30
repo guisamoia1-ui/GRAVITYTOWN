@@ -27,7 +27,7 @@
 4. Escolha mais dois distritos, por exemplo a escadaria de água nos jardins e o cais do porto.
 
 ## Parte 3. A virada (1 min)
-Fique num lugar aberto nos últimos 10 segundos: tique do relógio, batidas nos 5 finais e o golpe da virada. A música muda de caráter quando você sobe aos telhados.
+Fique num lugar aberto nos últimos 10 segundos: tique do relógio, batidas nos 5 finais e o golpe da virada. Se você estiver preso ao ar livre, a música muda depois da virada.
 
 ## Parte 4. Uma entrega (3 min)
 Pegue uma encomenda no Dispatch, corra, use o gancho num telhado e entregue. Ouça a caixa, o cabo, o carimbo.

@@ -189,7 +189,7 @@ public class Rock
     // Workspace.Terrain.SmoothGrid: a version and the size of a chunk (2 to the 5th), then the chunks of 32 x 32 x 32 cubes: how far
     // each is from the one before (x, y, z, their bytes interleaved, high first) and its runs: material, 0x40 when an
     // occupancy follows, 0x80 when a length follows. In a chunk y goes slowest and x fastest.
-    static readonly byte[] Materials = { 0, 8, 13, 3, 2, 19 }; // air, rock, basalt, slate (limestone has ribs like a sheet of tin), grass, leafy grass
+    static readonly byte[] Materials = { 0, 8, 13, 11, 2, 19 }; // air, rock, basalt, sandstone (limestone has ribs like a sheet of tin, slate is smooth and mauve), grass, leafy grass
     public byte[] SmoothGrid()
     {
         MemoryStream m = new MemoryStream(); m.WriteByte(1); m.WriteByte(5); int ox = (int)(X0 / Cell), oy = (int)(Y0 / Cell), oz = (int)(Z0 / Cell); int[] last = new int[3];
