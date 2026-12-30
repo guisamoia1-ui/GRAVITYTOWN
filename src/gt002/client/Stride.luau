@@ -442,7 +442,7 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 		elseif runner.pull.Magnitude > SKID_PULL and flat.Magnitude > SKID_SPEED and now >= runner.puffAt then
 			runner.puffAt = now + SKID_PAUSE
 			puff(root.Position - Vector3.new(0, 2.9, 0), 3)
-			if isSelf then
+			if isSelf and runner.pull:Dot(flat) < -0.4 * runner.pull.Magnitude * flat.Magnitude then -- a brake, not a start
 				Audio.play("SKID")
 			end
 		end

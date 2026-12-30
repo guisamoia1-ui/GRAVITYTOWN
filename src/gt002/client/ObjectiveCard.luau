@@ -169,7 +169,7 @@ function ObjectiveCard.create(gui: ScreenGui): Card
 	end
 
 	local function put(at: Vector2, width: number, compact: boolean)
-		local high, badge, text, inset = 46, 58, 18, 10
+		local high, badge, text, inset = 48, 60, 20, 10
 		if compact then
 			high, badge, text, inset = 36, 46, 14, 8
 		end
@@ -214,7 +214,7 @@ function ObjectiveCard.create(gui: ScreenGui): Card
 
 		local anyLine = false
 		for name, line in lines do
-			line.TextSize = if compact then 12 else 13
+			line.TextSize = if compact then 12 else 15
 			anyLine = anyLine or line.Visible
 		end
 		local bottom = top + high

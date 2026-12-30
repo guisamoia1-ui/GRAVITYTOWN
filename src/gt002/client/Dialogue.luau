@@ -141,7 +141,7 @@ function Dialogue.create(gui: ScreenGui): (deltaTime: number, fit: ScreenFit.Fit
 			-- Above the anchor button and its message, and on a tablet above the jump button too.
 			plate.Position = UDim2.new(0.5, 0, 1, if UserInputService.PreferredInput == Enum.PreferredInput.Touch then -222 else -172)
 			plate.Size = UDim2.fromOffset(math.min(WIDTH, fit.size.X - 24), 0)
-			name.TextSize, text.TextSize = 13, 17
+			name.TextSize, text.TextSize = 15, 19
 		end
 		line.left -= deltaTime
 		if line.left <= 0 then

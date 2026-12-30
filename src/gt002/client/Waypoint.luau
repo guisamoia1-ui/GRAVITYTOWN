@@ -84,6 +84,11 @@ function Waypoint.create(gui: ScreenGui): (view: Courier.View?, buttons: { Rect 
 		local width, height = EDGE, EDGE
 		if full then
 			name.Text = UptownStrings.get(view.pointKey)
+			local large = not ScreenFit.isCompact(gui.AbsoluteSize)
+			name.TextSize, distance.TextSize = if large then 17 else 14, if large then 15 else 12
+			name.Size, distance.Size = UDim2.new(1, 0, 0, name.TextSize + 4), UDim2.new(1, 0, 0, distance.TextSize + 4)
+			distance.Position = UDim2.fromOffset(0, name.TextSize + 6)
+			local HEIGHT = if large then HEIGHT + 6 else HEIGHT
 			width, height = math.max(NARROWEST, math.ceil(name.TextBounds.X) + NAME_ROOM), HEIGHT
 			marker.Size = UDim2.fromOffset(width, height)
 			local vertical = if offset.Y > LEVEL_DIFFERENCE then "  ▲" elseif offset.Y < -LEVEL_DIFFERENCE then "  ▼" else ""

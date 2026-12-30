@@ -48,6 +48,7 @@ local ON_STREET = 1.5 -- studs from the middle of a street: closer than this one
 local PAD_REACH = 4 -- somebody this close to the middle of an open street is on the way to the pad at its end
 local RISE = 4 -- studs: a street that starts or ends on a slope runs this much above or below the floor
 local STRAY_COST = 12 -- of a stud away from the street, against one along it: the next street may be behind the houses
+local CROSS_OVER = 14 -- studs: a street this much further away than the nearest one is alongside, and may be crossed over to
 local OPEN_COST = 5 -- of a stud on a street that this phase does not hold, against one under cover: out of it by the short way
 local FEET = Vector3.new(0, 3, 0) -- from the floor to the centre of an avatar
 local SAME_POINT = 0.5
@@ -252,6 +253,13 @@ function Wayfinder.to(map: Map, target: Vector3, phase: string): Way?
 	return { target = target, phase = phase, last = last, left = left, by = by, cover = cover, coverBy = coverBy }
 end
 
+-- How far a street is from here: on the ground plan, and a storey up or down counts as much as a walk.
+local function gapTo(from: Vector3, to: Vector3, feet: Vector3): number
+	local along = (to - from) * LEVEL
+	local off = from:Lerp(to, math.clamp((feet - from):Dot(along) / math.max(along:Dot(along), 1e-6), 0, 1)) - feet
+	return (off * LEVEL).Magnitude + STOREY * math.max(0, math.abs(off.Y) - RISE)
+end
+
 -- The corner to walk to first, and the place on its street that is closest to `feet`. Of all the streets around, the one with
 -- the least to go: back to the street, along it, and on. Every step towards the corner makes that less by as much as any
 -- other choice could gain, so the marker does not swing to and fro. The third answer is true for whoever is out on a street of
@@ -264,6 +272,16 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 	local place, covered = feet, false
 	local exit: number?, exitLeast, exitRest, exitPlace = nil, math.huge, 0, feet -- over streets that do not
 	local pad: number?, padLeast, padPlace = nil, math.huge, feet
+	-- Whoever is on a street or close to one crosses over to the next one only if that is alongside: a street further off may
+	-- be the shorter one as the crow flies, and behind a house.
+	local closest = math.huge
+	local function measure(streets: { Stretch })
+		for _, stretch in streets do
+			if stretch.phase == nil or stretch.phase == way.phase then
+				closest = math.min(closest, gapTo(map.points[stretch.a], map.points[stretch.b], feet))
+			end
+		end
+	end
 	local function look(streets: { Stretch })
 		for _, stretch in streets do
 			local out = stretch.phase ~= nil and stretch.phase ~= way.phase
@@ -295,16 +313,22 @@ local function firstCorner(map: Map, way: Way, wardIds: { string }, feet: Vector
 					if total < exitLeast - TIE or (total < exitLeast + TIE and on < exitRest) then
 						exit, exitLeast, exitRest, exitPlace = index, total, on, back
 					end
-				elseif total < least - TIE or (total < least + TIE and on < rest) then
+				elseif gap < closest + CROSS_OVER and (total < least - TIE or (total < least + TIE and on < rest)) then
 					best, least, rest, place = index, total, on, back
 				end
 			end
 		end
 	end
 	for _, wardId in wardIds do
+		measure(map.streets[wardId])
+	end
+	for _, wardId in wardIds do
 		look(map.streets[wardId])
 	end
 	if best == nil and exit == nil then
+		for _, streets in map.streets do
+			measure(streets)
+		end
 		for _, streets in map.streets do
 			look(streets)
 		end

@@ -18,6 +18,10 @@ function Latch.of(player: Player): string?
 	if not root or root:GetAttribute("GT_State") ~= "ANCHORED" then
 		return nil
 	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid and humanoid.Health <= 0 then
+		return nil -- the state of the dead is never written again
+	end
 	local id = root:GetAttribute("GT_AnchorId")
 	return if type(id) == "string" and id ~= "" then id else nil
 end

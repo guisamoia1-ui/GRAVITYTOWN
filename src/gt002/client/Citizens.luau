@@ -650,15 +650,21 @@ local function pose(person: Citizen, figure: Figure, now: number, avatar: Vector
 	end
 end
 
--- Two who talk near this place, for whoever gives them a voice: where they stand and which of them speaks.
+-- Those who could say something near this place, for whoever gives them a voice: first the ones whose place is a talk, then
+-- whoever stands still at a trade or for a moment.
 function Citizens.talkers(from: Vector3, reach: number): { { place: Vector3, id: string, trade: number } }
-	local found = {}
-	for _, person in people do
-		if person.figure and person.mode == "WORK" and person.spot and person.spot.act == "TALK" and (person.position - from).Magnitude < reach then
-			table.insert(found, { place = person.position, id = person.spot.id, trade = person.spot.trade })
+	local found, others = {}, {}
+	for index, person in people do
+		if person.figure and (person.mode == "WORK" or person.mode == "PAUSE") and (person.position - from).Magnitude < reach then
+			local spot = person.spot
+			if person.mode == "WORK" and spot then
+				table.insert(if spot.act == "TALK" then found else others, { place = person.position, id = spot.id, trade = spot.trade })
+			else
+				table.insert(others, { place = person.position, id = `passer{index}`, trade = 0 })
+			end
 		end
 	end
-	return found
+	return table.move(others, 1, #others, #found + 1, found)
 end
 
 -- Those who do this work near this place, the nearest first.

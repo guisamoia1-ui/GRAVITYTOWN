@@ -44,7 +44,7 @@ local SEEN_FROM, SEEN_FROM_LOW = 170, 70 -- studs
 local RING_RADIUS = 0.62 -- of the drawn ring, where the clip closes
 local CLIP_REACH = 0.36 -- from its eye to the bar that sits on the ring
 local PAT_SECONDS, PAT_PAUSE = 0.3, 0.9
-local STRAP = Color3.fromRGB(128, 88, 52)
+local STRAP = Color3.fromRGB(92, 58, 36)
 local DOWN = CFrame.Angles(0, 0, -math.pi / 2) -- the first axis of an attachment looks down: that way a cable sags
 
 local HarnessLook = {}

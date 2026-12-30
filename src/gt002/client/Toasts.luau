@@ -124,7 +124,7 @@ function Toasts.create(gui: ScreenGui): Toasts
 		local high = if compact then 70 else 86
 		slip.Size = UDim2.fromOffset(wide, high)
 		local mark = if compact then 88 else 118 -- the corner of the stamp
-		slipTitle.TextSize, slipReward.TextSize, slipDetail.TextSize = if compact then 11 else 13, if compact then 14 else 18, if compact then 11 else 12
+		slipTitle.TextSize, slipReward.TextSize, slipDetail.TextSize = if compact then 11 else 15, if compact then 14 else 20, if compact then 11 else 14
 		slipTitle.Position, slipTitle.Size = UDim2.new(0, 14, 0.1, 0), UDim2.new(1, -28, 0.24, 0)
 		slipReward.Position, slipReward.Size = UDim2.new(0, 14, 0.36, 0), UDim2.new(1, -mark - 22, 0.28, 0)
 		slipDetail.Position, slipDetail.Size = UDim2.new(0, 14, 0.66, 0), UDim2.new(1, -mark - 22, 0.22, 0)
@@ -157,7 +157,7 @@ function Toasts.create(gui: ScreenGui): Toasts
 			toastTitle.Text = now.heading
 			toastTitle.Visible = now.heading ~= ""
 			toastText.Text = now.text
-			toastText.TextSize = if now.good and not compact then 20 else 15
+			toastText.TextSize = if now.good and not compact then 21 elseif compact then 15 else 17
 			toastText.TextColor3 = if now.good then C.gold else C.cream
 			toastTitle.TextColor3 = C.cream
 			toast.BackgroundColor3 = if now.good then C.plate else C.red

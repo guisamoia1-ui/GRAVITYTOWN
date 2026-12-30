@@ -29,7 +29,8 @@ foreach ($file in (Get-ChildItem (Join-Path $root 'src/gt002/art/wards') -Filter
     $next = New-Object Collections.Generic.List[WardPiece]; $next.AddRange($around)
     if (-not $Alone) { foreach ($other in $plans.Values) { if ($other -ne $plan) { foreach ($piece in $other.Pieces) { if ($piece.Solid) { $next.Add($piece) } } } } }
     $check = New-Object WardCheck $plan, $next
-    $check.Closed(); $check.Residents(); $check.Reachable()
+    if (-not $plan.Open) { $check.Closed() } # an open ward has no nets (as in build-art.ps1)
+    $check.Residents(); $check.Reachable()
     '{0}: {1} pieces, {2} models, {3} addresses reached, {4} problems, {5:N1} s' -f $plan.Id, $plan.Pieces.Count, $plan.Modules.Count, $check.Routes.Count, $check.Problems.Count, $watch.Elapsed.TotalSeconds
     foreach ($problem in $check.Problems) { "  PROBLEM $problem"; $bad++ }
     for ($i = 0; $i + 1 -lt @($Probe).Count; $i += 2) { '  floors at {0}, {1}: {2}' -f $Probe[$i], $Probe[$i + 1], $check.Probe($Probe[$i], $Probe[$i + 1]) }

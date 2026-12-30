@@ -40,12 +40,13 @@ function Footsteps.step(root: BasePart, isSelf: boolean, sprint: number)
 	end
 end
 
+-- `depth`: 0.9 is where an ordinary jump ends; past that it was a fall.
 function Footsteps.land(root: BasePart, isSelf: boolean, depth: number)
 	if not isSelf and not near(root) then
 		return
 	end
 	local place = root.Position - Vector3.new(0, 2.8, 0)
-	Audio.at(if depth > 0.5 then "LAND_HARD" else "LAND_SOFT", place, isSelf, 0.6 + 0.4 * math.clamp(depth, 0, 1))
+	Audio.at(if depth > 0.95 then "LAND_HARD" else "LAND_SOFT", place, isSelf, 0.6 + 0.4 * math.clamp(depth, 0, 1))
 	local cue = Footsteps.under(root.Position)
 	if cue and cue ~= "FOOT_STONE" then
 		Audio.at(cue, place, isSelf, 0.8)

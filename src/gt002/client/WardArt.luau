@@ -33,6 +33,7 @@ local OPPOSITE_STUDS = 24 -- from the neutral ground; on the way down to it one 
 local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forgotten
 local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street furniture is drawn; houses always are
 local HYSTERESIS_STUDS = 10
+local SMALL_BUDGET = 0.0015 -- seconds of a frame for street furniture that comes or goes
 local HOUSE = "^House"
 local GRAND_STUDS = 24 -- a thing this large belongs to the view of the city: drawn as long as its ward is, like the houses
 local NO_SHADOW = { Lights = true, Metals = true, Bronzes = true, Glazing = true, Foliage = true, DetailStreet = true, Leaves = true, Shade = true }
@@ -44,7 +45,7 @@ type Small = { parts: { BasePart }, groups: { [string]: any }, position: Vector3
 type State = {
 	id: string,
 	pack: Pack,
-	stage: "FAR" | "PREPARING" | "READY" | "PLACING" | "SHOWN" | "PLAIN",
+	stage: "FAR" | "PREPARING" | "READY" | "PLACING" | "SHOWN" | "LEAVING" | "PLAIN",
 	folder: Folder?,
 	far: { MeshPart },
 	small: { Small },
@@ -196,20 +197,34 @@ local function put(name: string, frame: CFrame, size: Vector3, parent: Instance,
 	return parts
 end
 
+-- Takes a ward out of the view, a little in every frame: a thousand parts at once are a jolt. Yields.
 local function remove(state: State)
-	state.stage = "READY"
+	state.stage = "LEAVING"
 	setFar(state, true)
+	local folder, small = state.folder, table.clone(state.small)
+	state.folder = nil
 	table.clear(state.small)
-	for _, origin in originsOf(state) do
-		UptownArt.undress(origin)
-	end
-	if state.folder then
-		state.folder:Destroy()
-		state.folder = nil
-	end
 	for _, handler in shownHandlers do
 		handler(state.id, false)
 	end
+	for _, origin in originsOf(state) do
+		UptownArt.undress(origin)
+		UptownArt.breathe()
+	end
+	for _, entry in small do -- also those that were hidden just now
+		for _, part in entry.parts do
+			part:Destroy()
+		end
+		UptownArt.breathe()
+	end
+	if folder then
+		for _, part in folder:GetChildren() do
+			part:Destroy()
+			UptownArt.breathe()
+		end
+		folder:Destroy()
+	end
+	state.stage = "READY"
 end
 
 local function place(state: State)
@@ -273,6 +288,8 @@ local function release(state: State)
 	end
 end
 
+local smallUntil, unfinished = 0, false
+
 local function updateSmall(state: State, eye: Vector3, abroad: boolean)
 	local reach = SMALL_STUDS[Quality.getLevel()]
 	if abroad then
@@ -281,6 +298,10 @@ local function updateSmall(state: State, eye: Vector3, abroad: boolean)
 	for _, entry in state.small do
 		local shown = (entry.position - eye).Magnitude < reach + (if entry.shown then HYSTERESIS_STUDS else 0)
 		if shown ~= entry.shown then
+			if os.clock() > smallUntil then
+				unfinished = true -- the rest in the next frame
+				return
+			end
 			entry.shown = shown
 			for _, part in entry.parts do
 				part.Parent = if shown then state.folder else nil
@@ -320,7 +341,7 @@ local function update(eye: Vector3, avatar: Vector3)
 			release(state)
 		elseif state.stage == "SHOWN" then
 			if distance > show + LEAVE_STUDS then
-				remove(state)
+				task.spawn(remove, state)
 			else
 				updateSmall(state, eye, here ~= state.id)
 			end
@@ -486,8 +507,11 @@ function WardArt.start()
 		if since < CHECK_SECONDS or camera == nil or not UptownArt.isReady() or PlainTown.isShown() then
 			return
 		end
-		since = 0
+		since, smallUntil, unfinished = 0, os.clock() + SMALL_BUDGET, false
 		update(if UptownArt.watched then UptownArt.watched else camera.CFrame.Position, UptownArt.focus())
+		if unfinished then
+			since = CHECK_SECONDS
+		end
 	end)
 end
 

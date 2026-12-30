@@ -113,7 +113,7 @@ function FieldHud.create(gui: ScreenGui, newAction: NewAction): (view: Courier.V
 			plate.AnchorPoint = Vector2.new(1, 0)
 			plate.Position = UDim2.new(1, -12, 0, (if fit.map then fit.map.Max.Y else 136) + UNDER_MAP)
 			plate.Size = UDim2.fromOffset(WIDTH, 0)
-			title.TextSize, line.TextSize = 14, 13
+			title.TextSize, line.TextSize = 16, 15
 		end
 		local now = workspace:GetServerTimeNow()
 		title.Text = if panel then panel.title else UptownStrings.get("yard.title")

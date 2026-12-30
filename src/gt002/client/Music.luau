@@ -26,7 +26,7 @@ local BELLS, BELLS_LOW = 16, 9
 local AIRS = 2
 local CROSSFADE = 3.2 -- seconds
 local PATIENCE = 4 -- seconds a mood has to last before the music follows
-local BEGIN_AFTER = 5
+local BEGIN_AFTER = 2
 local LOUD = { LEAD = 0.8, FIGURE = 0.36, TICK = 0.1 }
 local AIR_LOUD = 0.42
 local BELL_FILE, AIR_FILE = "rbxasset://sounds/" .. SoundBook.BELL, "rbxasset://sounds/" .. SoundBook.WIND
@@ -172,7 +172,8 @@ local function wish(): string
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local camera = workspace.CurrentCamera
-	local telling = Vista.isPlaying() or player:GetAttribute("MusicOff") == true or (camera ~= nil and camera.CameraType == Enum.CameraType.Scriptable)
+	-- The first look at the town is where its music begins; the other scenes speak for themselves.
+	local telling = player:GetAttribute("MusicOff") == true or (camera ~= nil and camera.CameraType == Enum.CameraType.Scriptable and not Vista.isPlaying())
 	local clock = GravityState.resolve(DisplayClock.now())
 	local isUp = clock ~= nil and clock.phase == "UP"
 	if not (root and root:IsA("BasePart")) then

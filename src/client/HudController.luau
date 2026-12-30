@@ -175,10 +175,10 @@ function HudController.start()
 		gauge.down = drawMedallion(layer, x, y, radius, false, now)
 
 		if full then
-			put(phaseText, left, top + 5, length, 16, 15)
-			put(nextText, left, top + 24, 62, 20, 13)
-			put(countdownText, left + 62, top + 19, 90, 26, 26)
-			put(shelterText, right - 82, top + 25, 82, 17, 10)
+			put(phaseText, left, top + 4, length, 18, 17)
+			put(nextText, left, top + 23, 66, 20, 15)
+			put(countdownText, left + 66, top + 19, 84, 27, 28)
+			put(shelterText, right - 84, top + 24, 84, 18, 12)
 		else
 			local words = size.Y >= 38 -- the smallest bars have room for the figures only
 			local figures = math.floor(math.min(length / 5.2, if words then size.Y * 0.42 else size.Y * 0.58))
@@ -195,7 +195,7 @@ function HudController.start()
 	end)
 
 	-- The alert, right under the gauge: the middle of the screen stays free.
-	local warning = BrassKit.text(gui, "Warning", 14, theme.cream)
+	local warning = BrassKit.text(gui, "Warning", 17, theme.cream)
 	warning.AnchorPoint = Vector2.new(0.5, 0)
 	warning.Position = UDim2.new(0.5, 0, 0, ScreenFit.GAUGE_TOP + ScreenFit.GAUGE.Y + 5)
 	warning.AutomaticSize = Enum.AutomaticSize.XY
@@ -259,7 +259,7 @@ function HudController.start()
 	local hookRound = newRound("HookButton", true, BrassKit.hook)
 	local anchorButton, hookButton = gripRound.button, hookRound.button
 
-	local message = BrassKit.text(gui, "Message", 14, theme.cream)
+	local message = BrassKit.text(gui, "Message", 16, theme.cream)
 	message.TextStrokeTransparency = 0.35
 	message.AnchorPoint = Vector2.new(0.5, 1)
 	message.Size = UDim2.fromOffset(320, 20)
@@ -267,7 +267,7 @@ function HudController.start()
 	local recoverButton = Instance.new("TextButton")
 	recoverButton.Name = "RecoverButton"
 	recoverButton.FontFace = BrassKit.Bold
-	recoverButton.TextSize = 13
+	recoverButton.TextSize = 14
 	recoverButton.Text = ""
 	recoverButton.BorderSizePixel = 0
 	recoverButton.BackgroundTransparency = 0.12
