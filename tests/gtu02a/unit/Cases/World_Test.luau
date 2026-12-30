@@ -452,7 +452,7 @@ return function(t: any)
 	end)
 
 	test("the marker offers gravity's quick way only in the phase that carries", function()
-		local garden, dock = Vector3.new(-90.5, 3, 6), Vector3.new(-128, 93, 6)
+		local garden, dock = Vector3.new(-135, 3, -33), Vector3.new(-149.5, 63, -33) -- the cable shaft of Windlass Court
 		local function first(from: Vector3, to: Vector3, phase: string): any
 			return Wayfinder.step(Atlas.map, Wayfinder.to(Atlas.map, to, phase) :: any, from)
 		end

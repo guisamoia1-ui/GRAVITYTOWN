@@ -7,13 +7,13 @@
   "about": "Station Square, west of the Grand Terminal, the canal quay below it, and the Grand Ascent to the Upper District (WORLD-04 A and C, D-ART-04). City axes: x east, z south, y the height of the city.",
   "sections": [
     { "frame": [0, 0, 0, 0], "do": [
-      ["gate", "MILL_STAIR", "CLOCKGATE", "MILLRACE", [-86, 0, 35.4], [-93, 0, 35.4], [-90.6, -89.2, -0.6, 9.8, 31.6, 39.2]],
+      ["gate", "MILL_STAIR", "CLOCKGATE", "MILLRACE", [-86, 0, 35.4], [-91, 0, 35.4], [-88.6, -87.2, -0.6, 9.8, 31.6, 39.2]],
       ["gate", "STATION_ARCH", "CLOCKGATE", "MILLRACE", [-41, 0, 94], [-54, 0, 94], [-50.4, -47.4, -0.6, 16, 85, 103]],
       ["gate", "WAGON_ARCH", "CLOCKGATE", "MILLRACE", [-41, 0, 70], [-54, 0, 70], [-50.4, -47.4, -0.6, 16, 61, 79]],
 
       ["ground", "Square", 0, [
         ["open", -162, -62, 58, 168, { "lamps": 26, "trees": 26, "benches": 26, "rings": 27 }],
-        ["cover", -124, -90, 28, 48, {}],
+        ["cover", -124, -88, 28, 48, {}],
         ["row", -200, -124, 30, 48, { "dir": "+z" }],
         ["cover", -200, -88, 48, 58, { "look": "arcade" }],
         ["cover", -98, -48, 54, 64, { "look": "arcade" }],
@@ -37,9 +37,9 @@
       ["way", "QuayStair", [-126, 0, 168], [-126, -18, 206], { "wide": 22, "cover": "", "level": 3, "stairs": true, "skirt": 9 }],
       ["way", "QuayWalk", [-190, 0, 168], [-190, -18, 206], { "wide": 11, "cover": "all", "level": 3, "stairs": true, "skirt": 9 }],
       ["ground", "Quay", -18, [
-        ["open", -204, -60, 172, 230, { "lamps": 26, "rings": 22, "trees": 36, "planters": 36 }],
-        ["cover", -204, -180, 200, 230, { "look": "glass" }],
-        ["cover", -204, -60, 230, 240, {}],
+        ["open", -205, -60, 172, 230, { "lamps": 26, "rings": 22, "trees": 36, "planters": 36 }],
+        ["cover", -205, -180, 200, 230, { "look": "glass" }],
+        ["cover", -205, -60, 230, 240, {}],
         ["row", -204, -180, 240, 256, {}],
         ["room", -180, -156, 240, 258, { "terminal": "MILL", "person": ["Osric", "Greengrocer"], "sign": "sign.mill", "goods": ["GoodsShelf", "Sacks", "GoodsShelf"], "sides": ["Sacks", "Sacks"], "pool": "TA TB" }],
         ["row", -156, -116, 240, 256, {}],

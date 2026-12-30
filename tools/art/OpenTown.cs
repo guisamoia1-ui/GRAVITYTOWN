@@ -51,7 +51,7 @@ public partial class WardPlan
         Action<string, double, object, double> dress = delegate(string side, double y, object sign, double s)
         {
             double dx = side == "+x" ? 1 : side == "-x" ? -1 : 0, dz = side == "+z" ? 1 : side == "-z" ? -1 : 0, ux = Math.Abs(dz), uz = Math.Abs(dx); Passage(cx + dx * h - (ux > 0 ? h - 0.6 : 3), cx + dx * h + (ux > 0 ? h - 0.6 : 3), y - 1, y + 10, cz + dz * h - (uz > 0 ? h - 0.6 : 3), cz + dz * h + (uz > 0 ? h - 0.6 : 3));
-            foreach (double e in new double[] { -1, 1 }) Ring(cx + dx * (h + 1.6) + ux * e * (h - 1.4), y, cz + dz * (h + 1.6) + uz * e * (h - 1.4)); if (sign != null) Run(new object[] { "sign", sign, cx + dx * (h + 0.7), y + 9.6, cz + dz * (h + 0.7), Turn(side) + 180, 11, 1.2, new Dictionary<string, object>() });
+            foreach (double e in new double[] { -1, 1 }) Ring(cx + dx * (h + 1.1) + ux * e * (h - 1.4), y, cz + dz * (h + 1.1) + uz * e * (h - 1.4)); if (sign != null) Run(new object[] { "sign", sign, cx + dx * (h + 0.7), y + 9.6, cz + dz * (h + 0.7), Turn(side) + 180, 11, 1.2, new Dictionary<string, object>() });
         };
         object v; dress(foot, y0, o.TryGetValue("up", out v) ? v : null, 0); dress(head, y1, o.TryGetValue("down", out v) ? v : null, 0);
         double[] low = { cx + (foot[1] == 'x' ? (foot[0] == '+' ? 1 : -1) * (h - 3) : 0), y0, cz + (foot[1] == 'z' ? (foot[0] == '+' ? 1 : -1) * (h - 3) : 0) }, high = { cx + (head[1] == 'x' ? (head[0] == '+' ? 1 : -1) * (h + 3.5) : 0), y1, cz + (head[1] == 'z' ? (head[0] == '+' ? 1 : -1) * (h + 3.5) : 0) };

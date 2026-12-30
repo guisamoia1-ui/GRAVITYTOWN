@@ -12,7 +12,7 @@
       ["hall", "SignalStairFoot", "SIGNAL_STAIR_FOOT", "SOUTH_STAIR", {}], ["lantern", 238, 122, 28], ["lantern", 238, 10, 28],
 
       ["floor", "SignalDropFoot", 245, 259, 0, -44, -30, {}],
-      ["drop", "SignalDrop", 245, 259, 0, 124, -44, -30, [["+z", 245, 259, 111, 123], ["+z", 245, 259, -1, 11]], { "ground": true }],
+      ["drop", "SignalDrop", 245, 259, 0, 124, -44, -30.5, [["+z", 245, 259, 111, 123], ["+z", 245, 259, -1, 11]], { "ground": true }],
       ["gate", "TRAM_DROP", "TRAMSHED", "BRIDGE_MARKET", [252, 112, -26], [252, 112, -35], [245, 259, 111.4, 123.4, -31.2, -30], { "leap": true }],
       ["border", "UPTOWN", 234, 242, 111, 122, 17.2, 17.8], ["border", "UPTOWN", 245, 259, 111, 124, -30.7, -30.1],
       ["shortcut", "DOWN", [252, 112, -28], [252, 0, -26]], ["shortcut", "UP", [252, 0, -28], [252, 112, -26]],

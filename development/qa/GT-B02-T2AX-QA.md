@@ -108,6 +108,8 @@ Pranchas abertas de novo: WORLD-04 e WORLD-01.
 | GT-B02-F12 | **P1** | A rocha nova tapava o poço de Clockgate que desce à plataforma de baixo. Quem pulasse nele ficava preso no buraco | o poço e a caverna em volta da plataforma foram abertos na rocha. Um teste novo confere que nada fecha a passagem |
 | GT-B02-F13 | P2 | Com as ruas mais longas, os prazos de dois contratos expressos ficaram impossíveis | `SKY_LETTER` passou de 50 para 95 s, e `TRUE_HOUR` de 150 para 250 s, no mesmo ritmo dos expressos de Downtown |
 | GT-B02-F14 | P2 | Durante a cena da queda, quem apertasse as teclas de andar movia o corpo lá embaixo sem ver | andar, pular e o gancho ficam parados até a cena acabar |
+| GT-B02-F15 | P2 | Entre Clockgate e Millrace havia uma fresta de 2 studs sem chão, num caminho do guia. No cais, outra de 1 stud | as duas foram fechadas; varri o chão de todas as ruas da cidade, quase um milhão de pontos, e não há outra |
+| GT-B02-F16 | P3 | Argolas ao lado de dois poços ficavam perto demais do caminho | foram para mais perto da parede |
 
 ## O que não foi testado
 | Item | Estado |
