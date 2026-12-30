@@ -1,4 +1,7 @@
 # BIG PROMPT — GT-B02 T2.A-X / NIGHT OF CONVERGENCE (30/12/2026)
+
+> **D-ART-03 (30/12) — LEIA PRIMEIRO: [FULL UPTOWN REBUILD](../world/GT-B02-UPTOWN-FULL-REBUILD-SCOPE.md).** Esta instrução posterior substitui toda limitação deste documento a rota exemplar, total de wards sem mudança espacial, T2.B de propagação depois de aprovação, ou parada para gate intermediário. Reconstruir e expandir os 5 distritos completos de Uptown; piloto é checkpoint interno, preservar conteúdo funcional e IDs, permitir layout novo/coord migration. Seguir B/C/D do BIG PROMPT; nenhuma expansão global Downtown ou publicação. Se incompleto, reportar explicitamente; não chamar piloto de reforma integral.
+
 Você é o developer executor da MISTERS Studio. Execute em uma única sessão longa dentro do ambiente acessível, com commits/checkpoints lógicos, sem aprovações de microtarefas. A criação deve ser uma experiência de jogo, não uma coleção de scripts. O criador testou a T1.5: visual reprovado, gancho restrito, relógio e minimapa confusos, entrega isolada insuficiente. Agora **RPG de ação/exploração gravitacional, metrópole viva, identidade das facções e rivalidade por objetivos**. Não alegar aprovação do usuário se não ocorreu.
 ## Fontes obrigatórias
 - Leia AGENTS.md, CLAUDE.md, PROJECT_STATUS, DECISION_LOG, BACKLOG, [D-ART-02](../references/GT-B02-WORLD-ART-DIRECTION.md), [T2.A original](GT-B02-T2A-VISUAL-REBUILD.md), [feedback humano](../development/GT-B02-T2A-HUMAN-ART-REVIEW.md).
