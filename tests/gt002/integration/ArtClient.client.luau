@@ -57,6 +57,17 @@ local function checkArt()
 	end
 	local seconds = os.clock() - startedAt
 	local wanted, drawn, triangles, plain, solid, ids = countWanted(), 0, 0, 0, 0, 0
+	local function standing(): number
+		local count = 0
+		for _, part in workspace.GT002Art:GetDescendants() do
+			count += if part:IsA("MeshPart") then 1 else 0
+		end
+		return count
+	end
+	local since = os.clock()
+	while standing() < wanted and os.clock() - since < 10 do -- the horizon goes up once the block stands
+		task.wait(0.1)
+	end
 	for _, part in workspace.GT002Art:GetDescendants() do
 		if part:IsA("MeshPart") then
 			local ok, mesh = pcall(function()
@@ -142,6 +153,17 @@ local function carried(character: Instance?): { Instance }
 	return found
 end
 
+-- The drawn meshes of the harness everybody wears.
+local function beltOf(character: Instance?): number
+	local count = 0
+	for _, part in if character then character:GetDescendants() else {} do
+		local weld = part:IsA("MeshPart") and part:FindFirstChild("ArtWeld")
+		local origin = weld and (weld :: Weld).Part0
+		count += if origin and origin:GetAttribute("Asset") == "GearHarness" then 1 else 0
+	end
+	return count
+end
+
 report.OnClientEvent:Connect(function(kind, states)
 	if kind == "cargo" then
 		for name, state in states do
@@ -153,6 +175,7 @@ report.OnClientEvent:Connect(function(kind, states)
 				list = carried(owner.Character)
 			until (#list == 1 and list[1]:GetAttribute("LockState") == state) or os.clock() > deadline
 			local cargo = list[1]
+			check("A10", `sees the harness of {name}`, beltOf(owner.Character) > 0, `{beltOf(owner.Character)} meshes`)
 			check("A06", `sees one cargo on {name}, {state}`, #list == 1 and cargo:GetAttribute("LockState") == state, `{#list} cargo, {cargo and cargo:GetAttribute("LockState")}`)
 			-- This client turns the drum and lights the lamp itself, from the state; allow it a few frames.
 			local wanted = if state == "LOCKED" then 0 else 1

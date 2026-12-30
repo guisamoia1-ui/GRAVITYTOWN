@@ -560,6 +560,12 @@ function UptownArt.start()
 		for _, assetName in index.later do
 			placed[assetName] = true -- the wards' own models wait until somebody comes near
 		end
+		-- What others wear and carry already: whoever comes later gets no signal for it.
+		for _, origin in CollectionService:GetTagged(ORIGIN_TAG) do
+			if origin:IsA("BasePart") and not origin.Anchored then
+				together(tryDress, origin)
+			end
+		end
 		for assetName in index.assets do
 			if not placed[assetName] and not ofFoundingBlock[assetName] then
 				common += 1
