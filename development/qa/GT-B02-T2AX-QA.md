@@ -110,6 +110,7 @@ Pranchas abertas de novo: WORLD-04 e WORLD-01.
 | GT-B02-F14 | P2 | Durante a cena da queda, quem apertasse as teclas de andar movia o corpo lá embaixo sem ver | andar, pular e o gancho ficam parados até a cena acabar |
 | GT-B02-F15 | P2 | Entre Clockgate e Millrace havia uma fresta de 2 studs sem chão, num caminho do guia. No cais, outra de 1 stud | as duas foram fechadas; varri o chão de todas as ruas da cidade, quase um milhão de pontos, e não há outra |
 | GT-B02-F16 | P3 | Argolas ao lado de dois poços ficavam perto demais do caminho | foram para mais perto da parede |
+| GT-B02-F17 | P2 | Um morador que parasse colado na câmera tapava um terço da tela. Apareceu no primeiro vídeo | ele fica transparente a menos de 7,5 studs da câmera e some a menos de 4,5 |
 
 ## O que não foi testado
 | Item | Estado |

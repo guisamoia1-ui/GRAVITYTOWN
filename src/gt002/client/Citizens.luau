@@ -29,6 +29,7 @@ local REACH = 95 -- nobody strolls farther than this from cover
 local RING_SHARE = 0.5 -- of those outside, so many hold a ring although a roof would be in reach
 local OUTSIDE_SHARE = 0.65 -- while gravity points down, so many of those who appear are out under the sky if there is room
 local RING_STUDS = 34
+local CLEAR, SOLID = 4.5, 7.5 -- studs from the eye: closer than the first nobody is drawn, beyond the second in full
 local ARM, SHOULDER = 1.86, 3.8
 local SWING_SECONDS = 1.3
 local KINDS = 8 -- roles; every role has two sets of colours
@@ -66,6 +67,7 @@ type Citizen = {
 	floor: number?,
 	loads: boolean,
 	building: boolean,
+	veil: number, -- 0 drawn in full, 1 not at all
 }
 
 local Citizens = {}
@@ -142,8 +144,29 @@ local function loadOf(figure: Figure, kind: string)
 	end
 end
 
+-- How much of somebody standing at `feet` to leave out, so that nobody fills the picture by stopping in front of the camera.
+function Citizens.veiled(eye: Vector3, feet: Vector3, tall: number): number
+	local nearest = Vector3.new(feet.X, math.clamp(eye.Y, feet.Y, feet.Y + tall), feet.Z)
+	return 1 - math.clamp(((eye - nearest).Magnitude - CLEAR) / (SOLID - CLEAR), 0, 1)
+end
+
+local function draw(person: Citizen, veil: number)
+	local figure = person.figure
+	if figure == nil or math.abs(veil - person.veil) < 0.02 and not (veil == 0 and person.veil > 0) then
+		return
+	end
+	person.veil = veil
+	for _, part in figure.limbs do
+		part.LocalTransparencyModifier = veil
+	end
+	if figure.load then
+		figure.load.LocalTransparencyModifier = veil
+	end
+end
+
 local AWAY = CFrame.new(0, -1500, 0)
 local function putAway(person: Citizen)
+	draw(person, 0)
 	local figure = person.figure
 	person.figure = nil
 	if person.ring then
@@ -528,7 +551,7 @@ function Citizens.start()
 				rayParams.FilterDescendantsInstances = others
 			end
 			if turn > #people and #people < wanted then
-				table.insert(people, { figure = nil, mode = "PAUSE", at = 0, way = {}, position = Vector3.zero, facing = 0, speed = 0, pace = 1, side = 0, size = 1, step = 0, until_ = 0, ring = nil, swing = 0, turnedAt = 0, look = -9, waved = -99, floor = nil, loads = false, building = false })
+				table.insert(people, { figure = nil, mode = "PAUSE", at = 0, way = {}, position = Vector3.zero, facing = 0, speed = 0, pace = 1, side = 0, size = 1, step = 0, until_ = 0, ring = nil, swing = 0, turnedAt = 0, look = -9, waved = -99, floor = nil, loads = false, building = false, veil = 0 })
 			end
 			local person = people[turn]
 			if person == nil or person.building then
@@ -570,6 +593,7 @@ function Citizens.start()
 							person.floor = if hit then (person.floor or hit.Position.Y) + (hit.Position.Y - (person.floor or hit.Position.Y)) * 0.6 else nil
 						end
 						pose(person, figure, now, avatar, parts, frames)
+						draw(person, Citizens.veiled(eye, person.position, if person.ring then 9 else 5.5))
 					end
 				end
 			end
