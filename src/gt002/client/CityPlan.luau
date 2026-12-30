@@ -226,6 +226,7 @@ function CityPlan.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vie
 		map:look(reading.feet, reading.level)
 		map:me(reading.feet, MiniMap.heading())
 		map:mark(reading.point)
+		map:signs(MiniMap.signs(view, reach))
 		map:route(StreetPlan.dots(reading.line, reading.left, DOT_PIXELS / scale, reach, MOST_DOTS))
 		local ward = view.situation.ward
 		me.Text = if ward then UptownStrings.get("map.me", { ward = UptownStrings.get(`ward.{ward}`), level = StreetPlan.floorName(0) }) else ""

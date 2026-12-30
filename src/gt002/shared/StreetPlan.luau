@@ -11,6 +11,8 @@ export type Plan = { pieces: { Piece }, cells: { [string]: { number } } }
 local StreetPlan = {}
 
 StreetPlan.FLOOR, StreetPlan.HOUSE, StreetPlan.STAIR, StreetPlan.TRACK, StreetPlan.RAIL = 1, 2, 3, 4, 5
+StreetPlan.LAWN, StreetPlan.WATER, StreetPlan.COVER = 6, 7, 8 -- a cover is a covered way: safe in both phases
+StreetPlan.SPAN = 9 -- a bridge or a landing: a street with air under it
 StreetPlan.STOREY = 12 -- studs: what the level strip counts as one floor
 StreetPlan.SAME_LEVEL = 7 -- studs: a street this much higher or lower is still the one underfoot
 
@@ -101,8 +103,18 @@ function StreetPlan.gap(piece: Piece, x: number, z: number): number
 	return Vector2.new(math.max(along, 0), math.max(across, 0)).Magnitude
 end
 
+-- Level ground that somebody can stand on.
+local function flat(piece: Piece): boolean
+	return piece.kind == StreetPlan.FLOOR or piece.kind == StreetPlan.LAWN or piece.kind == StreetPlan.SPAN
+end
+
 local function walked(piece: Piece): boolean
-	return piece.kind == StreetPlan.FLOOR or piece.kind == StreetPlan.STAIR
+	return flat(piece) or piece.kind == StreetPlan.STAIR
+end
+
+-- What stands on the rock of an island, and so shows its outline from above.
+function StreetPlan.isLand(piece: Piece): boolean
+	return piece.kind == StreetPlan.FLOOR or piece.kind == StreetPlan.LAWN or piece.kind == StreetPlan.WATER or piece.kind == StreetPlan.HOUSE
 end
 
 -- The height of the street that somebody with their feet here is on. In the open air, between two floors, it is the nearest
@@ -125,7 +137,7 @@ function StreetPlan.levelAt(plan: Plan, feet: Vector3): number
 			end
 		end
 		local gap = math.abs(piece.y - feet.Y)
-		if piece.kind == StreetPlan.FLOOR and gap < least then
+		if flat(piece) and gap < least then
 			beside, least = piece.y, gap
 		end
 	end
@@ -140,7 +152,7 @@ function StreetPlan.neighbours(plan: Plan, x: number, z: number, level: number):
 	local above: number?, below: number? = nil, nil
 	for _, index in StreetPlan.near(plan, x, z, BESIDE) do
 		local piece = plan.pieces[index]
-		if piece.kind == StreetPlan.FLOOR then
+		if flat(piece) then
 			if piece.y > level + StreetPlan.SAME_LEVEL and (above == nil or piece.y < above) then
 				above = piece.y
 			elseif piece.y < level - StreetPlan.SAME_LEVEL and (below == nil or piece.y > below) then

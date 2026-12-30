@@ -1,14 +1,18 @@
 --!strict
--- MiniMap: the round map in the upper right corner (board GT-B01-HUD-03): the real streets round the courier with north
--- up, the dotted way of Wayfinder, the target in gold, and beside it the level strip, because the way may be up or down.
--- A tap opens the large plan. It is read ten times a second and laid out only when something changed.
+-- MiniMap: the round map in the upper right corner (board GT-B01-HUD-03): the real islands and streets round the courier
+-- with north up, counters and gates, the dotted way of Wayfinder, the target in gold, beside it the level strip, because
+-- the way may be up or down, and under it the name of the ward. A tap opens the large plan. It is read ten times a second
+-- and laid out only when something changed.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterGui = game:GetService("StarterGui")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local Atlas = require(GravityTown:WaitForChild("Atlas"))
+local CityMap = require(GravityTown:WaitForChild("CityMap"))
+local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local StreetPlan = require(GravityTown:WaitForChild("StreetPlan"))
+local Terminals = require(GravityTown:WaitForChild("Terminals"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
@@ -19,7 +23,9 @@ local PlanView = require(script.Parent.PlanView)
 local Quality = require(script.Parent.Quality)
 
 local FEET = Vector3.new(0, 3, 0) -- from the floor to the centre of an avatar
-local RADIUS = 82 -- studs from the middle to the ring
+local RADIUS = 110 -- studs from the middle to the ring
+local SIGN_HEIGHT = 60 -- studs up or down: a counter further away than this belongs to another street
+local PLATE = { height = 34, gap = 4, least = 150 } -- the name of the ward under the map; it needs a map this wide
 local REFRESH = { LOW = 0.2, BALANCED = 0.125, HIGH = 0.1 } -- seconds
 local LEVEL_SECONDS = 0.25 -- how often the floors around are looked up
 local WALKED = 3 -- studs before the dots are counted again
@@ -74,6 +80,28 @@ function MiniMap.read(view: Courier.View, reach: number): Reading
 		end
 	end
 	return reading
+end
+
+-- The counters and the gates round a place. A gate is closed while its licence is missing.
+function MiniMap.signs(view: Courier.View, reach: number): { PlanView.Sign }
+	local found: { PlanView.Sign } = {}
+	local feet = view.position - FEET
+	local function near(point: Vector3): boolean
+		return math.abs(point.Y - feet.Y) < SIGN_HEIGHT and math.abs(point.X - feet.X) < reach and math.abs(point.Z - feet.Z) < reach
+	end
+	for id, part in Terminals.all() do
+		if DeliveryConfig.Terminals[id] and near(part.Position) then
+			table.insert(found, { at = part.Position, kind = "COUNTER" })
+		end
+	end
+	local held = view.snapshot.licenses
+	for _, gate in Atlas.map.gates do
+		local middle = (gate.a + gate.b) / 2
+		if near(middle) then
+			table.insert(found, { at = middle, kind = if gate.license and not (held and held[gate.license]) then "LOCKED" else "GATE" })
+		end
+	end
+	return found
 end
 
 function MiniMap.heading(): number
@@ -177,6 +205,26 @@ function MiniMap.create(gui: ScreenGui): (deltaTime: number, view: Courier.View?
 		field(3, shown.below, "BELOW")
 	end)
 
+	-- Where one is, in words: the ward, and under it the district.
+	local plate = Instance.new("Frame")
+	plate.Name = "Place"
+	plate.BackgroundTransparency = 1
+	plate.AnchorPoint = Vector2.new(0.5, 0)
+	plate.Visible = false
+	plate.Parent = button
+	BrassKit.skin(plate, function(layer, size, theme)
+		BrassKit.plate(layer, 0, 0, size.X, size.Y, theme.stone, theme, { corner = 6, thickness = 1.5, plain = true })
+	end)
+	local wardText = BrassKit.text(plate, "Ward", 13, BrassKit.theme().cream)
+	wardText.Position, wardText.Size, wardText.ZIndex = UDim2.fromOffset(6, 3), UDim2.new(1, -12, 0, 16), 4
+	wardText.TextTruncate = Enum.TextTruncate.AtEnd
+	local districtText = BrassKit.text(plate, "District", 10, BrassKit.theme().muted, true)
+	districtText.Position, districtText.Size, districtText.ZIndex = UDim2.fromOffset(6, 18), UDim2.new(1, -12, 0, 12), 4
+	BrassKit.onTheme(function(theme)
+		wardText.TextColor3, districtText.TextColor3 = theme.cream, theme.muted
+	end)
+	local named: string? = nil
+
 	local since, levelSince = math.huge, math.huge
 	local reading: Reading? = nil
 	local countedAt: Vector3?, countedPoint, countedWay = nil, nil :: Vector3?, nil :: Wayfinder.Way?
@@ -197,6 +245,8 @@ function MiniMap.create(gui: ScreenGui): (deltaTime: number, view: Courier.View?
 			stripFrame.Size = UDim2.fromOffset(if small then 28 else 38, math.round(area.Height * (if small then 0.7 else 0.62)))
 			local inner = area.Width - 2 * (if small then 5 else RING - 1)
 			map:resize(Vector2.new(inner, inner), inner / 2 / RADIUS, true)
+			plate.Position = UDim2.new(0.5, 0, 1, PLATE.gap)
+			plate.Size = UDim2.fromOffset(math.floor(area.Width * 0.94), PLATE.height)
 			since = math.huge
 		end
 		if since < REFRESH[Quality.getLevel()] then
@@ -219,6 +269,14 @@ function MiniMap.create(gui: ScreenGui): (deltaTime: number, view: Courier.View?
 				map:route(StreetPlan.dots(new.line, new.left, DOT_GAP, RADIUS + 10, if Quality.getLevel() == "LOW" then MOST_DOTS // 2 else MOST_DOTS))
 			end
 			map:mark(new.point)
+			map:signs(MiniMap.signs(view, RADIUS))
+			local ward = view.situation.ward
+			if ward and ward ~= named then
+				named = ward
+				wardText.Text = string.upper(UptownStrings.get(`ward.{ward}`))
+				districtText.Text = UptownStrings.get(`district.{CityMap.Wards[ward].district}`)
+			end
+			plate.Visible = named ~= nil and area.Width >= PLATE.least
 		end
 		map:look(feet, (reading :: Reading).level)
 		map:me(feet, MiniMap.heading())

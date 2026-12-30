@@ -67,16 +67,37 @@ public static partial class OldUptown
     static void HouseModule(CityKit k, House h, string door, double deep)
     {
         if (h.Low) DrawLow(k, h); else Draw(k, h); double top = Height(h);
-        k.Box(h.Wall, 0, 0, -deep, h.Wide, top, -3, "ftd"); k.Box("RoofMetal", 0, top - 0.1, -deep, h.Wide, top + 0.1, -3, "blrd"); k.Box(CityKit.Stone, -0.1, top - 0.3, -deep - 0.15, h.Wide + 0.1, top + 0.9, -deep + 0.35, "d");
+        Behind(k, h, deep);
         if (door != "") // a home: a door and its step instead of a shop
         {
             double c = h.Wide / 2; k.Colour(door); k.Box(CityKit.Paint, c - 1.5, 0.5, 0, c + 1.5, 6.6, 0.25, "bd"); k.Box(CityKit.Stone, c - 2.1, 0, 0, c - 1.5, 7.2, 0.5, "bd"); k.Box(CityKit.Stone, c + 1.5, 0, 0, c + 2.1, 7.2, 0.5, "bd"); k.Box(CityKit.Stone, c - 2.3, 7.0, 0, c + 2.3, 7.7, 0.75, "b");
             k.Box(CityKit.Stone, c - 2.2, 0, 0, c + 2.2, 0.5, 1.2, "bd"); k.Picture("WindowLit_B", V(c - 1.0, 4.4, 0.27), V(c + 1.0, 4.4, 0.27), V(c + 1.0, 6.0, 0.27), V(c - 1.0, 6.0, 0.27)); k.Ball(CityKit.Brass, c + 1.0, 3.2, 0.35, 0.16, 0.16, 0.16, 6, 4);
             k.Lantern(c + 2.8, 7.6, 0.9, 0.3, 0.8); k.Bar(CityKit.Iron, V(c + 2.8, 7.6, 0), V(c + 2.8, 7.6, 1.0), 0.12);
         }
-        k.F = KitFrame.Facing(h.Wide, 0, -deep, 180, false); int bays = Math.Max(2, (int)(h.Wide / 5));
+        BackWindows(k, h, deep);
+    }
+
+    // The walls of a house behind its drawn front, and its flat roof.
+    static void Behind(CityKit k, House h, double deep)
+    {
+        double top = Height(h);
+        k.Box(h.Wall, 0, 0, -deep, h.Wide, top, -3, "ftd"); k.Box("RoofMetal", 0, top - 0.1, -deep, h.Wide, top + 0.1, -3, "blrd"); k.Box(CityKit.Stone, -0.1, top - 0.3, -deep - 0.15, h.Wide + 0.1, top + 0.9, -deep + 0.35, "d");
+    }
+
+    // Windows in the back, and flat ones in the upper storeys of the sides, which show above a lower neighbour or at the end
+    // of a row. The frame of the front is the one in use; it is another one afterwards.
+    static void BackWindows(CityKit k, House h, double deep)
+    {
+        KitFrame front = k.F; double top = Height(h); double[] a = front.Point(V(h.Wide, 0, -deep)), left = front.Point(V(0, 0, -deep)), right = front.Point(V(h.Wide, 0, 0));
+        k.F = new KitFrame(a[0], a[1], a[2], front.U, V(-front.W[0], -front.W[1], -front.W[2])); int bays = Math.Max(2, (int)(h.Wide / 5));
         for (int f = 0; f < 6; f++) { double v = 3 + f * 6.3; if (v + 4 > top) break; for (int b = 0; b < bays; b++) { double c = h.Wide * (b + 0.5) / bays; Pane(k, c - 1.1, c + 1.1, v, v + 3.6, 0, k.Next() < 0.7 ? "WindowLit_" + "ABC"[k.Pick(3)] : "GlassDark"); } }
         k.Pipe(0.6, 0, top, 0.3, 0.2);
+        if (!h.Low) foreach (bool east in new bool[] { false, true })
+            {
+                double[] o = east ? right : left; double sign = east ? 1 : -1; k.F = new KitFrame(o[0], o[1], o[2], front.U, V(front.R[0] * sign, front.R[1] * sign, front.R[2] * sign));
+                for (int f = 2; f < 6; f++) { double v = 3 + f * 6.3; if (v + 4.4 > top) break; foreach (double c in new double[] { deep * 0.34, deep * 0.7 }) { k.Face(CityKit.Stone, V(c - 1.5, v - 0.5, 0.05), V(c + 1.5, v - 0.5, 0.05), V(c + 1.5, v + 4.1, 0.05), V(c - 1.5, v + 4.1, 0.05)); k.Picture(k.Next() < 0.6 ? "WindowLit_" + "ABC"[k.Pick(3)] : "GlassDark", V(c - 1.1, v, 0.1), V(c + 1.1, v, 0.1), V(c + 1.1, v + 3.6, 0.1), V(c - 1.1, v + 3.6, 0.1)); k.Box(CityKit.Stone, c - 1.7, v - 0.7, 0, c + 1.7, v - 0.35, 0.45, "b"); } }
+            }
+        k.F = front;
     }
 
     // The cheap window of walls that nobody stands in front of.

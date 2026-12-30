@@ -1,7 +1,9 @@
 --!strict
--- HudController: the gravity gauge at the top and the round Grip and Hook buttons in the lower right corner (board GT-B01-HUD-03).
--- Reads the replicated clock and the avatar's state every frame, so it is right from the first frame after joining or
--- respawning. BrassKit draws the instruments, ScreenFit says where they stand.
+-- HudController: the gravity instrument at the top and the round Grip and Hook buttons in the lower right corner (boards
+-- GT-B01-HUD-03 and GT-B01-T2A-WORLD-04). The instrument answers three questions at a glance: which way things fall now
+-- (medallion, words, colour), what comes next, and how long until then (figures and bar). Direction is never told by
+-- colour alone. It reads the replicated clock and the avatar's state every frame, so it is right from the first frame
+-- after joining or respawning. BrassKit draws the instruments, ScreenFit says where they stand.
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
@@ -15,6 +17,7 @@ local GravityConfig = require(GravityLab.GravityConfig)
 local GravityState = require(GravityLab.GravityState)
 local PlayerInput = require(GravityLab.Simulation.PlayerInput)
 local Strings = require(GravityLab.Strings)
+local WorldRegistry = require(GravityLab.WorldRegistry)
 local AnchorHighlight = require(script.Parent.AnchorHighlight)
 local BrassKit = require(script.Parent.BrassKit)
 local DisplayClock = require(script.Parent.DisplayClock)
@@ -24,10 +27,9 @@ local ScreenFit = require(script.Parent.ScreenFit)
 local SyncGate = require(script.Parent.SyncGate)
 
 local REJECT_SECONDS = 1.5
-local SWEEP = 84 -- degrees from the middle of the dial to the start and to the end of a phase
-local NEEDLE_STEP = 0.25 -- degrees: finer than this nobody sees
-local TICK_SECONDS, MAJOR_SECONDS = 2, 10
 local PULSE = 2 * math.pi -- once a second
+local TURNED_SECONDS = 2.5 -- how long the instrument says that gravity has just turned
+local SHELTER_SECONDS = 0.2 -- how often the ground under the courier is asked for
 -- Only what a courier can act on. Standing on the floor and falling need no words.
 local TOLD_STATES = { ANCHORED = true, RECOVERING = true, RIDING = true }
 local HOOK_SHARE = 0.84 -- the Hook button is a little smaller than Grip
@@ -70,65 +72,43 @@ local function keyName(actionName: string): string
 	return ""
 end
 
-local function angleAt(share: number): number
-	return (math.clamp(share, 0, 1) * 2 - 1) * SWEEP
+-- Whether the courier stands where both phases hold them: the same rule as in the simulation.
+local shelterAt, sheltered = 0, false
+local function isSheltered(): boolean
+	local now = os.clock()
+	if now - shelterAt >= SHELTER_SECONDS then
+		shelterAt = now
+		local root = LocalAvatar.getRoot()
+		sheltered = root ~= nil and WorldRegistry.isStable(root.Position)
+	end
+	return sheltered
 end
 
--- The parts of the gauge that move. They are drawn again with the rest when the screen changes.
-type Gauge = { needle: Frame?, up: Frame?, down: Frame?, alarm: Frame? }
+-- The parts of the instrument that change with the clock. They are drawn again with the rest when the screen changes.
+type Gauge = { up: Frame?, down: Frame?, fill: Frame?, zone: Frame?, alarm: Frame?, length: number, shown: string }
 
--- The dial: a round face cut off a little under its middle, in a thick brass rim. Returns the layer that turns.
-local function drawDial(layer: Frame, x: number, y: number, radius: number, foot: number, full: boolean, theme: BrassKit.Theme): Frame
-	local rim = if full then 5 else 2.5
-	local function cut(name: string, reach: number, bottom: number, order: number): Frame
-		local window = BrassKit.box(layer, x - reach, y - reach, reach * 2, reach + bottom, theme.cream, order)
-		window.Name = name
-		window.BackgroundTransparency = 1
-		window.ClipsDescendants = true
-		return window
-	end
-	local outer = radius + rim + 1
-	BrassKit.disc(cut("Edge", outer, foot + rim + 1, 4), outer, outer, outer, theme.line)
-	local metal = BrassKit.disc(cut("Rim", radius + rim, foot + rim, 5), radius + rim, radius + rim, radius + rim, Color3.new(1, 1, 1))
-	BrassKit.gradient(metal, BrassKit.metalOf(theme), 50)
-	local face = cut("Face", radius, foot, 6)
-	BrassKit.disc(face, radius, radius, radius, theme.creamShade)
-	BrassKit.disc(face, radius, radius, radius - (if full then 1.5 else 1), theme.cream, 2)
-
-	local marks = BrassKit.layer(layer, "Marks", 7)
-	local phase = math.max(GravityConfig.Cycle.DownSeconds, 1)
-	local redFrom = angleAt(1 - GravityConfig.Cycle.WarningSeconds / phase)
-	local band = if full then 9 else 4
-	BrassKit.line(marks, BrassKit.arcPoints(x, y, radius - band / 2 - 1, redFrom, SWEEP), band, theme.alarm)
-	for second = 0, phase, if full then TICK_SECONDS else MAJOR_SECONDS do
-		local major = second % MAJOR_SECONDS == 0
-		local long = if full then (if major then 9 else 5) else 4
-		local turn = angleAt(second / phase)
-		local at = math.rad(turn)
-		local middle = radius - 2 - long / 2
-		local color = if turn > redFrom + 0.1 then theme.cream else theme.ink
-		BrassKit.bar(marks, x + math.sin(at) * middle, y - math.cos(at) * middle, if major and full then 2.4 else 1.2, long, turn, color, 2)
-	end
-
-	local needle = BrassKit.box(layer, x, y, radius * 2, radius * 2, theme.wine, 8)
-	needle.Name = "Needle"
-	needle.AnchorPoint = Vector2.new(0.5, 0.5)
-	needle.BackgroundTransparency = 1
-	local tip = radius - (if full then 8 else 3)
-	for _, part in { { 0.42, 5 }, { 0.72, 3.4 }, { 1, 1.8 } } do -- thinner towards the tip
-		BrassKit.bar(needle, radius, radius - tip * part[1] / 2, if full then part[2] else math.max(1, part[2] * 0.6), tip * part[1], 0, theme.wine)
-	end
-	local hub = if full then 6 else 3
-	local cap = BrassKit.disc(layer, x, y, hub, theme.ink, 9)
-	BrassKit.gradient(BrassKit.disc(cap, hub, hub, hub - 1.6, Color3.new(1, 1, 1)), BrassKit.metalOf(theme), 50)
-	if full then
-		for _, side in { -1, 1 } do
-			local bolt = BrassKit.disc(layer, x + side * (radius - 2), y + foot + 1, 4.5, theme.line, 9)
-			BrassKit.gradient(BrassKit.disc(bolt, 4.5, 4.5, 3.6, Color3.new(1, 1, 1)), BrassKit.metalOf(theme), 50)
-			BrassKit.bar(bolt, 4.5, 4.5, 5, 1, 35, theme.metalDark, 2)
+-- The medallion: a brass rim round an enamel with the arrow of one direction. Two of them lie in the same place, and the
+-- one of this phase is shown.
+local function drawMedallion(layer: Frame, x: number, y: number, radius: number, up: boolean, theme: BrassKit.Theme): Frame
+	local seat = BrassKit.layer(layer, if up then "Up" else "Down", 4)
+	local thin = radius < 26
+	local rim = if thin then 3 else 6
+	local accent = if up then theme.rise else theme.fall
+	BrassKit.disc(seat, x, y, radius, theme.line, 1)
+	BrassKit.gradient(BrassKit.disc(seat, x, y, radius - 1, Color3.new(1, 1, 1), 2), BrassKit.metalOf(theme), 55)
+	BrassKit.disc(seat, x, y, radius - rim, theme.line, 3)
+	local enamel = BrassKit.disc(seat, x, y, radius - rim - 1.2, Color3.new(1, 1, 1), 4)
+	BrassKit.gradient(enamel, ColorSequence.new(accent:Lerp(theme.line, 0.42), accent:Lerp(theme.line, 0.74)), 70)
+	if not thin then
+		for index = 1, 8 do -- rivets
+			local at = math.rad(index * 45 - 22.5)
+			BrassKit.disc(seat, x + math.sin(at) * (radius - rim / 2 - 0.5), y - math.cos(at) * (radius - rim / 2 - 0.5), 1.4, theme.metalDark, 5)
 		end
+		BrassKit.line(seat, BrassKit.arcPoints(x, y, radius - rim - 4, 0, 360), 1, accent, 5)
 	end
-	return needle
+	BrassKit.arrow(seat, math.round(x), y, (radius - rim) * 1.24, up, theme.cream, 6)
+	seat.Visible = false
+	return seat
 end
 
 function HudController.start()
@@ -138,7 +118,7 @@ function HudController.start()
 	gui.IgnoreGuiInset = false
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
-	-- The gauge: which way things fall, how far this phase has run, and how long until it turns.
+	-- The instrument: which way things fall, what comes next and when.
 	local panel = Instance.new("Frame")
 	panel.Name = "ClockPanel"
 	panel.BackgroundTransparency = 1
@@ -146,61 +126,71 @@ function HudController.start()
 	panel.Parent = gui
 
 	local theme = BrassKit.theme()
-	local gravityText = BrassKit.text(panel, "Gravity", 10, theme.ink)
-	gravityText.ZIndex = 9
-	gravityText.Text = Strings.get("hud.gravity")
-	local shiftText = BrassKit.text(panel, "Shift", 11, theme.cream)
-	shiftText.ZIndex = 9
-	shiftText.Text = Strings.get("hud.shift")
+	local phaseText = BrassKit.text(panel, "Phase", 15, theme.cream)
+	local nextText = BrassKit.text(panel, "Next", 13, theme.muted)
 	local countdownText = BrassKit.text(panel, "Countdown", 26, theme.cream)
-	countdownText.ZIndex = 9
+	local shelterText = BrassKit.text(panel, "Shelter", 10, theme.line)
+	shelterText.Text = Strings.get("hud.sheltered")
+	shelterText.BackgroundTransparency = 0
+	shelterText.Visible = false
+	BrassKit.round(shelterText, 4)
+	for _, label in { phaseText, nextText, countdownText, shelterText } do
+		label.ZIndex = 9
+		label.TextXAlignment = Enum.TextXAlignment.Left
+	end
+	shelterText.TextXAlignment = Enum.TextXAlignment.Center
 
-	local gauge: Gauge = {}
+	local gauge: Gauge = { length = 0, shown = "" }
 	local function put(label: TextLabel, x: number, y: number, width: number, height: number, size: number)
 		label.Position, label.Size, label.TextSize = UDim2.fromOffset(x, y), UDim2.fromOffset(width, height), size
 	end
 	BrassKit.skin(panel, function(layer, size, now)
 		local full = size.Y >= 60
-		local left, dialX, dialY, radius, foot, top, tall
-		if full then
-			left, dialX, dialY, radius, foot, top, tall = 102, 152, 52, 45, 17, 11, 54
-		else
-			radius = math.floor(size.Y / 2) - 3
-			left = 32
-			dialX, dialY, foot, top, tall = left + radius + 2, radius + 4, size.Y - radius - 7, 2, size.Y - 4
-		end
-		local corner, thickness = if full then 8 else 5, if full then 2.5 else 1.5
-		BrassKit.plate(layer, 1, top, dialX, tall, now.cream, now, { corner = corner, thickness = thickness, plain = not full })
-		BrassKit.plate(layer, dialX, top, size.X - dialX - 1, tall, now.wine, now, { corner = corner, thickness = thickness, plain = not full })
+		local radius = if full then 38 else math.floor(size.Y / 2) - 1
+		local x, y = radius + 1, size.Y / 2
+		local top, tall = if full then 9 else 2, if full then size.Y - 18 else size.Y - 4
+		local corner = if full then 8 else 5
+		BrassKit.plate(layer, x, top, size.X - x - 1, tall, now.stone, now, { corner = corner, thickness = if full then 2.5 else 1.5, plain = not full })
 		-- Lights up in the last seconds.
-		local textLeft = dialX + radius + (if full then 8 else 5)
-		local alarm = BrassKit.box(layer, textLeft - 4, top + 4, size.X - textLeft - 2, tall - 8, now.alarm, 3)
+		local left = x + radius + (if full then 10 else 6)
+		local right = size.X - (if full then 13 else 8)
+		local alarm = BrassKit.box(layer, left - 6, top + 4, right - left + 10, tall - 8, now.alarm, 3)
 		alarm.Name = "Alarm"
 		alarm.BackgroundTransparency = 1
 		BrassKit.round(alarm, 4)
-		gauge.alarm = alarm
-		for _, way in { "Up", "Down" } do
-			local arrow = BrassKit.layer(layer, "Arrow" .. way, 4)
-			BrassKit.arrow(arrow, math.round((left - (if full then 0 else 1)) / 2) + 1, top + tall / 2, tall * (if full then 0.68 else 0.6), way == "Up", now.ink)
-			if way == "Up" then
-				gauge.up = arrow
-			else
-				gauge.down = arrow
-			end
-		end
-		gauge.needle = drawDial(layer, dialX, dialY, radius, foot, full, now)
-		gravityText.Visible = full
-		gravityText.TextColor3, shiftText.TextColor3 = now.ink, now.cream
-		put(gravityText, dialX - 40, dialY + 5, 80, 12, 10)
-		local room = size.X - textLeft - 6
-		shiftText.Visible = full or size.Y >= 42
+		-- The bar runs full until gravity turns; its last part is that of the warning.
+		local thick = if full then 6 else 3
+		local barTop = top + tall - (if full then 14 else 6)
+		local length = right - left
+		local track = BrassKit.box(layer, left, barTop, length, thick, now.line, 4)
+		track.Name = "Track"
+		track.ClipsDescendants = true
+		BrassKit.round(track, 3)
+		local cycle = GravityConfig.Cycle
+		local share = cycle.WarningSeconds / math.max(cycle.DownSeconds, 1)
+		gauge.zone = BrassKit.box(track, length * (1 - share), 0, length * share, thick, now.rise, 1)
+		gauge.fill = BrassKit.box(track, 0, 0, 0, thick, now.fall, 2)
+		gauge.length, gauge.alarm, gauge.shown = length, alarm, ""
+		gauge.up = drawMedallion(layer, x, y, radius, true, now)
+		gauge.down = drawMedallion(layer, x, y, radius, false, now)
+
 		if full then
-			put(shiftText, textLeft, top + 6, room, 14, 12)
-			put(countdownText, textLeft, top + 19, room, 30, 27)
+			put(phaseText, left, top + 5, length, 16, 15)
+			put(nextText, left, top + 24, 62, 20, 13)
+			put(countdownText, left + 62, top + 19, 90, 26, 26)
+			put(shelterText, right - 82, top + 25, 82, 17, 10)
 		else
-			local head = if shiftText.Visible then 10 else 0
-			put(shiftText, textLeft, 5, room, 10, 8)
-			put(countdownText, textLeft, 3 + head, room, size.Y - 6 - head, math.floor(math.min(room / 3.1, (size.Y - 8 - head) * 0.86)))
+			local words = size.Y >= 38 -- the smallest bars have room for the figures only
+			local figures = math.floor(math.min(length / 5.2, if words then size.Y * 0.42 else size.Y * 0.58))
+			phaseText.Visible = words
+			put(phaseText, left, top + 3, length, 12, math.min(11, math.floor(length / 9.4)))
+			local row = if words then top + 14 else top + 1
+			local deep = barTop - row
+			put(nextText, left, row, length * 0.42, deep, math.min(10, math.floor(length / 11)))
+			put(countdownText, left + length * 0.42, row, length * 0.58, deep, figures)
+		end
+		if full then
+			phaseText.Visible = true
 		end
 	end)
 
@@ -288,6 +278,9 @@ function HudController.start()
 	BrassKit.onTheme(function(now)
 		theme = now
 		warning.TextColor3, countdownText.TextColor3, message.TextColor3 = now.cream, now.cream, now.cream
+		phaseText.TextColor3, nextText.TextColor3 = now.cream, now.cream
+		shelterText.TextColor3, shelterText.BackgroundColor3 = now.line, now.good:Lerp(now.cream, 0.55)
+		gauge.shown = ""
 		for _, round in { gripRound, hookRound } do
 			round.text.TextColor3 = now.cream
 			round.key.BackgroundColor3, round.key.TextColor3 = now.cream, now.ink
@@ -399,38 +392,76 @@ function HudController.start()
 	layout()
 
 	local alert: string? = nil -- what the last seconds of a phase ask for
+	local lastPhase: string?, turnedAt = nil, -math.huge
+
+	-- What only changes with the phase: the medallion, the words and the colours. `phase` is "" before the clock is known.
+	local function showPhase(phase: string)
+		if gauge.shown == phase or gauge.fill == nil then
+			return
+		end
+		gauge.shown = phase
+		local isDown = phase == "DOWN"
+		if gauge.up and gauge.down then
+			gauge.up.Visible, gauge.down.Visible = phase == "UP", isDown
+		end
+		local now, coming = if isDown then theme.fall else theme.rise, if isDown then theme.rise else theme.fall
+		gauge.fill.BackgroundColor3 = now
+		if gauge.zone then
+			gauge.zone.BackgroundColor3 = coming:Lerp(theme.line, 0.35)
+		end
+		phaseText.TextColor3 = now
+		phaseText.Text = if phase == "" then Strings.get("hud.syncing") else Strings.get(if isDown then "hud.phase.down" else "hud.phase.up")
+		nextText.Text = if phase == "" then "" else Strings.get(if isDown then "hud.next.up" else "hud.next.down")
+	end
 
 	local function renderClock()
 		local clock = GravityState.resolve(DisplayClock.now())
-		panel.Visible = clock ~= nil
 		if clock == nil then
-			warning.Visible = false
-			alert = nil
+			showPhase("")
+			countdownText.Text, shelterText.Visible, warning.Visible = "", false, false
+			if gauge.fill then
+				gauge.fill.Size = UDim2.new(0, 0, 1, 0)
+			end
+			alert, lastPhase = nil, nil
 			return
 		end
 		local isDown = clock.phase == "DOWN"
+		if lastPhase ~= clock.phase then
+			if lastPhase then
+				turnedAt = os.clock()
+			end
+			lastPhase = clock.phase
+		end
+		showPhase(clock.phase)
+		local covered = isSheltered()
 		local level = GravityClock.warningFor(
 			clock.remaining,
 			GravityConfig.Cycle.WarningSeconds,
 			GravityConfig.Cycle.UrgentSeconds
 		)
-		if gauge.up and gauge.down then
-			gauge.up.Visible, gauge.down.Visible = not isDown, isDown
-		end
-		if gauge.needle then
+		if gauge.fill then
 			local share = clock.elapsed / math.max(clock.elapsed + clock.remaining, 1e-3)
-			gauge.needle.Rotation = math.round(angleAt(share) / NEEDLE_STEP) * NEEDLE_STEP
+			gauge.fill.Size = UDim2.new(0, math.round(gauge.length * share), 1, 0)
 		end
 		countdownText.Text = GravityClock.formatCountdown(clock.remaining)
+		shelterText.Visible = covered and not compact
 		-- A gentle pulse in the last seconds only, and a steady light with reduced motion.
 		local pulse = if GuiService.ReducedMotionEnabled then 1 else 0.5 + 0.5 * math.cos(clock.remaining * PULSE)
 		if gauge.alarm then
 			gauge.alarm.BackgroundTransparency = if level == "URGENT" then 0.7 - 0.55 * pulse elseif level == "WARNING" then 0.6 else 1
 		end
 		alert = if level == "NONE" then nil else Strings.get(if isDown then "hud.short.up" else "hud.short.down")
-		warning.Visible = level ~= "NONE" and not compact
-		if warning.Visible then
-			warning.Text = Strings.get(if isDown then "hud.warning.up" else "hud.warning.down")
+		local turned = os.clock() - turnedAt < TURNED_SECONDS
+		if compact and turned then
+			alert = Strings.get(if isDown then "hud.now.down" else "hud.now.up")
+		end
+		warning.Visible = (level ~= "NONE" or turned) and not compact
+		if warning.Visible and level == "NONE" then
+			warning.Text = Strings.get(if isDown then "hud.now.down" else "hud.now.up")
+			warning.BackgroundColor3 = (if isDown then theme.fall else theme.rise):Lerp(theme.line, 0.62)
+		elseif warning.Visible then
+			local seconds = { seconds = tostring(math.max(1, math.ceil(clock.remaining))) }
+			warning.Text = Strings.get(if not isDown then "hud.warning.down" elseif covered then "hud.warning.sheltered" else "hud.warning.up", seconds)
 			warning.BackgroundColor3 = if level == "URGENT" then theme.alarm:Lerp(theme.wine, 0.6 - 0.6 * pulse) else theme.wine
 		end
 	end

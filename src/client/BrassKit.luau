@@ -25,12 +25,21 @@ export type Theme = {
 	good: Color3,
 	muted: Color3,
 	disabled: Color3,
-	slate: Color3, -- the ground of the maps
+	stone: Color3, -- the plate of the gravity instrument
+	fall: Color3, -- everything that says DOWN
+	rise: Color3, -- everything that says UP
+	slate: Color3, -- the open air on the maps
 	slateLight: Color3,
+	land: Color3, -- the rock of an island
+	shore: Color3, -- and its edge
 	street: Color3,
 	streetLow: Color3, -- a street further down
+	stair: Color3,
 	house: Color3,
-	line: Color3, -- round the streets
+	lawn: Color3,
+	water: Color3,
+	cover: Color3, -- a covered way
+	line: Color3, -- dark edges
 }
 
 local hex = Color3.fromHex
@@ -53,11 +62,20 @@ local THEMES: { [string]: Theme } = {
 		good = hex("2f7350"),
 		muted = hex("c9c1a6"),
 		disabled = hex("3d4b49"),
-		slate = hex("36383d"),
-		slateLight = hex("44474c"),
-		street = hex("aca08d"),
-		streetLow = hex("5e5c5a"),
-		house = hex("7d776d"),
+		stone = hex("1f4c51"),
+		fall = hex("74cbd6"),
+		rise = hex("f6a93b"),
+		slate = hex("2d5c6b"),
+		slateLight = hex("386b7a"),
+		land = hex("6f7a58"),
+		shore = hex("d8c394"),
+		street = hex("e2d1ab"),
+		streetLow = hex("8f8c72"),
+		stair = hex("c3a677"),
+		house = hex("a8674f"),
+		lawn = hex("86a45c"),
+		water = hex("7accd8"),
+		cover = hex("2e8580"),
 		line = hex("1d1e22"),
 	},
 	DOWNTOWN = {
@@ -77,11 +95,20 @@ local THEMES: { [string]: Theme } = {
 		good = hex("3f6b55"),
 		muted = hex("bfb09a"),
 		disabled = hex("45403f"),
-		slate = hex("2c2a2d"),
-		slateLight = hex("3a373a"),
-		street = hex("a08d78"),
-		streetLow = hex("574f4b"),
-		house = hex("705f56"),
+		stone = hex("2c2a2e"),
+		fall = hex("74cbd6"),
+		rise = hex("f6a93b"),
+		slate = hex("232126"),
+		slateLight = hex("312e34"),
+		land = hex("4a403d"),
+		shore = hex("7c5a45"),
+		street = hex("b39c82"),
+		streetLow = hex("665a53"),
+		stair = hex("97795c"),
+		house = hex("7c4a3a"),
+		lawn = hex("5d6b4a"),
+		water = hex("3f7f80"),
+		cover = hex("2f6f70"),
 		line = hex("151316"),
 	},
 }

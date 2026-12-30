@@ -1,8 +1,11 @@
 // MapPlan: the ground plan of the city for the round map of the HUD and for the large plan (CityStreets.luau). It is the
 // same list of pieces that the ward plans turn into solid boxes, seen from above, so a street on the map is a street under
 // the feet. The founding block and the terminal are drawn by hand at world coordinates: their district files say the same
-// thing in a "map" list, { "k": "floor|house|stair|track|rail", "y": 0, "r": [x0, z0, x1, z1] } ("h": height of a house,
-// "to": the y a stair climbs to). C# 5, .NET Framework only.
+// thing in a "map" list, { "k": "floor|house|stair|track|rail|lawn|water|cover|span", "y": 0, "r": [x0, z0, x1, z1] } ("h":
+// height of a house, "to": the y a stair climbs to). C# 5, .NET Framework only.
+//
+// floor: paved ground on the rock. span: a bridge or a landing, with air under it. cover: a covered way, where both phases
+// are safe, by the street under the roof.
 //
 // One piece is eight numbers: kind, y, rise, x, z, half width, half depth, turn (degrees, clockwise seen from above, -45..45).
 using System;
@@ -14,7 +17,9 @@ using System.Web.Script.Serialization;
 
 public static class MapPlan
 {
-    const int Floor = 1, House = 2, Stair = 3, Track = 4, Rail = 5;
+    const int Floor = 1, House = 2, Stair = 3, Track = 4, Rail = 5, Lawn = 6, Water = 7, Cover = 8, Span = 9;
+    static readonly string[] Names = { "", "floor", "house", "stair", "track", "rail", "lawn", "water", "cover", "span" };
+    const double Headroom = 11; // studs from the street to the roof of a covered way, about
     const double Least = 1.2; // studs: thinner than this is a kerb or a counter, not a place
     const string HomeWard = "CLOCKGATE"; // HomeWard.luau: the block of the district files
 
@@ -31,12 +36,19 @@ public static class MapPlan
     // One ward: floors, stairs and houses, in that order, so that what is drawn last lies on top.
     static string Ward(WardPlan plan)
     {
-        StringBuilder floors = new StringBuilder(), stairs = new StringBuilder(), houses = new StringBuilder();
+        StringBuilder floors = new StringBuilder(), stairs = new StringBuilder(), covers = new StringBuilder(), houses = new StringBuilder();
         foreach (WardPiece p in plan.Pieces)
         {
             if (Math.Min(p.X, p.Z) < Least) continue;
             double turn = Math.Atan2(p.F.R[2], p.F.R[0]) * 180 / Math.PI, y = p.F.O[1];
-            if (p.Kind == "FLOOR") Add(floors, Floor, y + p.Y, 0, p.F.O[0], p.F.O[2], p.X, p.Z, turn);
+            if (p.Kind == "FLOOR") Add(floors, p.Look == "lawn" ? Lawn : plan.Open && (p.More == null || !p.More.ContainsKey("rock")) ? Span : Floor, y + p.Y, 0, p.F.O[0], p.F.O[2], p.X, p.Z, turn);
+            else if (p.Kind == "DRAW" && p.Look == "water") Add(floors, Water, y + p.Y, 0, p.F.O[0], p.F.O[2], p.X, p.Z, turn);
+            else if (p.Kind == "ROOF" && plan.Open && p.Look != "riser" && p.Look != "tower" && p.Look != "room" && Math.Min(p.X, p.Z) > 2)
+            {
+                double flat = Math.Sqrt(p.F.W[0] * p.F.W[0] + p.F.W[2] * p.F.W[2]), climb = Math.Abs(p.F.W[1]) * 2 * p.Z;
+                Add(covers, Cover, y - p.Y - Headroom - climb / 2, climb, p.F.O[0], p.F.O[2], p.X, p.Z * flat, turn);
+            }
+            else if (p.Kind == "ZONE" && !plan.Open && p.Y < 12) Add(covers, Cover, y - p.Y + 1, 0, p.F.O[0], p.F.O[2], p.X, p.Z, turn);
             else if (p.Kind == "RAMP")
             {
                 double flat = Math.Sqrt(p.F.W[0] * p.F.W[0] + p.F.W[2] * p.F.W[2]), climb = Math.Abs(p.Tall); // its long side leans
@@ -45,7 +57,7 @@ public static class MapPlan
             else if (p.Kind == "HOUSE" || p.Kind == "BOX" && (p.Look == "storey" || p.Look == "block"))
                 Add(houses, House, y - p.Y, p.Y * 2, p.F.O[0], p.F.O[2], p.X, p.Z, turn);
         }
-        return floors.Append(stairs).Append(houses).ToString();
+        return floors.Append(stairs).Append(covers).Append(houses).ToString();
     }
 
     // The "map" list of one district file, or nothing when it has none.
@@ -54,16 +66,21 @@ public static class MapPlan
         JavaScriptSerializer json = new JavaScriptSerializer(); json.MaxJsonLength = int.MaxValue; object list;
         Dictionary<string, object> file = (Dictionary<string, object>)json.DeserializeObject(File.ReadAllText(path, Encoding.UTF8));
         if (!file.TryGetValue("map", out list)) return "";
-        StringBuilder[] layers = { new StringBuilder(), new StringBuilder(), new StringBuilder(), new StringBuilder(), new StringBuilder() };
+        StringBuilder[] layers = { new StringBuilder(), new StringBuilder(), new StringBuilder(), new StringBuilder(), new StringBuilder() }; object zones;
+        if (file.TryGetValue("stableZones", out zones)) foreach (object item in (object[])zones)
+            {
+                Dictionary<string, object> o = (Dictionary<string, object>)item; object[] c = (object[])o["position"], d = (object[])o["size"]; Func<object, double> v = delegate(object n) { return Convert.ToDouble(n, CultureInfo.InvariantCulture); };
+                Add(layers[3], Cover, Math.Round(v(c[1]) - v(d[1]) / 2), 0, v(c[0]), v(c[2]), v(d[0]) / 2, v(d[2]) / 2, 0);
+            }
         foreach (object item in (object[])list)
         {
             Dictionary<string, object> o = (Dictionary<string, object>)item; string name = WardPlan.Str(o, "k", "");
-            int kind = Array.IndexOf(new string[] { "", "floor", "house", "stair", "track", "rail" }, name);
+            int kind = Array.IndexOf(Names, name);
             if (kind < 1) throw new InvalidDataException(Path.GetFileName(path) + ": the map has no \"" + name + "\"");
             object[] r = (object[])o["r"]; double[] v = new double[4]; for (int i = 0; i < 4; i++) v[i] = Convert.ToDouble(r[i], CultureInfo.InvariantCulture);
             double y = WardPlan.Num(o, "y", 0), rise = kind == House ? WardPlan.Num(o, "h", 24) : 0;
             if (kind == Stair) { double to = WardPlan.Num(o, "to", y); rise = Math.Abs(to - y); y = Math.Min(y, to); }
-            Add(layers[kind == House ? 4 : kind == Stair ? 1 : kind == Track ? 2 : kind == Rail ? 3 : 0], kind, y, rise, (v[0] + v[2]) / 2, (v[1] + v[3]) / 2, Math.Abs(v[2] - v[0]) / 2, Math.Abs(v[3] - v[1]) / 2, 0);
+            Add(layers[kind == House ? 4 : kind == Stair ? 1 : kind == Track ? 2 : kind == Rail || kind == Cover ? 3 : 0], kind, y, rise, (v[0] + v[2]) / 2, (v[1] + v[3]) / 2, Math.Abs(v[2] - v[0]) / 2, Math.Abs(v[3] - v[1]) / 2, 0);
         }
         StringBuilder all = new StringBuilder(); foreach (StringBuilder layer in layers) all.Append(layer); return all.ToString();
     }

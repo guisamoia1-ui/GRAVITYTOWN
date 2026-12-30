@@ -1,7 +1,9 @@
 --!strict
--- PlanView: a piece of the ground plan on the screen: slate, pale streets with a dark line round them, houses, the dotted
--- way, the target and the courier. The round map of the HUD and the large plan are both made of it. Everything comes from
--- StreetPlan, so the map shows the streets that are really there; frames are used again and again, never made while walking.
+-- PlanView: a piece of the ground plan on the screen, coloured like an old city plan: the open air in blue, the islands with
+-- their shore, pale streets, red houses, lawns, water, and in teal the covered ways, where one is safe when gravity turns.
+-- On top the counters, the gates (with a lock where the licence is missing), the dotted way, the target and the courier.
+-- The round map of the HUD and the large plan are both made of it. Everything comes from StreetPlan, so the map shows the
+-- streets that are really there; frames are used again and again, never made while walking.
 --
 -- The ground is laid once round a place and then only moved. It is laid again when the courier leaves that place, changes
 -- the level or the scale.
@@ -11,23 +13,30 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local StreetPlan = require(GravityTown:WaitForChild("StreetPlan"))
 local BrassKit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("BrassKit"))
+local Quality = require(script.Parent.Quality)
 
 local GROUND = 1000 -- px: the ground is this wide, and its pieces are placed in shares of it, finer than a pixel
 local SPARE = 30 -- studs laid beyond the edge, so that a few steps need nothing new
 local GRID = 40 -- studs
-local LINE = 1.4 -- px round a street
-local MOST_PIECES = 280
+local LINE = 1.2 -- px round a street
+local MOST_PIECES, MOST_LAND = 420, 260
 local LEVEL_STEP = 2 -- studs of height that are not worth laying it again
+local SHORE, BEACH = 7, 1.6 -- studs of rock round everything that stands on it, and px of its edge
+local LEAST_LAND = 30 -- square studs of a quarter piece: smaller ones change no outline
+local SIGN = 15 -- px of a counter or a gate
+local FADED = 0.55 -- of a sign on another level
 
 -- What lies over what.
-local ORDER = { grid = 1, lowLine = 2, low = 3, line = 4, street = 5, stair = 6, track = 7, houseLine = 8, house = 9, dot = 10 }
+local ORDER = { grid = 1, shore = 2, land = 3, lowLine = 4, low = 5, line = 6, street = 7, stair = 8, track = 9, cover = 10, houseLine = 11, house = 12, dot = 13 }
 
+export type Sign = { at: Vector3, kind: "COUNTER" | "GATE" | "LOCKED" }
 export type PlanView = {
 	root: CanvasGroup,
 	resize: (self: PlanView, size: Vector2, scale: number, round: boolean) -> (),
 	look: (self: PlanView, middle: Vector3, level: number) -> (),
 	route: (self: PlanView, dots: { Vector3 }) -> (),
 	mark: (self: PlanView, target: Vector3?) -> (),
+	signs: (self: PlanView, places: { Sign }) -> (),
 	me: (self: PlanView, feet: Vector3, heading: number) -> (),
 }
 
@@ -65,7 +74,7 @@ function PlanView.new(parent: Instance): PlanView
 	local theme = BrassKit.theme()
 
 	local pieces: Pool, lines: Pool = { frames = {}, used = 0 }, { frames = {}, used = 0 }
-	local dots: Pool = { frames = {}, used = 0 }
+	local dots: Pool, land: Pool = { frames = {}, used = 0 }, { frames = {}, used = 0 }
 	local function take(pool: Pool, round: boolean?): Frame
 		pool.used += 1
 		local frame = pool.frames[pool.used]
@@ -88,7 +97,7 @@ function PlanView.new(parent: Instance): PlanView
 		end
 	end
 
-	local target = BrassKit.disc(root, 0, 0, 6, theme.gold, 3)
+	local target = BrassKit.disc(root, 0, 0, 6, theme.gold, 4)
 	target.Name = "Target"
 	target.AnchorPoint = Vector2.new(0.5, 0.5)
 	target.Visible = false
@@ -98,7 +107,7 @@ function PlanView.new(parent: Instance): PlanView
 	targetEdge.Parent = target
 
 	-- An arrowhead with a notch: two bars that meet at the tip, pale ones under darker ones.
-	local arrow = BrassKit.layer(root, "Me", 4)
+	local arrow = BrassKit.layer(root, "Me", 5)
 	arrow.AnchorPoint = Vector2.new(0.5, 0.5)
 	arrow.Size = UDim2.fromOffset(32, 32)
 	local pale, dark = {}, {}
@@ -115,14 +124,42 @@ function PlanView.new(parent: Instance): PlanView
 	local laidLevel, middle = 0, Vector3.zero
 	local laidDots: { Vector3 } = {}
 	local marked: Vector3? = nil
+	local places: { Sign } = {}
 
-	local function put(frame: Frame, at: Vector3 | Vector2, width: number, height: number, turn: number, color: Color3, order: number)
+	-- A counter is a brass disc with a parcel, a gate a small archway, a closed gate a padlock.
+	type Badge = { frame: CanvasGroup, kind: string }
+	local badges: { Badge } = {}
+	local function drawBadge(frame: CanvasGroup, kind: string)
+		frame:ClearAllChildren()
+		local half = SIGN / 2
+		BrassKit.disc(frame, half, half, half, theme.line)
+		if kind == "COUNTER" then
+			BrassKit.disc(frame, half, half, half - 1, theme.metalLight, 2)
+			BrassKit.box(frame, 4, 4.5, 7, 6, theme.wine, 3)
+			BrassKit.box(frame, 7, 4.5, 1, 6, theme.cream, 4)
+		elseif kind == "GATE" then
+			BrassKit.disc(frame, half, half, half - 1, theme.cream, 2)
+			BrassKit.round(BrassKit.box(frame, 4, 3.5, 7, 7, theme.teal, 3), 3)
+			BrassKit.box(frame, 4, 7, 7, 4, theme.teal, 3)
+			BrassKit.box(frame, 6, 6, 3, 5, theme.cream, 4)
+		else
+			BrassKit.disc(frame, half, half, half - 1, theme.wine, 2)
+			local shackle = BrassKit.box(frame, 5.5, 3.5, 4, 5, theme.wine, 3)
+			BrassKit.round(shackle, 2)
+			local bow = Instance.new("UIStroke")
+			bow.Thickness, bow.Color = 1, theme.gold
+			bow.Parent = shackle
+			BrassKit.box(frame, 4, 7, 7, 4.5, theme.gold, 4)
+		end
+	end
+
+	local function put(frame: Frame, at: Vector3 | Vector2, width: number, height: number, turn: number, color: Color3, order: number, fade: number?)
 		local from = origin or Vector3.zero
 		local x, z = at.X, if typeof(at) == "Vector3" then at.Z else (at :: Vector2).Y
 		frame.Position = UDim2.fromScale(0.5 + (x - from.X) * scale / GROUND, 0.5 + (z - from.Z) * scale / GROUND)
 		frame.Size = UDim2.fromScale(width / GROUND, height / GROUND)
 		frame.Rotation = turn
-		frame.BackgroundColor3 = color
+		frame.BackgroundColor3, frame.BackgroundTransparency = color, fade or 0
 		frame.ZIndex = order
 	end
 
@@ -140,15 +177,31 @@ function PlanView.new(parent: Instance): PlanView
 		if from == nil then
 			return
 		end
-		pieces.used, lines.used = 0, 0
+		pieces.used, lines.used, land.used = 0, 0, 0
 		local half = math.max(size.X, size.Y) / 2 / scale + SPARE
+		local plain = Quality.getLevel() == "LOW"
 		for at = -math.floor(half / GRID), math.floor(half / GRID) do -- the squares of the paper
 			local x, z = (from.X // GRID + at) * GRID, (from.Z // GRID + at) * GRID
 			put(take(lines), Vector2.new(x, from.Z), 1, half * 2 * scale, 0, theme.slateLight, ORDER.grid)
 			put(take(lines), Vector2.new(from.X, z), half * 2 * scale, 1, 0, theme.slateLight, ORDER.grid)
 		end
 		local city = PlanView.plan()
-		for _, index in StreetPlan.near(city, from.X, from.Z, half) do
+		local near = StreetPlan.near(city, from.X, from.Z, half)
+		for _, index in near do -- the islands: the rock under everything, whatever its level
+			local piece = city.pieces[index]
+			if land.used >= MOST_LAND then
+				break
+			elseif StreetPlan.isLand(piece) and piece.halfX * piece.halfZ > LEAST_LAND then
+				local at = Vector2.new(piece.x, piece.z)
+				local width, height = (piece.halfX + SHORE) * 2 * scale, (piece.halfZ + SHORE) * 2 * scale
+				if not plain then
+					put(take(land), at, width + 2 * BEACH, height + 2 * BEACH, piece.turn, theme.shore, ORDER.shore)
+				end
+				put(take(land), at, width, height, piece.turn, theme.land, ORDER.land)
+			end
+		end
+		rest(land)
+		for _, index in near do
 			if pieces.used >= MOST_PIECES then
 				break
 			end
@@ -167,7 +220,22 @@ function PlanView.new(parent: Instance): PlanView
 				continue
 			end
 			local here, house = shade == "HERE", kind == StreetPlan.HOUSE
-			local color = if house then theme.house elseif not here then theme.streetLow elseif kind == StreetPlan.STAIR then theme.creamShade else theme.street
+			if kind == StreetPlan.COVER then
+				if here then
+					put(take(pieces), at, width, height, piece.turn, theme.cover, ORDER.cover, 0.35) -- the street shows through
+				end
+				continue
+			end
+			local color = if house then theme.house
+				elseif kind == StreetPlan.WATER then theme.water
+				elseif kind == StreetPlan.LAWN then (if here then theme.lawn else theme.lawn:Lerp(theme.land, 0.5))
+				elseif not here then theme.streetLow
+				elseif kind == StreetPlan.STAIR then theme.stair
+				else theme.street
+			if kind == StreetPlan.WATER or kind == StreetPlan.LAWN then
+				put(take(pieces), at, width, height, piece.turn, color, if here then ORDER.stair else ORDER.low)
+				continue
+			end
 			put(take(lines), at, width + 2 * LINE, height + 2 * LINE, piece.turn, theme.line, if house then ORDER.houseLine elseif here then ORDER.line else ORDER.lowLine)
 			put(take(pieces), at, width, height, piece.turn, color, if house then ORDER.house elseif not here then ORDER.low elseif kind == StreetPlan.STAIR then ORDER.stair else ORDER.street)
 		end
@@ -197,6 +265,16 @@ function PlanView.new(parent: Instance): PlanView
 		target.Position = UDim2.fromOffset(math.round(size.X / 2 + at.X), math.round(size.Y / 2 + at.Y))
 	end
 
+	local function placeSigns()
+		for index, place in places do
+			local badge = badges[index]
+			local at = StreetPlan.project(place.at, middle, scale)
+			badge.frame.Visible = if isRound then at.Magnitude < size.X / 2 - 14 else math.abs(at.X) < size.X / 2 - 8 and math.abs(at.Y) < size.Y / 2 - 8
+			badge.frame.Position = UDim2.fromOffset(math.round(size.X / 2 + at.X), math.round(size.Y / 2 + at.Y))
+			badge.frame.GroupTransparency = if math.abs(place.at.Y - laidLevel) > StreetPlan.SAME_LEVEL then FADED else 0
+		end
+	end
+
 	local view = { root = root } :: any
 
 	function view:resize(newSize: Vector2, newScale: number, round: boolean)
@@ -218,7 +296,35 @@ function PlanView.new(parent: Instance): PlanView
 		end
 		local off = StreetPlan.project(origin :: Vector3, middle, scale)
 		ground.Position = UDim2.new(0.5, math.round(off.X), 0.5, math.round(off.Y))
+		placeSigns()
 		placeMark()
+	end
+
+	function view:signs(newPlaces: { Sign })
+		places = newPlaces
+		for index, place in places do
+			local badge = badges[index]
+			if badge == nil then
+				local frame = Instance.new("CanvasGroup")
+				frame.Name = "Sign"
+				frame.BackgroundTransparency = 1
+				frame.BorderSizePixel = 0
+				frame.AnchorPoint = Vector2.new(0.5, 0.5)
+				frame.Size = UDim2.fromOffset(SIGN, SIGN)
+				frame.ZIndex = 3
+				frame.Parent = root
+				badge = { frame = frame, kind = "" }
+				badges[index] = badge
+			end
+			if badge.kind ~= place.kind then
+				badge.kind = place.kind
+				drawBadge(badge.frame, place.kind)
+			end
+		end
+		for index = #places + 1, #badges do
+			badges[index].frame.Visible = false
+		end
+		placeSigns()
 	end
 
 	function view:route(newDots: { Vector3 })
@@ -246,6 +352,9 @@ function PlanView.new(parent: Instance): PlanView
 		end
 		for _, bar in dark do
 			bar.BackgroundColor3 = now.wineLight
+		end
+		for _, badge in badges do
+			drawBadge(badge.frame, badge.kind)
 		end
 		lay()
 	end)

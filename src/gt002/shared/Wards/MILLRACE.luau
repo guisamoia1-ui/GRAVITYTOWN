@@ -83,6 +83,7 @@ return {
 
 		["sign.millrace"] = "MILLRACE",
 		["sign.station.square"] = "STATION SQUARE",
+		["sign.parcel.hall"] = "PARCEL HALL",
 		["sign.grand.ascent"] = "THE GRAND ASCENT  ·  UPPER DISTRICT",
 		["sign.quay"] = "MILL QUAY",
 		["sign.lowrace"] = "LOWER RACE",

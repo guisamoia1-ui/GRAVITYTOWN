@@ -361,10 +361,10 @@ public static partial class OldUptown
 
     static void SquareSouth(CityKit k)
     {
-        At(k, -50, 0, 44, 180, false); Draw(k, new House { Wide = 12.6, Wall = "PlasterOchre", Floors = 2, Shop = "goods", Seed = 521, DoorLeft = true, Canvas = null, Flower = "#f3ead6", Balcony = 2 });
-        At(k, -62.6, 0, 44, 180, false); Draw(k, new House { Wide = 12.8, Wall = "BrickRed", Floors = 3, Shop = "fruit", Seed = 525, Canvas = null, Flower = "#f0c35a", FloorHeight = 5.6, Roof = "garden", Balcony = 3 });
-        k.Ivy(2, 26, 0.3, 9, 2.2);
-        At(k, -75.4, 0, 44, 180, false); Draw(k, new House { Wide = 12.6, Wall = "PlasterTeal", Floors = 2, Shop = "bread", Seed = 529, Arched = false, Canvas = null, Shutters = false, Flower = "#d9567a", Balcony = 2 });
+        // Station Square lies behind them, so they are drawn all round.
+        const double deep = 10.4;
+        House[] row = { new House { Wide = 12.6, Wall = "PlasterOchre", Floors = 2, Shop = "goods", Seed = 521, DoorLeft = true, Canvas = null, Flower = "#f3ead6", Balcony = 2 }, new House { Wide = 12.8, Wall = "BrickRed", Floors = 3, Shop = "fruit", Seed = 525, Canvas = null, Flower = "#f0c35a", FloorHeight = 5.6, Roof = "garden", Balcony = 3 }, new House { Wide = 12.6, Wall = "PlasterTeal", Floors = 2, Shop = "bread", Seed = 529, Arched = false, Canvas = null, Shutters = false, Flower = "#d9567a", Balcony = 2 } }; double x = -50;
+        foreach (House h in row) { At(k, x, 0, 44, 180, false); Draw(k, h); Behind(k, h, deep); BackWindows(k, h, deep); if (h.Floors == 3) k.Ivy(2, 26, 0.3, 9, 2.2); x -= h.Wide; }
     }
 
     // --- the market: an iron and glass hall against the south shops ---------------------------------------------------

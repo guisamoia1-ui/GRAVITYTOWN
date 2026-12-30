@@ -39,6 +39,11 @@ function Terminals.getPart(id: string): BasePart?
 	return list()[id]
 end
 
+-- Every counter that is there, by id. Not to be changed.
+function Terminals.all(): { [string]: BasePart }
+	return list()
+end
+
 -- The terminal that `position` (the centre of an avatar) can use, or nil. The closest one wins. The server passes
 -- `asServer`: its reach is a little wider, because it sees every avatar slightly later than its owner does.
 function Terminals.at(position: Vector3, asServer: boolean?): string?
