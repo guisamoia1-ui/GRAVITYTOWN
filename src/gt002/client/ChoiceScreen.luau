@@ -159,11 +159,14 @@ function ChoiceScreen.start()
 	gui.Name = "ChoiceScreen"
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = true
+	gui.ClipToDeviceSafeArea = false
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.DisplayOrder = 20
 	local cover = Instance.new("CanvasGroup")
 	cover.Name = "Cover"
-	cover.Size = UDim2.fromScale(1, 1)
+	-- Out to the edges of the glass, beside the camera of a phone as well; what it holds is laid out in its middle.
+	cover.AnchorPoint, cover.Position = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5)
+	cover.Size = UDim2.new(1, 240, 1, 160)
 	cover.BackgroundColor3 = Color3.fromRGB(14, 20, 23)
 	cover.BorderSizePixel = 0
 	cover.Active = true -- nothing behind it can be pressed
@@ -179,7 +182,7 @@ function ChoiceScreen.start()
 
 	local waiting = UiKit.text(cover, "Waiting", 20, true, C.gold)
 	waiting.AnchorPoint = Vector2.new(0.5, 0.5)
-	waiting.Position, waiting.Size = UDim2.fromScale(0.5, 0.5), UDim2.new(1, -40, 0, 60)
+	waiting.Position, waiting.Size = UDim2.fromScale(0.5, 0.5), UDim2.new(1, -280, 0, 60)
 	waiting.TextXAlignment = Enum.TextXAlignment.Center
 
 	local sheet = Instance.new("Frame")
