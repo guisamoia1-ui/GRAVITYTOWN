@@ -64,11 +64,20 @@ type Scene = {
 
 local Descent = {}
 
+-- The avatar already stands down there: whoever pushes a stick during the picture must not walk it over an edge unseen.
+local CONTROLS = { { "InputContexts", "CharacterContext" }, { "GravityLabContext" } }
+
 local scene: Scene? = nil
 local playing = false
+local skipped = false
 
 function Descent.isPlaying(): boolean
 	return playing
+end
+
+-- Straight to the bottom, as with the button.
+function Descent.skip()
+	skipped = playing
 end
 
 local function smooth(t: number): number
@@ -405,6 +414,7 @@ function Descent.play(done: () -> ())
 	local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 	local hidden: { ScreenGui } = {}
 	local touch = GuiService.TouchControlsEnabled
+	local held: { InputContext } = {}
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "Descent"
@@ -449,7 +459,8 @@ function Descent.play(done: () -> ())
 	local steppedAt: number? = nil -- through the gate
 	local landedAt: number? = nil -- out of the shaft
 	local revealAt: number? = nil
-	local skipped, over, said, lit = false, false, 0, false
+	local over, said, lit = false, 0, false
+	skipped = false
 	local function stepThrough()
 		if steppedAt == nil and os.clock() - startedAt > HAND_OVER_SECONDS then
 			steppedAt = os.clock()
@@ -460,15 +471,13 @@ function Descent.play(done: () -> ())
 		end
 	end
 	step.Activated:Connect(stepThrough)
-	skip.Activated:Connect(function()
-		skipped = true
-	end)
+	skip.Activated:Connect(Descent.skip)
 	local keys = UserInputService.InputBegan:Connect(function(input, taken)
 		local key = input.KeyCode
 		if key == Enum.KeyCode.F or key == Enum.KeyCode.ButtonY then
 			stepThrough()
 		elseif not taken and (key == Enum.KeyCode.K or key == Enum.KeyCode.ButtonB) then
-			skipped = true
+			Descent.skip()
 		end
 	end)
 
@@ -484,6 +493,9 @@ function Descent.play(done: () -> ())
 		end
 		UptownArt.watched = nil
 		GuiService.TouchControlsEnabled = touch
+		for _, context in held do
+			context.Enabled = true
+		end
 		local humanoid = Players.LocalPlayer.Character and Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
 		if humanoid then
 			camera.CameraSubject = humanoid
@@ -505,6 +517,16 @@ function Descent.play(done: () -> ())
 			end
 		end
 		GuiService.TouchControlsEnabled = false
+		for _, path in CONTROLS do
+			local context: Instance? = Players.LocalPlayer
+			for _, name in path do
+				context = context and context:FindFirstChild(name)
+			end
+			if context and context:IsA("InputContext") and context.Enabled then
+				context.Enabled = false
+				table.insert(held, context)
+			end
+		end
 		camera.CameraType = Enum.CameraType.Scriptable
 		local home, at = standing()
 		UptownArt.watched = at -- the city down there is drawn while nobody looks at it yet

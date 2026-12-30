@@ -49,7 +49,23 @@
 | `GT005`, salvar e voltar (memória do Studio) | @GT005@ |
 
 ## Visto em jogo, com a câmera do jogador
-@SEEN@
+Um roteiro conduziu o jogador com os comandos de verdade. Não é playtest manual.
+
+| O que | Resultado |
+|---|---|
+| Prova inicial inteira, a pé, do balcão ao alto da Grand Ascent | PASS. 10 passos, 51 s de caminhada, sem contar a leitura |
+| Escolha: seguir a recomendação, ir contra ela, ver de novo, pular a prova | PASS nos quatro casos |
+| Cair fora do mundo durante a prova | PASS. Volta ao começo, com o mesmo passo |
+| The Last Counterweight inteira, e com SKIP | PASS. Chega a Dropgate, com o lado certo |
+| Station Glass pelo caminho coberto, com a gravidade em UP | PASS. 260 créditos, vidro a 100 %, duas vezes |
+| Station Glass com um tranco forte no caminho | PASS. Descontou 15 % uma vez só: 248 créditos |
+| Gancho até o telhado de vidro da Rooflight Station | PASS |
+| Moradores antes, durante e depois da virada | PASS. Correm para o abrigo, seguram-se, voltam a andar |
+| Convergence em cooperação, os seis postos | PASS |
+| Relógio e minimapa: DOWN, aviso, virada, abrigo | PASS |
+| Telas de celular emuladas, 736 × 414 | PASS no Studio. **Celular físico: NOT RUN.** No mapa grande as letras ficam pequenas |
+| Versão calma da queda (movimento reduzido) | **NOT RUN.** O código existe; não há como ligar essa opção pelo roteiro |
+| Station Glass pelos telhados, com o vidro na mão | **NOT RUN** por inteiro. O poço dos cabos foi atravessado com outra encomenda, em 3,5 s |
 
 ## Números
 @NUMBERS@
@@ -57,7 +73,16 @@
 Os tempos são de um roteiro, que sabe o caminho. **Não são os de um jogador novo.** O desenho foi medido neste PC, e não diz nada sobre um celular.
 
 ## Comparação com as pranchas
-@BOARDS@
+Pranchas abertas de novo: WORLD-04 e WORLD-01.
+
+| Na prancha | No jogo | Distância que resta |
+|---|---|---|
+| WORLD-04 A: cidade em ladeira sobre uma rocha só, estação de vidro sobre arcos, torre do relógio, praça com fonte | rocha contínua de Clockgate a Rooflight; Station Square com fonte e torre; Rooflight Station sobre arcos; mansardas azuis | a rocha tem menos recorte e menos plantas que a pintura |
+| WORLD-04 B: estratos, plantas e docas por baixo da ilha | camadas de rocha, plantas penduradas, escadas e docas em Millrace e no porto | menos objetos pequenos por metro |
+| WORLD-04 C: rua de pedra e tijolo, toldos listrados, cobertura de ferro e vidro com argolas | as ruas cobertas são assim em todos os distritos | poucas lojas abrem por dentro |
+| WORLD-01 A: interior do Grand Clockgate | é o terminal da T1, mantido | não mudou nesta entrega |
+| WORLD-01 B: arquipélago vertical | cinco distritos, da cota −18 à 352 | as ilhas ficam mais próximas umas das outras que na prancha |
+| WORLD-01 C e D: Downtown e The Divide | **não foram refeitos** | é a próxima revisão |
 
 ## Defeitos achados e corrigidos
 | ID | Gravidade | O que acontecia | Conserto |
@@ -67,8 +92,15 @@ Os tempos são de um roteiro, que sabe o caminho. **Não são os de um jogador n
 | GT-B02-F3 | P2 | No fim da galeria de Clockgate, o guia mandava contra o corrimão da escada de incêndio | o caminho passa ao lado |
 | GT-B02-F4 | P3 | Na praça de Clockgate, o minimapa mostrava o nome do bairro vizinho | o quarteirão tem limites próprios |
 | GT-B02-F5 | P3 | Em Archive Hill, o guia passava por dentro de um poste | o portão foi deslocado 4 studs |
-| GT-B02-F6 | P3 | A câmara da queda ficava clara demais | luzes mais baixas |
-@FIXES@
+| GT-B02-F6 | P3 | A câmara da queda ficava clara demais | luzes mais baixas e pedra mais escura |
+| GT-B02-F7 | P2 | A caixa de vidro mostrava plantas dentro | caixa própria, com as placas de vidro à vista |
+| GT-B02-F8 | P3 | O ponto de partida era uma laje solta, um palmo acima da rua | ficou no nível do chão |
+| GT-B02-F9 | P3 | Quase todos os moradores ficavam debaixo das coberturas | dois terços aparecem ao ar livre enquanto há tempo |
+| GT-B02-F10 | P3 | No fim da queda, a câmera atravessava um telhado, e correntes passavam na frente dela | a câmera fica dentro da rua; as correntes só se movem depois do salto |
+| GT-B02-F11 | P2 | No celular emulado, o botão de pular a prova cobria a fala, o cartão de perguntas encostava na borda, a escolha cortava as linhas e a fala da queda ficava atrás do botão | os quatro lugares foram refeitos |
+| GT-B02-F12 | **P1** | A rocha nova tapava o poço de Clockgate que desce à plataforma de baixo. Quem pulasse nele ficava preso no buraco | o poço e a caverna em volta da plataforma foram abertos na rocha. Um teste novo confere que nada fecha a passagem |
+| GT-B02-F13 | P2 | Com as ruas mais longas, os prazos de dois contratos expressos ficaram impossíveis | `SKY_LETTER` passou de 50 para 95 s, e `TRUE_HOUR` de 150 para 250 s, no mesmo ritmo dos expressos de Downtown |
+| GT-B02-F14 | P2 | Durante a cena da queda, quem apertasse as teclas de andar movia o corpo lá embaixo sem ver | andar, pular e o gancho ficam parados até a cena acabar |
 
 ## O que não foi testado
 | Item | Estado |

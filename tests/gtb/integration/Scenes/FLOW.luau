@@ -126,9 +126,10 @@ local function play(T: any)
 		local asked = os.clock()
 		local here = T.until_(8, function()
 			for _, folder in workspace:GetChildren() do
-				local part = if folder.Name == "TestRail" then folder:FindFirstChildWhichIsA("BasePart") else nil
-				if part and (part.Position - rail.at - Vector3.new(0, rail.height / 2, 0)).Magnitude < 0.05 then
-					return true
+				for _, part in if folder.Name == "TestRail" then folder:GetChildren() else {} do -- the rail, not the wall behind it
+					if (part.Position - rail.at - Vector3.new(0, rail.height / 2, 0)).Magnitude < 0.05 then
+						return true
+					end
 				end
 			end
 			return false
@@ -143,10 +144,22 @@ local function play(T: any)
 		end
 		return samples, T.root().Position.X > RAIL + 3, vaulted
 	end
+	-- The longest frame of a run: a vault lasts half a second, and a frozen client sees nothing of it.
+	local function longest(samples: { Sample }): string
+		local gap, when_ = 0, 0
+		for index = 2, #samples do
+			local took = samples[index].t - samples[index - 1].t
+			if took > gap then
+				gap, when_ = took, samples[index].at.X
+			end
+		end
+		return string.format("longest frame %.2f s before x %.1f, %d samples", gap, when_, #samples)
+	end
 	local at = Vector3.new(RAIL, FLOOR, LANE)
 	for _, height in { 1.6, 3, 3.4 } do
 		local samples, passed, vaulted = crossing({ at = at, height = height })
-		T.check("F04", `a rail of {height} studs is vaulted in the run`, passed and vaulted, `{passed} {vaulted}, x {T.root().Position.X}`)
+		T.check("F04", `a rail of {height} studs is vaulted in the run`, passed and vaulted, `{passed} {vaulted}, x {T.root().Position.X}, {longest(samples)}`)
+		T.measure(`flow.{T.role}.frames.{height}`, longest(samples))
 		local slowest, fall = math.huge, 0
 		for _, sample in samples do
 			if math.abs(sample.at.X - RAIL) < 5 then

@@ -49,14 +49,22 @@ local function both(T: any)
 	T.check("Q02", "the market is drawn", T.until_(40, function()
 		return WardArt.isDrawn("BRIDGE_MARKET")
 	end), "")
-	local far = 0
-	T.until_(20, function()
+	local far, first, asked = 0, nil :: number?, os.clock()
+	local function silhouettes(): boolean
 		local dress = workspace:FindFirstChild("WardDress")
 		local opposite = dress and dress:FindFirstChild("OppositeSide")
 		far = if opposite then #opposite:GetChildren() else 0
+		first = first or if far > 0 then os.clock() - asked else nil
 		return far >= 12
-	end)
-	T.check("Q02", "the other half of the city is there as silhouettes", far >= 12, far)
+	end
+	T.until_(20, silhouettes)
+	local box = T.player.PlayerGui:FindFirstChild("ArtShelf")
+	local onTheWay = if box then #box:GetChildren() else -1
+	T.check("Q02", "the other half of the city is there as silhouettes", far >= 12, `{far}, the first after {first} s, {onTheWay} models still on their way`)
+	if far < 12 then -- how long it does take
+		T.until_(60, silhouettes)
+	end
+	T.measure(`divide.{T.role}.silhouettes`, string.format("the first after %.1f s, %d after %.1f s", first or -1, far, os.clock() - asked))
 	local wrong = {}
 	for id, ward in CityMap.Wards do
 		if ward.region == rival and WardArt.isShown(id) then

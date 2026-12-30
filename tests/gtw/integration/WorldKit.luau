@@ -279,6 +279,27 @@ function T.arrive()
 	T.until_(10, function()
 		return T.motion() == "GROUNDED"
 	end)
+	-- Whoever has just chosen Downtown sees the fall. Until it is over the camera is not theirs, and neither is the avatar.
+	local Descent = require(T.town:WaitForChild("Descent")) :: any
+	if T.side == "DOWNTOWN" and T.until_(2, Descent.isPlaying) then
+		local before = T.root().Position
+		for _ = 1, 30 do
+			push(Vector3.xAxis)
+			task.wait()
+		end
+		push(Vector3.zero)
+		T.check("A02", "nobody walks blindly while the fall is shown", (T.root().Position - before).Magnitude < 1, (T.root().Position - before).Magnitude)
+		Descent.skip()
+		T.check("A02", "the fall can be skipped, and gives the camera back", T.until_(20, function()
+			return not Descent.isPlaying() and workspace.CurrentCamera.CameraType == Enum.CameraType.Custom
+		end), workspace.CurrentCamera.CameraType)
+		local from = T.root().Position
+		T.check("A02", "and the avatar", T.until_(3, function()
+			push(-Vector3.xAxis)
+			return (T.root().Position - from).Magnitude > 3
+		end))
+		push(Vector3.zero)
+	end
 	if T.role ~= "LATE" then
 		T.meet("arrived", 60)
 	end

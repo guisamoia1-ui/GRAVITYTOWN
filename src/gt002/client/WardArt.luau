@@ -353,6 +353,7 @@ local function showOpposite(side: string, dress: Instance)
 						local part = mesh:Clone()
 						part.CastShadow = false
 						part.Parent = folder
+						UptownArt.breathe()
 					end
 				end)
 			end

@@ -39,6 +39,7 @@
 - **GT-002.B:** o loop de entregas e a primeira rua. [QA](development/qa/GT-002B-QA.md) · [como jogar](development/GT-002-RUNBOOK.md)
 
 **Build atual (T2.A-X):** `build/GravityTown-GTB02-T2AX-preview.zip`, com um único `.rbxlx` dentro, SHA-256 `@ZIP8@…`, código do commit `@CODE@`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
+**Build T1.5:** `build/GravityTown-GTB01-T15-preview.zip`, SHA-256 do lugar `1612f2c5…`, código do commit `ca2218d`. Não publicada. Preservada sem alteração.
 **Build T1:** `build/GravityTown-GTB01-T1-preview.zip`, SHA-256 do lugar `23098ac5…`, código do commit `9af3850`. Não publicada. Preservada sem alteração.
 **Build S:** `build/GravityTown-GTW03-preview.zip`, SHA-256 do lugar `ed61ebf0…`, código do commit `a19480f`. Não publicada. Preservada sem alteração.
 **Build P:** `build/GravityTown-GTD04-preview.rbxlx`, SHA-256 `50aabd74…`, código do commit `7619c12`. Não publicada. Preservada sem alteração.
