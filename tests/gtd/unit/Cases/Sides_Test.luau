@@ -400,18 +400,10 @@ return function(t: any)
 		end
 		-- What the client asks for only when the home stands: the horizon (WardArt, UptownArt) and the relief (Relief).
 		local function waits(name: string): boolean
-			local info = index.assets[name]
-			if string.find(name, "^Relief") then
-				return true
-			end
-			for _, group in if info then info.groups else {} do
-				if not group.far then
-					return false
-				end
-			end
-			return info ~= nil
+			return string.find(name, "^Far") ~= nil or ArtShelf.isFinish(name)
 		end
 		expect.truthy(waits("IslandRock"))
+		expect.truthy(waits("ReliefDeck"))
 		expect.truthy(not waits("SquareNorth"))
 		for _, side in Regions.Order do
 			local home = Regions.List[side].home

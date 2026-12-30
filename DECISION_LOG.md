@@ -309,3 +309,14 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-12, é um segundo tipo da operação que já existia.** Mesma mesa, mesma inscrição, mesmo pagamento e mesmo intervalo. Não abre uma segunda fonte de créditos.
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
+
+### GT-B02 / T2.A-X.1, Sensory Polish (30/12/2026)
+Escolhas do executor dentro de D-ART-05 e D-SND-01, para os criadores reverem.
+- **D-T2AX1-01, as peças saem do gerador do projeto, e não do Blender.** Ele já controla triângulos, cores, nomes e distância, e refaz a cidade em um minuto. O Blender continua disponível para uma peça que peça escultura.
+- **D-T2AX1-02, relevo só em alta e média.** Os mapas de relevo são montados no computador de quem joga, sem enviar nada ao Roblox. A qualidade baixa usa o material simples.
+- **D-T2AX1-03, o cinto é de todos e grátis.** Mostra o Grip que já existia, com a mesma tecla. Não muda alcance, força nem regra. O equipamento comprado muda só a aparência do cinto, além do efeito que já tinha.
+- **D-T2AX1-04, o som positivo espera o servidor.** A mão se mexe na hora; o clique toca com a confirmação, cerca de 0,1 s depois. Uma recusa é só um toque de tecido, com intervalo mínimo.
+- **D-T2AX1-05, som provisório feito com o que o Roblox já traz.** Alternativa descartada: silêncio até haver gravação. Assim dá para julgar ritmo, volume e distância antes de gastar créditos.
+- **D-T2AX1-06, conversas só perto, com legenda, e nunca mais de duas vozes juntas.** São decididas no computador de cada um: dois jogadores não ouvem a mesma fala.
+- **D-T2AX1-07, a música cala nas cenas e abaixa nos avisos.** São duas peças: uma para a cidade e outra para quando a gravidade puxa e a pessoa está ao ar livre.
+- **D-T2AX1-08, ao entrar, primeiro o que se vê.** A praça sobe antes; a rocha de baixo, o dirigível e o relevo das paredes vêm em seguida. O limite de 25 MB até a primeira praça continua o mesmo.

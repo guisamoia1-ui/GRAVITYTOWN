@@ -264,6 +264,19 @@ O equipamento quase não encurta as rotas de hoje (GT-U06-G1). A resposta é des
 
 A GT-B01-V3 (parar embaixo do telhado de Roof 7 na subida) continua aberta. O gancho dá outra forma de sair, mas esse caso exato não foi testado.
 
+## GT-B02 / T2.A-X.1: o que ficou (30/12)
+| ID | Gravidade | O quê |
+|---|---|---|
+| GT-B02X-T1 | P1 | Arte, cinto e som com gente jogando: **NOT RUN**. É o [playtest de 8 a 12 minutos](GT-B02-T2AX1-PLAYTEST.md) |
+| GT-B02X-S1 | P1 | Sons gravados, vozes e música originais: **PENDING**. Precisa de autorização para gastar créditos na geração e, à parte, para enviar os arquivos ao Roblox. A fila está em `assets/audio/MANIFEST.json` |
+| GT-B02X-S2 | P2 | Ninguém ouviu o som provisório. O volume foi medido; o gosto, não |
+| GT-B02X-A1 | P2 artístico | Clockgate recebeu materiais, plantas, gente e som, mas o desenho do quarteirão é o da T1.5 |
+| GT-B02X-A2 | P2 artístico | Vistas de longe ainda repetem fachadas e telhados, menos que antes. Variar mais pede casas novas |
+| GT-B02X-A3 | P2 | Poucas lojas abrem por dentro |
+| GT-B02X-P1 | P2 | A cidade ainda leva cerca de 13 s para se desenhar ao entrar |
+| GT-B02X-P2 | P1 | Celular físico: **NOT RUN**. A qualidade baixa foi medida só neste computador |
+| GT-B02X-N1 | P3 | "Reduzir movimento" do Roblox é respeitado no código, mas não foi testado ligado |
+
 ## GT-B02 / T2.A-X: o que ficou (30/12)
 | ID | Gravidade | O quê |
 |---|---|---|
@@ -273,7 +286,7 @@ A GT-B01-V3 (parar embaixo do telhado de Roof 7 na subida) continua aberta. O ga
 | GT-B02-W2 | P2 | Clockgate, o quarteirão do começo, só mudou nos arredores, na rocha e nas fachadas de trás. O miolo é o da T1.5 |
 | GT-B02-W3 | P2 | Quanto mais longe do centro, mais memória o jogo usa no computador de quem joga. Os limites de entrega da arte (`ArtShelf`) são os da cidade antiga |
 | GT-B02-W4 | P2 | Os pagamentos foram calculados para as distâncias antigas, e as rotas cresceram. Os prazos das duas expressas de Uptown já foram refeitos (95 s e 250 s), pelo ritmo das de Downtown; falta sentir isso jogando |
-| GT-B02-W5 | P3 | Em 7 de 1.000.474 pontos conferidos, a seta do guia corta a quina de uma casa, perto de Net Loft e Number Seven |
+| GT-B02-W5 | P3 | **Corrigido na T2.A-X.1.** Em 7 de 1.000.474 pontos conferidos, a seta do guia corta a quina de uma casa, perto de Net Loft e Number Seven |
 | GT-B02-H1 | P2 | O gancho não prende em rampas inclinadas, só nos patamares delas |
 | GT-B02-N1 | P2 | Dois jogadores lado a lado não veem os mesmos moradores (D-T2AX-04) |
 | GT-B02-N2 | P2 | Se a tela de alguém congela por segundos enquanto a pessoa anda, o servidor segue andando com o boneco, e por uns segundos os dois discordam da posição. Só foi visto com quatro cópias do jogo e dois programas de renderização no mesmo PC. Proposta: depois de um congelamento, segurar os controles até o relógio acertar, como já acontece na entrada (`SyncGate`) |

@@ -57,10 +57,12 @@ ArtShelf.PACE_BYTES = 1.5e6 -- a second to one player. All at once, the game's o
 ArtShelf.HOME_PACE_BYTES = 5e6 -- the ward where this courier arrives: everybody waits for it, and nothing else is going on yet
 ArtShelf.SERVER_PACE_BYTES = 8e6 -- a second to all players together: five who join at once still get the full pace
 ArtShelf.ASKS = NumberRange.new(40, 300) -- requests a second, and at once: a client names all models of the wards around it
+ArtShelf.FINISH_STUDS = 40 -- a ward nearer than this goes before what only finishes the town: relief, and the rock under it
 local BREATH_SECONDS = 0.05
 local LONGEST_NAME = 60
 
 local models: { [string]: Model } = {}
+local finish: { [string]: boolean } = {} -- the models nobody waits for
 local customers: { [Player]: Customer } = {}
 local allowances: { [number]: Allowance } = {} -- by user id
 local serverClearAt = 0
@@ -195,13 +197,18 @@ local function send(customer: Customer, name: string)
 	end)
 end
 
+-- Whether the client asks for this model only once its town stands (Relief, UptownArt).
+function ArtShelf.isFinish(name: string): boolean
+	return finish[name] == true
+end
+
 -- Of what waits, the place in the queue of the ward that is nearest now: whoever moved on does not wait for the street they
--- left.
+-- left, and whoever walks into a ward does not wait for the finish of the one before.
 local function nextOf(customer: Customer): number
 	local at, region = positionOf(customer.player), Arrival.regionOf(customer.player)
 	local best, bestDistance = 1, math.huge
 	for index, name in if at then customer.queue else {} do
-		local distance = ArtShelf.distance(name, at :: Vector3, region)
+		local distance = if finish[name] then ArtShelf.FINISH_STUDS else ArtShelf.distance(name, at :: Vector3, region)
 		if distance < bestDistance then
 			best, bestDistance = index, distance
 		end
@@ -276,11 +283,18 @@ local function readWards()
 			table.insert(model.wards, ward)
 		end
 	end
+	table.clear(finish)
 	for _, name in index.home do
 		add(name, HomeWard.id)
+		local horizon = true
+		for _, group in index.assets[name].groups do
+			horizon = horizon and group.far == true
+		end
+		finish[name] = if horizon then true else nil
 	end
 	for family in index.reliefs or {} do -- how the surfaces stand out, the same everywhere (Relief)
 		add(`Relief{family}`, HomeWard.id)
+		finish[`Relief{family}`] = true
 		for ward in index.wards do
 			add(`Relief{family}`, ward)
 		end

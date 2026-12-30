@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.20.0-sensory-polish — 2026-12-30 (GT-B02 / T2.A-X.1, candidata local; aguardando os criadores)
+A mesma Uptown, agora com o que fazer nas praças, materiais com relevo, um cinto de ancoragem de verdade e som. Mapa, contratos, preços, licenças, salvamento e o relógio da gravidade não mudaram.
+
+**Added**
+- **Treze tipos de ambiente** em 30 praças dos cinco distritos: cafés, oficinas, mercados, correios, viveiros, jardins, terraços de leitura, mirantes, cais e outros.
+- **Gravity Lock Harness:** todo courier usa um cinto com mosquetão e cabo. A mão leva o mosquetão até a argola, e o clique só toca quando o servidor confirma. Os outros jogadores veem e ouvem.
+- **Som:** 30 sons, com passos conforme o piso, ambiente e relógio da virada, mais conversas de moradores com legenda e duas músicas. Painel de volumes no menu.
+- **Moradores com ofício:** servem, martelam, contam caixas, leem, cuidam das plantas e conversam.
+- Céu pintado, água que se move, árvores e canteiros novos, pedra e tijolo com relevo.
+- Fila dos sons gravados, com os textos de geração, em `assets/audio/MANIFEST.json`. Tudo **PENDING**: nada foi gerado, comprado ou enviado.
+
+**Changed**
+- Letras e painéis maiores em telas grandes.
+- Montar um bairro não trava mais a tela: o trabalho é dividido em fatias.
+- Ao entrar, a primeira praça aparece antes: a rocha debaixo da ilha e o relevo das paredes vêm depois dela.
+- O recibo mostra primeiro o que mudou o pagamento.
+- Poeira na corrida, faísca no pouso forte e um tremor leve, que se desliga no menu.
+
+**Fixed**
+- Quem morresse preso numa argola continuava preso para o servidor.
+- Quem entrava depois não via a carga, o cinto nem o equipamento que os outros já usavam. O defeito vinha da build M.
+- A seta do guia cortava a quina de uma casa.
+- O painel de som ficava ilegível na tela de um celular.
+- Os demais estão no [relatório](development/qa/GT-B02-T2AX1-QA.md).
+
+**Tests:** [relatório](development/qa/GT-B02-T2AX1-QA.md). As builds anteriores não mudaram.
+
 ## v0.19.0-night-of-convergence — 2026-12-30 (GT-B02 / T2.A-X, candidata local; aguardando os criadores)
 Uma Uptown quase nova, com mais que o dobro de chão para explorar, e um começo de jogo que se joga. Preços, licenças, reputação, salvamento e o relógio da gravidade não mudaram.
 
