@@ -14,7 +14,7 @@
       ["ground", "Quay", 320, [
         ["cover", -1340, -1220, -70, -58, {}],
         ["cover", -1232, -1220, -58, 50, {}], ["cover", -1340, -1328, -58, 50, {}],
-        ["open", -1328, -1232, -58, 38, { "lamps": 30, "trees": 30, "benches": 28, "rings": 32, "bollards": 40 }],
+        ["open", -1328, -1232, -58, 38, { "lamps": 30, "trees": 30, "benches": 28, "rings": 20, "bollards": 40 }],
         ["cover", -1328, -1232, 38, 50, {}],
         ["row", -1340, -1318, 50, 66, { "dir": "-z" }],
         ["room", -1318, -1292, 50, 68, { "dir": "-z", "terminal": "QUAY_OFFICE", "person": ["Percival", "CafeRegular"], "sign": "sign.quayoffice", "goods": ["GoodsShelf", "SortShelf", "GoodsShelf"], "sides": ["Desk", "GaugeWall"], "pool": "CA CC CB" }],
@@ -31,7 +31,7 @@
       ["ground", "Star", 352, [
         ["cover", -1240, -1220, 80, 122, {}],
         ["cover", -1350, -1210, 122, 134, {}],
-        ["open", -1338, -1222, 134, 214, { "lamps": 30, "trees": 32, "benches": 28, "planters": 30, "rings": 32 }],
+        ["open", -1338, -1222, 134, 214, { "lamps": 30, "trees": 32, "benches": 28, "planters": 30, "rings": 20 }],
         ["cover", -1350, -1338, 134, 226, {}], ["cover", -1222, -1210, 134, 226, {}], ["cover", -1338, -1222, 214, 226, {}],
         ["row", -1366, -1350, 122, 160, { "dir": "+x" }],
         ["room", -1368, -1350, 160, 186, { "dir": "+x", "terminal": "OBSERVATORY", "person": ["Elspeth", "Mara"], "sign": "sign.observatory", "goods": ["BookShelf", "Orrery", "BookShelf"], "sides": ["Telescope", "Desk"], "pool": "CA CB CC" }],

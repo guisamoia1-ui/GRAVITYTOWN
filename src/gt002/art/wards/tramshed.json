@@ -14,9 +14,9 @@
       ["way", "ShedWalk", [54.2, 0, -21], [66, 0, -21], { "wide": 6, "cover": "all", "level": 5, "skirt": 9 }],
 
       ["ground", "Yard", 0, [
-        ["open", 66, 200, -112, -44, { "rings": 40, "lamps": 34 }],
+        ["open", 66, 200, -112, -44, { "rings": 25, "lamps": 34 }],
         ["cover", 66, 76, -124, 18, {}],
-        ["open", 76, 200, -44, 8, { "lamps": 30, "rings": 34, "trees": 32, "benches": 32 }],
+        ["open", 76, 200, -44, 8, { "lamps": 30, "rings": 21, "trees": 32, "benches": 32 }],
         ["cover", 66, 200, 8, 18, {}],
         ["cover", 66, 200, -124, -112, { "look": "arcade" }],
         ["cover", 188, 200, -124, 18, {}],

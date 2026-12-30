@@ -279,6 +279,14 @@ local function readWards()
 	for _, name in index.home do
 		add(name, HomeWard.id)
 	end
+	for _, name in index.people or {} do -- the people who walk through Uptown and the neutral ground (Citizens)
+		add(name, HomeWard.id)
+		for ward in index.wards do
+			if CityMap.regionOf(ward) ~= "DOWNTOWN" then
+				add(name, ward)
+			end
+		end
+	end
 	for ward in index.wards do
 		local region = CityMap.regionOf(ward)
 		for other in index.wards do -- silhouettes are seen from everywhere on their side; from and on the neutral ground, by both

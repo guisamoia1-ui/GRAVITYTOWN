@@ -11,7 +11,7 @@
       ["way", "BondRamp", [-379.4, 96, 245], [-332, 80, 245], { "mat": "StonePaving", "wide": 22, "cover": "r", "coverWide": 10, "level": 3, "lamps": 24, "rings": 22, "arches": 30, "span": 24 }],
       ["ground", "Bond", 80, [
         ["cover", -332, -320, 190, 322, {}],
-        ["open", -320, -231, 202, 310, { "lamps": 30, "rings": 32, "bollards": 28, "trees": 40 }],
+        ["open", -320, -231, 202, 310, { "lamps": 30, "rings": 20, "bollards": 28, "trees": 40 }],
         ["cover", -320, -219, 190, 202, {}],
         ["cover", -231, -219, 202, 322, {}],
         ["cover", -320, -231, 310, 322, {}],

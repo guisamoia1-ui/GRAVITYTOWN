@@ -8,10 +8,10 @@
   "sections": [
     { "frame": [0, 0, 0, 0], "do": [
       ["gate", "RIGGER_STAIR", "LONG_PIER", "RIGGERS_REST", [-607, 96, 284], [-614, 96, 284], [-611.2, -609.9, 95.4, 107, 262, 288]],
-      ["way", "RiggerRamp", [-610.6, 96, 275], [-700, 128, 275], { "mat": "StonePaving", "wide": 26, "cover": "r", "coverWide": 10, "level": 3, "lamps": 28, "rings": 30, "arches": 40, "span": 30 }],
+      ["way", "RiggerRamp", [-610.6, 96, 275], [-700, 128, 275], { "mat": "StonePaving", "wide": 26, "cover": "r", "coverWide": 10, "level": 3, "lamps": 28, "rings": 19, "arches": 40, "span": 30 }],
       ["ground", "Rest", 128, [
         ["cover", -712, -700, 262, 370, {}],
-        ["open", -808, -712, 274, 358, { "lamps": 28, "rings": 32, "trees": 30, "benches": 30, "bollards": 40 }],
+        ["open", -808, -712, 274, 358, { "lamps": 28, "rings": 20, "trees": 30, "benches": 30, "bollards": 40 }],
         ["cover", -820, -700, 262, 274, {}], ["cover", -820, -808, 274, 358, {}], ["cover", -820, -700, 358, 370, {}],
         ["row", -820, -776, 370, 386, { "dir": "-z" }],
         ["room", -776, -750, 370, 388, { "dir": "-z", "terminal": "SPLICE_LOFT", "person": ["Tove", "Greengrocer"], "sign": "sign.spliceloft", "goods": ["RopeShelf", "Spools", "RopeShelf"], "sides": ["RopeDrum", "Spools"], "pool": "HA HB HD" }],
@@ -26,7 +26,7 @@
       ["ground", "Topmast", 180, [
         ["cover", -730, -710, 180, 248, {}],
         ["cover", -820, -700, 168, 180, {}],
-        ["open", -808, -712, 92, 168, { "lamps": 28, "rings": 32, "trees": 30, "benches": 30, "planters": 34 }],
+        ["open", -808, -712, 92, 168, { "lamps": 28, "rings": 20, "trees": 30, "benches": 30, "planters": 34 }],
         ["cover", -712, -700, 80, 168, {}], ["cover", -820, -808, 80, 168, {}], ["cover", -808, -712, 80, 92, {}],
         ["row", -820, -778, 64, 80, { "dir": "+z" }],
         ["room", -778, -752, 62, 80, { "dir": "+z", "terminal": "TOPMAST", "person": ["Aldo", "CafeRegular"], "sign": "sign.topmast", "goods": ["RopeShelf", "Desk", "SortShelf"], "sides": ["Windsock", "GaugeWall"], "pool": "HA HB HD" }],

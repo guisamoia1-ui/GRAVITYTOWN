@@ -10,7 +10,7 @@
       ["gate", "WINDLASS_GARDEN", "CLOCKGATE", "ROOFLINE", [-84, 0, -19], [-90.5, 0, -19], [-88.2, -86.6, -1.5, 11.2, -24, 23]],
       ["gate", "WINDLASS_GALLERY", "CLOCKGATE", "ROOFLINE", [-76, 60, -16], [-83, 60, -16], [-79.8, -78.4, 58.5, 71, -21, -11]],
       ["ground", "Court", 0, [
-        ["open", -132, -99, -34, 26, { "lamps": 26, "rings": 26, "trees": 24, "benches": 24 }],
+        ["open", -132, -99, -34, 26, { "lamps": 26, "rings": 16, "trees": 24, "benches": 24 }],
         ["cover", -99, -87.4, -44, 26, {}],
         ["cover", -132, -87.4, -44, -34, {}],
         ["cover", -132, -122, -42, -24, { "look": "glass" }]
@@ -21,7 +21,7 @@
       ["way", "WindlassBridge", [-79.1, 60, -16], [-146, 60, -16], { "wide": 10, "cover": "all", "look": "glass", "arches": 40, "span": 70 }],
 
       ["ground", "Cable", 30, [
-        ["open", -160, -108, -130, -114, { "lamps": 24, "rings": 26, "benches": 24 }],
+        ["open", -160, -108, -130, -114, { "lamps": 24, "rings": 16, "benches": 24 }],
         ["cover", -172, -96, -114, -104, {}],
         ["cover", -172, -96, -142, -130, { "look": "arcade" }],
         ["cover", -172, -160, -130, -114, {}], ["cover", -108, -96, -130, -114, {}],
@@ -38,7 +38,7 @@
         ["cover", -190, -146, -42, -30, {}],
         ["cover", -158, -146, -42, -6, {}],
         ["cover", -190, -172, -58, -42, {}],
-        ["open", -318, -172, -122, -70, { "lamps": 28, "trees": 24, "rings": 34, "benches": 28 }],
+        ["open", -318, -172, -122, -70, { "lamps": 28, "trees": 24, "rings": 21, "benches": 28 }],
         ["cover", -330, -172, -70, -58, {}],
         ["open", -246, -226, -58, -42, {}], ["cover", -226, -216, -70, -42, {}], ["open", -246, -226, -70, -58, {}],
         ["cover", -330, -172, -134, -122, { "look": "arcade" }],
@@ -61,7 +61,7 @@
       ["gate", "GRAND_ASCENT", "MILLRACE", "ROOFLINE", [-221, 60, -39], [-221, 60, -46], [-246, -216, 59, 74, -42.6, -41.4]],
       ["gate", "COOPERS_STAIR", "ROOFLINE", "CHIMNEY_ROW", [-252, 60, -148], [-252, 60, -155], [-261, -243, 59.4, 70.4, -151.6, -150.4]],
 
-      ["way", "RidgeRamp", [-330, 60, -91], [-446, 96, -91], { "wide": 26, "cover": "l", "coverWide": 10, "landings": 1, "rest": 12, "lamps": 28, "rings": 30, "arches": 6, "span": 30 }],
+      ["way", "RidgeRamp", [-330, 60, -91], [-446, 96, -91], { "wide": 26, "cover": "l", "coverWide": 10, "landings": 1, "rest": 12, "lamps": 28, "rings": 19, "arches": 6, "span": 30 }],
       ["ground", "Station", 96, [
         ["open", -518, -474, -138, 8, {}],
         ["cover", -474, -462, -150, 20, {}],

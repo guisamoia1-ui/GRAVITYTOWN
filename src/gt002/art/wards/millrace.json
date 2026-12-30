@@ -12,7 +12,7 @@
       ["gate", "WAGON_ARCH", "CLOCKGATE", "MILLRACE", [-41, 0, 70], [-54, 0, 70], [-50.4, -48.6, -0.6, 16, 61, 79]],
 
       ["ground", "Square", 0, [
-        ["open", -162, -62, 58, 168, { "lamps": 26, "trees": 26, "benches": 26, "rings": 44 }],
+        ["open", -162, -62, 58, 168, { "lamps": 26, "trees": 26, "benches": 26, "rings": 27 }],
         ["cover", -124, -90, 28, 48, {}],
         ["row", -200, -124, 30, 48, { "dir": "+z" }],
         ["cover", -200, -48, 48, 58, { "look": "arcade" }],
@@ -22,21 +22,21 @@
         ["solid", -214, -172, 72, 132],
         ["row", -214, -172, 132, 150, { "dir": "+x", "types": ["UC"] }],
         ["row", -214, -172, 58, 72, { "dir": "+x", "types": ["TB"] }],
-        ["cover", -248, -162, 156, 168, {}],
-        ["open", -248, -214, 146, 156, {}]
+        ["cover", -226, -162, 156, 168, {}],
+        ["open", -248, -226, 156, 168, { "lamps": 16 }]
       ], { "wall": 18 }],
       ["prop", "SortingHall", -190, 0, 102, 90, {}], ["zone", "SortingHall", -214, -173, -1, 26, 74, 130],
       ["prop", "GreatClock", -84, 0, 154, 0, {}],
       ["prop", "GrandFountain", -118, 0, 112, 0, {}], ["draw", "medallion", -146, -90, -0.5, 0.04, 84, 140, {}],
       ["draw", "rails", -80, -73, -0.5, 0.05, 58, 140, {}], ["prop", "Tram", -76.5, 0, 72, 90, {}], ["prop", "MailWagon", -76.5, 0, 92, 90, {}],
-      ["way", "GrandAscent", [-231, 0, 158], [-231, 60, -42], { "wide": 30, "cover": "l", "coverWide": 10, "landings": 2, "rest": 14, "level": 6, "lamps": 28, "rings": 34, "arches": -14, "span": 34 }],
+      ["way", "GrandAscent", [-231, 0, 158], [-231, 60, -42], { "wide": 30, "cover": "l", "coverWide": 10, "landings": 2, "rest": 14, "level": 6, "lamps": 28, "rings": 21, "arches": -14, "span": 34 }],
       ["gate", "GRAND_ASCENT", "MILLRACE", "ROOFLINE", [-221, 60, -39], [-221, 60, -46], [-246, -216, 59, 74, -42.6, -41.4]],
-      ["prop", "AscentGate", -231, 0, 160, 0, {}],
+      ["prop", "AscentGate", -231, 0, 153, 0, {}], ["prop", "StabiliserRing", -55, -186, -26, 0, {}],
 
       ["way", "QuayStair", [-126, 0, 168], [-126, -18, 206], { "wide": 22, "cover": "", "level": 3, "stairs": true, "skirt": 9 }],
       ["way", "QuayWalk", [-190, 0, 168], [-190, -18, 206], { "wide": 11, "cover": "all", "level": 3, "stairs": true, "skirt": 9 }],
       ["ground", "Quay", -18, [
-        ["open", -204, -60, 172, 230, { "lamps": 26, "rings": 36, "trees": 36, "planters": 36 }],
+        ["open", -204, -60, 172, 230, { "lamps": 26, "rings": 22, "trees": 36, "planters": 36 }],
         ["cover", -204, -180, 200, 230, { "look": "glass" }],
         ["cover", -204, -60, 230, 240, {}],
         ["row", -204, -180, 240, 256, {}],
@@ -51,7 +51,7 @@
       ["checkpoint", "CP_MILL_QUAY", -167, 0.1, 104, 8, 6], ["checkpoint", "CP_LOW_RACE", -134, -17.9, 235, 8, 6],
       ["person", "Millhand", "TownsfolkSimple", -144, -18, 236, 20, { "groups": ["Person1"] }], ["person", "Angler", "TownsfolkSimple", -188, -18, 212, 0, { "groups": ["Person4"] }],
       ["sign", "sign.millrace", -91.4, 10.6, 35.4, -90, 7, 1.2], ["sign", "sign.quay", -190, 10, 168.9, 0, 9, 1.2], ["sign", "sign.lowrace", -167, -8.2, 229.4, 0, 9, 1.2],
-      ["sign", "sign.station.square", -62.6, 13.4, 94, 90, 16, 1.8], ["sign", "sign.grand.ascent", -231, 12.6, 168.6, 0, 16, 1.8],
+      ["sign", "sign.station.square", -62.6, 13.4, 94, 90, 16, 1.8], ["sign", "sign.grand.ascent", -236, 12.4, 156, 180, 16, 1.8],
       ["gate", "GRAIN_HOIST", "MILLRACE", "BONDED_STORES", [-199, -18, 215], [-209, -18, 215], [-205.6, -204.4, -18.6, -8.6, 208, 222], { "leap": true }], ["sign", "sign.grainhoist.up", -204.4, -8.4, 215, -90, 9, 1.2],
       ["passage", -206, -203, -19, -8, 208, 222]
     ] }

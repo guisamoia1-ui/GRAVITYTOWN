@@ -11,7 +11,7 @@ using System.Text;
 
 public class WardRoute { public string To; public List<double[]> Points; public double Length; }
 
-public class WardCheck
+public partial class WardCheck
 {
     const double Step = 0.75;
     readonly WardPlan plan; readonly List<WardPiece> solids = new List<WardPiece>(); readonly List<WardPiece> zones = new List<WardPiece>();

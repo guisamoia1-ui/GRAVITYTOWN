@@ -21,7 +21,7 @@ Set-StrictMode -Version 2
 $root = Split-Path -Parent $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $pieceLength = 180000
-Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'RoofWalk.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'OpenTown.cs', 'WardCheck.cs', 'WardArt.cs', 'OpenArt.cs', 'Landmarks.cs', 'Monuments.cs', 'FarArt.cs', 'Rock.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs', 'HookKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Core -IgnoreWarnings
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'RoofWalk.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'OpenTown.cs', 'WardCheck.cs', 'WardArt.cs', 'OpenArt.cs', 'Landmarks.cs', 'Monuments.cs', 'FarArt.cs', 'Rock.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs', 'HookKit.cs', 'Walks.cs', 'Citizens.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Core -IgnoreWarnings
 
 $catalog = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/catalog.json'), $utf8) | ConvertFrom-Json
 $districtFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/districts') -Filter '*.json' | Sort-Object Name)
@@ -218,7 +218,7 @@ foreach ($name in $catalog.kit.compositions) { Add-Drawing $name ([OldUptown]::B
 [OldUptown]::LoadKit((Join-Path $root 'src/gt002/art/ward-kit.json'))
 $wardWorld = Join-Path $target 'wards'; $wardRules = Join-Path $target 'ward-rules'
 foreach ($folder in $wardWorld, $wardRules) { if (Test-Path -LiteralPath $folder) { Remove-Item -LiteralPath $folder -Recurse -Force }; New-Item -ItemType Directory -Force $folder | Out-Null }
-$open = New-Object "Collections.Generic.List[WardPlan]"; $others = New-Object "Collections.Generic.List[WardPlan]"; $atlas = New-Object Text.StringBuilder; $routes = New-Object Text.StringBuilder; $library = New-Object Collections.Generic.SortedSet[string]; $wards = [ordered]@{}
+$open = New-Object "Collections.Generic.List[WardPlan]"; $others = New-Object "Collections.Generic.List[WardPlan]"; $atlas = New-Object Text.StringBuilder; $routes = New-Object Text.StringBuilder; $library = New-Object Collections.Generic.SortedSet[string]; $wards = [ordered]@{}; $gateways = New-Object 'Collections.Generic.List[WardGate]'
 foreach ($file in $planFiles) {
     $plan = [WardPlan]::Load($file.FullName)
     $check = New-Object WardCheck $plan, $null
@@ -233,6 +233,7 @@ foreach ($file in $planFiles) {
     [IO.File]::WriteAllText((Join-Path $wardRules "$($plan.Id).model.json"), $plan.RulesJson(), $utf8)
     [IO.File]::WriteAllText((Join-Path $data "Ward.$($plan.Id).txt"), $plan.PackJson($null), $utf8)
     [void]$atlas.Append($plan.AtlasLuau($check.GraphLuau())); [void]$routes.Append($check.RoutesLuau()); $wards[$plan.Id] = 1
+    if (-not $plan.Below) { $check.Walks(); [IO.File]::WriteAllText((Join-Path $data "Walk.$($plan.Id).txt"), $check.WalksText(), $utf8); foreach ($gate in $plan.Gates) { $gateways.Add($gate) } }
 }
 # --- the rock of the islands: Terrain in the place, and a coarse mesh inside it for whoever is too far away to be sent it
 $rock = [Rock]::Grow($root, $open, $others)
@@ -241,13 +242,24 @@ $mass = New-Object CityKit; $rock.DrawFar($mass); Add-Drawing "IslandRock" $mass
 [void]$report.Add(("  rock: {0} x {1} x {2} cubes, {3} solid" -f $rock.NX, $rock.NY, $rock.NZ, $rock.Solid))
 foreach ($name in $library) { Add-Drawing $name ([OldUptown]::Module($name)) $false $shelf }
 foreach ($name in [OldUptown]::Equipment) { Add-Drawing $name ([OldUptown]::DrawEquipment($name)) $false }
+# --- the people who walk through the town: a mesh for every limb, with the joint it turns around (Citizens.luau)
+$people = @(0..([OldUptown]::CitizenKinds - 1) | ForEach-Object { "Citizen$_" }) + 'CitizenLoad'
+foreach ($name in $people) {
+    $groups = [ordered]@{}; $kind = if ($name -eq 'CitizenLoad') { 0 } else { [int]$name.Substring(7) }
+    foreach ($limb in $(if ($name -eq 'CitizenLoad') { 'Crate', 'Parcel' } else { [OldUptown]::CitizenLimbs })) {
+        $kit = [OldUptown]::Citizen($kind, $limb); $mesh = $kit.Meshes['Detail']; $blob = $mesh.ToBlob()
+        $groups[$limb] = [ordered]@{ pieces = Write-Blob "m.$name.$limb" $blob $shelf; center = @($mesh.Center | ForEach-Object { [Math]::Round($_, 5) }); material = 'SmoothPlastic' }
+        if ($name -ne 'CitizenLoad') { $groups[$limb].pivot = [OldUptown]::CitizenPivot($limb) }
+    }
+    $assets[$name] = [ordered]@{ groups = $groups; attachments = [ordered]@{} }
+}
 foreach ($picture in Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/pictures') -Filter '*.jpg' | Sort-Object Name) { Add-Texture $picture.BaseName ([IO.File]::ReadAllBytes($picture.FullName)) 512 } # real views of the game, for the screen where a side is chosen
-$later = @($wards.Keys | ForEach-Object { "Shell$_"; "Far$_" }) + @($library) + @([OldUptown]::Equipment) + $below # built by the client only when somebody comes near
+$later = @($wards.Keys | ForEach-Object { "Shell$_"; "Far$_" }) + @($library) + @([OldUptown]::Equipment) + $people + $below # built by the client only when somebody comes near
 $generated = "--!strict`n-- Generated by tools/build-art.ps1 from src/gt002/art/wards. Change the plans, not this file.`n"
 [IO.File]::WriteAllText((Join-Path $target 'WardAtlas.luau'), "$($generated)return {`n$($atlas)}`n", $utf8)
 [IO.File]::WriteAllText((Join-Path $target 'WardRoutes.luau'), "$($generated)return {`n$($routes)}`n", $utf8)
 [IO.File]::WriteAllText((Join-Path $target 'CityStreets.luau'), [MapPlan]::CityStreets(@($planFiles.FullName), @($districtFiles.FullName)), $utf8) # what the map draws
-$index = [ordered]@{ version = 1; assets = $assets; textures = $textures; wards = $wards; later = $later; shelf = @($wards.Keys | ForEach-Object { "Shell$_"; "Far$_" }) + @($library) + @($homePack) + $below; home = @($homePack); below = $below }
+$index = [ordered]@{ version = 1; assets = $assets; textures = $textures; wards = $wards; later = $later; shelf = @($wards.Keys | ForEach-Object { "Shell$_"; "Far$_" }) + @($library) + @($homePack) + $people + $below; home = @($homePack); below = $below; people = $people }
 [IO.File]::WriteAllText((Join-Path $data 'Index.txt'), ($index | ConvertTo-Json -Depth 8 -Compress), $utf8)
 
 # --- world: one folder per placement, with its origin and its collision boxes
@@ -390,6 +402,9 @@ foreach ($entry in (Get-Field $labLook 'moved' ([pscustomobject]@{})).PSObject.P
 Set-Look $labSource
 foreach ($name in $looks.Keys) { if (-not $styled.ContainsKey($name)) { throw "lab-look.json names a part that is not in the lab: $name" } }
 [IO.File]::WriteAllText((Join-Path $target 'lab.model.json'), ($labSource | ConvertTo-Json -Depth 12), $utf8)
+
+# --- where the townspeople of the founding ward walk, from the boxes that were just written
+$founding = [WardCheck]::OfClockgate($target, $gateways); $founding.Walks(); [IO.File]::WriteAllText((Join-Path $data 'Walk.CLOCKGATE.txt'), $founding.WalksText(), $utf8)
 
 $report | ForEach-Object { Write-Output $_ }
 Write-Output ("Built $OutputDirectory ({0} textures, {1:N2} MB of mesh and texture data)" -f $textures.Count, ($script:totalBytes / 1MB))

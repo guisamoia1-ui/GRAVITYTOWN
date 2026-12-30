@@ -8,12 +8,12 @@
   "sections": [
     { "frame": [0, 0, 0, 0], "do": [
       ["gate", "HARBOR_LINE", "ROOFLINE", "LONG_PIER", [-498, 96, 17], [-498, 96, 24], [-503, -477, 95.4, 107, 19.9, 21.2]],
-      ["way", "HarborViaduct", [-490, 96, 20.6], [-490, 96, 190], { "mat": "StonePaving", "wide": 26, "cover": "l", "coverWide": 10, "lamps": 30, "rings": 34, "arches": -10, "span": 34 }],
+      ["way", "HarborViaduct", [-490, 96, 20.6], [-490, 96, 190], { "mat": "StonePaving", "wide": 26, "cover": "l", "coverWide": 10, "lamps": 30, "rings": 21, "arches": -10, "span": 34 }],
       ["draw", "rails", -487, -480.4, 95.5, 96.05, 22, 188, {}],
       ["prop", "Locomotive", -483.7, 96.1, 118, 90, {}], ["prop", "MailWagon", -483.7, 96.1, 90, 90, {}], ["prop", "MailWagon", -483.7, 96.1, 70, 90, {}],
       ["ground", "Quay", 96, [
         ["cover", -610, -380, 190, 202, {}],
-        ["open", -598, -392, 202, 288, { "lamps": 32, "rings": 34, "bollards": 26, "benches": 40 }],
+        ["open", -598, -392, 202, 288, { "lamps": 32, "rings": 21, "bollards": 26, "benches": 40 }],
         ["cover", -610, -598, 202, 300, {}], ["cover", -392, -380, 202, 300, {}],
         ["cover", -598, -392, 288, 300, {}],
         ["row", -610, -530, 174, 190, { "dir": "+z" }],
@@ -29,12 +29,12 @@
       ["asset", "HarborBoard", "GravityFlipBoard", -490, 105.6, 199, 180, { "display": [0, 0, -0.27, 8.55, 2.36, 0.06] }],
       ["sign", "sign.to.riggers", -609.4, 106.4, 270, -90, 9, 1.3], ["sign", "sign.to.bonded", -380.6, 106.4, 241, 90, 9, 1.3], ["sign", "sign.longpier", -503, 106.4, 299.4, 0, 11, 1.5],
 
-      ["way", "LongPier", [-490, 96, 300], [-490, 96, 450], { "wide": 48, "cover": "l", "coverWide": 12, "lamps": 28, "rings": 30, "arches": 34, "span": 50 }],
+      ["way", "LongPier", [-490, 96, 300], [-490, 96, 450], { "wide": 48, "cover": "l", "coverWide": 12, "lamps": 28, "rings": 19, "arches": 34, "span": 50 }],
       ["prop", "Crane", -472, 96, 340, 90, {}], ["prop", "GreatCargo", -474, 96, 384, 90, {}], ["prop", "CrateStack", -488, 96, 420, 0, {}], ["prop", "Winch", -470, 96, 428, 90, {}],
       ["prop", "SkyShip", -438, 88, 382, 90, {}], ["prop", "SkyShip", -544, 88, 420, 90, {}],
       ["ground", "PierHead", 96, [
         ["cover", -546, -434, 450, 462, {}],
-        ["open", -534, -446, 462, 500, { "lamps": 26, "rings": 28, "bollards": 22, "benches": 28 }],
+        ["open", -534, -446, 462, 500, { "lamps": 26, "rings": 17, "bollards": 22, "benches": 28 }],
         ["cover", -546, -534, 462, 512, {}], ["cover", -446, -434, 462, 512, {}],
         ["cover", -534, -446, 500, 512, {}],
         ["row", -546, -503, 512, 528, { "dir": "-z" }],

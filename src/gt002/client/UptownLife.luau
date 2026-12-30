@@ -22,7 +22,7 @@ local AIRSHIP_CENTER = Vector3.new(-20, 0, 0)
 local AIRSHIP_LAP_SECONDS = 420
 local LIFT = { DOWN = Vector3.new(0.5, 1.2, 0.2), UP = Vector3.new(0.5, -3.2, 0.2) }
 local PAPER_TAG = "UptownPaper"
-local PAPER_RISE = 43 -- studs from the bench to the net
+local PAPER_RISE = 70 -- studs from the bench to where nobody makes it out any more
 local BODY_TAG = "GravityBody"
 local BODY_RANGE = 170 -- studs from the camera; farther crates keep still
 
@@ -104,7 +104,8 @@ local function flyPaper(origin: BasePart)
 			return
 		end
 		local height = UptownLife.paperHeight(clock.phase, clock.elapsed, clock.phaseId)
-		local air = math.min(1, height / 3) * math.min(1, (PAPER_RISE - height) / 3 + 0.12)
+		local air = math.min(1, height / 3)
+		sheet.Transparency = math.clamp((height - PAPER_RISE + 16) / 14, 0, 1) -- it is lost in the sky
 		local t = clock.elapsed
 		local drift = Vector3.new(math.sin(t * 0.9) * 1.6, height, math.cos(t * 0.7) * 1.1) * Vector3.new(air, 1, air)
 		sheet.CFrame = CFrame.new(origin.Position + drift)
