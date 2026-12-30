@@ -80,6 +80,16 @@ function Dialogue.current(): string?
 	return if waiting[1] then waiting[1].key else nil
 end
 
+-- Where the line stands on the screen now, or nil: the marker of the next place keeps clear of it.
+function Dialogue.area(gui: ScreenGui): Rect?
+	local plate = gui:FindFirstChild("Dialogue") :: Frame?
+	if plate == nil or not plate.Visible then
+		return nil
+	end
+	local at = plate.AbsolutePosition - gui.AbsolutePosition
+	return Rect.new(at, at + plate.AbsoluteSize)
+end
+
 -- Called when a line starts, so that the speaker can move.
 function Dialogue.onSpoken(handler: (speaker: string) -> ())
 	table.insert(spokenHandlers, handler)

@@ -33,8 +33,9 @@ local Courier = require(town:WaitForChild("Courier")) :: any
 local ContractBoard = require(town:WaitForChild("ContractBoard")) :: any
 local ShiftGuide = require(town:WaitForChild("ShiftGuide")) :: any
 local TownMenu = require(town:WaitForChild("TownMenu")) :: any
+local lastWalk = "" -- how the last walk went, for the report
 local function check(id: string, name: string, pass: boolean, detail: string?)
-	report:FireServer("check", id, name, pass, detail or "")
+	report:FireServer("check", id, name, pass, if pass then detail or "" else `{detail}; {lastWalk}`)
 end
 LogService.MessageOut:Connect(function(message, kind)
 	if kind == Enum.MessageType.MessageError and not string.find(message, "CoreGui", 1, true) and not string.find(message, "Script Context", 1, true) then
@@ -120,10 +121,21 @@ local function drive(seconds: number, step: () -> boolean?): boolean
 	return done
 end
 
+-- A picture that comes too seldom lets the stick overshoot its goal again and again: the report says how it went.
 local function goTo(x: number, z: number, seconds: number?): boolean
-	return drive(seconds or 8, function()
-		return steer(Vector3.new(x, 0, z), 1.2)
+	local target, from, frames, last, longest = Vector3.new(x, 0, z), os.clock(), 0, os.clock(), 0
+	local trace, nearest = {}, math.huge
+	local there = drive(seconds or 8, function()
+		local now, at = os.clock(), root().Position
+		frames, longest, last = frames + 1, math.max(longest, now - last), now
+		nearest = math.min(nearest, ((at - target) * Vector3.new(1, 0, 1)).Magnitude)
+		if frames % 20 == 1 and #trace < 24 then
+			table.insert(trace, string.format("%.0f,%.0f", at.X, at.Z))
+		end
+		return steer(target, 1.2)
 	end)
+	lastWalk = string.format("walk to %.0f,%.0f there %s in %.1f s, %d frames, longest %.2f s, nearest %.1f, %s, by %s", x, z, tostring(there), os.clock() - from, frames, longest, nearest, stateOf(), table.concat(trace, " "))
+	return there
 end
 
 local function contractOf(): any
@@ -273,7 +285,7 @@ function roles.RETURNED()
 	local _, count = ShiftGuide.status()
 	check("P01", "and the first shift goes on instead of starting over", count == 2, `{count} steps`)
 	takeContract(2, "UPPER")
-	check("P01", "work goes on", contractOf() ~= nil and contractOf().templateId == "UPPER", `{contractOf() and contractOf().status}`)
+	check("P01", "work goes on", contractOf() ~= nil and contractOf().templateId == "UPPER", `{contractOf() and contractOf().status}; {lastTake}`)
 	report:FireServer("done", "route")
 end
 

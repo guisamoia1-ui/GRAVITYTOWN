@@ -446,7 +446,10 @@ function BrassKit.skin(host: GuiObject, draw: (layer: Frame, size: Vector2, them
 			again()
 		end
 	end)
-	Players.LocalPlayer:GetAttributeChangedSignal("Side"):Connect(again)
+	local recolour = Players.LocalPlayer:GetAttributeChangedSignal("Side"):Connect(again)
+	host.Destroying:Once(function() -- a panel that is gone must not be drawn again, into nothing
+		recolour:Disconnect()
+	end)
 	again()
 	return again
 end

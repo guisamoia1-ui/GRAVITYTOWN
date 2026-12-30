@@ -65,12 +65,38 @@ local ask = Instance.new("RemoteFunction")
 ask.Name = "Ask"
 ask.Parent = folder
 
+-- How long the server stood still, and when: a computer busy with something else shows here, and not as a fault of the game.
+local PAUSE_SECONDS, RECENT_SECONDS = 0.25, 12
+local began, last = os.clock(), os.clock()
+local pauses: { { at: number, long: number } } = {}
+RunService.Heartbeat:Connect(function()
+	local now = os.clock()
+	if now - last >= PAUSE_SECONDS then
+		table.insert(pauses, { at = now, long = now - last })
+	end
+	last = now
+end)
+local function pausesSince(from: number): string
+	local count, longest, sum = 0, 0, 0
+	for _, pause in pauses do
+		if pause.at >= from then
+			count, longest, sum = count + 1, math.max(longest, pause.long), sum + pause.long
+		end
+	end
+	return string.format("%d pauses of the server, the longest %.1f s, %.1f s in all", count, longest, sum)
+end
+
 local byRole: { [string]: Player } = {}
 local done: { [string]: boolean } = {}
 report.OnServerEvent:Connect(function(player, kind, a, b, c, d)
 	local role = tostring(player:GetAttribute("TestRole"))
 	if kind == "check" then
-		check(a, `{role}: {b}`, c == true, tostring(d))
+		local detail = tostring(d)
+		if c ~= true then
+			local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+			detail ..= `; for the server at {root and root.Position}, after {pausesSince(os.clock() - RECENT_SECONDS)}`
+		end
+		check(a, `{role}: {b}`, c == true, detail)
 	elseif kind == "done" then
 		done[`{role}/{a}`] = true
 	elseif kind == "problem" then
@@ -249,5 +275,5 @@ task.spawn(function()
 	for _, entry in checks do
 		failed += if entry.pass then 0 else 1
 	end
-	StudioTestService:EndTest({ total = #checks, failed = failed, checks = checks, problems = problems, measures = {} })
+	StudioTestService:EndTest({ total = #checks, failed = failed, checks = checks, problems = problems, measures = { server = `{pausesSince(began)} within {math.round(os.clock() - began)} s` } })
 end)

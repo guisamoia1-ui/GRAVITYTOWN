@@ -512,6 +512,10 @@ function CourierHud.start()
 		end
 		showMap(deltaTime, view, map, roomForCard and not menuOver and not pageOpen)
 		ContractBoard.update(view)
+		local talk = if fit.compact then nil else Dialogue.area(gui) -- on a phone it hangs at the top, where nothing fits above it
+		if talk then
+			table.insert(covered, talk)
+		end
 		showWaypoint(if boardOpen or looking then nil else view, covered, if view and not pageOpen then map else nil)
 
 		-- Under the card, one below the other: the load where the thumbs need the corner, the plate of the field on a phone,

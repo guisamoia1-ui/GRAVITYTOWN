@@ -48,6 +48,13 @@
 | `GT002LOOP`, contrato, carga e pagamento | @LOOP@ |
 | `GT005`, salvar e voltar (memória do Studio) | @GT005@ |
 
+**Corridas que falharam, e por quê.**
+- `GT001` deu 40/46: a rocha nova tapava o poço da plataforma de baixo (GT-B02-F12). Com o poço aberto, deu 45/46. O ponto que resta é uma leitura de um quadro, no jogo do cliente, de 27,6 studs/s de subida, contra o limite de 27. Ela já aparece no [relatório da build L](GT-U07-QA.md), onde o servidor, que é quem decide, nunca passou de 26,0. Não mexi no limite do teste.
+- `FLOW` deu entre 105/109 e 125/127 em quatro corridas. O teste punha o entregador de Downtown para correr enquanto a cena da queda ainda comandava a câmera. Isso mostrou um defeito do jogo (GT-B02-F14). Agora o teste espera a cena, e confere que ninguém anda durante ela.
+- `DIVIDE` deu 108/110, 109/110 e 112/113. Uma falha era a mesma cena da queda. Outra era uma conta do próprio teste, que não previa duas cenas na mesma corrida. A última era um aviso do Studio, de painéis já apagados que o jogo tentava redesenhar: corrigido (GT-B02-K1).
+- `WARD` deu 36/37: a regra antiga proibia subir ao céu, porque havia redes. Em Uptown a regra agora é voltar ao chão firme, e o teste conta quantos voltaram.
+- `GT005` falhou de vez em quando, sempre em outro ponto. Em dez corridas hoje, deu 35/35 em três e 34/35 em quatro; as outras deram 28, 27 e 23. As falhas começam todas numa entrega ou retirada que não aconteceu. **Nada que tinha sido salvo se perdeu.** O teste passou a anotar cada caminhada, e a causa apareceu: a tela de um jogador congelou 5,2 s no meio de um passo, com quatro cópias do jogo e dois programas de renderização abertos neste PC. O servidor não parou, e continuou andando com ele até longe do balcão. Com um jogador só, o congelamento maior (2,5 s) acontece antes de os controles abrirem, e depois nada passou de 0,5 s. Fica como GT-B02-N2 no [backlog](../BACKLOG.md).
+
 ## Visto em jogo, com a câmera do jogador
 Um roteiro conduziu o jogador com os comandos de verdade. Não é playtest manual.
 

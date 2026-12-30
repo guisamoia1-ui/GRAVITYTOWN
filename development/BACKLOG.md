@@ -101,7 +101,7 @@ Pendências abertas pelo GT-001:
 | GT-005-D1 | P2 | Decisão dos criadores: o progresso do teste é descartado no lançamento (previsto) ou migra? |
 | GT-U02A-R1 | P2 | O dirigível do horizonte passa a menos de 30 studs dos telhados de Roofline. Mudar a rota no GT-U02.A. |
 | GT-U02A-C1 | P2 | Na build J, 4 de 2.552 vistas passam do orçamento, todas dentro do quarteirão fundador (até 315 desenhos ou 428,9 mil triângulos). Reduzir a malha antiga do quarteirão. [Medidas](qa/GT-U02B-QA.md#4-custo-de-desenho). |
-| GT-U02B-Q1 | P3 | A suíte `GT005` falhou uma vez em oito: o convidado do P02 terminou com 0 Credits. Sem causa provada; o teste agora registra onde ele parou. |
+| GT-U02B-Q1 | P3 | A suíte `GT005` falhava de vez em quando, cada vez num ponto. **Causa provada em 30/12:** a tela de um dos jogadores congelou 5,2 s no meio de um passo, e o servidor continuou andando com ele. Acontece com quatro cópias do jogo no mesmo PC. Ver GT-B02-N2. |
 | GT-U03-C1 | P2 | **Corrigido** na build H: em salas com balcão, a câmera podia ficar atrás da parede dos fundos e a tela virava parede. As builds E, F e G, já congeladas, têm o defeito. |
 | GT-U03-Q1 | P3 | **Corrigido** na build I: quando uma parede prende a câmera perto do avatar, ele some aos poucos e volta inteiro depois. |
 | GT-U04-C1 | P2 | **Corrigido** na build I: ao descer uma escada aberta, a câmera ficava embaixo dela por uns 3 s. Pisos e escadas dos bairros agora a seguram. As builds E a H, já congeladas, têm o defeito. |
@@ -276,9 +276,10 @@ A GT-B01-V3 (parar embaixo do telhado de Roof 7 na subida) continua aberta. O ga
 | GT-B02-W5 | P3 | Em 7 de 998.772 pontos conferidos, a seta do guia corta a quina de uma casa, perto de Net Loft e Number Seven |
 | GT-B02-H1 | P2 | O gancho não prende em rampas inclinadas, só nos patamares delas |
 | GT-B02-N1 | P2 | Dois jogadores lado a lado não veem os mesmos moradores (D-T2AX-04) |
-| GT-B02-V1 | P3 | O marcador do próximo ponto pode ficar por cima do cartão de conversa |
+| GT-B02-N2 | P2 | Se a tela de alguém congela por segundos enquanto a pessoa anda, o servidor segue andando com o boneco, e por uns segundos os dois discordam da posição. Só foi visto com quatro cópias do jogo e dois programas de renderização no mesmo PC. Proposta: depois de um congelamento, segurar os controles até o relógio acertar, como já acontece na entrada (`SyncGate`) |
+| GT-B02-V1 | P3 | No celular, o marcador do próximo ponto pode ficar por cima do cartão de conversa. No computador ele já desvia |
 | GT-B02-V2 | P3 | Num bairro de telhado inclinado, a régua de andares do minimapa pode mostrar um andar estranho |
 | GT-B02-K2 | P3 | No celular emulado, o mapa grande cabe na tela, mas as letras ficam pequenas |
-| GT-B02-K1 | P3 | O aviso do Studio "Attempting to use Path2D with invalid parent" apareceu uma vez em 163 s, sem efeito visível |
+| GT-B02-K1 | P3 | **Corrigido.** O aviso do Studio "Attempting to use Path2D with invalid parent" vinha de painéis já apagados que o jogo ainda tentava redesenhar |
 | GT-B02-C1 | P2 | Metas, tempos e pagamento da Convergence são hipóteses (D-T2AX-12 a D-T2AX-14). Só foi jogada por roteiro, com dois jogadores |
 | GT-B02-F1 | P2 | A troca de facção é só cálculo. Preço, frequência e o que se perde são decisões dos criadores |
