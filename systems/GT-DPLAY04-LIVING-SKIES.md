@@ -51,3 +51,6 @@ Princípio: ilustrar ação, destino, perigo e recompensa em 2 segundos; texto m
  
 ## 10. Decisões em aberto
 Lore e nome da campanha, nomenclatura de ilhas e poderes, magia vs explicação natural misteriosa, ordem regional, papel/narrativa de Downtown, tamanho/duração real do primeiro loop, câmeras UP, custo visual de poderes e cidade pessoal. A visão criativa é apoiada em preferência do criador, não em dados de mercado ainda. Este arquivo não revoga cânone em produção, não autoriza Claude a implementar e não afirma que recursos descritos existem. Comparar com D-PLAY-03.1; manter World Pulse como sistema opcional subordinado à exploração/maestria. 
+
+## 11. Prancha conceitual
+[Referência visual original Living Skies — quatro regiões](../references/GT-DPLAY04-LIVING-SKIES-ART-BOARD.md). Hipótese de composição; não é captura do jogo nem aprovação de implementação.
