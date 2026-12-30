@@ -1,5 +1,7 @@
 # Estado do projeto
 
+> **D-ART-02 — revisão humana T1.5 / Fase 5 (29/12/2026):** a aparência do mundo foi **reprovada pelo criador** (redes-gaiola, pilares/flutuantes, falta de massa, skyline pobre, exploração sem atratividade). [Revisão](development/GT-B02-T2A-HUMAN-ART-REVIEW.md) · [Guia WORLD-04](references/GT-B02-WORLD-ART-DIRECTION.md) · [Despacho T2.A](prompts/GT-B02-T2A-VISUAL-REBUILD.md). Próxima tarefa READY após despacho: reconstrução macro Uptown visível + rota exemplar completa, passes de geometria/segurança/LOD, material/arquitetura, luz/atmosfera e integração. **Não escalar T1.5 globalmente**; não construir Downtown/Divide antes da validação T2.A e expansão Uptown. Preserve gameplay, D-ART-01, D-FAST-02, colisões, IDs e gates externos. Uma candidata local, evidência proporcional, nenhuma publicação/settings/gastos/merge. A revisão anterior não aprovou a arte. T2.A requer nova revisão humana do resultado.
+
 > **D-ART-01 — Visual Canon Lock (aprovação explícita do criador, 29/12):** as três pranchas GT-B01 são o alvo artístico oficial obrigatório, não inspiração livre. [Regra de produção e aceite](references/VISUAL_CANON_LOCK.md). Reproduzir a identidade, composição, arquitetura, paleta, materiais, iluminação, acabamento, HUD e movimento com fidelidade máxima em 3D jogável; não tratar como imagem estática ou prometer igualdade de pixels. T1 produz área exemplar, T2 escala após feedback. D-EXPERIENCE-01/D-FAST-02 e gates externos mantidos.
 
 > **D-EXPERIENCE-01 — direção pós-S, Fase 5 (29/12):** fases 1–4 candidatas locais implementadas. T1/GT-B01 é **Experience First**: sensação de movimento, entrega satisfatória, HUD/minimapa real e terminal hero slice. [Prompt T1](prompts/GT-B01-T1-PLAYABLE-EXPERIENCE.md) · [Experience Bible](systems/GT-B01-EXPERIENCE-BIBLE.md) · [Referências originais](references/PHASE5_EXPERIENCE_BOARDS.md) · [Auditoria S](development/GT-W-REVIEW-BETA-EXPERIENCE.md). Execute após despacho, em branch local isolada sem aprovações de microtarefas; faça T1 e espere breve revisão humana antes de escalar ilhas/arte (T2) e QA final (T3). U/D/W-GATE externo pendente, sem publicar/configurar/gastar/merge main. D-FAST-02 mantido; agrupar cenas desde início.
@@ -8,7 +10,7 @@
 
 > **D-FAST-01 / D-NIGHT-02 — direção vigente 29/12/2026, após L:** ao receber o despacho direto do criador, executar M–P em branch local isolada, sem aprovação intermediária. [Despacho da noite](prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md) · [QA proporcional](development/PRODUCTION_EFFICIENCY_STANDARD.md). Substitui a exigência histórica de esperar U-GATE para *iniciar código local* de Downtown e a exigência de QA/vídeo/binário extensos por microbuild. U-GATE real continua PENDENTE; não autoriza aprovar/promover/publicar jogo, main, settings/API, DataStore real ou gastos. Não pedir permissão durante a fila; pular ações externas e registrar NOT RUN, respeitar P0/P1. Um checkpoint integrado + um vídeo final curto, preserve masters e A–L. Leia L e docs mais recentes.
 
-**Próxima execução:** nenhuma, até a revisão humana. A T1 e a T1.5 estão prontas como candidatas locais e esperam o [playtest dos criadores, 8 a 12 min](development/GT-B01-T15-PLAYTEST.md), que cobre as duas. T2 e T3 só começam depois da revisão humana. U-GATE, D-GATE e W-GATE externos continuam pendentes: [playtest único](development/GT-W-GATE-PLAYTEST.md).
+**Próxima execução:** GT-B02 T2.A (READY após despacho do criador). O teste humano visual aconteceu, e a aparência global T1/T1.5 foi reprovada; primeiro reconstruir a Uptown visível e a rota exemplar, ver [despacho](prompts/GT-B02-T2A-VISUAL-REBUILD.md). T2.B/T2.C e T3 esperam nova revisão da amostra. U/D/W-GATE externo ainda pendente.
 
 **Baseline:** 2026-12-29 — v0.18.0-freedom-of-movement (branch `feature/gt-b01-t15-freedom-of-movement`)
 **Situação:** a candidata local é a **build T1.5**: a T1 inteira, com a corrida refeita, o Gravity Hook em Clockgate e uma rota sobre os telhados. Foi testada só no Studio, por roteiro. **Nada foi publicado, e nenhum gate externo está aprovado.**
@@ -86,7 +88,7 @@ Criadores determinaram em 26/12 desenvolver a cidade superior em grande escala e
 3. Escolher qual build vai para o teste em celular, internet e salvamento reais. É o que falta para o U-GATE. No place privado, o dono ainda precisa ligar "Enable Mesh / Image APIs".
 4. Decidir se um jogador poderá trocar de lado ou ter dois perfis (D-016). Hoje a escolha é única.
 
-**Do executor:** parado depois da T1, à espera da direção da T2.
+**Do executor:** última candidata T1.5 local; T2.A pronta para despacho, ainda não executada.
 
 ## Direção pós-K — 28/12/2026 (plano, não mudança de runtime)
 - [Revisão K](development/GT-U06-K-DIRECTION-REVIEW.md): fase 2 funcional local na reta final; aprov. U-GATE ainda pendente. P0/P1 reais não são adiados para fase 5; estética secundária vai para Beta.

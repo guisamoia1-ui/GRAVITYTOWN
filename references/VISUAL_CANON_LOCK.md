@@ -1,6 +1,8 @@
 # D-ART-01 — GRAVITYTOWN: Visual Canon Lock
 **APROVADO pelo criador em 29/12/2026.** As três pranchas originais GT-B01 foram aprovadas explicitamente: o criador quer o mesmo universo, estilo e qualidade visual das imagens, com fidelidade máxima. Elas deixam de ser sugestões e passam a ser referência canônica visual e alvo de produção. Isso não autoriza copiar IP/arte de terceiros, nem significa que os PNGs são assets 3D ou capturas de jogo já existentes.
 
+> **D-ART-02 (29/12):** após playtest humano, a estética do mundo T1.5 foi reprovada. [WORLD-04 e guia de reconstrução](GT-B02-WORLD-ART-DIRECTION.md) detalham como realizar a visão WORLD-01 e eliminar malhas douradas invasivas, suportes soltos e skyline precursor. Mantêm-se os três painéis canônicos aprovados, segurança funcional e a obrigação de avaliação em jogo. T2.A é rota exemplar + macro vistas Uptown, não pintura do mundo global de uma vez.
+
 ## Hierarquia
 1. [GT-B01 WORLD-01, FLOW-02 e HUD-03](PHASE5_EXPERIENCE_BOARDS.md): visual canônico aprovado principalmente para Fase 5. Abra os PNGs originais em resolução integral antes de modelar.
 2. Fitas originais do criador (VHS canon) e REF-001–009/U01 continuam como referência de detalhe/continuidade quando coerentes com as novas pranchas. Na divergência estética, novas pranchas prevalecem. Para dimensões, física, IDs, mapa e contratos, as fontes funcionais existentes continuam prevalecendo.

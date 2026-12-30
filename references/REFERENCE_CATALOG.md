@@ -1,5 +1,7 @@
 # Galeria — concept boards oficiais de referência
 
+> **D-ART-02 — WORLD-04, proposta original complementar (29/12):** [GT-B01-T2A-WORLD-04-floating-metropolis.jpg](boards/GT-B01-T2A-WORLD-04-floating-metropolis.jpg) (A superior = panorama, B inferior esquerdo = fundações/parte inferior, C inferior direito = rua aberta com proteção). [Guia e critérios](GT-B02-WORLD-ART-DIRECTION.md). Obrigatória na tarefa T2.A, ao lado do canon GT-B01; não é asset final. A aparência da T1.5 foi reprovada.
+
 > **Atualização aprovada:** as novas pranchas GT-B01 são o canon visual de Fase 5, conforme [D-ART-01](VISUAL_CANON_LOCK.md), acima das referências complementares em divergências estéticas. As pranchas continuam não sendo assets finais nem topologia.
 
 Abra a imagem em tamanho completo antes de gerar. A = superior esquerda; B = superior direita; C = inferior esquerda; D = inferior direita. Todas as pranchas são imagens originais para GRAVITYTOWN, geradas com IA para guiar arte, não imagens copiadas de jogos existentes. **Estado: direção visual inicial, não asset final validado.**

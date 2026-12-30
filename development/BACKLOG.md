@@ -1,5 +1,16 @@
 # Backlog primário
 
+> **D-ART-02:** feedback de gameplay humano rejeitou visual T1.5; não confundir implementação com aprovação. [Revisão](GT-B02-T2A-HUMAN-ART-REVIEW.md), [guia](../references/GT-B02-WORLD-ART-DIRECTION.md), [T2.A](../prompts/GT-B02-T2A-VISUAL-REBUILD.md). 
+>
+> | ID | Prioridade | Estado | Tarefa |
+> |---|---|---|---|
+> | GT-B02-T2A-WORLD | P1 artístico | READY após despacho | massas e skyline, LOD, suportes integrados e rota exemplar Uptown |
+> | GT-B02-T2A-SAFETY | P1 | READY após despacho | proteger UP/DOWN sem gaiola, preservar colisões/recuperação |
+> | GT-B02-T2A-ART | P1 artístico | READY após despacho | arquitetura/materiais/atmosfera/vida e gate visual real |
+> | GT-B02-T2B | P1 artístico | PROPOSED | ampliar Uptown após aprovação humana da T2.A |
+> | GT-B02-T2C | P1 artístico | PROPOSED | Downtown e Divide, depois do Uptown |
+> | GT-B03-T3 | P1 | PROPOSED | validação externa, balance e release gate, não antecipar |
+
 > **D-EXPERIENCE-01:** GT-W01–03 local IN_REVIEW; GT-B01 T1 IN_REVIEW e **T1.5 IN_REVIEW** (corrida, gancho e rota nos telhados), candidatas locais à espera do [playtest dos criadores](GT-B01-T15-PLAYTEST.md) (locomoção base, HUD, minimapa, entrega e terminal); GT-B02 T2 PLANNED após feedback (ilhas, distritos e arte/coop/resgate), GT-B03 T3 PLANNED (balance/mobile/QA real). [Experience Bible](../systems/GT-B01-EXPERIENCE-BIBLE.md), [prompt](../prompts/GT-B01-T1-PLAYABLE-EXPERIENCE.md). GT-W-G3 e GT-W-A1 priorizados em T1, GT-W-T3 avaliar em T2/T3; P1 real GT-W-T1 pendente. Não classificar planos como implementação.
 
 **Estado corrente (não confundir com linhas históricas):** GT-D01–04 M–P e GT-W01–03 Q–S implementadas localmente / IN_REVIEW, não gate externo ([QA de Q–S](qa/GT-W-QA.md)); T+ planejado, à espera de nova direção. GT-D-T1 P1 real: testes/QA externa pendentes; GT-D-F1 resolvido na S: a build é guardada compactada; GT-D-T2: onboarding humano pendente; GT-D-V1 P2/T: diferenciar silhuetas, iluminação, materiais e redes visíveis de Downtown sem perder segurança; GT-W-ARCH P1 Q: separar região física da facção persistente, incluir validação de acesso/recompensa. GT-D-G1 e Tether frenagem opcional continuam backlog; não interromper a fila por estética.
