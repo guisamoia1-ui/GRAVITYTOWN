@@ -507,7 +507,6 @@ function CourierHud.start()
 		local menuOver = fit.compact and TownMenu.isOpen()
 		card.frame.Visible = (view ~= nil or loading) and roomForCard and not menuOver
 		menuButton.Visible = view ~= nil and roomForCard and view.trial == nil
-		placeSkip(if view and view.trial and roomForCard and not TrialGuide.isAsking() then skipAt else nil, fit.compact)
 		if not menuButton.Visible then
 			TownMenu.close()
 		end
@@ -526,6 +525,12 @@ function CourierHud.start()
 		end
 		bottom = math.max(bottom, showCargo(detail, alarm, if touch then Vector2.new(card.frame.Position.X.Offset, bottom + 6) else nil))
 		local fieldBottom = showField(view, fit, if card.frame.Visible then bottom else ScreenFit.CARD.Y, not looking and not boardOpen and not TownMenu.isOpen())
+		local maySkip = view ~= nil and view.trial ~= nil and roomForCard and not TrialGuide.isAsking()
+		if maySkip and fit.compact and not fit.portrait then -- beside the card people speak
+			skipAt = Vector2.new(card.frame.Position.X.Offset + 24, bottom + 6)
+			bottom += 6 + TrialGuide.SKIP_COMPACT
+		end
+		placeSkip(if maySkip then skipAt else nil, fit.compact)
 		if fit.compact or under then
 			bottom = math.max(bottom, fieldBottom)
 		end

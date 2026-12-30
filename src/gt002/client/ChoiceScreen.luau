@@ -38,7 +38,7 @@ local LAST_WORDS_SECONDS = 3.6 -- after the last answer of the trial somebody st
 local VEIL = 0.22 -- how much of the city shows behind the cards after the trial
 -- The cards are drawn for one of three shapes of screen and scaled to it.
 local WIDE = { size = Vector2.new(880, 540), card = Vector2.new(424, 380), picture = 204, stacked = false, lines = 3 }
-local LOW = { size = Vector2.new(720, 336), card = Vector2.new(348, 212), picture = 96, stacked = false, lines = 1 } -- a phone on its side
+local LOW = { size = Vector2.new(720, 336), card = Vector2.new(348, 272), picture = 108, stacked = false, lines = 3 } -- a phone on its side
 local TALL = { size = Vector2.new(360, 660), card = Vector2.new(344, 232), picture = 112, stacked = true, lines = 1 }
 
 local ChoiceScreen = {}

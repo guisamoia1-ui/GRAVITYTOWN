@@ -54,6 +54,7 @@ local ASK_AFTER_SECONDS = 0.7 -- the hand is still out
 local LEAVE_STUDS = 13
 local SURE_SECONDS = 3
 local SKIP_WIDTH = 118
+local SKIP_COMPACT = 36 -- its height on a phone
 local ARRIVAL_PATIENCE_SECONDS = 20
 
 local TrialGuide = {}
@@ -173,6 +174,8 @@ local function openCard(act: number, at: Vector3)
 		end
 		local size = new.AbsoluteSize
 		scale.Scale = math.clamp(math.min((size.X - 24) / SIZE.X, (size.Y - 40) / SIZE.Y), 0.5, 1.2)
+		-- Below the clock where there is room for it, and never over the edge of a phone.
+		sheet.Position = UDim2.new(0.5, 0, 0, math.min(size.Y * 0.58, size.Y - 10 - sheet.AbsoluteSize.Y / 2))
 		local view = Courier.view()
 		local trial = if view then view.trial else nil
 		if view == nil or trial == nil or trial.kind ~= "ASK" or trial.act ~= cardAct or (view.position - at).Magnitude > LEAVE_STUDS then
@@ -256,12 +259,12 @@ function TrialGuide.create(gui: ScreenGui): (at: Vector2?, compact: boolean) -> 
 	return function(at, compact)
 		button.Visible = at ~= nil
 		if at then
-			button.Position, button.Size = UDim2.fromOffset(at.X, at.Y), UDim2.fromOffset(SKIP_WIDTH, if compact then 30 else 36)
+			button.Position, button.Size = UDim2.fromOffset(at.X, at.Y), UDim2.fromOffset(SKIP_WIDTH, if compact then SKIP_COMPACT else 36)
 			button.Text = UptownStrings.get(if os.clock() - askedAt < SURE_SECONDS then "trial.skip.sure" else "trial.skip")
 		end
 	end
 end
-TrialGuide.SKIP_WIDTH = SKIP_WIDTH
+TrialGuide.SKIP_WIDTH, TrialGuide.SKIP_COMPACT = SKIP_WIDTH, SKIP_COMPACT
 
 local arrived = false
 

@@ -422,10 +422,12 @@ function Descent.play(done: () -> ())
 		bar.BackgroundColor3, bar.BorderSizePixel, bar.ZIndex = Color3.fromRGB(8, 9, 12), 0, 2
 		bar.Parent = gui
 	end
-	local speaker = UiKit.text(gui, "Speaker", 15, true, UiKit.Colors.gold)
-	speaker.AnchorPoint, speaker.Position, speaker.Size = Vector2.new(0.5, 1), UDim2.new(0.5, 0, 0.72, 0), UDim2.new(0.8, 0, 0, 20)
-	local line = UiKit.text(gui, "Line", 21, true, Color3.fromRGB(246, 236, 214))
-	line.AnchorPoint, line.Position, line.Size = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0.72, 2), UDim2.new(0.8, 0, 0, 52)
+	local low = camera.ViewportSize.Y < 500 -- a phone on its side: two lines have to fit above the button
+	local words = if low then UDim2.new(0.5, 0, 0.9, -112) else UDim2.new(0.5, 0, 0.72, 0)
+	local speaker = UiKit.text(gui, "Speaker", if low then 13 else 15, true, UiKit.Colors.gold)
+	speaker.AnchorPoint, speaker.Position, speaker.Size = Vector2.new(0.5, 1), words, UDim2.new(0.8, 0, 0, 20)
+	local line = UiKit.text(gui, "Line", if low then 17 else 21, true, Color3.fromRGB(246, 236, 214))
+	line.AnchorPoint, line.Position, line.Size = Vector2.new(0.5, 0), words + UDim2.fromOffset(0, 2), UDim2.new(0.8, 0, 0, 52)
 	for _, label in { speaker, line } do
 		label.TextXAlignment, label.TextYAlignment, label.ZIndex = Enum.TextXAlignment.Center, Enum.TextYAlignment.Top, 5
 		label.TextStrokeColor3, label.TextStrokeTransparency = Color3.fromRGB(12, 12, 16), 0.45
