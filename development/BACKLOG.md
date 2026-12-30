@@ -1,5 +1,18 @@
 # Backlog primário
 
+> **D-PLAY-02 / T2.A-X**: [spec](../systems/GT-B02-EXPERIENCE-EVOLUTION.md), [despacho](../prompts/GT-B02-T2AX-NIGHT-WORLD-EXPERIENCE.md). Prioridade A = T2.A artístico (não removida); depois B/C/D na mesma sessão local, sem aprovações intermediárias, checkpoint saudável e gate humano final.
+>
+> | ID | Prioridade | Estado | Tarefa |
+> |---|---|---|---|
+> | GT-B02-T2AX-HOOK | P1 | READY após despacho | gancho em superfícies aptas de todos os wards jogáveis; coverage e limites server |
+> | GT-B02-T2AX-HUD | P1 | READY após despacho | Gravity Instrument 2.0 + mapa cartográfico e altitudes |
+> | GT-B02-T2AX-TRIAL | P1 | READY após despacho | escolha por afinidade nos testes, migração/perfil, queda original e chegada |
+> | GT-B02-T2AX-CONVERGENCE | P1 | READY após despacho | evento de reguladores, voluntário e balanceado, coop se só um lado |
+> | GT-B02-TRANSFER | P2 | PROPOSED / MOCK ONLY | transferência opcional após lock, decisão comercial/real pendente; sem Robux reais |
+> | GT-B02-SKYLINE | P2 | PROPOSED | time trials e desafio de gancho após estabilidade |
+> | GT-B02-EXPEDITIONS | P2 | PROPOSED | exploração, resgate e conteúdo original; rota pós-arte |
+> | GT-B02-CONVOY | P3 | PROPOSED | escolta/interceptação NPC, futuro PvP consensual apenas após gate |
+
 > **D-ART-02:** feedback de gameplay humano rejeitou visual T1.5; não confundir implementação com aprovação. [Revisão](GT-B02-T2A-HUMAN-ART-REVIEW.md), [guia](../references/GT-B02-WORLD-ART-DIRECTION.md), [T2.A](../prompts/GT-B02-T2A-VISUAL-REBUILD.md). 
 >
 > | ID | Prioridade | Estado | Tarefa |

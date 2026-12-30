@@ -1,5 +1,7 @@
 # Economia e monetização
 
+> **D-PLAY-02 (30/12):** proposta de transferência de facção após lock por Robux é hipótese comercial a validar; [especificação](GT-B02-EXPERIENCE-EVOLUTION.md). Escolha inicial gratuita e consciente; não vender erro inicial, reputação, poder ou escolha de lado. Apenas mock Studio desativado por padrão se houver capacidade; preço e compra reais não autorizados, considerar alternativa conquistável. As demais regras de equilíbrio permanecem.
+
 **Status:** hipótese de design, sem vendas reais antes de autorização e análise das regras Roblox vigentes. Não fixar preços em Robux neste documento.
 
 ## Três recursos

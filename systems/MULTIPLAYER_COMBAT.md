@@ -1,5 +1,7 @@
 # Multiplayer, combate, territórios e eventos
 
+> **D-PLAY-02 (30/12):** primeira variante adicional de evento é [Gravity Convergence](GT-B02-EXPERIENCE-EVOLUTION.md), objetivos de regular contrapeso, movimento/UP/DOWN/coop, preserva OperationRules e capítulo existente. Opt-in, neutral ground, no player combat, no kills, no paid score; hipótese local, não implementação. PvP segue pós-gate.
+
 ## Princípio
 A gravidade é evento coletivo, não uma experiência de cada jogador isolada. Mesmo servidor para ambos lados no slice, relógio e regras compartilhadas. Jogar sozinho continua viável. Multiplayer adiciona ajuda, competição e histórias, não necessidade de sofrer griefing. Meta inicial: dois clientes testados; cap real do servidor definido por teste de desempenho.
 
