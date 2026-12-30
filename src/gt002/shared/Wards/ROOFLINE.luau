@@ -31,7 +31,7 @@ return {
 			license = "CERTIFIED",
 			kind = "FRAGILE",
 			levelHints = { DOWN = "hint.glass.down", UP = "hint.glass.up" },
-			cargo = { asset = "CrateMedium", labelKey = "cargo.station" },
+			cargo = { asset = "CrateGlass", labelKey = "cargo.station" },
 		},
 		NUMBER_THREE = {
 			origin = "HALYARD",

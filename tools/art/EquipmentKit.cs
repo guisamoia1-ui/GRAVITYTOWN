@@ -11,7 +11,7 @@ using System.Collections.Generic;
 
 public static partial class OldUptown
 {
-    public static readonly string[] Equipment = { "GearMk2", "GearMk3", "GearLinekeeper", "GearCradle", "GearFreight", "GearFreightPack", "GearWindrunner", "GearWindrunnerRings", "CrateFragile", "CrateHeavy", "ParcelFragile", "GearScrapDial", "GearRivetline", "GearDualCoil", "GearShockCrate", "GearRailHarness", "GearRailPack", "GearTether", "GearTetherRings", "GearHook", "GearHookClaw", "GearHookHolster" };
+    public static readonly string[] Equipment = { "GearMk2", "GearMk3", "GearLinekeeper", "GearCradle", "GearFreight", "GearFreightPack", "GearWindrunner", "GearWindrunnerRings", "CrateFragile", "CrateGlass", "CrateHeavy", "ParcelFragile", "ParcelGlass", "GearScrapDial", "GearRivetline", "GearDualCoil", "GearShockCrate", "GearRailHarness", "GearRailPack", "GearTether", "GearTetherRings", "GearHook", "GearHookClaw", "GearHookHolster" };
 
     const string P = CityKit.Paint;
     static string Teal = "#38717a", TealWorn = "#84b2ae", TealDark = "#234d52", Gold = "#c39544", GoldLight = "#ecca80", GoldDark = "#83602a";
@@ -31,9 +31,11 @@ public static partial class OldUptown
             case "GearFreightPack": FreightPack(k); break;
             case "GearWindrunner": Windrunner(k); break;
             case "GearWindrunnerRings": WindrunnerRings(k); break;
-            case "CrateFragile": CrateFragile(k); break;
+            case "CrateFragile": CrateFragile(k, false); break;
+            case "CrateGlass": CrateFragile(k, true); break;
             case "CrateHeavy": CrateHeavy(k); break;
             case "ParcelFragile": Seedling(k, 0, 0, 0, 1.0, 3); break;
+            case "ParcelGlass": Lens(k, 0, 0, 0, 1.0); break;
             default: if (!DrawHook(k, name) && !DrawLowEquipment(k, name)) throw new ArgumentException("no equipment named " + name); break;
         }
         return k;
@@ -412,8 +414,34 @@ public static partial class OldUptown
         k.F = before;
     }
 
-    // An open crate of slats, straw and plants: everybody sees why it must not fall. The middle of its box is the origin.
-    static void CrateFragile(CityKit k)
+    // A lens in a brass ring on a little foot. Its foot is at (x, y, z).
+    static void Lens(CityKit k, double x, double y, double z, double s)
+    {
+        KitFrame before = k.F; k.F = KitFrame.Facing(x, y, z, 0, false); double[] o = V(0, 0, 0), up = V(0, 1, 0), mid = V(0, 0.33 * s, 0), ahead = V(0, 0, 1);
+        k.Colour(GoldDark); k.Lathe(P, o, up, 10, V(0.13 * s, 0, 0), V(0.13 * s, 0.04 * s, 0), V(0.035 * s, 0.07 * s, 0), V(0.035 * s, 0.13 * s, 0));
+        k.Colour(Gold); k.Lathe(P, mid, ahead, 16, V(0.17 * s, -0.04 * s, 0), V(0.215 * s, -0.04 * s, 0), V(0.215 * s, 0.04 * s, 0), V(0.17 * s, 0.04 * s, 0));
+        foreach (double side in new double[] { -1, 1 }) { k.Colour("#a9dcd8"); k.Lathe(P, mid, V(0, 0, side), 16, V(0.18 * s, 0.01 * s, 0), V(0.11 * s, 0.045 * s, 0)); k.Colour("#e2f7f4"); k.Lathe(P, mid, V(0, 0, side), 16, V(0.11 * s, 0.045 * s, 0), V(0, 0.06 * s, 0)); }
+        k.F = before;
+    }
+
+    // One pane on its edge between corks, with the light running over it. The middle of its lower edge is at (0, y, z).
+    static void Pane(CityKit k, double y, double z, double half, double high)
+    {
+        const double thin = 0.022;
+        k.Colour("#d9f4f0"); k.Box(P, -half, y, z - thin, half, y + high, z + thin, "bf");
+        foreach (double side in new double[] { -1, 1 })
+        {
+            double at = z + side * (thin + 0.002); k.F = KitFrame.Facing(0, 0, 0, side > 0 ? 0 : 180, false); double w = side * at;
+            k.Colour("#86c6c4"); k.Face(P, V(-half, y, w), V(half, y, w), V(half, y + high, w), V(-half, y + high, w));
+            k.Colour("#c9eeea"); foreach (double u in new double[] { -0.3, -0.08 }) { double g = u < -0.2 ? 0.13 : 0.05; k.Face(P, V(u, y, w + 0.003), V(u + g, y, w + 0.003), V(u + g + 0.28, y + high, w + 0.003), V(u + 0.28, y + high, w + 0.003)); }
+            k.F = KitFrame.Facing(0, 0, 0, 0, false);
+        }
+        foreach (double s in new double[] { -1, 1 }) { k.Colour("#b88a55"); k.Box(P, s * half - 0.07, y + high - 0.12, z - 0.05, s * half + 0.07, y + high + 0.03, z + 0.05); }
+    }
+
+    // An open crate of slats and straw with plants or panes of glass in it: everybody sees why it must not fall. The middle
+    // of its box is the origin.
+    static void CrateFragile(CityKit k, bool glass)
     {
         double u = 0.66, h = 0.42, w = 0.5;
         k.F = KitFrame.Facing(0, 0, 0, 0, false); k.Colour("#6f5133"); k.Box(P, -u, -h, -w, u, -h + 0.05, w, "t"); k.Colour("#d9bd72"); k.Box(P, -u + 0.05, -h, -w + 0.05, u - 0.05, h - 0.12, w - 0.05, "dlrbf");
@@ -427,6 +455,7 @@ public static partial class OldUptown
             if (side % 2 == 0) { k.Colour(Ivory); k.Face(P, V(0.24, -0.18, f + 0.024), V(0.5, -0.18, f + 0.024), V(0.5, 0.16, f + 0.024), V(0.24, 0.16, f + 0.024)); k.Colour("#b5402c"); k.Face(P, V(0.31, 0.12, f + 0.028), V(0.33, 0.0, f + 0.028), V(0.41, 0.0, f + 0.028), V(0.43, 0.12, f + 0.028)); k.Face(P, V(0.36, 0.0, f + 0.028), V(0.36, -0.12, f + 0.028), V(0.38, -0.12, f + 0.028), V(0.38, 0.0, f + 0.028)); k.Face(P, V(0.31, -0.12, f + 0.028), V(0.31, -0.145, f + 0.028), V(0.43, -0.145, f + 0.028), V(0.43, -0.12, f + 0.028)); }
         }
         k.F = KitFrame.Facing(0, 0, 0, 0, false); k.Seed(5); for (int i = 0; i < 16; i++) { double a = k.Between(-u + 0.12, u - 0.12), c = k.Between(-w + 0.12, w - 0.12), g = k.Between(0, 6.28); k.Mix("#c9a650", "#efd894", k.Next()); k.Bar(P, V(a, h - 0.13, c), V(a + Math.Cos(g) * 0.14, h - 0.04, c + Math.Sin(g) * 0.14), 0.018); }
+        if (glass) { for (int i = 0; i < 4; i++) Pane(k, h - 0.3, -0.27 + i * 0.18, 0.46 - (i % 2) * 0.04, 0.62 + (i % 3) * 0.05); return; }
         Seedling(k, -0.38, h - 0.2, 0.12, 0.95, 1); Seedling(k, 0.02, h - 0.2, -0.14, 1.1, 2); Seedling(k, 0.4, h - 0.2, 0.14, 0.9, 4);
     }
 

@@ -45,7 +45,7 @@ function HandoverRules.isNew(memory: { [string]: boolean }, receipt: any): boole
 end
 
 -- The names of what an avatar carries that is a parcel; the lock, the hook and the gear are not.
-local PARCELS = { CargoBoxRoof7 = true, CrateMedium = true, CrateFragile = true, CrateHeavy = true, ParcelFragile = true, GreatCargo = true, Manifest = true }
+local PARCELS = { CargoBoxRoof7 = true, CrateMedium = true, CrateFragile = true, CrateGlass = true, CrateHeavy = true, ParcelFragile = true, ParcelGlass = true, GreatCargo = true, Manifest = true }
 function HandoverRules.isParcel(asset: any): boolean
 	return type(asset) == "string" and PARCELS[asset] == true
 end

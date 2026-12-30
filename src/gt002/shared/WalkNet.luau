@@ -109,7 +109,9 @@ function WalkNet.toShelter(net: Net, from: number): { number }
 end
 
 -- A stroll: out to a point `studs` or more away and there along the shortest ways, the first point left out. `dice` gives
--- 0 to 1. Only under cover when `dry`. Open points farther than `reach` from cover are left alone. Nil when there is none.
+-- 0 to 1. Only under cover when `dry`; otherwise rather out to the open places. Open points farther than `reach` from cover
+-- are left alone. Nil when there is none.
+local OPEN_AIR = 22 -- studs that a place under the sky is worth, while gravity points down
 function WalkNet.stroll(net: Net, from: number, studs: number, dry: boolean, reach: number, dice: () -> number): { number }?
 	local cameFrom, far = { [from] = 0 }, { [from] = 0 }
 	local queue, head, steps = { from }, 1, 0
@@ -142,7 +144,7 @@ function WalkNet.stroll(net: Net, from: number, studs: number, dry: boolean, rea
 	end
 	local goal, best = ends[1], -math.huge
 	for _, index in ends do
-		local fit = heading:Dot(net.at[index] - net.at[from]) + dice() * 8
+		local fit = heading:Dot(net.at[index] - net.at[from]) + dice() * 8 + (if dry or net.covered[index] then 0 else OPEN_AIR)
 		if fit > best then
 			goal, best = index, fit
 		end

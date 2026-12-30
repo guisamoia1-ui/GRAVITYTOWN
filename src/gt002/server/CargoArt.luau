@@ -29,6 +29,7 @@ local BOXES: { [string]: Box } = {
 	CargoBoxRoof7 = { asset = "CargoBoxRoof7", wide = 1.29, high = 0.98, deep = 1.29, plate = Vector2.new(1.05, 0.55), at = Vector2.zero },
 	CrateMedium = { asset = "CrateMedium", wide = 1.5, high = 1.25, deep = 1.5, plate = Vector2.new(1.05, 0.55), at = Vector2.zero },
 	FRAGILE = { asset = "CrateFragile", wide = 1.32, high = 0.84, deep = 1.06, plate = Vector2.new(0.72, 0.36), at = Vector2.new(-0.18, 0) },
+	CrateGlass = { asset = "CrateGlass", wide = 1.32, high = 0.84, deep = 1.06, plate = Vector2.new(0.72, 0.36), at = Vector2.new(-0.18, 0) },
 	HEAVY = { asset = "CrateHeavy", wide = 1.3, high = 1.12, deep = 0.94, plate = Vector2.new(0.8, 0.28), at = Vector2.new(0, -0.34) },
 }
 local GOOD, WORN, POOR = Color3.fromRGB(111, 170, 98), AMBER_COLOR, Color3.fromRGB(190, 62, 40)
@@ -145,8 +146,8 @@ local function addLabel(origin: BasePart, text: string, offset: CFrame, size: Ve
 	hang(origin, plate, offset)
 end
 
--- A cargo to carry on the back. assetName is "CargoBoxRoof7", whose label is printed on it, or "CrateMedium", which
--- takes its destination from `label`; a fragile or a heavy cargo has its own crate instead. torsoSize fits the straps to the
+-- A cargo to carry on the back. assetName is "CargoBoxRoof7", whose label is printed on it, "CrateGlass", or "CrateMedium",
+-- which takes its destination from `label`; a fragile or a heavy cargo has its own crate instead. torsoSize fits the straps to the
 -- avatar. `gear` is what the courier wears on the back: what was made for a kind of cargo carries it, and GearArt hides
 -- what was not. Starts OPEN.
 function CargoArt.newCarry(assetName: string, torsoSize: Vector3, label: string?, kind: string?, gear: string?): Model
@@ -155,7 +156,7 @@ function CargoArt.newCarry(assetName: string, torsoSize: Vector3, label: string?
 	if kind == "FRAGILE" and (gear == "FRAGILE_CRADLE" or gear == "SHOCK_CRATE") then
 		-- Under the dome of the Cradle, on its cushion (GearArt has the same numbers).
 		local fit = GearArt.fit(torsoSize, GearArt.TORSO)
-		hangAsset(origin, "ParcelFragile", CFrame.new(Vector3.new(0, -0.27, 1) * fit), 1.15)
+		hangAsset(origin, if assetName == "CrateGlass" then "ParcelGlass" else "ParcelFragile", CFrame.new(Vector3.new(0, -0.27, 1) * fit), 1.15)
 		hangAsset(origin, "CargoLock", CFrame.new(Vector3.new(0, 0.86, 0.98) * fit) * turned, LOCK_SCALE)
 		if label then
 			addLabel(origin, label, CFrame.new(Vector3.new(0, -0.5, 1.4) * fit) * turned, Vector2.new(0.52, 0.17))
@@ -164,7 +165,7 @@ function CargoArt.newCarry(assetName: string, torsoSize: Vector3, label: string?
 		CargoArt.setLockState(model, "OPEN")
 		return model
 	end
-	local size = BOXES[if kind and BOXES[kind] then kind else assetName] or BOXES.CrateMedium
+	local size = BOXES[if kind and BOXES[kind] and assetName ~= "CrateGlass" then kind else assetName] or BOXES.CrateMedium
 	local framed = (gear == "FREIGHT_HARNESS" or gear == "RAIL_HARNESS") and kind ~= nil and kind ~= "FRAGILE"
 	local scale, box = 1, CFrame.new(0, 0.05, back + 0.12 + size.deep / 2)
 	if framed then -- on the tray of the frame, against its rungs

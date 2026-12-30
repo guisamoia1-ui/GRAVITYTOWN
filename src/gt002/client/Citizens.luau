@@ -26,7 +26,8 @@ local TALL = 60 -- and no farther than this above or below
 local WALK, HURRY, HURRY_MOST = 6.6, 12.5, 18 -- studs a second
 local ALARM_SECONDS = 10
 local REACH = 95 -- nobody strolls farther than this from cover
-local RING_SHARE = 0.4 -- of those outside, so many hold a ring although a roof would be in reach
+local RING_SHARE = 0.5 -- of those outside, so many hold a ring although a roof would be in reach
+local OUTSIDE_SHARE = 0.65 -- while gravity points down, so many of those who appear are out under the sky if there is room
 local RING_STUDS = 34
 local ARM, SHOULDER = 1.86, 3.8
 local SWING_SECONDS = 1.3
@@ -223,8 +224,12 @@ local function appear(person: Citizen, eye: CFrame, dry: boolean): boolean
 	if #spots == 0 then
 		return false
 	end
-	for _ = 1, 12 do
+	local outside = not dry and dice() < OUTSIDE_SHARE
+	for try = 1, 16 do
 		local index = spots[random:NextInteger(1, #spots)]
+		if outside and try < 12 and net.covered[index] then
+			continue
+		end
 		local offset = net.at[index] - eye.Position
 		local far = offset.Magnitude
 		local seen = far > 1 and eye.LookVector:Dot(offset.Unit) > 0.5

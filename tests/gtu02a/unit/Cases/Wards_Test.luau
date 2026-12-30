@@ -20,7 +20,7 @@ return function(t: any)
 	WorldRegistry.start()
 	Atlas.applyLimits()
 
-	local CARGO = { CrateMedium = true, CargoBoxRoof7 = true } -- what CargoArt can carry
+	local CARGO = { CrateMedium = true, CrateGlass = true, CargoBoxRoof7 = true } -- what CargoArt can carry
 
 	local function need(key: string)
 		if not Strings.has(key) then

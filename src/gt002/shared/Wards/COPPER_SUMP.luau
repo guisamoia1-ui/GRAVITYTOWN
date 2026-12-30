@@ -18,7 +18,7 @@ return {
 			license = "FREERUNNER",
 			kind = "FRAGILE",
 			levelHints = { DOWN = "hint.gauge_glass.down", UP = "hint.gauge_glass.up" },
-			cargo = { asset = "CrateMedium", labelKey = "cargo.lensbench" },
+			cargo = { asset = "CrateGlass", labelKey = "cargo.lensbench" },
 		},
 		SUMP_LENSES = {
 			origin = "LENS_BENCH",
@@ -28,7 +28,7 @@ return {
 			license = "FREERUNNER",
 			kind = "FRAGILE",
 			levelHints = { DOWN = "hint.sump_lenses.down", UP = "hint.sump_lenses.up" },
-			cargo = { asset = "CrateMedium", labelKey = "cargo.splicebench" },
+			cargo = { asset = "CrateGlass", labelKey = "cargo.splicebench" },
 		},
 		MERCURY_VIALS = {
 			origin = "LENS_BENCH",
@@ -38,7 +38,7 @@ return {
 			license = "FREERUNNER",
 			kind = "FRAGILE",
 			levelHints = { DOWN = "hint.mercury_vials.down", UP = "hint.mercury_vials.up" },
-			cargo = { asset = "CrateMedium", labelKey = "cargo.scales" },
+			cargo = { asset = "CrateGlass", labelKey = "cargo.scales" },
 		},
 		COPPER_PLATES = {
 			origin = "PUMP_HOUSE",

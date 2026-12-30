@@ -18,7 +18,7 @@ return {
 			license = "CAPITAL_COURIER",
 			kind = "FRAGILE",
 			levelHints = { DOWN = "hint.lens.down", UP = "hint.lens.up" },
-			cargo = { asset = "CrateMedium", labelKey = "cargo.observatory" },
+			cargo = { asset = "CrateGlass", labelKey = "cargo.observatory" },
 		},
 		NIGHT_LOG = {
 			origin = "QUAY_OFFICE",

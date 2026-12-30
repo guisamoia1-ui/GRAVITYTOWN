@@ -155,7 +155,7 @@ end
 -- Eight walls with their beams, from `top` down over `high` studs. `share` says how deep this is, 0 to 1.
 local function shaftRing(parent: Instance, top: number, high: number, share: number)
 	local wide = 2 * INNER * math.tan(math.rad(22.5))
-	local stone = Color3.fromRGB(116, 80, 58):Lerp(Color3.fromRGB(50, 60, 78), smooth(share * 1.3))
+	local stone = Color3.fromRGB(84, 58, 46):Lerp(Color3.fromRGB(50, 60, 78), smooth(share * 1.3))
 	for i = 0, 7 do
 		local turn = CFrame.Angles(0, math.rad(i * 45), 0)
 		part(parent, Vector3.new(wide + 1.6, high, 2), turn * CFrame.new(0, top - high / 2, -INNER - 1), stone:Lerp(Color3.new(), (i % 2) * 0.12), if share < 0.3 then Enum.Material.Brick else Enum.Material.Slate)
@@ -226,13 +226,13 @@ function Descent.prepare()
 	for i = 0, 3 do
 		local turn = CFrame.Angles(0, math.rad(i * 90), 0)
 		local reach = INNER + 4 - HATCH
-		part(folder, Vector3.new(HATCH * 2 + reach * 2, 1.4, reach), turn * CFrame.new(0, -0.7, -HATCH - reach / 2), Color3.fromRGB(122, 98, 78), Enum.Material.Cobblestone)
+		part(folder, Vector3.new(HATCH * 2 + reach * 2, 1.4, reach), turn * CFrame.new(0, -0.7, -HATCH - reach / 2), Color3.fromRGB(84, 68, 58), Enum.Material.Cobblestone)
 		part(folder, Vector3.new(HATCH * 2 + 2.4, 0.5, 1.2), turn * CFrame.new(0, 0.1, -HATCH - 0.6), BRASS, Enum.Material.Metal)
 	end
 	shaftRing(folder, 34, 34, 0)
 	part(folder, Vector3.new(INNER * 2.4, 1, INNER * 2.4), CFrame.new(0, 34, 0), Color3.fromRGB(40, 32, 28), Enum.Material.WoodPlanks)
 	for i = 0, 3 do
-		lamp(folder, CFrame.Angles(0, math.rad(45 + i * 90), 0) * CFrame.new(0, 11, -INNER + 2.4), Color3.fromRGB(255, 190, 110), 1.5, 46)
+		lamp(folder, CFrame.Angles(0, math.rad(45 + i * 90), 0) * CFrame.new(0, 11, -INNER + 2.4), Color3.fromRGB(255, 190, 110), 0.6, 30)
 	end
 	local wheels = {}
 	local function addWheel(frame: CFrame, radius: number, thick: number, speed: number, color: Color3)
@@ -271,7 +271,7 @@ function Descent.prepare()
 		shaftRing(folder, -1.4 - ring * RING, RING, share)
 		local color = Color3.fromRGB(255, 184, 104):Lerp(Color3.fromRGB(120, 176, 255), smooth(share * 1.5))
 		for side = 0, 1 do
-			lamp(folder, CFrame.Angles(0, math.rad(ring * 45 + side * 180), 0) * CFrame.new(0, -14 - ring * RING, -INNER + 2.2), color, 2.4 + 2.2 * share, 60)
+			lamp(folder, CFrame.Angles(0, math.rad(ring * 45 + side * 180), 0) * CFrame.new(0, -14 - ring * RING, -INNER + 2.2), color, if ring == 0 then 0.5 else 2.4 + 2.2 * share, if ring == 0 then 24 elseif ring == 1 then 46 else 60) -- the first ones leave the chamber dim
 		end
 	end
 	for i = 0, 3 do -- the rails of the weights
@@ -377,13 +377,14 @@ local function light(now: Scene, on: number)
 	end
 end
 
--- Where the camera of the game takes over: behind the avatar that stands at Dropgate.
+-- Where the camera of the game takes over: behind the avatar that stands at Dropgate, with the market street ahead and
+-- nothing in between.
 local function standing(): (CFrame, Vector3)
 	local root = LocalAvatar.getRoot()
 	local pad = WorldRegistry.resolveCheckpoint(Regions.List.DOWNTOWN.checkpoint)
 	local at = if root then root.Position elseif pad then pad.part.Position + Vector3.new(0, 3, 0) else Vector3.zero
 	local eye = at + Vector3.new(0, 1.5, 0)
-	return CFrame.lookAt(eye + Vector3.new(-4, 3.6, 12), eye), at
+	return CFrame.lookAt(eye + Vector3.new(-11.6, 3.4, 3.4), eye), at
 end
 
 -- The first sight of Downtown: its bridges and houses between the rocks of the chasm, still sinking.
@@ -512,7 +513,7 @@ function Descent.play(done: () -> ())
 			one.model:PivotTo(one.home * CFrame.Angles((clock - startedAt) * one.speed, 0, 0))
 		end
 		for _, one in now.rising do
-			one.model:PivotTo(one.home + Vector3.new(0, (clock - startedAt) * one.speed, 0))
+			one.model:PivotTo(one.home + Vector3.new(0, (if steppedAt then clock - steppedAt else 0) * one.speed, 0))
 		end
 		local stands = LocalAvatar.getRoot() ~= nil and Players.LocalPlayer.Character ~= nil
 
@@ -542,12 +543,12 @@ function Descent.play(done: () -> ())
 				camera.FieldOfView = 70
 			else
 				local settled = if still then 1 else 1 - (1 - math.clamp((t - cut) / (seconds - cut), 0, 1)) ^ 3
-				camera.CFrame = home * CFrame.new(0, 3.4 * (1 - settled), 5 * (1 - settled)) * CFrame.Angles(math.rad(-9) * (1 - settled), 0, 0)
+				camera.CFrame = home * CFrame.new(0, 0.5 * (1 - settled), 2 * (1 - settled)) * CFrame.Angles(math.rad(-5) * (1 - settled), 0, 0)
 				camera.FieldOfView = field
 			end
 			camera.Focus = camera.CFrame * CFrame.new(0, 0, -40)
 			now.tint.TintColor = COLD:Lerp(Color3.new(1, 1, 1), share)
-			now.tint.Brightness, now.tint.Contrast = 0.07 * (1 - share), 0
+			now.tint.Brightness, now.tint.Contrast, now.tint.Saturation = 0.1 * (1 - share), 0.08 * (1 - share), 0
 			now.wind.Volume = 0.25 * (1 - share)
 			black.BackgroundTransparency = math.clamp(math.min(t / 0.6, math.abs(t - cut) / 0.3), 0, 1)
 			say(nil, if t > 0.5 and t < cut - 0.2 then "descent.arrive" else nil)
@@ -563,8 +564,8 @@ function Descent.play(done: () -> ())
 		if steppedAt == nil then -- the chamber
 			local t = clock - startedAt
 			black.BackgroundTransparency = math.clamp(t / 0.5, 0, 1)
-			now.tint.TintColor, now.tint.Contrast, now.tint.Brightness = WARM, 0.06, 0
-			now.glow.Color = WARM
+			now.tint.TintColor, now.tint.Contrast, now.tint.Brightness, now.tint.Saturation = WARM, 0.22, -0.1, -0.18
+			now.glow.Color, now.glow.Brightness = WARM, 0.35
 			if said == 0 and t > 0.4 then
 				said = 1
 				say("speaker.Sealkeeper", "descent.seal")
@@ -623,7 +624,9 @@ function Descent.play(done: () -> ())
 			camera.FieldOfView = 62 + 26 * smooth(fall / 2.5)
 			black.BackgroundTransparency = if fall > FALL_SECONDS - 0.7 then math.clamp((FALL_SECONDS - fall) / 0.7, 0, 1) else 1
 			now.tint.TintColor = WARM:Lerp(COLD, smooth(deep * 1.4))
-			now.tint.Brightness, now.tint.Contrast = 0.04 * deep, 0.06
+			local gone = smooth(deep * 3) -- out of the dim chamber into the mist
+			now.tint.Brightness, now.tint.Contrast, now.tint.Saturation = -0.1 * (1 - gone) + 0.04 * deep, 0.22 - 0.16 * gone, -0.18 * (1 - gone)
+			now.glow.Brightness = 0.35 + 0.55 * gone
 			now.glow.Color = Color3.fromRGB(255, 196, 130):Lerp(Color3.fromRGB(140, 184, 255), smooth(deep * 1.4))
 			local holder = now.glow.Parent :: BasePart
 			holder.CFrame = BASE * CFrame.new(body + Vector3.new(0, 10, 0))

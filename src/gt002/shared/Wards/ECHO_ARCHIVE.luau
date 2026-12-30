@@ -36,7 +36,7 @@ return {
 			license = "UNDERLORD",
 			kind = "FRAGILE",
 			levelHints = { DOWN = "hint.echo_plates.down", UP = "hint.echo_plates.up" },
-			cargo = { asset = "CrateMedium", labelKey = "cargo.spanhut" },
+			cargo = { asset = "CrateGlass", labelKey = "cargo.spanhut" },
 		},
 		NO_ADDRESS = {
 			origin = "RETURNS_DESK",

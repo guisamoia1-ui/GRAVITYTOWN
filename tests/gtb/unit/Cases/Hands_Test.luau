@@ -73,7 +73,7 @@ return function(t: any)
 	end)
 
 	test("a parcel is what a courier delivers, not what they wear", function()
-		for _, asset in { "CrateMedium", "CrateHeavy", "CrateFragile", "ParcelFragile", "CargoBoxRoof7", "GreatCargo", "Manifest" } do
+		for _, asset in { "CrateMedium", "CrateHeavy", "CrateFragile", "CrateGlass", "ParcelFragile", "ParcelGlass", "CargoBoxRoof7", "GreatCargo", "Manifest" } do
 			expect.equal(HandoverRules.isParcel(asset), true)
 		end
 		for _, asset in { "CargoLock", "CarabinerSmall", "TetherWand", 4 } do
