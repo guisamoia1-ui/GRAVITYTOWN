@@ -221,7 +221,7 @@ local function courier()
 	local cargo = player.Character and player.Character:FindFirstChild("CarriedCargo")
 	check("D01", "takes LOCAL with the interface alone; the lock closes", took and cargo ~= nil and drive(1, function()
 		return cargo:GetAttribute("LockState") == "LOCKED"
-	end), `status {contractOf() and contractOf().status} lock {cargo and cargo:GetAttribute("LockState")}`)
+	end), `status {contractOf() and contractOf().status} lock {cargo and cargo:GetAttribute("LockState")}, {lastTake}`)
 	check("D12", "the plate says LOCKED and where to go", drive(0.5, function()
 		return string.find(hud("Cargo"), "LOCKED", 1, true) ~= nil and hud("Objective") == UptownStrings.get("objective.deliver.MARA_GROUND")
 	end), `{hud("Cargo")} / {hud("Objective")}`)
@@ -316,9 +316,13 @@ local function courier()
 	local before3 = `reached {reached}, {contractOf() and contractOf().status}, at {root().Position}, {stateOf()}, last refusal {refusalSince(0)}`
 	local old = player.Character
 	ask:InvokeServer("kill")
-	drive(5, function()
+	-- 1.5 s until the avatar is back in this suite, and CourierService waits up to 5 s more for the body the avatar service
+	-- sends, because the pieces are cut to its limbs.
+	local killedAt = os.clock()
+	drive(8, function()
 		return player.Character ~= old and player.Character ~= nil and player.Character:FindFirstChild("HumanoidRootPart") ~= nil and truth().wrists == 1
 	end)
+	report:FireServer("measure", "secondsToGearAfterReset", os.clock() - killedAt)
 	mine = truth()
 	check("D04", "a reset with a cargo ends the contract, unpaid", took3 and mine.cargo == 0 and mine.state.contract == nil and mine.state.credits == 80, `{mine.state.credits} Credits, {mine.cargo} cargo; before: {before3}`)
 	check("D11", "the Mk II is back on the new avatar", mine.wrists == 1 and mine.airControl == 1.15, `{mine.wrists} wrists, air control {mine.airControl}`)
@@ -473,6 +477,12 @@ if role ~= "LATE" then
 	while not SyncGate.isOpen() or Courier.getSnapshot() == nil do
 		task.wait()
 	end
+	-- Nobody walks to a counter behind the cover of the arrival; until it opens the drawings take most of each frame.
+	local openAt = os.clock()
+	while player.PlayerGui:FindFirstChild("ChoiceScreen") do
+		task.wait()
+	end
+	report:FireServer("measure", `secondsBehindTheCover{role}`, os.clock() - openAt)
 	report:FireServer("done", "ready")
 	while folder:GetAttribute("StartedAt") == nil do
 		task.wait()
