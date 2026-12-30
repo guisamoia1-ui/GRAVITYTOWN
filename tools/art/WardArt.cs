@@ -59,7 +59,7 @@ public static partial class OldUptown
         CityKit k = new CityKit(); k.F = KitFrame.Facing(0, 0, 0, 0, false); k.Seed(name.Length * 31 + name[0]);
         if (name.StartsWith("House")) { House h = HouseTypes[name.Substring(5)]; HouseModule(k, h, HouseBacks[name.Substring(5)], 16); if (h.Low) Skin(k); }
         else if (name.StartsWith("Low")) { if (!ThingLow(k, name.Substring(3)) && !ThingDivide(k, name.Substring(3))) Thing(k, name.Substring(3)); Skin(k); }
-        else if (!ThingDivide(k, name)) Thing(k, name);
+        else if (!Landmark(k, name) && !ThingDivide(k, name)) Thing(k, name);
         return Finish(k);
     }
 
@@ -90,7 +90,7 @@ public static partial class OldUptown
 
     public static CityKit Shell(WardPlan plan)
     {
-        CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 77 + 5);
+        if (plan.Open) return ShellOpen(plan); CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 77 + 5);
         foreach (WardPiece p in plan.Pieces)
         {
             k.F = p.F; double x = p.X, y = p.Y, z = p.Z; string mat = p.Material == null || p.Material == "" ? null : p.Material, look = p.Look ?? "";

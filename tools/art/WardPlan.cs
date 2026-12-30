@@ -40,7 +40,7 @@ public class WardModule { public string Name; public double[] P; public double Y
 public class WardGate { public bool Leap; /* only gravity carries through it: a shaft */ public string Id, From, To, License; public double[] A, B; public WardPiece Box; }
 public class WardPortal { public string Name; public double[] P; public double Yaw, Wide, High; } // yaw: looking out of the deck
 
-public class WardPlan
+public partial class WardPlan
 {
     public string Id, District, About;
     // Downtown: its street things are the same ones in other materials ("Low" before their names, LowerCity.cs).
@@ -81,6 +81,7 @@ public class WardPlan
                 catch (Exception e) { throw new InvalidDataException(Path.GetFileName(path) + ": " + json.Serialize(a) + ": " + e.Message, e); }
             }
         }
+        if (plan.Open) plan.FinishGround();
         plan.Clean();
         return plan;
     }
@@ -224,7 +225,7 @@ public class WardPlan
             if (!(type is string)) { from += D(type); continue; }
             string[] parts = { (string)type };
             double[] size; if (!Houses.TryGetValue(parts[0], out size)) throw new KeyNotFoundException("no house type " + parts[0]);
-            double wide = size[0], tall = size[1], to = from + wide, back = at - sign * deep;
+            double stretch = Num(o, "stretch", 1), wide = size[0] * stretch, tall = size[1], to = from + wide, back = at - sign * deep;
             WardPiece p = alongX ? Box("HOUSE", name + index, from, to, y - foot, y + tall, at, back, o) : Box("HOUSE", name + index, at, back, y - foot, y + tall, from, to, o);
             p.Tall = tall; p.Look = parts[0]; p.Material = "";
             // its frame looks out of the front, with the origin at the left foot, as OldUptown.Draw wants it
@@ -232,7 +233,7 @@ public class WardPlan
             p.More = new Dictionary<string, object>(p.More); p.More["deep"] = deep; p.More["wide"] = wide;
             KitFrame f = alongX ? At(corner, y, at, turn) : At(at, y, corner, turn);
             p.More["front"] = f;
-            Modules.Add(new WardModule { Name = "House" + parts[0], P = f.O, Yaw = yaw + turn, S = new double[] { 1, 1, deep / 16 } }); // one model per type, 16 deep
+            Modules.Add(new WardModule { Name = "House" + parts[0], P = f.O, Yaw = yaw + turn, S = new double[] { stretch, 1, deep / 16 } }); // one model per type, 16 deep
             from = to;
         }
     }
@@ -298,7 +299,7 @@ public class WardPlan
         if (kind == "row")
         {
             string dir = Str(o, "dir", "-z"); double at = dir == "+z" ? b[3] : dir == "-z" ? b[2] : dir == "+x" ? b[1] : b[0]; bool alongX = dir[1] == 'z'; double room = alongX ? b[1] - b[0] : b[3] - b[2], used = 0;
-            foreach (object type in (object[])o["types"]) used += type is string ? Houses[(string)type][0] : D(type);
+            foreach (object type in (object[])o["types"]) used += type is string ? Houses[(string)type][0] * Num(o, "stretch", 1) : D(type); if (Open && !o.ContainsKey("stretch")) { double houses = 0; foreach (object type in (object[])o["types"]) if (type is string) houses += Houses[(string)type][0]; o = new Dictionary<string, object>(o); o["stretch"] = (room - used + houses) / houses; used = room; }
             if (Math.Abs(room - used) > 0.01) throw new InvalidDataException(string.Format(CultureInfo.InvariantCulture, "the row {0} has {1} studs of houses for {2} studs of street", name, used, room));
             Row(name + "Row", dir, at, alongX ? b[0] : b[2], y, alongX ? b[3] - b[2] : b[1] - b[0], (object[])o["types"], o);
         }
@@ -508,7 +509,7 @@ public class WardPlan
             bool ends = side[1] == 'x'; double at = side == "+x" ? x1 : side == "-x" ? x0 : side == "+z" ? z1 : z0, into = side[0] == '+' ? -t : t;
             Action<double, double, double, double> wall = delegate(double a, double b, double v0, double v1) { if (b - a < 0.05) return; if (ends) Box("WALL", name, at, at + into, v0, v1, a, b, w); else Box("WALL", name, a, b, v0, v1, at, at + into, w); };
             double lo = ends ? z0 : x0, hi = ends ? z1 : x1;
-            if (side != dir) { wall(lo, hi, y, y + high); continue; }
+            if (side != dir) { wall(lo, hi, y, y + high); continue; } if (o.ContainsKey("front")) { w = new Dictionary<string, object>(w); w["face"] = dir; }
             wall(lo, door - wide / 2, y, y + high); wall(door + wide / 2, hi, y, y + high); wall(door - wide / 2, door + wide / 2, y + 8.6, y + high);
         }
     }
@@ -572,7 +573,7 @@ public class WardPlan
                     double[] b = Row(a[6]); WardPiece box = Box("GATE", (string)a[1], b[0], b[1], b[2], b[3], b[4], b[5], null); Pieces.Remove(box);
                     Gates.Add(new WardGate { Id = (string)a[1], From = (string)a[2], To = (string)a[3], A = frame.Point(Row(a[4])), B = frame.Point(Row(a[5])), Box = box, License = Str(o, "license", null), Leap = Yes(o, "leap") }); break;
                 }
-            default: throw new InvalidDataException("unknown command " + c);
+            default: if (!RunOpen(c, a, o)) throw new InvalidDataException("unknown command " + c); break;
         }
     }
 

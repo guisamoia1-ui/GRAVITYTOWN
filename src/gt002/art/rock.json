@@ -1,0 +1,7 @@
+{
+  "about": "What the rock of the islands (tools/art/Rock.cs) has to know beyond the plans of the wards. ground: [x0, x1, z0, z1, y] of the founding block. carve: [x0, x1, y0, y1, z0, z1] that must stay open. islets: [x, y of the top, z, radius, depth]. low: nothing reaches further down.",
+  "low": -230,
+  "ground": [[-86, -10, -34, 40, 0], [-50, 50, 12, 130, 0], [-14, 56, -34, 14, 0]],
+  "carve": [[10, 60, -30, 10, -34, -8]],
+  "islets": []
+}

@@ -1,0 +1,298 @@
+// OpenTown: the commands of a plan for a ward under the open sky ("open": true, D-ART-03 and D-ART-04). A town of
+// terraces, squares, avenues and stairs that stand on rock, instead of decks inside nets:
+//   ground   a terrace: [name, y, rects, options]. Rects as in a deck ("open", "cover", "row", "room", "solid", "void"),
+//            and "lawn". No net above and none at the edges: whoever is under a cover is safe in both phases, whoever is
+//            in the open reads the clock, holds a ring or shoots the hook. Rails and retaining walls find their own
+//            places: a rail wherever the ground ends above a drop, a wall below every edge that is not on rock.
+//   way      an avenue, a ramp, a bridge or a flight of stairs between two points, with a covered side
+//   passage  a box in which no rail may stand
+//   islet    a rock of its own (Rock.cs): a pier of a bridge stands on it, or a tree
+// C# 5, .NET Framework only.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+
+public partial class WardPlan
+{
+    public bool Open { get { object v; return Raw != null && Raw.TryGetValue("open", out v) && v is bool && (bool)v; } }
+
+    class Ground { public string Name; public double Y, Yaw; public KitFrame F; public List<double> Xs, Zs; public int[,] Cell; public List<double[]> R; public List<string> Kinds; public List<Dictionary<string, object>> Opts; public Dictionary<string, object> O; }
+    readonly List<Ground> grounds = new List<Ground>();
+    public readonly List<WardPiece> Passages = new List<WardPiece>();
+    public readonly List<double[]> Islets = new List<double[]>(); // x, y of the top, z, radius, depth
+
+    bool RunOpen(string c, object[] a, Dictionary<string, object> o)
+    {
+        switch (c)
+        {
+            case "ground": GroundOf((string)a[1], D(a[2]), (object[])a[3], o); return true;
+            case "way": Way((string)a[1], Row(a[2]), Row(a[3]), o); return true;
+            case "passage": Passage(D(a[1]), D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6])); return true;
+            case "islet": { double[] p = frame.Point(new double[] { D(a[1]), D(a[2]), D(a[3]) }); Islets.Add(new double[] { p[0], p[1], p[2], D(a[4]), D(a[5]) }); return true; }
+            // a drawn thing of the shell without a body of its own: kind of look, box
+            case "draw": { WardPiece p = Box("DRAW", (string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), D(a[7]), o); p.Look = (string)a[1]; return true; }
+        }
+        return false;
+    }
+
+    void Passage(double x0, double x1, double y0, double y1, double z0, double z1) { WardPiece p = Box("PASSAGE", "Passage", x0, x1, y0, y1, z0, z1, null); Pieces.Remove(p); Passages.Add(p); }
+
+    // --- a terrace --------------------------------------------------------------------------------------------------
+
+    static bool Walked(string k) { return k == "open" || k == "cover" || k == "lawn"; }
+
+    void GroundOf(string name, double y, object[] rects, Dictionary<string, object> o)
+    {
+        Ground g = new Ground { Name = name, Y = y, Yaw = yaw, F = frame, Xs = new List<double>(), Zs = new List<double>(), R = new List<double[]>(), Kinds = new List<string>(), Opts = new List<Dictionary<string, object>>(), O = o };
+        foreach (object item in rects)
+        {
+            object[] a = (object[])item; double[] b = { Math.Min(D(a[1]), D(a[2])), Math.Max(D(a[1]), D(a[2])), Math.Min(D(a[3]), D(a[4])), Math.Max(D(a[3]), D(a[4])) }; string k = (string)a[0]; Dictionary<string, object> q = Opts(a);
+            g.R.Add(b); g.Kinds.Add(k); g.Opts.Add(q);
+            if (k == "row") { if (!q.ContainsKey("types")) q = Choose(b, q, name + g.R.Count); Furnish(k, b, y, q, name + g.R.Count, null); }
+            int before = Pieces.Count; if (k == "room") Lodge(name + g.R.Count, b, y, q); if (k == "room" && Str(o, "rock", "True") == "True") for (int i = before; i < Pieces.Count; i++) if (Pieces[i].Kind == "FLOOR") Pieces[i].More["rock"] = true; if (Walked(k)) Dress(g, g.R.Count - 1, b, y, q);
+            for (int i = 0; i < 2; i++) { if (!g.Xs.Contains(b[i])) g.Xs.Add(b[i]); if (!g.Zs.Contains(b[i + 2])) g.Zs.Add(b[i + 2]); }
+        }
+        g.Xs.Sort(); g.Zs.Sort(); int nx = g.Xs.Count - 1, nz = g.Zs.Count - 1; g.Cell = new int[nx, nz];
+        for (int i = 0; i < nx; i++) for (int j = 0; j < nz; j++)
+            {
+                double cx = (g.Xs[i] + g.Xs[i + 1]) / 2, cz = (g.Zs[j] + g.Zs[j + 1]) / 2; g.Cell[i, j] = -1;
+                for (int n = 0; n < g.R.Count; n++) if (cx > g.R[n][0] && cx < g.R[n][1] && cz > g.R[n][2] && cz < g.R[n][3]) g.Cell[i, j] = g.Kinds[n] == "void" ? -1 : n;
+            }
+        bool rock = Str(o, "rock", "True") == "True";
+        Merge(nx, nz, delegate(int i, int j) { int n = g.Cell[i, j]; return n < 0 || g.Kinds[n] == "room" ? null : (g.Kinds[n] == "lawn" ? "lawn" : Str(g.Opts[n], "mat", Str(o, "mat", ""))) + "|"; }, delegate(string key, int i0, int i1, int j0, int j1)
+        {
+            Dictionary<string, object> f = new Dictionary<string, object>(); string mat = key.TrimEnd('|'); if (mat == "lawn") f["look"] = "lawn"; else if (mat != "") f["mat"] = mat; if (rock) f["rock"] = true;
+            Floor(name, g.Xs[i0], g.Xs[i1], y, g.Zs[j0], g.Zs[j1], f);
+        });
+        for (int n = 0; n < g.R.Count; n++) if (g.Kinds[n] == "cover")
+            {
+                Dictionary<string, object> q = new Dictionary<string, object>(g.Opts[n]); if (!q.ContainsKey("look")) q["look"] = Str(o, "cover", Str(Raw, "canopy", "canopy")); double tall = Num(q, "high", 11);
+                Cover(name + "Cover" + n, g.R[n][0], g.R[n][1], y, tall, g.R[n][2], g.R[n][3], q); if (Str(q, "posts", "True") == "True") Columns(name, g.R[n][0], g.R[n][1], y, y + tall, g.R[n][2], g.R[n][3], Num(q, "step", 14), (string)q["look"]);
+            }
+        grounds.Add(g);
+    }
+
+    int RectAt(Ground g, double x, double z) { for (int i = 0; i + 1 < g.Xs.Count; i++) for (int j = 0; j + 1 < g.Zs.Count; j++) if (x > g.Xs[i] && x < g.Xs[i + 1] && z > g.Zs[j] && z < g.Zs[j + 1]) return g.Cell[i, j]; return -1; }
+
+    // Houses for a row that names none: from the pool of the rect or of the plan, never twice the same side by side, all
+    // stretched by the same few per cent so that they fill the street.
+    Dictionary<string, object> Choose(double[] b, Dictionary<string, object> o, string name)
+    {
+        string dir = Str(o, "dir", "-z"); double room = dir[1] == 'z' ? b[1] - b[0] : b[3] - b[2], used = 0; string[] pool = Str(o, "pool", Str(Raw, "pool", "TA TB TC")).Split(' '); uint seed = (uint)Num(o, "seed", 0) * 7919u; foreach (char ch in Id + name) seed = seed * 31 + ch;
+        List<object> types = null; double best = 1e9;
+        for (int attempt = 0; attempt < 80; attempt++) // the row that needs the least stretching, of so many drawn by lot
+        {
+            List<object> row = new List<object>(); double sum = 0; string last = "";
+            while (true) { seed = seed * 1103515245u + 12345u; string t = pool[(seed >> 16) % (uint)pool.Length]; if (t == last && pool.Length > 1) continue; if (row.Count > 0 && Math.Abs(room - sum) <= Math.Abs(room - sum - Houses[t][0])) break; row.Add(t); sum += Houses[t][0]; last = t; }
+            double off = Math.Abs(Math.Log(room / sum)); if (off < best - 0.01) { best = off; types = row; used = sum; }
+        }
+        double stretch = room / used; if (stretch < 0.7 || stretch > 1.5) throw new InvalidDataException(string.Format(CultureInfo.InvariantCulture, "the row {0} of {1} studs cannot be filled ({2:0.00})", name, room, stretch));
+        o = new Dictionary<string, object>(o); o["types"] = types.ToArray(); o["stretch"] = stretch; return o;
+    }
+
+    // --- street furniture: found room for when everything else stands -------------------------------------------------------
+
+    class Wish { public string What; public double X, Y, Z, Turn, Room; public KitFrame F; public double Yaw; public Ground G; public int Rect; }
+    readonly List<Wish> wishes = new List<Wish>();
+    // Options of an open rect: rings, lamps, trees, benches, planters, beds, bollards: studs from one to the next along both
+    // long sides; `middle`: things along the middle line, by name, in turn, `middleStep` studs apart.
+    void Dress(Ground g, int rect, double[] b, double y, Dictionary<string, object> o)
+    {
+        bool alongX = b[1] - b[0] >= b[3] - b[2]; double from = alongX ? b[0] : b[2], to = alongX ? b[1] : b[3], mid = alongX ? (b[2] + b[3]) / 2 : (b[0] + b[1]) / 2, half = (alongX ? b[3] - b[2] : b[1] - b[0]) / 2;
+        string[] keys = { "rings", "lamps", "trees", "beds", "benches", "planters", "bollards" }, things = { "Ring", "Lamp", "Tree", "FlowerBed", "Bench", "Planter", "Bollard" }; double[] off = { 1.8, 2.4, 4.4, 2.6, 2.4, 2.2, 1.4 }, phase = { 0.62, 0.5, 0.25, 0.75, 0.38, 0.12, 0.2 }, need = { 1.4, 1.6, 3.4, 4.6, 2.6, 1.8, 1.2 };
+        for (int k = 0; k < keys.Length; k++)
+        {
+            double step = Num(o, keys[k], 0); if (step <= 0) continue; int n = 0; for (double a = from + step * phase[k]; a < to - 2; a += step, n++) for (int side = -1; side <= 1; side += 2)
+                { if (half < 9 && (n % 2 == 0) != (side < 0)) continue; double s = mid + side * (half - off[k]); wishes.Add(new Wish { What = things[k], X = alongX ? a : s, Y = y, Z = alongX ? s : a, Turn = alongX ? (side < 0 ? 0 : 180) : (side < 0 ? 90 : -90), Room = need[k], F = frame, Yaw = yaw, G = g, Rect = rect }); }
+        }
+        object v; if (o.TryGetValue("middle", out v)) { object[] list = (object[])v; double step = Num(o, "middleStep", 30); int n = Math.Max(1, (int)Math.Round((to - from) / step)); for (int i = 0; i < n; i++) { double a = from + (to - from) * (i + 0.5) / n; wishes.Add(new Wish { What = (string)list[i % list.Length], X = alongX ? a : mid, Y = y, Z = alongX ? mid : a, Turn = alongX ? 0 : 90, Room = 4.5, F = frame, Yaw = yaw, G = g, Rect = rect }); } }
+    }
+    void Grant()
+    {
+        KitFrame oldFrame = frame; double oldYaw = yaw; List<double[]> taken = new List<double[]>();
+        foreach (WardPoint p in Points) if (p.Kind == "TERMINAL" || p.Kind == "PERSON" || p.Kind == "CHECKPOINT" || p.Kind == "ANCHOR" || p.Kind == "ASSET" || p.Kind == "SPOT") taken.Add(new double[] { p.P[0], p.P[1], p.P[2], p.Kind == "CHECKPOINT" ? 5 : 2 });
+        List<WardPiece> near = Pieces.FindAll(delegate(WardPiece p) { return p.Solid && p.Kind != "FLOOR" && p.Kind != "RAMP" && p.Kind != "ROOF" || p.Kind == "DRAW" && p.Look == "rails"; }), ramps = Pieces.FindAll(delegate(WardPiece p) { return p.Kind == "RAMP" || p.Kind == "FLOOR"; });
+        foreach (Wish w in wishes)
+        {
+            frame = w.F; yaw = w.Yaw; double[] at = frame.Point(new double[] { w.X, w.Y, w.Z }), body = { at[0], at[1] + 2, at[2] }; bool ok = RectAt(w.G, w.X, w.Z) == w.Rect; if (!ok) continue;
+            foreach (double[] t in taken) if (Math.Abs(t[1] - at[1]) < 6 && Math.Sqrt(Math.Pow(t[0] - at[0], 2) + Math.Pow(t[2] - at[2], 2)) < t[3] + w.Room) { ok = false; break; }
+            if (ok) foreach (WardPiece v in Passages) if (Holds(v, body, w.Room * 0.8)) { ok = false; break; }
+            if (ok) foreach (WardPiece p in near) if (Holds(p, body, p.Kind == "RAIL" ? 0.4 : p.Look == "rails" ? 2.4 : w.Room * 0.75)) { ok = false; break; }
+            if (ok) foreach (WardPiece r in ramps) { double? top = TopAt(r, at[0], at[2]); if (top != null && top > at[1] + 0.3 && top < at[1] + 14) { ok = false; break; } }
+            if (!ok) continue; taken.Add(new double[] { at[0], at[1], at[2], w.Room });
+            if (w.What == "Ring") Ring(w.X, w.Y, w.Z); else if (w.What == "Lamp") Run(new object[] { "lamp", w.X, w.Y, w.Z, w.Turn + 90 }); else Module(w.What, w.X, w.Y, w.Z, w.Turn, null);
+        }
+        frame = oldFrame; yaw = oldYaw;
+    }
+
+    // --- a shop one can enter: counter, somebody behind it, goods, lanterns and the name over the door ------------------------
+
+    // Options: terminal, person [id, asset, options], goods [names along the back wall], sides [names along the side walls],
+    // sign (key), signWide.
+    void Shop(double[] b, double y, Dictionary<string, object> q, string dir, double door)
+    {
+        double turn = Turn(dir), high = Num(q, "high", 12), deep = dir[1] == 'z' ? b[3] - b[2] : b[1] - b[0], wide = dir[1] == 'z' ? b[1] - b[0] : b[3] - b[2]; object v;
+        Func<double, double, double[]> at = delegate(double u, double d) { return dir == "-z" ? new double[] { door + u, b[2] + d } : dir == "+z" ? new double[] { door - u, b[3] - d } : dir == "-x" ? new double[] { b[0] + d, door - u } : new double[] { b[1] - d, door + u }; };
+        double lo = dir == "-z" ? b[0] - door : dir == "+z" ? door - b[1] : dir == "-x" ? door - b[3] : b[2] - door, hi = lo + wide, mid = (lo + hi) / 2, counter = Math.Min(8.6, Num(q, "counter", deep * 0.52)), c0 = Math.Max(lo + 5.4, -4), c1 = Math.Min(hi - 5.4, 4); if (c1 - c0 < 3) { c0 = mid - 2; c1 = mid + 2; }
+        if (q.ContainsKey("terminal"))
+        {
+            double[] p = at(c0, counter - 0.9), r = at(c1, counter + 0.9); Box("BOX", "Counter", p[0], r[0], y, y + 3, p[1], r[1], Plain("look", "counter")); double[] t = at((c0 + c1) / 2, counter - 3.5); Run(new object[] { "terminal", q["terminal"], t[0], y, t[1] });
+            if (q.TryGetValue("person", out v)) { object[] who = (object[])v; double[] s = at((c0 + c1) / 2, counter + 3.2); Run(new object[] { "person", who[0], who[1], s[0], y, s[1], turn + 180, who.Length > 2 ? who[2] : new Dictionary<string, object>() }); }
+        }
+        else if (q.TryGetValue("person", out v)) { object[] who = (object[])v; double[] s = at(mid, deep * 0.6); Run(new object[] { "person", who[0], who[1], s[0], y, s[1], turn + 180, who.Length > 2 ? who[2] : new Dictionary<string, object>() }); }
+        if (q.TryGetValue("goods", out v)) { object[] list = (object[])v; for (int i = 0; i < list.Length; i++) { double[] s = at(lo + wide * (i + 0.5) / list.Length, deep - 2); Module((string)list[i], s[0], y, s[1], turn, null); } }
+        if (q.TryGetValue("sides", out v)) { object[] list = (object[])v; for (int i = 0; i < list.Length; i++) { bool left = i % 2 == 0; double[] s = at(left ? lo + 2.6 : hi - 2.6, Math.Min(deep - 5, 5.5 + (i / 2) * 6)); Module((string)list[i], s[0], y, s[1], turn + (left ? -90 : 90), null); } }
+        foreach (double u in new double[] { mid - wide * 0.22, mid + wide * 0.22 }) { double[] s = at(u, counter - 2); Run(new object[] { "lantern", s[0], y + high, s[1] }); }
+        if (q.TryGetValue("sign", out v)) { double[] s = at(Math.Max(lo + 6, Math.Min(hi - 6, 0)), -0.66); Run(new object[] { "sign", v, s[0], y + high - 1.4, s[1], turn + 180, Num(q, "signWide", 11), 1.4, new Dictionary<string, object>() }); }
+        double[] f0 = at(-3.6, -7), f1 = at(3.6, 3); Passage(f0[0], f1[0], y - 1, y + 9, f0[1], f1[1]);
+    }
+
+    // A room behind a shop front, and the storeys of the house above it: options as of Room, and `over`, the types on top.
+    void Lodge(string name, double[] b, double y, Dictionary<string, object> q)
+    {
+        Dictionary<string, object> r = new Dictionary<string, object>(q); r["door"] = Num(q, "wide", 7); r["front"] = true; string dir = Str(q, "dir", "-z"); double high = Num(q, "high", 12); object over;
+        Room(name + "Room", b[0], b[1], y, b[2], b[3], dir, Num(q, "door", (dir[1] == 'z' ? b[0] + b[1] : b[2] + b[3]) / 2), r);
+        Shop(b, y, q, dir, Num(q, "door", (dir[1] == 'z' ? b[0] + b[1] : b[2] + b[3]) / 2));
+        if (q.TryGetValue("pool", out over)) { b = (double[])b.Clone(); Dictionary<string, object> top = Plain("dir", dir); top["pool"] = over; top["foot"] = 0; Furnish("row", b, y + high + Slab, Choose(b, top, name), name + "Over", null); }
+        else if (q.TryGetValue("over", out over)) { b = (double[])b.Clone(); Dictionary<string, object> top = Plain("dir", dir); top["types"] = over; top["foot"] = 0; Furnish("row", b, y + high + Slab, top, name + "Over", null); }
+        else if (Str(q, "bare", "") == "") Box("BOX", name + "Attic", b[0], b[1], y + high + Slab, y + high + 9, b[2], b[3], Plain("look", "attic"));
+    }
+
+    // Columns under the edges of a cover. Those that would stand in a door, in a wall or in a way are taken away by Clean().
+    void Columns(string name, double x0, double x1, double y0, double y1, double z0, double z1, double step, string look)
+    {
+        bool alongX = x1 - x0 >= z1 - z0; double from = alongX ? x0 : z0, to = alongX ? x1 : z1, half = look == "arcade" ? 0.9 : 0.4, off = look == "arcade" ? 1.0 : 0.7; if (to - from < 3) return; int n = Math.Max(1, (int)Math.Round((to - from - 2) / step));
+        for (int i = 0; i <= n; i++) foreach (double edge in alongX ? new double[] { z0 + off, z1 - off } : new double[] { x0 + off, x1 - off })
+            {
+                double a = from + 1.2 + (to - from - 2.4) * i / n; Dictionary<string, object> q = Plain("look", look == "arcade" ? "pillar" : "column"); q["axis"] = alongX ? "x" : "z"; q["in"] = alongX ? (edge < (z0 + z1) / 2 ? "+z" : "-z") : (edge < (x0 + x1) / 2 ? "+x" : "-x"); q["end"] = i == 0 ? "-" : i == n ? "+" : "";
+                WardPiece p = alongX ? Box("BOX", "Post", a - half, a + half, y0, y1, edge - half, edge + half, q) : Box("BOX", "Post", edge - half, edge + half, y0, y1, a - half, a + half, q); p.Tall = (to - from - 2.4) / n;
+            }
+    }
+
+    // --- avenues, ramps, bridges and stairs ----------------------------------------------------------------------------
+
+    // Options: wide; cover "l", "r", "all" or "" and its width; landings between the slopes, `rest` studs each; arches: the
+    // height at which the piers of a viaduct end, or rock: true for a way on the hillside; lamps and rings from one to the next.
+    void Way(string name, double[] p0, double[] p1, Dictionary<string, object> o)
+    {
+        double[] a = frame.Point(p0), b = frame.Point(p1); double dx = b[0] - a[0], dz = b[2] - a[2], length = Math.Sqrt(dx * dx + dz * dz), climb = b[1] - a[1];
+        double wide = Num(o, "wide", 24), half = wide / 2, flat = Num(o, "level", climb == 0 ? length / 2 : 4), rest = Num(o, "rest", 10), high = Num(o, "high", 11), coverWide = Num(o, "coverWide", 9); int landings = (int)Num(o, "landings", 0); string cover = Str(o, "cover", "l"), look = Str(o, "look", Str(Raw, "canopy", "canopy"));
+        KitFrame oldFrame = frame; double oldYaw = yaw; yaw = Math.Atan2(dx, dz) * 180 / Math.PI; frame = KitFrame.Facing(a[0], a[1], a[2], yaw, false);
+        double slopes = length - 2 * flat - landings * rest, slope = climb == 0 ? 0 : Math.Abs(climb) / slopes; if (climb != 0 && (slopes <= 0 || slope > 0.72)) throw new InvalidDataException(string.Format(CultureInfo.InvariantCulture, "{0} is too steep: {1} over {2}", name, climb, slopes));
+        bool rock = Str(o, "rock", "") == "True"; Dictionary<string, object> f = new Dictionary<string, object>(); f["look"] = "way"; f["skirt"] = Num(o, "skirt", rock ? 9 : 3); if (rock) f["rock"] = true; object mat; if (o.TryGetValue("mat", out mat)) f["mat"] = mat; if (Str(o, "stairs", slope > 0.4 ? "True" : "") == "True") f["stairs"] = true;
+        // the profile: z and y of its corners
+        List<double[]> line = new List<double[]>(); line.Add(new double[] { 0, 0 }); double z = flat, y = 0; if (climb != 0) { line.Add(new double[] { z, 0 }); for (int i = 0; i <= landings; i++) { z += slopes / (landings + 1); y += climb / (landings + 1); line.Add(new double[] { z, y }); if (i < landings) { z += rest; line.Add(new double[] { z, y }); } } } line.Add(new double[] { length, climb });
+        double lap = Num(o, "lap", 0.6);
+        for (int i = 1; i < line.Count; i++)
+        {
+            double z0 = line[i - 1][0], y0 = line[i - 1][1], z1 = line[i][0], y1 = line[i][1]; if (z1 - z0 < 0.01) continue;
+            if (y0 == y1) Floor(name, -half, half, y0, i == 1 ? z0 - lap : z0, i == line.Count - 1 ? z1 + lap : z1, f); else Ramp(name, 0, y0, z0, 0, y1, z1, wide, f);
+            foreach (double side in new double[] { -1, 1 })
+            {
+                bool sheltered = cover == "all" || cover == (side < 0 ? "l" : "r"); double x = side * (half - 0.35), inner = side * (half - coverWide);
+                if (Str(o, "rail", "True") == "True") Banister(name, x, y0, z0, y1, z1);
+                if (cover == "all" && side > 0 || !sheltered) continue; double x0 = cover == "all" ? -half : Math.Min(side * half, inner), x1 = cover == "all" ? half : Math.Max(side * half, inner);
+                // the roof follows the way; the stable air below it is built of steps that stay under the roof
+                double za = i == 1 ? z0 - 1 : z0, zb = i == line.Count - 1 ? z1 + 1 : z1; Dictionary<string, object> roof = Plain("look", look); roof["along"] = "z"; if (i > 1) roof["joined"] = true;
+                if (y0 == y1) Box("ROOF", name, x0, x1, y0 + high, y0 + high + Slab, za, zb, roof);
+                else Slant("ROOF", name, (x0 + x1) / 2, y0 + high + Slab, z0, y1 + high + Slab, z1, x1 - x0, roof);
+                int parts = y0 == y1 ? 1 : Math.Max(1, (int)Math.Ceiling(Math.Abs(y1 - y0) / 2)); for (int n = 0; n < parts; n++) { double ya = y0 + (y1 - y0) * n / parts, yb = y0 + (y1 - y0) * (n + 1) / parts; Box("ZONE", name, x0, x1, Math.Min(ya, yb) - 1, Math.Max(ya, yb) + high, n == 0 ? za : z0 + (z1 - z0) * n / parts, n == parts - 1 ? zb : z0 + (z1 - z0) * (n + 1) / parts, null); }
+                double step = Num(o, "step", 14); int posts = Math.Max(1, (int)Math.Round((z1 - z0) / step));
+                for (int n = i == 1 ? 0 : 1; n <= posts; n++) foreach (double edge in new double[] { x0 + 0.7, x1 - 0.7 })
+                    {
+                        double pz = Math.Max(1.2, Math.Min(length - 1.2, z0 + (z1 - z0) * n / posts)), py = y0 + (y1 - y0) * (pz - z0) / (z1 - z0), head = py;
+                        Dictionary<string, object> q = Plain("look", look == "arcade" ? "pillar" : "column"); q["axis"] = "z"; q["in"] = edge < (x0 + x1) / 2 ? "+x" : "-x"; q["end"] = ""; Box("BOX", "Post", edge - 0.4, edge + 0.4, py - 0.3, head + high, pz - 0.4, pz + 0.4, q).Tall = (z1 - z0) / posts;
+                    }
+            }
+        }
+        double lamps = Num(o, "lamps", 0), rings = Num(o, "rings", 0), free = cover == "l" ? half - 1.6 : cover == "r" ? -half + 1.6 : 0; Func<double, double> height = delegate(double at) { for (int i = 1; i < line.Count; i++) if (at <= line[i][0]) return line[i - 1][1] + (line[i][1] - line[i - 1][1]) * (at - line[i - 1][0]) / Math.Max(0.01, line[i][0] - line[i - 1][0]); return climb; };
+        if (cover != "all") { if (lamps > 0) for (double at = lamps / 2; at < length - 4; at += lamps) Run(new object[] { "lamp", free, height(at), at }); if (rings > 0) for (double at = rings; at < length - 4; at += rings) Ring(free, height(at), at); }
+        if (o.ContainsKey("arches")) { Dictionary<string, object> s = new Dictionary<string, object>(); s["line"] = line; s["foot"] = Num(o, "arches", -40) - a[1]; s["span"] = Num(o, "span", 40); s["length"] = length; WardPiece p = Box("SPAN", name, -half, half, Math.Min(0, climb) - 1, Math.Max(0, climb), 0, length, s); p.Look = "viaduct"; int bays = Math.Max(1, (int)Math.Round(length / Num(o, "span", 40))); for (int i = 1; i < bays; i++) { double at = length * i / bays, pier = Math.Min(3.6, length / bays * 0.11); Box("BOX", "Pier", -half + 0.5, half - 0.5, Num(o, "arches", -40) - a[1], height(at) - 2, at - pier, at + pier, null); } }
+        Passage(-half + 0.7, half - 0.7, -1, 10, -5, 4); Passage(-half + 0.7, half - 0.7, climb - 1, climb + 10, length - 4, length + 5);
+        frame = oldFrame; yaw = oldYaw;
+    }
+
+    // A slab that follows a slope; the heights are those of its upper side.
+    void Slant(string kind, string name, double x, double y0, double z0, double y1, double z1, double wide, Dictionary<string, object> o)
+    {
+        int before = Pieces.Count; Ramp(name, x, y0, z0, x, y1, z1, wide, null); WardPiece p = Pieces[before]; p.Kind = kind; p.Tall = 0; p.More = o; p.Look = Str(o, "look", null);
+    }
+
+    // A rail that follows a slope. Its box is tilted; the drawing keeps the posts upright.
+    void Banister(string name, double x, double y0, double z0, double y1, double z1)
+    {
+        if (y0 == y1) { Box("RAIL", name, x - 0.2, x + 0.2, y0, y0 + RailHeight, z0, z1, null); return; }
+        double[] a = frame.Point(new double[] { x, y0, z0 }), b = frame.Point(new double[] { x, y1, z1 }); double dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l = Math.Sqrt(dx * dx + dy * dy + dz * dz), flat = Math.Sqrt(dx * dx + dz * dz);
+        double[] w = { dx / l, dy / l, dz / l }, u = { -dx / flat * dy / l, flat / l, -dz / flat * dy / l }; double h = RailHeight / 2 * flat / l;
+        Pieces.Add(new WardPiece { Kind = "RAIL", Name = name, F = new KitFrame((a[0] + b[0]) / 2 + u[0] * h, (a[1] + b[1]) / 2 + u[1] * h, (a[2] + b[2]) / 2 + u[2] * h, u, w), X = 0.2, Y = h, Z = l / 2, Tall = dy });
+    }
+
+    // --- rails and walls find their places ------------------------------------------------------------------------------
+
+    // The height of a floor or a ramp above or below a point, or null.
+    public static double? TopAt(WardPiece p, double x, double z)
+    {
+        double ox = p.F.O[0] + p.F.U[0] * p.Y, oy = p.F.O[1] + p.F.U[1] * p.Y, oz = p.F.O[2] + p.F.U[2] * p.Y; if (p.F.U[1] < 0.3) return null;
+        double y = oy - ((x - ox) * p.F.U[0] + (z - oz) * p.F.U[2]) / p.F.U[1]; double[] l = p.Local(new double[] { x, y, z }); if (Math.Abs(l[0]) > p.X + 0.02 || Math.Abs(l[2]) > p.Z + 0.02) return null; return y;
+    }
+    static bool Holds(WardPiece p, double[] at, double more) { double[] l = p.Local(at); return Math.Abs(l[0]) <= p.X + more && Math.Abs(l[1]) <= p.Y + more && Math.Abs(l[2]) <= p.Z + more; }
+
+    void FinishGround()
+    {
+        List<WardPiece> floors = Pieces.FindAll(delegate(WardPiece p) { return p.Kind == "FLOOR" || p.Kind == "RAMP"; }), walls = Pieces.FindAll(delegate(WardPiece p) { return p.Kind == "HOUSE" || p.Kind == "WALL" || p.Kind == "BOX" && p.Name != "Post" && p.Y > 1.7; });
+        foreach (WardGate gate in Gates) Passages.Add(gate.Box);
+        foreach (Ground g in grounds)
+        {
+            frame = g.F; yaw = g.Yaw; int nx = g.Xs.Count - 1, nz = g.Zs.Count - 1; double depth = Num(g.O, "wall", 12); bool rails = Str(g.O, "rail", "True") == "True";
+            for (int axis = 0; axis < 2; axis++)
+            {
+                bool alongZ = axis == 0; List<double> lines = alongZ ? g.Xs : g.Zs, cuts = alongZ ? g.Zs : g.Xs; int count = cuts.Count - 1;
+                for (int line = 0; line < lines.Count; line++) for (int side = -1; side <= 1; side += 2)
+                    {
+                        int inside = side < 0 ? line : line - 1, outside = side < 0 ? line - 1 : line; if (inside < 0 || inside >= lines.Count - 1) continue;
+                        // stud by stud along the whole line: 0 nothing, 1 rail; and how deep the wall goes
+                        double from = cuts[0], to = cuts[count]; int steps = (int)Math.Round((to - from) / 0.5); int[] rail = new int[steps]; double[] deep = new double[steps];
+                        for (int s = 0; s < steps; s++)
+                        {
+                            double at = from + (s + 0.5) * 0.5; int c = 0; while (c < count - 1 && at > cuts[c + 1]) c++; int ci = alongZ ? g.Cell[inside, c] : g.Cell[c, inside]; if (ci < 0) continue;
+                            int co = outside < 0 || outside >= lines.Count - 1 ? -1 : alongZ ? g.Cell[outside, c] : g.Cell[c, outside]; if (co >= 0) continue;
+                            double[] near = frame.Point(alongZ ? new double[] { lines[line] + side * 0.7, g.Y + 2.2, at } : new double[] { at, g.Y + 2.2, lines[line] + side * 0.7 }), far = frame.Point(alongZ ? new double[] { lines[line] + side * 2.4, g.Y + 2.2, at } : new double[] { at, g.Y + 2.2, lines[line] + side * 2.4 });
+                            double below = g.Y - depth; bool level = false; foreach (WardPiece f in floors) { double? t = TopAt(f, near[0], near[2]); if (t == null) t = TopAt(f, far[0], far[2]); if (t == null) continue; if (Math.Abs(t.Value - g.Y) < 1.7) level = true; else if (t.Value < g.Y) below = Math.Max(below, t.Value - Slab); }
+                            if (!level) deep[s] = Math.Round((g.Y - Slab - below) * 2) / 2; bool blocked = false; foreach (WardPiece w in walls) if (Holds(w, near, 0.1)) { blocked = true; break; }
+                            bool open = false; double[] body = frame.Point(alongZ ? new double[] { lines[line], g.Y + 2, at } : new double[] { at, g.Y + 2, lines[line] }); foreach (WardPiece v in Passages) if (Holds(v, body, 0.05)) { open = true; break; }
+                            rail[s] = rails && !level && !blocked && !open && Walked(g.Kinds[ci]) ? 1 : 0;
+                        }
+                        for (int s = 0; s < steps; ) { int e = s; while (e < steps && rail[e] == rail[s]) e++; double a = from + s * 0.5, b = from + e * 0.5, at = lines[line] - side * 0.35; if (rail[s] == 1 && b - a > 0.9) Curtain("RAIL", g.Name, alongZ ? at : a, alongZ ? a : at, alongZ ? at : b, alongZ ? b : at, g.Y, g.Y + RailHeight, null); s = e; }
+                        for (int s = 0; s < steps; )
+                        {
+                            int e = s; while (e < steps && deep[e] == deep[s]) e++; double a = from + s * 0.5, b = from + e * 0.5, at = lines[line];
+                            if (deep[s] > 0.4 && b - a > 0.4) { Dictionary<string, object> q = Plain("look", "retain"); q["out"] = (side > 0 ? "+" : "-") + (alongZ ? "x" : "z"); double lo = Math.Min(at + side * 0.3, at - side * 1.7), hi = Math.Max(at + side * 0.3, at - side * 1.7); if (alongZ) Box("WALL", g.Name + "Wall", lo, hi, g.Y - Slab - deep[s], g.Y - Slab, a, b, q); else Box("WALL", g.Name + "Wall", a, b, g.Y - Slab - deep[s], g.Y - Slab, lo, hi, q); }
+                            s = e;
+                        }
+                    }
+            }
+        }
+        // posts that would stand in a way, and then the furniture
+        Pieces.RemoveAll(delegate(WardPiece p) { if (p.Name != "Post") return false; double[] foot = p.F.Point(new double[] { 0, -p.Y + 1.5, 0 }); foreach (WardPiece v in Passages) if (Holds(v, foot, 0.4)) return true; return false; }); Grant();
+    }
+
+    // --- how much ground there is ----------------------------------------------------------------------------------------
+
+    // Square studs one can stand on: tops of floors and ramps, without what houses and walls take, in cells of 2 studs;
+    // floors one above the other count once each, floors that overlap at one height count once.
+    public double Area()
+    {
+        HashSet<long> cells = new HashSet<long>(); List<WardPiece> solid = Pieces.FindAll(delegate(WardPiece p) { return p.Kind == "HOUSE" || p.Kind == "WALL" || p.Kind == "BOX" && p.Y > 1; });
+        foreach (WardPiece p in Pieces)
+        {
+            if (p.Kind != "FLOOR" && p.Kind != "RAMP") continue; double[] r = p.Reach(0);
+            for (double x = Math.Floor((p.F.O[0] - r[0]) / 2) * 2 + 1; x < p.F.O[0] + r[0]; x += 2) for (double z = Math.Floor((p.F.O[2] - r[2]) / 2) * 2 + 1; z < p.F.O[2] + r[2]; z += 2)
+                {
+                    double? y = TopAt(p, x, z); if (y == null) continue; long key = ((long)(x + 4000) << 40) | ((long)(z + 4000) << 20) | (long)Math.Round((y.Value + 1000) / 4); if (cells.Contains(key)) continue; bool taken = false; double[] at = { x, y.Value + 2.5, z };
+                    foreach (WardPiece s in solid) if (Holds(s, at, 0)) { taken = true; break; } if (!taken) cells.Add(key);
+                }
+        }
+        return cells.Count * 4.0;
+    }
+}

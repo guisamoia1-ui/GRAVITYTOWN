@@ -1,0 +1,203 @@
+// Rock: the mass of the islands (WORLD-04 A and B): stratified rock with grass on its shoulders and closed, tapering
+// undersides, grown under whatever the plans of the open wards say stands on rock. It is one field of cubes of 4 studs for
+// the whole city: Roblox Terrain in the game (RockTerrain.luau), so one can land on it, and a mesh in the sketches.
+//   ground   floors marked `rock`, and the rects of src/gt002/art/rock.json (the founding block)
+//   filled   the gaps between terraces of one island become hillside
+//   carved   the space over every floor, every covered way, and all around the wards of The Divide and Downtown
+// The same plans always give the same rock. C# 5, .NET Framework only.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web.Script.Serialization;
+
+public class Rock
+{
+    public const double Cell = 4; public int NX, NY, NZ; public double X0, Y0, Z0; public byte[] Full, Kind; // occupancy 0..250 and material
+    public const byte Stone = 1, Dark = 2, Light = 3, Grass = 4, Leaf = 5;
+    double[] top, inner, thick, refer; bool[] region, foot; int cols;
+    public int Solid;
+
+    // --- noise --------------------------------------------------------------------------------------------------------
+
+    static double Hash(int x, int y, int z) { uint h = (uint)(x * 374761393 + y * 668265263 + z * 2147483629); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffffff) / 16777215.0; }
+    static double Smooth(double t) { return t * t * (3 - 2 * t); }
+    public static double Noise(double x, double y, double z)
+    {
+        int i = (int)Math.Floor(x), j = (int)Math.Floor(y), k = (int)Math.Floor(z); double u = Smooth(x - i), v = Smooth(y - j), w = Smooth(z - k), r = 0;
+        for (int a = 0; a < 2; a++) for (int b = 0; b < 2; b++) for (int c = 0; c < 2; c++) r += Hash(i + a, j + b, k + c) * (a == 0 ? 1 - u : u) * (b == 0 ? 1 - v : v) * (c == 0 ? 1 - w : w); return r * 2 - 1;
+    }
+
+    int Col(int i, int k) { return k * NX + i; }
+    int At(int i, int j, int k) { return (j * NZ + k) * NX + i; }
+
+    // --- building -------------------------------------------------------------------------------------------------------
+
+    static double D(object v) { return Convert.ToDouble(v); }
+    static double[] Row(object v) { object[] a = (object[])v; double[] r = new double[a.Length]; for (int i = 0; i < r.Length; i++) r[i] = D(a[i]); return r; }
+
+    public static Rock Grow(string root, List<WardPlan> open, List<WardPlan> others)
+    {
+        JavaScriptSerializer json = new JavaScriptSerializer(); Dictionary<string, object> extra = (Dictionary<string, object>)json.DeserializeObject(File.ReadAllText(Path.Combine(root, "src/gt002/art/rock.json"), Encoding.UTF8));
+        List<WardPiece> ground = new List<WardPiece>(), room = new List<WardPiece>(), around = new List<WardPiece>(); List<double[]> islets = new List<double[]>();
+        foreach (object item in (object[])extra["ground"]) { double[] b = Row(item); ground.Add(Block(b[0], b[1], b[4] - 1, b[4], b[2], b[3])); }
+        foreach (object item in (object[])extra["islets"]) islets.Add(Row(item));
+        foreach (WardPlan plan in open)
+        {
+            foreach (WardPiece p in plan.Pieces) { bool floor = p.Kind == "FLOOR" || p.Kind == "RAMP"; if (floor && WardPlan.Str(p.More, "rock", "") == "True") ground.Add(p); if (floor || p.Kind == "ZONE") room.Add(p); }
+            islets.AddRange(plan.Islets); foreach (WardGate g in plan.Gates) room.Add(g.Box);
+        }
+        foreach (WardPlan plan in others) foreach (WardPiece p in plan.Pieces) if (p.Solid) around.Add(p);
+        Rock r = new Rock(); double[] low = { 1e9, 1e9, 1e9 }, high = { -1e9, -1e9, -1e9 };
+        foreach (WardPiece p in ground) { double[] q = p.Reach(0); for (int a = 0; a < 3; a++) { low[a] = Math.Min(low[a], p.F.O[a] - q[a]); high[a] = Math.Max(high[a], p.F.O[a] + q[a]); } }
+        foreach (double[] s in islets) { low[0] = Math.Min(low[0], s[0] - s[3]); high[0] = Math.Max(high[0], s[0] + s[3]); low[2] = Math.Min(low[2], s[2] - s[3]); high[2] = Math.Max(high[2], s[2] + s[3]); low[1] = Math.Min(low[1], s[1] - s[4]); high[1] = Math.Max(high[1], s[1]); }
+        r.X0 = Math.Floor((low[0] - 60) / 16) * 16; r.Z0 = Math.Floor((low[2] - 60) / 16) * 16; r.Y0 = Math.Floor((low[1] - 330) / 16) * 16; r.NX = (int)((high[0] + 60 - r.X0) / Cell) + 1; r.NZ = (int)((high[2] + 60 - r.Z0) / Cell) + 1; r.NY = (int)((high[1] + 24 - r.Y0) / Cell) + 1; r.cols = r.NX * r.NZ;
+        r.Columns(ground); r.Fill(islets, D(extra["low"])); foreach (WardPiece p in room) r.Carve(p, 2.5, p.Kind == "ZONE" ? 1 : 15, 0); foreach (WardPiece p in around) r.Carve(p, 11, 11, 11);
+        foreach (object item in (object[])extra["carve"]) { double[] b = Row(item); r.Carve(Block(b[0], b[1], b[2], b[3], b[4], b[5]), 0, 0, 0); }
+        r.Loose(); r.Dress(); return r;
+    }
+    static WardPiece Block(double x0, double x1, double y0, double y1, double z0, double z1) { return new WardPiece { Kind = "BOX", F = KitFrame.Facing((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, 0, false), X = (x1 - x0) / 2, Y = (y1 - y0) / 2, Z = (z1 - z0) / 2 }; }
+
+    // Two passes over the grid: the distance to the nearest column for which `from` holds, in studs, and which one it is.
+    double[] Distance(bool[] from, int[] nearest)
+    {
+        double[] d = new double[cols]; int[] who = nearest ?? new int[cols]; for (int c = 0; c < cols; c++) { d[c] = from[c] ? 0 : 1e9; who[c] = c; }
+        for (int round = 0; round < 2; round++) for (int pass = 0; pass < 2; pass++)
+                for (int n = 0; n < cols; n++)
+                {
+                    int c = pass == 0 ? n : cols - 1 - n, i = c % NX, k = c / NX, s = pass == 0 ? -1 : 1;
+                    for (int q = 0; q < 4; q++) { int a = i + (q == 0 ? s : q == 1 ? 0 : q == 2 ? s : -s), b = k + (q == 0 ? 0 : s); if (a < 0 || b < 0 || a >= NX || b >= NZ) continue; int e = Col(a, b); if (d[e] > 1e8) continue; int w = who[e]; double dx = (i - w % NX) * Cell, dz = (k - w / NX) * Cell, l = Math.Sqrt(dx * dx + dz * dz); if (l < d[c]) { d[c] = l; who[c] = w; } }
+                }
+        return d;
+    }
+
+    void Columns(List<WardPiece> ground)
+    {
+        foot = new bool[cols]; top = new double[cols]; for (int c = 0; c < cols; c++) top[c] = -1e9;
+        foreach (WardPiece p in ground)
+        {
+            double[] q = p.Reach(0); int i0 = (int)((p.F.O[0] - q[0] - X0) / Cell), i1 = (int)((p.F.O[0] + q[0] - X0) / Cell), k0 = (int)((p.F.O[2] - q[2] - Z0) / Cell), k1 = (int)((p.F.O[2] + q[2] - Z0) / Cell);
+            for (int k = k0; k <= k1; k++) for (int i = i0; i <= i1; i++) { double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell; double? y = WardPlan.TopAt(p, x, z); if (y == null) continue; int c = Col(i, k); foot[c] = true; top[c] = Math.Max(top[c], y.Value - 2.6); }
+        }
+        int[] near = new int[cols]; double[] away = Distance(foot, near); const double close = 34; bool[] wide = new bool[cols], outside = new bool[cols]; for (int c = 0; c < cols; c++) { wide[c] = away[c] < close; outside[c] = !wide[c]; }
+        double[] back = Distance(outside, null); region = new bool[cols]; for (int c = 0; c < cols; c++) { double x = c % NX, z = c / NX, more = 11 + 6 * Noise(x / 9, 3, z / 9) + 4 * Noise(x / 3.5, 7, z / 3.5); region[c] = foot[c] || wide[c] && back[c] > close - more; }
+        // hillside: between terraces the height goes over from one to the other; at the rim it falls off
+        double[] h = new double[cols]; for (int c = 0; c < cols; c++) h[c] = foot[c] ? top[c] : top[near[c]];
+        for (int round = 0; round < 260; round++) { double[] next = (double[])h.Clone(); for (int c = 0; c < cols; c++) { if (foot[c] || !wide[c]) continue; double sum = 0; int n = 0; foreach (int e in new int[] { c - 1, c + 1, c - NX, c + NX }) if (e >= 0 && e < cols && wide[e]) { sum += h[e]; n++; } if (n > 0) next[c] = sum / n; } h = next; }
+        bool[] beyond = new bool[cols]; for (int c = 0; c < cols; c++) beyond[c] = !region[c]; inner = Distance(beyond, null);
+        for (int c = 0; c < cols; c++) if (region[c] && !foot[c]) top[c] = h[c] - 5 * (1 - Math.Exp(-away[c] / 7)) - 6 * Math.Exp(-inner[c] / 5) + 1.8 * Noise(c % NX / 2.7, 11, c / NX / 2.7);
+        // islands: how far in their middle is, and how high they stand
+        int[] island = new int[cols]; int count = 0; List<double> most = new List<double>(); List<List<double>> tops = new List<List<double>>(); most.Add(0); tops.Add(null);
+        for (int c = 0; c < cols; c++) if (region[c] && island[c] == 0) { count++; most.Add(0); tops.Add(new List<double>()); Queue<int> line = new Queue<int>(); line.Enqueue(c); island[c] = count; while (line.Count > 0) { int a = line.Dequeue(); most[count] = Math.Max(most[count], inner[a]); if (foot[a]) tops[count].Add(top[a]); foreach (int e in new int[] { a - 1, a + 1, a - NX, a + NX }) if (e >= 0 && e < cols && region[e] && island[e] == 0) { island[e] = count; line.Enqueue(e); } } }
+        thick = new double[cols]; refer = new double[cols]; double[] low = new double[count + 1]; for (int n = 1; n <= count; n++) { tops[n].Sort(); low[n] = tops[n].Count == 0 ? 0 : tops[n][tops[n].Count / 6]; }
+        for (int c = 0; c < cols; c++) if (region[c]) { int n = island[c]; thick[c] = Math.Max(26, Math.Min(250, most[n] * 1.75)); refer[c] = low[n] + (Math.Min(top[c], h[c]) - low[n]) * 0.55; middle[c % NX + ":" + c / NX] = 0; }
+        middle.Clear(); deepest = most; isle = island;
+    }
+    Dictionary<string, int> middle = new Dictionary<string, int>(); List<double> deepest; int[] isle;
+
+    // How thick the rock is `d` studs in from the rim of its island, before the ledges.
+    double Under(int c, double d, double x, double z)
+    {
+        if (d <= 0) return 0; double t = Math.Min(1, d / deepest[isle[c]]), lumps = 0.78 + 0.34 * Noise(x / 74, 1.5, z / 74) + 0.2 * Noise(x / 31, 4.5, z / 31); return Math.Min(30, 8 + d * 2.2) + thick[c] * Math.Pow(t, 0.8) * Math.Max(0.3, lumps);
+    }
+    static double Ledge(double y, double x, double z) { double band = y / 13 + 0.35 * Noise(x / 90, 2, z / 90); int n = (int)Math.Floor(band); double f = band - n, a = Hash(n, 5, 1), b = Hash(n + 1, 5, 1), t = f < 0.7 ? 0 : (f - 0.7) / 0.3; return (a + (b - a) * t) * 13; }
+
+    void Fill(List<double[]> islets, double lowest)
+    {
+        Full = new byte[NX * NY * NZ]; Kind = new byte[NX * NY * NZ];
+        Parallel.For(0, NZ, delegate(int k)
+        {
+            for (int i = 0; i < NX; i++)
+            {
+                int c = Col(i, k); if (!region[c]) continue; double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell; int j1 = Math.Min(NY - 1, (int)((top[c] - Y0) / Cell));
+                for (int j = j1; j >= 0; j--)
+                {
+                    double y = Y0 + (j + 0.5) * Cell; if (y < lowest) break; double deep = refer[c] - y, over = (top[c] - (Y0 + j * Cell)) / Cell;
+                    double cut = Math.Max(0, Ledge(y, x, z) * Math.Min(1, Math.Max(0, (top[c] - y - 6) / 14)) + 3.5 * Noise(x / 11, y / 9, z / 11)), rest = Under(c, inner[c] - cut, x, z) - deep;
+                    double full = Math.Min(over, rest / Cell + 0.5); if (full <= 0.02) { if (deep > 40 && rest < -60) break; continue; } Full[At(i, j, k)] = (byte)Math.Round(Math.Min(1, full) * 250);
+                }
+            }
+        });
+        foreach (double[] s in islets)
+        {
+            int i0 = Math.Max(0, (int)((s[0] - s[3] * 1.3 - X0) / Cell)), i1 = Math.Min(NX - 1, (int)((s[0] + s[3] * 1.3 - X0) / Cell)), k0 = Math.Max(0, (int)((s[2] - s[3] * 1.3 - Z0) / Cell)), k1 = Math.Min(NZ - 1, (int)((s[2] + s[3] * 1.3 - Z0) / Cell)), j0 = Math.Max(0, (int)((s[1] - s[4] * 1.2 - Y0) / Cell)), jt = Math.Min(NY - 1, (int)((s[1] - Y0) / Cell));
+            for (int j = j0; j <= jt; j++) for (int k = k0; k <= k1; k++) for (int i = i0; i <= i1; i++)
+                    {
+                        double x = X0 + (i + 0.5) * Cell, y = Y0 + (j + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell, t = Math.Max(0, (s[1] - y) / s[4]), r = s[3] * Math.Pow(Math.Max(0, 1 - t), 0.62) * (1 + 0.22 * Noise(x / 17, y / 21, z / 17)) - Ledge(y, x, z) * 0.32 * Math.Min(1, t * 6), d = Math.Sqrt((x - s[0]) * (x - s[0]) + (z - s[2]) * (z - s[2]));
+                        double full = Math.Min((r - d) / Cell + 0.5, (s[1] + 1.5 * Noise(x / 13, 3, z / 13) - (Y0 + j * Cell)) / Cell); if (full <= 0.02) continue; int a = At(i, j, k); Full[a] = Math.Max(Full[a], (byte)Math.Round(Math.Min(1, full) * 250));
+                    }
+        }
+    }
+
+    // Takes away what is inside a piece, `side` studs around it, `up` above its middle plane and `down` below.
+    void Carve(WardPiece p, double side, double up, double down)
+    {
+        double[] q = p.Reach(Math.Max(side, Math.Max(up, down))); int i0 = Math.Max(0, (int)((p.F.O[0] - q[0] - X0) / Cell)), i1 = Math.Min(NX - 1, (int)((p.F.O[0] + q[0] - X0) / Cell)), j0 = Math.Max(0, (int)((p.F.O[1] - q[1] - Y0) / Cell)), j1 = Math.Min(NY - 1, (int)((p.F.O[1] + q[1] - Y0) / Cell)), k0 = Math.Max(0, (int)((p.F.O[2] - q[2] - Z0) / Cell)), k1 = Math.Min(NZ - 1, (int)((p.F.O[2] + q[2] - Z0) / Cell)); bool floor = p.Kind == "FLOOR" || p.Kind == "RAMP";
+        for (int j = j0; j <= j1; j++) for (int k = k0; k <= k1; k++) for (int i = i0; i <= i1; i++)
+                {
+                    int a = At(i, j, k); if (Full[a] == 0) continue; double[] l = p.Local(new double[] { X0 + (i + 0.5) * Cell, Y0 + (j + 0.5) * Cell, Z0 + (k + 0.5) * Cell }); if (Math.Abs(l[0]) > p.X + side || Math.Abs(l[2]) > p.Z + side || l[1] > p.Y + up) continue;
+                    if (floor && down == 0) { double above = (l[1] + p.Y + 1.4) / Cell; if (above <= -0.5) continue; Full[a] = (byte)Math.Min((int)Full[a], (int)(Math.Max(0, 0.5 - above) * 250)); } else if (l[1] >= -p.Y - down) Full[a] = 0;
+                }
+    }
+
+    // Crumbs that hang in the air by themselves go away.
+    void Loose()
+    {
+        int[] seen = new int[Full.Length]; int mark = 0; int[] steps = { 1, -1, NX, -NX, NX * NZ, -NX * NZ };
+        for (int s = 0; s < Full.Length; s++)
+        {
+            if (Full[s] < 60 || seen[s] != 0) continue; mark++; List<int> all = new List<int>(); all.Add(s); seen[s] = mark; for (int h = 0; h < all.Count; h++) foreach (int d in steps) { int t = all[h] + d; if (t >= 0 && t < Full.Length && Full[t] >= 60 && seen[t] == 0) { seen[t] = mark; all.Add(t); } }
+            if (all.Count < 90) foreach (int a in all) Full[a] = 0;
+        }
+        for (int s = 0; s < Full.Length; s++) if (Full[s] > 0 && Full[s] < 60) { bool held = false; foreach (int d in steps) { int t = s + d; if (t >= 0 && t < Full.Length && Full[t] >= 60) held = true; } if (!held) Full[s] = 0; }
+    }
+
+    void Dress()
+    {
+        int layer = NX * NZ; Solid = 0;
+        for (int j = 0; j < NY; j++) for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++)
+                {
+                    int a = At(i, j, k); if (Full[a] == 0) continue; Solid++; double x = X0 + i * Cell, y = Y0 + j * Cell, z = Z0 + k * Cell; int band = (int)Math.Floor(y / 13 + 0.35 * Noise(x / 90, 2, z / 90)); double h = Hash(band, 9, 2) + 0.18 * Noise(x / 24, y / 24, z / 24); byte kind = h < 0.24 ? Dark : h > 0.72 ? Light : Stone;
+                    bool sky = true; for (int up = 1; up <= 7 && sky; up++) if (a + layer * up < Full.Length && Full[a + layer * up] > 120) sky = up == 1 && false; int c = Col(i, k);
+                    if (sky && (a + layer >= Full.Length || Full[a + layer] < 60)) { bool under = foot[c] && y > top[c] - 6; if (!under) kind = region[c] && y > top[c] - 9 ? Grass : Noise(x / 15, y / 15, z / 15) > -0.15 ? Leaf : kind; } Kind[a] = kind;
+                }
+    }
+
+    // --- output --------------------------------------------------------------------------------------------------------------
+
+    // Column by column (x first, then z), runs from the lowest cube up: material and occupancy in one byte each, then the
+    // length of the run. Occupancy has 6 steps; an empty run has material 0.
+    public byte[] Pack()
+    {
+        MemoryStream m = new MemoryStream(); for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++)
+            {
+                int j = 0, last = NY - 1; while (last >= 0 && Full[At(i, last, k)] == 0) last--; while (j <= last) { int a = Code(i, j, k), n = 1; while (j + n <= last && n < 255 && Code(i, j + n, k) == a) n++; m.WriteByte((byte)a); m.WriteByte((byte)n); j += n; } m.WriteByte(255);
+            }
+        return m.ToArray();
+    }
+    int Code(int i, int j, int k) { int a = At(i, j, k); if (Full[a] < 16) return 0; return Kind[a] * 16 + Math.Max(1, (int)Math.Round(Full[a] / 25.0)); }
+
+    // The surface as a mesh, for the sketches: one point in every cube that the surface crosses.
+    static readonly string[] Looks = { "Cliff", "Cliff", "CliffDark", "CliffLight", "Lawn", "Lawn" };
+    public void Draw(CityKit kit)
+    {
+        int[] point = new int[Full.Length]; List<double[]> p = new List<double[]>(); int layer = NX * NZ; kit.F = KitFrame.Facing(0, 0, 0, 0, false);
+        Func<int, double> v = delegate(int a) { return Full[a] / 250.0 - 0.5; };
+        for (int j = 0; j + 1 < NY; j++) for (int k = 0; k + 1 < NZ; k++) for (int i = 0; i + 1 < NX; i++)
+                {
+                    int a = At(i, j, k), n = 0; double sx = 0, sy = 0, sz = 0; bool some = false, none = false; for (int b = 0; b < 8; b++) if (Full[a + (b & 1) + ((b >> 1) & 1) * layer + ((b >> 2) & 1) * NX] > 125) some = true; else none = true; if (!some || !none) continue;
+                    for (int b = 0; b < 8; b++) for (int bit = 1; bit < 8; bit <<= 1) { if ((b & bit) != 0) continue; int e = b | bit; double q = v(a + (b & 1) + ((b >> 1) & 1) * layer + ((b >> 2) & 1) * NX), w = v(a + (e & 1) + ((e >> 1) & 1) * layer + ((e >> 2) & 1) * NX); if (q > 0 == w > 0) continue; double t = q / (q - w); sx += (b & 1) + (bit == 1 ? t : 0); sy += ((b >> 1) & 1) + (bit == 2 ? t : 0); sz += ((b >> 2) & 1) + (bit == 4 ? t : 0); n++; }
+                    p.Add(new double[] { X0 + (i + 0.5 + sx / n) * Cell, Y0 + (j + 0.5 + sy / n) * Cell, Z0 + (k + 0.5 + sz / n) * Cell }); point[a] = p.Count;
+                }
+        for (int j = 1; j + 1 < NY; j++) for (int k = 1; k + 1 < NZ; k++) for (int i = 1; i + 1 < NX; i++)
+                {
+                    int a = At(i, j, k); bool here = Full[a] > 125; for (int axis = 0; axis < 3; axis++)
+                    {
+                        int step = axis == 0 ? 1 : axis == 1 ? layer : NX, s1 = axis == 0 ? layer : axis == 1 ? NX : 1, s2 = axis == 0 ? NX : axis == 1 ? 1 : layer; bool there = Full[a + step] > 125; if (here == there) continue;
+                        int q0 = point[a - s1 - s2], q1 = point[a - s2], q2 = point[a], q3 = point[a - s1]; if (q0 == 0 || q1 == 0 || q2 == 0 || q3 == 0) continue; double[][] f = here ? new double[][] { p[q0 - 1], p[q1 - 1], p[q2 - 1], p[q3 - 1] } : new double[][] { p[q3 - 1], p[q2 - 1], p[q1 - 1], p[q0 - 1] };
+                        kit.Face(Looks[Kind[here ? a : a + step]], f[0], f[1], f[2]); kit.Face(Looks[Kind[here ? a : a + step]], f[0], f[2], f[3]);
+                    }
+                }
+    }
+}
