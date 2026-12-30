@@ -1,7 +1,8 @@
 --!strict
 -- SoundPanel: how loud each part of the town is, and what else a player may want calmer. Six rows with a smaller and a
 -- louder button, so that a thumb, a key and a stick can all use them; the bar between them can be touched too. A choice of
--- this device for this visit: it is not part of the saved record.
+-- this device for this visit: it is not part of the saved record. On a low screen, a phone held sideways, the rows stand in
+-- two columns, or the letters would have to shrink to half their size.
 
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -18,6 +19,8 @@ local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
 local WIDTH, ROW, GAP, TOP = 380, 44, 6, 48
+local LOW_WIDTH, LOW_ROW, LOW_GAP, LOW_TOP = 652, 40, 6, 44
+local LOW_SCREEN = 400 -- pixels from top to bottom
 local TRY = { MASTER = "STAMP", EFFECTS = "GLH_LOCK", UI_ALERT = "CLOCK_WARN" } :: { [string]: string } -- what is heard when it is moved
 
 local SoundPanel = {}
@@ -69,12 +72,11 @@ end
 -- Returns the function that keeps it on the screen and up to date.
 function SoundPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: any) -> ()
 	local rowsEnd = TOP + #SoundBook.Sliders * (ROW + GAP)
-	local height = rowsEnd + 3 * (ROW + GAP) + 28 + 20
+	local rows: { { label: GuiObject, less: GuiObject, more: GuiObject, track: GuiObject } } = {}
 	panel = UiKit.plate(gui, "SoundPanel")
 	panel.BackgroundTransparency = 0.04
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
-	panel.Size = UDim2.fromOffset(WIDTH, height)
 	panel.Active = true
 	panel.Visible = false
 	panel.ZIndex = 6
@@ -90,25 +92,21 @@ function SoundPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: any) -> (
 	close.Text = UptownStrings.get("menu.close")
 	close.Activated:Connect(SoundPanel.close)
 
-	for index, slider in SoundBook.Sliders do
-		local y = TOP + (index - 1) * (ROW + GAP)
+	for _, slider in SoundBook.Sliders do
 		local label = UiKit.text(panel, slider.id .. "Label", 13, false)
 		label.Text = UptownStrings.get(`sound.{slider.id}`)
-		label.Position, label.Size = UDim2.fromOffset(0, y), UDim2.fromOffset(112, ROW)
 		label.TextYAlignment = Enum.TextYAlignment.Center
-		for side, sign in { [-1] = "-", [1] = "+" } do
-			local button = UiKit.button(panel, slider.id .. (if side < 0 then "Less" else "More"), 20)
+		local function step(name: string, sign: string, by: number): TextButton
+			local button = UiKit.button(panel, slider.id .. name, 20)
 			button.Text = sign
-			button.Position = UDim2.fromOffset(if side < 0 then 116 else WIDTH - 28 - ROW, y)
-			button.Size = UDim2.fromOffset(ROW, ROW)
 			button.Activated:Connect(function()
-				SoundPanel.set(slider.id, tenthsOf(slider) + side)
+				SoundPanel.set(slider.id, tenthsOf(slider) + by)
 			end)
+			return button
 		end
+		local less, more = step("Less", "-", -1), step("More", "+", 1)
 		local track = UiKit.button(panel, slider.id .. "Bar", 12)
 		track.AutoButtonColor, track.Selectable = false, false
-		track.Position = UDim2.fromOffset(116 + ROW + 6, y + 8)
-		track.Size = UDim2.fromOffset(WIDTH - 28 - 2 * ROW - 116 - 12, ROW - 16)
 		track.BackgroundColor3 = C.disabled
 		track.Activated:Connect(function(input)
 			local share = (input.Position.X - track.AbsolutePosition.X) / math.max(1, track.AbsoluteSize.X)
@@ -125,6 +123,7 @@ function SoundPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: any) -> (
 		number.TextXAlignment, number.TextYAlignment = Enum.TextXAlignment.Center, Enum.TextYAlignment.Center
 		number.ZIndex = 2
 		bars[slider.id] = { fill = fill, number = number }
+		table.insert(rows, { label = label, less = less, more = more, track = track })
 	end
 
 	local mute = UiKit.button(panel, "Mute", 13)
@@ -139,19 +138,52 @@ function SoundPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: any) -> (
 	camera.Activated:Connect(function()
 		Nudge.setEnabled(not Nudge.isEnabled())
 	end)
-	for index, button in { mute, words, camera } do
-		button.Position = UDim2.fromOffset(0, rowsEnd + (index - 1) * (ROW + GAP))
-		button.Size = UDim2.new(1, 0, 0, ROW)
-	end
 	local note = UiKit.text(panel, "Note", 12, false, C.muted)
 	note.Text = UptownStrings.get("sound.note")
 	note.Position = UDim2.fromOffset(0, rowsEnd + 3 * (ROW + GAP))
+
+	-- One column of rows with the switches under it, or two with the switches side by side.
+	local size, wasLow = Vector2.zero, nil :: boolean?
+	local function arrange(low: boolean)
+		local width, row, gap, top = WIDTH - 28, ROW, GAP, TOP
+		local deep = #rows
+		if low then
+			width, row, gap, top, deep = (LOW_WIDTH - 28 - 16) / 2, LOW_ROW, LOW_GAP, LOW_TOP, math.ceil(#rows / 2)
+		end
+		local named = if low then 92 else 112
+		for index, line in rows do
+			local x, y = ((index - 1) // deep) * (width + 16), top + ((index - 1) % deep) * (row + gap)
+			line.label.Position, line.label.Size = UDim2.fromOffset(x, y), UDim2.fromOffset(named, row)
+			line.less.Position, line.less.Size = UDim2.fromOffset(x + named + 4, y), UDim2.fromOffset(row, row)
+			line.more.Position, line.more.Size = UDim2.fromOffset(x + width - row, y), UDim2.fromOffset(row, row)
+			line.track.Position = UDim2.fromOffset(x + named + 4 + row + 6, y + 8)
+			line.track.Size = UDim2.fromOffset(width - 2 * row - named - 4 - 12, row - 16)
+		end
+		local under = top + deep * (row + gap)
+		for index, button in { mute, words, camera } do
+			if low then
+				button.Position = UDim2.new((index - 1) / 3, (index - 1) * 2, 0, under)
+				button.Size = UDim2.new(1 / 3, -4, 0, row)
+			else
+				button.Position = UDim2.fromOffset(0, under + (index - 1) * (row + gap))
+				button.Size = UDim2.new(1, 0, 0, row)
+			end
+		end
+		note.Visible = not low
+		size = if low then Vector2.new(LOW_WIDTH, under + row + 20) else Vector2.new(WIDTH, under + 3 * (row + gap) + 28 + 20)
+		panel.Size = UDim2.fromOffset(size.X, size.Y)
+	end
 
 	return function(fit)
 		if not panel.Visible then
 			return
 		end
-		scale.Scale = math.min(1, (fit.size.X - 16) / WIDTH, (fit.size.Y - 16) / height)
+		local low = fit.size.Y < LOW_SCREEN and fit.size.X > fit.size.Y * 1.5
+		if low ~= wasLow then
+			wasLow = low
+			arrange(low)
+		end
+		scale.Scale = math.min(1, (fit.size.X - 16) / size.X, (fit.size.Y - 16) / size.Y)
 		for _, slider in SoundBook.Sliders do
 			local tenths = tenthsOf(slider)
 			bars[slider.id].fill.Size = UDim2.fromScale(tenths / 10, 1)
