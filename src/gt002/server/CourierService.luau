@@ -33,6 +33,7 @@ local DeliveryConfig = require(GravityTown.DeliveryConfig)
 local FieldConfig = require(GravityTown.FieldConfig)
 local FirstShift = require(GravityTown.FirstShift)
 local Gear = require(GravityTown.Gear)
+local Licenses = require(GravityTown.Licenses)
 local Objective = require(GravityTown.Objective)
 local Quests = require(GravityTown.Quests)
 local Regions = require(GravityTown.Regions)
@@ -688,6 +689,16 @@ local function sideOfTest(): string?
 	return if Regions.isFaction(side) then side :: string else nil
 end
 
+-- Studio only, and only while nothing is saved: AllLicences = true lets the creators try every contract at once.
+local function licensedForTest(account: Ledger.Account)
+	local dev = if RunService:IsStudio() then ServerStorage:FindFirstChild("GravityLabDev") else nil
+	if dev and dev:GetAttribute("AllLicences") == true and dev:GetAttribute("SaveBackend") ~= "DATASTORE" then
+		for _, id in Licenses.of(account.faction :: string).Order do
+			account.licenses[id] = account.licenses[id] or os.time()
+		end
+	end
+end
+
 -- Runs whenever the profile was loaded, saved or lost, and when a side was chosen.
 function settle(player: Player)
 	local session = sessions[player]
@@ -715,6 +726,7 @@ function settle(player: Player)
 		session.choice = nil
 		session.account = account
 		session.deliveredInPhase = deliveredSinceFlip(account)
+		licensedForTest(account)
 		wearGear(player, session)
 		if grantLicenses(player, account) then -- the requirements may have changed since the last visit
 			ProfileService.changed(player, true)

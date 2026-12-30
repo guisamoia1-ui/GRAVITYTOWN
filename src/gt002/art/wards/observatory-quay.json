@@ -7,7 +7,7 @@
   "about": "The quay of the capital's own ships and the observatory over it, the highest terrace of Uptown. City axes: x east, z south, y the height of the city.",
   "sections": [
     { "frame": [0, 0, 0, 0], "do": [
-      ["gate", "STAR_STAIR", "ARCHIVE_HILL", "OBSERVATORY_QUAY", [-1230, 320, -156], [-1230, 320, -149], [-1240, -1220, 319.4, 332, -153.1, -151.8]],
+      ["gate", "STAR_STAIR", "ARCHIVE_HILL", "OBSERVATORY_QUAY", [-1226, 320, -156], [-1226, 320, -149], [-1240, -1220, 319.4, 332, -153.1, -151.8]],
       ["gate", "OBSERVATORY_STAIR", "WHITE_STAIRS", "OBSERVATORY_QUAY", [-1147, 290, -31], [-1154, 290, -31], [-1151.2, -1149.9, 289.4, 302, -48, -24]],
       ["way", "StarBridge", [-1230, 320, -152.4], [-1230, 320, -70], { "wide": 20, "cover": "all", "look": "arcade", "arches": 210, "span": 42 }],
       ["way", "ObservatorySteps", [-1150.6, 290, -36], [-1220, 320, -36], { "wide": 24, "cover": "r", "coverWide": 10, "level": 3, "lamps": 28, "arches": 200, "span": 34 }],

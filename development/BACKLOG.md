@@ -8,11 +8,11 @@
 >
 > | ID | Prioridade | Estado | Tarefa |
 > |---|---|---|---|
-> | GT-B02-T2AX-HOOK | P1 | READY após despacho | gancho em superfícies aptas de todos os wards jogáveis; coverage e limites server |
-> | GT-B02-T2AX-HUD | P1 | READY após despacho | Gravity Instrument 2.0 + mapa cartográfico e altitudes |
-> | GT-B02-T2AX-TRIAL | P1 | READY após despacho | escolha por afinidade nos testes, migração/perfil, queda original e chegada |
-> | GT-B02-T2AX-CONVERGENCE | P1 | READY após despacho | evento de reguladores, voluntário e balanceado, coop se só um lado |
-> | GT-B02-TRANSFER | P2 | PROPOSED / MOCK ONLY | transferência opcional após lock, decisão comercial/real pendente; sem Robux reais |
+> | GT-B02-T2AX-HOOK | P1 | IN_REVIEW, candidata local | gancho em superfícies aptas de todos os wards jogáveis; coverage e limites server |
+> | GT-B02-T2AX-HUD | P1 | IN_REVIEW, candidata local | Gravity Instrument 2.0 + mapa cartográfico e altitudes |
+> | GT-B02-T2AX-TRIAL | P1 | IN_REVIEW, candidata local | escolha por afinidade nos testes, migração/perfil, queda original e chegada |
+> | GT-B02-T2AX-CONVERGENCE | P1 | IN_REVIEW, candidata local | evento de reguladores, voluntário e balanceado, coop se só um lado |
+> | GT-B02-TRANSFER | P2 | MOCK LOCAL feito, desligado | transferência opcional após lock, decisão comercial/real pendente; sem Robux reais |
 > | GT-B02-SKYLINE | P2 | PROPOSED | time trials e desafio de gancho após estabilidade |
 > | GT-B02-EXPEDITIONS | P2 | PROPOSED | exploração, resgate e conteúdo original; rota pós-arte |
 > | GT-B02-CONVOY | P3 | PROPOSED | escolta/interceptação NPC, futuro PvP consensual apenas após gate |
@@ -21,10 +21,10 @@
 >
 > | ID | Prioridade | Estado | Tarefa |
 > |---|---|---|---|
-> | GT-B02-T2A-WORLD | P1 artístico | READY após despacho | massas e skyline, LOD, suportes integrados e rota exemplar Uptown |
-> | GT-B02-T2A-SAFETY | P1 | READY após despacho | proteger UP/DOWN sem gaiola, preservar colisões/recuperação |
-> | GT-B02-T2A-ART | P1 artístico | READY após despacho | arquitetura/materiais/atmosfera/vida e gate visual real |
-> | GT-B02-T2B | P1 artístico | PROPOSED | ampliar Uptown após aprovação humana da T2.A |
+> | GT-B02-T2A-WORLD | P1 artístico | IN_REVIEW, absorvida pela T2.A-X | massas e skyline, LOD, suportes integrados e rota exemplar Uptown |
+> | GT-B02-T2A-SAFETY | P1 | IN_REVIEW, absorvida pela T2.A-X | proteger UP/DOWN sem gaiola, preservar colisões/recuperação |
+> | GT-B02-T2A-ART | P1 artístico | IN_REVIEW, absorvida pela T2.A-X | arquitetura/materiais/atmosfera/vida e gate visual real |
+> | GT-B02-T2B | P1 artístico | IN_REVIEW, absorvida pela T2.A-X (D-ART-03) | ampliar Uptown após aprovação humana da T2.A |
 > | GT-B02-T2C | P1 artístico | PROPOSED | Downtown e Divide, depois do Uptown |
 > | GT-B03-T3 | P1 | PROPOSED | validação externa, balance e release gate, não antecipar |
 
@@ -263,3 +263,21 @@ O equipamento quase não encurta as rotas de hoje (GT-U06-G1). A resposta é des
 | GT-B01-V8 | P3 | Com a encomenda de Roof 7 na mão, a dica fala só da argola de Launch, mesmo quando o jogador já está subindo pelos telhados com o gancho. As duas rotas funcionam |
 
 A GT-B01-V3 (parar embaixo do telhado de Roof 7 na subida) continua aberta. O gancho dá outra forma de sair, mas esse caso exato não foi testado.
+
+## GT-B02 / T2.A-X: o que ficou (30/12)
+| ID | Gravidade | O quê |
+|---|---|---|
+| GT-B02-T1 | P1 | Cidade nova, prólogo, gancho e Convergence com gente jogando: **NOT RUN**. É o [playtest de 20 a 25 minutos](GT-B02-T2AX-PLAYTEST.md) |
+| GT-B02-T2 | P1 | Celular físico, toque, controle, internet real e salvamento real: **NOT RUN** |
+| GT-B02-W1 | P1 artístico | Downtown não foi refeita: ainda tem a arte da fase 3, as redes douradas e nenhum morador andando. Espera a revisão de Uptown (T2.C) |
+| GT-B02-W2 | P2 | Clockgate, o quarteirão do começo, só mudou nos arredores, na rocha e nas fachadas de trás. O miolo é o da T1.5 |
+| GT-B02-W3 | P2 | Quanto mais longe do centro, mais memória o jogo usa no computador de quem joga. Os limites de entrega da arte (`ArtShelf`) são os da cidade antiga |
+| GT-B02-W4 | P2 | Os tempos e pagamentos das entregas expressas foram calculados para as distâncias antigas. As rotas cresceram |
+| GT-B02-W5 | P3 | Em 7 de 998.772 pontos conferidos, a seta do guia corta a quina de uma casa, perto de Net Loft e Number Seven |
+| GT-B02-H1 | P2 | O gancho não prende em rampas inclinadas, só nos patamares delas |
+| GT-B02-N1 | P2 | Dois jogadores lado a lado não veem os mesmos moradores (D-T2AX-04) |
+| GT-B02-V1 | P3 | O marcador do próximo ponto pode ficar por cima do cartão de conversa |
+| GT-B02-V2 | P3 | Num bairro de telhado inclinado, a régua de andares do minimapa pode mostrar um andar estranho |
+| GT-B02-K1 | P3 | O aviso do Studio "Attempting to use Path2D with invalid parent" apareceu uma vez em 163 s, sem efeito visível |
+| GT-B02-C1 | P2 | Metas, tempos e pagamento da Convergence são hipóteses (D-T2AX-12 a D-T2AX-14). Só foi jogada por roteiro, com dois jogadores |
+| GT-B02-F1 | P2 | A troca de facção é só cálculo. Preço, frequência e o que se perde são decisões dos criadores |

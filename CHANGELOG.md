@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.19.0-night-of-convergence — 2026-12-30 (GT-B02 / T2.A-X, candidata local; aguardando os criadores)
+Uma Uptown quase nova, com mais que o dobro de chão para explorar, e um começo de jogo que se joga. Preços, licenças, reputação, salvamento e o relógio da gravidade não mudaram.
+
+**Added**
+- **Uptown reconstruída:** 15 bairros redesenhados nos cinco distritos, ilhas de rocha contínua, viadutos de pedra, a rampa Grand Ascent e a Grand White Stair. [Mapa antes e depois](world/GT-B02-UPTOWN-REBUILT.md).
+- **Moradores que andam pela cidade** e correm para um teto ou uma argola quando a gravidade vai virar.
+- **The Courier's Trial:** três provas antes de escolher um lado, com recomendação, comparação e confirmação gratuita.
+- **The Last Counterweight:** a queda até Downtown, para quem escolhe o lado de baixo.
+- **Gravity Convergence:** no Salvage Yard, os dois lados correm para domar um contrapeso solto, com seis postos. Sozinho ou só com um lado, vira cooperação.
+- Contrato **STATION_GLASS**: carga frágil com rota coberta ou pelos telhados.
+- Protótipo de troca de facção, **desligado**, sem preço nem loja.
+
+**Changed**
+- **O gancho vale nos 31 bairros**, e não só em Clockgate.
+- **Relógio da gravidade:** diz a gravidade de agora, a próxima e quanto falta, com aviso nos últimos 10 segundos.
+- **Minimapa:** uma planta colorida da cidade, com os caminhos cobertos, os andares e a rota.
+- A caixa balança nas costas, e um tranco forte aparece no corpo e na placa da carga.
+- As redes douradas saíram de Uptown. Downtown ainda tem as dela.
+
+**Fixed**
+- Os defeitos achados nesta etapa estão no [relatório](development/qa/GT-B02-T2AX-QA.md).
+
+**Tests:** [relatório](development/qa/GT-B02-T2AX-QA.md). As builds anteriores não mudaram.
+
 ## v0.18.0-freedom-of-movement — 2026-12-29 (GT-B01 / build T1.5, candidata local; aguardando os criadores)
 Uma cidade para correr e escalar. Contém a T1 inteira. Contratos, preços, licenças, facções, salvamento e o relógio da gravidade não mudaram.
 

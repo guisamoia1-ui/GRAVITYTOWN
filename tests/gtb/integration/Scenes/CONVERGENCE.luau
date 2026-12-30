@@ -116,7 +116,13 @@ local function play(T: any)
 	T.meet("broken", 40)
 	T.check("C05", "a brake on a gantry", work("TURBINE_NORTH", 14))
 	if above then
-		T.check("C05", "a regulator on the ground", work("REGULATOR_EAST", 20), T.phase().phase)
+		-- The regulators stand in the open: with gravity UP nobody can stay beside one, and the other gantry is the way.
+		if T.phase().phase == "UP" then
+			T.check("C05", "a regulator is out of reach from the net", T.send("OP_WORK", "REGULATOR_EAST") == "WRONG_PLACE", T.refusals[#T.refusals])
+			T.check("C05", "the other brake is not", work("TURBINE_SOUTH", 14))
+		else
+			T.check("C05", "a regulator on the ground", work("REGULATOR_EAST", 14), T.phase().phase)
+		end
 	end
 	T.meet("high", 60)
 	-- The turn of gravity opens everything again.

@@ -16,10 +16,11 @@
 
 > **D-FAST-01 / D-NIGHT-02 — direção vigente 29/12/2026, após L:** ao receber o despacho direto do criador, executar M–P em branch local isolada, sem aprovação intermediária. [Despacho da noite](prompts/GT-D-AUTONOMOUS-M-P-OVERNIGHT.md) · [QA proporcional](development/PRODUCTION_EFFICIENCY_STANDARD.md). Substitui a exigência histórica de esperar U-GATE para *iniciar código local* de Downtown e a exigência de QA/vídeo/binário extensos por microbuild. U-GATE real continua PENDENTE; não autoriza aprovar/promover/publicar jogo, main, settings/API, DataStore real ou gastos. Não pedir permissão durante a fila; pular ações externas e registrar NOT RUN, respeitar P0/P1. Um checkpoint integrado + um vídeo final curto, preserve masters e A–L. Leia L e docs mais recentes.
 
-**Próxima execução:** GT-B02 T2.A-X FULL UPTOWN REBUILD (READY após despacho). A agora é reforma integral dos cinco distritos, com expansão de área jogável; B gancho+HUD, C prólogo, D Convergence. T2.B de propagação absorvido por A; T2.C/T3 aguardam revisão. Nenhuma nova build implementada nesta atualização.
+**Próxima execução:** parar e esperar a revisão dos criadores sobre a candidata GT-B02 / T2.A-X. Downtown (T2.C) e a etapa final (T3) dependem dela.
 
-**Baseline:** 2026-12-29 — v0.18.0-freedom-of-movement (branch `feature/gt-b01-t15-freedom-of-movement`)
-**Situação:** a candidata local é a **build T1.5**: a T1 inteira, com a corrida refeita, o Gravity Hook em Clockgate e uma rota sobre os telhados. Foi testada só no Studio, por roteiro. **Nada foi publicado, e nenhum gate externo está aprovado.**
+**Baseline:** 2026-12-30 — v0.19.0-night-of-convergence (branch `feature/gt-b02-uptown-rebuild`)
+**Situação:** a candidata local é a **GT-B02 / T2.A-X**: Uptown reconstruída nos cinco distritos, com moradores que andam, gancho nos 31 bairros, relógio e minimapa novos, um prólogo antes da escolha de lado e a Gravity Convergence. Foi testada só no Studio, por roteiro. **Nada foi publicado, nenhum gate externo está aprovado, e a arte ainda não foi vista pelos criadores.** Downtown não foi refeita.
+- **GT-B02 / T2.A-X, Night of Convergence, candidata local:** 15 bairros redesenhados, com 2,2 vezes o chão de antes, e os arredores de Clockgate. [Mapa antes e depois](world/GT-B02-UPTOWN-REBUILT.md) · [sistemas](systems/GT-B02-T2AX-SYSTEMS.md) · [QA](development/qa/GT-B02-T2AX-QA.md) · [playtest, 20 a 25 min](development/GT-B02-T2AX-PLAYTEST.md)
 - **GT-B01 / build T1.5, Freedom of Movement, candidata local:** passos desenhados pelo chão percorrido, gancho que sobe em telhados nas duas gravidades, com carga, e a rota Lamplighters' Walk até o mirante North Dial. [QA](development/qa/GT-B01-T15-QA.md) · [playtest da T1 e da T1.5](development/GT-B01-T15-PLAYTEST.md)
 - **GT-B01 / build T1, Experience First, candidata local:** o terminal, o Gravity Flow, a entrega de mão em mão, uma missão por vez na tela e um minimapa com as ruas de verdade. [QA e comparação com as pranchas](development/qa/GT-B01-T1-QA.md) · [playtest, 8 a 12 min](development/GT-B01-T1-PLAYTEST.md)
 - **GT-W01 a GT-W03 / builds Q a S, World Alpha, candidata local:** três espaços neutros, resgate de carga, carga grande para dois, elevador, Salvage Yard com duas ferramentas, Gravity Operations e a missão The Same Manifest. [QA](development/qa/GT-W-QA.md) · [sistemas](systems/GT-W-WORLD-SYSTEMS.md) · [playtest único, 50 a 65 min](development/GT-W-GATE-PLAYTEST.md)
@@ -37,7 +38,7 @@
 - **GT-U01, candidato:** o quarteirão fundador, com praça do relógio, mercado, galeria, mirante e cinco contratos. [QA](development/qa/GT-U01-QA.md) · [como jogar](development/GT-U01-RUNBOOK.md)
 - **GT-002.B:** o loop de entregas e a primeira rua. [QA](development/qa/GT-002B-QA.md) · [como jogar](development/GT-002-RUNBOOK.md)
 
-**Build atual (T1.5):** `build/GravityTown-GTB01-T15-preview.zip`, com um único `.rbxlx` dentro, SHA-256 `1612f2c5…`, código do commit `ca2218d`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
+**Build atual (T2.A-X):** `build/GravityTown-GTB02-T2AX-preview.zip`, com um único `.rbxlx` dentro, SHA-256 `@ZIP8@…`, código do commit `@CODE@`. Candidata local, não publicada. [Todas as builds](build/BUILD_MANIFEST.md).
 **Build T1:** `build/GravityTown-GTB01-T1-preview.zip`, SHA-256 do lugar `23098ac5…`, código do commit `9af3850`. Não publicada. Preservada sem alteração.
 **Build S:** `build/GravityTown-GTW03-preview.zip`, SHA-256 do lugar `ed61ebf0…`, código do commit `a19480f`. Não publicada. Preservada sem alteração.
 **Build P:** `build/GravityTown-GTD04-preview.rbxlx`, SHA-256 `50aabd74…`, código do commit `7619c12`. Não publicada. Preservada sem alteração.

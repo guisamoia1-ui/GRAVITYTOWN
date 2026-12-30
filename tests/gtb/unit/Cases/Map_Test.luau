@@ -160,6 +160,50 @@ return function(t: any)
 		end
 	end)
 
+	test("GT-B02-A the founding block is itself, whatever hangs over it, and its neighbours begin at their gates", function()
+		for _, at in { Vector3.new(-72, 0, -3), Vector3.new(-84, 0, -19), Vector3.new(-84, 0, 24), Vector3.new(-79.6, 30, -25.2), Vector3.new(-75, 60, -16), Vector3.new(-54.85, 33, -21.5), Vector3.new(0, 0, -28), Vector3.new(47, 0, -21), Vector3.new(-14, 60, 0), Vector3.new(-42, 22, 44) } do
+			expect.equal(Atlas.wardAt(at + HIP), "CLOCKGATE")
+		end
+		expect.equal(Atlas.wardAt(Vector3.new(-95, 0, -19) + HIP), "ROOFLINE")
+		expect.equal(Atlas.wardAt(Vector3.new(-120, 0, 90) + HIP), "MILLRACE")
+		expect.equal(Atlas.wardAt(Vector3.new(85, 0, -50) + HIP), "TRAMSHED")
+		expect.equal(Atlas.wardAt(Vector3.new(0, 12, -110) + HIP), "TANNERS_STEPS")
+	end)
+
+	test("GT-B02-A no rail, wall or person stands in a gate between two wards", function()
+		local params = RaycastParams.new()
+		params.RespectCanCollide = true
+		expect.truthy(#Atlas.map.gates >= 40)
+		local shut = {}
+		for _, gate in Atlas.map.gates do
+			if gate.leap then
+				continue
+			end
+			for _, way in { { gate.a, gate.b }, { gate.b, gate.a } } do
+				local from, to = way[1] + Vector3.new(0, 4, 0), way[2] + Vector3.new(0, 4, 0)
+				local hit = workspace:Blockcast(CFrame.lookAt(from, to), Vector3.new(2, 3, 1), to - from, params)
+				if hit and hit.Normal.Y < 0.7 and hit.Instance.Name ~= "Border" then -- a border is between the sides on purpose
+					table.insert(shut, `{gate.id}: {hit.Instance:GetFullName()} at {hit.Position}`)
+				end
+			end
+		end
+		expect.equal(table.concat(shut, "; "), "")
+	end)
+
+	test("GT-B02-A from the end of the arcade the way goes past the fire stair, not into its rail", function()
+		local places = HomeWard.places
+		local way = Wayfinder.to(Atlas.map, places.arrival, "DOWN") :: any
+		local line = Wayfinder.trace(Atlas.map, way, places.arcadeWest + HIP, 60)
+		for index = 2, #line do
+			for share = 0, 1, 0.1 do
+				local at = line[index - 1]:Lerp(line[index], share)
+				if at.Z > -21 and at.Z < -11 then
+					expect.truthy(at.X > -52.2)
+				end
+			end
+		end
+	end)
+
 	test("GT-W-G3 in the freight lift the way begins at the dock that is nearer", function()
 		local upper, lower = Atlas.wardAt(lift.High + HIP), Atlas.wardAt(lift.Low + HIP)
 		expect.truthy(upper and lower and upper ~= lower)

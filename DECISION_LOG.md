@@ -285,3 +285,27 @@ Criador esclarece que a reforma deve ser praticamente um novo mapa e maior, não
 
 ## D-ART-04 — BASELINE (2026-12-30 BRT, MISTERS + ChatGPT)
 Criador reforça fidelidade à referência original e metrópole em escala RPG com rampas/avenidas longas e de verdade, habitantes circulando com respostas à gravidade e carga frágil que exige cuidado. [Living City](world/GT-B02-LIVING-CITY-ROUTES.md) integra bloco A do FULL UPTOWN REBUILD, preserva B/C/D, CargoRules e server authority. Números de largura, duração/densidade são hipóteses de design, não valores fixos. NPC ambiente visual e não colidente, não dano de carga por decoração. Design não executado/validado nesta decisão; preservar gates externos.
+
+
+## D-T2AX-01 a D-T2AX-14 — escolhas do executor na GT-B02 / T2.A-X (30/12/2026, HIPÓTESES, para o criador confirmar ou mudar)
+**Cidade**
+- **D-T2AX-01, 15 bairros redesenhados e o miolo de Clockgate mantido.** Clockgate guarda o começo do jogo, a primeira entrega e as rotas da T1.5. Ali mudaram a rocha, os arredores e as fachadas de trás, e as redes saíram. Nomes internos, contratos, salvamentos e entradas foram preservados.
+- **D-T2AX-02, a rocha das ilhas é terreno do Roblox gravado no arquivo.** Dá massa contínua, estratos e encostas sem milhares de peças. Um núcleo simples mantém a silhueta de longe.
+- **D-T2AX-03, sem redes sobre as praças de Uptown.** Quem é pego no aberto sobe para o céu e volta ao último ponto seguro. A proteção vem de ruas cobertas, argolas e corrimãos. Alternativa descartada: redes mais discretas, que ainda fechariam o céu.
+- **D-T2AX-04, os moradores são só imagem, em cada computador.** Não têm colisão e não pesam no servidor. Em troca, dois jogadores não veem as mesmas pessoas. Alternativa descartada: moradores no servidor, caros e capazes de atrapalhar entregas.
+- **D-T2AX-05, um contrato novo e nenhum retirado.** STATION_GLASS leva vidro da praça até a estação mais alta, com a opção de rampa coberta ou de telhados.
+
+**Gancho, relógio e mapa**
+- **D-T2AX-06, o gancho acha sozinho onde pegar.** Toda beirada com chão atrás serve, em todos os bairros. A alternativa era marcar cada ponto à mão.
+- **D-T2AX-07, a planta do minimapa sai do próprio mapa.** Se uma rua muda, o desenho muda junto. O verde-azulado significa "seguro nas duas fases".
+
+**Prólogo**
+- **D-T2AX-08, só as respostas contam para a afinidade.** Tempo, quedas e caminho ficam de fora. Pular a prova ou empatar tira a recomendação, e a pessoa escolhe olhando os dois lados.
+- **D-T2AX-09, durante a prova não existe terceira facção.** A pessoa ainda não tem lado; para a arte e o ponto de volta, conta como Uptown.
+- **D-T2AX-10, a queda para Downtown é uma cena no computador de quem joga.** O avatar já está seguro em Dropgate quando ela começa. Uma queda real poderia deixar alguém preso no meio.
+- **D-T2AX-11, a troca de facção é só cálculo, desligado.** Sem preço, produto ou loja. A regra proposta pede 30 dias entre trocas.
+
+**Convergence**
+- **D-T2AX-12, é um segundo tipo da operação que já existia.** Mesma mesa, mesma inscrição, mesmo pagamento e mesmo intervalo. Não abre uma segunda fonte de créditos.
+- **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
+- **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.

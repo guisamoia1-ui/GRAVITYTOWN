@@ -39,6 +39,7 @@ local CourierService = require(Server:WaitForChild("CourierService"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local ProfileService = require(Server:WaitForChild("Profile"):WaitForChild("ProfileService"))
 local GravityState = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("GravityState"))
+local WorldRegistry = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("WorldRegistry"))
 local Gear = require(GravityTown:WaitForChild("Gear"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local Licenses = require(GravityTown:WaitForChild("Licenses"))
@@ -129,6 +130,12 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 			recoverCount = root:GetAttribute("GT_RecoverCount"),
 			courier = CourierService.getSnapshot(player),
 		}
+	elseif request == "checkpoints" then -- all of them: a client knows those of the far wards when it comes near
+		local list = {}
+		for _, checkpoint in WorldRegistry.getCheckpoints() do
+			table.insert(list, checkpoint.part.Position)
+		end
+		return list
 	elseif request == "everything" then -- all licences, and all equipment for whoever asks for it
 		local account = ProfileService.getAccount(player)
 		if account then

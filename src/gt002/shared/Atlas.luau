@@ -19,6 +19,11 @@ local lift = FieldConfig.Lift
 
 local Atlas = {}
 
+-- The block itself, from its cellars to the top of its towers: { x, z of one corner, x, z of the other }. The air of the wards
+-- around it reaches far over it, and the smallest space that holds a point says where one is, so these are small (GT-B02).
+local BLOCK = { { -87.4, -34, -50, 53 }, { -50, -34, 27, 40 }, { 27, -34, 57, 40 } }
+local BLOCK_LOW, BLOCK_HIGH = -3, 100
+
 local function homeChart(): Wayfinder.Chart
 	local bounds = GravityConfig.Bounds
 	local chart: Wayfinder.Chart = {
@@ -38,6 +43,12 @@ local function homeChart(): Wayfinder.Chart
 		edges = {},
 		phases = {},
 	}
+	for _, part in BLOCK do
+		table.insert(chart.limits, {
+			cframe = CFrame.new((part[1] + part[3]) / 2, (BLOCK_LOW + BLOCK_HIGH) / 2, (part[2] + part[4]) / 2),
+			size = Vector3.new(part[3] - part[1], BLOCK_HIGH - BLOCK_LOW, part[4] - part[2]),
+		})
+	end
 	local indexes, names = {}, {}
 	for name in HomeWard.places do
 		table.insert(names, name)

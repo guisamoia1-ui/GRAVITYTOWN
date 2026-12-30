@@ -87,7 +87,7 @@
     { "name": "Hand7", "asset": "HallPorterB", "tag": "UptownFolk", "position": [3.4, 0, 78], "yaw": 120, "colliders": [[0, 2.5, 0, 2, 5, 1.4]] },
     { "name": "Hand8", "asset": "HallPorterD", "tag": "UptownFolk", "position": [30.4, 0, 47], "yaw": 90, "colliders": [[0, 2.5, 0, 2, 5, 1.4]] },
     { "name": "Hand9", "asset": "HallPorterC", "tag": "UptownFolk", "position": [30.6, 0, 69.5], "yaw": 60, "colliders": [[0, 2.5, 0, 2, 5, 1.4]] },
-    { "name": "Hand10", "asset": "HallPorterE", "tag": "UptownFolk", "position": [-33.4, 0, 69], "yaw": 20, "colliders": [[0, 2.5, 0, 2, 5, 1.4]] },
+    { "name": "Hand10", "asset": "HallPorterE", "tag": "UptownFolk", "position": [-36, 0, 76], "yaw": 20, "colliders": [[0, 2.5, 0, 2, 5, 1.4]] },
     { "name": "Inspector", "asset": "HallPorterB", "tag": "UptownFolk", "position": [-38.6, 0, 99.4], "yaw": -60, "colliders": [[0, 2.5, 0, 2, 5, 1.4]] },
     { "name": "Neighbour", "asset": "TownsfolkSimple", "groups": ["Person3"], "tag": "UptownFolk", "position": [-38.6, 0, 87], "yaw": -115, "colliders": [[0, 2.5, 0, 2, 5, 1.4]] },
     { "name": "Hand11", "asset": "HallPorterB", "tag": "UptownFolk", "position": [-33.8, 0, 33.6], "yaw": 110, "colliders": [[0, 2.5, 0, 2, 5, 1.4]] },

@@ -280,10 +280,10 @@ end
 -- Visits every ward that is open, by the streets and by gravity's quick ways, and returns to where a courier begins.
 local function tour()
 	local places: { [string]: Vector3 } = {}
-	for _, checkpoint in WorldRegistry.getCheckpoints() do
-		local id = Atlas.wardAt(checkpoint.part.Position + HIP)
+	for _, position in ask:InvokeServer("checkpoints") do
+		local id = Atlas.wardAt(position + HIP)
 		if id and id ~= Region.home and CityMap.regionOf(id) == side and places[id] == nil then
-			places[id] = checkpoint.part.Position
+			places[id] = position
 		end
 	end
 	local home = if side == "UPTOWN" then Vector3.new(0.5, 0, -5) else homePad()

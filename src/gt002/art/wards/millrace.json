@@ -8,8 +8,8 @@
   "sections": [
     { "frame": [0, 0, 0, 0], "do": [
       ["gate", "MILL_STAIR", "CLOCKGATE", "MILLRACE", [-86, 0, 35.4], [-93, 0, 35.4], [-90.6, -89.2, -0.6, 9.8, 31.6, 39.2]],
-      ["gate", "STATION_ARCH", "CLOCKGATE", "MILLRACE", [-41, 0, 94], [-54, 0, 94], [-50.4, -48.6, -0.6, 16, 85, 103]],
-      ["gate", "WAGON_ARCH", "CLOCKGATE", "MILLRACE", [-41, 0, 70], [-54, 0, 70], [-50.4, -48.6, -0.6, 16, 61, 79]],
+      ["gate", "STATION_ARCH", "CLOCKGATE", "MILLRACE", [-41, 0, 94], [-54, 0, 94], [-50.4, -47.4, -0.6, 16, 85, 103]],
+      ["gate", "WAGON_ARCH", "CLOCKGATE", "MILLRACE", [-41, 0, 70], [-54, 0, 70], [-50.4, -47.4, -0.6, 16, 61, 79]],
 
       ["ground", "Square", 0, [
         ["open", -162, -62, 58, 168, { "lamps": 26, "trees": 26, "benches": 26, "rings": 27 }],

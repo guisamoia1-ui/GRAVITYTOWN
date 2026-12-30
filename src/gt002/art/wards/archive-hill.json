@@ -37,7 +37,7 @@
       ["checkpoint", "CP_STORY_TERRACE", -1240, 345.1, -314, 8, 6], ["checkpoint", "CP_ARCHIVE", -1310, 345.1, -402, 8, 6],
       ["person", "Storyteller", "Greengrocer", -1300, 345, -314, 180, {}], ["person", "Child", "TownsfolkSimple", -1295, 345, -318, 0, { "groups": ["Person1"] }], ["person", "Copyist", "TownsfolkSimple", -1216, 345, -370, -90, { "groups": ["Person4"] }],
       ["sign", "sign.stories", -1271, 355.4, -320.6, 0, 10, 1.4], ["sign", "sign.to.archivedoor", -1280, 355.4, -395.4, 180, 9, 1.3],
-      ["gate", "STAR_STAIR", "ARCHIVE_HILL", "OBSERVATORY_QUAY", [-1230, 320, -156], [-1230, 320, -149], [-1240, -1220, 319.4, 332, -153.1, -151.8]]
+      ["gate", "STAR_STAIR", "ARCHIVE_HILL", "OBSERVATORY_QUAY", [-1226, 320, -156], [-1226, 320, -149], [-1240, -1220, 319.4, 332, -153.1, -151.8]]
     ] }
   ]
 }

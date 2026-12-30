@@ -27,6 +27,8 @@ local places = {
 	arcadeIn = P(-44, 0, -28.9),
 	arcadeTurn = P(-45, 0, -25.7), -- and past the other one
 	arcadeWest = P(-51, 0, -25.7),
+	stairSide = P(-51.25, 0, -18.5), -- between the rail of the fire stair and the row of houses
+	stairEnd = P(-51.25, 0, -9.6),
 	laneCorner = P(11, 0, -25.8),
 	laneEntry = P(10.4, 0, -29.2), -- between that column and the first post of the lane
 	laneFoot = P(8, 0, -34),
@@ -66,7 +68,7 @@ local places = {
 	aisleWest = P(-29.3, 0, 57),
 	aisleSouth = P(-29.3, 0, 81.6),
 	hallSouth = P(-4, 0, 85),
-	archAisle = P(-32, 0, 70), -- the two great arches to Station Square, west of the hall (GT-B02)
+	archAisle = P(-29.6, 0, 70), -- the two great arches to Station Square, west of the hall (GT-B02)
 	wagonArch = P(-41, 0, 70),
 	archAisleSouth = P(-32, 0, 94),
 	stationArch = P(-41, 0, 94),
@@ -201,6 +203,9 @@ HomeWard.ways = {
 	{ "mara", "street", "DOWN" },
 	{ "street", "launch", "DOWN" },
 	{ "launch", "corner", "DOWN" },
+	{ "arcadeWest", "stairSide", "DOWN" },
+	{ "stairSide", "stairEnd", "DOWN" },
+	{ "stairEnd", "corner", "DOWN" },
 	{ "corner", "square", "DOWN" },
 	{ "square", "garden", "DOWN" },
 	{ "square", "clock", "DOWN" },
