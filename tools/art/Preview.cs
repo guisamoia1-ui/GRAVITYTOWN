@@ -42,7 +42,7 @@ public static class Preview
         {
             List<WardPlan> open = new List<WardPlan>(), others = new List<WardPlan>(); foreach (string path in Directory.GetFiles(Path.Combine(root, "src/gt002/art/wards"), "*.json")) { WardPlan plan = WardPlan.Load(path); (plan.Open ? open : others).Add(plan); }
             others.RemoveAll(delegate(WardPlan p) { return p.District != "THE_DIVIDE" && !p.Below; }); System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew(); Rock mass = Rock.Grow(root, open, others); CityKit k = new CityKit(); mass.Draw(k); r.Add(k, look, new double[] { 0, 0, 0 }, 0, One);
-            Console.WriteLine(string.Format("rock: {0} x {1} x {2} cubes, {3} solid, {4} bytes, {5} ms", mass.NX, mass.NY, mass.NZ, mass.Solid, mass.Pack().Length, clock.ElapsedMilliseconds));
+            Console.WriteLine(string.Format("rock: {0} x {1} x {2} cubes, {3} solid, {4} bytes, {5} ms", mass.NX, mass.NY, mass.NZ, mass.Solid, mass.SmoothGrid().Length, clock.ElapsedMilliseconds));
         }
         Console.WriteLine(r.Triangles + " triangles");
         List<string> all = new List<string>(); if (shots != null && shots != "") all.AddRange(File.ReadAllLines(shots)); else all.Add("");

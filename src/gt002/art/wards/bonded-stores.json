@@ -1,65 +1,34 @@
 {
   "id": "BONDED_STORES",
   "district": "CLOUD_HARBOR",
-  "about": "Customs and warehouses below the quay: long freight between the districts, and the Grain Hoist, a shaft down to Millrace that only gravity works. City axes: x east, z south, y the height of the city. REF-005 A, REF-006 A.",
+  "open": true,
+  "pool": "HA HB HC HD HC",
+  "canopy": "canopy",
+  "about": "The bonded warehouses on the shoulder of the harbour rock, over the canal quay, and the grain hoist that joins them. City axes: x east, z south, y the height of the city.",
   "sections": [
     { "frame": [0, 0, 0, 0], "do": [
-      ["portal", "FROM_QUAY", -370, 190, 258, "+z", 7, 9],
-      ["gate", "BONDED_STAIR", "LONG_PIER", "BONDED_STORES", [-370, 190, 254], [-370, 190, 261], [-373.6, -366.4, 189.4, 199.4, 257.4, 258.6]],
-      ["hall", "BondedSteps", "FROM_QUAY", "STREET_IN", { "level": 2 }],
-      ["deck", "Bond", 180, 22, [
-        ["open", -470, -270, 280, 304, { "lamps": 30, "rings": 34 }],
-        ["cover", -470, -270, 280, 287, {}],
-        ["cover", -470, -270, 297, 304, {}],
-        ["cover", -374, -366, 287, 297, { "look": "glass" }],
-        ["cover", -270, -238, 280, 304, { "high": 12 }],
-        ["row", -470, -374, 264, 280, { "dir": "+z", "types": ["HC", "HC", "HA", "HC", "HC"] }],
-        ["row", -366, -270, 264, 280, { "dir": "+z", "types": ["HA", "HC", "HC", "HC", "HC"] }],
-        ["row", -470, -384, 304, 320, { "dir": "-z", "types": ["HC", "HC", "HC", "HB", "HD"] }],
-        ["room", -384, -356, 304, 320, { "dir": "-z", "door": -370, "high": 12 }],
-        ["row", -356, -326, 304, 320, { "dir": "-z", "types": ["HA", "HB"] }],
-        ["cover", -326, -318, 304, 320, {}],
-        ["row", -318, -270, 304, 320, { "dir": "-z", "types": ["HC", "HA", "HD"] }],
-        ["open", -354, -274, 320, 372, { "rings": 24 }],
-        ["cover", -354, -274, 320, 327, {}],
-        ["cover", -354, -274, 365, 372, {}],
-        ["cover", -354, -347, 327, 365, {}],
-        ["cover", -326, -318, 327, 365, { "look": "glass" }],
-        ["row", -354, -326, 372, 388, { "dir": "-z", "types": ["HA", "HD"] }],
-        ["room", -326, -298, 372, 388, { "dir": "-z", "door": -312, "high": 12 }],
-        ["row", -298, -274, 372, 388, { "dir": "-z", "types": ["HD", "HD"] }]
-      ], { "piers": 20, "portals": [["STREET_IN", -370, 280, "-z", 7, 9], ["HOIST_STREET", -245, 280, "-z", 7, 9]] }],
-
-      ["box", "Counter", -376, -364, 180, 183, 310.6, 312.4, { "look": "counter" }], ["terminal", "COUNTING_HOUSE", -370, 180, 308],
-      ["prop", "BookShelf", -378.6, 180, 319, 180, {}], ["prop", "SortShelf", -365, 180, 319, 180, {}], ["prop", "Desk", -358.4, 180, 313, -90, {}], ["lantern", -376, 192, 309], ["lantern", -364, 192, 309],
-      ["person", "Fennimore", "CafeRegular", -370, 180, 315.4, 0, {}], ["sign", "sign.countinghouse", -370, 191, 303.7, 0, 14, 1.4],
-
-      ["box", "Counter", -318, -306, 180, 183, 378.6, 380.4, { "look": "counter" }], ["terminal", "WAREHOUSE_NINE", -312, 180, 376],
-      ["prop", "GoodsShelf", -321, 180, 387, 180, {}], ["prop", "GoodsShelf", -312, 180, 387, 180, {}], ["prop", "GoodsShelf", -303, 180, 387, 180, {}], ["prop", "CrateStack", -300.4, 180, 377, 90, {}], ["lantern", -318, 192, 377], ["lantern", -306, 192, 377],
-      ["person", "Ingram", "Greengrocer", -312, 180, 383.4, 0, {}], ["sign", "sign.warehouse9", -312, 191, 371.7, 0, 12, 1.4],
-
-      ["prop", "Crane", -338, 180, 346, 90, {}], ["prop", "SkyLift", -290, 180, 348, 180, {}], ["prop", "Conveyor", -300, 180, 334, 0, {}], ["prop", "Lashed", -342, 180, 333, 0, {}], ["prop", "Lashed", -334, 180, 359, 0, {}], ["prop", "CrateStack", -330, 180, 332, 0, {}], ["prop", "CrateStack", -306, 180, 361, 0, {}], ["prop", "Barrels", -278, 180, 360, 90, {}], ["prop", "Spools", -278, 180, 332, 90, {}],
-      ["prop", "Cart", -420, 180, 292, 10, {}], ["prop", "CrateStack", -446, 180, 289.4, 0, {}], ["prop", "Lashed", -300, 180, 289.6, 0, {}], ["prop", "Barrels", -400, 180, 294.6, 0, {}], ["prop", "Bench", -350, 180, 294.6, 0, {}], ["prop", "CrateStack", -340, 180, 289.4, 0, {}], ["prop", "Scales", -386, 180, 290, 0, {}],
-      ["prop", "Bunting", -430, 198, 292, 90, {}], ["prop", "Bunting", -310, 198, 292, 90, {}],
-      ["lamp", -302, 180, 348], ["lamp", -344, 180, 360], ["lamp", -280, 180, 340],
-      ["lantern", -440, 190, 283.4], ["lantern", -400, 190, 300.6], ["lantern", -370, 190, 292], ["lantern", -340, 190, 283.4], ["lantern", -322, 190, 312], ["lantern", -322, 190, 346], ["lantern", -300, 190, 368.6], ["lantern", -340, 190, 368.6], ["lantern", -340, 190, 323.4], ["lantern", -290, 190, 323.4], ["lantern", -254, 192, 292],
-      ["checkpoint", "CP_BOND_STREET", -400, 180.1, 283.6, 8, 6], ["checkpoint", "CP_THE_CAGE", -334, 180.1, 323.6, 8, 6],
-      ["person", "Weigher", "TownsfolkSimple", -389, 180, 301.4, 0, { "groups": ["Person4"] }], ["person", "Porter", "TownsfolkSimple", -344, 180, 369.4, 20, { "groups": ["Person0"] }],
-      ["sign", "sign.bonded", -370, 189.8, 280.4, 180, 9, 1.3], ["sign", "sign.cage", -322, 190.6, 303.6, 0, 7, 1.2], ["sign", "sign.to.hoist", -269.6, 190.4, 292, 90, 8, 1.2],
-
-      ["hall", "HoistWalk", "HOIST_WALK", "HOIST_STREET", { "look": "glass" }], ["lantern", -245, 189, 210], ["lantern", -245, 189, 256],
-      ["deck", "HoistLanding", 180, 20, [
-        ["cover", -250, -218, 176, 190, { "high": 14, "posts": "False" }]
-      ], { "portals": [["HOIST_TOP", -233, 176, "-z", 22, 14], ["HOIST_WALK", -245, 190, "+z", 7, 9]] }],
-      ["floor", "HoistFoot", -246, -204, -34, 150, 176, {}],
-      ["cover", "HoistLobby", -220, -204, -34, 11, 156, 164, {}], ["wall", "HoistLobby", -220, -204, -34, -23, 155.4, 156, {}], ["wall", "HoistLobby", -220, -204, -34, -23, 164, 164.6, {}],
-      ["drop", "GrainHoist", -246, -220, -34, 194, 150, 176, [["+x", 156, 164, -35, -23], ["+z", -244, -222, 179, 195]], { "ground": true }],
-      ["ring", -223, -34, 153], ["ring", -223, -34, 167], ["ring", -243, 180, 178], ["ring", -223, 180, 178],
-      ["shortcut", "UP", [-226, -34, 160], [-233, 180, 181]], ["shortcut", "DOWN", [-233, 180, 181], [-226, -34, 160]],
-      ["gate", "GRAIN_HOIST", "MILLRACE", "BONDED_STORES", [-200, -34, 160], [-207, -34, 160], [-204.6, -203.4, -34.6, -24.6, 156.4, 163.6], { "leap": true }],
-      ["sign", "sign.grainhoist.down", -233, 192.6, 176.8, 180, 12, 1.3],
-
-      ["bounds", -376, -364, 172, 206, 256, 284], ["bounds", -478, -230, 166, 208, 256, 328], ["bounds", -362, -266, 166, 208, 312, 396], ["bounds", -254, -212, 166, 208, 170, 284], ["bounds", -250, -204, -46, 200, 146, 180]
+      ["gate", "BONDED_STAIR", "LONG_PIER", "BONDED_STORES", [-383, 96, 238.5], [-376, 96, 238.5], [-380.1, -378.8, 95.4, 107, 234, 256]],
+      ["way", "BondRamp", [-379.4, 96, 245], [-332, 80, 245], { "wide": 22, "cover": "r", "coverWide": 10, "level": 3, "lamps": 24, "rings": 22, "arches": 30, "span": 24 }],
+      ["ground", "Bond", 80, [
+        ["cover", -332, -320, 190, 322, {}],
+        ["open", -320, -231, 202, 310, { "lamps": 30, "rings": 32, "bollards": 28, "trees": 40 }],
+        ["cover", -320, -219, 190, 202, {}],
+        ["cover", -231, -219, 202, 322, {}],
+        ["cover", -320, -231, 310, 322, {}],
+        ["cover", -320, -231, 252, 262, { "look": "glass" }],
+        ["row", -332, -300, 174, 190, { "dir": "+z" }],
+        ["room", -300, -274, 172, 190, { "dir": "+z", "terminal": "COUNTING_HOUSE", "person": ["Fennimore", "CafeRegular"], "sign": "sign.countinghouse", "goods": ["BookShelf", "SortShelf", "BookShelf"], "sides": ["Desk", "Safe"], "pool": "HB HD HA" }],
+        ["row", -274, -219, 174, 190, { "dir": "+z" }],
+        ["row", -332, -290, 322, 340, { "dir": "-z" }],
+        ["room", -290, -262, 322, 342, { "dir": "-z", "terminal": "WAREHOUSE_NINE", "person": ["Ingram", "Greengrocer"], "sign": "sign.warehouse9", "goods": ["GoodsShelf", "CrateStack", "GoodsShelf"], "sides": ["CrateStack", "Sacks"], "pool": "HA HD" }],
+        ["row", -262, -219, 322, 340, { "dir": "-z" }]
+      ], { "wall": 50 }],
+      ["prop", "HarborCrane", -300, 80, 218, 0, { "scale": 0.62 }], ["prop", "GreatCargo", -262, 80, 226, 0, {}], ["prop", "GreatCargo", -276, 80, 288, 90, {}], ["prop", "CrateStack", -248, 80, 236, 10, {}], ["prop", "CrateStack", -306, 80, 280, 0, {}], ["prop", "Scales", -300, 80, 296, 0, {}], ["prop", "Lashed", -246, 80, 282, 0, {}],
+      ["checkpoint", "CP_BOND_STREET", -290, 80.1, 196, 8, 6], ["checkpoint", "CP_THE_CAGE", -250, 80.1, 316, 8, 6],
+      ["person", "Weigher", "TownsfolkSimple", -276, 80, 257, 0, { "groups": ["Person4"] }], ["person", "Porter", "TownsfolkSimple", -225, 80, 250, 90, { "groups": ["Person0"] }],
+      ["sign", "sign.bonded", -319.4, 90.4, 230, -90, 10, 1.4], ["sign", "sign.cage", -276, 90.4, 251.4, 0, 9, 1.3], ["sign", "sign.to.hoist", -231.6, 90.4, 226, 90, 9, 1.3],
+      ["well", "GrainHoist", -212, 215, -18, 80, "+x", "-x", { "down": "sign.grainhoist.down", "floor": true }],
+      ["gate", "GRAIN_HOIST", "MILLRACE", "BONDED_STORES", [-199, -18, 215], [-209, -18, 215], [-205.6, -204.4, -18.6, -8.6, 208, 222], { "leap": true }]
     ] }
   ]
 }

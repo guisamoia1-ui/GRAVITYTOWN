@@ -14,6 +14,11 @@
         "Gravity": 196.2,
         "FallenPartsDestroyHeight": -1200
       },
+      "Terrain": {
+        "$className": "Terrain",
+        "$smoothGrid": "build/art/terrain.txt",
+        "$materialColors": { "Rock": "#a3927a", "Basalt": "#776d61", "Limestone": "#bfae92", "Grass": "#6f9150", "LeafyGrass": "#4f7d4c" }
+      },
       "GravityLab": { "$path": "build/art/lab.model.json" },
       "GT002Art": { "$path": "build/art/world.model.json" },
       "UptownPlay": { "$path": "build/art/play.model.json" },

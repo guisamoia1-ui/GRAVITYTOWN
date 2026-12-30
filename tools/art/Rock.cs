@@ -78,7 +78,7 @@ public class Rock
         foreach (WardPiece p in ground)
         {
             double[] q = p.Reach(0); int i0 = (int)((p.F.O[0] - q[0] - X0) / Cell), i1 = (int)((p.F.O[0] + q[0] - X0) / Cell), k0 = (int)((p.F.O[2] - q[2] - Z0) / Cell), k1 = (int)((p.F.O[2] + q[2] - Z0) / Cell);
-            for (int k = k0; k <= k1; k++) for (int i = i0; i <= i1; i++) { double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell; double? y = WardPlan.TopAt(p, x, z); if (y == null) continue; int c = Col(i, k); foot[c] = true; top[c] = Math.Max(top[c], y.Value - 2.6); }
+            for (int k = k0; k <= k1; k++) for (int i = i0; i <= i1; i++) { double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell; double? y = WardPlan.TopAt(p, x, z); if (y == null) continue; int c = Col(i, k); foot[c] = true; top[c] = Math.Max(top[c], y.Value - 4.2); }
         }
         int[] near = new int[cols]; double[] away = Distance(foot, near); const double close = 34; bool[] wide = new bool[cols], outside = new bool[cols]; for (int c = 0; c < cols; c++) { wide[c] = away[c] < close; outside[c] = !wide[c]; }
         double[] back = Distance(outside, null); region = new bool[cols]; for (int c = 0; c < cols; c++) { double x = c % NX, z = c / NX, more = 11 + 6 * Noise(x / 9, 3, z / 9) + 4 * Noise(x / 3.5, 7, z / 3.5); region[c] = foot[c] || wide[c] && back[c] > close - more; }
@@ -166,17 +166,35 @@ public class Rock
 
     // --- output --------------------------------------------------------------------------------------------------------------
 
-    // Column by column (x first, then z), runs from the lowest cube up: material and occupancy in one byte each, then the
-    // length of the run. Occupancy has 6 steps; an empty run has material 0.
-    public byte[] Pack()
+    // Workspace.Terrain.SmoothGrid: a version and the size of a chunk (2 to the 5th), then the chunks of 32 x 32 x 32 cubes: how far
+    // each is from the one before (x, y, z, their bytes interleaved, high first) and its runs: material, 0x40 when an
+    // occupancy follows, 0x80 when a length follows. In a chunk y goes slowest and x fastest.
+    static readonly byte[] Materials = { 0, 8, 13, 21, 2, 19 }; // air, rock, basalt, limestone, grass, leafy grass
+    public byte[] SmoothGrid()
     {
-        MemoryStream m = new MemoryStream(); for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++)
-            {
-                int j = 0, last = NY - 1; while (last >= 0 && Full[At(i, last, k)] == 0) last--; while (j <= last) { int a = Code(i, j, k), n = 1; while (j + n <= last && n < 255 && Code(i, j + n, k) == a) n++; m.WriteByte((byte)a); m.WriteByte((byte)n); j += n; } m.WriteByte(255);
-            }
+        MemoryStream m = new MemoryStream(); m.WriteByte(1); m.WriteByte(5); int ox = (int)(X0 / Cell), oy = (int)(Y0 / Cell), oz = (int)(Z0 / Cell); int[] last = new int[3];
+        for (int cx = Down(ox); cx <= Down(ox + NX - 1); cx++) for (int cy = Down(oy); cy <= Down(oy + NY - 1); cy++) for (int cz = Down(oz); cz <= Down(oz + NZ - 1); cz++)
+                {
+                    int[] codes = new int[32768]; bool any = false; int n = 0; for (int y = 0; y < 32; y++) for (int z = 0; z < 32; z++) for (int x = 0; x < 32; x++, n++) { int i = cx * 32 + x - ox, j = cy * 32 + y - oy, k = cz * 32 + z - oz; if (i < 0 || j < 0 || k < 0 || i >= NX || j >= NY || k >= NZ) continue; int a = At(i, j, k); if (Full[a] < 6) continue; any = true; codes[n] = Materials[Kind[a]] << 8 | Math.Max(1, (int)Math.Round(Full[a] * 255 / 250.0)); }
+                    if (!any) continue; int[] to = { cx, cy, cz }; for (int b = 3; b >= 0; b--) for (int c = 0; c < 3; c++) m.WriteByte((byte)((to[c] - last[c]) >> (8 * b))); last = to;
+                    for (int at = 0; at < codes.Length; ) { int len = 1; while (at + len < codes.Length && len < 256 && codes[at + len] == codes[at]) len++; int mat = codes[at] >> 8, full = codes[at] & 255; bool part = mat != 0 && full < 255; m.WriteByte((byte)(mat | (part ? 0x40 : 0) | (len > 1 ? 0x80 : 0))); if (part) m.WriteByte((byte)full); if (len > 1) m.WriteByte((byte)(len - 1)); at += len; }
+                }
         return m.ToArray();
     }
-    int Code(int i, int j, int k) { int a = At(i, j, k); if (Full[a] < 16) return 0; return Kind[a] * 16 + Math.Max(1, (int)Math.Round(Full[a] / 25.0)); }
+    static int Down(int v) { return (int)Math.Floor(v / 32.0); }
+
+    // The same mass from cubes four times as large, a little inside the real one.
+    public void DrawFar(CityKit kit)
+    {
+        const int n = 4; Rock r = new Rock { NX = NX / n + 3, NY = NY / n + 3, NZ = NZ / n + 3, scale = n }; r.X0 = X0 - n * Cell; r.Y0 = Y0 - n * Cell; r.Z0 = Z0 - n * Cell; r.Full = new byte[r.NX * r.NY * r.NZ]; r.Kind = new byte[r.Full.Length];
+        for (int j = 1; j < r.NY; j++) for (int k = 1; k < r.NZ; k++) for (int i = 1; i < r.NX; i++)
+                {
+                    int sum = 0; int[] kinds = new int[6]; for (int b = 0; b < n; b++) for (int c = 0; c < n; c++) for (int a = 0; a < n; a++) { int x = (i - 1) * n + a, y = (j - 1) * n + b, z = (k - 1) * n + c; if (x >= NX || y >= NY || z >= NZ) continue; int at = At(x, y, z); sum += Full[at]; if (Full[at] > 0) kinds[Kind[at]] += Kind[at] >= Grass ? 5 : 1; }
+                    double full = sum / (250.0 * n * n * n); int to = r.At(i, j, k); r.Full[to] = (byte)(Math.Max(0, Math.Min(1, full * 1.15 - 0.3)) * 250); int best = 1; for (int q = 2; q < 6; q++) if (kinds[q] > kinds[best]) best = q; r.Kind[to] = (byte)best;
+                }
+        CityKit raw = new CityKit(); r.Draw(raw); foreach (KeyValuePair<string, GltfMesh> e in OldUptown.Flat(raw).Meshes) kit.Meshes[e.Key] = e.Value;
+    }
+    int scale = 1;
 
     // The surface as a mesh, for the sketches: one point in every cube that the surface crosses.
     static readonly string[] Looks = { "Cliff", "Cliff", "CliffDark", "CliffLight", "Lawn", "Lawn" };
@@ -188,7 +206,7 @@ public class Rock
                 {
                     int a = At(i, j, k), n = 0; double sx = 0, sy = 0, sz = 0; bool some = false, none = false; for (int b = 0; b < 8; b++) if (Full[a + (b & 1) + ((b >> 1) & 1) * layer + ((b >> 2) & 1) * NX] > 125) some = true; else none = true; if (!some || !none) continue;
                     for (int b = 0; b < 8; b++) for (int bit = 1; bit < 8; bit <<= 1) { if ((b & bit) != 0) continue; int e = b | bit; double q = v(a + (b & 1) + ((b >> 1) & 1) * layer + ((b >> 2) & 1) * NX), w = v(a + (e & 1) + ((e >> 1) & 1) * layer + ((e >> 2) & 1) * NX); if (q > 0 == w > 0) continue; double t = q / (q - w); sx += (b & 1) + (bit == 1 ? t : 0); sy += ((b >> 1) & 1) + (bit == 2 ? t : 0); sz += ((b >> 2) & 1) + (bit == 4 ? t : 0); n++; }
-                    p.Add(new double[] { X0 + (i + 0.5 + sx / n) * Cell, Y0 + (j + 0.5 + sy / n) * Cell, Z0 + (k + 0.5 + sz / n) * Cell }); point[a] = p.Count;
+                    p.Add(new double[] { X0 + (i + 0.5 + sx / n) * Cell * scale, Y0 + (j + 0.5 + sy / n) * Cell * scale, Z0 + (k + 0.5 + sz / n) * Cell * scale }); point[a] = p.Count;
                 }
         for (int j = 1; j + 1 < NY; j++) for (int k = 1; k + 1 < NZ; k++) for (int i = 1; i + 1 < NX; i++)
                 {

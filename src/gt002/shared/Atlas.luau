@@ -23,13 +23,13 @@ local function homeChart(): Wayfinder.Chart
 	local bounds = GravityConfig.Bounds
 	local chart: Wayfinder.Chart = {
 		limits = {
-			{
-				cframe = CFrame.new(0, (bounds.MinY + bounds.MaxY) / 2, 0),
-				size = Vector3.new(bounds.HalfX * 2, bounds.MaxY - bounds.MinY, bounds.HalfZ * 2),
+			{ -- the street and its square; what lies south of the market belongs to Station Square (GT-B02)
+				cframe = CFrame.new(0, (bounds.MinY + bounds.MaxY) / 2, -23),
+				size = Vector3.new(bounds.HalfX * 2, bounds.MaxY - bounds.MinY, 134),
 			},
 			{ -- the Grand Dispatch Terminal goes on to the south of the street (GT-B01)
-				cframe = CFrame.new(0, (bounds.MinY + bounds.MaxY) / 2, 112),
-				size = Vector3.new(112, bounds.MaxY - bounds.MinY, 48),
+				cframe = CFrame.new(20, (bounds.MinY + bounds.MaxY) / 2, 88),
+				size = Vector3.new(140, bounds.MaxY - bounds.MinY, 96),
 			},
 		},
 		gates = {},

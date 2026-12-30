@@ -562,38 +562,8 @@ public static partial class OldUptown
     // on the net. A strip at the height of the lab's safety net closes the sky over the slot.
     static void SquareNet(CityKit k)
     {
-        World(k);
-        const double x0 = -87.5, x1 = -54.2, z0 = -43.5, z1 = 43.5;
-        Func<double, double, double[]> at = delegate(double x, double z)
-        {
-            return V(x, NetHeight - 0.2 - 0.55 * Math.Sin(Math.PI * (x - x0) / (x1 - x0)) * Math.Abs(Math.Sin(Math.PI * (z - z0) / 29)), z);
-        };
-        Func<double, double, bool> inTower = delegate(double x, double z) { return Math.Abs(x - TowerX) < 5.7 && Math.Abs(z - TowerZ) < 5.7; };
-        const double step = 2.54;
-        // one family of diagonals each way, cut at the edges and at the tower
-        for (int way = -1; way <= 1; way += 2)
-            for (double c = -90; c < 90; c += step)
-                for (double x = x0; x < x1 - 0.1; x += (x1 - x0) / 7)
-                {
-                    double xa = x, xb = x + (x1 - x0) / 7, za = way * (xa - x0) + c * 1.0, zb = way * (xb - x0) + c;
-                    if (Math.Max(za, zb) < z0 || Math.Min(za, zb) > z1) continue;
-                    if (za < z0) { xa += (z0 - za) / way; za = z0; } if (za > z1) { xa += (z1 - za) / way; za = z1; } if (zb < z0) { xb += (z0 - zb) / way; zb = z0; } if (zb > z1) { xb += (z1 - zb) / way; zb = z1; }
-                    if (xb - xa < 0.3 || inTower((xa + xb) / 2, (za + zb) / 2)) continue;
-                    k.Bar(CityKit.Brass, at(xa, za), at(xb, zb), 0.085);
-                }
-        foreach (double z in new double[] { z0, z1 }) k.Bar(CityKit.Brass, V(x0, NetHeight - 0.2, z), V(x1, NetHeight - 0.2, z), 0.42); foreach (double x in new double[] { x0, x1 }) k.Bar(CityKit.Brass, V(x, NetHeight - 0.2, z0), V(x, NetHeight - 0.2, z1), 0.42);
-        const double high = 92.4;
-        for (double z = -44; z < 43.9; z += 3) { k.Bar(CityKit.Brass, V(-56, high, z), V(-50, high, z + 3 > 44 ? 44 : z + 3), 0.1); k.Bar(CityKit.Brass, V(-50, high, z), V(-56, high, z + 3 > 44 ? 44 : z + 3), 0.1); }
-        foreach (double x in new double[] { -56, -50 }) k.Bar(CityKit.Brass, V(x, high, -44), V(x, high, 44), 0.4); foreach (double z in new double[] { -44, 44 }) k.Bar(CityKit.Brass, V(-56, high, z), V(-50, high, z), 0.4);
-        // every fourth rope is thicker, and cables from mast to house carry the weight (GT-004-U)
-        foreach (double z in new double[] { -43.4, -6.2, 18.6, 43.4 }) Carrier(k, V(-87.5, NetHeight + 1, z), V(-50.2, NetHeight + 6.5, z), 3.6, NetHeight - 0.1, 9);
-        for (double z = -36; z < 43; z += 7.2) if (Math.Abs(z - TowerZ) > 6.2) k.Bar(CityKit.Brass, at(x0, z), at(x1, z), 0.2); else { k.Bar(CityKit.Brass, at(x0, z), at(TowerX - 5.7, z), 0.2); k.Bar(CityKit.Brass, at(TowerX + 5.7, z), at(x1, z), 0.2); }
-        // masts: four on the parapet, stays to the houses on the other side
-        foreach (double z in new double[] { -43.4, -6.2, 18.6, 43.4 })
-        {
-            k.Tube(CityKit.Petrol, V(-87.5, 3.4, z), V(-87.5, NetHeight + 1, z), 0.34, 0.2, 8, false); k.Ball(CityKit.Brass, -87.5, NetHeight + 1.3, z, 0.4, 0.5, 0.4, 8, 5); foreach (double y in new double[] { 14, 28 }) k.Tube(CityKit.Brass, V(-87.5, y, z), V(-87.5, y + 0.3, z), 0.45, 0.45, 8, true);
-        }
-        foreach (double z in new double[] { -43, -13.4, 13.4, 43 }) { k.Bar(CityKit.Petrol, V(x1, NetHeight - 0.2, z), V(-49.4, NetHeight + (Math.Abs(z) < 20 ? 0 : -14), z), 0.22); k.F = KitFrame.Facing(x1, NetHeight - 0.4, z, 90, false); k.Ring(CityKit.Brass, 0, 0, 0.4, 0.62, -0.1, 0.1, 0, 360, 12, 1); World(k); }
+        // Nothing hangs over the square any more (D-ART-02): the sky is open, and who rises finds rings, rails and roofs at its edges.
+        World(k); foreach (double z in new double[] { -43.4, -6.2, 18.6, 43.4 }) { k.Tube(CityKit.Petrol, V(-87.5, 3.4, z), V(-87.5, 15, z), 0.34, 0.24, 8, false); k.Ball(CityKit.Brass, -87.5, 15.5, z, 0.6, 0.6, 0.6, 8, 5); k.F = KitFrame.Facing(-87.5, 0, z, 90, false); k.Banner(0, 14.4, 0.3, 2.6, 7.5); World(k); }
     }
 
     // --- what people left around --------------------------------------------------------------------------------------

@@ -1,0 +1,72 @@
+// FarArt: what an open ward looks like from the other side of the city. The same masses in the same colours, with windows,
+// roofs, arches and avenues, but none of what cannot be told apart from there: one painted mesh and the lights of its windows.
+// C# 5, .NET Framework only.
+using System;
+using System.Collections.Generic;
+
+public static partial class OldUptown
+{
+    // The great things that make the skyline are drawn in full; of the others only what is large.
+    static readonly HashSet<string> Skyline = new HashSet<string>(new string[] { "GreatClock", "SortingHall", "AscentGate", "GlassDome", "GreatGlasshouse", "WhitePalace", "Observatory", "Hangar", "HarborCrane", "Airship", "SkyLift", "WindmillSmall", "WaterTower", "Lighthouse", "GrandStation", "StabiliserRing", "BellTower", "WhiteTower", "GreatFall", "Colonnade", "TriumphArch", "HeadHouse", "RailStation", "GreatChimney", "Rotunda" });
+
+    static CityKit FarOpen(WardPlan plan)
+    {
+        CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 13 + 1); string stone = s.Trim == "WhiteStone" ? "WhiteStone" : "Ashlar";
+        foreach (WardPiece p in plan.Pieces)
+        {
+            k.F = p.F; double x = p.X, y = p.Y, z = p.Z, size = Math.Max(x, z) * 2; string look = p.Look ?? "", mat = p.Material == null || p.Material == "" ? null : p.Material;
+            switch (p.Kind)
+            {
+                case "HOUSE": FarHouse(k, p, s); break;
+                case "FLOOR": case "RAMP": if (look == "lawn") k.Box("Lawn", -x, -y, -z, x, y - 0.4, z, "dtfblr".Replace("t", "")); else k.Box(mat ?? s.Floor, -x, p.Kind == "RAMP" || look == "way" ? -y - Math.Min(9, WardPlan.Num(p.More, "skirt", 3)) : -y, -z, x, y, z); break;
+                case "WALL": if (look == "retain") Retain(k, p, x, y, z, s); else if (size > 9) k.Box(mat ?? s.Wall, -x, -y, -z, x, y, z, "d"); break;
+                case "ROOF": if (look == "riser" || size < 12) break; k.Box(look == "arcade" ? s.Trim : "RoofTeal", -x, -y, -z, x, y + (look == "arcade" ? 0 : 0.8), z); break;
+                case "BOX": if (look == "attic") Attic(k, x, y, z, mat ?? s.Wall, s); else if (look == "pillar" && size > 1) k.Box(stone, -x, -y, -z, x, y, z, "td"); break;
+                case "RAIL": if (Math.Max(x, z) > 6) k.Box(p.Tall == 0 ? CityKit.Petrol : s.Trim, -Math.Max(0.35, x), -y, -Math.Max(0.35, z), Math.Max(0.35, x), y, Math.Max(0.35, z), "d"); break;
+                case "SPAN": Viaduct(k, p, s); break;
+                case "DRAW": if (look == "water" || look == "fall") Drawn(k, x, y, z, look, mat, s, p); break;
+            }
+        }
+        foreach (WardModule m in plan.Modules)
+        {
+            if (m.Live) continue; k.F = KitFrame.Facing(m.P[0], m.P[1], m.P[2], m.Yaw, false); double w = m.S[0], h = m.S[1];
+            if (m.Name == "Tree" || m.Name == "PalmPot" || m.Name == "LanternTree") { k.Box(CityKit.Wood, -0.4 * w, 0, -0.4 * w, 0.4 * w, 6 * h, 0.4 * w, "td"); k.Ball(CityKit.Leaf, 0, 9 * h, 0, 4.6 * w, 3.2 * h, 4.6 * w, 7, 5); }
+            else if (Skyline.Contains(m.Name)) { CityKit from = Module(m.Name); foreach (KeyValuePair<string, GltfMesh> e in from.Meshes) Take(k, e.Key, e.Value, k.F, m.S); }
+        }
+        return Flat(Finish(k));
+    }
+
+    // Four walls with windows on two of them and the mansard roof.
+    static void FarHouse(CityKit k, WardPiece p, Style s)
+    {
+        House h; HouseTypes.TryGetValue(p.Look ?? "", out h); double x = p.X, y = p.Y, z = p.Z; string wall = h == null ? s.Wall : h.Wall; k.Box(wall, -x, -y, -z, x, y, z, "td"); KitFrame f = k.F; bool flat = h != null && h.Roof == "flat";
+        for (int side = 0; side < 4; side++)
+        {
+            double half = side % 2 == 0 ? x : z, off = side % 2 == 0 ? z : x; k.F = Side(f, side == 1 ? x : side == 3 ? -x : 0, -y, side == 0 ? z : side == 2 ? -z : 0, side == 3 ? -90 : side * 90);
+            k.Box(CityKit.Stone, -half - 0.4, y * 2 - 0.9, 0, half + 0.4, y * 2 + 0.3, 0.8, "b"); if (side % 2 == 0) { int n = Math.Max(2, (int)Math.Round(half * 2 / 4.6)), rows = Math.Max(1, (int)((y * 2 - 9) / 6.3)); for (int r = 0; r < rows; r++) for (int i = 0; i < n; i++) { double c = -half + half * 2 * (i + 0.5) / n, v = 10 + r * 6.3; bool lit = k.Next() < 0.55; k.Colour(lit ? "#ffc777" : "#34474f"); k.Face(lit ? "Glow" : CityKit.Paint, V(c - 1.1, v, 0.1), V(c + 1.1, v, 0.1), V(c + 1.1, v + 3.8, 0.1), V(c - 1.1, v + 3.8, 0.1)); } k.Box(CityKit.Petrol, -half + 0.6, 0, 0, half - 0.6, 7.4, 0.3, "bd"); }
+            if (!flat) { double lean = Math.Min(3, off * 0.5); k.Face(s.Top == "Glass" ? "RoofTeal" : "RoofBlue", V(-half, y * 2, 0), V(half, y * 2, 0), V(half - lean, y * 2 + 4.5, -lean), V(-half + lean, y * 2 + 4.5, -lean)); }
+        }
+        k.F = f; double q = flat ? 0 : Math.Min(3, Math.Min(x, z) * 0.5), up = flat ? 0.2 : 4.5; k.Face("RoofBlue", V(-x + q, y + up, z - q), V(x - q, y + up, z - q), V(x - q, y + up, -z + q), V(-x + q, y + up, -z + q));
+    }
+
+    // Copies a mesh of a module to where it stands.
+    static void Take(CityKit k, string material, GltfMesh from, KitFrame f, double[] s)
+    {
+        GltfMesh to; if (!k.Meshes.TryGetValue(material, out to)) { to = new GltfMesh(); to.HasColor = from.HasColor; k.Meshes[material] = to; } int first = to.Positions.Count;
+        for (int i = 0; i < from.Positions.Count; i++) { float[] p = from.Positions[i], n = from.Normals[i]; double[] q = f.Point(V(p[0] * s[0], p[1] * s[1], p[2] * s[2])); double[] r = f.R, u = f.U, w = f.W; to.Positions.Add(new float[] { (float)q[0], (float)q[1], (float)q[2] }); to.Normals.Add(new float[] { (float)(r[0] * n[0] + u[0] * n[1] + w[0] * n[2]), (float)(r[1] * n[0] + u[1] * n[1] + w[1] * n[2]), (float)(r[2] * n[0] + u[2] * n[1] + w[2] * n[2]) }); to.Uvs.Add(from.Uvs[i]); if (from.HasColor) to.Colors.Add(from.Colors[i]); }
+        foreach (int[] t in from.Triangles) to.Triangles.Add(new int[] { t[0] + first, t[1] + first, t[2] + first });
+    }
+
+    // Everything in the middle colour of its material: one mesh, one draw call. Lit windows stay lit.
+    public static CityKit Flat(CityKit from)
+    {
+        CityKit k = new CityKit(); KitFrame none = KitFrame.Facing(0, 0, 0, 0, false); double[] one = { 1, 1, 1 };
+        foreach (KeyValuePair<string, GltfMesh> e in from.Meshes)
+        {
+            string name = e.Key; if (name == "Mist" || name == "GlassBelow") continue; if (name == "Glow" || name == "LampLit" || name.StartsWith("WindowLit")) { Take(k, name, e.Value, none, one); continue; }
+            byte[] c; if (name == "Glass") c = new byte[] { 132, 176, 178, 255 }; else if (!CityKit.Colours.TryGetValue(name, out c)) c = new byte[] { 190, 180, 165, 255 };
+            GltfMesh m = e.Value; if (!m.HasColor) { m.HasColor = true; m.Colors.Clear(); for (int i = 0; i < m.Positions.Count; i++) m.Colors.Add(c); } Take(k, CityKit.Paint, m, none, one);
+        }
+        return k;
+    }
+}

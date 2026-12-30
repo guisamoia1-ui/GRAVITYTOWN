@@ -1,57 +1,44 @@
 {
   "id": "KITE_GREEN",
   "district": "UPPER_DISTRICT",
-  "about": "Gardens and kites above Rooflight Station: the green lung of the Upper District, and the last floor under the Hanging Gardens. x and z are those of the Roofline; y is measured from the deck of Windlass Dock.",
+  "open": true,
+  "pool": "UA UD UE UF UG UB",
+  "canopy": "canopy",
+  "about": "The green of the Upper District, at the end of the kite viaduct, and Windmill Rise above it. City axes: x east, z south, y the height of the city.",
   "sections": [
-    { "frame": [-146, 90, -24, 162], "do": [
-      ["portal", "FROM_STATION", 276, 6, 22, "+x", 7, 9],
-      ["gate", "KITE_STAIR", "ROOFLINE", "KITE_GREEN", [272, 6, 22], [279, 6, 22], [275.4, 276.6, 5.4, 15.4, 18.4, 25.6]],
-      ["hall", "KiteStair", "FROM_STATION", "GREEN_IN", {}],
-      ["deck", "Green", 32, 24, [
-        ["open", 330, 450, -40, 60, { "mat": "Foliage" }],
-        ["cover", 330, 338, -40, 60, {}],
-        ["open", 338, 443, 12, 28, { "rings": 24 }],
-        ["cover", 338, 443, 16.5, 23.5, { "look": "glass" }],
-        ["cover", 443, 450, -40, 60, {}],
-        ["cover", 450, 466, -40, -28, {}],
-        ["row", 450, 466, -28, -2, { "dir": "-x", "types": ["UE", "TA"] }],
-        ["cover", 450, 466, -2, 6, {}],
-        ["room", 450, 466, 6, 30, { "dir": "-x", "door": 20, "high": 12 }],
-        ["row", 450, 466, 30, 60, { "dir": "-x", "types": ["UC", "UF"] }]
-      ], { "piers": -230, "portals": [["GREEN_IN", 330, 20, "-x", 7, 9], ["RISE_STEPS", 466, 2, "+x", 7, 9], ["UPDRAFT_FOOT", 466, -34, "+x", 11, 10]] }],
-      ["box", "Counter", 456, 458, 32, 35, 15, 25, { "look": "counter" }], ["terminal", "KITE_LOFT", 453.6, 32, 20],
-      ["prop", "KiteFrame", 464.4, 32, 24, 90, {}], ["prop", "KiteFrame", 464.4, 32, 13, 90, {}], ["prop", "GoodsShelf", 460, 32, 8.6, 0, {}], ["lantern", 455, 44, 13], ["lantern", 455, 44, 26],
-      ["person", "Anselm", "Greengrocer", 461, 32, 20, 90, {}], ["sign", "sign.kiteloft", 449.7, 42.6, 20, 90, 10, 1.4],
-      ["lamp", 360, 32, 36], ["lamp", 420, 32, 36], ["lamp", 360, 32, 4], ["lamp", 420, 32, 4], ["lamp", 390, 32, -20], ["lamp", 390, 32, 48],
-      ["prop", "Tree", 352, 32, 46, 0, {}], ["prop", "Tree", 376, 32, 52, 40, {}], ["prop", "Tree", 432, 32, 50, 80, {}], ["prop", "Tree", 350, 32, -12, 10, {}], ["prop", "Tree", 372, 32, -30, 60, {}], ["prop", "Tree", 428, 32, -26, 20, {}],
-      ["prop", "FlowerBed", 362, 32, 31, 0, {}], ["prop", "FlowerBed", 404, 32, 31, 0, {}], ["prop", "FlowerBed", 362, 32, 9, 0, {}], ["prop", "FlowerBed", 404, 32, 9, 0, {}], ["prop", "Bush", 384, 32, 40, 0, {}], ["prop", "Bush", 410, 32, -10, 0, {}],
-      ["prop", "Bench", 384, 32, 30, 0, {}], ["prop", "Bench", 384, 32, 10, 180, {}], ["prop", "Fountain", 390, 32, -4, 0, {}],
-      ["prop", "Kite", 366, 53, -20, 20, {}], ["prop", "Kite", 402, 52, 44, -30, {}], ["prop", "Kite", 424, 54, -8, 60, {}], ["prop", "Kite", 356, 52, 30, 90, {}], ["prop", "WindmillSmall", 412, 32, 46, 90, {}],
-      ["checkpoint", "CP_KITE_GREEN", 334, 32.1, 6, 6, 8], ["person", "Gardener", "TownsfolkSimple", 446.6, 32, 40, 90, { "groups": ["Person2"] }], ["person", "KiteChild", "TownsfolkSimple", 334, 32, 34, -90, { "groups": ["Person1"] }],
-      ["sign", "sign.kitegreen", 330.4, 40.2, 20, 90, 7, 1.2], ["sign", "sign.windmill", 449.6, 40.8, 2, 90, 7, 1.2],
-
-      ["floor", "UpdraftFoot", 466, 500, 32, -40, -28, {}],
-      ["drop", "Updraft", 466, 500, 32, 62, -40, -28, [["-x", -40, -28, 31, 42], ["+x", -40, -28, 49, 61]], { "ground": true }],
-      ["ring", 464, 32, -38.6], ["ring", 464, 32, -29.4], ["ring", 502, 50, -38.6], ["ring", 502, 50, -29.4],
-      ["shortcut", "UP", [470, 32, -34], [504, 50, -34]], ["shortcut", "DOWN", [504, 50, -34], [470, 32, -34]],
-      ["sign", "sign.updraft.up", 465.6, 40.8, -34, 90, 9, 1.2], ["sign", "sign.updraft.down", 500.4, 58.8, -34, -90, 9, 1.2],
-
-      ["hall", "RiseSteps", "RISE_STEPS", "RISE_IN", {}],
-      ["deck", "Rise", 50, 22, [
-        ["open", 500, 540, -40, 36, { "mat": "Foliage" }],
-        ["cover", 500, 508, -40, 36, {}],
-        ["cover", 508, 526, -2, 6, { "look": "glass" }],
-        ["room", 526, 544, -10, 14, { "dir": "-x", "door": 2, "high": 12 }]
-      ], { "piers": -230, "portals": [["RISE_IN", 500, 2, "-x", 7, 9], ["UPDRAFT_TOP", 500, -34, "-x", 11, 10], ["HERB_STEPS", 504, 36, "+z", 7, 9]] }],
-      ["box", "Counter", 532, 534, 50, 53, -3, 7, { "look": "counter" }], ["terminal", "WIND_HOUSE", 529.8, 50, 2],
-      ["prop", "Desk", 540.6, 50, 9, 90, {}], ["prop", "BookShelf", 541.4, 50, -4, -90, {}], ["lantern", 531, 62, -4], ["lantern", 531, 62, 9],
-      ["person", "Verity", "CafeRegular", 536.6, 50, 2, 90, {}], ["sign", "sign.windhouse", 525.7, 60.6, 2, 90, 10, 1.4],
-      ["prop", "WindmillSmall", 520, 50, 26, 90, { "scale": 1.15 }], ["prop", "WindmillSmall", 520, 50, -22, 90, { "scale": 1.15 }], ["prop", "Windsock", 532, 50, 28, 0, {}], ["prop", "Telescope", 532, 50, -28, 200, {}], ["prop", "Tree", 514, 50, 14, 0, {}], ["prop", "FlowerBed", 516, 50, -10, 90, {}],
-      ["lamp", 512, 50, -20], ["lamp", 512, 50, 22], ["ring", 514, 50, 8.6], ["ring", 514, 50, -4.6],
-      ["checkpoint", "CP_WINDMILL_RISE", 504, 50.1, 20, 6, 8], ["sign", "sign.windmill", 500.4, 58.2, 2, 90, 7, 1.2],
-
-      ["gate", "HERB_LIFT", "KITE_GREEN", "APOTHECARY_WALK", [504, 50, 32], [504, 50, 39], [500.4, 507.6, 49.4, 59.4, 35.4, 36.6]], ["sign", "sign.to.apothecary", 504, 59.8, 35.6, 0, 7, 1.1],
-      ["bounds", 272, 340, -6, 60, -8, 62], ["bounds", 322, 474, 18, 80, -48, 68], ["bounds", 460, 552, 18, 94, -48, 46]
+    { "frame": [0, 0, 0, 0], "do": [
+      ["gate", "KITE_STAIR", "ROOFLINE", "KITE_GREEN", [-529, 96, -5], [-536, 96, -5], [-532.6, -531.4, 95.4, 107, -10, 10]],
+      ["way", "KiteViaduct", [-532.2, 96, 0], [-596, 104, 0], { "wide": 20, "cover": "l", "coverWide": 10, "lamps": 28, "rings": 30, "arches": 40, "span": 32 }],
+      ["ground", "Green", 104, [
+        ["lawn", -700, -608, -50, 40, { "lamps": 30, "trees": 22, "benches": 28, "beds": 30, "rings": 34 }],
+        ["open", -662, -646, -50, 40, {}], ["open", -700, -608, -13, 3, {}],
+        ["cover", -608, -596, -62, 52, {}], ["cover", -712, -608, -62, -50, {}], ["cover", -712, -608, 40, 52, {}], ["cover", -712, -700, -50, 40, {}],
+        ["row", -712, -674, 52, 68, { "dir": "-z" }],
+        ["room", -674, -648, 52, 70, { "dir": "-z", "terminal": "KITE_LOFT", "person": ["Anselm", "Greengrocer"], "sign": "sign.kiteloft", "goods": ["KiteFrame", "GoodsShelf", "KiteFrame"], "sides": ["Spools", "KiteFrame"], "pool": "UA UD UE" }],
+        ["row", -648, -596, 52, 68, { "dir": "-z" }],
+        ["row", -712, -660, -78, -62, { "dir": "+z" }],
+        ["cover", -660, -620, -78, -62, { "look": "glass" }], ["cover", -640, -620, -85, -78, { "look": "glass", "posts": false }],
+        ["row", -620, -596, -78, -62, { "dir": "+z" }]
+      ], { "wall": 34 }],
+      ["prop", "GrandFountain", -654, 104, -5, 0, { "scale": 0.8 }], ["prop", "KiteFrame", -628, 104, 22, 30, {}], ["prop", "KiteFrame", -682, 104, -30, -20, {}],
+      ["checkpoint", "CP_KITE_GREEN", -602, 104.1, 24, 6, 8], ["person", "Gardener", "TownsfolkSimple", -704, 104, -20, -90, { "groups": ["Person2"] }], ["person", "KiteChild", "TownsfolkSimple", -630, 104, 46, 0, { "groups": ["Person1"] }],
+      ["sign", "sign.kitegreen", -607.4, 114.4, -5, -90, 10, 1.4],
+      ["way", "WindmillSteps", [-650, 104, -78], [-650, 140, -138], { "wide": 19, "cover": "l", "coverWide": 9, "level": 3, "skirt": 12 }],
+      ["well", "Updraft", -630, -92, 104, 140, "+z", "-z", { "up": "sign.updraft.up", "down": "sign.updraft.down", "floor": true }],
+      ["ground", "Rise", 140, [
+        ["cover", -640, -620, -138, -99, { "look": "glass" }],
+        ["cover", -712, -596, -150, -138, {}],
+        ["open", -700, -608, -198, -150, { "lamps": 26, "rings": 30, "benches": 30, "planters": 28 }],
+        ["cover", -712, -700, -198, -150, {}], ["cover", -608, -596, -198, -150, {}],
+        ["cover", -712, -596, -210, -198, { "look": "arcade" }],
+        ["row", -596, -580, -210, -188, { "dir": "-x" }],
+        ["room", -596, -578, -188, -162, { "dir": "-x", "terminal": "WIND_HOUSE", "person": ["Verity", "CafeRegular"], "sign": "sign.windhouse", "goods": ["BookShelf", "Desk", "BookShelf"], "sides": ["GaugeWall", "Telescope"], "pool": "UA UD UB" }],
+        ["row", -596, -580, -162, -138, { "dir": "-x" }]
+      ], { "wall": 40 }],
+      ["prop", "WindmillSmall", -684, 140, -174, 0, { "scale": 2 }], ["prop", "WindmillSmall", -654, 140, -174, 0, { "scale": 2 }], ["prop", "WindmillSmall", -624, 140, -174, 0, { "scale": 2 }],
+      ["checkpoint", "CP_WINDMILL_RISE", -684, 140.1, -144, 8, 6], ["sign", "sign.windmill", -645, 150.4, -150.6, 0, 10, 1.4],
+      ["sign", "sign.to.apothecary", -635, 150.4, -209.4, 180, 9, 1.3],
+      ["gate", "HERB_LIFT", "KITE_GREEN", "APOTHECARY_WALK", [-635, 140, -207], [-635, 140, -214], [-650, -630, 139.4, 151, -211.2, -209.9]]
     ] }
   ]
 }

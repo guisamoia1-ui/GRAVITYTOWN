@@ -30,7 +30,7 @@
       ["prop", "GrandFountain", -118, 0, 112, 0, {}], ["draw", "medallion", -146, -90, -0.5, 0.04, 84, 140, {}],
       ["draw", "rails", -80, -73, -0.5, 0.05, 58, 140, {}], ["prop", "Tram", -76.5, 0, 72, 90, {}], ["prop", "MailWagon", -76.5, 0, 92, 90, {}],
       ["way", "GrandAscent", [-231, 0, 158], [-231, 60, -42], { "wide": 30, "cover": "l", "coverWide": 10, "landings": 2, "rest": 14, "level": 6, "lamps": 28, "rings": 34, "arches": -14, "span": 34 }],
-      ["gate", "GRAND_ASCENT", "MILLRACE", "ROOFLINE", [-241, 60, -37], [-241, 60, -46], [-246, -216, 59, 74, -42.6, -41.4]],
+      ["gate", "GRAND_ASCENT", "MILLRACE", "ROOFLINE", [-221, 60, -39], [-221, 60, -46], [-246, -216, 59, 74, -42.6, -41.4]],
       ["prop", "AscentGate", -231, 0, 160, 0, {}],
 
       ["way", "QuayStair", [-126, 0, 168], [-126, -18, 206], { "wide": 22, "cover": "", "level": 3, "stairs": true, "skirt": 9 }],
@@ -53,8 +53,7 @@
       ["sign", "sign.millrace", -91.4, 10.6, 35.4, -90, 7, 1.2], ["sign", "sign.quay", -190, 10, 168.9, 0, 9, 1.2], ["sign", "sign.lowrace", -167, -8.2, 229.4, 0, 9, 1.2],
       ["sign", "sign.station.square", -62.6, 13.4, 94, 90, 16, 1.8], ["sign", "sign.grand.ascent", -231, 12.6, 168.6, 0, 16, 1.8],
       ["gate", "GRAIN_HOIST", "MILLRACE", "BONDED_STORES", [-199, -18, 215], [-209, -18, 215], [-205.6, -204.4, -18.6, -8.6, 208, 222], { "leap": true }], ["sign", "sign.grainhoist.up", -204.4, -8.4, 215, -90, 9, 1.2],
-      ["passage", -206, -203, -19, -8, 208, 222],
-      ["bounds", -250, -50, -70, 230, 44, 290], ["bounds", -128, -88, -30, 100, 26, 46], ["bounds", -250, -212, -20, 230, -42, 46]
+      ["passage", -206, -203, -19, -8, 208, 222]
     ] }
   ]
 }

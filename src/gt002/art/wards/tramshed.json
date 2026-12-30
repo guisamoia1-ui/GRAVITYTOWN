@@ -1,69 +1,60 @@
 {
   "id": "TRAMSHED",
   "district": "OLD_UPTOWN",
-  "about": "The tram sheds east of the shaft: everything that arrives in the block is sorted here. City axes: x east, z south, y the height of the city.",
+  "open": true,
+  "pool": "UA UB UC TB TC UE HC",
+  "canopy": "canopy",
+  "about": "The tram station east of the shaft: a vault of glass over the tracks, sorting rooms along it, and Signal Terrace over The Divide (WORLD-04 A). City axes: x east, z south, y the height of the city.",
   "sections": [
     { "frame": [0, 0, 0, 0], "do": [
       ["cover", "ShaftCorner", 14.2, 26, 0, 10, -31, -18, { "look": "glass" }], ["cover", "ShaftWalk", 26, 53.2, 0, 10, -23.8, -18, { "look": "glass" }], ["posts", "ShaftWalk", 27, 53, 0, 10, -23.6, -18, 13],
       ["lantern", 20, 10, -26], ["lantern", 40, 10, -21],
-      ["portal", "TO_TRAMS", 53.6, 0, -21, "+x", 5.4, 9],
       ["gate", "SHAFT_WALK", "CLOCKGATE", "TRAMSHED", [50, 0, -21], [57, 0, -21], [53, 54.2, -0.6, 9.4, -23.9, -18.1]],
       ["sign", "sign.tramshed", 25.6, 8.6, -21, 90, 5.4, 1.1],
-      ["hall", "ShedWalk", "TO_TRAMS", "TRAM_IN", { "look": "glass" }],
+      ["way", "ShedWalk", [54.2, 0, -21], [66, 0, -21], { "wide": 6, "cover": "all", "level": 5, "skirt": 9 }],
 
-      ["deck", "Shed", 0, 22, [
-        ["open", 84, 196, -16, 8, { "lamps": 28, "rings": 27 }],
-        ["cover", 84, 196, -28, -16, {}],
-        ["cover", 84, 196, 8, 16, {}],
-        ["cover", 84, 92, -16, 8, {}],
-        ["cover", 136, 144, -16, 8, { "look": "glass" }],
-        ["cover", 184, 196, -16, 8, {}],
-        ["row", 84, 110, -44, -28, { "dir": "+z", "types": ["UA", "UB"] }],
-        ["room", 110, 138, -46, -28, { "dir": "+z", "door": 124, "high": 12 }],
-        ["row", 138, 188, -44, -28, { "dir": "+z", "types": ["UC", "TB", "HC"] }],
-        ["row", 84, 126, 16, 32, { "types": ["UB", "TB", "UE"] }],
-        ["room", 126, 152, 16, 34, { "door": 139, "high": 12 }],
-        ["row", 152, 196, 16, 32, { "types": ["UC", "TC", "TA"] }]
-      ], { "piers": -140, "portals": [["TRAM_IN", 84, -21, "-x", 7, 9], ["SIGNAL_STEPS", 196, -22, "+x", 7, 9], ["LIFT_FOOT", 196, 2, "+x", 12, 10]] }],
-      ["prop", "Track", 102, 0, -9, 0, {}], ["prop", "Track", 122, 0, -9, 0, {}], ["prop", "Track", 142, 0, -9, 0, {}], ["prop", "Track", 162, 0, -9, 0, {}], ["prop", "Track", 174, 0, -9, 0, {}],
-      ["prop", "Track", 102, 0, 1, 0, {}], ["prop", "Track", 122, 0, 1, 0, {}], ["prop", "Track", 142, 0, 1, 0, {}], ["prop", "Track", 162, 0, 1, 0, {}], ["prop", "Track", 174, 0, 1, 0, {}],
-      ["prop", "Tram", 116, 0.2, -9, 0, {}], ["prop", "Tram", 168, 0.2, 1, 180, {}], ["prop", "Buffer", 94, 0, 1, 90, {}], ["prop", "Buffer", 182, 0, -9, -90, {}],
+      ["ground", "Yard", 0, [
+        ["open", 66, 200, -112, -44, { "rings": 40, "lamps": 34 }],
+        ["cover", 66, 76, -124, 18, {}],
+        ["open", 76, 200, -44, 8, { "lamps": 30, "rings": 34, "trees": 32, "benches": 32 }],
+        ["cover", 66, 200, 8, 18, {}],
+        ["cover", 66, 200, -124, -112, { "look": "arcade" }],
+        ["cover", 188, 200, -124, 18, {}],
+        ["cover", 176, 188, -70, -62, { "look": "glass" }],
+        ["row", 66, 104, -140, -124, { "dir": "+z" }],
+        ["room", 104, 132, -142, -124, { "dir": "+z", "terminal": "SORTING", "person": ["Wendell", "CafeRegular"], "sign": "sign.sorting", "signWide": 13, "goods": ["SortShelf", "SortShelf", "MailShelf"], "sides": ["CrateStack", "Sacks"], "pool": "UA UB UC UE" }],
+        ["row", 132, 200, -140, -124, { "dir": "+z" }],
+        ["row", 66, 112, 18, 34, { "dir": "-z" }],
+        ["room", 112, 138, 18, 36, { "dir": "-z", "terminal": "WORKSHOP", "person": ["Ada", "Greengrocer"], "sign": "sign.workshop", "signWide": 13, "goods": ["GoodsShelf", "Winch", "GoodsShelf"], "sides": ["Anvil", "Spools"], "pool": "UB TB TC UE" }],
+        ["row", 138, 200, 18, 34, { "dir": "-z" }],
+        ["cover", 200, 220, -14, 4, { "look": "glass" }]
+      ], { "wall": 16 }],
+      ["prop", "RailStation", 128, 0, -78, 90, {}],
+      ["draw", "rails", 76, 188, -0.5, 0.05, -88, -81.4, {}], ["draw", "rails", 76, 188, -0.5, 0.05, -74.6, -68, {}],
+      ["prop", "Tram", 112, 0.1, -84.7, 0, {}], ["prop", "Tram", 150, 0.1, -71.3, 180, {}], ["prop", "MailWagon", 92, 0.1, -71.3, 0, {}], ["prop", "Buffer", 82, 0, -84.7, 90, {}], ["prop", "Buffer", 182, 0, -71.3, -90, {}],
+      ["draw", "rails", 80, 186, -0.5, 0.05, -26, -19.4, {}], ["prop", "Tram", 156, 0.1, -22.7, 0, {}], ["prop", "GrandFountain", 108, 0, -8, 0, { "scale": 0.8 }],
+      ["prop", "Cart", 170, 0, 2, 0, {}], ["prop", "Barrels", 184, 0, -40, 0, {}],
+      ["checkpoint", "CP_TRAMSHED", 71, 0.1, -40, 6, 8], ["person", "Conductor", "TownsfolkSimple", 118, 0, -64, 0, { "groups": ["Person0"] }], ["person", "Passenger", "TownsfolkSimple", 150, 0, 13, 0, { "groups": ["Person3"] }],
+      ["sign", "sign.sheds", 76.4, 9.6, -21, -90, 9, 1.3], ["sign", "sign.to.signal", 200.6, 9.6, -52, 90, 9, 1.3],
 
-      ["prop", "Conveyor", 124, 0, -39, 0, {}], ["terminal", "SORTING", 124, 0, -33], ["prop", "SortShelf", 117, 0, -44.2, 0, {}], ["prop", "SortShelf", 131, 0, -44.2, 0, {}],
-      ["prop", "CrateStack", 113.4, 0, -32, 90, {}], ["prop", "Sacks", 135, 0, -32, 90, {}], ["lantern", 118, 12, -35], ["lantern", 130, 12, -35],
-      ["person", "Wendell", "CafeRegular", 124, 0, -41.8, 180, {}], ["sign", "sign.sorting", 124, 10.8, -27.7, 180, 13, 1.4],
-      ["box", "Counter", 134, 144, 0, 3, 23.4, 25.2, { "look": "counter" }], ["terminal", "WORKSHOP", 139, 0, 20.6],
-      ["prop", "GoodsShelf", 146.6, 0, 32.4, 180, {}], ["prop", "GoodsShelf", 132, 0, 32.4, 180, {}], ["prop", "Anvil", 148.6, 0, 26, 60, {}], ["prop", "Winch", 129.6, 0, 27, 90, {}], ["lantern", 134, 12, 21], ["lantern", 144, 12, 21],
-      ["person", "Ada", "Greengrocer", 139, 0, 27.6, 0, {}], ["sign", "sign.workshop", 139, 10.8, 15.7, 0, 13, 1.4],
-      ["prop", "Bench", 104, 0, 10, 180, {}], ["prop", "Bench", 158, 0, -26.4, 180, {}], ["prop", "Barrels", 150, 0, -14, 0, {}], ["prop", "Cart", 124, 0, 5.6, 0, {}], ["prop", "Bunting", 118, 20, -4, 90, {}], ["prop", "Bunting", 164, 20, -4, 90, {}],
-      ["checkpoint", "CP_TRAMSHED", 90, 0.1, -21, 8, 6], ["person", "Conductor", "TownsfolkSimple", 148, 0, -19, 0, { "groups": ["Person0"] }], ["person", "Passenger", "TownsfolkSimple", 108, 0, 12.6, 0, { "groups": ["Person3"] }],
-      ["sign", "sign.sheds", 84.4, 8.4, -21, 90, 7, 1.2], ["sign", "sign.to.signal", 195.6, 8.4, -22, 90, 7, 1.2],
-
-      ["floor", "LiftFoot", 196, 210, 0, -4, 8, {}],
-      ["drop", "CarLift", 196, 210, 0, 34, -4, 8, [["-x", -4, 8, -1, 10], ["+x", -4, 8, 21, 33]], { "ground": true }],
-      ["ring", 194, 0, -2.6], ["ring", 194, 0, 6.6], ["ring", 212, 22, -2.6], ["ring", 212, 22, 6.6],
-      ["shortcut", "UP", [200, 0, 2], [213.5, 22, 2]], ["shortcut", "DOWN", [213.5, 22, 2], [200, 0, 2]],
-      ["sign", "sign.lift.up", 195.6, 8.8, 2, 90, 11, 1.2], ["sign", "sign.lift.down", 210.4, 30.8, 2, -90, 11, 1.2],
-
-      ["hall", "SignalSteps", "SIGNAL_STEPS", "SIGNAL_IN", { "level": 2 }], ["lantern", 215, 20, -22],
-      ["deck", "Signal", 22, 20, [
-        ["open", 242, 262, -30, 16, { "lamps": 24, "rings": 22 }],
-        ["cover", 210, 234, -4, 8, {}],
+      ["way", "SignalSteps", [200, 0, -46], [240, 22, -46], { "wide": 16, "cover": "r", "coverWide": 8, "level": 2, "skirt": 9 }],
+      ["well", "CarLift", 227, -5, 0, 22, "-x", "+x", { "up": "sign.lift.up", "down": "sign.lift.down", "floor": true }],
+      ["ground", "Signal", 22, [
+        ["open", 240, 245, -38, -30, {}],
         ["cover", 234, 242, -30, 16, {}],
+        ["cover", 240, 245, -54, -30, { "posts": false }],
         ["cover", 242, 262, -30, -20, {}],
-        ["cover", 242, 262, -12, -4, { "look": "glass" }],
-        ["room", 262, 280, -20, 4, { "dir": "-x", "door": -8, "high": 12 }]
-      ], { "piers": -140, "portals": [["SIGNAL_IN", 234, -22, "-x", 7, 9], ["LIFT_TOP", 210, 2, "-x", 12, 10], ["DIVIDE_STAIR", 238, 16, "+z", 7, 9], ["DIVIDE_DROP", 252, -30, "-z", 14, 10]] }],
+        ["open", 242, 270, -20, 16, { "lamps": 24, "rings": 20, "benches": 24 }],
+        ["cover", 242, 270, -12, -4, { "look": "glass" }],
+        ["room", 270, 288, -22, 4, { "dir": "-x", "terminal": "SIGNAL_BOX", "person": ["Rufus", "CafeRegular"], "sign": "sign.signalbox", "goods": ["SortShelf", "Desk", "SortShelf"], "sides": ["GaugeWall", "Safe"], "pool": "UB UC TB UE" }],
+        ["row", 270, 288, 4, 16, { "dir": "-x" }],
+        ["open", 262, 296, -58, -22, { "rings": 20, "lamps": 24, "planters": 22 }]
+      ], { "wall": 26 }],
       ["gate", "TRAM_STAIR", "TRAMSHED", "BRIDGE_MARKET", [238, 22, 12], [238, 22, 20], [234.4, 241.6, 21.4, 31.4, 16, 17.2]],
       ["gate", "TRAM_DROP", "TRAMSHED", "BRIDGE_MARKET", [252, 22, -26], [252, 22, -35], [245, 259, 21.4, 33.4, -31.2, -30], { "leap": true }],
-      ["prop", "MarkEdge", 252, 22, -29.6, 180, {}], ["sign", "sign.divide.down", 252, 33.2, -29.2, 180, 12, 1.2], ["sign", "sign.divide.stair", 238, 31.6, 15.4, 0, 8, 1.2], ["lantern", 252, 32, -25],
-      ["box", "Counter", 268, 270, 22, 25, -13, -3, { "look": "counter" }], ["terminal", "SIGNAL_BOX", 265.4, 22, -8],
-      ["prop", "Desk", 276.6, 22, 0.6, 90, {}], ["prop", "SortShelf", 278.4, 22, -14, -90, {}], ["lantern", 267, 34, -14], ["lantern", 267, 34, -2],
-      ["person", "Rufus", "CafeRegular", 272.4, 22, -8, 90, {}], ["sign", "sign.signalbox", 261.7, 32.8, -8, 90, 11, 1.4],
-      ["prop", "Telescope", 252, 22, 9, 160, {}], ["prop", "Windsock", 260, 22, 13, 0, {}], ["prop", "Bench", 246, 22, 13, 180, {}], ["prop", "Planter", 246, 22, 4, 0, {}],
-      ["checkpoint", "CP_SIGNAL", 238, 22.1, -16, 6, 8], ["sign", "sign.signal", 234.4, 30.4, -22, 90, 7, 1.2],
-
-      ["bounds", 12, 92, -10, 20, -34, -14], ["bounds", 76, 218, -12, 40, -52, 42], ["bounds", 190, 288, 6, 58, -38, 24]
+      ["passage", 240.2, 246, 21, 32, -36, -22], ["prop", "MarkEdge", 252, 22, -29.6, 180, {}], ["sign", "sign.divide.down", 252, 31.4, -29.2, 180, 12, 1.2], ["sign", "sign.divide.stair", 238, 31.6, 15.4, 0, 8, 1.2],
+      ["prop", "Signal", 266, 22, 11, 0, {}], ["prop", "Telescope", 290, 22, -50, 120, {}], ["prop", "Windsock", 268, 22, -52, 0, {}],
+      ["checkpoint", "CP_SIGNAL", 238, 22.1, -20, 5, 8], ["sign", "sign.signal", 245.6, 31.4, -46, 90, 9, 1.3]
     ] }
   ]
 }

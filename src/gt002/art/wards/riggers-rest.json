@@ -1,63 +1,41 @@
 {
   "id": "RIGGERS_REST",
   "district": "CLOUD_HARBOR",
-  "about": "Where the harbour's cables and masts are mended: a yard of masts, the Splice Loft, and the Topmast above it. City axes: x east, z south, y the height of the city. REF-006 A and D, REF-008 A.",
+  "open": true,
+  "pool": "HA HB HD HC",
+  "canopy": "canopy",
+  "about": "Where the riggers of the sky ships live, west of the quay, Topmast above it, and the grand white stair to Sky Capital. City axes: x east, z south, y the height of the city.",
   "sections": [
     { "frame": [0, 0, 0, 0], "do": [
-      ["portal", "FROM_QUAY", -548, 190, 238, "-x", 7, 9],
-      ["gate", "RIGGER_STAIR", "LONG_PIER", "RIGGERS_REST", [-544, 190, 238], [-551, 190, 238], [-548.6, -547.4, 189.4, 199.4, 234.4, 241.6]],
-      ["hall", "RiggerStair", "FROM_QUAY", "YARD_IN", {}], ["lantern", -581, 219, 238],
-      ["deck", "Yard", 230, 22, [
-        ["open", -702, -614, 226, 314, { "rings": 26 }],
-        ["cover", -702, -614, 226, 233, {}],
-        ["cover", -622, -614, 226, 314, { "posts": "False" }],
-        ["cover", -702, -694, 226, 314, {}],
-        ["cover", -702, -614, 306, 314, {}],
-        ["cover", -694, -622, 250, 258, { "look": "glass" }],
-        ["row", -702, -614, 210, 226, { "dir": "+z", "types": ["HC", "HA", "HB", "HD", "HD", "HB"] }],
-        ["row", -702, -672, 314, 330, { "dir": "-z", "types": ["HA", "HB"] }],
-        ["room", -672, -644, 314, 330, { "dir": "-z", "door": -658, "high": 12 }],
-        ["row", -644, -614, 314, 330, { "dir": "-z", "types": ["HB", "HA"] }],
-        ["row", -718, -702, 226, 266, { "dir": "+x", "types": ["HC", "HC"] }],
-        ["cover", -718, -702, 266, 274, {}],
-        ["row", -718, -702, 274, 314, { "dir": "+x", "types": ["HD", "HB", "HB"] }]
-      ], { "piers": -140, "portals": [["YARD_IN", -614, 238, "+x", 7, 9], ["CROW_FOOT", -614, 260, "+x", 14, 10], ["CROW_GATE", -614, 296, "+x", 7, 9], ["CAPITAL_DOOR", -718, 270, "-x", 7, 9]] }],
-      ["posts", "Yard", -621.9, -614.1, 230, 240, 243, 251, 8], ["posts", "Yard", -621.9, -614.1, 230, 240, 269, 291, 11], ["posts", "Yard", -621.9, -614.1, 230, 240, 301, 313.9, 12],
-
-      ["box", "Counter", -664, -652, 230, 233, 320.6, 322.4, { "look": "counter" }], ["terminal", "SPLICE_LOFT", -658, 230, 318],
-      ["prop", "RopeShelf", -666.6, 230, 329, 180, {}], ["prop", "RopeShelf", -657.6, 230, 329, 180, {}], ["prop", "Spools", -648, 230, 327, 0, {}], ["prop", "WindlassHead", -669, 230, 321, 90, {}], ["lantern", -664, 242, 319], ["lantern", -652, 242, 319],
-      ["person", "Tove", "Greengrocer", -658, 230, 325.4, 0, {}], ["sign", "sign.spliceloft", -658, 241, 313.7, 0, 12, 1.4],
-
-      ["prop", "Mast", -676, 230, 282, 0, {}], ["prop", "Mast", -658, 230, 288, 90, { "scale": 1.15 }], ["prop", "Mast", -640, 230, 282, 0, {}], ["prop", "Mast", -676, 230, 240, 90, {}], ["prop", "Mast", -640, 230, 240, 90, {}],
-      ["prop", "Spools", -668, 230, 296, 0, {}], ["prop", "Spools", -648, 230, 298, 90, {}], ["prop", "Winch", -686, 230, 296, 90, {}], ["prop", "Lashed", -630, 230, 268, 90, {}], ["prop", "Cart", -652, 230, 268, 10, {}], ["prop", "KiteFrame", -688, 230, 272, 90, {}], ["prop", "CrateStack", -628, 230, 300, 0, {}], ["prop", "Bench", -658, 230, 263, 0, {}], ["prop", "Clothesline", -660, 230, 241, 0, {}],
-      ["prop", "Bunting", -658, 250, 245, 90, {}], ["prop", "Bunting", -658, 250, 280, 90, {}],
-      ["lamp", -684, 230, 262], ["lamp", -632, 230, 246], ["lamp", -632, 230, 290], ["lamp", -684, 230, 302], ["lamp", -658, 230, 278],
-      ["lantern", -618, 240, 246], ["lantern", -618, 240, 280], ["lantern", -618, 240, 308], ["lantern", -658, 240, 254], ["lantern", -698, 240, 246], ["lantern", -698, 240, 290], ["lantern", -658, 240, 310], ["lantern", -658, 240, 229.6], ["lantern", -710, 240, 270],
-      ["checkpoint", "CP_RIGGERS_REST", -626, 230.1, 229.5, 8, 6], ["person", "Splicer", "TownsfolkSimple", -690, 230, 311.4, 0, { "groups": ["Person1"] }], ["person", "Climber", "TownsfolkSimple", -699.4, 230, 255, -90, { "groups": ["Person3"] }],
-      ["sign", "sign.to.capital", -701.6, 240.6, 270, -90, 7, 1.1],
-      ["gate", "WHITE_LIFT", "RIGGERS_REST", "WHITE_STAIRS", [-714, 230, 270], [-721, 230, 270], [-718.6, -717.4, 229.4, 239.4, 266.4, 273.6]], ["sign", "sign.riggers", -613.6, 240.2, 238, 90, 8, 1.2], ["sign", "sign.to.topmast", -622.4, 240.6, 296, 90, 7, 1.1],
-
-      ["floor", "CrowFoot", -614, -594, 230, 252, 268, {}],
-      ["drop", "CrowsLift", -614, -594, 230, 272, 252, 268, [["-x", 253, 267, 229, 240], ["+x", 253, 267, 259, 271]], { "ground": true }],
-      ["ring", -616, 230, 254.4], ["ring", -616, 230, 265.6], ["ring", -592, 260, 254.4], ["ring", -592, 260, 265.6],
-      ["shortcut", "UP", [-609, 230, 260], [-589, 260, 260]], ["shortcut", "DOWN", [-589, 260, 260], [-609, 230, 260]],
-      ["sign", "sign.crow.up", -614.4, 240.8, 260, 90, 11, 1.2], ["sign", "sign.crow.down", -593.6, 270.6, 260, -90, 11, 1.2],
-
-      ["hall", "CrowWalk", "CROW_GATE", "CROW_STAIR", { "lap": 0.4 }],
-      ["tower", "Crow", -590, 300, 230, 260, [[0, "-x", "CROW_STAIR", 7, 296], [4, "-z", "CROW_TOP", 7, -587]], { "head": 11, "mat": "", "start": 2 }],
-      ["hall", "CrowLanding", "CROW_TOP", "CROW_IN", { "lap": 0.4 }],
-      ["deck", "Topmast", 260, 20, [
-        ["open", -594, -554, 240, 280, { "mat": "WoodDark" }],
-        ["cover", -594, -580, 240, 280, { "high": 12, "posts": "False", "mat": "WoodDark" }],
-        ["cover", -580, -572, 257, 265, { "look": "glass", "mat": "WoodDark" }],
-        ["room", -572, -554, 250, 272, { "dir": "-x", "door": 261, "high": 12 }]
-      ], { "portals": [["CROW_TOP_SHAFT", -594, 260, "-x", 14, 11], ["CROW_IN", -587, 280, "+z", 7, 9]] }],
-      ["box", "Counter", -565.6, -563.8, 260, 263, 256, 266, { "look": "counter" }], ["terminal", "TOPMAST", -568.2, 260, 261],
-      ["prop", "Desk", -556.6, 260, 268, -90, {}], ["prop", "Telescope", -575, 260, 244, 200, {}], ["prop", "Windsock", -564, 260, 244.4, 0, {}], ["prop", "RooflightHead", -563, 280, 261, 0, {}], ["prop", "Bench", -562, 260, 276.6, 180, {}], ["lantern", -566, 272, 255], ["lantern", -587, 272, 246], ["lantern", -587, 272, 274],
-      ["person", "Aldo", "CafeRegular", -560.4, 260, 261, 90, {}], ["sign", "sign.topmast", -572.3, 270.8, 261, 90, 10, 1.4],
-      ["checkpoint", "CP_TOPMAST", -587, 260.1, 245, 8, 7], ["ring", -577, 260, 251], ["ring", -577, 260, 271],
-
-      ["bounds", -622, -546, 180, 246, 230, 246], ["bounds", -726, -606, 216, 260, 202, 338], ["bounds", -618, -546, 222, 292, 232, 316]
+      ["gate", "RIGGER_STAIR", "LONG_PIER", "RIGGERS_REST", [-607, 96, 284], [-614, 96, 284], [-611.2, -609.9, 95.4, 107, 262, 288]],
+      ["way", "RiggerRamp", [-610.6, 96, 275], [-700, 128, 275], { "wide": 26, "cover": "r", "coverWide": 10, "level": 3, "lamps": 28, "rings": 30, "arches": 40, "span": 30 }],
+      ["ground", "Rest", 128, [
+        ["cover", -712, -700, 262, 370, {}],
+        ["open", -808, -712, 274, 358, { "lamps": 28, "rings": 32, "trees": 30, "benches": 30, "bollards": 40 }],
+        ["cover", -820, -700, 262, 274, {}], ["cover", -820, -808, 274, 358, {}], ["cover", -820, -700, 358, 370, {}],
+        ["row", -820, -776, 370, 386, { "dir": "-z" }],
+        ["room", -776, -750, 370, 388, { "dir": "-z", "terminal": "SPLICE_LOFT", "person": ["Tove", "Greengrocer"], "sign": "sign.spliceloft", "goods": ["RopeShelf", "Spools", "RopeShelf"], "sides": ["RopeDrum", "Spools"], "pool": "HA HB HD" }],
+        ["row", -750, -700, 370, 386, { "dir": "-z" }]
+      ], { "wall": 44 }],
+      ["prop", "Mast", -760, 128, 316, 0, {}], ["prop", "RopeWalk", -790, 128, 322, 90, {}], ["prop", "RopeDrum", -736, 128, 340, 0, {}], ["prop", "NetRack", -728, 128, 300, 0, {}],
+      ["prop", "SkyShip", -868, 124, 320, 90, {}],
+      ["checkpoint", "CP_RIGGERS_REST", -740, 128.1, 364, 8, 6], ["person", "Splicer", "TownsfolkSimple", -806, 128, 364, 0, { "groups": ["Person1"] }],
+      ["sign", "sign.riggers", -712.6, 138.4, 284, -90, 10, 1.4], ["sign", "sign.to.topmast", -764, 138.4, 262.6, 180, 9, 1.3],
+      ["way", "TopmastSteps", [-764, 128, 262], [-764, 180, 180], { "wide": 24, "cover": "l", "coverWide": 10, "level": 3, "skirt": 14, "lamps": 28 }],
+      ["well", "CrowsNest", -720, 255, 128, 180, "+z", "-z", { "up": "sign.crow.up", "down": "sign.crow.down", "floor": true }],
+      ["ground", "Topmast", 180, [
+        ["cover", -730, -710, 180, 248, {}],
+        ["cover", -820, -700, 168, 180, {}],
+        ["open", -808, -712, 92, 168, { "lamps": 28, "rings": 32, "trees": 30, "benches": 30, "planters": 34 }],
+        ["cover", -712, -700, 80, 168, {}], ["cover", -820, -808, 80, 168, {}], ["cover", -808, -712, 80, 92, {}],
+        ["row", -820, -778, 64, 80, { "dir": "+z" }],
+        ["room", -778, -752, 62, 80, { "dir": "+z", "terminal": "TOPMAST", "person": ["Aldo", "CafeRegular"], "sign": "sign.topmast", "goods": ["RopeShelf", "Desk", "SortShelf"], "sides": ["Windsock", "GaugeWall"], "pool": "HA HB HD" }],
+        ["row", -752, -700, 64, 80, { "dir": "+z" }]
+      ], { "wall": 48 }],
+      ["prop", "Mast", -742, 180, 130, 0, {}], ["prop", "Fountain", -776, 180, 130, 0, {}], ["prop", "WatchTower", -724, 180, 106, 0, {}],
+      ["checkpoint", "CP_TOPMAST", -790, 180.1, 174, 8, 6], ["person", "Climber", "TownsfolkSimple", -706, 180, 120, -90, { "groups": ["Person3"] }],
+      ["sign", "sign.to.capital", -819.4, 190.4, 139, -90, 10, 1.4],
+      ["gate", "WHITE_LIFT", "RIGGERS_REST", "WHITE_STAIRS", [-817, 180, 139], [-824, 180, 139], [-821.2, -819.9, 179.4, 192, 114, 146]]
     ] }
   ]
 }

@@ -122,7 +122,7 @@ public class Raster
     // What reaches behind the eye is cut at the near plane and painted as one or two smaller triangles.
     void Clip(float[] s, int[] t, Item it, float[] depth, float[] pix, int wide, int high, int top, int bottom, float focal, float ex, float ey, float ez, bool glass, float hazeFrom, float hazeTo)
     {
-        const float near = 0.3f; GltfMesh from = it.Mesh, m = new GltfMesh(); List<float[]> world = new List<float[]>(); bool paint = from.Colors.Count > 0;
+        const float near = 0.3f; GltfMesh from = it.Mesh, m = new GltfMesh(); List<float[]> world = new List<float[]>(); bool paint = from.Colors.Count > 0; m.HasColor = from.HasColor;
         for (int i = 0; i < 3; i++)
         {
             int p = t[i], q = t[(i + 1) % 3]; float dp = s[p * 6 + 2], dq = s[q * 6 + 2]; if (dp > near) Cut(from, m, world, s, p, q, 0, paint); if ((dp > near) != (dq > near)) Cut(from, m, world, s, p, q, (near + 0.001f - dp) / (dq - dp), paint);

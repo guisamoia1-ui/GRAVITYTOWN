@@ -308,6 +308,28 @@ public class WardCheck
         return Math.Abs(j - b / layer) <= 1 && (Math.Abs(slope) < 0.02 || flat < 40);
     }
 
+    // Open wards stand on their own plans: what one builds must not stand in the streets of another. A box of one ward that
+    // reaches into the room above a floor of the other is told, once for every pair of names.
+    public static List<string> Overlaps(List<WardPlan> plans)
+    {
+        List<string> said = new List<string>(); HashSet<string> seen = new HashSet<string>();
+        for (int a = 0; a < plans.Count; a++) for (int b = 0; b < plans.Count; b++)
+            {
+                if (a == b) continue; WardPlan p = plans[a], q = plans[b];
+                foreach (WardPiece f in q.Pieces)
+                {
+                    if (f.Kind != "FLOOR") continue; double[] r = f.Reach(0); double top = f.F.O[1] + r[1];
+                    foreach (WardPiece s in p.Pieces)
+                    {
+                        if (!s.Solid) continue; double[] t = s.Reach(0); double dx = r[0] + t[0] - Math.Abs(f.F.O[0] - s.F.O[0]), dz = r[2] + t[2] - Math.Abs(f.F.O[2] - s.F.O[2]); if (dx < 1.5 || dz < 1.5) continue;
+                        double lo = s.F.O[1] - t[1], hi = s.F.O[1] + t[1]; if (s.Kind == "RAMP") { double[] l = s.Local(new double[] { f.F.O[0], s.F.O[1], f.F.O[2] }); if (Math.Abs(l[0]) > s.X + f.X && Math.Abs(l[2]) > s.Z + f.Z) continue; }
+                        if (hi < top + 0.6 || lo > top + 8) continue; string key = p.Id + " " + s.Name + " in " + q.Id + " " + f.Name; if (seen.Add(key)) said.Add("overlap: " + key + " " + Text(new double[] { Math.Max(f.F.O[0] - r[0], s.F.O[0] - t[0]), Math.Max(top, lo), Math.Max(f.F.O[2] - r[2], s.F.O[2] - t[2]) }) + " " + dx.ToString("0", CultureInfo.InvariantCulture) + " x " + dz.ToString("0", CultureInfo.InvariantCulture));
+                    }
+                }
+            }
+        return said;
+    }
+
     public string RoutesLuau()
     {
         StringBuilder s = new StringBuilder(); s.Append("\t").Append(plan.Id).Append(" = {\n");

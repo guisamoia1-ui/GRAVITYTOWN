@@ -201,7 +201,7 @@ public partial class WardPlan
             double[] b = Row(item); for (int i = 0; i < 6; i++) b[i] *= m.S[i % 3]; double[] c = f.Point(new double[] { b[0], b[1], b[2] });
             Pieces.Add(new WardPiece { Kind = "BOX", Name = name, F = KitFrame.Facing(c[0], c[1], c[2], yaw + turn, false), X = b[3] / 2, Y = b[4] / 2, Z = b[5] / 2 });
         }
-        Modules.Add(m);
+        Modules.Add(m); Shelter(name, f, yaw + turn, m.S);
     }
     void Ring(double x, double y, double z)
     {
@@ -582,6 +582,17 @@ public partial class WardPlan
     static string N(double v) { v = Math.Round(v, 4); if (v == 0) v = 0; return v.ToString("0.####", CultureInfo.InvariantCulture); }
     static string List(params double[] v) { string[] s = new string[v.Length]; for (int i = 0; i < v.Length; i++) s[i] = N(v[i]); return "[" + string.Join(",", s) + "]"; }
     static string Q(string s) { return "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\""; }
+    // What is solid within some studs of a point, for the one who writes the plan.
+    public List<string> Around(double x, double y, double z, double studs)
+    {
+        List<string> list = new List<string>();
+        foreach (WardPiece p in Pieces)
+        {
+            if (!p.Solid && p.Kind != "ZONE") continue; double[] q = p.Local(new double[] { x, y, z }); if (Math.Abs(q[0]) > p.X + studs || Math.Abs(q[1]) > p.Y + studs || Math.Abs(q[2]) > p.Z + studs) continue; double[] r = p.Reach(0);
+            list.Add("  " + p.Kind + " " + p.Name + " x " + N(p.F.O[0] - r[0]) + ".." + N(p.F.O[0] + r[0]) + " y " + N(p.F.O[1] - r[1]) + ".." + N(p.F.O[1] + r[1]) + " z " + N(p.F.O[2] - r[2]) + ".." + N(p.F.O[2] + r[2]));
+        }
+        return list;
+    }
     static string CFrameOf(KitFrame f) { string[] s = new string[12]; for (int r = 0; r < 3; r++) { s[r] = N(f.O[r]); s[3 + r * 3] = R(f.R[r]); s[4 + r * 3] = R(f.U[r]); s[5 + r * 3] = R(f.W[r]); } return "[" + string.Join(",", s) + "]"; }
     static string R(double v) { v = Math.Round(v, 6); if (v == 0) v = 0; return v.ToString("0.######", CultureInfo.InvariantCulture); }
 

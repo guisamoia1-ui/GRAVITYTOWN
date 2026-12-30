@@ -38,6 +38,7 @@ public static partial class OldUptown
             case "HallLunette": HallLunette(k); return true;
             case "HallWall": HallWall(k, false); return true;
             case "HallWallDoor": HallWall(k, true); return true;
+            case "HallArch": HallArch(k); return true;
             case "HallGalleryEast": GalleryEast(k, 0); return true;
             case "HallGalleryEastBridge": GalleryEast(k, 8); return true;
             case "HallGalleryWest": GalleryWest(k, 0, 0); return true;
@@ -240,6 +241,15 @@ public static partial class OldUptown
         // pier, cornice
         foreach (double u in new double[] { 0, wide }) { double e = u == 0 ? 0 : -1.7; k.Box(Ashlar, u + e, 0, 0, u + e + 1.7, Spring - 3, 1.0, "bdt"); k.Box(Trim, u + e - (u == 0 ? 0 : 0.25), 0, 0, u + e + 1.7 + (u == 0 ? 0.25 : 0), 3, 1.35, "bd"); k.Box(Trim, u + e - (u == 0 ? 0 : 0.25), Spring - 3, 0, u + e + 1.7 + (u == 0 ? 0.25 : 0), Spring - 1.8, 1.4, "b"); }
         k.Box(Trim, 0, 24.0, 0, wide, 24.7, 0.45, "b"); k.Box(Trim, 0, Spring - 1.8, 0, wide, Spring - 0.8, 0.9, "b"); k.Box(Trim, 0, Spring - 0.8, 0, wide, Spring, 1.5, "b"); for (int i = 0; i < 12; i++) k.Box(Trim, i * 2 + 0.7, Spring - 2.6, 0, i * 2 + 1.3, Spring - 1.8, 0.8, "bt");
+    }
+
+    // The same wall with a great open arch below the gallery: the way to Station Square (D-ART-04).
+    static void HallArch(CityKit k)
+    {
+        const double wide = Rows; List<Opening> holes = new List<Opening>(); Opening window = new Opening(5.4, 18.6, 25.5, 42.6, 6.6), arch = new Opening(3, 21, 0, 18.4, 9); holes.Add(window); holes.Add(arch); k.Wall(Ashlar, 0, 0, wide, Spring, 0, holes); foreach (Opening o in holes) k.Reveal(Trim, o, 0, 1.7, true);
+        KitFrame f = k.F; double[] at = f.Point(V(wide, 0, -1.7)); k.F = new KitFrame(at[0], at[1], at[2], f.U, f.Turn(V(0, 0, -1))); List<Opening> back = new List<Opening>(); foreach (Opening o in holes) back.Add(new Opening(wide - o.U1, wide - o.U0, o.V0, o.V1, o.Rise)); k.Wall(Ashlar, 0, -2, wide, Spring, 0, back); foreach (Opening o in back) RingBothArch(k, o); k.Box(Trim, 0, Spring - 1.4, 0, wide, Spring, 0.8, "b"); k.Box(Trim, -1.6, -2, 0, 1.6, Spring - 1.4, 1.1, "bd"); k.Box(Trim, 0, 20.4, 0, wide, 21.6, 0.7, "b"); k.F = f;
+        GlazedArch(k, window, -0.95, 6); foreach (Opening o in holes) RingBothArch(k, o); foreach (double u in new double[] { 1.5, 22.5 }) { k.Bar(Dark, V(u, 10.5, 0), V(u, 10.5, 1.6), 0.2); k.Lantern(u, 10.5, 1.5, 0.3, 1.3); } foreach (double a in new double[] { 0, 21.2 }) k.Box(Trim, a, 0, 0, a + 2.8, 2.2, 0.55, "bd");
+        foreach (double u in new double[] { 0, wide }) { double e = u == 0 ? 0 : -1.7; k.Box(Ashlar, u + e, 0, 0, u + e + 1.7, Spring - 3, 1.0, "bdt"); k.Box(Trim, u + e, 0, 0, u + e + 1.7, 3, 1.35, "bd"); k.Box(Trim, u + e, Spring - 3, 0, u + e + 1.7, Spring - 1.8, 1.4, "b"); } k.Box(Trim, 0, 24.0, 0, wide, 24.7, 0.45, "b"); k.Box(Trim, 0, Spring - 1.8, 0, wide, Spring - 0.8, 0.9, "b"); k.Box(Trim, 0, Spring - 0.8, 0, wide, Spring, 1.5, "b"); for (int i = 0; i < 12; i++) k.Box(Trim, i * 2 + 0.7, Spring - 2.6, 0, i * 2 + 1.3, Spring - 1.8, 0.8, "bt");
     }
 
     static void RingBothArch(CityKit k, Opening o)

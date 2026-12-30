@@ -21,7 +21,7 @@ Set-StrictMode -Version 2
 $root = Split-Path -Parent $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $pieceLength = 180000
-Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'RoofWalk.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'OpenTown.cs', 'WardCheck.cs', 'WardArt.cs', 'OpenArt.cs', 'Landmarks.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs', 'HookKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Web.Extensions
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'RoofWalk.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'OpenTown.cs', 'WardCheck.cs', 'WardArt.cs', 'OpenArt.cs', 'Landmarks.cs', 'FarArt.cs', 'Rock.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs', 'HookKit.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Web.Extensions
 
 $catalog = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/catalog.json'), $utf8) | ConvertFrom-Json
 $districtFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/districts') -Filter '*.json' | Sort-Object Name)
@@ -218,11 +218,12 @@ foreach ($name in $catalog.kit.compositions) { Add-Drawing $name ([OldUptown]::B
 [OldUptown]::LoadKit((Join-Path $root 'src/gt002/art/ward-kit.json'))
 $wardWorld = Join-Path $target 'wards'; $wardRules = Join-Path $target 'ward-rules'
 foreach ($folder in $wardWorld, $wardRules) { if (Test-Path -LiteralPath $folder) { Remove-Item -LiteralPath $folder -Recurse -Force }; New-Item -ItemType Directory -Force $folder | Out-Null }
-$atlas = New-Object Text.StringBuilder; $routes = New-Object Text.StringBuilder; $library = New-Object Collections.Generic.SortedSet[string]; $wards = [ordered]@{}
+$open = New-Object "Collections.Generic.List[WardPlan]"; $others = New-Object "Collections.Generic.List[WardPlan]"; $atlas = New-Object Text.StringBuilder; $routes = New-Object Text.StringBuilder; $library = New-Object Collections.Generic.SortedSet[string]; $wards = [ordered]@{}
 foreach ($file in $planFiles) {
     $plan = [WardPlan]::Load($file.FullName)
     $check = New-Object WardCheck $plan, $null
-    $check.Closed(); $check.Residents(); $check.Reachable()
+    if (-not $plan.Open) { $check.Closed() } # an open ward has no nets: its rails, covers and rock keep people safe
+    $check.Residents(); $check.Reachable(); if ($plan.Open) { $open.Add($plan) } elseif ($plan.District -eq "THE_DIVIDE" -or $plan.Below) { $others.Add($plan) }
     if ($check.Problems.Count) { throw "$($file.Name): $($check.Problems -join '; ')" }
     Add-Drawing "Shell$($plan.Id)" ([OldUptown]::Shell($plan)) $false $shelf
     Add-Drawing "Far$($plan.Id)" ([OldUptown]::Silhouette($plan)) $true $shelf
@@ -233,6 +234,11 @@ foreach ($file in $planFiles) {
     [IO.File]::WriteAllText((Join-Path $data "Ward.$($plan.Id).txt"), $plan.PackJson($null), $utf8)
     [void]$atlas.Append($plan.AtlasLuau($check.GraphLuau())); [void]$routes.Append($check.RoutesLuau()); $wards[$plan.Id] = 1
 }
+# --- the rock of the islands: Terrain in the place, and a coarse mesh inside it for whoever is too far away to be sent it
+$rock = [Rock]::Grow($root, $open, $others)
+[IO.File]::WriteAllText((Join-Path $target "terrain.txt"), [Convert]::ToBase64String($rock.SmoothGrid()), $utf8)
+$mass = New-Object CityKit; $rock.DrawFar($mass); Add-Drawing "IslandRock" $mass $true $shelf; [void]$homePack.Add("IslandRock")
+[void]$report.Add(("  rock: {0} x {1} x {2} cubes, {3} solid" -f $rock.NX, $rock.NY, $rock.NZ, $rock.Solid))
 foreach ($name in $library) { Add-Drawing $name ([OldUptown]::Module($name)) $false $shelf }
 foreach ($name in [OldUptown]::Equipment) { Add-Drawing $name ([OldUptown]::DrawEquipment($name)) $false }
 foreach ($picture in Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/pictures') -Filter '*.jpg' | Sort-Object Name) { Add-Texture $picture.BaseName ([IO.File]::ReadAllBytes($picture.FullName)) 512 } # real views of the game, for the screen where a side is chosen

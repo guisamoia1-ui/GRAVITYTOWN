@@ -345,16 +345,23 @@ public static partial class OldUptown
         k.F = KitFrame.Facing(0, 0, 0, 0, false);
     }
 
-    // The golden safety net of REF-U01 over the lab's own barrier (y 92.5).
+    // The glass roof over the upper street, on the lab's own barrier (y 92.5): iron arches, ridges of clear glass and slim masts,
+    // like the station of WORLD-04 A. Nothing hangs between the street and the sky (D-ART-02).
     static void Net(CityKit k)
     {
-        k.F = KitFrame.Facing(0, 0, 0, 0, false);
-        for (double x = -50; x <= 54.1; x += 5.2) k.Bar(CityKit.Brass, V(x, 91.9, -44), V(x, 91.9, 44), x == -50 || x > 53 ? 0.5 : 0.14);
-        for (double z = -44; z <= 44.1; z += 5.5) k.Bar(CityKit.Brass, V(-50, 91.9, z), V(54, 91.9, z), Math.Abs(z) > 43 ? 0.5 : 0.14);
-        // masts on the roofs behind the lanes, and the cables that carry the net between them
-        foreach (double x in new double[] { -50, 2, 54 }) foreach (double z in new double[] { -46.5, 46.5 }) Mast(k, x, z, x == 2 && z > 0 ? 83 : -8, 97, 1.6); // the middle one of the south stands on the vault of the terminal
-        foreach (double z in new double[] { -46.5, 46.5 }) { Carrier(k, V(-50, 97.5, z), V(2, 97.5, z), 4.2, 92.1, 8); Carrier(k, V(2, 97.5, z), V(54, 97.5, z), 4.2, 92.1, 8); }
-        foreach (double x in new double[] { -50, 2, 54 }) Carrier(k, V(x, 97.5, -46.5), V(x, 97.5, 46.5), 4.8, 92.1, 12);
+        k.F = KitFrame.Facing(0, 0, 0, 0, false); const double y = 91.7, x0 = -56, x1 = 54, z0 = -44, z1 = 44; const int bays = 4; double wide = (z1 - z0) / bays;
+        for (int b = 0; b <= bays; b++) { double z = z0 + wide * b; k.Box(CityKit.Petrol, x0, y - 0.9, z - 0.45, x1, y + 0.3, z + 0.45); k.Box(CityKit.Brass, x0, y + 0.3, z - 0.6, x1, y + 0.5, z + 0.6); }
+        for (int n = 0; n <= 8; n++)
+        {
+            double x = x0 + (x1 - x0) * n / 8; for (int b = 0; b < bays; b++)
+            {
+                double c = z0 + wide * (b + 0.5); double[] last = V(x, y, c - wide / 2); for (int i = 1; i <= 8; i++) { double a = Math.PI * i / 8; double[] now = V(x, y + 7 * Math.Sin(a), c - Math.Cos(a) * wide / 2); k.Bar(CityKit.Petrol, last, now, n == 0 || n == 8 ? 0.6 : 0.34); last = now; }
+                k.Bar(CityKit.Petrol, V(x, y - 0.2, c - wide / 2), V(x, y - 0.2, c + wide / 2), 0.24); if (n == 8) continue; double xb = x0 + (x1 - x0) * (n + 1) / 8;
+                for (int i = 0; i < 8; i++) { double a = Math.PI * i / 8, e = Math.PI * (i + 1) / 8; double[] p = V(x, y + 7 * Math.Sin(a), c - Math.Cos(a) * wide / 2), q = V(x, y + 7 * Math.Sin(e), c - Math.Cos(e) * wide / 2); k.Face("Glass", p, V(xb, p[1], p[2]), V(xb, q[1], q[2]), q); }
+            }
+        }
+        for (int b = 0; b < bays; b++) { double c = z0 + wide * (b + 0.5); k.Bar(CityKit.Copper, V(x0, y + 7.1, c), V(x1, y + 7.1, c), 0.5); foreach (double x in new double[] { x0, x1 }) { k.Tube(CityKit.Brass, V(x, y + 7, c), V(x, y + 10, c), 0.16, 0.06, 6, true); k.Ball(CityKit.Brass, x, y + 8, c, 0.5, 0.5, 0.5, 8, 5); } }
+        foreach (double x in new double[] { -50, 2, 54 }) foreach (double z in new double[] { -46.5, 46.5 }) { Mast(k, x, z, x == 2 && z > 0 ? 83 : -8, 97, 1.6); k.Bar(CityKit.Petrol, V(x, y, z), V(x, y, z > 0 ? 44 : -44), 0.6); } // the middle one of the south stands on the vault of the terminal
     }
 
     // Quarter arch between a post and the beam over it, to the right (side 1) or the left.

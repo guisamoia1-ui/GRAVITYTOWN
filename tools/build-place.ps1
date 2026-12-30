@@ -153,7 +153,7 @@ function Add-Attributes($attributes) {
     Add-Line "<BinaryString name=`"AttributesSerialize`">$([Convert]::ToBase64String($stream.ToArray()))</BinaryString>"
 }
 
-function Open-Item([string]$className, [string]$name, $properties, $attributes, [string]$source) {
+function Open-Item([string]$className, [string]$name, $properties, $attributes, [string]$source, [string]$terrain) {
     $script:referent++
     $script:instanceCount++
     Add-Line "<Item class=`"$className`" referent=`"RBX$($script:referent)`">"
@@ -161,6 +161,7 @@ function Open-Item([string]$className, [string]$name, $properties, $attributes, 
     Add-Line "<string name=`"Name`">$([System.Security.SecurityElement]::Escape($name))</string>"
     if ($null -ne $properties) { foreach ($entry in $properties.PSObject.Properties) { Add-Property $className $entry.Name $entry.Value } }
     if ($null -ne $attributes) { Add-Attributes $attributes }
+    if ($terrain) { Add-Line $terrain }
     if ($source) {
         $safe = $source.Replace(']]>', ']]]]><![CDATA[>')
         Add-Line "<ProtectedString name=`"Source`"><![CDATA[$safe]]></ProtectedString>"
@@ -288,7 +289,15 @@ function Add-ProjectNode($node, [string]$name) {
     }
     $className = Get-Field $node '$className'
     if ($null -eq $className) { throw "'$name' needs `$className or `$path" }
-    Open-Item $className $name (Get-Field $node '$properties') (Get-Field $node '$attributes') ''
+    # the rock of the islands (tools/art/Rock.cs) and the colours of its materials, in the order of the engine
+    $terrain = ''; $grid = Get-Field $node '$smoothGrid'
+    if ($null -ne $grid) {
+        $order = 'Grass', 'Slate', 'Concrete', 'Brick', 'Sand', 'WoodPlanks', 'Rock', 'Glacier', 'Snow', 'Sandstone', 'Mud', 'Basalt', 'Ground', 'CrackedLava', 'Asphalt', 'Cobblestone', 'Ice', 'LeafyGrass', 'Salt', 'Limestone', 'Pavement'
+        $colours = Get-Field $node '$materialColors'; $bytes = New-Object byte[] 69
+        for ($i = 0; $i -lt $order.Count; $i++) { $hex = Get-Field $colours $order[$i]; if ($null -eq $hex) { $hex = '#8a8a8a' }; for ($c = 0; $c -lt 3; $c++) { $bytes[6 + $i * 3 + $c] = [Convert]::ToByte($hex.Substring(1 + $c * 2, 2), 16) } }
+        $terrain = "<BinaryString name=`"MaterialColors`">$([Convert]::ToBase64String($bytes))</BinaryString>`n<BinaryString name=`"SmoothGrid`">$([IO.File]::ReadAllText((Join-Path $root $grid), $utf8))</BinaryString>"
+    }
+    Open-Item $className $name (Get-Field $node '$properties') (Get-Field $node '$attributes') '' $terrain
     Add-ProjectChildren $node
     Close-Item
 }

@@ -29,8 +29,7 @@
     { "name": "LowerDock", "asset": "LowerDock", "position": [0, 0, 0], "yaw": 0, "colliders": [
       [20, -68.4, -29.7, 67.4, 3.2, 0.5], [20, -68.4, 29.7, 67.4, 3.2, 0.5], [-13.7, -68.4, 0, 0.5, 3.2, 59.4], [53.7, -68.4, 0, 0.5, 3.2, 59.4],
       [14, -68.9, -12, 2.4, 2.2, 2.4], [14, -68.9, 12, 2.4, 2.2, 2.4], [-10, -68.9, -20, 2.4, 2.2, 2.4], [-10, -68.9, 20, 2.4, 2.2, 2.4], [48, -68.9, -20, 2.4, 2.2, 2.4], [48, -68.9, 20, 2.4, 2.2, 2.4] ] },
-    { "name": "SkylineTown", "asset": "SkylineTown", "position": [0, 0, 0], "yaw": 0, "colliders": [] },
-    { "name": "SkylineCapital", "asset": "SkylineCapital", "position": [0, 0, 0], "yaw": 0, "colliders": [] },
+    { "name": "IslandRock", "asset": "IslandRock", "position": [0, 0, 0], "yaw": 0, "colliders": [] },
     { "name": "TownGate", "asset": "TerminalGate", "position": [0, 0, 0], "yaw": 0, "colliders": [
       [18, 6.3, -6.9, 6, 12.6, 2.8], [18, 6.3, 6.9, 6, 12.6, 2.8], [18, 11.7, 0, 5.6, 5.4, 11.2], [18, 16.4, 0, 3.6, 4.6, 4.8], [15, 1.6, -11.5, 0.4, 3.2, 6.4], [15, 1.6, 11.5, 0.4, 3.2, 6.4] ] },
     { "name": "StreetLamp1", "asset": "StreetLamp", "position": [-46.5, 0, -11.6], "yaw": 0, "colliders": [[0, 3.4, 0, 0.5, 6.8, 0.5]] },

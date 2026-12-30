@@ -28,6 +28,7 @@ public partial class WardPlan
         {
             case "ground": GroundOf((string)a[1], D(a[2]), (object[])a[3], o); return true;
             case "way": Way((string)a[1], Row(a[2]), Row(a[3]), o); return true;
+            case "well": Well((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), (string)a[6], (string)a[7], o); return true;
             case "passage": Passage(D(a[1]), D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6])); return true;
             case "islet": { double[] p = frame.Point(new double[] { D(a[1]), D(a[2]), D(a[3]) }); Islets.Add(new double[] { p[0], p[1], p[2], D(a[4]), D(a[5]) }); return true; }
             // a drawn thing of the shell without a body of its own: kind of look, box
@@ -37,6 +38,41 @@ public partial class WardPlan
     }
 
     void Passage(double x0, double x1, double y0, double y1, double z0, double z1) { WardPiece p = Box("PASSAGE", "Passage", x0, x1, y0, y1, z0, z1, null); Pieces.Remove(p); Passages.Add(p); }
+
+    // A gravity well: a shaft of glass and brass hoops between two terraces. One rises in it when the city turns UP, falls in
+    // it, or climbs it with the hook: the quick way beside the covered stairs, and the risky one for a fragile box. foot and
+    // head: the sides on which its doors are. Options: half (7), floor: true where no terrace is below, up and down: the
+    // names of its signs.
+    void Well(string name, double cx, double cz, double y0, double y1, string foot, string head, Dictionary<string, object> o)
+    {
+        double h = Num(o, "half", 7), top = y1 + 11; Func<string, double, double, double[]> door = delegate(string side, double a, double b) { return side[1] == 'x' ? new double[] { cz - h, cz + h } : new double[] { cx - h, cx + h }; };
+        double[] d0 = door(foot, 0, 0), d1 = door(head, 0, 0); Drop(name, cx - h, cx + h, y0, top, cz - h, cz + h, new object[] { new object[] { foot, d0[0], d0[1], y0 - 1, y0 + 10 }, new object[] { head, d1[0], d1[1], y1 - 1, top } }, Plain2("ground", true));
+        if (Yes(o, "floor")) { Dictionary<string, object> f = new Dictionary<string, object>(); f["rock"] = true; Floor(name + "Foot", cx - h, cx + h, y0, cz - h, cz + h, f); }
+        Action<string, double, object, double> dress = delegate(string side, double y, object sign, double s)
+        {
+            double dx = side == "+x" ? 1 : side == "-x" ? -1 : 0, dz = side == "+z" ? 1 : side == "-z" ? -1 : 0, ux = Math.Abs(dz), uz = Math.Abs(dx); Passage(cx + dx * h - (ux > 0 ? h - 0.6 : 3), cx + dx * h + (ux > 0 ? h - 0.6 : 3), y - 1, y + 10, cz + dz * h - (uz > 0 ? h - 0.6 : 3), cz + dz * h + (uz > 0 ? h - 0.6 : 3));
+            foreach (double e in new double[] { -1, 1 }) Ring(cx + dx * (h + 1.6) + ux * e * (h - 1.4), y, cz + dz * (h + 1.6) + uz * e * (h - 1.4)); if (sign != null) Run(new object[] { "sign", sign, cx + dx * (h + 0.7), y + 9.6, cz + dz * (h + 0.7), Turn(side) + 180, 11, 1.2, new Dictionary<string, object>() });
+        };
+        object v; dress(foot, y0, o.TryGetValue("up", out v) ? v : null, 0); dress(head, y1, o.TryGetValue("down", out v) ? v : null, 0);
+        double[] low = { cx + (foot[1] == 'x' ? (foot[0] == '+' ? 1 : -1) * (h - 3) : 0), y0, cz + (foot[1] == 'z' ? (foot[0] == '+' ? 1 : -1) * (h - 3) : 0) }, high = { cx + (head[1] == 'x' ? (head[0] == '+' ? 1 : -1) * (h + 3.5) : 0), y1, cz + (head[1] == 'z' ? (head[0] == '+' ? 1 : -1) * (h + 3.5) : 0) };
+        object[] l = { low[0], low[1], low[2] }, t = { high[0], high[1], high[2] }; Run(new object[] { "shortcut", "UP", l, t }); Run(new object[] { "shortcut", "DOWN", t, l });
+    }
+    static Dictionary<string, object> Plain2(string key, object value) { Dictionary<string, object> d = new Dictionary<string, object>(); d[key] = value; return d; }
+
+    // Halls one can walk into: stable air under their roofs. Name -> the box, from the ground up.
+    static readonly Dictionary<string, double[]> Shelters = new Dictionary<string, double[]> { { "GlassDome", new double[] { 38, 14, 38 } }, { "GreatGlasshouse", new double[] { 31, 13, 79 } }, { "RailStation", new double[] { 41, 17, 95 } }, { "Hangar", new double[] { 58, 14, 58 } }, { "Rotunda", new double[] { 19, 13, 19 } } };
+    void Shelter(string name, KitFrame f, double turn, double[] s) { double[] b; if (!Open || !Shelters.TryGetValue(name, out b)) return; double[] c = f.Point(new double[] { 0, b[1] * s[1] / 2 - 0.5, 0 }); Pieces.Add(new WardPiece { Kind = "ZONE", Name = name, F = KitFrame.Facing(c[0], c[1], c[2], turn, false), X = b[0] * s[0] / 2, Y = b[1] * s[1] / 2 + 0.5, Z = b[2] * s[2] / 2 }); }
+
+    // The space that belongs to a ward: close around every terrace and way, where somebody walks there, and wide around them:
+    // the air one falls, climbs and swings through. Of two wards the closer box wins (Wayfinder.wardAt).
+    void FindBounds()
+    {
+        if (Bounds.Count > 0) return; Action<WardPiece, double, double, double> add = delegate(WardPiece p, double side, double down, double up) { double[] r = p.Reach(0); double lo = p.F.O[1] - r[1] - down, hi = p.F.O[1] + r[1] + up; Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Bounds", F = KitFrame.Facing(p.F.O[0], (lo + hi) / 2, p.F.O[2], 0, false), X = r[0] + side, Y = (hi - lo) / 2, Z = r[2] + side }); };
+        List<WardPiece> walked = Pieces.FindAll(delegate(WardPiece p) { return p.Kind == "RAMP" || p.Kind == "FLOOR"; }); foreach (WardPiece p in walked) add(p, 1.5, 2, 13); // here one stands
+        foreach (Ground g in grounds) { double x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (int i = 0; i + 1 < g.Xs.Count; i++) for (int j = 0; j + 1 < g.Zs.Count; j++) if (g.Cell[i, j] >= 0) { x0 = Math.Min(x0, g.Xs[i]); x1 = Math.Max(x1, g.Xs[i + 1]); z0 = Math.Min(z0, g.Zs[j]); z1 = Math.Max(z1, g.Zs[j + 1]); } double[] c = g.F.Point(new double[] { (x0 + x1) / 2, g.Y, (z0 + z1) / 2 }); Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(c[0], c[1] + 40, c[2], g.Yaw, false), X = (x1 - x0) / 2 + 26, Y = 90, Z = (z1 - z0) / 2 + 26 }); }
+        foreach (double[] w in ways) { double lo = Math.Min(w[1], w[4]) - 50, hi = Math.Max(w[1], w[4]) + 120; Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing((w[0] + w[3]) / 2, (lo + hi) / 2, (w[2] + w[5]) / 2, 0, false), X = Math.Abs(w[0] - w[3]) / 2 + w[6] + 24, Y = (hi - lo) / 2, Z = Math.Abs(w[2] - w[5]) / 2 + w[6] + 24 }); }
+    }
+    readonly List<double[]> ways = new List<double[]>();
 
     // --- a terrace --------------------------------------------------------------------------------------------------
 
@@ -176,7 +212,7 @@ public partial class WardPlan
     // height at which the piers of a viaduct end, or rock: true for a way on the hillside; lamps and rings from one to the next.
     void Way(string name, double[] p0, double[] p1, Dictionary<string, object> o)
     {
-        double[] a = frame.Point(p0), b = frame.Point(p1); double dx = b[0] - a[0], dz = b[2] - a[2], length = Math.Sqrt(dx * dx + dz * dz), climb = b[1] - a[1];
+        double[] a = frame.Point(p0), b = frame.Point(p1); ways.Add(new double[] { a[0], a[1], a[2], b[0], b[1], b[2], Num(o, "wide", 24) / 2 }); double dx = b[0] - a[0], dz = b[2] - a[2], length = Math.Sqrt(dx * dx + dz * dz), climb = b[1] - a[1];
         double wide = Num(o, "wide", 24), half = wide / 2, flat = Num(o, "level", climb == 0 ? length / 2 : 4), rest = Num(o, "rest", 10), high = Num(o, "high", 11), coverWide = Num(o, "coverWide", 9); int landings = (int)Num(o, "landings", 0); string cover = Str(o, "cover", "l"), look = Str(o, "look", Str(Raw, "canopy", "canopy"));
         KitFrame oldFrame = frame; double oldYaw = yaw; yaw = Math.Atan2(dx, dz) * 180 / Math.PI; frame = KitFrame.Facing(a[0], a[1], a[2], yaw, false);
         double slopes = length - 2 * flat - landings * rest, slope = climb == 0 ? 0 : Math.Abs(climb) / slopes; if (climb != 0 && (slopes <= 0 || slope > 0.72)) throw new InvalidDataException(string.Format(CultureInfo.InvariantCulture, "{0} is too steep: {1} over {2}", name, climb, slopes));
@@ -274,7 +310,7 @@ public partial class WardPlan
             }
         }
         // posts that would stand in a way, and then the furniture
-        Pieces.RemoveAll(delegate(WardPiece p) { if (p.Name != "Post") return false; double[] foot = p.F.Point(new double[] { 0, -p.Y + 1.5, 0 }); foreach (WardPiece v in Passages) if (Holds(v, foot, 0.4)) return true; return false; }); Grant();
+        Pieces.RemoveAll(delegate(WardPiece p) { if (p.Name != "Post") return false; double[] foot = p.F.Point(new double[] { 0, -p.Y + 1.5, 0 }); foreach (WardPiece v in Passages) if (Holds(v, foot, 0.4)) return true; return false; }); Grant(); FindBounds();
     }
 
     // --- how much ground there is ----------------------------------------------------------------------------------------

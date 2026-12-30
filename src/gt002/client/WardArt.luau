@@ -32,6 +32,7 @@ local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forg
 local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street furniture is drawn; houses always are
 local HYSTERESIS_STUDS = 10
 local HOUSE = "^House"
+local GRAND_STUDS = 24 -- a thing this large belongs to the view of the city: drawn as long as its ward is, like the houses
 local NO_SHADOW = { Lights = true, Metals = true, Glazing = true, Foliage = true, DetailStreet = true }
 
 type Pack = { ward: string, modules: { string }, place: { { number } } }
@@ -157,6 +158,19 @@ local function prepare(state: State)
 	end
 end
 
+-- Street furniture, as opposed to houses and monuments.
+local function isSmall(name: string): boolean
+	if string.find(name, HOUSE) then
+		return false
+	end
+	for _, mesh in UptownArt.getMeshes(name) do
+		if math.max(mesh.Size.X, mesh.Size.Y, mesh.Size.Z) > GRAND_STUDS then
+			return false
+		end
+	end
+	return true
+end
+
 -- Puts clones of a model at `frame`, stretched by `size`. Returns them. Small things cast no shadow, and of a house only
 -- its big surfaces do: the rest would cost a draw call each for a shadow nobody can tell apart.
 local function put(name: string, frame: CFrame, size: Vector3, parent: Instance, small: boolean): { BasePart }
@@ -188,7 +202,7 @@ local function place(state: State)
 			local name = state.pack.modules[entry[1]]
 			local frame = CFrame.new(entry[2], entry[3], entry[4]) * CFrame.Angles(0, math.rad(entry[5]), 0)
 			local size = if entry[7] then Vector3.new(entry[7], entry[8], entry[9]) else Vector3.one
-			local small = string.find(name, HOUSE) == nil
+			local small = isSmall(name)
 			local parts = put(name, frame, size, folder, small)
 			if small then
 				table.insert(state.small, { parts = parts, groups = (UptownArt.info(name) :: any).groups, position = frame.Position, shown = true })
