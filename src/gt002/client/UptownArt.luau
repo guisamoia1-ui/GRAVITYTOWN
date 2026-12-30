@@ -53,6 +53,7 @@ local SLICE_BEFORE_CONTROL = 0.014 -- while the player's controls are still off 
 local SLICE_COVERED = 0.022 -- while a still picture hides the town (ChoiceScreen) nobody sees one either
 local EDITABLE_PATIENCE_SECONDS = 10
 local PIECES_IN_WORK = 12 -- decoded pieces held in memory at the same time
+local HORIZON = 10000 -- farther than anything else: what is horizon and nothing more
 local EDITABLES_IN_WORK = 3
 local CARGO_ASSETS = { CrateMedium = true, CargoBoxRoof7 = true } -- the boxes of the contracts: they always show, if only as a plain box
 
@@ -525,14 +526,15 @@ local function distanceTo(origin: BasePart, from: Vector3): number
 	local nearest = math.huge
 	for _, group in if info then info.groups else {} do
 		local distance = (origin.CFrame:PointToWorldSpace(vector(group.center)) - from).Magnitude
-		nearest = math.min(nearest, if group.far then 10000 + distance else distance)
+		nearest = math.min(nearest, if group.far then HORIZON + distance else distance)
 	end
 	return nearest
 end
 
 -- Dresses every origin in the world, now and from now on. The models that only avatars carry come first: they are small
 -- and the first contract needs them within seconds. Then, for a courier of Uptown, the founding block, from where they start
--- outwards. Everything else, Downtown's first ward included, is drawn by WardArt.
+-- outwards; its horizon, the rock it stands on above all, once the block stands. Everything else, Downtown's first ward
+-- included, is drawn by WardArt.
 function UptownArt.start()
 	local startedAt = os.clock()
 	CollectionService:GetInstanceAddedSignal(ORIGIN_TAG):Connect(tryDress)
@@ -584,8 +586,13 @@ function UptownArt.start()
 				return distances[a] < distances[b]
 			end)
 		end
+		local horizon = {}
 		for _, origin in origins do
-			together(tryDress, origin)
+			if distances[origin] < HORIZON then
+				together(tryDress, origin)
+			else
+				table.insert(horizon, origin)
+			end
 		end
 		while waiting > 0 do
 			task.wait()
@@ -596,6 +603,9 @@ function UptownArt.start()
 		ready = true
 		if RunService:IsStudio() then
 			print(string.format("[UptownArt] drawn in %.2f s", os.clock() - startedAt))
+		end
+		for _, origin in horizon do
+			tryDress(origin)
 		end
 	end)
 end

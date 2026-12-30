@@ -398,11 +398,26 @@ return function(t: any)
 		for _, piece in game.ReplicatedStorage.GT002ArtData:GetChildren() do
 			common += #piece.Value
 		end
+		-- What the client asks for only when the home stands: the horizon (WardArt, UptownArt) and the relief (Relief).
+		local function waits(name: string): boolean
+			local info = index.assets[name]
+			if string.find(name, "^Relief") then
+				return true
+			end
+			for _, group in if info then info.groups else {} do
+				if not group.far then
+					return false
+				end
+			end
+			return info ~= nil
+		end
+		expect.truthy(waits("IslandRock"))
+		expect.truthy(not waits("SquareNorth"))
 		for _, side in Regions.Order do
 			local home = Regions.List[side].home
 			local entry = common
 			for name, size in bytes do
-				if not string.find(name, "^Far") then -- the horizon is asked for when the home is there (WardArt)
+				if not waits(name) then
 					entry += if table.find(ArtShelf.wardsOf(name), home) then size else 0
 				end
 			end
