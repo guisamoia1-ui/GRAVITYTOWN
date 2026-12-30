@@ -273,7 +273,10 @@ A GT-B01-V3 (parar embaixo do telhado de Roof 7 na subida) continua aberta. O ga
 | GT-B02X-A1 | P2 artístico | Clockgate recebeu materiais, plantas, gente e som, mas o desenho do quarteirão é o da T1.5 |
 | GT-B02X-A2 | P2 artístico | Vistas de longe ainda repetem fachadas e telhados, menos que antes. Variar mais pede casas novas |
 | GT-B02X-A3 | P2 | Poucas lojas abrem por dentro |
-| GT-B02X-P1 | P2 | A cidade ainda leva cerca de 13 s para se desenhar ao entrar |
+| GT-B02X-P1 | P2 | A cidade ainda leva cerca de 12 s para se desenhar ao entrar |
+| GT-B02X-P3 | P2 | No ponto mais cheio, o jogo faz 37 % mais chamadas de desenho que na T2.A-X. Neste PC não custou quadros; medir num celular |
+| GT-B02X-G1 | P2 | Com o computador sem memória livre, o jogador que entra por último pode segurar a argola e o servidor não confirmar (`GT001`). Não aconteceu com memória livre. Repetir em rede real |
+| GT-B02X-G2 | P3 | Logo depois de uma mudança brusca de lugar, o cinto pode fazer o som de "não alcança" e prender em seguida (1 de 4 corridas da `HARNESS`) |
 | GT-B02X-P2 | P1 | Celular físico: **NOT RUN**. A qualidade baixa foi medida só neste computador |
 | GT-B02X-N1 | P3 | "Reduzir movimento" do Roblox é respeitado no código, mas não foi testado ligado |
 

@@ -23,6 +23,8 @@ A mesma Uptown, agora com o que fazer nas praças, materiais com relevo, um cint
 - Quem entrava depois não via a carga, o cinto nem o equipamento que os outros já usavam. O defeito vinha da build M.
 - A seta do guia cortava a quina de uma casa.
 - O painel de som ficava ilegível na tela de um celular.
+- Ao lado de uma galeria, a câmera podia parar dentro de um pilar.
+- O teto das galerias era um plano liso; agora é um forro de tábuas.
 - Os demais estão no [relatório](development/qa/GT-B02-T2AX1-QA.md).
 
 **Tests:** [relatório](development/qa/GT-B02-T2AX1-QA.md). As builds anteriores não mudaram.

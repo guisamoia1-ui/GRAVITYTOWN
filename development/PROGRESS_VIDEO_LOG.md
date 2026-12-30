@@ -236,4 +236,16 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-30_GT-B02-T2AX_9111a63_v01_square-turn-grand-ascent-glass-rooftop.mp4`, 23.8 MB, SHA-256 `0f51d66d870b5321ff1c1ad252081ea654b0331ee55cd1b8e5d279fa3c15d6cf`.
 - **Original:** the full-quality take and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-30 — GT-B02 / build T2.A-X.1 v01 station-square-belt-turn-roofs-delivery
+- **Capture:** real Studio test, one server and one client on the same PC, default 60 s + 60 s cycle. **One take, one declared cut** at 0:33, which leaves out 51 seconds of hanging still until the gravity turns back. 1 min 13 s, 1280×720, no filters, nothing sped up or slowed down.
+- **Sound:** the first film with sound. It is the sound of the game itself, taken from its own window; no music or effect was added. The Studio volume was at 10 %, so the whole track was raised by 26 dB. The picture and the sound were aligned by the two turns of the gravity. These are the provisional sounds: the recorded ones are still pending.
+- **Takes:** three before this one. The first showed a bare ceiling over the arcades and the second a camera inside a pillar: two real defects, GT-B02X-F12 and F13, fixed before the next take. The third had no sound, because another window was in front.
+- **Controls:** a script walks the courier, uses the belt and the hook and turns the camera; it knows the way and does not read. The recording copy set its side to Uptown and opened every licence. This is not a manual playtest, and these are not the times of a new player. The player list and the Studio header are out of the picture, so the account name is not public.
+- **Timeline (film time):** 0:01 contract STATION_GLASS at Dispatch · 0:05 through the terminal and the covered walk · 0:09 Station Square: the café, people talking · 0:15 at the ring · 0:20 the belt is latched; a citizen runs to the same ring · 0:27 gravity turns UP, the courier holds and the citizen hangs head down · 0:33 the cut · 0:36 gravity turns DOWN, the belt is let go · 0:38 three hooks, street to roofs · 0:43 over the glass of the Grand Ascent · 0:49 landing, the glass is chipped · 0:53 arcade of Crown Square, with its new ceiling · 0:58 the Ridge Ramp · 1:06 delivered at Rooflight Station, glass at 85, +248 Credits, +2 Rep.
+- **Seen in the footage:** the mouse pointer stays in the picture. On the roofs a brick wall fills half of the frame for an instant, and in the arcades the camera passes behind pillars.
+- **Not shown:** Kite Green, the Hanging Gardens, Cloud Harbor and Sky Capital (see the pictures in the QA report), the sound panel, a second player, Downtown, touch, gamepad, a physical phone, a published experience.
+- **Build:** the delivered build T2.A-X.1 (code `07f6f10`), plus the recording script.
+- **File:** `2026-12-30_GT-B02-T2AX1_07f6f10_v01_station-square-belt-turn-roofs-delivery.mp4`, 22.5 MB, SHA-256 `9f8f52b457711d973f9535ece988de42f6d9a1b9dc14463fbfcac5fbb810c458`.
+- **Original:** the full-quality take, its sound and the script that repeats it are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

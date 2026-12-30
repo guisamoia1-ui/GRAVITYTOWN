@@ -1,7 +1,7 @@
 # GT-B02 / T2.A-X.1 — QA do Sensory Polish
 
 **Estado:** implementado e testado no Studio, por roteiro. Nada foi publicado, e nenhum gate externo está aprovado. **Se a cidade ficou bonita, se o cinto é gostoso e se o som agrada, só os criadores podem dizer:** [playtest de 8 a 12 minutos](../GT-B02-T2AX1-PLAYTEST.md).
-**Arquivo final:** `build/GravityTown-GTB02-T2AX1-preview.zip`, com um único `.rbxlx` dentro. SHA-256 do lugar: `@@PLACE@@`; do ZIP: `@@ZIP@@`. Código: commit `@@CODE@@`.
+**Arquivo final:** `build/GravityTown-GTB02-T2AX1-preview.zip`, com um único `.rbxlx` dentro. SHA-256 do lugar: `cf8414b99db3eaacc761881b8bca4dd351b901161b7a4ab1658a0327f281e905`; do ZIP: `3ec90c96821273d7c55d3353037e11ba4ec16d106a18dbf061ee888e5f47549d`. Código: commit `07f6f10`.
 **Pedido:** [despacho T2.A-X.1](../../prompts/GT-B02-T2AX1-SENSORY-POLISH.md) · [direção de arte](../../references/GT-B02-T2AX1-SENSORY-ART-DIRECTION.md) · [som e game feel](../../systems/GT-B02-T2AX1-SOUND-GAME-FEEL.md)
 **Base:** a T2.A-X, commit `2d3fef7`. O arquivo dela não mudou.
 **Ambiente:** 30/12/2026, Windows 11, Roblox Studio, RTX 3060, 16 GB. Até dois jogadores, neste mesmo computador, com outros programas abertos.
@@ -26,25 +26,34 @@
 |---|---|
 | Textos (`check-strings`) | PASS. 2.601 textos, nenhum errado |
 | Planos dos bairros e redes de caminhos (`check-plan`, `check-walks`, `check-wards`) | PASS. 30 bairros, nenhum problema: todo endereço continua acessível com as peças novas |
-| Unitários | @@UNITS@@ |
+| Unitários | PASS, 362 de 362, nas 11 pastas de teste. Inclui o mapa inteiro (14 casos, com as distâncias do guia por todos os bairros) e, novos, som, cinto e câmera |
 | `WORLD` HARNESS, o cinto com dois jogadores | PASS, 39/39. Cabo e pose vistos pelo outro jogador, um som por engate, nada preso depois de morrer, cair, sair ou virar a gravidade |
-| `WORLD` HOOK, o gancho | @@HOOK@@ |
-| `WORLD` FLOW e LIFT, corrida e elevador | @@FLOW@@ |
-| `GT001`, física e relógio | @@GT001@@ |
-| `GT005`, salvar e voltar (memória do Studio) | @@GT005@@ |
-| `TRIAL`, a prova inicial | @@TRIAL@@ |
+| `WORLD` HOOK, o gancho | PASS, 81/81 |
+| `WORLD` FLOW e LIFT, corrida e elevador | PASS, 130/130 |
+| `GT001`, física e relógio | PASS, 47/47, duas corridas seguidas. Antes disso houve corridas com falha: veja abaixo |
+| `GT005`, salvar e voltar (memória do Studio) | PASS, 35/35, duas corridas |
+| `TRIAL`, a prova inicial | PASS, 29/29 |
 | `ROUTES` STATION_GLASS, rampa coberta, em DOWN e UP, sem e com equipamento | PASS, 4/4, cerca de 30 s cada; vidro a 100, 100, 100 e 92 % |
 | `WARD` Kite Green, o bairro da praça criticada | PASS, 31/31 |
-| `GTU06`, licenças, equipamento e cargas | @@GTU06@@ |
-| `TOUR`, os 15 bairros a pé, seguindo o guia, com a gravidade virando | @@TOUR@@ |
-| `ENTRY` e `TAPS` | @@ENTRY@@ |
-| `GT002ART`, a arte chega inteira | @@ART@@ |
+| `GTU06`, licenças, equipamento e cargas | PASS, 106/106 |
+| `TOUR`, os 15 bairros a pé, seguindo o guia, com a gravidade virando | PASS, 47/47 em 9 minutos. Memória do jogador: de 3.630 a cerca de 3.920 MB |
+| `ENTRY` e `TAPS` | PASS, `ENTRY` 5/5 e `TAPS` 8/8. Primeiro passo em 4,3 s; nenhum toque perdido |
+| `GT002ART`, a arte chega inteira | PASS, 35/35 |
 | `LINKS`, `DIVIDE`, `CONVERGENCE`, `OPERATION`, `SIDES`, `GT004U`, `GTU01`, `GT002LOOP` | BASELINE: contratos, pagamento, portões e Convergence não mudaram |
 
-**Em que versão cada um rodou.** @@VERSIONS@@
+**Em que versão cada um rodou.** Nesta mesma versão (`07f6f10`): `HARNESS`, `HOOK`, `ENTRY`, o mapa inteiro, os unitários de câmera e arte, os planos dos bairros e a medição de desempenho. Duas versões antes (`5b04b40`): `GT001` e `TOUR`. Um pouco antes (`8dd57fc` e `527d1e4`): `FLOW` e `LIFT`, `GT005`, `TRIAL`, `GTU06`, `TAPS`, `GT002ART` e os demais unitários. Entre elas só mudaram a ordem de chegada da arte, o forro das galerias e a câmera junto dos pilares. `ROUTES` e `WARD` rodaram durante a etapa e não foram repetidos no fim
 
 **Corridas que falharam, e por quê.**
-@@FAILED@@
+| Corrida | O que falhou | Causa | Agora |
+|---|---|---|---|
+| Unitário `Sides`, orçamento de entrada | 29,8 MB antes de a praça aparecer; o limite é 25 | o horizonte entrava na fila antes da praça | corrigido (F10): o horizonte vem depois. O limite não mudou |
+| `GT002ART`, 24/29 | quem entrava depois não via a carga, o cinto e o equipamento que os outros já usavam | defeito antigo, da build M | corrigido (F8), e o teste ganhou essa verificação |
+| `TOUR`, 46/47 | Tramshed terminou de aparecer 1,0 s depois da chegada | rocha e relevo passavam na frente do bairro seguinte | corrigido (F11) |
+| `GT001`, 45/47 | o jogador que entra por último segurou a argola e o servidor não confirmou | o computador estava com 2,3 GB livres e quatro programas do jogo abertos | sem mudança no código, passou 47/47 duas vezes com memória livre. O mesmo par já tinha falhado na T1.5, também com o PC cheio: **risco aberto** |
+| `GT001`, 46/47 | um jogador leu subida de 27,6 studs/s em 4 de 275 quadros; no servidor o máximo foi 26,0 | leitura local, conhecida (GT-U07-C1) | não se repetiu nas duas corridas finais |
+| `HOOK`, 79/81 | o estado do gancho piscou por um instante nos dois jogadores | mesma falta de memória; destino e servidor concordaram | 81/81 com memória livre |
+| `HARNESS`, 38/39 | um som de "não alcança" a mais no primeiro aperto, 0,4 s depois de o teste mudar o jogador de lugar. A argola prendeu | a tela do jogador adivinhou errado por um instante e o servidor corrigiu | a corrida seguinte, na mesma versão, passou 39/39. Fica anotado |
+| Tempo de alguns unitários | rodaram junto com o teste pesado do mapa | erro meu de execução | passam sozinhos |
 
 ## Visto em jogo, com a câmera do jogador
 Um roteiro conduziu o jogador com os comandos de verdade. Não é playtest manual.
@@ -57,12 +66,32 @@ Um roteiro conduziu o jogador com os comandos de verdade. Não é playtest manua
 | Cinto: prender, virar a gravidade, soltar, tentar longe de argola | PASS. O servidor confirma 0,10 s depois da tecla; o clique só toca com a confirmação |
 | Som do relógio: aviso aos 10 s, cinco batidas, virada | PASS. Um de cada por fase |
 | passos por piso, conversas com legenda, música | PASS pelo registro do jogo. **Ninguém ouviu ainda** |
-| Painel de som: seis volumes, silêncio e legendas | PASS no computador. No celular emulado: @@PHONE@@ |
+| Painel de som: seis volumes, silêncio e legendas | PASS no computador. No celular emulado: PASS. Eram letras miúdas (F9); agora são duas colunas. [Captura](gtb02x1/phone-sound-panel.jpg) |
+
+**Vídeo:** 73 segundos de jogo, com o som do próprio jogo: [`2026-12-30_GT-B02-T2AX1_07f6f10_v01_station-square-belt-turn-roofs-delivery.mp4`](../../progress-videos/2026-12-30_GT-B02-T2AX1_07f6f10_v01_station-square-belt-turn-roofs-delivery.mp4). [Registro](../PROGRESS_VIDEO_LOG.md).
 
 ## Números
 Mesmo trajeto fixo, mesma câmera, mesmo computador, nas duas versões, depois de a cidade carregar.
 
-@@PERF@@
+Segunda volta de cada qualidade, com tudo já carregado. Tela de 1914 × 764.
+
+| | T2.A-X, alta | **Agora, alta** | T2.A-X, baixa | **Agora, baixa** |
+|---|---|---|---|---|
+| Quadro típico (p50) | 16,7 ms | **16,7 ms** | 16,7 ms | **16,7 ms** |
+| p95 | 18,1 ms | **18,2 ms** (+0,6 %) | 18,1 ms | **18,2 ms** (+0,6 %) |
+| p99 | 19,2 ms | **19,2 ms** | 19,0 ms | **19,1 ms** |
+| Pior quadro | 46 ms | **40 ms** | 43 ms | **22 ms** |
+| Triângulos, típico / máximo | 488 mil / 686 mil | **451 mil / 655 mil** | 359 mil / 611 mil | **286 mil / 606 mil** |
+| Chamadas de desenho, típico / máximo | 252 / 359 | **280 / 496** | 211 / 331 | **223 / 454** |
+| Memória | 4.556 MB | **4.626 MB** | 4.560 MB | **4.699 MB** |
+
+| Entrada no jogo | T2.A-X | **Agora** |
+|---|---|---|
+| Primeiro passo | 5,6 s | **4,3 s** |
+| Praça desenhada | 15,0 s | **12,3 s** |
+| Recebido pela rede até aí | 46,1 MB | **49,0 MB** |
+
+O limite pedido era p95 até 10 % pior; ficou em 0,6 %. **Piorou:** as chamadas de desenho no ponto mais cheio subiram 37 a 38 %, por causa dos materiais e ambientes novos, e a memória subiu 2 a 3 %. Neste PC não custou quadros; num celular fraco pode custar. Na primeira volta, com a cidade ainda chegando, houve um engasgo isolado de 156 ms na versão nova e de 53 ms na anterior.
 
 O jogo está travado em 60 quadros por segundo, então "sem diferença" quer dizer abaixo desse teto. O desenho foi medido neste PC e não diz nada sobre um celular.
 
@@ -136,12 +165,18 @@ Eu não consigo ouvir. Medi volume e contei quando cada som toca, mas **o ouvido
 | ID | Gravidade | O que acontecia | Conserto |
 |---|---|---|---|
 | GT-B02X-F1 | P2 | Quem morresse preso numa argola continuava preso para o servidor | solta na hora da morte |
-| GT-B02X-F2 | P3 | A seta do guia cortava a quina de uma casa em 7 de 1.000.474 pontos (era o GT-B02-W5) | a rede de caminhos contorna a quina. @@MAP@@ |
+| GT-B02X-F2 | P3 | A seta do guia cortava a quina de uma casa em 7 de 1.000.474 pontos (era o GT-B02-W5) | a rede de caminhos contorna a quina. As mesmas 1.000.474 amostras agora dão zero |
 | GT-B02X-F3 | P2 | Montar um bairro travava a tela por 86 a 124 ms | a montagem e a retirada são feitas em fatias |
 | GT-B02X-F4 | P3 | Letras pequenas em telas grandes | os painéis crescem com a tela |
 | GT-B02X-F5 | P3 | O recibo cortava a condição do vidro, justamente o que explicava o desconto | o que mudou o pagamento vem primeiro |
 | GT-B02X-F6 | P3 | Colunas e vasos pareciam riscados, e a pedra clara parecia lata ondulada | textura no tamanho real; outra base para a rocha clara |
 | GT-B02X-F7 | P3 | Paredes laterais das casas eram lisas e vazias | rodapé, faixa de pedra e janelas |
+| GT-B02X-F8 | P2 | Quem entrava depois não via a carga, o cinto e o equipamento que os outros já usavam. Existia desde a build M | tudo que já está no mundo é vestido na entrada |
+| GT-B02X-F9 | P3 | Painel de som ilegível no celular | duas colunas em telas baixas |
+| GT-B02X-F10 | P3 | A entrada baixava 29,8 MB antes de mostrar a praça | o horizonte vem depois da praça |
+| GT-B02X-F11 | P3 | O bairro seguinte podia aparecer um segundo depois de o jogador chegar | ele passa na frente de rocha e relevo |
+| GT-B02X-F12 | P3 | O teto das galerias, que vira chão quando a gravidade puxa, era um plano liso | forro de tábuas com molduras de pedra |
+| GT-B02X-F13 | P3 | Ao lado de uma galeria, a câmera podia parar dentro de um pilar e um bloco bege cobria meia tela | a câmera nunca fica dentro de um pilar; 821 pilares testados de oito lados |
 
 ## O que não foi testado
 | Item | Estado |
@@ -151,7 +186,7 @@ Eu não consigo ouvir. Medi volume e contei quando cada som toca, mas **o ouvido
 | Salvamento real, internet real, jogo publicado, envio de áudio | **NOT RUN** |
 | Mais de dois jogadores | **NOT RUN** |
 | Opção "reduzir movimento" do Roblox | **NOT RUN**. O código a respeita, mas um roteiro não consegue ligá-la |
-| Avatar R6 | @@R6@@ |
+| Avatar R6 | PASS: cinto no lugar e engate funcionando. [Captura](gtb02x1/harness-r6.jpg) |
 
 ## Voltar atrás
 A T2.A-X está intacta: `build/GravityTown-GTB02-T2AX-preview.zip`, ou o commit `2d3fef7`.
