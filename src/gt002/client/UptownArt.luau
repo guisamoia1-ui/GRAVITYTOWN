@@ -380,7 +380,8 @@ function UptownArt.onDrawn(handler: (MeshPart, GroupInfo, boolean?) -> ())
 	table.insert(drawnHandlers, handler)
 end
 
--- Tells the others about a mesh that somebody else placed. `furniture`: whoever placed it also takes it away with distance.
+-- Tells the others about a mesh that somebody else placed. `furniture`: whoever placed it also takes it away with distance, or it is
+-- seen from afar as a whole.
 function UptownArt.announce(part: MeshPart, info: GroupInfo, furniture: boolean?)
 	for _, handler in drawnHandlers do
 		handler(part, info, furniture)

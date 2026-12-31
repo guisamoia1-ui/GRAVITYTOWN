@@ -34,6 +34,7 @@ local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street f
 local HYSTERESIS_STUDS = 10
 local SMALL_BUDGET = 0.0015 -- seconds of a frame for street furniture that comes or goes
 local HOUSE = "^House"
+local FITTED = { HOUSE, "^Shell" } -- what loses its shutters and rails with the distance; a lighthouse keeps its stripes
 local GRAND_STUDS = 24 -- a thing this large belongs to the view of the city: drawn as long as its ward is, like the houses
 local NO_SHADOW = { Lights = true, Metals = true, Bronzes = true, Glazing = true, Foliage = true, DetailStreet = true, Leaves = true, Shade = true }
 local TREE = "^Tree" -- small, but a street without the shade of its trees looks like a table with models on it
@@ -181,6 +182,7 @@ end
 -- its big surfaces do: the rest would cost a draw call each for a shadow nobody can tell apart.
 local function put(name: string, frame: CFrame, size: Vector3, parent: Instance, small: boolean): { BasePart }
 	local parts, tree = {}, string.find(name, TREE) ~= nil
+	local whole = small or not (string.find(name, FITTED[1]) or string.find(name, FITTED[2]))
 	local groups = (UptownArt.info(name) :: any).groups
 	for _, mesh in UptownArt.getMeshes(name) do
 		local part = mesh:Clone()
@@ -190,7 +192,7 @@ local function put(name: string, frame: CFrame, size: Vector3, parent: Instance,
 			part.CastShadow = false
 		end
 		part.Parent = parent
-		UptownArt.announce(part, groups[part.Name], small)
+		UptownArt.announce(part, groups[part.Name], whole)
 		table.insert(parts, part)
 	end
 	return parts
