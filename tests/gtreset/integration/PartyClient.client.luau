@@ -55,7 +55,7 @@ ask.OnClientInvoke = function(what: string, action: any, id: any): any
 	elseif what == "VIEW" then
 		local snapshot = Courier.view().snapshot
 		local field = snapshot and snapshot.field or {}
-		return { party = field.party, encounter = field.encounter }
+		return { party = field.party, encounter = field.encounter, ascension = field.ascension, rescue = field.rescue }
 	end
 	return nil
 end

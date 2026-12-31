@@ -10,6 +10,8 @@ return function(t: any)
 	local Spots = require(Town.Spots)
 	local UptownStrings = require(Town.UptownStrings)
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local onDivide = t.part(Realm.Divide, "the neutral ground")
 
 	local OP, CV = FieldConfig.Operation, FieldConfig.Convergence
 	local ORDER = { "REGULATOR_WEST", "TURBINE_NORTH", "VALVE_WEST", "REGULATOR_EAST", "TURBINE_SOUTH", "VALVE_EAST" }
@@ -151,7 +153,7 @@ return function(t: any)
 		expect.truthy(OP.Active >= 120 and OP.Active <= 120)
 	end)
 
-	test("every station stands in the yard, the same way for both sides, and has its words", function()
+	onDivide("every station stands in the yard, the same way for both sides, and has its words", function()
 		local middle = (Spots.get("STAND_UPTOWN") :: Vector3):Lerp(Spots.get("STAND_DOWNTOWN") :: Vector3, 0.5).X
 		local xs: { [string]: number } = {}
 		for id, station in CV.Stations do

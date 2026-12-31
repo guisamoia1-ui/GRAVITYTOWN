@@ -54,7 +54,8 @@ public partial class WardPlan
 
     void PlaceOf(IsleNode n)
     {
-        const int m = 9; double r = n.R, c = r * Math.Cos(Math.PI / 2 / m), s = r * Math.Sin(Math.PI / 2 / m); for (int i = 0; i < m; i++) Lay("FLOOR", n.Id, KitFrame.Facing(n.X, n.Y - 0.5, n.Z, i * 180.0 / m, false), s, 0.5, c, 0, Said("rock", "True", "isle", "True"));
+        // the floor reaches a little past the circle, so that no crack opens towards the houses
+        const int m = 9; double r = n.R, c = r, s = r * Math.Tan(Math.PI / 2 / m); for (int i = 0; i < m; i++) Lay("FLOOR", n.Id, KitFrame.Facing(n.X, n.Y - 0.5, n.Z, i * 180.0 / m, false), s, 0.5, c, 0, Said("rock", "True", "isle", "True"));
         Sketch("isle.place", "node", n); double[] cover = CoverOf(n); IsleLine line = Arc(n, r - 5, cover[0], cover[1]); List<double[]> columns = new List<double[]>(); bool all = cover[1] - cover[0] >= 359;
         double inner = r - 9.3, outer = r - 0.9; int bays = Math.Max(4, (int)Math.Round((cover[1] - cover[0]) * Math.PI / 180 * inner / 8.6)); if (bays % 2 == 1) bays++;
         for (int i = 0; i <= bays; i++) { if (all && i == bays) continue; double at = line.Length * i / bays; double[] p = line.At(at); double g = Math.Atan2(p[2] - n.Z, p[0] - n.X); IsleArm door = Mouth(n, g, inner, -1); if (door == null) columns.Add(new double[] { at, inner - (r - 5) }); if (Mouth(n, g, outer, 1) == null && !Built(n.X + Math.Cos(g) * (r + 2), n.Z + Math.Sin(g) * (r + 2), 1)) columns.Add(new double[] { at, outer - (r - 5) }); }
@@ -98,7 +99,8 @@ public partial class WardPlan
         {
             List<double[]> columns = new List<double[]>(); double e = lane[1]; int n = Math.Max(1, (int)Math.Round((all - 3) / 9.2)); for (int i = 0; i <= n; i++)
             {
-                double a = 1.5 + (all - 3) * i / n; columns.Add(new double[] { a, -e * (s.CoverWide / 2 - 0.7) }); double[] p = s.Line.Off(a, e * (s.Wide / 2 + 2)); bool door = false; foreach (double d in s.Doors) if (e == LanesOf(s)[0][1] && Math.Abs(d - a) < 5) door = true;
+                double a = 1.5 + (all - 3) * i / n; IsleNode end = i == 0 ? s.From : i == n ? s.To : null; if (end != null) { double[] foot = s.Line.Off(a, lane[0]); if (Covered(end, Math.Atan2(foot[2] - end.Z, foot[0] - end.X))) continue; } // the ring of the place carries the roof there, and one turns under it
+                columns.Add(new double[] { a, -e * (s.CoverWide / 2 - 0.7) }); double[] p = s.Line.Off(a, e * (s.Wide / 2 + 2)); bool door = false; foreach (double d in s.Doors) if (e == LanesOf(s)[0][1] && Math.Abs(d - a) < 5) door = true;
                 if (!door && !Built(p[0], p[2], 1.2)) columns.Add(new double[] { a, e * (s.CoverWide / 2 - 0.7) });
             }
             Lane(s.Line, 0, all, lane[0], s.CoverWide / 2, columns, style, s.Id, false, 0.4);

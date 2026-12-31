@@ -6,6 +6,8 @@ return function(t: any)
 	local Atlas = require(game.ReplicatedStorage.GravityTown.Atlas) :: any
 	local GravityConfig = require(game.ReplicatedStorage.GravityLab.GravityConfig) :: any
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local onBlock = t.part(Realm.FirstShift, "the founding block of the couriers")
 
 	-- How far a point is from the nearest place where gravity is always DOWN, 0 inside.
 	local zones = {}
@@ -50,7 +52,7 @@ return function(t: any)
 		end
 	end)
 
-	test("GT-U07-R1 with gravity up, nobody is led off Roof 7 and whoever flies past it is led onto it", function()
+	onBlock("GT-U07-R1 with gravity up, nobody is led off Roof 7 and whoever flies past it is led onto it", function()
 		local HomeWard = require(game.ReplicatedStorage.GravityTown.HomeWard) :: any
 		local Wayfinder = require(game.ReplicatedStorage.GravityTown.Wayfinder) :: any
 		local places = HomeWard.places

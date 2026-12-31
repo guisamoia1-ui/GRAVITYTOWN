@@ -61,11 +61,11 @@ AscensionRules.Steps = {
 	},
 	{ id = "CREATURE", marks = {}, at = Vector3.new(-646, 188, 8) },
 	{ id = "RESCUE", marks = {} },
-	{ id = "TRIALS", marks = {}, at = Vector3.new(-474, 184, -190.5) },
+	{ id = "TRIALS", marks = {}, at = Vector3.new(-474, 184, -190.5) }, -- in front of the lectern
 } :: { Step }
 
 -- The lectern of the trials, under the gallery beside the way to the terrace: it looks at whoever comes from the hall.
-AscensionRules.Lectern = CFrame.lookAt(Vector3.new(-474, 184, -190.5), Vector3.new(-458, 184, -138))
+AscensionRules.Lectern = CFrame.lookAt(Vector3.new(-475.4, 184, -195.2), Vector3.new(-458, 184, -138)) -- at the wall, clear of the walk around the hall
 
 -- The hall of the hook proof: whoever is on that step has a hook to learn with in here.
 AscensionRules.Atrium = { centre = Vector3.new(-458, 184, -138), radius = 63, low = -4, high = 118 }

@@ -108,6 +108,7 @@
       "SidesTestServer": { "$path": "tests/gtd/integration/SidesServer.server.luau" },
       "TrialTestServer": { "$path": "tests/gtb/integration/TrialServer.server.luau" },
       "PartyTestServer": { "$path": "tests/gtreset/integration/PartyServer.server.luau" },
+      "ReturnTestServer": { "$path": "tests/gtreset/integration/ReturnServer.server.luau" },
       "WorldTestServer": { "$path": "tests/gtw/integration/WorldServer.server.luau" },
         "WorldTestHands": { "$path": "tests/gtw/integration/WorldHands.luau" }
     },

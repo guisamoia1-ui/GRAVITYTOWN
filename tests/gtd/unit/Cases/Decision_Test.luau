@@ -11,6 +11,8 @@ return function(t: any)
 	local Ledger = require(Server.Ledger)
 	local ProfileSchema = require(Server.Profile.ProfileSchema)
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local below = t.part(Realm.Downtown, "the lower city")
 
 	local asking = {}
 	for id, quest in Quests.List do
@@ -21,7 +23,7 @@ return function(t: any)
 		end
 	end
 
-	test("a question is a talk, has more than one answer, and every answer has its words", function()
+	below("a question is a talk, has more than one answer, and every answer has its words", function()
 		expect.equal(#asking, 2) -- one of Downtown, one of the Divide
 		local seen: { [string]: string } = {}
 		for _, ask in asking do

@@ -27,6 +27,9 @@ return function(t: any)
 	local Ledger = require(Server.Ledger)
 	local ProfileSchema = require(Server.Profile.ProfileSchema)
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local below = t.part(Realm.Downtown, "the lower city")
+	local onDivide = t.part(Realm.Divide, "the neutral ground")
 	WorldRegistry.start()
 
 	local serial = 0
@@ -84,7 +87,7 @@ return function(t: any)
 		expect.equal(ProfileSchema.decode(first.data).reputation, 9)
 	end)
 
-	test("D01 a new profile has no side, and the side it gets is the one it keeps", function()
+	below("D01 a new profile has no side, and the side it gets is the one it keeps", function()
 		local record = ProfileSchema.read(nil) :: any
 		expect.equal(record.data.factionId, nil)
 		local account = ProfileSchema.decode(record.data)
@@ -186,7 +189,7 @@ return function(t: any)
 		end
 	end)
 
-	test("neutral ground is a region and nobody's side", function()
+	onDivide("neutral ground is a region and nobody's side", function()
 		expect.equal(Regions.isFaction(Regions.NEUTRAL), false)
 		expect.equal(table.find(Regions.Order, Regions.NEUTRAL), nil)
 		expect.equal(Regions.List[Regions.NEUTRAL], nil)
@@ -205,7 +208,7 @@ return function(t: any)
 		expect.equal(got, nil)
 	end)
 
-	test("neutral work: the same six contracts for both sides, paid like any other, once a phase and with a limit", function()
+	onDivide("neutral work: the same six contracts for both sides, paid like any other, once a phase and with a limit", function()
 		local count = 0
 		for id, template in DeliveryConfig.Templates do
 			if template.region == Regions.NEUTRAL then
@@ -257,7 +260,7 @@ return function(t: any)
 		end
 	end)
 
-	test("each half of the city is outside the world for the other, and the Divide is inside for both", function()
+	onDivide("each half of the city is outside the world for the other, and the Divide is inside for both", function()
 		Atlas.applyLimits()
 		local top, foot = Terminals.getPart("DISPATCH_GROUND") :: BasePart, Terminals.getPart("UNDERCOUNTER") :: BasePart
 		local up = Vector3.yAxis * 3
@@ -335,7 +338,7 @@ return function(t: any)
 		}
 	end
 
-	test("the first shift below: seven steps in order, each with words and a real place, and then Smuggler", function()
+	below("the first shift below: seven steps in order, each with words and a real place, and then Smuggler", function()
 		local shift = FirstShift.of("DOWNTOWN")
 		local account, memory = Ledger.new("DOWNTOWN"), FirstShift.newMemory()
 		local seen = {}
@@ -386,7 +389,7 @@ return function(t: any)
 		expect.equal(Strings.get("map.title"), "UPTOWN")
 	end)
 
-	test("whoever starts below never needs the drawings above, and the other way round", function()
+	below("whoever starts below never needs the drawings above, and the other way round", function()
 		local index = HttpService:JSONDecode(game.ReplicatedStorage.GT002ArtData.Index.Value)
 		local bytes: { [string]: number } = {}
 		for _, piece in game.ServerStorage.GT002ArtShelf:GetChildren() do

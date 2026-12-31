@@ -56,6 +56,8 @@ function Write-Blob([string]$name, [byte[]]$bytes, [string]$folder = $data) {
 # What only the founding block of Uptown is drawn with. Nobody of the other side downloads it: it is on the shelf too, and the
 # client asks for it when it knows which side its courier is on (UptownArt.luau).
 $below = @('Chasm') # the walls of rock around Downtown: only its own couriers see them
+$hasBelow = Test-Path (Join-Path $PSScriptRoot "../src/gt002/art/wards/dropgate.json") # no lower city in this build: nobody ever asks for it
+$left = @(if (-not $hasBelow) { $below }); if (-not $hasBelow) { $below = @() }
 $inWards = New-Object 'Collections.Generic.HashSet[string]'
 foreach ($file in Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/wards') -Filter '*.json') {
     foreach ($section in ([IO.File]::ReadAllText($file.FullName, $utf8) | ConvertFrom-Json).sections) {
@@ -221,7 +223,7 @@ function Add-Drawing([string]$name, $kit, [bool]$far, [string]$folder = $data) {
 }
 $planFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/wards') -Filter '*.json' | Sort-Object Name)
 foreach ($file in $planFiles) { [void][OldUptown]::Built.Add([string]([IO.File]::ReadAllText($file.FullName, $utf8) | ConvertFrom-Json).id) } # their silhouettes leave the horizon
-foreach ($name in $catalog.kit.compositions) { Add-Drawing $name ([OldUptown]::Build($name)) ($name -like 'Skyline*' -or $name -eq 'Chasm') (Get-Folder $name) }
+foreach ($name in $catalog.kit.compositions) { if ($left -contains $name) { continue } Add-Drawing $name ([OldUptown]::Build($name)) ($name -like 'Skyline*' -or $name -eq 'Chasm') (Get-Folder $name) }
 
 # --- the wards: one plan each (src/gt002/art/wards), checked before anything is drawn from it
 [OldUptown]::LoadKit((Join-Path $root 'src/gt002/art/ward-kit.json'))

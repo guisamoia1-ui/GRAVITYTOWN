@@ -14,6 +14,8 @@ return function(t: any)
 	local BrassKit = require(client.GravityLabClient.BrassKit)
 	local ScreenFit = require(client.GravityLabClient.ScreenFit)
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local onBlock = t.part(Realm.FirstShift, "the founding block of the couriers")
 	local HIP = Vector3.new(0, 3, 0)
 	local lift = FieldConfig.Lift
 
@@ -107,7 +109,7 @@ return function(t: any)
 		end
 	end)
 
-	test("the dotted way ends at the target, and is as long as the guide says", function()
+	onBlock("the dotted way ends at the target, and is as long as the guide says", function()
 		local places = HomeWard.places
 		for _, target in { (Terminals.getPart("ROOF7_UPPER") :: BasePart).Position, (Terminals.getPart("MARA_GROUND") :: BasePart).Position } do
 			for _, phase in { "UP", "DOWN" } do
@@ -129,7 +131,7 @@ return function(t: any)
 		end
 	end)
 
-	test("GT-B01-F5 on the launch pad, before the turn, the dotted way goes up and not back indoors", function()
+	onBlock("GT-B01-F5 on the launch pad, before the turn, the dotted way goes up and not back indoors", function()
 		local places = HomeWard.places
 		local target = (Terminals.getPart("ROOF7_UPPER") :: BasePart).Position
 		local way = Wayfinder.to(Atlas.map, target, "UP") :: any
@@ -160,7 +162,7 @@ return function(t: any)
 		end
 	end)
 
-	test("GT-B02-A the founding block is itself, whatever hangs over it, and its neighbours begin at their gates", function()
+	onBlock("GT-B02-A the founding block is itself, whatever hangs over it, and its neighbours begin at their gates", function()
 		for _, at in { Vector3.new(-72, 0, -3), Vector3.new(-84, 0, -19), Vector3.new(-84, 0, 24), Vector3.new(-79.6, 30, -25.2), Vector3.new(-75, 60, -16), Vector3.new(-54.85, 33, -21.5), Vector3.new(0, 0, -28), Vector3.new(47, 0, -21), Vector3.new(-14, 60, 0), Vector3.new(-42, 22, 44) } do
 			expect.equal(Atlas.wardAt(at + HIP), "CLOCKGATE")
 		end
@@ -170,7 +172,7 @@ return function(t: any)
 		expect.equal(Atlas.wardAt(Vector3.new(0, 12, -110) + HIP), "TANNERS_STEPS")
 	end)
 
-	test("GT-B02-F12 the shaft of the founding block is open down to the lower platform, and so is the cave around it", function()
+	onBlock("GT-B02-F12 the shaft of the founding block is open down to the lower platform, and so is the cave around it", function()
 		local rock = RaycastParams.new()
 		rock.FilterType = Enum.RaycastFilterType.Include
 		rock.FilterDescendantsInstances = { workspace.Terrain }
@@ -197,7 +199,7 @@ return function(t: any)
 	test("GT-B02-A no rail, wall or person stands in a gate between two wards", function()
 		local params = RaycastParams.new()
 		params.RespectCanCollide = true
-		expect.truthy(#Atlas.map.gates >= 40)
+		expect.truthy(#Atlas.map.gates >= 25) -- the first island: one at each street that joins two wards
 		local shut = {}
 		for _, gate in Atlas.map.gates do
 			if gate.leap then
@@ -214,7 +216,7 @@ return function(t: any)
 		expect.equal(table.concat(shut, "; "), "")
 	end)
 
-	test("GT-B02-A from the end of the arcade the way goes past the fire stair, not into its rail", function()
+	onBlock("GT-B02-A from the end of the arcade the way goes past the fire stair, not into its rail", function()
 		local places = HomeWard.places
 		local way = Wayfinder.to(Atlas.map, places.arrival, "DOWN") :: any
 		local line = Wayfinder.trace(Atlas.map, way, places.arcadeWest + HIP, 60)
@@ -228,7 +230,7 @@ return function(t: any)
 		end
 	end)
 
-	test("GT-W-G3 in the freight lift the way begins at the dock that is nearer", function()
+	onBlock("GT-W-G3 in the freight lift the way begins at the dock that is nearer", function()
 		local upper, lower = Atlas.wardAt(lift.High + HIP), Atlas.wardAt(lift.Low + HIP)
 		expect.truthy(upper and lower and upper ~= lower)
 		local target = (Terminals.getPart("DISPATCH_GROUND") :: BasePart).Position

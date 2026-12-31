@@ -658,7 +658,7 @@ public partial class WardPlan
             if (!p.Solid) continue;
             bool wall = (p.Kind == "HOUSE" || p.Kind == "WALL" || p.Kind == "BOX") && p.Y >= 3.5 && Math.Max(p.X, p.Z) >= 2 && Math.Min(p.X, p.Z) > 0.35 || p.Kind == "ROOF" && p.Look != "riser"
                 || p.Kind == "RAMP" || p.Kind == "FLOOR"; // going down a stair, the camera would end up under it
-            string stop = wall ? "\"UptownWall\"" : p.Kind == "BOX" && p.Look == "pillar" ? "\"UptownPillar\"" : ""; // CameraWalls
+            string stop = wall ? "\"UptownWall\"" : p.Kind == "BOX" && (p.Look == "pillar" || p.Name == "Column") ? "\"UptownPillar\"" : ""; // CameraWalls
             string tags = stop + (Hookable(p) ? (stop != "" ? "," : "") + "\"GravityHook\"" : "");
             KitFrame at = p.F; double[] size = Twice(p); double crown = Crown(p); if (crown > 0) { at = new KitFrame(0, 0, 0, p.F.U, p.F.W); at.O = p.F.Point(new double[] { 0, crown / 2, 0 }); size[1] += crown; }
             string walk = WalkOf(p); Part(solid, p.Kind, at, size, SolidLook + (p.More.ContainsKey("shape") ? ",\"Shape\":" + Q((string)p.More["shape"]) : "") + (tags != "" ? ",\"Tags\":[" + tags + "]" : ""), walk == null ? null : "\"Walk\":" + Q(walk), null);

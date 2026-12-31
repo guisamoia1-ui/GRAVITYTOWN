@@ -113,12 +113,16 @@ return function(t: any)
 			local wards = ArtShelf.wardsOf(name)
 			expect.truthy(#wards >= 1)
 			for _, ward in wards do
-				expect.truthy(Atlas.map.charts[ward] ~= nil)
+				if Atlas.map.charts[ward] == nil then
+					error(`{name} is given for {ward}, which is no ward`)
+				end
 				seen[ward] = true
 			end
 		end
 		for ward in index.wards do
-			expect.truthy(seen[ward])
+			if not seen[ward] then
+				error(`nothing is given for {ward}`)
+			end
 			local node = Atlas.map.charts[ward].nodes[1]
 			expect.equal(ArtShelf.distance(`Shell{ward}`, node), 0)
 			expect.truthy(ArtShelf.distance(`Shell{ward}`, node + Vector3.new(0, 0, 5000)) > ArtShelf.NEAR_STUDS)

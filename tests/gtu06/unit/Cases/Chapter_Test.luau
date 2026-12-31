@@ -12,6 +12,8 @@ return function(t: any)
 	local Quests = require(Town.Quests)
 	local Strings = require(Town.UptownStrings)
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local below = t.part(Realm.Downtown, "the lower city")
 
 	local serial = 0
 	local function deliver(account: any, templateId: string)
@@ -30,7 +32,7 @@ return function(t: any)
 	end
 
 	for side, everyday in { UPTOWN = "TOWER", DOWNTOWN = "FIRST_DROP" } do
-	test(`{side}: following the book from page to page fills it`, function()
+	(if side == "DOWNTOWN" then below else test)(`{side}: following the book from page to page fills it`, function()
 		local account = Ledger.new(side)
 		local turns = 0
 		while not Chapter.isComplete(account) and turns < 400 do
@@ -85,7 +87,7 @@ return function(t: any)
 		expect.equal((Chapter.progress(Ledger.new())), 0)
 	end)
 
-	test("every page and every need has its words", function()
+	below("every page and every need has its words", function()
 		for _, page in table.move(Chapter.pagesOf("DOWNTOWN"), 1, 100, #Chapter.Pages + 1, table.clone(Chapter.Pages)) do
 			for _, key in { `ledger.{page.id}`, `ledger.{page.id}.page` } do
 				if not Strings.has(key) then

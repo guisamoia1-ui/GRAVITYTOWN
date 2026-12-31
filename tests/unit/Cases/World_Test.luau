@@ -12,6 +12,7 @@ return function(t: any)
 		require(town.Atlas).applyLimits() -- a place with wards has one volume for each part of them
 	end
 	local test, expect = t.test, t.expect
+	local inArena = t.part(workspace:FindFirstChild("GravityLab") ~= nil, "the arena of the laboratory")
 
 	test("limits report each side, and a broken position counts as outside", function()
 		local bounds = { MinY = -10, MaxY = 10, HalfX = 5, HalfZ = 5 }
@@ -28,7 +29,7 @@ return function(t: any)
 		expect.truthy(not ZoneRules.contains(zone, Vector3.new(9, 0, 0)))
 	end)
 
-	test("the arena has at least three usable anchors, all inside the limits, with unique ids", function()
+	inArena("the arena has at least three usable anchors, all inside the limits, with unique ids", function()
 		local seen = {}
 		for _, anchor in CollectionService:GetTagged(config.Tags.Anchor) do
 			local id = anchor:GetAttribute("Id")
@@ -41,7 +42,7 @@ return function(t: any)
 		end
 	end)
 
-	test("every checkpoint recovers into a stable zone, and exactly one is the default", function()
+	inArena("every checkpoint recovers into a stable zone, and exactly one is the default", function()
 		local zones = {}
 		for _, zone in CollectionService:GetTagged(config.Tags.StableZone) do
 			table.insert(zones, { cframe = zone.CFrame, size = zone.Size })
@@ -54,7 +55,7 @@ return function(t: any)
 		expect.equal(defaults, 1)
 	end)
 
-	test("the straight routes between docks and openings are clear, and their anchors are in reach", function()
+	inArena("the straight routes between docks and openings are clear, and their anchors are in reach", function()
 		local avatar = Vector3.new(4, 5, 4)
 		local routes = {
 			{ from = Vector3.new(0, 4, 0), to = Vector3.new(22, 4, 0) }, -- shelter to the shaft
@@ -78,7 +79,7 @@ return function(t: any)
 		end
 	end)
 
-	test("only the two test crates are free to move", function()
+	inArena("only the two test crates are free to move", function()
 		local loose = {}
 		for _, part in workspace.GravityLab:GetDescendants() do
 			if part:IsA("BasePart") and not part.Anchored then
@@ -89,7 +90,7 @@ return function(t: any)
 		expect.equal(table.concat(loose, ","), "CRATE_LOOSE,CRATE_TIED")
 	end)
 
-	test("no joint ties a test crate to the arena, or arena parts to each other", function()
+	inArena("no joint ties a test crate to the arena, or arena parts to each other", function()
 		for _, item in workspace.GravityLab:GetDescendants() do
 			expect.truthy(not item:IsA("JointInstance"))
 			if item:IsA("BasePart") and not item.Anchored then

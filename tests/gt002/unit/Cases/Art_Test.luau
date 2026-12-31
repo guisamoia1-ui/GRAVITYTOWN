@@ -20,6 +20,8 @@ local TORSO = Vector3.new(2, 1.6, 1)
 
 return function(t: any)
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local onBlock = t.part(Realm.FirstShift, "the founding block of the couriers")
 	local data = ReplicatedStorage.GT002ArtData
 	local index = HttpService:JSONDecode(data.Index.Value)
 	local art = workspace.GT002Art
@@ -82,7 +84,7 @@ return function(t: any)
 		expect.truthy(count > 0)
 	end)
 
-	test("the server replicates no mesh, and no art part registers as gameplay", function()
+	onBlock("the server replicates no mesh, and no art part registers as gameplay", function()
 		local rails, roofs = 0, 0
 		for _, instance in art:GetDescendants() do
 			expect.equal(instance:IsA("MeshPart"), false)
@@ -145,7 +147,7 @@ return function(t: any)
 		expect.equal(meshes.LampGreenGlow.Transparency, 0)
 	end)
 
-	test("the camera stops in front of the houses and nowhere else", function()
+	onBlock("the camera stops in front of the houses and nowhere else", function()
 		local boxes = CameraWalls.boxes()
 		local atMara = Vector3.new(-2, 4.5, -5) -- since GT-B01 both counters stand north and south of the west end of the shelter
 		local back = Vector3.new(0, 3.2, -12.1)
@@ -180,10 +182,13 @@ return function(t: any)
 	end)
 
 	test("board and sign texts exist", function()
-		for _, sign in art.OldUptown.Signs:GetChildren() do
+		local count = 0
+		for _, sign in CollectionService:GetTagged("UptownSign") do
 			local key = sign:GetAttribute("TextKey")
 			expect.truthy(UptownStrings.get(key) ~= key)
+			count += 1
 		end
+		expect.truthy(count > 30)
 		expect.equal(UptownStrings.get("board.seconds", { seconds = "08" }), "08 SECONDS")
 	end)
 end

@@ -11,6 +11,8 @@ return function(t: any)
 	local Terminals = require(game.ReplicatedStorage.GravityTown.Terminals)
 	local CameraWalls = require(game.StarterPlayer.StarterPlayerScripts.GravityTownClient.CameraWalls)
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local onBlock = t.part(Realm.FirstShift, "the founding block of the couriers")
 	local play = workspace.UptownPlay
 
 	local characters: { Instance } = {}
@@ -97,7 +99,7 @@ return function(t: any)
 		end
 	end)
 
-	test("a covered way joins every counter of the ground, so a level contract never depends on the phase", function()
+	onBlock("a covered way joins every counter of the ground, so a level contract never depends on the phase", function()
 		expect.truthy(way(SPAWN, TOWER, true))
 		expect.truthy(way(SPAWN, MARKET, true))
 		-- To the tower it is a real choice: longer than the street, not absurd. To the market it is the way through the great
@@ -116,7 +118,7 @@ return function(t: any)
 		return workspace:Raycast(position, Vector3.new(0, height, 0), params) ~= nil
 	end
 
-	test("what is covered is safe: a solid roof stands over every stable place of the block", function()
+	onBlock("what is covered is safe: a solid roof stands over every stable place of the block", function()
 		local places = 0
 		for z = Z0, Z1 do
 			for x = X0, X1 do
@@ -168,7 +170,7 @@ return function(t: any)
 		end
 	end)
 
-	test("the new anchors stand in the open, where a rising courier needs them, and nothing hides them", function()
+	onBlock("the new anchors stand in the open, where a rising courier needs them, and nothing hides them", function()
 		local count = 0
 		for _, anchor in play:GetChildren() do
 			if CollectionService:HasTag(anchor, GravityConfig.Tags.Anchor) then
@@ -207,7 +209,7 @@ return function(t: any)
 		expect.truthy(count >= 10)
 	end)
 
-	test("the camera stays under the roof of the lookout", function()
+	onBlock("the camera stays under the roof of the lookout", function()
 		local boxes = CameraWalls.boxes()
 		for _, direction in { Vector3.new(-0.5, 0.62, -0.62), Vector3.new(0.4, 0.8, -0.3), Vector3.new(0, 0.7, -1) } do
 			local focus, offset = Vector3.new(-74, 64.6, -9.6), direction.Unit * 17

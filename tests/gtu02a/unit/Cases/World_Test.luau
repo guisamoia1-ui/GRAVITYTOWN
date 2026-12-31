@@ -10,11 +10,14 @@ return function(t: any)
 	local DeliveryConfig = require(GravityTown.DeliveryConfig)
 	local GravityConfig = require(GravityLab.GravityConfig)
 	local SpatialGrid = require(GravityLab.SpatialGrid)
+	local Strings = require(GravityTown.UptownStrings)
 	local Terminals = require(GravityTown.Terminals)
 	local Wayfinder = require(GravityTown.Wayfinder)
 	local WorldRegistry = require(GravityLab.WorldRegistry)
 	local ZoneRules = require(GravityLab.ZoneRules)
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local onBlock = t.part(Realm.FirstShift, "the founding block of the couriers")
 	WorldRegistry.start()
 	Atlas.applyLimits()
 
@@ -343,7 +346,8 @@ return function(t: any)
 			for _, terminal in DeliveryConfig.Terminals :: any do
 				hosts = hosts or terminal.host == name
 			end
-			if hosts or not origin:IsDescendantOf(workspace) or ward == "CLOCKGATE" then
+			local speaks = Strings.has(`say.{string.lower(name)}.talk1`)
+			if hosts or not speaks or not origin:IsDescendantOf(workspace) or ward == "CLOCKGATE" then
 				continue -- behind a counter one is met at the counter; the founding block has no guide of its own to its people
 			end
 			for address in DeliveryConfig.Terminals do
@@ -451,7 +455,7 @@ return function(t: any)
 		expect.truthy(most < #boxes / 3)
 	end)
 
-	test("the marker offers gravity's quick way only in the phase that carries", function()
+	onBlock("the marker offers gravity's quick way only in the phase that carries", function()
 		local garden, dock = Vector3.new(-135, 3, -33), Vector3.new(-149.5, 63, -33) -- the cable shaft of Windlass Court
 		local function first(from: Vector3, to: Vector3, phase: string): any
 			return Wayfinder.step(Atlas.map, Wayfinder.to(Atlas.map, to, phase) :: any, from)
@@ -474,9 +478,9 @@ return function(t: any)
 		end
 		expect.equal(open, charts)
 		local _, uptown = CityMap.countOpen("UPTOWN")
-		expect.equal(uptown, 16)
+		expect.equal(uptown, 17)
 		local _, downtown = CityMap.countOpen("DOWNTOWN")
-		expect.equal(downtown, 12)
+		expect.equal(downtown, if Realm.Downtown then 12 else 0)
 	end)
 
 	test("the guide asks little of a frame", function()

@@ -16,6 +16,8 @@ return function(t: any)
 	local Ledger = require(game.ServerScriptService.GravityTownServer.Ledger)
 	local ProfileSchema = require(game.ServerScriptService.GravityTownServer.Profile.ProfileSchema)
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local onDivide = t.part(Realm.Divide, "the neutral ground")
 	local CREW, OP, YARD = FieldConfig.Crew, FieldConfig.Operation, FieldConfig.Yard
 
 	local function always()
@@ -160,7 +162,7 @@ return function(t: any)
 		expect.equal(back.credits, account.credits)
 	end)
 
-	test("rescue: the found cargo is a new contract on the way that pays its share and no bonus", function()
+	onDivide("rescue: the found cargo is a new contract on the way that pays its share and no bonus", function()
 		local template = DeliveryConfig.Templates.WEIGHT_SLIPS
 		local contract = ContractRules.resumed("new", template, 100, 0.8, 50)
 		expect.equal(contract.status, "IN_TRANSIT")

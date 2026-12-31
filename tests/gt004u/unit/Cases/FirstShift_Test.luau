@@ -7,6 +7,8 @@ return function(t: any)
 	local FirstShift = require(Town.FirstShift)
 	local Strings = require(Town.UptownStrings)
 	local test, expect = t.test, t.expect
+	local Realm = require(game.ReplicatedStorage.GravityTown.Realm)
+	local onBlock = t.part(Realm.FirstShift, "the founding block of the couriers")
 
 	local function snapshot(delivered: { string }, contract: any, credits: number?): any
 		local inPhase = {}
@@ -81,7 +83,7 @@ return function(t: any)
 		assert(hanging.stage ~= "NET", "the Keeper speaks of a net")
 	end)
 
-	test("the contract in hand is what is guided, whatever step it belongs to", function()
+	onBlock("the contract in hand is what is guided, whatever step it belongs to", function()
 		local guidance = FirstShift.current(snapshot({}, contract("UPPER", "IN_TRANSIT")), at(), memory()) :: any
 		expect.equal(guidance.step, "LOCAL")
 		expect.equal(guidance.recommend, nil)

@@ -31,8 +31,9 @@ function expect.throws(callback: () -> ())
 	end
 end
 
-return function(filter: string?): { run: number, passed: number, failed: number, failures: { string } }
-	local totals = { run = 0, passed = 0, failed = 0, failures = {} :: { string } }
+-- `skipped` are cases about a part of the world that this build does not hold: they did not run, and are no pass.
+return function(filter: string?): { run: number, passed: number, failed: number, failures: { string }, skipped: { string } }
+	local totals = { run = 0, passed = 0, failed = 0, failures = {} :: { string }, skipped = {} :: { string } }
 	for _, module in Cases:GetChildren() do
 		if not module:IsA("ModuleScript") or (filter and not string.find(module.Name, filter, 1, true)) then
 			continue
@@ -49,8 +50,17 @@ return function(filter: string?): { run: number, passed: number, failed: number,
 				warn(`[FAIL] {module.Name} > {name}: {message}`)
 			end
 		end
+		-- The test function for cases about one part of the world, which are left out where the build has no such part.
+		local function part(isHere: boolean, what: string): (name: string, callback: () -> ()) -> ()
+			return if isHere
+				then test
+				else function(name)
+					table.insert(totals.skipped, `{module.Name} > {name}: without {what}`)
+					print(`[SKIP] {module.Name} > {name}: this build is without {what}`)
+				end
+		end
 		local ok, message = pcall(function()
-			(require(module) :: any)({ test = test, expect = expect })
+			(require(module) :: any)({ test = test, expect = expect, part = part })
 		end)
 		if not ok then
 			totals.run += 1
@@ -59,6 +69,6 @@ return function(filter: string?): { run: number, passed: number, failed: number,
 			warn(`[FAIL] {module.Name}: {message}`)
 		end
 	end
-	print(`[SUMMARY] {totals.run} run, {totals.passed} passed, {totals.failed} failed`)
+	print(`[SUMMARY] {totals.run} run, {totals.passed} passed, {totals.failed} failed, {#totals.skipped} skipped`)
 	return totals
 end
