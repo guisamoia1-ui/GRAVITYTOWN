@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.22.0-visual-fidelity — 2026-12-31 (GT-RESET-02, candidata local; aguardando os criadores)
+A primeira ilha ganhou outro corpo, feito a partir das dez pranchas. Nenhuma regra, preço ou conta mudou.
+
+**Added**
+- **126 modelos originais no Blender**, com 80 formas para longe: 24 casas, marcos, penhascos, quedas, árvores e peças de rua. Nada de fora e nenhum upload.
+- **Coração Orbital** com núcleo, três anéis inclinados e feixe, no centro da ilha.
+- **Céu próprio**, pintado nas seis direções, com mar de nuvens embaixo e as seis próximas ilhas ao longe.
+- Porto celeste com navios, dois decks e o portal.
+
+**Changed**
+- **A ilha virou um anel em volta do Coração**, aberto ao norte: 17 bairros, 21 praças e 29 ruas. [Planta](world/GT-RESET02-GRAVITY-TOWN-RING.md)
+- **O Gravity Institute é uma câmara aberta só**, com vazio, cinco anéis, pista de parede, deck invertido, galerias e globo. As duas provas usam a câmara inteira, com tempos de medalha novos.
+- Chegada em outro ponto da praça, com a fonte, o Coração e o Instituto à vista. A primeira aula leva até a Grand Ascent.
+- Luz, pedra, bronze, telhado e folhas novos.
+- A arte e o céu entram em fatias. O pior engasgo da entrada caiu de 2,07 para 0,79 s.
+- De longe, cada bairro é uma peça só, com a mesma silhueta. O pico de chamadas de desenho caiu 20 %; os triângulos subiram 47 %.
+
+**Fixed**
+- No Instituto, a câmera atravessava o piso quando se olhava para cima.
+- Outros quatro defeitos, no [relatório](development/qa/GT-RESET-02-QA.md).
+
+**Tests:** [relatório](development/qa/GT-RESET-02-QA.md), com a mesma falha conhecida: entregas curtas pagam demais. As builds anteriores não mudaram.
+
 ## v0.21.0-gravity-first — 2026-12-31 (GT-RESET-01, candidata local; aguardando os criadores)
 GRAVITYTOWN passa a ser um RPG de aventura gravitacional. A cidade virou **uma ilha só**, e o jogo começa aprendendo a voar, não entregando caixas. O relógio da gravidade, as contas salvas, os contratos e os preços não mudaram.
 

@@ -259,4 +259,17 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-31_GT-RESET-01_0074a2d_v01_first-ascension-island-institute-party.mp4`, 23.5 MB, SHA-256 `06f9e5eeda16001b79cfc98f461d663c1e5b0e2761a530335a0459b5956250fc`.
 - **Original:** the four full-quality takes with their sound, the edit list and the scripts that repeat them are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-31 — GT-RESET-02 v01 arrival-institute-trials-fall-turn · v02 west-crescent-palace-heart
+- **Capture:** real Studio tests on one PC, one server and two clients. **Two films, each one a single take with no cut inside:** v01 of 2 min 22 s and v02 of 54 s, 1280×720, 30 fps, no filters, nothing sped up or slowed down. Only the idle start, and in v02 the end, were left out. The second take starts at Archive Hill: the walk from the arrival to there is not filmed.
+- **Sound:** none was recorded.
+- **Controls:** a script plays with the real actions of the game (run, jump, dash, hook, launch pad, marks). It knows the way and does not read. The recording copy holds DOWN for 15 minutes and turns to UP near the end of each take, so the countdown on the screen is not the 60 s of the game. The first steps of the Ascension were already done, so the lessons do not interrupt. This is not a manual playtest, and these are not the times of a new player.
+- **Timeline of v01:** 0:02 arrival · 0:07 Grand Ascent · 0:17 the high square and the Heart · 0:29 East Avenue and Bonded Stores · 0:46 the Institute from outside, the entry, looking up · 1:00 Flight Trial, 7.4 s, gold · 1:17 Trial of Vectors, 31.8 s, gold, on the walls and on the inverted deck · 1:54 a fall through the void and the recovery on the landing deck · 2:03 the way out · 2:16 gravity turns UP in the open.
+- **Timeline of v02:** 0:01 Archive Hill · 0:05 Glasshouse, Kite Green side, the meadow, the lake · 0:38 Roofline · 0:43 White Palace · 0:50 gravity turns UP: the bay, the Heart and the Institute from above.
+- **Seen in the footage:** close to walls and flower beds the camera comes near and the avatar fades; in v02 a flower bed covers the lower part of the picture for an instant. A second avatar, also a script, trains in the Institute.
+- **Not shown:** Long Pier, Rigger's Rest, Tramshed, Millrace and Tanner's Steps (see the pictures in the QA report), the guardian, the creature, the rescue, low graphics, touch, gamepad, a physical phone, a published experience.
+- **A take was thrown away:** in the one before, looking up in the Institute sent the camera through the floor. The defect was fixed and everything was filmed again.
+- **Build:** the delivered build GT-RESET-02 (code `e170759`), plus the recording scripts.
+- **Files:** `2026-12-31_GT-RESET-02_e170759_v01_arrival-institute-trials-fall-turn.mp4`, 23.2 MB, SHA-256 `5ae3972c525bd7d94a132f2bd954ee68bca4d9bfc197c1eb443c2e85a6ad489f`; `2026-12-31_GT-RESET-02_e170759_v02_west-crescent-palace-heart.mp4`, 12.9 MB, SHA-256 `c7c7c7cc64d6cee358061f15e17c6886e9d54ac23aa1b25060462be5c5cfe36a`.
+- **Original:** the two full-quality takes and the scripts that repeat them are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

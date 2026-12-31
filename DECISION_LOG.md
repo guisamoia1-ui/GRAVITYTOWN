@@ -314,6 +314,17 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### GT-RESET-02, fidelidade visual (31/12/2026)
+Escolhas técnicas do executor dentro das pranchas e dos contratos do atlas. Onde a prancha e o jogo diferem, a diferença está no [QA](development/qa/GT-RESET-02-QA.md).
+- **D-RESET02-01, a planta inteira mudou de meia-lua para anel.** As pranchas põem o Coração no meio, e a planta anterior não permitia. Alternativa descartada: só trocar os modelos na planta antiga.
+- **D-RESET02-02, um anel contínuo, e não três massas separadas.** Mantém todos os bairros ligados a pé. Vai como pergunta aos criadores.
+- **D-RESET02-03, modelos por script do Blender, versionados como texto.** Qualquer peça se refaz e se corrige sem abrir programa. Nada depende de upload ou de ID do Roblox.
+- **D-RESET02-04, o céu viaja dentro do lugar.** Seis faces próprias, desempacotadas aos poucos. Alternativa descartada: enviar imagens ao Roblox, que exige autorização.
+- **D-RESET02-05, a câmara do Instituto tem precedência sobre a cúpula da prancha regional.** Por dentro é aberta, com nervuras e vidro por onde se vê o céu; por fora mostra a cúpula verde-água.
+- **D-RESET02-06, as provas ficaram, o espaço mudou.** Mesmo campo pessoal e mesma autoridade do servidor. Só trajetórias, marcas e tempos de medalha foram refeitos.
+- **D-RESET02-07, o que está longe nunca some.** A forma distante guarda a silhueta em todos os níveis gráficos; o que diminui é o detalhe de perto.
+- **D-RESET02-08, pisos grandes seguram a câmera.** Decks, galerias e terraços entraram na mesma regra das paredes.
+
 ### GT-RESET-01, Gravity First (31/12/2026)
 Escolhas técnicas do executor dentro de D-RESET-01 e D-PLAY-04 a 11, para os criadores reverem. O que é escolha de produto foi para [perguntas em aberto](development/OPEN_DESIGN_QUESTIONS.md).
 - **D-RESET01-01, a ilha sai de um único arquivo de planta.** `isle.json` descreve costa, alturas, praças, ruas e monumentos; o gerador do projeto faz chão, casas, colisão, mapa e caminhos a partir dele. Mudar uma rua refaz tudo de forma coerente. O Blender não foi necessário.

@@ -1,5 +1,20 @@
 # Backlog primário
 
+> **GT-RESET-02, fidelidade visual e céu — estado em 31/12/2026.** Candidata local à espera do [playtest dos criadores](GT-RESET-02-PLAYTEST.md). [QA e comparação](qa/GT-RESET-02-QA.md).
+>
+> | ID | Prioridade | Estado | Tarefa |
+> |---|---|---|---|
+> | GT-RESET-02-ART | P0 de produto | IN_REVIEW, candidata local | ilha em anel, modelos do Blender, Instituto aberto, céu e luz |
+> | GT-RESET-02-PERF | P1 antes de publicar | OPEN | 47 % mais triângulos: medir em celular de verdade e, se preciso, aliviar as folhas |
+> | GT-RESET-02-MASS | P1 artístico | OPEN, espera decisão | separar o anel em três massas, como na prancha GT-01 |
+> | GT-RESET-02-UNDER | P2 artístico | OPEN, espera decisão | galeria de arcos sob a ilha, da prancha LOWER FACE |
+> | GT-RESET-02-SHIP | P2 artístico | OPEN | navio celeste liso, como na prancha REVERSE |
+> | GT-RESET-02-FALLS | P2 artístico | OPEN | névoa nas quedas, sem pesar em celular |
+> | GT-RESET-02-BUDGET | P2 | OPEN | baixar os triângulos de White Palace, estação, estufa e portal |
+> | GT-RESET-02-CAM | P3 | OPEN | câmera atrás de colunas e copas; pedra em dois mirantes |
+>
+> **GT-RESET-01-PERF** e **GT-RESET-01-LOAD**, abaixo: chamadas de desenho e engasgo tratados na GT-RESET-02. Falta o celular de verdade e medir o que a entrada baixa pela rede. **GT-RESET-01-ART2:** tratado, espera o olhar dos criadores.
+
 > **D-RESET-01 / GT-RESET-01 — estado em 31/12/2026.** Candidata local à espera do [playtest dos criadores](GT-RESET-01-PLAYTEST.md). [QA](qa/GT-RESET-01-QA.md). O que é escolha de design está em [perguntas em aberto](OPEN_DESIGN_QUESTIONS.md).
 >
 > | ID | Prioridade | Estado | Tarefa |

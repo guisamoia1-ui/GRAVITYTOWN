@@ -1,4 +1,6 @@
-# Sistemas de aventura, como construídos (GT-RESET-01)
+# Sistemas de aventura, como construídos (GT-RESET-01, com os lugares da GT-RESET-02)
+
+> **31/12/2026:** as regras são as da GT-RESET-01. A GT-RESET-02 mudou os **lugares** e os tempos de medalha, para caber na câmara aberta. [Planta](../world/GT-RESET02-GRAVITY-TOWN-RING.md)
 
 Direção: [Gravity First](GT-DPLAY07-GRAVITY-FIRST-ONBOARDING-AUDIO.md) · [Earned Ascension](GT-DPLAY09-EARNED-ASCENSION.md) · [Gravity Institute](GT-DPLAY10-GRAVITY-INSTITUTE.md) · [Party e prontidão](GT-DPLAY11-PARTY-READINESS.md). Este documento diz o que o código faz hoje. **Todos os números são um primeiro ajuste, para rever com pessoas jogando.**
 
@@ -12,9 +14,9 @@ Sete passos. O que se ganha tem marca própria na conta: refazer ou mudar os pas
 
 | Passo | O que a pessoa faz | Ganha |
 |---|---|---|
-| 1. LIFT | pisa no centro da praça e é erguida: aviso de 3,2 s, subida de 4,3 s, pouso | Dash |
-| 2. DASH | três anéis no ar, com o impulso | — |
-| 3. HOOK | no átrio, sobe três galerias, cada uma pelo gancho | Gravity Hook, de vez |
+| 1. LIFT | pisa na marca à frente de onde chega e é erguida: aviso de 3,2 s, subida de 4,3 s, pouso | Dash |
+| 2. DASH | três anéis no ar, com o impulso, da fonte ao pé da Grand Ascent | — |
+| 3. HOOK | na câmara do Instituto, sobe ao deck, à galeria e à meia-lua, cada uma pelo gancho | Gravity Hook, de vez |
 | 4. ROUTE | Cliff Walk pelo ar: gancho, anel, impulso, anel e pouso nas ruínas | — |
 | 5. CREATURE | vence uma criatura pequena, que avisa antes de saltar | — |
 | 6. RESCUE | carrega uma pessoa nas costas até o abrigo | — |
@@ -26,13 +28,13 @@ Cair, morrer ou sair do jogo não perde passo ganho. Quem já trabalhava na cida
 Impulso no ar de 74 a 42 studs/s em 0,24 s, com 1,05 s de espera. Não sobe acima do teto de subida, não atravessa parede e não muda o relógio.
 
 ## Gancho pelo mundo
-Alcance de 38 studs, em 1.359 beiradas. Recusa com motivo: área, nada ali, longe ou parede no caminho. Prende de verdade antes de puxar.
+Alcance de 38 studs, em 2.563 superfícies. Recusa com motivo: área, nada ali, longe ou parede no caminho. Prende de verdade antes de puxar.
 
 ## As duas provas do Instituto
 | Prova | Como é | Ouro | Prata |
 |---|---|---|---|
-| Flight Trial, torre oeste | a gravidade da câmara vira a cada 6,2 s; quatro anéis em ordem e um pouso | 13,5 s sem erro | 26 s |
-| Trial of Vectors, cubo leste | seis faces: pisar numa marca anuncia qual parede vira chão em 3 s | 32 s sem erro | 46 s |
+| Flight Trial | da plataforma de lançamento, por cinco anéis suspensos, até o deck do outro lado do vazio; a gravidade de quem voa respira: sobe, desce, sobe | 10 s sem erro | 26 s |
+| Trial of Vectors | a câmara inteira como uma sala: deck, deck invertido, pista de parede e as duas alas. Pisar numa marca anuncia a próxima face, que vira chão | 40 s sem erro | 56 s |
 
 Terminar uma vez é a **prova**. O **domínio** pede três voltas limpas. Ficar parado não rende nada: uma volta sem avanço termina em 120 s. Dominar a Flight Trial dá o **Orbit Stabilizer**, que segura o corpo no ar por 1,15 s. É conquista: não se compra, nem com créditos nem com Robux. Dominar a de vetores aumenta o Gravity control, sem ferramenta própria por enquanto.
 
@@ -57,7 +59,7 @@ O índice é uma média com pesos 35, 40 e 25. Começa em 12 e chega a 29 depois
 De 2 a 4 pessoas. O convite dura 25 s, precisa de um sim e pode ser recusado; depois de um não, espera 40 s. São no máximo cinco convites em 30 s. O líder convida e pode passar o lugar. A equipe sobrevive a quedas, mortes e lutas perdidas. Quem sai do jogo sai da equipe; se era o líder, o próximo assume. Nada da party é salvo, e ainda não há como retirar alguém. **A party não dá bônus de força nem prêmio por convite.** Só a própria equipe vê os eixos de cada um.
 
 ## Prontidão e o Training Guardian
-O guardião espera no terraço do Instituto, com versões para 1, 2, 3 e 4 pessoas.
+O guardião espera no terraço redondo ao norte do Instituto, com versões para 1, 2, 3 e 4 pessoas.
 
 | Pessoas | Vida | Force | Control | Endurance |
 |---|---:|---:|---:|---:|

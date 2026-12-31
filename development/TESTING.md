@@ -77,6 +77,18 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
 
+## Matriz GT-RESET-02
+Resultados: [relatório](qa/GT-RESET-02-QA.md). Valem também todos os cenários da GT-RESET-01, abaixo.
+| ID | Cenário | Esperado |
+|---|---|---|
+| V01 | Pranchas GT-01 a GT-05 e as cinco do Instituto, lado a lado com o jogo | cada diferença escrita, com motivo |
+| V02 | Olhar para cima em 52 lugares, em 24 direções | a câmera não entra no piso |
+| V03 | Céu para cima, para baixo, de lado e com a gravidade invertida | nenhuma costura, nenhum cinza do motor |
+| V04 | Gráficos no mínimo | marcos, casas distantes e Coração continuam com a mesma forma |
+| V05 | Cair pelo vazio do Instituto e em volta da ilha | volta a um lugar aberto em até 10 s |
+| V06 | Entrar no jogo | nenhum quadro acima de 1 s; nenhum toque perdido |
+| V07 | Celular de verdade | **NOT RUN** |
+
 ## Matriz GT-RESET-01
 Resultados: [relatório](qa/GT-RESET-01-QA.md). Os roteiros estão em `tests/gtreset`.
 | ID | Cenário | Esperado |

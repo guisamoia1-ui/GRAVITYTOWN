@@ -2,6 +2,18 @@
 
 Coisas que apareceram na construção e que **são decisão dos criadores**. Nada daqui foi posto no jogo. Correções técnicas ficam no [backlog](BACKLOG.md).
 
+## Da GT-RESET-02 (31/12/2026)
+| # | Pergunta | Hoje | Opções |
+|---|---|---|---|
+| A | **A ilha deve ser três massas separadas**, como na prancha GT-01? | um anel contínuo, aberto ao norte, todo ligado a pé | cortar em três, com pontes largas; cortar só um ponto; manter |
+| B | **O Coração mais perto da chegada?** | a 630 studs, visto por cima da Grand Ascent e em parte atrás dos telhados | encurtar a avenida; aumentar o Coração; manter |
+| C | **A galeria de arcos sob a ilha**, da prancha LOWER FACE | não existe; ali só há rocha, quedas e nuvens | construir como lugar de treino; só como paisagem; não |
+| D | **O navio celeste** | casco com balão | nave lisa como na prancha; os dois; manter |
+| E | **Nome na tela do White Palace** | aparece "Waterstair", o bairro a que ele pertence | nome próprio; manter |
+| F | **O óculo e o fundo do Instituto** | vidro na cúpula e rocha com grama no fundo do vazio | abrir tudo para as nuvens, como na pintura; manter |
+
+A pergunta 9, abaixo, sobre o horizonte, foi atendida com as seis ilhas em cor e forma próprias.
+
 ## Da GT-RESET-01 (31/12/2026)
 | # | Pergunta | Hoje | Opções |
 |---|---|---|---|

@@ -19,8 +19,10 @@
 | [development/BACKLOG.md](development/BACKLOG.md) | Tarefas ordenadas com dependências |
 | [prompts/GT-001-PROTOTYPE.md](prompts/GT-001-PROTOTYPE.md) | Primeiro prompt de implementação |
 | [development/GT-001-RUNBOOK.md](development/GT-001-RUNBOOK.md) | Abrir, jogar e testar o protótipo Gravity Lab |
-| [development/GT-RESET-01-PLAYTEST.md](development/GT-RESET-01-PLAYTEST.md) | **Jogar a build atual (GT-RESET-01)**, a primeira ilha inteira, 15 a 20 min |
-| [world/GT-RESET01-GRAVITY-TOWN-COVERAGE.md](world/GT-RESET01-GRAVITY-TOWN-COVERAGE.md) | O que há em cada zona da ilha |
+| [development/GT-RESET-02-PLAYTEST.md](development/GT-RESET-02-PLAYTEST.md) | **Jogar a build atual (GT-RESET-02)**, a ilha remodelada, 10 a 15 min |
+| [development/qa/GT-RESET-02-QA.md](development/qa/GT-RESET-02-QA.md) | Pranchas e jogo lado a lado, testes e desempenho |
+| [world/GT-RESET02-GRAVITY-TOWN-RING.md](world/GT-RESET02-GRAVITY-TOWN-RING.md) | Planta técnica da ilha em anel e do Instituto |
+| [development/GT-RESET-01-PLAYTEST.md](development/GT-RESET-01-PLAYTEST.md) | Playtest das regras (GT-RESET-01), 15 a 20 min |
 | [development/qa/GT-001-QA.md](development/qa/GT-001-QA.md) | Resultados de teste do protótipo |
 | [development/qa/GT-B02-T2AX1-QA.md](development/qa/GT-B02-T2AX1-QA.md) | Resultados de teste da build atual, com antes e depois |
 | [build/BUILD_MANIFEST.md](build/BUILD_MANIFEST.md) | Todas as builds, com hash e como refazer |
