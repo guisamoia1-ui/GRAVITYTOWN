@@ -20,6 +20,7 @@ local FORGET_STUDS = 420 -- from the chamber: nothing is kept
 local SINK_SECONDS = 0.4
 local FAINT = 0.35 -- how much one looks through the pieces that are not next while a run goes
 local LAMPS = 2 -- lights at once, without shadow
+local NEAR, CLEAR = 6, 11 -- studs from the camera: an arrow is not drawn, and is drawn whole. On a ceiling the camera hangs among them
 
 type Piece = { module: SessionPlan.Module, rig: ArtRig.Rig, bornAt: number, goneAt: number?, see: number }
 
@@ -85,6 +86,7 @@ end
 
 local function draw(now: number, run: any)
 	local still = GuiService.ReducedMotionEnabled
+	local eye = workspace.CurrentCamera.CFrame.Position
 	local lit = 0
 	for index = #pieces, 1, -1 do
 		local piece = pieces[index]
@@ -99,6 +101,9 @@ local function draw(now: number, run: any)
 		local ease = 1 - (1 - age) ^ 3
 		local wanted = if isNext(module, run) then 0 else FAINT
 		local see = math.max(1 - ease * (1 - wanted), gone)
+		if module.asset == "SessionArrow" then
+			see = math.max(see, math.clamp((CLEAR - (module.at.Position - eye).Magnitude) / (CLEAR - NEAR), 0, 1))
+		end
 		piece.see = see
 		local lower = if still then 0 else (1 - ease) * SessionPlan.DEPTH + gone * 4
 		local flat = module.asset ~= "InstituteRing"
