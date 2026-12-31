@@ -14,7 +14,8 @@ export type Kind = {
 	hover: number, -- studs of its middle above the floor
 	body: number, -- radius
 	notice: number, -- studs
-	leash: number, -- studs from its home
+	leash: number, -- studs from its home that somebody it minds may be
+	stay: number, -- and that it ever goes itself
 	patrol: number,
 	pace: number, -- studs/s
 	chase: number,
@@ -36,11 +37,11 @@ CreatureRules.TAG = "GravityCreature"
 
 CreatureRules.Kinds = {
 	DRIFTLING = {
-		asset = "Driftling", health = 70, hover = 3.1, body = 1.7, notice = 19, leash = 34, patrol = 8, pace = 5, chase = 13, near = 13,
+		asset = "Driftling", health = 70, hover = 3.1, body = 1.7, notice = 19, leash = 34, stay = 32, patrol = 8, pace = 5, chase = 13, near = 13,
 		alert = 0.7, gather = 0.95, leap = 0.36, rest = 0.7, open = 1.9, reach = 3.4, beyond = 4, damage = 18, respawn = 40,
 	},
 	GUARDIAN = {
-		asset = "Guardian", health = 260, hover = 4.6, body = 3.2, notice = 60, leash = 40, patrol = 5, pace = 4, chase = 15, near = 17,
+		asset = "Guardian", health = 260, hover = 4.6, body = 3.2, notice = 60, leash = 40, stay = 23, patrol = 5, pace = 4, chase = 15, near = 17,
 		alert = 1.2, gather = 1.05, leap = 0.42, rest = 0.6, open = 2.4, reach = 5.2, beyond = 5, damage = 24, respawn = 0,
 	},
 } :: { [string]: Kind }
@@ -54,6 +55,7 @@ CreatureRules.Homes = {
 
 -- The short pulse of the harness, the first way to answer: no weapon, a push of gravity from both hands.
 CreatureRules.Strike = { Range = 10.5, Close = 4.5, Facing = 0.25, Cooldown = 0.42, Damage = 14, Open = 2, Air = 1.5, Seconds = 0.3 }
+CreatureRules.RISES = 8 -- studs a guardian climbs while it turns gravity
 CreatureRules.LEAST = 12 -- health a creature leaves somebody: it breaks off instead
 
 local function smooth(share: number): number
@@ -69,22 +71,33 @@ function CreatureRules.place(state: State, from: Vector3, to: Vector3, since: nu
 		return from:Lerp(to, share)
 	elseif state == "LEAP" then
 		return from:Lerp(to, 1 - (1 - share) ^ 1.6)
-	elseif state == "GATHER" then -- it draws back a little before it leaps
+	elseif state == "GATHER" then -- it draws back a little before it leaps, and comes down to the height it leaps on
 		local away = (from - to) * Vector3.new(1, 0, 1)
-		return from + (if away.Magnitude > 0.1 then away.Unit else Vector3.zero) * 1.6 * smooth(share)
+		return from + (if away.Magnitude > 0.1 then away.Unit else Vector3.zero) * 1.6 * smooth(share) + Vector3.new(0, (to.Y - from.Y) * smooth(share), 0)
+	elseif state == "PULSE" then -- it hums first, then it goes up with everybody
+		return from + Vector3.new(0, CreatureRules.RISES * smooth(math.clamp((share - 0.5) / 0.5, 0, 1)), 0)
 	elseif state == "OPEN" then
 		return from + Vector3.new(0, -0.8 * math.min(share * 5, 1), 0)
 	end
 	return from
 end
 
--- The end of a leap at `target`, on the height of the creature.
-function CreatureRules.aim(kind: Kind, from: Vector3, target: Vector3): Vector3
+-- The nearest point to this one that is still its own ground, on the height it hovers at.
+function CreatureRules.within(kind: Kind, home: Vector3, point: Vector3): Vector3
+	local offset = (point - home) * Vector3.new(1, 0, 1)
+	return home + (if offset.Magnitude > kind.stay then offset.Unit * kind.stay else offset)
+end
+
+-- The end of a leap at `target`: past it, but never off its own ground.
+function CreatureRules.aim(kind: Kind, from: Vector3, target: Vector3, home: Vector3): Vector3
 	local way = (target - from) * Vector3.new(1, 0, 1)
-	if way.Magnitude < 0.1 then
-		return from
-	end
-	return from + way.Unit * (math.min(way.Magnitude, kind.near + 4) + kind.beyond)
+	local reach = if way.Magnitude < 0.1 then Vector3.zero else way.Unit * (math.min(way.Magnitude, kind.near + 4) + kind.beyond)
+	return CreatureRules.within(kind, home, from + reach)
+end
+
+-- Whoever strikes from where it never comes is not in this fight: neither of them can touch the other.
+function CreatureRules.isInFight(kind: Kind, home: Vector3, position: Vector3): boolean
+	return ((position - home) * Vector3.new(1, 0, 1)).Magnitude <= kind.stay + kind.reach + 1
 end
 
 -- Does a strike from here reach it? `look` is where the avatar faces.

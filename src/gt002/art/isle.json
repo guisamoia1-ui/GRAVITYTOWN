@@ -2138,6 +2138,22 @@
    "r" : 28,
    "style" : "pergola",
    "ward" : "APOTHECARY_WALK"
+  },
+  {
+   "at" : [
+    -458,
+    184,
+    -242
+   ],
+   "center" : "DuelRing",
+   "cover" : [
+    212,
+    328
+   ],
+   "id" : "ARENA",
+   "kind" : "circle",
+   "r" : 28,
+   "ward" : "GRAVITY_INSTITUTE"
   }
  ],
  "peaks" : [

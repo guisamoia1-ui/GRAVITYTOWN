@@ -271,6 +271,7 @@ function Courier.view(): View?
 		action = guide.action(snapshot, situation, action :: any)
 	end
 	local advice, words = AscensionGuide.read(snapshot, position) or FieldGuide.read(snapshot, position, situation.ward), nil :: { [string]: string }?
+	advice = AscensionGuide.social(snapshot, advice)
 	local direct = false
 	local prompt = if advice and action ~= "PICK_UP" and action ~= "DELIVER" and not (advice.weak and action == "OPEN_BOARD") then advice.prompt else nil
 	if prompt then

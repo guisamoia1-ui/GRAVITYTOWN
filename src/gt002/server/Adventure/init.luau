@@ -15,6 +15,8 @@ function Adventure.start()
 	require(script.Carry).start()
 	require(script.Training).start()
 	require(script.Ascension).start()
+	require(script.Party).start()
+	require(script.Encounters).start()
 end
 
 return Adventure

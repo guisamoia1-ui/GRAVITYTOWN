@@ -13,7 +13,7 @@ public static partial class OldUptown
         switch (name)
         {
             case "OrbitLamp": OrbitLamp(k); return true; case "OrbitFountain": OrbitFountain(k); return true; case "OrbitPool": OrbitPool(k); return true;
-            case "RuinRing": RuinRing(k); return true;
+            case "RuinRing": RuinRing(k); return true; case "DuelRing": DuelRing(k); return true;
             case "TreeRing": TreeRing(k); return true; case "OrbStand": OrbStand(k); return true; case "CrossingRing": CrossingRing(k); return true;
         }
         return false;
@@ -69,6 +69,14 @@ public static partial class OldUptown
         double[][] arcs = { new double[] { 24, 74, 13.5 }, new double[] { 142, 184, 9.5 }, new double[] { 262, 318, 16 } }; foreach (double[] a in arcs) { const int n = 7; for (int i = 0; i < n; i++) { double g0 = a[0] + (a[1] - a[0]) * i / n, g1 = a[0] + (a[1] - a[0]) * (i + 0.97) / n, s = Math.Sin(Math.PI * (i + 0.5) / n), h = a[2] * (0.35 + 0.65 * s) * k.Lot(0.86, 1.08); Bow(k, "WhiteStone", "IvoryStone", "IvoryStone", g0, g1, 15.2, 18.4, h, h, h + 1, 20); if (i % 2 == 0) Hoop0(k, CityKit.Brass, g0, g1, 15.14, h * 0.62, h * 0.62 + 0.5, 0, 20, true); if (i % 3 == 1) Hoop0(k, "GlowTeal", g0 + 1, g1 - 1, 15.12, h * 0.36, h * 0.36 + 0.35, 0, 20, true); } }
         k.F = Side(f, -15.4, 0, 8.6, 38); k.Box("IvoryStone", -4.4, -0.6, -1.6, 4, 2.4, 1.6); k.Box(CityKit.Brass, -4.42, 1.2, -1.64, 4.02, 1.6, 1.64); k.F = Side(f, 11, 0, -13.4, -24); k.Box("IvoryStone", -2.6, -0.4, -1.5, 2.8, 2, 1.5); foreach (double[] c in new double[][] { V(-6, 0, -16.4), V(17.2, 0, 4.4), V(4.8, 0, 16.8) }) { k.F = Side(f, c[0], 0, c[2], 0); double h = c[0] < 0 ? 7.6 : c[2] > 10 ? 3.2 : 5.4; k.Lathe("WhiteStone", V(0, 0, 0), V(0, 1, 0), 12, new double[] { 1.9, 0 }, new double[] { 1.9, 0.8 }, new double[] { 1.35, 1.3 }, new double[] { 1.25, h }, new double[] { 0.7, h + 0.5 }, new double[] { 0, h + 0.2 }); }
         k.F = f; Little(k, delegate { for (int i = 0; i < 26; i++) { double g = i * 2.4, r = 13.8 + i % 5 * 1.3; k.Grass(Math.Cos(g) * r, 0, Math.Sin(g) * r, k.Lot(0.7, 1.3), i % 2 == 0 ? CityKit.Olive : CityKit.Fresh); } foreach (double g in new double[] { 46, 164, 290, 300 }) { double[] p = Ap(g, 15.0, 0); KitFrame q = k.F; k.F = Side(q, p[0], 0, p[2], g + 180); k.Ivy(0, g > 200 ? 12 : 7.5, 0.1, g > 200 ? 9 : 6, 4); k.F = q; } });
+    }
+
+    // Where the training guardian hangs, behind the Institute: nothing stands on it, everything is let into the floor. The circle
+    // it keeps to, the two orbits of the sign, four arrows that say which way gravity may turn here.
+    static void DuelRing(CityKit k)
+    {
+        KitFrame f = k.F; k.F = new KitFrame(f.O[0], f.O[1] + 0.04, f.O[2], V(-f.W[0], -f.W[1], -f.W[2]), f.U); k.Disc("MarblePaving", 0, 0, 0, 10.6, 48); k.Ring("WhiteStone", 0, 0, 10.6, 11.4, 0, 0.03, 0, 360, 48, 1); k.Ring("GlowTeal", 0, 0, 9.8, 10.1, 0, 0.05, 0, 360, 48, 1); k.Ring(CityKit.Brass, 0, 0, 14.2, 14.7, 0, 0.05, 0, 360, 56, 1); k.Ring(CityKit.Brass, 0, 0, 8.4, 8.8, 0, 0.05, 0, 360, 48, 0.42); k.Ring(CityKit.Brass, 0, 0, 5.2, 5.5, 0, 0.05, 0, 360, 40, 1); k.Disc("RoofTeal", 0, 0, 0.05, 3, 28); k.Ring(CityKit.Brass, 0, 0, 3, 3.4, 0, 0.06, 0, 360, 28, 1); k.Disc(CityKit.Brass, 0, 0, 0.07, 1.3, 20); k.Disc(CityKit.Brass, 8.2, 1.2, 0.06, 0.8, 14); k.Disc(CityKit.Brass, -4.6, 2.6, 0.06, 0.6, 14);
+        for (int i = 0; i < 24; i++) { double g = i * Math.PI / 12, c = Math.Cos(g), d = Math.Sin(g), r1 = i % 6 == 0 ? 17.4 : 13.4, w = i % 6 == 0 ? 1.1 : 0.28; k.Face(i % 6 == 0 ? "GlowTeal" : CityKit.Brass, V(c * r1, d * r1, 0.05), V(-d * w + c * 12, c * w + d * 12, 0.05), V(d * w + c * 12, -c * w + d * 12, 0.05)); } k.F = f;
     }
 
     // The ring on the northern lookout: 30 high, broken at its crown, its pieces still in place. It looks at the next island.

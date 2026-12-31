@@ -46,6 +46,7 @@ local Creatures = {}
 local creatures: { Creature } = {}
 local fallenHandlers: { (creature: Creature, kind: string, players: { Player }) -> () } = {}
 local hitHandlers: { (creature: Creature, player: Player, dodged: boolean) -> () } = {}
+local strikeHandlers: { (creature: Creature, player: Player, damage: number) -> () } = {}
 local struckAt: { [Player]: number } = {} -- the last strike
 local hurtAt: { [Player]: number } = {}
 local forgiven: { [Player]: number } = {}
@@ -96,6 +97,7 @@ function Creatures.new(name: string, floor: Vector3, now: number, health: number
 	part.CFrame = CFrame.new(at)
 	local most = health or kind.health
 	part:SetAttribute("Kind", name)
+	part:SetAttribute("Home", at)
 	part:SetAttribute("MaxHealth", most)
 	local creature: Creature = {
 		id = HttpService:GenerateGUID(false), name = name, kind = kind, part = part, home = at, state = "PATROL", from = at, to = at, since = now, till = now,
@@ -124,6 +126,31 @@ end
 -- Somebody was hit by a leap, or was in its way and dashed through it.
 function Creatures.onLeap(handler: (creature: Creature, player: Player, dodged: boolean) -> ())
 	table.insert(hitHandlers, handler)
+end
+
+-- Somebody has struck one.
+function Creatures.onHit(handler: (creature: Creature, player: Player, damage: number) -> ())
+	table.insert(strikeHandlers, handler)
+end
+
+-- Nothing minds this player until then.
+function Creatures.forgive(player: Player, till: number)
+	forgiven[player] = till
+end
+
+-- Whole again and at home, for a new beginning: with this health, against these.
+function Creatures.rest(creature: Creature, now: number, health: number?, only: { [Player]: boolean }?)
+	creature.most = health or creature.kind.health
+	creature.health, creature.hits, creature.struck, creature.target, creature.only = creature.most, {}, {}, nil, only
+	creature.part:SetAttribute("MaxHealth", creature.most)
+	creature.state, creature.from, creature.to, creature.since, creature.till = "PATROL", creature.home, creature.home, now, now
+	creature.part.CFrame = CFrame.new(creature.home)
+	write(creature)
+end
+
+-- Not in the middle of a leap, nor before one.
+function Creatures.mayPulse(creature: Creature): boolean
+	return creature.state ~= "GATHER" and creature.state ~= "LEAP" and creature.state ~= "PULSE" and creature.state ~= "FALLEN"
 end
 
 local function rootOf(player: Player): BasePart?
@@ -174,6 +201,10 @@ end
 Creatures.guardOf = function(_: Player): number
 	return 1
 end
+-- Is somebody down and out of the fight for the moment (Encounters)?
+Creatures.isOut = function(_: Player): boolean
+	return false
+end
 
 local function bite(creature: Creature, player: Player, root: BasePart, now: number)
 	creature.struck[player] = true
@@ -208,7 +239,7 @@ local function step(creature: Creature, now: number)
 	if state == "LEAP" then
 		for _, player in Players:GetPlayers() do
 			local root = if creature.struck[player] then nil else rootOf(player)
-			if root and (creature.only == nil or creature.only[player]) and (root.Position - here).Magnitude <= kind.reach then
+			if root and (creature.only == nil or creature.only[player]) and not Creatures.isOut(player) and (root.Position - here).Magnitude <= kind.reach then
 				bite(creature, player, root, now)
 			end
 		end
@@ -239,7 +270,10 @@ local function step(creature: Creature, now: number)
 	elseif state == "GATHER" then
 		creature.struck, creature.missed = {}, true
 		local target = if creature.target then minds(creature, creature.target, now) else nil
-		set(creature, "LEAP", now, kind.leap, CreatureRules.aim(kind, creature.from, if target then target.Position else creature.to))
+		set(creature, "LEAP", now, kind.leap, CreatureRules.aim(kind, here, if target then target.Position else creature.to, creature.home))
+		return
+	elseif state == "PULSE" then
+		set(creature, "OPEN", now, kind.open + 1)
 		return
 	elseif state == "LEAP" then
 		set(creature, if creature.missed then "OPEN" else "REST", now, if creature.missed then kind.open else kind.rest)
@@ -252,7 +286,9 @@ local function step(creature: Creature, now: number)
 		creature.target, target = player, root
 	end
 	if target == nil then
-		creature.health = math.min(creature.most, creature.health + creature.most * 0.34) -- left alone it mends
+		if creature.only == nil then
+			creature.health = math.min(creature.most, creature.health + creature.most * 0.34) -- left alone it mends
+		end
 		wander(creature, now, here)
 		return
 	end
@@ -261,7 +297,7 @@ local function step(creature: Creature, now: number)
 		set(creature, "GATHER", now, kind.gather, Vector3.new(target.Position.X, creature.home.Y, target.Position.Z))
 	else
 		local length = math.min(way.Magnitude - kind.near * 0.7, kind.chase * 0.45)
-		set(creature, "CHASE", now, length / kind.chase, Vector3.new(here.X, creature.home.Y, here.Z) + way.Unit * length)
+		set(creature, "CHASE", now, length / kind.chase, CreatureRules.within(kind, creature.home, here + way.Unit * length))
 	end
 end
 
@@ -283,7 +319,7 @@ end
 local function strike(player: Player, root: BasePart, now: number)
 	local airborne = root:GetAttribute("GT_State") ~= "GROUNDED"
 	for _, creature in creatures do
-		if creature.state == "FALLEN" or (creature.only and not creature.only[player]) then
+		if creature.state == "FALLEN" or (creature.only and not creature.only[player]) or not CreatureRules.isInFight(creature.kind, creature.home, root.Position) then
 			continue
 		end
 		local here = Creatures.placeOf(creature, now)
@@ -297,6 +333,9 @@ local function strike(player: Player, root: BasePart, now: number)
 		creature.part:SetAttribute("HurtAt", now)
 		if creature.target == nil or creature.state == "PATROL" then
 			creature.target = player
+		end
+		for _, tell in strikeHandlers do
+			tell(creature, player, damage)
 		end
 		CourierService.tell(player, "FIGHT", { event = "HIT", damage = damage, open = creature.state == "OPEN", health = creature.health, most = creature.most })
 		if creature.health <= 0 then
@@ -314,6 +353,9 @@ function Creatures.start()
 		local now = time()
 		if now - (struckAt[player] or -math.huge) < CreatureRules.Strike.Cooldown * 0.9 or avatar.root:GetAttribute("GT_State") == "RECOVERING" then
 			return nil -- too early is no mistake worth a word
+		end
+		if Creatures.isOut(player) then
+			return nil
 		end
 		struckAt[player] = now
 		player:SetAttribute("StrikeAt", now) -- for everybody who sees it

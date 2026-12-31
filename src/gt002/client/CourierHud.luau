@@ -47,6 +47,7 @@ local Stride = require(script.Parent.Stride)
 local Toasts = require(script.Parent.Toasts)
 local TownMenu = require(script.Parent.TownMenu)
 local TrialGuide = require(script.Parent.TrialGuide)
+local PartyPanel = require(script.Parent.PartyPanel)
 local TrialsPanel = require(script.Parent.TrialsPanel)
 local TrialRules = require(GravityTown:WaitForChild("TrialRules"))
 local UiKit = require(script.Parent.UiKit)
@@ -118,10 +119,16 @@ function CourierHud.interact()
 	elseif TrialsPanel.isOpen() then
 		TrialsPanel.close()
 		return
+	elseif PartyPanel.isOpen() then
+		PartyPanel.close()
+		return
 	end
 	if view.prompt then
 		if view.prompt.action == "TRIALS" then
 			TrialsPanel.open()
+		elseif view.prompt.action == "GUARDIAN_GATE" then
+			PartyPanel.open(true)
+			return
 		end
 		Courier.request(view.prompt.action, view.prompt.id)
 		return
@@ -252,6 +259,7 @@ function CourierHud.start()
 	press.Name = "ScreenButton"
 	press.UIButton = button
 	press.Parent = interact
+	local placePanels: { (fit: ScreenFit.Fit, view: Courier.View?) -> () } = {}
 	for index, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five, Enum.KeyCode.Six, Enum.KeyCode.Seven, Enum.KeyCode.Eight, Enum.KeyCode.Nine } do
 		newAction(`BoardAction{index}`, { key }, function()
 			ContractBoard.press(index)
@@ -259,13 +267,17 @@ function CourierHud.start()
 	end
 
 	newAction("MenuAction", { Enum.KeyCode.M, Enum.KeyCode.DPadUp }, TownMenu.toggle)
+	newAction("PartyAction", { Enum.KeyCode.P }, function()
+		if #placePanels > 0 then
+			PartyPanel.toggle()
+		end
+	end)
 	newAction("SkipTrialAction", { Enum.KeyCode.K, Enum.KeyCode.DPadDown }, TrialGuide.skip)
 
 	local showField = FieldHud.create(gui, newAction)
 	local showAdventure = AdventureHud.create(gui, say, newAction)
 
 	ContractBoard.create(gui)
-	local placePanels: { (fit: ScreenFit.Fit, view: Courier.View?) -> () } = {}
 	local function toggleMap()
 		if #placePanels > 0 then -- the large map belongs to a side of the city
 			CityPlan.toggle()
@@ -276,6 +288,7 @@ function CourierHud.start()
 	TownMenu.onGear = GearPanel.toggle
 	TownMenu.onLedger = LedgerPanel.toggle
 	TownMenu.onSound = SoundPanel.toggle
+	TownMenu.onParty = PartyPanel.toggle
 	ContractBoard.onGear(function(gearId)
 		ContractBoard.close()
 		GearPanel.open(gearId)
@@ -295,7 +308,7 @@ function CourierHud.start()
 		UptownStrings.setFaction(side)
 		UiKit.setSide(side)
 		wardShown = Regions.of(side).home -- everybody starts there and knows it
-		placePanels = { CityPlan.create(gui), GearPanel.create(gui), LedgerPanel.create(gui), SoundPanel.create(gui), TrialsPanel.create(gui) }
+		placePanels = { CityPlan.create(gui), GearPanel.create(gui), LedgerPanel.create(gui), SoundPanel.create(gui), TrialsPanel.create(gui), PartyPanel.create(gui) }
 	end
 	local unsavedSince: number? = nil
 	local purse: string?, purseUntil = nil, 0
@@ -369,19 +382,24 @@ function CourierHud.start()
 				left = math.min(left, thumbs.safe.Min.X - TOUCH_GAP - TOUCH_WIDTH)
 				top = math.min(top, thumbs.safe.Min.Y)
 			end
+			local bottom = hold.Min.Y - 34
+			if size.X > size.Y and thumbs.dash then -- held across: beside the dash, or over the fist that is there in a fight
+				left = math.min(left, thumbs.dash.Min.X - 10 - TOUCH_WIDTH)
+				bottom = if fist then fist.Min.Y - 8 else bottom
+			end
 			corner = Rect.new(Vector2.new(if thumbs.hook then math.min(hold.Min.X, thumbs.hook.Min.X) else hold.Min.X, top), size)
 			button.AnchorPoint = Vector2.new(0, 1)
-			button.Position = UDim2.fromOffset(left, hold.Min.Y - 34)
+			button.Position = UDim2.fromOffset(left, bottom)
 			button.Size = UDim2.fromOffset(TOUCH_WIDTH, 60)
-			button.TextSize = 16
+			button.TextSize, button.TextWrapped = 16, true
 			if button.Visible then
-				table.insert(covered, Rect.new(left, hold.Min.Y - 94, left + TOUCH_WIDTH, hold.Min.Y - 34))
+				table.insert(covered, Rect.new(left, bottom - 60, left + TOUCH_WIDTH, bottom))
 			end
 		else
 			button.AnchorPoint = Vector2.new(0.5, 1)
 			button.Position = UDim2.new(0.5, 0, 1, -84)
 			button.Size = UDim2.fromOffset(220, 48)
-			button.TextSize = 18
+			button.TextSize, button.TextWrapped = 18, false
 		end
 		-- The board makes room for the thumb's buttons too.
 		local boardShift
@@ -508,6 +526,7 @@ function CourierHud.start()
 			place = if job then words.place else nil,
 			title = UptownStrings.get(view.titleKey, words),
 			hint = UptownStrings.get(view.hintKey, words),
+			parcel = job ~= nil,
 			hintShown = shift ~= nil or waits or not explains or Assist.isOn() or now - hintSince < HINT_SECONDS,
 			wallet = wallet,
 			walletShown = now < purseUntil,
@@ -538,7 +557,7 @@ function CourierHud.start()
 			place(fit, view)
 		end
 		local looking = Vista.isPlaying() or Descent.isPlaying()
-		local pageOpen = CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen() or SoundPanel.isOpen() or TrialsPanel.isOpen()
+		local pageOpen = CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen() or SoundPanel.isOpen() or TrialsPanel.isOpen() or PartyPanel.isOpen()
 		local boardOpen = ContractBoard.isOpen() or pageOpen or TrialGuide.isAsking()
 		clear = not looking and not boardOpen and view ~= nil and view.trial == nil
 		-- On a phone the board takes the place of the card and of the messages, and the menu that of the card.

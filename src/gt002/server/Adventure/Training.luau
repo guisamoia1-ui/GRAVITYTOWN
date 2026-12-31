@@ -237,6 +237,9 @@ function Training.start()
 		end
 		return "WRONG_PLACE"
 	end)
+	CourierService.hook("busy", function(player: Player): string?
+		return if runs[player] then "IN_TRIAL" else nil
+	end)
 	CourierService.addState("training", function(player)
 		local run = runs[player]
 		return if run then { trial = run.trial, mark = run.mark, begunAt = run.begunAt, slips = run.slips } else nil

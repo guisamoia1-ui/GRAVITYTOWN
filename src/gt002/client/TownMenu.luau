@@ -38,6 +38,7 @@ TownMenu.onMap = function() end
 TownMenu.onGear = function() end
 -- Replaced by the HUD: opens the courier's ledger.
 TownMenu.onLedger = function() end
+TownMenu.onParty = function() end
 -- Replaced by the HUD: opens the sliders of the sound.
 TownMenu.onSound = function() end
 
@@ -174,7 +175,7 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		label.Size = UDim2.new(1, 0, 0, 0)
 		label.AutomaticSize = Enum.AutomaticSize.Y
 	end
-	local places = Instance.new("Frame") -- three pages in one row: on a phone every row counts
+	local places = Instance.new("Frame") -- four pages in one row: on a phone every row counts
 	places.Name = "Places"
 	places.BackgroundTransparency = 1
 	places.Parent = panel
@@ -184,7 +185,9 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	gear.Text = UptownStrings.get("menu.equipment")
 	local ledger = UiKit.button(places, "Ledger", 12)
 	ledger.Text = UptownStrings.get("menu.ledger")
-	for _, entry in { { map, 0, 0.24 }, { gear, 0.24, 0.43 }, { ledger, 0.67, 0.33 } } :: { any } do
+	local party = UiKit.button(places, "Party", 12)
+	party.Text = UptownStrings.get("menu.party")
+	for _, entry in { { map, 0, 0.19 }, { party, 0.19, 0.22 }, { gear, 0.41, 0.33 }, { ledger, 0.74, 0.26 } } :: { any } do
 		entry[1].Position = UDim2.fromScale(entry[2], 0)
 		entry[1].Size = UDim2.new(entry[3], if entry[2] + entry[3] < 1 then -4 else 0, 1, 0)
 	end
@@ -213,6 +216,10 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	gear.Activated:Connect(function()
 		TownMenu.close()
 		TownMenu.onGear()
+	end)
+	party.Activated:Connect(function()
+		TownMenu.close()
+		TownMenu.onParty()
 	end)
 	ledger.Activated:Connect(function()
 		TownMenu.close()

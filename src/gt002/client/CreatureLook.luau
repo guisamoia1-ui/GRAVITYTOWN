@@ -192,7 +192,7 @@ local function drawLine(look: Look, now: number)
 	local target = Players:GetPlayerByUserId(number(look.part, "Target"))
 	local root = if target and target.Character then target.Character:FindFirstChild("HumanoidRootPart") else nil
 	local from = vector(look.part, "From")
-	local to = CreatureRules.aim(kind, from, if root and root:IsA("BasePart") then root.Position else vector(look.part, "To"))
+	local to = CreatureRules.aim(kind, from, if root and root:IsA("BasePart") then root.Position else vector(look.part, "To"), vector(look.part, "Home"))
 	local since, till = number(look.part, "Since"), number(look.part, "Till")
 	local share = math.clamp((now - since) / math.max(till - since, 0.01), 0, 1)
 	local floor = Vector3.new(0, 0.12 - kind.hover, 0)
@@ -325,7 +325,8 @@ end
 function CreatureLook.nearest(position: Vector3): (Vector3?, number, string)
 	local best, far, state = nil :: Vector3?, math.huge, ""
 	for _, look in looks do
-		if look.folder and look.state ~= "FALLEN" then
+		-- a guardian that hangs over its terrace fights nobody
+		if look.folder and look.state ~= "FALLEN" and not (look.name == "GUARDIAN" and look.state == "PATROL") then
 			local distance = (look.at - position).Magnitude
 			if distance < far then
 				best, far, state = look.at, distance, look.state

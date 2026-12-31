@@ -4,6 +4,7 @@
 -- it (TrialMarks). It reads what the server sent and decides nothing.
 
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
@@ -73,6 +74,8 @@ local function promptAt(position: Vector3, isFree: boolean): FieldGuide.Request?
 	local lectern = AscensionRules.Steps[#AscensionRules.Steps].at :: Vector3
 	if (position - lectern).Magnitude < LECTERN_STUDS then
 		return { action = "TRIALS", id = "" }
+	elseif (position - EncounterRules.List.GUARDIAN.gate).Magnitude < EncounterRules.Fight.GateStuds - 2 then
+		return { action = "GUARDIAN_GATE", id = "" } -- opens a page; nothing is asked of the server (CourierHud)
 	elseif TrainingRules.isInTower(position) and position.Y < TrainingRules.Flight.centre.Y + 6 then
 		return { action = "TRAIN", id = "FLIGHT" }
 	elseif TrainingRules.isInCube(position) and TrainingRules.isOnPad(TrainingRules.Vectors.pads[1], position) then
@@ -106,6 +109,84 @@ local function ofTraining(run: any): FieldGuide.Advice
 	}
 end
 
+-- The fight with the guardian: where it is, or who needs a hand, and the way out of it.
+local function ofFight(encounter: any): FieldGuide.Advice
+	local me = Players.LocalPlayer
+	local point, key = EncounterRules.List[encounter.id].arena, "encounter.fight"
+	if me:GetAttribute("Down") then
+		key = "encounter.down"
+	else
+		for _, id in encounter.down or {} do
+			local friend = Players:GetPlayerByUserId(id)
+			local root = if friend and friend.Character then friend.Character.PrimaryPart else nil
+			if root then
+				point, key = root.Position, "encounter.help"
+				break
+			end
+		end
+	end
+	return {
+		lead = lead("encounter/fight", point, key, nil, true),
+		prompt = nil,
+		weak = false,
+		panel = { title = UptownStrings.get(key), line = UptownStrings.get(`{key}.hint`), till = encounter.till, yes = nil, no = { key = "encounter.leave", action = "GUARDIAN", id = "STOP" } },
+		tools = nil,
+	}
+end
+
+-- What other players want of this one: a question, or a call that was answered. It takes the plate only where nothing else
+-- needs it, and never the place of what a player is doing.
+function AscensionGuide.social(snapshot: any, advice: FieldGuide.Advice?): FieldGuide.Advice?
+	local field = snapshot.field or {}
+	local party, call = field.party, field.encounter
+	local result: FieldGuide.Advice = if advice then table.clone(advice) else { lead = nil, prompt = nil, weak = true, panel = nil, tools = nil }
+	if result.panel then
+		return advice
+	elseif party and party.asked then
+		result.panel = {
+			title = UptownStrings.get("party.wants", { name = party.asked.name }),
+			line = UptownStrings.get("party.wants.line"),
+			till = party.asked.till,
+			yes = { key = "party.yes", action = "PARTY_YES", id = "" },
+			no = { key = "party.no", action = "PARTY_NO", id = "" },
+		}
+		return result
+	elseif call == nil or call.state ~= "CALL" then
+		return advice
+	end
+	local mine, yes, all = nil :: string?, 0, 0
+	for _, entry in call.answers do
+		all += 1
+		yes += if entry.answer == "YES" then 1 else 0
+		if entry.id == Players.LocalPlayer.UserId then
+			mine = entry.answer
+		end
+	end
+	if call.leader == Players.LocalPlayer.UserId then
+		result.panel = {
+			title = UptownStrings.get("encounter.wait", { count = tostring(yes), all = tostring(all) }),
+			line = UptownStrings.get("encounter.wait.line"),
+			till = call.till,
+			yes = if yes > 1 then { key = "encounter.begin", action = "GUARDIAN", id = "GO" } else nil,
+			no = { key = "encounter.leave", action = "GUARDIAN", id = "STOP" },
+		}
+	elseif mine == "ASKED" then
+		result.panel = {
+			title = UptownStrings.get("encounter.calls", { name = call.name }),
+			line = UptownStrings.get("encounter.calls.line"),
+			till = call.till,
+			yes = { key = "encounter.yes", action = "GUARDIAN", id = "YES" },
+			no = { key = "encounter.no", action = "GUARDIAN", id = "NO" },
+		}
+	elseif mine == "YES" then
+		result.lead = lead("encounter/meet", EncounterRules.List[call.id].gate, "encounter.meet")
+		result.panel = { title = UptownStrings.get("encounter.meet"), line = UptownStrings.get("encounter.meet.hint"), till = call.till, yes = nil, no = { key = "encounter.no", action = "GUARDIAN", id = "NO" } }
+	else
+		return advice
+	end
+	return result
+end
+
 -- `mastery` is what comes after the Ascension: a suggestion that gives way to everything a player chose.
 local function mastery(flags: { [string]: number }): FieldGuide.Lead?
 	local wanted = AscensionGuide.wants
@@ -124,7 +205,9 @@ end
 function AscensionGuide.read(snapshot: any, position: Vector3): FieldGuide.Advice?
 	local field = snapshot.field or {}
 	local state, run, rescue = field.ascension, field.training, field.rescue
-	if run then
+	if field.encounter and field.encounter.state == "FIGHT" then
+		return ofFight(field.encounter)
+	elseif run then
 		return ofTraining(run)
 	elseif rescue and rescue.carrying then
 		return {
