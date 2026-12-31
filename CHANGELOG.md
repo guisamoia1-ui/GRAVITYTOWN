@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.21.0-gravity-first — 2026-12-31 (GT-RESET-01, candidata local; aguardando os criadores)
+GRAVITYTOWN passa a ser um RPG de aventura gravitacional. A cidade virou **uma ilha só**, e o jogo começa aprendendo a voar, não entregando caixas. O relógio da gravidade, as contas salvas, os contratos e os preços não mudaram.
+
+**Added**
+- **Gravity Town reconstruída inteira:** 17 bairros, 21 praças e 27 ruas numa ilha em meia-lua, com montanha, rios, lago e o núcleo luminoso na baía. [Cobertura, zona por zona](world/GT-RESET01-GRAVITY-TOWN-COVERAGE.md)
+- **Gravity Institute:** átrio com três galerias, torre de voo, cubo de seis faces e terraço do guardião.
+- **Primeira Ascensão:** ser erguido, aprender o dash, conquistar o gancho, voar uma rota, vencer uma criatura, resgatar alguém e conhecer as provas.
+- **Dash**, **Flight Trial**, **Trial of Vectors** com gravidade para os lados, e **Orbit Stabilizer** para quem domina a primeira.
+- **Criaturas** que avisam antes de atacar, golpe e desvio; **resgate** carregando a pessoa nas costas.
+- **Gravity Index** com três eixos reais, **Gravity Party** de 2 a 4 e o **Training Guardian**, com prontidão individual e da equipe. [Sistemas](systems/GT-RESET01-ADVENTURE-SYSTEMS.md)
+- Espiral de seis ilhas no horizonte, só paisagem.
+- **Pombas e gaivotas.** As pombas levantam voo 7 segundos antes de cada virada.
+- Sino aos 3 segundos, onda e distorção na virada, e os sons de tudo o que é novo.
+
+**Changed**
+- O gancho agora se conquista. Quem já jogava continua com ele.
+- O começo antigo, com o primeiro turno de entregas e a escolha de lado, não aparece nesta ilha.
+- O arquivo do jogo caiu de 124 para 61 MB, e a memória usada, cerca de 31 %.
+
+**Not in this build**
+- Downtown e The Divide. O código e os planos foram guardados, e a T2.A-X.1 continua jogável.
+
+**Fixed**
+- Os defeitos achados nesta etapa estão no [relatório](development/qa/GT-RESET-01-QA.md).
+
+**Tests:** [relatório](development/qa/GT-RESET-01-QA.md), com um FAIL conhecido: entregas curtas pagam demais. As builds anteriores não mudaram.
+
 ## v0.20.0-sensory-polish — 2026-12-30 (GT-B02 / T2.A-X.1, candidata local; aguardando os criadores)
 A mesma Uptown, agora com o que fazer nas praças, materiais com relevo, um cinto de ancoragem de verdade e som. Mapa, contratos, preços, licenças, salvamento e o relógio da gravidade não mudaram.
 

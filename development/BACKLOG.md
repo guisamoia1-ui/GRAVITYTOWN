@@ -1,5 +1,19 @@
 # Backlog primário
 
+> **D-RESET-01 / GT-RESET-01 — estado em 31/12/2026.** Candidata local à espera do [playtest dos criadores](GT-RESET-01-PLAYTEST.md). [QA](qa/GT-RESET-01-QA.md). O que é escolha de design está em [perguntas em aberto](OPEN_DESIGN_QUESTIONS.md).
+>
+> | ID | Prioridade | Estado | Tarefa |
+> |---|---|---|---|
+> | GT-RESET-01-A | P0 de produto | IN_REVIEW, candidata local | primeira ilha inteira, horizonte, moradores e aves |
+> | GT-RESET-01-B | P0 de produto | IN_REVIEW, candidata local | Primeira Ascensão, Instituto e as duas provas |
+> | GT-RESET-01-C | P1 | IN_REVIEW, candidata local | Gravity Party, índice e guardião; falta testar com 3 e 4 jogadores |
+> | GT-RESET-01-PERF | P1 antes de publicar | OPEN | reduzir as chamadas de desenho, 37 a 75 % maiores, e medir num celular de verdade |
+> | GT-RESET-01-LOAD | P2 | OPEN | o engasgo de 2 s enquanto a praça carrega; provar os 25 MB até a praça |
+> | GT-RESET-01-PAY | P2 | OPEN, espera decisão | entregas curtas pagam demais; um teste falha por isso |
+> | GT-RESET-01-ART2 | P2 artístico | OPEN, espera o playtest | mais variedade de casas, flores e rocha; horizonte com mais cor |
+> | GT-RESET-01-CAM | P3 | OPEN | câmera que encosta no corpo perto de paredes, em gravidade lateral ou para cima |
+> | GT-RESET-01-AUDIO | P2 | PENDING, sem autorização de gasto | sons gravados da [fila](../assets/audio/MANIFEST.json) |
+
 > **D-ART-04** — GT-B02-LIVING-ROUTES (P1, READY após despacho): [especificação](../world/GT-B02-LIVING-CITY-ROUTES.md). Integra a reforma A1–A3: vias monumentais com destinos e abrigos reais, NPCs móveis/reação a fases, rota DELIVERY FRAGILE memorável e feedback; validação perf/coverage. Não adiar a reconstrução integral; gate final humano, não nova etapa isolada.
 
 > **D-ART-03:** GT-B02-T2AX-FULL-UPTOWN (READY após despacho) — reconstrução e expansão integral de todos os cinco distritos; A1 masterplan, A2 todos os wards e conexões, A3 acabamento e smoke. [Escopo e gate](../world/GT-B02-UPTOWN-FULL-REBUILD-SCOPE.md). T2.B de propagação absorvido no A; B/C/D seguem conforme plano, T2.C/T3 aguardam review. Se parcial, informar cobertura e não chamar reforma concluída.

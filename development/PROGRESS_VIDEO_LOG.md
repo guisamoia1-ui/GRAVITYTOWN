@@ -248,4 +248,15 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-30_GT-B02-T2AX1_07f6f10_v01_station-square-belt-turn-roofs-delivery.mp4`, 22.5 MB, SHA-256 `9f8f52b457711d973f9535ece988de42f6d9a1b9dc14463fbfcac5fbb810c458`.
 - **Original:** the full-quality take, its sound and the script that repeats it are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-31 — GT-RESET-01 v01 first-ascension-island-institute-party
+- **Capture:** real Studio tests on one PC, default 60 s + 60 s cycle. An edit of four takes: one alone through the First Ascension, two short ones alone for the rescue and the vectors, and one with two players. 1 min 28 s, 1280×720, 60 fps, no filters, nothing sped up or slowed down. The first four seconds show the build before, T2.A-X.1, and say so on the screen.
+- **Sound:** that of the game, raised by 25 dB because the Studio volume was low. No music or effect was added. All of it is provisional.
+- **Controls:** a script plays with the real actions of the game (run, jump, dash, hook, strike, carry, the party page). It knows the way and does not read. Between scenes it moves the avatar to the next place, and three views of the island are flights of the camera, without a player. This is not a manual playtest, and these are not the times of a new player.
+- **Timeline (film time):** 0:00 before · 0:04 the first lift · 0:10 the dash · 0:13 a turn, held on a ring, then let go · 0:22 the island from above · 0:28 the White Palace · 0:32 the Institute · 0:36 the proof of the hook in the atrium · 0:45 the cliff walk in the air · 0:52 the creature · 0:56 the rescue · 1:03 the Trial of Vectors, 18.5 s, silver · 1:12 the party and its readiness · 1:16 the guardian with two players, and the reward.
+- **Seen in the footage:** near a wall of the cube, and under the pergola when the guardian turns gravity, the camera comes too close for an instant. The mouse pointer stays in the picture.
+- **Not shown:** the birds, which came one commit later; the Flight Trial; a party of three or four; touch, gamepad, a physical phone, a published experience.
+- **Build:** the code `0074a2d`, plus the recording scripts. The delivered build is `2aa8af8`: the same, with the birds.
+- **File:** `2026-12-31_GT-RESET-01_0074a2d_v01_first-ascension-island-institute-party.mp4`, 23.5 MB, SHA-256 `06f9e5eeda16001b79cfc98f461d663c1e5b0e2761a530335a0459b5956250fc`.
+- **Original:** the four full-quality takes with their sound, the edit list and the scripts that repeat them are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

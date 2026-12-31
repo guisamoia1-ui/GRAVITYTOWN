@@ -24,6 +24,9 @@
       build/GravityTown-GTU07-preview.rbxlx   GT-U07, build L. Its sources are the commit 07199fb.
       build/GravityTown-GTD04-preview.rbxlx   GT-D04, build P. Its sources are the commit 7619c12.
 
+    From build S on only the ZIP is kept (build/BUILD_MANIFEST.md has every commit). The default output is GT-RESET-01, the
+    first island alone.
+
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-town.ps1
 #>

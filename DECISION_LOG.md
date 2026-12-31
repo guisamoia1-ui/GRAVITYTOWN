@@ -314,6 +314,20 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### GT-RESET-01, Gravity First (31/12/2026)
+Escolhas técnicas do executor dentro de D-RESET-01 e D-PLAY-04 a 11, para os criadores reverem. O que é escolha de produto foi para [perguntas em aberto](development/OPEN_DESIGN_QUESTIONS.md).
+- **D-RESET01-01, a ilha sai de um único arquivo de planta.** `isle.json` descreve costa, alturas, praças, ruas e monumentos; o gerador do projeto faz chão, casas, colisão, mapa e caminhos a partir dele. Mudar uma rua refaz tudo de forma coerente. O Blender não foi necessário.
+- **D-RESET01-02, Downtown e The Divide ficam fora deste arquivo.** O despacho pede uma ilha inteira. O código pergunta o que existe no mapa, em vez de supor; os planos antigos estão em `art/legacy`.
+- **D-RESET01-03, os nomes internos dos bairros continuam.** Assim contas, contratos e licenças antigas seguem valendo com o mapa novo.
+- **D-RESET01-04, treino por campo pessoal, sem segundo relógio.** Cada avatar tem uma única gravidade em vigor, decidida pelo servidor: a da câmara, se estiver nela; a da cidade, se não.
+- **D-RESET01-05, a primeira praça espera pelo novato.** Até a primeira subida e o dash, a gravidade da cidade não o puxa naquela praça. Alternativa descartada: deixar alguém sem gancho ser levado para o céu aos 20 segundos de jogo.
+- **D-RESET01-06, ferramenta conquistada tem marca própria.** Reordenar ou mudar os passos no futuro não tira o gancho de ninguém. Quem já entregava encomendas mantém dash e gancho.
+- **D-RESET01-07, o índice só cresce com feitos, com teto por tipo.** Repetir a mesma criatura para de contar depois da quinta.
+- **D-RESET01-08, prontidão pelo pior resultado, com 20 % de folga.** Compara cada pessoa e o trabalho conjunto; nunca soma índices, e nunca tranca a porta. O guardião muda de vida conforme o tamanho da equipe.
+- **D-RESET01-09, criatura de pedra, e não animal.** Avisa, salta em linha reta e fica aberta. Nunca derruba um novato de vez.
+- **D-RESET01-10, as aves são de cada computador.** Só enfeitam: não têm colisão nem regra. Sobem antes da virada para ensinar a olhar o céu.
+- **D-RESET01-11, a falha da economia fica visível.** O teste que compara o pagamento por minuto falha com as distâncias novas. Nem o teste nem os preços foram mexidos.
+
 ### GT-B02 / T2.A-X.1, Sensory Polish (30/12/2026)
 Escolhas do executor dentro de D-ART-05 e D-SND-01, para os criadores reverem.
 - **D-T2AX1-01, as peças saem do gerador do projeto, e não do Blender.** Ele já controla triângulos, cores, nomes e distância, e refaz a cidade em um minuto. O Blender continua disponível para uma peça que peça escultura.

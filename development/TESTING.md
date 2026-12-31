@@ -76,3 +76,18 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
+
+## Matriz GT-RESET-01
+Resultados: [relatório](qa/GT-RESET-01-QA.md). Os roteiros estão em `tests/gtreset`.
+| ID | Cenário | Esperado |
+|---|---|---|
+| R01 | Conta nova entra, é erguida, usa o dash, conquista o gancho | cada ferramenta vem uma vez, e fica depois de sair e voltar |
+| R02 | Duas pessoas, uma na câmara do Instituto e outra fora | cada uma com a sua gravidade; o relógio da cidade não muda |
+| R03 | Convite aceito, recusado, vencido, repetido | ninguém entra sem dizer sim; sem insistência |
+| R04 | Líder sai, membro morre, luta perdida | a equipe continua; o próximo assume |
+| R05 | Prontidão com índice alto e eixo baixo, e com dado faltando | "treine antes" e "desconhecido", nunca "pronto" |
+| R06 | Guardião vencido sem fazer nada | sem prêmio para quem não participou; um recibo por pessoa |
+| R07 | Resgate com queda, morte e saída | a pessoa resgatada nunca se perde, e o prêmio vem uma vez |
+| R08 | Pombas com alguém perto e antes da virada | levantam voo; voltam só com a praça calma |
+| R09 | 3 e 4 clientes na mesma equipe | **NOT RUN** |
+| R10 | Celular de verdade, do começo ao guardião | **NOT RUN** |

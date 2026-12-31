@@ -22,6 +22,7 @@ Nenhuma destas é apagada, renomeada ou refeita. Uma correção gera outra build
 | Q · R | sem arquivo próprio | GT-W01 · GT-W02 | `46e350a` · `8208861` | não gerados à parte | só no Git (D-FAST-02) |
 | **S** | `GravityTown-GTW03-preview.zip` → `GravityTown-GTW03-preview.rbxlx` | GT-W03, com Q e R | `a19480f` | lugar `ed61ebf0fc2b1c13d60a308b71aa785e95ba5abdbe72b05d4b7a76c8b4ecc491` · ZIP `a6d2123d683b7cf005501a2156ab373882650e15464a7ba10dcdf89c7533dd3d` | candidata local: as duas cidades e The Divide |
 | **T1** | `GravityTown-GTB01-T1-preview.zip` → `GravityTown-GTB01-T1-preview.rbxlx` | GT-B01 / T1 | `9af3850` | lugar `23098ac5ca2c039dd01444d51bc189bf1b916a39b97ad596c65080a4792539ec` · ZIP `7541477c921dab66e7856752f608802401db470b134dfd72ddfc1c8a442573e7` | candidata local, para o playtest da T1 |
+| **GT-RESET-01** | `GravityTown-GTRESET01-preview.zip` → `GravityTown-GTRESET01-preview.rbxlx` | GT-RESET-01 | `2aa8af8` | lugar `ec722aaedb24579f126fd5da6e46363ece9e2d686e11bbe17046e7bcf0b51991` · ZIP `f352131d5ec909530e7bdc018aed05e5ccf39d6d4ed7975393176479f6f6ba37` | candidata local: a primeira ilha inteira, Instituto, Primeira Ascensão, Gravity Party e guardião. **Sem Downtown e The Divide** |
 | **T2.A-X.1** | `GravityTown-GTB02-T2AX1-preview.zip` → `GravityTown-GTB02-T2AX1-preview.rbxlx` | GT-B02 / T2.A-X.1 | `07f6f10` | lugar `cf8414b99db3eaacc761881b8bca4dd351b901161b7a4ab1658a0327f281e905` · ZIP `3ec90c96821273d7c55d3353037e11ba4ec16d106a18dbf061ee888e5f47549d` | candidata local: praças com ambientes, materiais com relevo, cinto de ancoragem, som provisório |
 | **T2.A-X** | `GravityTown-GTB02-T2AX-preview.zip` → `GravityTown-GTB02-T2AX-preview.rbxlx` | GT-B02 / T2.A-X | `9111a63` | lugar `ebdc7383e6e9e4671f9b26b6ddcab8684397ac7c7ae240e1ed3f2b0bb1cc55ed` · ZIP `733ccfc8402060a977159e3ecfadcfa025544dd3a54cdd8e23ce210de7bdecaf` | candidata local: Uptown reconstruída, moradores, gancho nos 31 bairros, relógio e mapa novos, prólogo, queda e Gravity Convergence |
 | **T1.5** | `GravityTown-GTB01-T15-preview.zip` → `GravityTown-GTB01-T15-preview.rbxlx` | GT-B01 / T1.5 | `ca2218d` | lugar `1612f2c5389ac1acdf6ad32576360606997b560c59ebac20d6dff17cc766f73b` · ZIP `8c7bcf1b6d61b305f4ce5dac366a308feaff23f04b41e09c3886b396ae655514` | candidata local: a T1 inteira, com corrida nova, gancho e rota nos telhados |
@@ -35,6 +36,8 @@ O lugar passou de 104,8 MB, o limite do GitHub por arquivo. O repositório guard
 | `GravityTown-GTW03-preview.zip` (Deflate, .NET `ZipFile`, nível Optimal) | 32.848.199 | `a6d2123d683b7cf005501a2156ab373882650e15464a7ba10dcdf89c7533dd3d` |
 | `GravityTown-GTB01-T1-preview.rbxlx` | 80.196.107 | `23098ac5ca2c039dd01444d51bc189bf1b916a39b97ad596c65080a4792539ec` |
 | `GravityTown-GTB01-T1-preview.zip` (mesmo método) | 20.001.421 | `7541477c921dab66e7856752f608802401db470b134dfd72ddfc1c8a442573e7` |
+| `GravityTown-GTRESET01-preview.rbxlx` | 61.182.019 | `ec722aaedb24579f126fd5da6e46363ece9e2d686e11bbe17046e7bcf0b51991` |
+| `GravityTown-GTRESET01-preview.zip` (mesmo método) | 19.725.835 | `f352131d5ec909530e7bdc018aed05e5ccf39d6d4ed7975393176479f6f6ba37` |
 | `GravityTown-GTB02-T2AX1-preview.rbxlx` | 124.099.382 | `cf8414b99db3eaacc761881b8bca4dd351b901161b7a4ab1658a0327f281e905` |
 | `GravityTown-GTB02-T2AX1-preview.zip` (mesmo método) | 33.460.966 | `3ec90c96821273d7c55d3353037e11ba4ec16d106a18dbf061ee888e5f47549d` |
 | `GravityTown-GTB02-T2AX-preview.rbxlx` | 117.941.417 | `ebdc7383e6e9e4671f9b26b6ddcab8684397ac7c7ae240e1ed3f2b0bb1cc55ed` |
@@ -42,7 +45,7 @@ O lugar passou de 104,8 MB, o limite do GitHub por arquivo. O repositório guard
 | `GravityTown-GTB01-T15-preview.rbxlx` | 81.118.952 | `1612f2c5389ac1acdf6ad32576360606997b560c59ebac20d6dff17cc766f73b` |
 | `GravityTown-GTB01-T15-preview.zip` (mesmo método) | 20.229.064 | `8c7bcf1b6d61b305f4ce5dac366a308feaff23f04b41e09c3886b396ae655514` |
 
-Para abrir: extraia o ZIP e dê dois cliques no `.rbxlx`. **Conferido na S, na T1, na T1.5, na T2.A-X e na T2.A-X.1:** o arquivo foi extraído, o hash bate e ele abriu e rodou no Studio. A T1 é menor porque as malhas mudaram de formato (D-T1-05).
+Para abrir: extraia o ZIP e dê dois cliques no `.rbxlx`. **Conferido na S, na T1, na T1.5, na T2.A-X, na T2.A-X.1 e na GT-RESET-01:** o arquivo foi extraído, o hash bate e ele abriu e rodou no Studio. A T1 é menor porque as malhas mudaram de formato (D-T1-05).
 
 ```powershell
 Expand-Archive build/GravityTown-GTW03-preview.zip -DestinationPath build/_open
@@ -69,6 +72,7 @@ Abra o arquivo da tabela no Studio, ou crie uma branch nova a partir do commit d
 | Medida | Valor |
 |---|---:|
 | Maior arquivo | build P, 100,3 MB |
+| Crescimento com a GT-RESET-01 | 46 MB (vídeo 23,5, ZIP 19,7, fotos 1,7, o resto é código, arte e texto): de 1.596 para 1.642 MB, mais 2,9 % |
 | Crescimento com a T2.A-X.1 | 72 MB (ZIP 33,5, vídeo 22,5, o resto é arte, foto, código e texto): de 1.523 para 1.594 MB, mais 4,7 %. O ZIP passa dos 25 MB em que a [política](../development/REPOSITORY_ASSET_POLICY.md) pede aviso, e fica bem abaixo do limite de 104,8 MB do GitHub |
 | Crescimento com a T2.A-X | 57 MB (ZIP 29,6, vídeo 23,8, o resto é foto, código e texto): de 1.466 para 1.523 MB, mais 3,9 % |
 | Crescimento com a T1.5 | 44 MB (vídeo 23,1, ZIP 20,2, o resto é foto, código e texto): de 1.422 para 1.466 MB, mais 3,1 % |
