@@ -1,0 +1,7 @@
+# D-PLAY-10 — Gravity Institute: prancha arquitetônica original
+**Conceito visual, não screenshot do jogo, asset 3D ou layout técnico.** [Design de prova e recompensas](../systems/GT-DPLAY10-GRAVITY-INSTITUTE.md).
+
+![Átrio monumental de testes gravitacionais com circuito tridimensional](boards/GT-DPLAY10-GRAVITY-INSTITUTE.jpg)
+
+A imagem representa a proposta de atmosfera do Instituto de Gravity Town: branco/pérola, superfícies claras texturizadas, detalhes de órbita, arcos, plataformas em piso/parede/teto, grandes janelas e volume central amplo. Pequenos avatares estabelecem sensação de escala; anéis e setas comunicam movimento. A cena parece um espaço feito para estudar gravidade, não apenas uma sala de obby. 
+Não reproduzir posição dos anéis, alturas ou rota como se já fossem testadas; não afirmar que gravidade lateral/invertida simultânea existe. Blockout com controle real, recuperação, sinalização, acesso touch, colisão e performance, e rota válida por estágio antes de detalhamento. Usar kit autoral Gravity First com massas e estruturas coerentes e evitar cópia de jogos/instalações existentes. JPEG otimizado de 1672×941. Primeira entrega restrita a câmara exemplar e treino vertical; demais leis e centros após gates.
