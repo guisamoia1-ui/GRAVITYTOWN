@@ -112,7 +112,7 @@ local function runRoofs(player: Player, now: number)
 end
 
 function Discovery.start()
-	CourierService.register("LOOK", function(player, avatar, id, account)
+	CourierService.register("READ_MAP", function(player, avatar, id, account)
 		if id ~= "STARMAP" then
 			return "UNKNOWN"
 		elseif (avatar.root.Position - ExplorationRules.StarMap.at).Magnitude > ExplorationRules.StarMap.reach + 2 then

@@ -67,7 +67,7 @@ end
 -- What the action button does here, whatever else is going on. `learns`: the hook is still being proven in the chamber.
 local function promptAt(position: Vector3, isFree: boolean, learns: boolean): FieldGuide.Request?
 	if (position - ExplorationRules.StarMap.at).Magnitude < ExplorationRules.StarMap.reach then
-		return { action = "LOOK", id = "STARMAP" }
+		return { action = "READ_MAP", id = "STARMAP" }
 	elseif not isFree then
 		return nil
 	elseif PulseRules.isInside(position) then
@@ -125,14 +125,15 @@ local function ofSession(session: any, flags: { [string]: number }, position: Ve
 	local mode = session.mode :: TrainingRules.Trial
 	local record = TrainingRules.record(flags, mode)
 	local start = TrainingRules.startOf(mode)
-	local words = { trial = UptownStrings.get(`training.{mode}.name`), marks = pips(record.clean, TrainingRules.MASTERY) }
+	local name, clean = UptownStrings.get(`training.{mode}.name`), pips(record.clean, TrainingRules.MASTERY)
+	local words = { trial = name, marks = clean }
 	local here = TrainingRules.startAt(position) == mode
 	return {
 		lead = lead(`session/{mode}`, start, `session.{mode}`, words, (position - start).Magnitude < NEAR),
 		prompt = prompt,
 		weak = false,
 		panel = {
-			title = UptownStrings.get("session.ready", words),
+			title = UptownStrings.get("session.ready", { trial = name, marks = clean }),
 			line = UptownStrings.get(if here then "session.here" else `session.{mode}.hint`),
 			till = nil,
 			yes = nil,
@@ -158,12 +159,12 @@ local function ofPulse(position: Vector3): FieldGuide.Advice?
 		end
 	end
 	local key = if board.phase == "WARNING" then "pulse.waits" elseif far >= 200 then "pulse.other" elseif board.up then "pulse.up" else "pulse.down"
-	local words = { marks = pips(done, #PulseRules.Anchors) }
+	local steady = pips(done, #PulseRules.Anchors)
 	return {
-		lead = lead(`pulse/{key}/{done}`, best, key, words, true),
+		lead = lead(`pulse/{key}/{done}`, best, key, { marks = steady }, true),
 		prompt = nil,
 		weak = false,
-		panel = { title = UptownStrings.get("pulse.title", words), line = UptownStrings.get(`{key}.hint`), till = board.till, yes = nil, no = { key = "pulse.leave", action = "PULSE", id = "LEAVE" } },
+		panel = { title = UptownStrings.get("pulse.title", { marks = steady }), line = UptownStrings.get(`{key}.hint`), till = board.till, yes = nil, no = { key = "pulse.leave", action = "PULSE", id = "LEAVE" } },
 		tools = nil,
 	}
 end
@@ -171,12 +172,12 @@ end
 -- The run over the roofs of the west, once the first of them has been reached.
 local function ofRoof(roof: any): FieldGuide.Advice
 	local marks = ExplorationRules.Roof.marks
-	local words = { marks = pips(roof.mark - 1, #marks) }
+	local reached = pips(roof.mark - 1, #marks)
 	return {
-		lead = lead(`roof/{roof.mark}`, marks[math.min(roof.mark, #marks)].at, "roof.run", words, true),
+		lead = lead(`roof/{roof.mark}`, marks[math.min(roof.mark, #marks)].at, "roof.run", { marks = reached }, true),
 		prompt = nil,
 		weak = false,
-		panel = { title = UptownStrings.get("roof.run", words), line = UptownStrings.get("roof.run.hint"), till = roof.till, yes = nil, no = { key = "roof.leave", action = "ROOF", id = "STOP" } },
+		panel = { title = UptownStrings.get("roof.run", { marks = reached }), line = UptownStrings.get("roof.run.hint"), till = roof.till, yes = nil, no = { key = "roof.leave", action = "ROOF", id = "STOP" } },
 		tools = nil,
 	}
 end
