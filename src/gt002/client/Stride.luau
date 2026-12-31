@@ -6,7 +6,9 @@
 --
 -- The joints are posed on top of whatever animation plays. With server authority the Animator writes them inside the step of
 -- the simulation, and only what is written after it in the same step reaches the limbs: so a pose is worked out once a frame
--- (PreSimulation) and put on in every step (BindToSimulation). It works on both kinds of joint, Motor6D and
+-- (PreSimulation) and put on in every step (BindToSimulation). In a chamber where a wall is the floor (LocalField VECTOR)
+-- the whole body is turned by its root joint, and everything below is measured in that turned body. It works on both kinds
+-- of joint, Motor6D and
 -- AnimationConstraint, and on R6 and R15; the root part, which is what collides and what the server knows, stays where it is.
 
 local GuiService = game:GetService("GuiService")
@@ -19,9 +21,11 @@ local GravityConfig = require(GravityLab:WaitForChild("GravityConfig"))
 local GearStats = require(GravityLab:WaitForChild("GearStats"))
 local GravityState = require(GravityLab:WaitForChild("GravityState"))
 local GroundRun = require(GravityLab:WaitForChild("GroundRun"))
+local LocalField = require(GravityLab:WaitForChild("LocalField"))
 local HookWorld = require(GravityLab:WaitForChild("Simulation"):WaitForChild("HookWorld"))
 local WorldRegistry = require(GravityLab:WaitForChild("WorldRegistry"))
 local Town = ReplicatedStorage:WaitForChild("GravityTown")
+local CreatureRules = require(Town:WaitForChild("CreatureRules"))
 local RunCycle = require(Town:WaitForChild("RunCycle"))
 local StrideRules = require(Town:WaitForChild("StrideRules"))
 local DisplayClock = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("DisplayClock"))
@@ -71,6 +75,13 @@ type Runner = {
 	wind: { Trail },
 	state: string,
 	posed: boolean,
+	body: CFrame?, -- the rotation of a body that stands on a wall, while it does and until it is upright again
+	dashing: number,
+	dashUntil: number, -- of the last dash that was seen
+	dashYaw: number, -- where it goes, from where the avatar faces
+	strikeAt: number, -- os.clock() of the last strike
+	struck: number, -- simulation time of the last strike the server told of
+	hand: number, -- that strikes: 1 right, -1 left
 }
 
 -- The names of the joints of both kinds of avatar, and what they are here.
@@ -90,6 +101,9 @@ local LEAP_AFTER = 0.07
 local WIND_SPEED = 15
 local SKID_PULL, SKID_SPEED, SKID_PAUSE = 75, 11, 0.13
 local MAX_LEAD = math.rad(42)
+local DASH_PITCH, DASH_FIELD = math.rad(-66), 11
+local STRIKE_SECONDS = CreatureRules.Strike.Seconds
+local PELVIS = Vector3.new(0, -1, 0) -- from the middle of the root, where the body turns
 local FIELD_STEP = "StrideField"
 local FLAT = Vector3.new(1, 0, 1)
 
@@ -98,7 +112,7 @@ local Stride = {}
 local runners: { [Player]: Runner } = {}
 local giveUntil = 0
 local usualField = 70
-local field = 0
+local wide = 0 -- degrees more than that
 local puffs: { { part: BasePart, dust: ParticleEmitter } } = {}
 local puffTurn = 0
 
@@ -207,18 +221,27 @@ local DRIFT_LEAN = math.rad(9) -- backwards: the belt holds, the rest of the bod
 local HANG_LEAD, HANG_FOLLOW = { thigh = math.rad(58), knee = math.rad(-86) }, { thigh = math.rad(-10), knee = math.rad(-34) }
 
 -- `run`, `leap` and `hang` are how much of each picture is seen; they take the place of the animation under them.
-local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cycle, leap: StrideRules.Leap, run: number)
+local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cycle, leap: StrideRules.Leap, run: number, strike: number)
 	local joints, turn = runner.joints, CFrame.Angles
-	local air, hang = runner.leaping, runner.hanging
+	local dive = runner.dashing
+	run *= 1 - dive
+	local air, hang = runner.leaping * (1 - dive), runner.hanging
 	local latch, drift = runner.latching * (1 - hang), runner.drifting
-	local own = math.clamp(run + air + hang + drift, 0, 1)
+	local own = math.clamp(run + air + hang + drift + dive, 0, 1)
 	runner.posed = true
 	local chest, hips, shoulders = pose.chest * runner.room, run * runner.room * (cycle.hips + runner.lead), run * runner.room * (cycle.chest - runner.lead * 0.75)
 	local pitch, roll = pose.pitch * runner.room + hang * runner.hang.pitch + drift * DRIFT_LEAN, pose.roll * runner.room
+	-- A dash: flat through the air, low over the floor.
+	pitch += dive * (if runner.state == "GROUNDED" then DASH_PITCH * 0.55 else DASH_PITCH) * runner.room
 	-- The torso is solid and its pose is real: tilted over a rail it would touch what the avatar itself clears.
-	local sink = (pose.drop + run * cycle.drop * runner.size) * (1 - runner.vaulting) - VAULT_LIFT * runner.vaulting
-	bend(joints.root, CFrame.new(0, -sink, 0) * turn(0, hang * runner.hang.yaw, 0) * turn(pitch, 0, roll) * turn(0, hips, 0), own)
-	bend(joints.waist, turn(chest, shoulders, 0), own)
+	local sink = (pose.drop + run * cycle.drop * runner.size) * (1 - runner.vaulting) - VAULT_LIFT * runner.vaulting + (if runner.state == "GROUNDED" then 0.55 * dive else 0)
+	local tilt = CFrame.identity
+	if runner.body then
+		local turned = runner.root.CFrame.Rotation:Inverse() * runner.body
+		tilt = CFrame.new(turned * PELVIS - PELVIS) * turned
+	end
+	bend(joints.root, tilt * CFrame.new(0, -sink, 0) * turn(0, hang * runner.hang.yaw + dive * runner.dashYaw, 0) * turn(pitch, 0, roll) * turn(0, hips, 0), own)
+	bend(joints.waist, turn(chest - strike * math.rad(9), shoulders + strike * runner.hand * math.rad(34), 0), math.max(own, strike))
 	local bent = if joints.waist then pitch + chest else pitch
 	bend(joints.neck, turn(-bent * 0.7 + hang * math.rad(18), -(hips + shoulders) * 0.8, -roll * 0.5), own)
 
@@ -232,6 +255,14 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 			side * (pose.armSpread + giving * (run * step.spread + air * leap.armSpread))
 		)
 		local fold = pose.elbow + giving * (run * step.elbow + air * leap.elbow)
+		-- a dash: the arms lie back along the body; a strike: one hand goes out, the other one is drawn back
+		turned = turned:Lerp(turn(math.rad(-38), 0, side * math.rad(20)), dive)
+		fold *= 1 - dive * 0.7
+		if strike > 0 then
+			local leads = side == runner.hand
+			turned = turned:Lerp(turn(math.rad(if leads then 94 else -34), 0, side * math.rad(if leads then -8 else 24)), strike)
+			fold = fold * (1 - strike) + strike * math.rad(if leads then 4 else 92)
+		end
 		if side == 1 then
 			-- the launcher arm, straight to the claw
 			turned = turned:Lerp(StrideRules.pointAt(runner.hang.aim), hang)
@@ -243,7 +274,7 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 			turned *= turn(hang * HANG_ARM.pitch - drift * math.rad(16), 0, -(hang * HANG_ARM.spread + drift * math.rad(34)))
 			fold += hang * HANG_ARM.elbow + drift * math.rad(30)
 		end
-		local quiet = if side == 1 then math.max(still, latch, runner.patting) else still
+		local quiet = math.max(if side == 1 then math.max(still, latch, runner.patting) else still, dive, strike)
 		bend(shoulder, turned, quiet)
 		bend(elbow, turn(fold, 0, 0), quiet)
 	end
@@ -255,8 +286,8 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 		local leads = runner.first == side
 		local thigh = run * step.thigh + air * (if leads then leap.lead else leap.follow) + hang * (if side == 1 then HANG_FOLLOW.thigh else HANG_LEAD.thigh)
 		local shin = run * step.knee + air * (if leads then leap.leadKnee else leap.followKnee) + hang * (if side == 1 then HANG_FOLLOW.knee else HANG_LEAD.knee)
-		thigh += drift * (if side == 1 then math.rad(30) else math.rad(6))
-		shin -= drift * (if side == 1 then math.rad(62) else math.rad(26))
+		thigh += drift * (if side == 1 then math.rad(30) else math.rad(6)) + dive * (if leads then math.rad(12) else math.rad(-16))
+		shin -= drift * (if side == 1 then math.rad(62) else math.rad(26)) + dive * (if leads then math.rad(30) else math.rad(8))
 		if knee == nil then -- a leg of one piece points to where its foot would be
 			thigh += shin * 0.5
 		end
@@ -304,11 +335,12 @@ local function runnerOf(player: Player): Runner?
 	local runner = runners[player]
 	if runner == nil or runner.root ~= root then
 		runner = {
-			character = character, root = root, humanoid = humanoid, joints = {}, lookAgainAt = 0, last = root.AssemblyLinearVelocity, pull = Vector3.zero,
+			character = character, root = root, humanoid = humanoid, joints = {}, lookAgainAt = 0, last = root.AssemblyLinearVelocity * FLAT, pull = Vector3.zero,
 			size = 1, run = 0, phase = 0, lead = 0, first = 1, leaping = 0, hanging = 0, hang = StrideRules.hang(Vector3.zero),
 			latching = 0, latchAim = Vector3.new(0, 1, 0), drifting = 0, patting = 0,
 			sprint = 0, flying = 0, vaulting = 0, room = 1, giving = 0, loaded = 0, air = 0, fall = 0, landedAt = 0, landed = 0, puffAt = 0, sway = CargoSway.new(),
-			wind = newWind(root), state = "", posed = false,
+			wind = newWind(root), state = "", posed = false, body = nil,
+			dashing = 0, dashUntil = 0, dashYaw = 0, strikeAt = -math.huge, struck = 0, hand = 1,
 		} :: Runner
 		runners[player] = runner
 	end
@@ -342,11 +374,54 @@ local function dipAt(since: number): number
 	return up * up * (3 - 2 * up)
 end
 
-local function step(runner: Runner, player: Player, deltaTime: number, still: boolean, run: GravityConfig.RunConfig?, isUp: boolean)
+-- The rotation of the body where the pull may come from any side. Returns which way is up for it.
+local function stand(runner: Runner, field: LocalField.Field?, velocity: Vector3, deltaTime: number): Vector3
+	local usual = runner.root.CFrame.Rotation
+	local onWall = field ~= nil and field.kind == "VECTOR"
+	if not onWall and runner.body == nil then
+		return Vector3.yAxis
+	end
+	local body = runner.body or usual
+	local up = if onWall and field then -field.pull else Vector3.yAxis
+	local wanted = usual
+	if onWall then
+		local way = velocity - up * velocity:Dot(up)
+		if way.Magnitude < 2 then
+			way = body.LookVector - up * body.LookVector:Dot(up)
+		end
+		if way.Magnitude < 0.05 then
+			way = body.UpVector - up * body.UpVector:Dot(up)
+		end
+		wanted = CFrame.lookAt(Vector3.zero, way, up)
+	end
+	body = body:Lerp(wanted, 1 - math.exp(-9 * deltaTime))
+	local _, left = body:ToObjectSpace(wanted):ToAxisAngle()
+	runner.body = if onWall or math.abs(left) > 0.02 then body else nil
+	return up
+end
+
+-- A dash that has just begun, on whichever avatar.
+local function burst(runner: Runner, isSelf: boolean, seat: CFrame)
+	local way = runner.root:GetAttribute("GT_DashWay")
+	if typeof(way) == "Vector3" and way.Magnitude > 0.5 then
+		local ahead = seat * way
+		runner.dashYaw = math.atan2(-ahead.X, -ahead.Z)
+	end
+	Audio.at("DASH", runner.root.Position, isSelf)
+	puff(runner.root.Position - seat:Inverse() * Vector3.new(0, 2.2, 0), if runner.state == "GROUNDED" then 9 else 5)
+end
+
+-- `fieldTime` is the time of the simulation, by which fields, dashes and strikes are written.
+local function step(runner: Runner, player: Player, deltaTime: number, still: boolean, run: GravityConfig.RunConfig?, cityUp: boolean, fieldTime: number)
 	local isSelf = player == Players.LocalPlayer
 	local root, now = runner.root, os.clock()
 	local velocity = root.AssemblyLinearVelocity
-	local flat = velocity * FLAT
+	local field = LocalField.of(player, fieldTime)
+	local floorUp = stand(runner, field, velocity, deltaTime)
+	local onWall = field ~= nil and field.kind == "VECTOR"
+	local isUp = if field then not onWall and field.pull.Y > 0 else cityUp
+	local stable = field == nil and WorldRegistry.isStable(root.Position)
+	local flat = velocity - floorUp * velocity:Dot(floorUp)
 	local state = tostring(root:GetAttribute("GT_State"))
 	local hold = root:GetAttribute("GT_HoldPoint")
 	local vaults = state == "FREE" and typeof(hold) == "Vector3" and hold ~= Vector3.zero
@@ -355,18 +430,18 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 	local cycles = run ~= nil and run.Cycle
 
 	local ease = 1 - math.exp(-14 * deltaTime)
-	runner.pull += ((flat - runner.last * FLAT) / math.max(deltaTime, 1 / 240) - runner.pull) * ease
-	runner.last = velocity
+	runner.pull += ((flat - runner.last) / math.max(deltaTime, 1 / 240) - runner.pull) * ease
+	runner.last = flat
 	runner.air = if grounded then 0 else runner.air + deltaTime
 
 	-- A floor again: how hard, from the last moments in the air.
 	if state == "FREE" then
-		runner.fall = math.max(-velocity.Y, runner.fall - 150 * deltaTime)
+		runner.fall = math.max(-velocity:Dot(floorUp), runner.fall - 150 * deltaTime)
 	elseif grounded and runner.state == "FREE" then
 		local dip = StrideRules.dip(runner.fall, if control < 1 then 1 else 0)
 		if dip > 0 then
 			runner.landedAt, runner.landed = now, dip
-			puff(root.Position - Vector3.new(0, 2.9, 0), math.ceil(4 + 14 * dip))
+			puff(root.Position - floorUp * 2.9, math.ceil(4 + 14 * dip))
 			Footsteps.land(root, isSelf, dip / StrideRules.MAX_DIP)
 			if isSelf and dip > 0.2 then
 				Nudge.dip(dip / StrideRules.MAX_DIP)
@@ -387,10 +462,10 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 	local sprint = if run and grounded then GroundRun.sprintShare(flat.Magnitude, control, run) else 0
 	runner.sprint = towards(runner.sprint, sprint, 7, deltaTime)
 	runner.vaulting = towards(runner.vaulting, if vaults then 1 else 0, if vaults then 26 else 12, deltaTime)
-	runner.room = towards(runner.room, if isSelf and grounded and not hasRoom(runner, flat.Magnitude) then 0 else 1, 24, deltaTime)
+	runner.room = towards(runner.room, if isSelf and grounded and not onWall and not hasRoom(runner, flat.Magnitude) then 0 else 1, 24, deltaTime)
 	-- In the air: a leap while the ground pulls, a flight where the sky does.
 	local free = state == "FREE" and not vaults
-	local flies = isUp and not WorldRegistry.isStable(root.Position)
+	local flies = isUp and not stable
 	runner.flying = towards(runner.flying, if free and (flies or not cycles) and runner.air > FLIGHT_AFTER and not still then 1 else 0, if grounded then 16 else 7, deltaTime)
 	runner.leaping = towards(runner.leaping, if free and cycles and not flies and runner.air > LEAP_AFTER then 1 else 0, if grounded then 20 else 15, deltaTime)
 	runner.giving = towards(runner.giving, if isSelf and now < giveUntil then 1 else 0, 16, deltaTime)
@@ -400,7 +475,23 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 	end
 	runner.loaded = towards(runner.loaded, if cargo then 1 else 0, 8, deltaTime)
 
-	local seat = root.CFrame.Rotation:Inverse()
+	local seat = (runner.body or root.CFrame.Rotation):Inverse()
+	local dashUntil = root:GetAttribute("GT_DashUntil")
+	local dashes = type(dashUntil) == "number" and fieldTime < dashUntil and dashUntil - fieldTime < 1
+	if dashes and math.abs(dashUntil :: number - runner.dashUntil) > 0.3 then
+		runner.dashUntil = dashUntil :: number
+		burst(runner, isSelf, seat)
+	end
+	runner.dashing = towards(runner.dashing, if dashes then (if still then 0.35 else 1) else 0, if dashes then 30 else 9, deltaTime)
+	local struck = player:GetAttribute("StrikeAt")
+	if not isSelf and type(struck) == "number" and struck ~= runner.struck then
+		if runner.struck > 0 or fieldTime - struck < 0.5 then
+			runner.strikeAt, runner.hand = now, -runner.hand
+		end
+		runner.struck = struck
+	end
+	local swing = math.clamp((now - runner.strikeAt) / STRIKE_SECONDS, 0, 1)
+	local strike = if swing < 1 then math.sin(math.pi * swing ^ 0.55) * (if still then 0.6 else 1) else 0
 	local edge = HookLook.edgeOf(player)
 	if edge then
 		runner.hang = StrideRules.hang(seat * (edge - root.Position))
@@ -414,9 +505,9 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 		local grip = latch.ring:Lerp(root.CFrame:PointToWorldSpace(Vector3.new(0, -0.6, 0)), 0.46 * math.clamp(latch.locked / 0.35, 0, 1)) -- first the ring, then the middle of the strap
 		runner.latchAim = seat * (grip - shoulder)
 	end
-	local reaches = latch ~= nil and latch.reach > 0 and (isUp and not WorldRegistry.isStable(root.Position) or latch.locked < 0.55)
+	local reaches = latch ~= nil and latch.reach > 0 and (isUp and not stable or latch.locked < 0.55)
 	runner.latching = towards(runner.latching, if reaches then 1 else 0, if reaches then 26 else 9, deltaTime)
-	runner.drifting = towards(runner.drifting, if state == "ANCHORED" and isUp and not WorldRegistry.isStable(root.Position) then 1 else 0, 6, deltaTime)
+	runner.drifting = towards(runner.drifting, if state == "ANCHORED" and isUp and not stable then 1 else 0, 6, deltaTime)
 	runner.patting = if latch and not still then math.sin(math.pi * latch.pat) else 0
 
 	-- The steps: by the ground that was covered, and backwards for somebody who walks backwards.
@@ -438,16 +529,16 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 			Footsteps.step(root, isSelf, runner.sprint)
 		end
 		if foot and runner.sprint > 0.25 then
-			puff(root.CFrame * Vector3.new(foot * 0.5, -2.9, 0.3), 2)
+			puff(root.Position + seat:Inverse() * Vector3.new(foot * 0.5, -2.9, 0.3), 2)
 		elseif runner.pull.Magnitude > SKID_PULL and flat.Magnitude > SKID_SPEED and now >= runner.puffAt then
 			runner.puffAt = now + SKID_PAUSE
-			puff(root.Position - Vector3.new(0, 2.9, 0), 3)
+			puff(root.Position - floorUp * 2.9, 3)
 			if isSelf and runner.pull:Dot(flat) < -0.4 * runner.pull.Magnitude * flat.Magnitude then -- a brake, not a start
 				Audio.play("SKID")
 			end
 		end
 	end
-	local windy = runner.flying > 0.5 and velocity.Magnitude > WIND_SPEED and not still and (isSelf or Quality.getLook().extras)
+	local windy = (runner.dashing > 0.3 or runner.flying > 0.5 and velocity.Magnitude > WIND_SPEED) and not still and (isSelf or Quality.getLook().extras)
 	for _, trail in runner.wind do
 		trail.Enabled = windy
 	end
@@ -468,16 +559,24 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 		giving = runner.giving,
 		loaded = if held then 0 else runner.loaded,
 	}
-	local any = runner.latching + runner.drifting + runner.patting + runner.run + runner.leaping + runner.hanging + runner.sprint + runner.flying + runner.vaulting + runner.giving + motion.loaded + dip
-	if any > 0.01 or motion.pull.Magnitude > 4 then
+	local any = runner.latching + runner.drifting + runner.patting + runner.run + runner.leaping + runner.hanging + runner.sprint + runner.flying + runner.vaulting + runner.giving + motion.loaded + dip + runner.dashing + strike
+	if any > 0.01 or motion.pull.Magnitude > 4 or runner.body then
 		local cycle = RunCycle.pose(runner.phase, speed, runner.sprint, motion.loaded, if still then 1 else 0)
-		apply(runner, StrideRules.pose(motion), cycle, StrideRules.leap(velocity.Y, flat.Magnitude), runner.run * (1 - math.max(runner.vaulting, runner.hanging)))
+		apply(runner, StrideRules.pose(motion), cycle, StrideRules.leap(velocity:Dot(floorUp), flat.Magnitude), runner.run * (1 - math.max(runner.vaulting, runner.hanging)), strike)
 	else
 		rest(runner)
 	end
 	if isSelf then
-		local wanted = if still then 0 else StrideRules.field(velocity.Magnitude, runner.sprint, math.max(runner.flying, runner.hanging))
-		field = towards(field, wanted, 4, deltaTime)
+		local wanted = if still then 0 else StrideRules.field(velocity.Magnitude, runner.sprint, math.max(runner.flying, runner.hanging)) + (if dashes then DASH_FIELD else 0)
+		wide = towards(wide, wanted, if dashes then 13 else 4, deltaTime)
+	end
+end
+
+-- This player's avatar strikes. The others see it when the server says so.
+function Stride.strike()
+	local runner = runners[Players.LocalPlayer]
+	if runner then
+		runner.strikeAt, runner.hand = os.clock(), -runner.hand
 	end
 end
 
@@ -508,7 +607,8 @@ function Stride.start()
 		local view = workspace.CurrentCamera
 		local eye = if view then view.CFrame.Position else Vector3.zero
 		local still, everybody, run = GuiService.ReducedMotionEnabled, Quality.getLevel() ~= "LOW", GravityConfig.run()
-		local clock = GravityState.resolve(DisplayClock.now())
+		local fieldTime = DisplayClock.now()
+		local clock = GravityState.resolve(fieldTime)
 		local isUp = clock ~= nil and clock.phase == "UP"
 		for _, player in Players:GetPlayers() do
 			local isSelf = player == Players.LocalPlayer
@@ -516,7 +616,7 @@ function Stride.start()
 			if runner == nil then
 				continue
 			elseif isSelf or (everybody and (runner.root.Position - eye).Magnitude < SEEN_FROM) then
-				step(runner, player, deltaTime, still, run, isUp)
+				step(runner, player, deltaTime, still, run, isUp, fieldTime)
 			else
 				rest(runner)
 				for _, trail in runner.wind do
@@ -537,8 +637,8 @@ function Stride.start()
 	-- The usual camera only: a look (Vista) and the first screen have fields of their own.
 	RunService:BindToRenderStep(FIELD_STEP, Enum.RenderPriority.Camera.Value + 1, function()
 		local view = workspace.CurrentCamera
-		if view and view.CameraType == Enum.CameraType.Custom and not Vista.isPlaying() and math.abs(view.FieldOfView - usualField - field) > 0.02 then
-			view.FieldOfView = usualField + field
+		if view and view.CameraType == Enum.CameraType.Custom and not Vista.isPlaying() and math.abs(view.FieldOfView - usualField - wide) > 0.02 then
+			view.FieldOfView = usualField + wide
 		end
 	end)
 end

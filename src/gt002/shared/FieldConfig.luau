@@ -28,6 +28,10 @@ FieldConfig.Awards = {
 	-- The same pay and the same clock as any operation: going from one to the other earns nothing more.
 	CONVERGENCE = { credits = 110, reputation = 2, cooldown = 300, counts = { "OPERATION", "CONVERGENCE" } },
 	CONVERGENCE_WON = { credits = 130, reputation = 2, cooldown = 300, counts = { "OPERATION", "CONVERGENCE" } },
+	-- Gravity Town (server/Adventure): the First Ascension once, bringing somebody home, a guardian that was beaten.
+	ASCENSION = { credits = 120, reputation = 1, cooldown = 1, counts = { "ASCENSION" } },
+	RESCUE = { credits = 40, reputation = 1, cooldown = 150, counts = { "RESCUE" } },
+	GUARDIAN = { credits = 80, reputation = 1, cooldown = 300, counts = { "GUARDIAN" } },
 } :: { [string]: Award }
 
 -- Where the guide leads for what counts under these names.

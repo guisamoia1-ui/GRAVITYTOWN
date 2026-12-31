@@ -19,7 +19,16 @@ local Terminals = require(GravityTown:WaitForChild("Terminals"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local DisplayClock = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("DisplayClock"))
 
-export type Lead = { target: string, point: Vector3?, pointKey: string, titleKey: string, hintKey: string, words: { [string]: string }? }
+export type Lead = {
+	target: string,
+	point: Vector3?,
+	pointKey: string,
+	titleKey: string,
+	hintKey: string,
+	words: { [string]: string }?,
+	direct: boolean?, -- straight there, not along the streets
+	soft: boolean?, -- only a suggestion: gives way to a place on the map and to an errand
+}
 export type Request = { action: string, id: string }
 export type Button = { key: string, action: string, id: string }
 export type Panel = { title: string, line: string, till: number?, yes: Button?, no: Button? }

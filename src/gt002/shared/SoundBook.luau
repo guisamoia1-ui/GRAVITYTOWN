@@ -254,6 +254,110 @@ SoundBook.Cues = {
 		},
 	},
 
+	CLOCK_THREE = {
+		group = "UI_ALERT", pause = 0.7,
+		takes = { { { file = STEPS, cut = FEET[1], speed = 1.5, volume = 0.44, low = 3200, ring = { 330, 0.6 }, fade = 0.2 }, { file = BELL, speed = 0.671, volume = 0.34 }, { file = BELL, speed = 1.005, volume = 0.14, after = 0.02 } } },
+	},
+
+	-- the dash, the fist and what they meet
+	DASH = {
+		group = "ACTION", near = 6, far = 60, pause = 0.2, loose = 0.05,
+		takes = {
+			{
+				{ file = RUMBLE, cut = { 0, 0.35 }, speed = 1.7, volume = 0.11, low = 260, fade = 0.22 },
+				{ file = WIND, cut = { 1, 1.7 }, speed = 3.1, volume = 0.85, high = 700, fade = 0.4, glide = 0.42 },
+				{ file = SPRING, speed = 2.6, volume = 0.3, high = 500 },
+				{ file = BELL, speed = 2.4, volume = 0.05, after = 0.02, fade = 0.25 },
+			},
+			{
+				{ file = RUMBLE, cut = { 0, 0.35 }, speed = 1.8, volume = 0.11, low = 260, fade = 0.22 },
+				{ file = WIND, cut = { 4.4, 5.1 }, speed = 3.3, volume = 0.85, high = 700, fade = 0.4, glide = 0.4 },
+				{ file = SPRING, speed = 2.8, volume = 0.28, high = 500 },
+				{ file = BELL, speed = 2.7, volume = 0.05, after = 0.02, fade = 0.25 },
+			},
+		},
+	},
+	STRIKE = {
+		group = "ACTION", near = 6, far = 40, pause = 0.12, loose = 0.08,
+		takes = { { { file = WIND, cut = { 2, 2.4 }, speed = 3.6, volume = 0.55, high = 900, fade = 0.2, glide = 0.6 }, { file = KNOCK, speed = 1.7, volume = 0.16, after = 0.05, low = 1200 }, { file = BELL, speed = 0.9, volume = 0.04, after = 0.03, fade = 0.2 } } },
+	},
+	DODGE = { group = "ACTION", pause = 0.4, takes = { { { file = WIND, cut = { 5, 5.5 }, speed = 3.4, volume = 0.5, high = 1200, fade = 0.3, glide = 1.8 }, { file = BELL, speed = 2.25, volume = 0.13, after = 0.04 }, { file = BELL, speed = 3.0, volume = 0.1, after = 0.11 } } } },
+	HURT = {
+		group = "ACTION", pause = 0.2, loose = 0.05,
+		takes = { { { file = KNOCK, speed = 0.62, volume = 0.75, low = 1500 }, { file = RUMBLE, cut = { 0, 0.4 }, speed = 1.2, volume = 0.1, low = 180, fade = 0.3 }, { file = RUSTLE, speed = 1.1, volume = 0.24, after = 0.05 } } },
+	},
+
+	-- the trials: a ring that is passed, a run that begins, something that was done
+	RING = {
+		group = "ACTION", pause = 0.08, loose = 0.01,
+		takes = { { { file = BELL, speed = 2.009, volume = 0.2 }, { file = BELL, speed = 3.013, volume = 0.13, after = 0.05 }, { file = WIND, cut = { 3, 3.4 }, speed = 3, volume = 0.24, high = 1500, fade = 0.25, glide = 1.6 } } },
+	},
+	TRIAL_GO = { group = "UI_ALERT", pause = 0.5, takes = { { { file = KNOCK, speed = 1.35, volume = 0.24 }, { file = BELL, speed = 0.894, volume = 0.2, after = 0.05 }, { file = BELL, speed = 1.341, volume = 0.16, after = 0.2 } } } },
+	STEP_DONE = {
+		group = "ACTION", pause = 0.3,
+		takes = {
+			{
+				{ file = BELL, speed = 1.005, volume = 0.22 },
+				{ file = BELL, speed = 1.266, volume = 0.2, after = 0.1 },
+				{ file = BELL, speed = 1.507, volume = 0.2, after = 0.2 },
+				{ file = BELL, speed = 2.009, volume = 0.22, after = 0.32 },
+				{ file = KNOCK, speed = 1.2, volume = 0.2, low = 1200 },
+			},
+		},
+	},
+	MASTERY = {
+		group = "ACTION", pause = 0.5,
+		takes = {
+			{
+				{ file = RUMBLE, cut = { 0, 1 }, speed = 0.8, volume = 0.08, low = 150, fade = 0.8 },
+				{ file = BELL, speed = 0.671, volume = 0.28 },
+				{ file = BELL, speed = 1.005, volume = 0.24, after = 0.14 },
+				{ file = BELL, speed = 1.341, volume = 0.24, after = 0.28 },
+				{ file = BELL, speed = 1.69, volume = 0.22, after = 0.42 },
+				{ file = BELL, speed = 2.009, volume = 0.26, after = 0.58 },
+				{ file = BELL, speed = 2.682, volume = 0.14, after = 0.72 },
+			},
+		},
+	},
+	REVEAL = {
+		group = "CINEMATIC", pause = 1,
+		takes = {
+			{
+				{ file = WIND, cut = { 0, 2.4 }, speed = 1.1, volume = 0.6, high = 400, fade = 1.4, glide = 2.2 },
+				{ file = BELL, speed = 0.503, volume = 0.24 },
+				{ file = BELL, speed = 1.005, volume = 0.2, after = 0.35 },
+				{ file = BELL, speed = 1.507, volume = 0.2, after = 0.5 },
+				{ file = BELL, speed = 2.009, volume = 0.22, after = 0.65 },
+				{ file = STEPS, cut = FEET[3], speed = 2.1, volume = 0.5, after = 1.95, high = 700, ring = { 1000, 0.72 } },
+			},
+		},
+	},
+	FIELD_WARN = { group = "UI_ALERT", pause = 1, takes = { { { file = BELL, speed = 1.005, volume = 0.24 }, { file = BELL, speed = 1.507, volume = 0.12, after = 0.01 } } } },
+	FIELD_TURN = {
+		group = "CINEMATIC", pause = 0.8,
+		takes = { { { file = WIND, cut = { 1, 2.6 }, speed = 1.5, volume = 0.8, low = 2600, fade = 0.8, glide = 0.7 }, { file = RUMBLE, cut = { 0.1, 0.8 }, speed = 0.8, volume = 0.13, low = 140, fade = 0.6 }, { file = BELL, speed = 0.754, volume = 0.24 }, { file = BELL, speed = 1.129, volume = 0.2, after = 0.12 } } },
+	},
+
+	-- the creatures: stone that hums, never an animal
+	CREATURE_WAKES = { group = "ACTION", near = 10, far = 90, pause = 0.5, loose = 0.06, takes = { { { file = BELL, speed = 1.42, volume = 0.24, ring = { 420, 0.8 }, fade = 0.5 }, { file = BELL, speed = 1.9, volume = 0.2, after = 0.12 }, { file = STEPS, cut = FEET[4], speed = 1.6, volume = 0.3, high = 900, ring = { 620, 0.85 }, fade = 0.4 } } } },
+	CREATURE_GATHERS = { group = "ACTION", near = 12, far = 90, pause = 0.3, loose = 0.04, takes = { { { file = WIND, cut = { 0, 1 }, speed = 1.2, volume = 0.9, high = 300, low = 2400, fade = 0.5, glide = 3 }, { file = STEPS, cut = FEET[2], speed = 1.3, volume = 0.3, ring = { 300, 0.92 }, fade = 0.6 }, { file = BELL, speed = 0.6, volume = 0.14, after = 0.1 } } } },
+	CREATURE_LEAPS = { group = "ACTION", near = 12, far = 90, pause = 0.2, loose = 0.05, takes = { { { file = WIND, cut = { 4, 4.6 }, speed = 2.8, volume = 1, high = 400, fade = 0.4, glide = 0.4 }, { file = RUMBLE, cut = { 0, 0.4 }, speed = 1.5, volume = 0.14, low = 300, fade = 0.3 } } } },
+	CREATURE_OPEN = { group = "ACTION", near = 10, far = 70, pause = 0.4, loose = 0.05, takes = { { { file = BELL, speed = 0.9, volume = 0.2, glide = 0.6, fade = 0.7 }, { file = STEPS, cut = FEET[1], speed = 1.9, volume = 0.24, high = 1200, after = 0.06 }, { file = STEPS, cut = FEET[3], speed = 2.1, volume = 0.2, high = 1200, after = 0.16 } } } },
+	CREATURE_HIT = { group = "ACTION", near = 10, far = 80, pause = 0.06, loose = 0.08, takes = { { { file = KNOCK, speed = 1.4, volume = 0.6, low = 3000 }, { file = STEPS, cut = FEET[2], speed = 1.5, volume = 0.6, high = 500, ring = { 560, 0.82 }, fade = 0.3 }, { file = BELL, speed = 2.9, volume = 0.05, after = 0.01, fade = 0.2 } } } },
+	CREATURE_FALLS = {
+		group = "ACTION", near = 14, far = 110, pause = 0.5, loose = 0.03,
+		takes = {
+			{
+				{ file = RUMBLE, cut = { 0, 0.8 }, speed = 1, volume = 0.2, low = 400, fade = 0.6 },
+				{ file = STEPS, cut = FEET[1], speed = 1.8, volume = 0.5, high = 700, ring = { 700, 0.8 }, after = 0.05 },
+				{ file = STEPS, cut = FEET[2], speed = 2, volume = 0.4, high = 900, ring = { 840, 0.8 }, after = 0.17 },
+				{ file = STEPS, cut = FEET[4], speed = 2.3, volume = 0.3, high = 900, ring = { 980, 0.8 }, after = 0.31 },
+				{ file = BELL, speed = 1.341, volume = 0.18, glide = 0.7, fade = 1 },
+			},
+		},
+	},
+	CREATURE_PULSE = { group = "ACTION", near = 16, far = 120, pause = 0.6, takes = { { { file = BELL, speed = 0.503, volume = 0.4 }, { file = RUMBLE, cut = { 0.1, 1.2 }, speed = 0.7, volume = 0.22, low = 160, fade = 1 }, { file = WIND, cut = { 0, 2 }, speed = 0.9, volume = 0.8, low = 2000, fade = 1, glide = 1.8 } } } },
+
 	-- what stands in the town
 	MILL_TURN = {
 		group = "AMBIENCE", near = 12, far = 70, pause = 0.5, loose = 0.1,
@@ -287,7 +391,8 @@ function SoundBook.nextTake(count: number, last: number, dice: number): number
 end
 
 -- What the clock says at this moment, once each: `said` is what it has said about the phase with this id.
--- 10 to 6 seconds before the turn it warns, in the last five it beats, and at the turn it tells which way.
+-- 10 to 6 seconds before the turn it warns, in the last five it beats, three before it the bell strikes once more, and at
+-- the turn it tells which way.
 export type Said = { phaseId: number, warned: boolean, beat: number }
 function SoundBook.clockSays(said: Said, phaseId: number, remaining: number, isUp: boolean): (Said, string?)
 	if phaseId ~= said.phaseId then
@@ -299,7 +404,7 @@ function SoundBook.clockSays(said: Said, phaseId: number, remaining: number, isU
 	if remaining <= 5 and remaining > 0 then
 		local beat = math.ceil(remaining)
 		if beat < said.beat then
-			return { phaseId = phaseId, warned = true, beat = beat }, "CLOCK_BEAT"
+			return { phaseId = phaseId, warned = true, beat = beat }, if beat == 3 then "CLOCK_THREE" else "CLOCK_BEAT"
 		end
 	elseif remaining <= 10 and not said.warned then
 		return { phaseId = phaseId, warned = true, beat = said.beat }, "CLOCK_WARN"

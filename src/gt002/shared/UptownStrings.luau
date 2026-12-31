@@ -3,6 +3,7 @@
 -- hardcode text elsewhere. The wards beyond the founding block bring their own words (Wards/<ID>.luau), and so does the
 -- other side of the city (DowntownStrings): there a key with .DOWNTOWN at its end takes the place of the same key.
 
+local AscensionStrings = require(script.Parent.AscensionStrings)
 local DowntownStrings = require(script.Parent.DowntownStrings)
 local Wards = require(script.Parent.Wards)
 
@@ -807,8 +808,10 @@ local en: { [string]: string } = {
 	["refused.NOT_ENOUGH"] = "Not enough Credits yet.",
 }
 
-for key, text in DowntownStrings do
-	en[key] = text
+for _, more in { DowntownStrings, AscensionStrings } do
+	for key, text in more do
+		en[key] = text
+	end
 end
 for _, ward in Wards.list do
 	for key, text in ward.text do

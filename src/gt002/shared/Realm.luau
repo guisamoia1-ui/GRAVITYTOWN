@@ -5,7 +5,11 @@
 
 local WardAtlas = require(script.Parent:WaitForChild("WardAtlas")) :: any
 
+local institute = WardAtlas.GRAVITY_INSTITUTE ~= nil
+
 return {
 	Downtown = WardAtlas.DROPGATE ~= nil,
 	Divide = WardAtlas.LIFT_EXCHANGE ~= nil,
+	Institute = institute,
+	FirstShift = not institute, -- the first shift of the couriers leads only where there is no First Ascension
 }

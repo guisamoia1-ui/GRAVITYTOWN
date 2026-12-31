@@ -348,7 +348,9 @@ function Handover.start()
 	Players.PlayerAdded:Connect(watchPlayer)
 
 	Courier.onNotice(function(kind, data)
-		if kind == "RECEIPT" and HandoverRules.isNew(seen, data) then
+		if kind == "RECEIPT" and UptownStrings.has(`stamp.{data.templateId}`) then
+			Chimes.play("PAID") -- nothing changes hands: a rescue, a trial
+		elseif kind == "RECEIPT" and HandoverRules.isNew(seen, data) then
 			begin(data)
 		elseif kind == "REFUSED" and (data.action == "DELIVER" or data.action == "PICK_UP") then
 			Chimes.play("REFUSED") -- the reason is on the display

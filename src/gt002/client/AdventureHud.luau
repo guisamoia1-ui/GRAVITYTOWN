@@ -1,0 +1,329 @@
+--!strict
+-- AdventureHud: what the screen adds for the adventure: the strike (mouse, shoulder button, or a button for the thumb while
+-- something is near), the health while it is not whole, the edge of the screen after a hit, and the words for what the server
+-- said was done. Also the bell of a training field: it rings for the one who stands in it, where the city's own stays silent.
+
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local StarterGui = game:GetService("StarterGui")
+local UserInputService = game:GetService("UserInputService")
+
+local LocalField = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("LocalField"))
+local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local CreatureRules = require(GravityTown:WaitForChild("CreatureRules"))
+local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
+local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
+local BrassKit = require(lab:WaitForChild("BrassKit"))
+local DisplayClock = require(lab:WaitForChild("DisplayClock"))
+local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
+local ArtRig = require(script.Parent.ArtRig)
+local AscensionGuide = require(script.Parent.AscensionGuide)
+local Audio = require(script.Parent.Audio)
+local Courier = require(script.Parent.Courier)
+local CreatureLook = require(script.Parent.CreatureLook)
+local Nudge = require(script.Parent.Nudge)
+local Reveal = require(script.Parent.Reveal)
+local Stride = require(script.Parent.Stride)
+local Toasts = require(script.Parent.Toasts)
+local TrialMarks = require(script.Parent.TrialMarks)
+local UiKit = require(script.Parent.UiKit)
+
+local C = UiKit.Colors
+local FIGHT_STUDS = 46 -- a creature this near is worth a request, and a button for the thumb
+local PULSE_SECONDS = 0.26
+local WORD_SECONDS = 0.7
+local EDGE_SECONDS = 0.55
+local TEAL = Color3.fromRGB(95, 230, 212)
+
+type NewAction = (name: string, keys: { Enum.KeyCode }, handler: () -> ()) -> InputAction
+type Say = (heading: string, text: string, good: boolean, seconds: number?) -> ()
+
+local AdventureHud = {}
+
+AdventureHud.isBlocked = function(): boolean -- replaced: is a page or a look open?
+	return false
+end
+
+-- The strike ---------------------------------------------------------------------------------------------------------
+
+local struckAt = -math.huge
+local pulse: ArtRig.Rig? = nil
+local pulseFrom: CFrame = CFrame.identity
+
+local function overButton(): boolean
+	if UserInputService.PreferredInput ~= Enum.PreferredInput.KeyboardAndMouse then
+		return false
+	end
+	local gui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	local at = UserInputService:GetMouseLocation() - GuiService:GetGuiInset()
+	for _, item in if gui then gui:GetGuiObjectsAtPosition(at.X, at.Y) else {} do
+		if item:IsA("GuiButton") and item.Active then
+			return true
+		end
+	end
+	return false
+end
+
+function AdventureHud.strike()
+	local root = LocalAvatar.getRoot()
+	local now = os.clock()
+	if root == nil or now - struckAt < CreatureRules.Strike.Cooldown or AdventureHud.isBlocked() or root:GetAttribute("GT_State") == "RECOVERING" then
+		return
+	end
+	struckAt = now
+	Stride.strike()
+	Audio.play("STRIKE")
+	local way = root.CFrame.LookVector
+	local at, far = CreatureLook.nearest(root.Position)
+	if at and far < CreatureRules.Strike.Range + 6 then
+		local to = at - root.Position
+		way = if to.Magnitude > 0.5 then to.Unit else way
+	end
+	pulseFrom = CFrame.lookAt(root.Position + Vector3.new(0, 0.6, 0), root.Position + Vector3.new(0, 0.6, 0) + way)
+	if far < FIGHT_STUDS then
+		Courier.request("STRIKE", "")
+	end
+end
+
+local function drawPulse()
+	local age = (os.clock() - struckAt) / PULSE_SECONDS
+	if age < 1 and pulse == nil then
+		pulse = ArtRig.new("TrialRing", workspace)
+	end
+	if pulse then
+		local share = math.clamp(age, 0, 1)
+		ArtRig.fade(pulse, if share >= 1 then 1 else 0.25 + 0.7 * share)
+		ArtRig.place(pulse, if share >= 1 then CFrame.new(0, -4000, 0) else pulseFrom * CFrame.new(0, 0, -1.5 - 8 * share), 0.12 + 0.34 * share)
+	end
+end
+
+-- The bell of a training field -------------------------------------------------------------------------------------
+
+local lastPull: Vector3?, announced, beats = nil, 0, 0
+
+local function ringField(field: LocalField.Field?)
+	if field == nil then
+		lastPull, announced, beats = nil, 0, 0
+		return
+	end
+	if lastPull and lastPull ~= field.pull then
+		Audio.play(if field.kind == "VECTOR" then "FIELD_TURN" elseif field.pull.Y > 0 then "FLIP_UP" else "FLIP_DOWN")
+		Audio.duck("MUSIC", 0.45, 1.6)
+		beats = 0
+	end
+	lastPull = field.pull
+	if field.remaining < math.huge then
+		local left = math.ceil(field.remaining)
+		if left <= 3 and left > 0 and left ~= beats then
+			if beats == 0 and left == 3 then
+				Audio.play("FIELD_WARN")
+			else
+				Audio.play("CLOCK_BEAT")
+			end
+			beats = left
+		end
+	else
+		beats = 0
+	end
+end
+
+-- What the server said ---------------------------------------------------------------------------------------------
+
+local function seconds(value: number): string
+	return string.format("%.1f", value)
+end
+
+local function hear(say: Say, word: (string, Color3) -> (), flash: () -> ())
+	Courier.onNotice(function(kind, data)
+		if kind == "ASCENSION" then
+			if data.event == "STEP" then
+				TrialMarks.take()
+				Audio.play("STEP_DONE")
+				say(UptownStrings.get(`asc.{data.id}.done`), UptownStrings.get(`asc.{data.id}.won`), true, Toasts.SECONDS.good)
+			elseif data.event == "MARK" then
+				TrialMarks.take()
+			end
+		elseif kind == "REVEAL" then
+			Reveal.play(data.id)
+			if data.id == "ORBIT" then
+				say(UptownStrings.get("orbit.won"), UptownStrings.get("orbit.won.about"), true, Toasts.SECONDS.long)
+			end
+		elseif kind == "TRAINING" then
+			if data.event == "MARK" then
+				TrialMarks.take()
+			elseif data.event == "START" then
+				Audio.play("TRIAL_GO")
+			elseif data.event == "DONE" then
+				TrialMarks.take()
+				Audio.play(if data.mastered then "MASTERY" else "STEP_DONE")
+				local medal = UptownStrings.get(`medal.{data.medal}`)
+				say(
+					UptownStrings.get(if data.mastered then "training.mastered" else "training.done", { trial = UptownStrings.get(`training.{data.trial}.name`) }),
+					UptownStrings.get(if data.best then "training.result.best" else "training.result", { medal = medal, seconds = seconds(data.seconds), marks = AscensionGuide.pips(data.clean, 3) }),
+					true,
+					Toasts.SECONDS.long
+				)
+			elseif data.event == "LATE" then
+				say("", UptownStrings.get("training.late"), false)
+			end
+		elseif kind == "RESCUE" then
+			if data.event == "TAKEN" then
+				Audio.play("CARGO_TAKE")
+				Stride.give(0.5)
+			elseif data.event == "SAVED" then
+				Audio.play("STEP_DONE")
+				say(UptownStrings.get("rescue.saved"), UptownStrings.get("rescue.saved.about"), true, Toasts.SECONDS.good)
+			elseif data.event == "LOST" then
+				say("", UptownStrings.get("rescue.apart"), false)
+			end
+		elseif kind == "FIGHT" then
+			if data.event == "HURT" then
+				flash()
+				Audio.play("HURT")
+				Nudge.dip(0.9)
+			elseif data.event == "DODGED" then
+				Audio.play("DODGE")
+				word(UptownStrings.get("fight.dodged"), TEAL)
+			elseif data.event == "HIT" and data.open then
+				word(UptownStrings.get("fight.open"), C.gold)
+			end
+		end
+	end)
+end
+
+-- The screen -------------------------------------------------------------------------------------------------------
+
+-- Returns the function that keeps it up to date: `thumbs` are the round buttons that are already there (CourierHud).
+function AdventureHud.create(gui: ScreenGui, say: Say, newAction: NewAction): (thumbs: { [string]: Rect }, clear: boolean) -> Rect?
+	local edges: { Frame } = {}
+	for index, turn in { 0, 90, 180, 270 } do
+		local edge = Instance.new("Frame")
+		edge.Name = `Hurt{index}`
+		edge.BorderSizePixel = 0
+		edge.BackgroundColor3 = Color3.fromRGB(190, 32, 30)
+		edge.BackgroundTransparency = 1
+		edge.Active = false
+		edge.ZIndex = 9
+		local wide = index % 2 == 0
+		edge.Size = if wide then UDim2.fromScale(0.16, 1) else UDim2.fromScale(1, 0.2)
+		edge.Position = if index == 2 then UDim2.fromScale(0.84, 0) elseif index == 3 then UDim2.fromScale(0, 0.8) else UDim2.fromScale(0, 0)
+		local fade = Instance.new("UIGradient")
+		fade.Rotation = ({ 90, 180, 270, 0 })[index]
+		fade.Transparency = NumberSequence.new(0, 1)
+		fade.Parent = edge
+		edge.Parent = gui
+		table.insert(edges, edge)
+	end
+	local hurtAt = -math.huge
+
+	local word = UiKit.text(gui, "FightWord", 24, true, TEAL)
+	word.AnchorPoint = Vector2.new(0.5, 0.5)
+	word.Position = UDim2.fromScale(0.5, 0.36)
+	word.Size = UDim2.fromOffset(300, 30)
+	word.TextXAlignment = Enum.TextXAlignment.Center
+	word.TextStrokeTransparency = 0.5
+	word.ZIndex = 5
+	word.Visible = false
+	local wordAt = -math.huge
+
+	hear(say, function(text, color)
+		word.Text, word.TextColor3, wordAt = text, color, os.clock()
+	end, function()
+		hurtAt = os.clock()
+	end)
+
+	-- Health: only while something is missing.
+	local health = UiKit.plate(gui, "Health")
+	health.AnchorPoint = Vector2.new(0.5, 1)
+	health.Size = UDim2.fromOffset(210, 16)
+	health.Visible = false
+	local fill = Instance.new("Frame")
+	fill.Name = "Fill"
+	fill.Position = UDim2.fromOffset(4, 4)
+	fill.BorderSizePixel = 0
+	UiKit.round(fill, 4)
+	fill.Parent = health
+	task.spawn(function()
+		for _ = 1, 20 do
+			if pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.Health, false) then
+				return
+			end
+			task.wait(0.5)
+		end
+	end)
+
+	-- The strike under the thumb.
+	local button = Instance.new("TextButton")
+	button.Name = "StrikeButton"
+	button.Text, button.AutoButtonColor, button.BackgroundTransparency = "", false, 1
+	button.AnchorPoint = Vector2.new(1, 1)
+	button.Visible = false
+	button.Parent = gui
+	BrassKit.round(button)
+	BrassKit.skin(button, function(layer, size, theme)
+		local radius = size.X / 2
+		BrassKit.disc(layer, radius, radius, radius, theme.line, 1)
+		BrassKit.gradient(BrassKit.disc(layer, radius, radius, radius - 1.5, Color3.new(1, 1, 1), 2), BrassKit.metalOf(theme), 55)
+		BrassKit.gradient(BrassKit.disc(layer, radius, radius, radius - 8, Color3.new(1, 1, 1), 3), ColorSequence.new(theme.wineLight, theme.wineDeep), 70)
+		BrassKit.fist(layer, radius, radius, size.Y * 0.52, theme, 4)
+	end)
+	local action = newAction("StrikeAction", { Enum.KeyCode.MouseLeftButton, Enum.KeyCode.ButtonR1 }, function()
+		if not overButton() then
+			AdventureHud.strike()
+		end
+	end)
+	local press = Instance.new("InputBinding")
+	press.Name = "ScreenButton"
+	press.UIButton = button
+	press.Parent = action
+
+	RunService.PreRender:Connect(function()
+		drawPulse()
+		ringField(LocalField.of(Players.LocalPlayer, DisplayClock.now()))
+		local hurt = math.clamp(1 - (os.clock() - hurtAt) / EDGE_SECONDS, 0, 1)
+		for _, edge in edges do
+			edge.BackgroundTransparency = 1 - 0.55 * hurt
+			edge.Visible = hurt > 0
+		end
+		local age = (os.clock() - wordAt) / WORD_SECONDS
+		word.Visible = age < 1
+		word.TextTransparency = math.clamp((age - 0.5) * 2, 0, 1)
+		word.TextStrokeTransparency = 0.5 + 0.5 * math.clamp((age - 0.5) * 2, 0, 1)
+	end)
+
+	return function(thumbs, clear)
+		local root = LocalAvatar.getRoot()
+		local humanoid = if root and root.Parent then root.Parent:FindFirstChildOfClass("Humanoid") else nil
+		local share = if humanoid then math.clamp(humanoid.Health / math.max(humanoid.MaxHealth, 1), 0, 1) else 1
+		health.Visible = clear and share < 0.995
+		fill.Size = UDim2.new(share, -8, 1, -8)
+		fill.BackgroundColor3 = if share < 0.35 then Color3.fromRGB(232, 78, 62) else Color3.fromRGB(110, 214, 150)
+		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		health.Position = UDim2.new(0.5, 0, 1, if touch then -14 else -56)
+		local _, far = if root then CreatureLook.nearest(root.Position) else nil, math.huge
+		if root then
+			local _, distance = CreatureLook.nearest(root.Position)
+			far = distance
+		end
+		button.Visible = touch and clear and far < FIGHT_STUDS and thumbs.hold ~= nil
+		if not button.Visible then
+			return nil
+		end
+		local size = gui.AbsoluteSize
+		local side = math.floor((thumbs.hold :: Rect).Width * 0.86)
+		local above = thumbs.safe or thumbs.hold :: Rect
+		local top = above.Min.Y
+		if size.Y > size.X then
+			for _, name in { "hook", "dash" } do
+				top = if thumbs[name] then math.min(top, thumbs[name].Min.Y) else top
+			end
+		end
+		button.Size = UDim2.fromOffset(side, side)
+		button.Position = UDim2.fromOffset(size.X - 12, top - 10)
+		return Rect.new(size.X - 12 - side, top - 10 - side, size.X - 12, top - 10)
+	end
+end
+
+return AdventureHud

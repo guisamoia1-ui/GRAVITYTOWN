@@ -268,6 +268,7 @@ end
 -- Actions. Each returns the reason it was refused, or nil.
 type Action = (player: Player, session: Session, avatar: Avatar, id: string, account: Ledger.Account) -> string?
 local actions: { [string]: Action } = {}
+local quietActions: { [string]: boolean? } = {}
 
 function actions.ACCEPT(player, session, avatar, templateId, account)
 	local template = DeliveryConfig.Templates[templateId]
@@ -505,7 +506,9 @@ local function answer(player: Player, session: Session, request: Request): boole
 	if refusal then
 		notify(player, "REFUSED", { action = request.action, reason = refusal })
 	end
-	sendState(player)
+	if refusal or not quietActions[request.action] then
+		sendState(player)
+	end
 	return true
 end
 
@@ -788,8 +791,10 @@ end
 -- The work in the field ---------------------------------------------------------------------------------------
 
 -- A request of the field. It is answered like any other: living avatar, known account, rate limit, one at a time.
-function CourierService.register(name: string, action: (player: Player, avatar: Avatar, id: string, account: Ledger.Account) -> string?)
+-- `quiet`: something done many times a minute that changes nothing in the state of its player; it is answered by what it does.
+function CourierService.register(name: string, action: (player: Player, avatar: Avatar, id: string, account: Ledger.Account) -> string?, quiet: boolean?)
 	assert(actions[name] == nil, `the action {name} exists twice`)
+	quietActions[name] = quiet
 	actions[name] = function(player, _, avatar, id, account)
 		return action(player, avatar, id, account)
 	end

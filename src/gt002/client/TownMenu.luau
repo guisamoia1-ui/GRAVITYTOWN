@@ -12,6 +12,7 @@ local Chapter = require(GravityTown:WaitForChild("Chapter"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local Licenses = require(GravityTown:WaitForChild("Licenses"))
+local Realm = require(GravityTown:WaitForChild("Realm"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Assist = require(script.Parent.Assist)
 local Audio = require(script.Parent.Audio)
@@ -256,8 +257,9 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		local status, count, total = ShiftGuide.status()
 		local key = if status == "ACTIVE" and os.clock() - askedAt < SURE_SECONDS then "menu.shift.sure" else `menu.shift.{status}`
 		shift.Text = UptownStrings.get(key, { count = tostring(count), total = tostring(total) })
-		shift.Visible = status ~= "DONE"
-		shift.Active, shift.AutoButtonColor = status ~= "DONE", status ~= "DONE"
+		local offered = Realm.FirstShift and status ~= "DONE"
+		shift.Visible = offered
+		shift.Active, shift.AutoButtonColor = offered, offered
 		visuals.Text = UptownStrings.get("menu.visuals", { level = UptownStrings.get(`quality.{Quality.getChoice()}`) })
 		assist.Text = UptownStrings.get(if Assist.isOn() then "menu.assist.on" else "menu.assist.off")
 		sound.Text = UptownStrings.get("menu.sound", {

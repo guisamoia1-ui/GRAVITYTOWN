@@ -13,6 +13,7 @@ local UserInputService = game:GetService("UserInputService")
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityClock = require(GravityLab:WaitForChild("GravityClock"))
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local AscensionRules = require(GravityTown:WaitForChild("AscensionRules"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local PlayerInput = require(GravityLab:WaitForChild("Simulation"):WaitForChild("PlayerInput"))
@@ -23,6 +24,8 @@ local KeyTap = require(lab:WaitForChild("KeyTap"))
 local SyncGate = require(lab:WaitForChild("SyncGate"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local Regions = require(GravityTown:WaitForChild("Regions"))
+local AdventureHud = require(script.Parent.AdventureHud)
+local AscensionGuide = require(script.Parent.AscensionGuide)
 local Assist = require(script.Parent.Assist)
 local CargoPlate = require(script.Parent.CargoPlate)
 local Chimes = require(script.Parent.Chimes)
@@ -44,6 +47,7 @@ local Stride = require(script.Parent.Stride)
 local Toasts = require(script.Parent.Toasts)
 local TownMenu = require(script.Parent.TownMenu)
 local TrialGuide = require(script.Parent.TrialGuide)
+local TrialsPanel = require(script.Parent.TrialsPanel)
 local TrialRules = require(GravityTown:WaitForChild("TrialRules"))
 local UiKit = require(script.Parent.UiKit)
 local Vista = require(script.Parent.Vista)
@@ -111,8 +115,14 @@ function CourierHud.interact()
 	elseif SoundPanel.isOpen() then
 		SoundPanel.close()
 		return
+	elseif TrialsPanel.isOpen() then
+		TrialsPanel.close()
+		return
 	end
 	if view.prompt then
+		if view.prompt.action == "TRIALS" then
+			TrialsPanel.open()
+		end
 		Courier.request(view.prompt.action, view.prompt.id)
 		return
 	elseif view.trial then
@@ -134,7 +144,13 @@ end
 local function controlNames(): { [string]: string }
 	local input = UserInputService.PreferredInput
 	if input == Enum.PreferredInput.Touch then
-		return { hold = Strings.get("action.hold"), safe = Strings.get("action.recover"), hook = Strings.get("action.hook") }
+		return {
+			hold = Strings.get("action.hold"),
+			safe = Strings.get("action.recover"),
+			hook = Strings.get("action.hook"),
+			dash = Strings.get("action.dash"),
+			strike = UptownStrings.get("control.strike"),
+		}
 	end
 	local gamepad = input == Enum.PreferredInput.Gamepad
 	local function key(actionName: string): string
@@ -151,7 +167,13 @@ local function controlNames(): { [string]: string }
 		end
 		return "?"
 	end
-	return { hold = `[{key(PlayerInput.ANCHOR_ACTION)}]`, safe = `[{key(PlayerInput.RECOVER_ACTION)}]`, hook = `[{key(PlayerInput.HOOK_ACTION)}]` }
+	return {
+		hold = `[{key(PlayerInput.ANCHOR_ACTION)}]`,
+		safe = `[{key(PlayerInput.RECOVER_ACTION)}]`,
+		hook = `[{key(PlayerInput.HOOK_ACTION)}]`,
+		dash = `[{key(PlayerInput.DASH_ACTION)}]`,
+		strike = UptownStrings.get(if gamepad then "control.strike.gamepad" else "control.strike.mouse"),
+	}
 end
 
 function CourierHud.start()
@@ -196,7 +218,7 @@ function CourierHud.start()
 				table.insert(about, UptownStrings.get(contractKey))
 			end
 			local reward = UptownStrings.get("reward", { credits = tostring(data.credits), reputation = tostring(data.reputation) })
-			toasts.receipt(data.contractId, "+" .. reward, table.concat(about, "  ·  "))
+			toasts.receipt(data.contractId, "+" .. reward, table.concat(about, "  ·  "), data.templateId)
 		elseif kind == "BOUGHT" then
 			say("", UptownStrings.get(if data.worn then "toast.bought" else "toast.bought.kept", { gear = UptownStrings.get(`gear.{data.gearId}`) }), true)
 		elseif kind == "HURT" then
@@ -240,6 +262,7 @@ function CourierHud.start()
 	newAction("SkipTrialAction", { Enum.KeyCode.K, Enum.KeyCode.DPadDown }, TrialGuide.skip)
 
 	local showField = FieldHud.create(gui, newAction)
+	local showAdventure = AdventureHud.create(gui, say, newAction)
 
 	ContractBoard.create(gui)
 	local placePanels: { (fit: ScreenFit.Fit, view: Courier.View?) -> () } = {}
@@ -272,7 +295,7 @@ function CourierHud.start()
 		UptownStrings.setFaction(side)
 		UiKit.setSide(side)
 		wardShown = Regions.of(side).home -- everybody starts there and knows it
-		placePanels = { CityPlan.create(gui), GearPanel.create(gui), LedgerPanel.create(gui), SoundPanel.create(gui) }
+		placePanels = { CityPlan.create(gui), GearPanel.create(gui), LedgerPanel.create(gui), SoundPanel.create(gui), TrialsPanel.create(gui) }
 	end
 	local unsavedSince: number? = nil
 	local purse: string?, purseUntil = nil, 0
@@ -292,10 +315,11 @@ function CourierHud.start()
 				hold = labHud and labHud:FindFirstChild("AnchorButton"),
 				safe = labHud and labHud:FindFirstChild("RecoverButton"),
 				hook = labHud and labHud:FindFirstChild("HookButton"),
+				dash = labHud and labHud:FindFirstChild("DashButton"),
 				jump = touchGui and touchGui:FindFirstChild("JumpButton", true),
 			} :: { [string]: any }
 		do
-			if instance and instance:IsA("GuiObject") and instance.AbsoluteSize.X > 0 and (name ~= "hook" or instance.Visible) then
+			if instance and instance:IsA("GuiObject") and instance.AbsoluteSize.X > 0 and ((name ~= "hook" and name ~= "dash") or instance.Visible) then
 				local from = instance.AbsolutePosition - gui.AbsolutePosition
 				found[name] = Rect.new(from, from + instance.AbsoluteSize)
 			end
@@ -303,12 +327,14 @@ function CourierHud.start()
 		return found
 	end
 
+	local clear = false -- nothing lies over the city: as the last frame left it
 	-- Returns how this screen is shared and what the waypoint must not cover.
 	local function layout(): (ScreenFit.Fit, { Rect }, boolean)
 		local fit = ScreenFit.of(gui)
 		local size = fit.size
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		local thumbs = thumbButtons()
+		local fist = showAdventure(thumbs, clear)
 		-- The map ends above Back to safety, or above Grip where that stands lower.
 		local buttonsTop = if thumbs.safe
 			then thumbs.safe.Min.Y
@@ -331,6 +357,9 @@ function CourierHud.start()
 		if touch then
 			for _, area in thumbs do
 				table.insert(covered, area)
+			end
+			if fist then
+				table.insert(covered, fist)
 			end
 			-- Above the thumb's Grip button, which is always on the screen on a phone.
 			local hold = thumbs.hold or Rect.new(size - Vector2.new(262, 92), size - Vector2.new(130, 20))
@@ -448,6 +477,10 @@ function CourierHud.start()
 			shift = UptownStrings.get("shift.progress", { marks = string.rep("●", count) .. string.rep("○", total - count) })
 		end
 		local snapshot = view.snapshot
+		local ascension = if snapshot.field then snapshot.field.ascension else nil
+		if ascension and ascension.id ~= "DONE" and view.advice and view.advice.lead and not view.trial then
+			shift = UptownStrings.get("asc.title", { marks = AscensionGuide.pips(ascension.step - 1, #AscensionRules.Steps) })
+		end
 		local wallet = UptownStrings.get("wallet.credits", { credits = tostring(snapshot.credits) })
 			.. "   ·   "
 			.. UptownStrings.get("wallet.reputation", { reputation = tostring(snapshot.reputation) })
@@ -505,8 +538,9 @@ function CourierHud.start()
 			place(fit, view)
 		end
 		local looking = Vista.isPlaying() or Descent.isPlaying()
-		local pageOpen = CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen() or SoundPanel.isOpen()
+		local pageOpen = CityPlan.isOpen() or GearPanel.isOpen() or LedgerPanel.isOpen() or SoundPanel.isOpen() or TrialsPanel.isOpen()
 		local boardOpen = ContractBoard.isOpen() or pageOpen or TrialGuide.isAsking()
+		clear = not looking and not boardOpen and view ~= nil and view.trial == nil
 		-- On a phone the board takes the place of the card and of the messages, and the menu that of the card.
 		local roomForCard = not looking and not (fit.compact and boardOpen)
 		local menuOver = fit.compact and TownMenu.isOpen()
@@ -572,6 +606,9 @@ function CourierHud.start()
 		end
 		local pulse = action == "DELIVER" and not GuiService.ReducedMotionEnabled
 		button.BackgroundTransparency = if pulse then 0.1 + 0.1 * math.sin(os.clock() * 5) else 0.05
+	end
+	AdventureHud.isBlocked = function()
+		return not clear or not SyncGate.isOpen()
 	end
 	RunService.PreRender:Connect(render)
 end

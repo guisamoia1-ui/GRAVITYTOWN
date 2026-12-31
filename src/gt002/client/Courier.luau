@@ -23,6 +23,7 @@ local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local DisplayClock = require(lab:WaitForChild("DisplayClock"))
 local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
+local AscensionGuide = require(script.Parent.AscensionGuide)
 local FieldGuide = require(script.Parent.FieldGuide)
 local Side = require(script.Parent.Side)
 
@@ -269,7 +270,8 @@ function Courier.view(): View?
 	if guide then
 		action = guide.action(snapshot, situation, action :: any)
 	end
-	local advice, words = FieldGuide.read(snapshot, position, situation.ward), nil :: { [string]: string }?
+	local advice, words = AscensionGuide.read(snapshot, position) or FieldGuide.read(snapshot, position, situation.ward), nil :: { [string]: string }?
+	local direct = false
 	local prompt = if advice and action ~= "PICK_UP" and action ~= "DELIVER" and not (advice.weak and action == "OPEN_BOARD") then advice.prompt else nil
 	if prompt then
 		action = prompt.action
@@ -300,12 +302,14 @@ function Courier.view(): View?
 		titleKey, hintKey = `quest.{questId}`, `quest.{questId}.todo.{index}`
 	end
 	-- Work in the field that has begun leads, unless a contract is in hand. The first shift waits meanwhile.
-	if advice and advice.lead and snapshot.contract == nil then
+	local chosen = lead ~= nil or (questId ~= nil and not errandPaused)
+	if advice and advice.lead and snapshot.contract == nil and not (advice.lead.soft and chosen) then
 		local first = advice.lead
 		guidance = nil
+		direct = first.direct == true
 		target, point, pointKey, titleKey, hintKey, words = first.target, first.point, first.pointKey, first.titleKey, first.hintKey, first.words
 	end
-	local way = if point then wayTo(target, point, position, clock.phase, clock.remaining) else nil
+	local way = if point and not direct then wayTo(target, point, position, clock.phase, clock.remaining) else nil
 	if way and way.leap == clock.phase then
 		hintKey = `hint.way.{way.leap}`
 	elseif way and way.wait then

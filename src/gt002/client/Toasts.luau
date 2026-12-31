@@ -17,11 +17,11 @@ local SHARED_SECONDS = 2.2 -- of a good message while another one waits behind i
 local STAMP_AFTER, STAMP_SECONDS = 0.25, 0.16 -- the receipt lies there for a moment, then the stamp comes down
 local STAMP_FROM = 1.7 -- times its size
 
-type Toast = { heading: string, text: string, good: boolean, left: number, shown: boolean, receipt: boolean, age: number }
+type Toast = { heading: string, text: string, good: boolean, left: number, shown: boolean, receipt: boolean, age: number, kind: string? }
 
 export type Toasts = {
 	say: (heading: string, text: string, good: boolean, seconds: number?) -> (),
-	receipt: (id: string?, reward: string, detail: string) -> (),
+	receipt: (id: string?, reward: string, detail: string, kind: string?) -> (),
 	show: (deltaTime: number, at: Vector2, width: number, compact: boolean) -> (),
 	isShown: () -> boolean,
 }
@@ -109,14 +109,14 @@ function Toasts.create(gui: ScreenGui): Toasts
 		table.insert(waiting, 1, entry)
 	end
 
-	local function receipt(id: string?, reward: string, detail: string)
+	local function receipt(id: string?, reward: string, detail: string, kind: string?)
 		if id then
 			if paid[id] then
 				return
 			end
 			paid[id] = true
 		end
-		table.insert(waiting, { heading = detail, text = reward, good = true, left = SECONDS.good, shown = false, receipt = true, age = 0 })
+		table.insert(waiting, { heading = detail, text = reward, good = true, left = SECONDS.good, shown = false, receipt = true, age = 0, kind = kind })
 	end
 
 	local function showSlip(now: Toast, width: number, compact: boolean)
@@ -129,6 +129,10 @@ function Toasts.create(gui: ScreenGui): Toasts
 		slipReward.Position, slipReward.Size = UDim2.new(0, 14, 0.36, 0), UDim2.new(1, -mark - 22, 0.28, 0)
 		slipDetail.Position, slipDetail.Size = UDim2.new(0, 14, 0.66, 0), UDim2.new(1, -mark - 22, 0.22, 0)
 		slipReward.Text, slipDetail.Text = now.text, now.heading
+		-- What is not a delivery has a heading and a stamp of its own.
+		local own = now.kind ~= nil and UptownStrings.has(`stamp.{now.kind}`)
+		slipTitle.Text = UptownStrings.get(if own then `slip.{now.kind}` else "hud.receipt")
+		stamp.Text = UptownStrings.get(if own then `stamp.{now.kind}` else "toast.receipt")
 		local share = if GuiService.ReducedMotionEnabled then 1 else math.clamp((now.age - STAMP_AFTER) / STAMP_SECONDS, 0, 1)
 		local scale = STAMP_FROM + (1 - STAMP_FROM) * share
 		stamp.Position = UDim2.new(1, -mark / 2 - 10, 0.56, 0)

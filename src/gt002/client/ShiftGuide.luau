@@ -17,6 +17,7 @@ local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local FirstShift = require(GravityTown:WaitForChild("FirstShift"))
 local Objective = require(GravityTown:WaitForChild("Objective"))
 local Quests = require(GravityTown:WaitForChild("Quests"))
+local Realm = require(GravityTown:WaitForChild("Realm"))
 local Regions = require(GravityTown:WaitForChild("Regions"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Wards = require(GravityTown:WaitForChild("Wards"))
@@ -391,7 +392,7 @@ local function arrive()
 end
 
 function ShiftGuide.start()
-	memory.skipped = GravityTown:GetAttribute("FirstShift") == false
+	memory.skipped = GravityTown:GetAttribute("FirstShift") == false or not Realm.FirstShift
 	Courier.setGuide({ guide = guide, action = action })
 	Dialogue.onSpoken(function(speaker)
 		Townsfolk.gesture(speaker)
