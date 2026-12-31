@@ -97,6 +97,22 @@ export type HookConfig = {
 	ChainSeconds: number, -- after an edge that was climbed: the next hook may follow at once
 }
 
+-- The dash of the harness (GT-RESET-01): see DashRules.
+export type DashConfig = {
+	Enabled: boolean,
+	Speed: number, -- at its first moment
+	EndSpeed: number, -- at its last one
+	Seconds: number,
+	GroundShare: number, -- of these speeds on a floor, where it is a dodge
+	Rise: number, -- a flight is held up this fast meanwhile, in both pulls
+	KeepSpeed: number, -- of the momentum that goes on afterwards
+	CooldownSeconds: number, -- from its beginning
+	LoadShare: number, -- how much of what a heavy cargo takes from the steering it also takes from this speed
+	EvadeSeconds: number, -- after its end an attack still misses
+	RechargeUp: number, -- seconds after the cooldown in which a flight upwards gets its dash back: it never gives height
+	BlockedSpeed: number, -- slower than this after a moment: something solid is in the way, and it is over
+}
+
 export type BoundsConfig = {
 	MinY: number,
 	MaxY: number,
@@ -241,6 +257,33 @@ function GravityConfig.hook(): HookConfig?
 		on = false
 	end
 	return if on then GravityConfig.Hook else nil
+end
+
+GravityConfig.Dash = {
+	Enabled = true,
+	Speed = 74,
+	EndSpeed = 42,
+	Seconds = 0.24,
+	GroundShare = 0.78,
+	Rise = 3,
+	KeepSpeed = 31,
+	CooldownSeconds = 1.05,
+	LoadShare = 0.7,
+	EvadeSeconds = 0.08,
+	RechargeUp = 1.4,
+	BlockedSpeed = 8,
+} :: DashConfig
+
+-- The orbit stabilizer MK I: after a dash in the air whoever wears it falls, or rises, no faster than this for a breath.
+GravityConfig.Stabilizer = { FallSpeed = 9, RiseSpeed = 8 }
+
+-- nil switches the dash off everywhere; in Studio DashEnabled = false on ReplicatedStorage.GravityLab does it for a session.
+function GravityConfig.dash(): DashConfig?
+	local on: any = GravityConfig.Dash.Enabled
+	if RunService:IsStudio() and script.Parent:GetAttribute("DashEnabled") == false then
+		on = false
+	end
+	return if on then GravityConfig.Dash else nil
 end
 
 GravityConfig.Bounds = {

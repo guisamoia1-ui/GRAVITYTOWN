@@ -17,6 +17,10 @@ export type State = {
 	CheckpointId: string,
 	RejectReason: string,
 	RejectAt: number,
+	DashUntil: number, -- 0 when none was done; the end of the last one (DashRules)
+	DashReadyAt: number,
+	DashSpent: number, -- 1 while this flight has had its dash
+	DashWay: Vector3, -- unit vector
 	AirVelocity: Vector3, -- horizontal velocity the run and the air steering are at (GroundRun); in build S zero on a floor; HOOKED and LEDGE: inwards over the edge
 }
 
@@ -35,6 +39,10 @@ local DEFAULTS: State = {
 	CheckpointId = "",
 	RejectReason = "",
 	RejectAt = 0,
+	DashUntil = 0,
+	DashReadyAt = 0,
+	DashSpent = 0,
+	DashWay = Vector3.zero,
 	AirVelocity = Vector3.zero,
 }
 

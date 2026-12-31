@@ -423,8 +423,33 @@ function BrassKit.hook(parent: Instance, x: number, y: number, size: number, the
 	BrassKit.triangle(parent, x - 15.5 * unit, y + 1.5 * unit, 12 * unit, "UP", theme.cream, z + 3)
 end
 
+-- A burst: three chevrons that fly to the right, the last one the largest.
+function BrassKit.dash(parent: Instance, x: number, y: number, size: number, theme: Theme, order: number?)
+	local z = order or 1
+	local unit = size / 40
+	for pass, look in { { 8.5, theme.wineDeep }, { 5.2, theme.cream } } do
+		for index = 0, 2 do
+			local half, at = (8 + index * 4) * unit, x + (index * 11 - 13) * unit
+			BrassKit.line(parent, { Vector2.new(at - half * 0.55, y - half), Vector2.new(at + half * 0.45, y), Vector2.new(at - half * 0.55, y + half) }, (look[1] :: number) * unit * (0.7 + index * 0.15), look[2] :: Color3, z + pass)
+		end
+	end
+end
+
 -- A layer under the contents of `host` that `draw` fills. It is drawn again when the size or the side of the city changes,
 -- never otherwise. `order` puts it above some of them. Returns how to draw it again by hand.
+local function scaleOf(host: GuiObject): number
+	local scale, at = 1, host :: Instance?
+	while at and not at:IsA("LayerCollector") do
+		for _, child in at:GetChildren() do
+			if child:IsA("UIScale") then
+				scale *= child.Scale
+			end
+		end
+		at = at.Parent
+	end
+	return math.max(scale, 0.01)
+end
+
 function BrassKit.skin(host: GuiObject, draw: (layer: Frame, size: Vector2, theme: Theme) -> (), order: number?): () -> ()
 	local layer: Frame? = nil
 	local drawn = Vector2.zero
@@ -437,6 +462,13 @@ function BrassKit.skin(host: GuiObject, draw: (layer: Frame, size: Vector2, them
 		drawn = size
 		if size.X >= 8 and size.Y >= 8 then
 			local fresh = BrassKit.layer(host, "Skin", order or 0)
+			local scale = scaleOf(host)
+			if math.abs(scale - 1) > 0.01 then -- drawn in real pixels: a panel that is scaled must not scale it again
+				local undo = Instance.new("UIScale")
+				undo.Scale = 1 / scale
+				undo.Parent = fresh
+				fresh.Size = UDim2.fromScale(scale, scale)
+			end
 			draw(fresh, size, BrassKit.theme())
 			layer = fresh
 		end

@@ -15,12 +15,14 @@ local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityClock = require(GravityLab.GravityClock)
 local GravityConfig = require(GravityLab.GravityConfig)
 local GravityState = require(GravityLab.GravityState)
+local LocalField = require(GravityLab.LocalField)
 local PlayerInput = require(GravityLab.Simulation.PlayerInput)
 local Strings = require(GravityLab.Strings)
 local WorldRegistry = require(GravityLab.WorldRegistry)
 local AnchorHighlight = require(script.Parent.AnchorHighlight)
 local BrassKit = require(script.Parent.BrassKit)
 local DisplayClock = require(script.Parent.DisplayClock)
+local FieldGauge = require(script.Parent.FieldGauge)
 local HookSight = require(script.Parent.HookSight)
 local LocalAvatar = require(script.Parent.LocalAvatar)
 local ScreenFit = require(script.Parent.ScreenFit)
@@ -257,7 +259,12 @@ function HudController.start()
 	-- where it is in use.
 	local gripRound = newRound("AnchorButton", false, BrassKit.fist)
 	local hookRound = newRound("HookButton", true, BrassKit.hook)
-	local anchorButton, hookButton = gripRound.button, hookRound.button
+	local dashRound = newRound("DashButton", true, BrassKit.dash)
+	local anchorButton, hookButton, dashButton = gripRound.button, hookRound.button, dashRound.button
+	-- How much of the wait after a dash is over: the shade goes up from the button like a blind.
+	dashRound.shade.AnchorPoint = Vector2.new(0, 0)
+	dashRound.text.Text = Strings.get("action.dash")
+	local showField = FieldGauge.new(gui, panel)
 
 	local message = BrassKit.text(gui, "Message", 16, theme.cream)
 	message.TextStrokeTransparency = 0.35
@@ -281,13 +288,13 @@ function HudController.start()
 		phaseText.TextColor3, nextText.TextColor3 = now.cream, now.cream
 		shelterText.TextColor3, shelterText.BackgroundColor3 = now.line, now.good:Lerp(now.cream, 0.55)
 		gauge.shown = ""
-		for _, round in { gripRound, hookRound } do
+		for _, round in { gripRound, hookRound, dashRound } do
 			round.text.TextColor3 = now.cream
 			round.key.BackgroundColor3, round.key.TextColor3 = now.cream, now.ink
 			round.shade.BackgroundColor3 = now.line
 		end
 		recoverButton.BackgroundColor3, recoverButton.TextColor3 = now.teal, now.cream
-		for _, edge in { warningEdge, gripRound.keyEdge, hookRound.keyEdge, recoverEdge } do
+		for _, edge in { warningEdge, gripRound.keyEdge, hookRound.keyEdge, dashRound.keyEdge, recoverEdge } do
 			local shade = edge:FindFirstChildOfClass("UIGradient")
 			if shade then
 				shade.Color = BrassKit.metalOf(now)
@@ -343,6 +350,10 @@ function HudController.start()
 			hookButton.Position = if size.Y > size.X
 				then UDim2.new(1, -12, 1, -fromBottom - height - 38 - 44 - 10)
 				else UDim2.new(1, -fromRight - 35 - grip - 12, 1, -fromBottom)
+			-- The dash is pressed most, and in the air: over the grip, a short way for the thumb.
+			dashButton.Position = if size.Y > size.X
+				then UDim2.new(1, -12 - hook - 10, 1, -fromBottom - height - 38 - 44 - 10)
+				else UDim2.new(1, -fromRight - 35 - (grip - hook) / 2, 1, -fromBottom - grip - 26)
 		else
 			anchorButton.Position = UDim2.new(1, -22, 1, -56)
 			message.Position = UDim2.new(1, -22, 1, -60 - grip)
@@ -350,7 +361,10 @@ function HudController.start()
 			recoverButton.Position = UDim2.new(1, -12, 1, -12)
 			recoverButton.Size = UDim2.fromOffset(170, 30)
 			hookButton.Position = UDim2.new(1, -22 - grip - 14, 1, -56)
+			dashButton.Position = UDim2.new(1, -22 - grip - 14 - hook - 14, 1, -56)
 		end
+		dashButton.AnchorPoint = Vector2.new(1, 1)
+		dashButton.Size = UDim2.fromOffset(hook, hook)
 		hookButton.AnchorPoint = Vector2.new(1, 1)
 		hookButton.Size = UDim2.fromOffset(hook, hook)
 		anchorButton.AnchorPoint = Vector2.new(1, 1)
@@ -359,6 +373,7 @@ function HudController.start()
 		local recoverKey = keyName(PlayerInput.RECOVER_ACTION)
 		placeKey(gripRound, keyName(PlayerInput.ANCHOR_ACTION))
 		placeKey(hookRound, keyName(PlayerInput.HOOK_ACTION))
+		placeKey(dashRound, keyName(PlayerInput.DASH_ACTION))
 		recoverButton.Text = (if recoverKey ~= "" then `[{recoverKey}]  ` else "") .. Strings.get("action.recover")
 		layoutClock()
 	end
@@ -366,6 +381,7 @@ function HudController.start()
 	gui.Parent = playerGui
 	bindButton(PlayerInput.ANCHOR_ACTION, anchorButton)
 	bindButton(PlayerInput.HOOK_ACTION, hookButton)
+	bindButton(PlayerInput.DASH_ACTION, dashButton)
 	bindButton(PlayerInput.RECOVER_ACTION, recoverButton)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(layout)
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
@@ -415,6 +431,12 @@ function HudController.start()
 	end
 
 	local function renderClock()
+		local field = LocalField.of(Players.LocalPlayer, DisplayClock.now())
+		showField(field)
+		if field then
+			warning.Visible, alert = false, nil
+			return
+		end
 		local clock = GravityState.resolve(DisplayClock.now())
 		if clock == nil then
 			showPhase("")
@@ -469,12 +491,12 @@ function HudController.start()
 	local function renderAction()
 		local state = LocalAvatar.getState()
 		if not SyncGate.isOpen() then
-			anchorButton.Visible, hookButton.Visible = false, false
+			anchorButton.Visible, hookButton.Visible, dashButton.Visible = false, false, false
 			message.Text = Strings.get("state.syncing")
 			return
 		end
 		if state == nil then
-			anchorButton.Visible, hookButton.Visible = false, false
+			anchorButton.Visible, hookButton.Visible, dashButton.Visible = false, false, false
 			message.Text = ""
 			return
 		end
@@ -490,9 +512,17 @@ function HudController.start()
 		local hanging = state.State == "HOOKED" or state.State == "LEDGE"
 		local another = state.State == "LEDGE" and HookSight.getTarget() ~= nil -- in UP the next edge may be taken from this one
 		local sees = hanging or HookSight.getTarget() ~= nil
-		hookButton.Visible = sees or (touch and HookSight.isNear())
+		local mayHook = PlayerInput.isAllowed(Players.LocalPlayer, PlayerInput.HOOK_ACTION)
+		hookButton.Visible = mayHook and (sees or (touch and HookSight.isNear()))
 		hookRound.shade.BackgroundTransparency = if hookButton.GuiState == Enum.GuiState.Press then 0.75 elseif sees then 1 else 0.45
 		hookRound.text.Text = Strings.get(if hanging and not another then "action.release" else "action.hook")
+
+		local dashConfig = GravityConfig.dash()
+		dashButton.Visible = dashConfig ~= nil and state.State ~= "RIDING" and state.State ~= "RECOVERING" and PlayerInput.isAllowed(Players.LocalPlayer, PlayerInput.DASH_ACTION)
+		if dashConfig then
+			local waits = if state.DashSpent == 1 then 1 else math.clamp((state.DashReadyAt - time()) / dashConfig.CooldownSeconds, 0, 1)
+			dashRound.shade.BackgroundTransparency = if waits > 0 then 0.45 elseif dashButton.GuiState == Enum.GuiState.Press then 0.75 else 1
+		end
 
 		local sinceReject = time() - state.RejectAt
 		if state.RejectReason ~= "" and sinceReject >= 0 and sinceReject < REJECT_SECONDS then

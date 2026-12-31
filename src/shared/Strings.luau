@@ -22,6 +22,7 @@ local en: { [string]: string } = {
 	["action.release"] = "Let go",
 	["action.recover"] = "Back to safety",
 	["action.hook"] = "Hook",
+	["action.dash"] = "Dash",
 
 	["state.anchored"] = "Holding on",
 	["state.free"] = "Loose",
@@ -38,6 +39,17 @@ local en: { [string]: string } = {
 	["reject.HOOK_FAR"] = "Too far for the cable",
 	["reject.HOOK_WALL"] = "The cable has no free way",
 	["reject.HOOK_AREA"] = "Nothing to hook around here",
+	["reject.HOOK_LOCKED"] = "The hook is earned at the Institute",
+	["reject.DASH_LOCKED"] = "The dash is learned at the Institute",
+	["reject.DASH_WAIT"] = "",
+	["reject.DASH_SPENT"] = "One dash in each flight. Touch down first",
+
+	["field.title"] = "TRAINING FIELD",
+	["field.turns"] = "TURNS IN",
+	["field.steady"] = "STEADY",
+	["field.DOWN"] = "PULL DOWN",
+	["field.UP"] = "PULL UP",
+	["field.SIDE"] = "SIDE PULL",
 
 	["label.spawn"] = "SAFE ZONE\nGravity stays DOWN in here",
 	["label.launch"] = "LAUNCH\nLet go here when gravity flips UP",

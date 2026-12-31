@@ -96,13 +96,16 @@ local function rebuildCheckpoints()
 	table.clear(checkpoints)
 	for _, part in CollectionService:GetTagged(GravityConfig.Tags.Checkpoint) do
 		if part:IsA("BasePart") and part:IsDescendantOf(workspace) then
+			-- `Reach`: studs around the pad that count as well; whoever passes through a place has been there.
+			local wide = part:GetAttribute("Reach")
+			local reach = if type(wide) == "number" then math.clamp(wide, 0, 60) else 0
 			table.insert(checkpoints, {
 				id = idOf(part),
 				part = part,
 				-- Standing anywhere over the pad, up to 10 studs above it, activates the checkpoint.
 				zone = {
-					cframe = part.CFrame * CFrame.new(0, 5, 0),
-					size = Vector3.new(part.Size.X, part.Size.Y + 10, part.Size.Z),
+					cframe = part.CFrame * CFrame.new(0, 5 + reach / 5, 0),
+					size = Vector3.new(part.Size.X + reach * 2, part.Size.Y + 10 + reach / 2.5, part.Size.Z + reach * 2),
 				},
 				isDefault = part:GetAttribute("Default") == true,
 			})

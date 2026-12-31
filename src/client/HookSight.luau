@@ -11,6 +11,8 @@ local GravityConfig = require(GravityLab.GravityConfig)
 local GravityState = require(GravityLab.GravityState)
 local HookRules = require(GravityLab.HookRules)
 local HookWorld = require(GravityLab.Simulation.HookWorld)
+local LocalField = require(GravityLab.LocalField)
+local PlayerInput = require(GravityLab.Simulation.PlayerInput)
 local WorldRegistry = require(GravityLab.WorldRegistry)
 local BrassKit = require(script.Parent.BrassKit)
 local DisplayClock = require(script.Parent.DisplayClock)
@@ -42,15 +44,19 @@ local function look()
 	local root, state = LocalAvatar.getRoot(), LocalAvatar.getState()
 	local clock = GravityState.resolve(DisplayClock.now())
 	near, target = false, nil
-	if config == nil or root == nil or state == nil or clock == nil then
+	local player = Players.LocalPlayer
+	if config == nil or root == nil or state == nil or clock == nil or not PlayerInput.isAllowed(player, PlayerInput.HOOK_ACTION) then
 		return
+	end
+	local field = LocalField.of(player, DisplayClock.now())
+	if field and field.kind == "VECTOR" then
+		return -- a chamber of many pulls is flown, not climbed
 	end
 	near = #WorldRegistry.getHooksNear(root.Position) > 0
 	if not near or state.State == "RIDING" or state.State == "RECOVERING" or state.State == "HOOKED" or state.State == "ANCHORED" then
 		return
 	end
-	local player = Players.LocalPlayer
-	local pulledUp = clock.phase == "UP" and not WorldRegistry.isStable(root.Position)
+	local pulledUp = if field then field.pull.Y > 0 else clock.phase == "UP" and not WorldRegistry.isStable(root.Position)
 	if state.State == "LEDGE" and not pulledUp then
 		return
 	end

@@ -14,12 +14,15 @@ local Players = game:GetService("Players")
 
 local AnchorRules = require(script.Parent.Parent.AnchorRules)
 local Carriage = require(script.Parent.Parent.Carriage)
+local DashRules = require(script.Parent.Parent.DashRules)
 local GravityClock = require(script.Parent.Parent.GravityClock)
 local GearStats = require(script.Parent.Parent.GearStats)
 local GravityConfig = require(script.Parent.Parent.GravityConfig)
 local GravityMotion = require(script.Parent.Parent.GravityMotion)
 local GroundRun = require(script.Parent.Parent.GroundRun)
 local HookRules = require(script.Parent.Parent.HookRules)
+local LocalField = require(script.Parent.Parent.LocalField)
+local SideGravity = require(script.Parent.Parent.SideGravity)
 local VaultRules = require(script.Parent.Parent.VaultRules)
 local WorldRegistry = require(script.Parent.Parent.WorldRegistry)
 local ZoneRules = require(script.Parent.Parent.ZoneRules)
@@ -38,6 +41,9 @@ local FLAT = Vector3.new(1, 0, 1)
 local BLOCKED_SPEED = 4 -- a vault that is slower than this has met something and is over
 local FLOOR_REACH, HEAD_ROOM, KNEE = 5, 2.6, 1.2 -- studs: below and above the middle of an avatar, and above its floor
 local BODY = Vector3.new(1.8, 1.6, 0.8) -- what must fit through above a rail
+local FELT = 0.05 -- seconds after which a dash that meets something is over
+local FLOOR_FEEL = 0.6 -- studs beyond the soles in which the floor of a side pull is felt
+local LET_GO = 9 -- studs/s with which an avatar leaves the city's floor when the pull is another: standing, the engine holds it
 
 local PlayerTraversal = {}
 
@@ -100,11 +106,17 @@ local function startRecovery(state: State, root: BasePart, now: number, cooldown
 end
 
 local function updateCheckpoint(state: State, position: Vector3)
+	local best, least = nil :: string?, math.huge
 	for _, checkpoint in WorldRegistry.getCheckpointsNear(position) do
 		if ZoneRules.contains(checkpoint.zone, position) then
-			state.CheckpointId = checkpoint.id
-			return
+			local far = (checkpoint.zone.cframe.Position - position).Magnitude
+			if far < least then
+				best, least = checkpoint.id, far
+			end
 		end
+	end
+	if best and best ~= state.CheckpointId then
+		state.CheckpointId = best
 	end
 end
 
@@ -298,6 +310,99 @@ local function onCable(state: State, humanoid: Humanoid, root: BasePart, now: nu
 	return true
 end
 
+-- Begins a dash along `way`. Whatever held the avatar lets go of it.
+local function startDash(state: State, way: Vector3, now: number, config: GravityConfig.DashConfig, grounded: boolean)
+	state.DashWay = way
+	state.DashUntil = now + config.Seconds
+	state.DashReadyAt = now + config.CooldownSeconds
+	state.DashSpent = if grounded then 0 else 1
+	state.HoldPoint, state.AnchorId, state.SeekUntil = Vector3.zero, "", 0
+end
+
+local function endDash(state: State, now: number, speed: number, config: GravityConfig.DashConfig)
+	state.DashUntil = math.min(state.DashUntil, now)
+	state.AirVelocity = state.DashWay * math.min(speed, config.KeepSpeed)
+end
+
+-- One step of a dash in the city's pull. False when it is over; then the step goes on as for any loose avatar.
+local function dash(state: State, humanoid: Humanoid, root: BasePart, now: number, deltaTime: number, stats: GearStats.Stats, config: GravityConfig.DashConfig): boolean
+	local since = now - (state.DashUntil - config.Seconds)
+	local real = root.AssemblyLinearVelocity:Dot(state.DashWay)
+	if now >= state.DashUntil or (since > FELT and real < config.BlockedSpeed) then
+		endDash(state, now, math.max(real, 0), config)
+		return false
+	end
+	local grounded = humanoid.FloorMaterial ~= Enum.Material.Air
+	local speed = DashRules.speed(since, grounded, stats.CargoControl, config)
+	state.State = if grounded then "GROUNDED" else "FREE"
+	state.AirVelocity = state.DashWay * speed
+	humanoid.WalkSpeed, humanoid.JumpPower = speed, MOTION.JumpPower
+	local vertical = if grounded then root.AssemblyLinearVelocity.Y else config.Rise + workspace.Gravity * deltaTime * 0.5
+	root.AssemblyLinearVelocity = Vector3.new(state.AirVelocity.X, vertical, state.AirVelocity.Z)
+	return true
+end
+
+-- One step in a field whose pull may be any direction. It is the only pull on this avatar: the engine's own is balanced.
+local function inVectorField(state: State, player: Player, humanoid: Humanoid, root: BasePart, field: LocalField.Field, now: number, deltaTime: number, stats: GearStats.Stats, dashPressed: boolean)
+	local pull, position, velocity = field.pull, root.Position, root.AssemblyLinearVelocity
+	local params = withoutAvatars()
+	params.RespectCanCollide = true
+	local reach = SideGravity.STAND + FLOOR_FEEL + math.max(velocity:Dot(pull), 0) * deltaTime * 1.5
+	local floor = workspace:Raycast(position, pull * reach, params)
+	local gap = if floor then (floor.Position - position).Magnitude else nil
+	local camera = player:GetCameraState().CFrame
+	local wish = SideGravity.steer(camera, humanoid.MoveDirection, pull)
+	local balance = Vector3.new(0, workspace.Gravity * deltaTime * 0.5, 0)
+	humanoid.WalkSpeed, humanoid.JumpPower = 0, 0
+	state.HoldPoint, state.AnchorId, state.SeekUntil = Vector3.zero, "", 0
+	state.State = if gap then "GROUNDED" else "FREE"
+	if gap then
+		state.DashSpent = 0
+	end
+
+	local config = GravityConfig.dash()
+	if config and dashPressed then
+		local refusal = DashRules.refusal(now, state.DashReadyAt, state.DashSpent == 1, gap ~= nil)
+		if refusal then
+			state.RejectReason, state.RejectAt = refusal, now
+		else
+			local ahead = SideGravity.axes(camera, pull)
+			startDash(state, if wish.Magnitude > 0.15 then wish.Unit else ahead, now, config, gap ~= nil)
+		end
+	end
+	if config and now < state.DashUntil then
+		local since = now - (state.DashUntil - config.Seconds)
+		if since <= FELT or velocity:Dot(state.DashWay) >= config.BlockedSpeed then
+			local along = if gap then 0 else math.max(velocity:Dot(pull), 0) * 0.6
+			root.AssemblyLinearVelocity = state.DashWay * DashRules.speed(since, gap ~= nil, 1, config) + pull * along + balance
+			return
+		end
+		state.DashUntil = now
+	end
+	-- As in steerInAir: the humanoid brakes a little inside every step, so the last wish counts and not what is left of it.
+	-- What is read here has fallen for one step since `wanted + balance` was written.
+	local current = velocity + balance
+	if (current * FLAT - state.AirVelocity * FLAT).Magnitude <= AIR_RESYNC_SPEED then
+		current = Vector3.new(state.AirVelocity.X, current.Y, state.AirVelocity.Z)
+	end
+	local ramp = GravityMotion.ramp(field.elapsed, MOTION.TransitionRampSeconds)
+	local acceleration = GravityMotion.airAcceleration(MOTION.AirAcceleration, stats.AirControl, stats.CargoControl)
+	local wanted = SideGravity.velocity(current, pull, wish, gap, ramp, deltaTime, stats.AirSpeed, acceleration, stats.RiseSpeedCap, MOTION, GravityConfig.run())
+	if pull.Y > -0.5 and humanoid.FloorMaterial ~= Enum.Material.Air then
+		wanted = Vector3.new(wanted.X, math.max(wanted.Y, LET_GO), wanted.Z)
+	end
+	state.AirVelocity = wanted * FLAT
+	humanoid.WalkSpeed = state.AirVelocity.Magnitude
+	root.AssemblyLinearVelocity = wanted + balance
+end
+
+-- Whether the orbit stabilizer holds this avatar now: for a breath after a dash in the open air, once for every flight. How
+-- long is an attribute of the player that only the server writes; without it there is none.
+local function isHeldInOrbit(state: State, player: Player, now: number): boolean
+	local seconds = player:GetAttribute("Stabilizer")
+	return type(seconds) == "number" and state.DashSpent == 1 and now >= state.DashUntil and now < state.DashUntil + seconds
+end
+
 local function applyVertical(root: BasePart, target: number, deltaTime: number)
 	local impulse = GravityMotion.verticalImpulse(
 		root.AssemblyMass,
@@ -336,7 +441,16 @@ function PlayerTraversal.step(
 	local anchorPressed = pressed(PlayerInput.ANCHOR_ACTION)
 	local recoverPressed = pressed(PlayerInput.RECOVER_ACTION)
 	local hookPressed = pressed(PlayerInput.HOOK_ACTION)
+	local dashPressed = pressed(PlayerInput.DASH_ACTION)
 	state.Held = held
+	if hookPressed and not PlayerInput.isAllowed(player, PlayerInput.HOOK_ACTION) then
+		hookPressed = false
+		state.RejectReason, state.RejectAt = "HOOK_LOCKED", now
+	end
+	if dashPressed and not PlayerInput.isAllowed(player, PlayerInput.DASH_ACTION) then
+		dashPressed = false
+		state.RejectReason, state.RejectAt = "DASH_LOCKED", now
+	end
 
 	-- 1. Recovery comes first: no other state may keep an avatar outside the world.
 	if state.State ~= "RECOVERING" then
@@ -366,8 +480,47 @@ function PlayerTraversal.step(
 		return
 	end
 
-	local stable = WorldRegistry.isStable(root.Position)
+	-- A training field takes the place of the city's pull for this avatar alone.
+	local field = LocalField.of(player, now)
+	if field and field.kind == "VECTOR" then
+		inVectorField(state, player, humanoid, root, field, now, deltaTime, stats, dashPressed)
+		TraversalState.write(root, state)
+		return
+	elseif field then
+		clock = LocalField.asClock(field)
+	end
+
+	local stable = field == nil and WorldRegistry.isStable(root.Position)
 	local pulledUp = clock.phase == "UP" and not stable
+
+	-- The dash. It takes an avatar off a cable, a ledge or an anchor as well.
+	local dashConfig = GravityConfig.dash()
+	local floored = humanoid.FloorMaterial ~= Enum.Material.Air
+	if (floored and not pulledUp and now >= state.DashUntil) or state.State == "ANCHORED" or state.State == "LEDGE" then
+		state.DashSpent = 0
+	elseif pulledUp and dashConfig and now >= state.DashReadyAt + dashConfig.RechargeUp then
+		state.DashSpent = 0
+	end
+	if dashPressed and dashConfig then
+		local holds = state.State == "ANCHORED" or state.State == "LEDGE" or (floored and not pulledUp)
+		local refusal = DashRules.refusal(now, state.DashReadyAt, state.DashSpent == 1, holds)
+		if refusal then
+			state.RejectReason, state.RejectAt = refusal, now
+		else
+			if state.State ~= "GROUNDED" and state.State ~= "FREE" then
+				release(state, now, stats.AnchorCooldown)
+			end
+			startDash(state, DashRules.way(humanoid.MoveDirection, root.CFrame.LookVector), now, dashConfig, floored and not pulledUp)
+		end
+	end
+	if dashConfig and state.DashUntil > now then
+		if hookPressed or anchorPressed then
+			endDash(state, now, root.AssemblyLinearVelocity:Dot(state.DashWay), dashConfig) -- the hand is quicker than the burst
+		elseif dash(state, humanoid, root, now, deltaTime, stats, dashConfig) then
+			TraversalState.write(root, state)
+			return
+		end
+	end
 
 	-- 3. The hook. Its key fires, lets go on the way, and in UP takes the next edge or lets go of this one; the key of the
 	-- anchors lets go as well, and takes a ring that is in reach.
@@ -424,6 +577,8 @@ function PlayerTraversal.step(
 		local target = GravityMotion.nextVerticalSpeed(speed, "UP", ramp, deltaTime, workspace.Gravity, MOTION, stats.RiseSpeedCap)
 		if not airborne then
 			target = math.max(target, MOTION.LiftOffSpeed)
+		elseif isHeldInOrbit(state, player, now) then
+			target = math.min(target, GravityConfig.Stabilizer.RiseSpeed)
 		end
 		applyVertical(root, target, deltaTime)
 	elseif airborne then
@@ -435,6 +590,8 @@ function PlayerTraversal.step(
 		if state.HoldPoint ~= Vector3.zero then
 			-- Gently, and at once: over the rail the humanoid pushes itself up from it.
 			target = math.clamp(target, -VAULT.DropSpeed, 0)
+		elseif isHeldInOrbit(state, player, now) then
+			target = math.max(target, -GravityConfig.Stabilizer.FallSpeed)
 		end
 		applyVertical(root, target, deltaTime)
 	else

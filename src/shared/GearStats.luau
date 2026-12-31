@@ -1,6 +1,7 @@
 --!strict
 -- GearStats: the few numbers of one avatar's own motion that equipment and cargo may change. Pure, except that read and
--- write use the attributes of an avatar's root.
+-- write use the attributes of an avatar (its model: the root is a predicted part, and the engine lets one of those carry
+-- 1024 bytes of attributes in all, which its movement state and the animation script need).
 --
 -- The server writes them; server and prediction read them here, so both always move the avatar by the same numbers. What
 -- is missing, no number, NaN or infinite counts as the plain value; what is out of range counts as the nearest allowed
@@ -48,21 +49,28 @@ function GearStats.of(values: { [string]: any }?): Stats
 	return stats :: any
 end
 
+-- Where the numbers of an avatar stand, from its root.
+function GearStats.home(root: Instance): Instance
+	local model = root.Parent
+	return if root.Name == "HumanoidRootPart" and model and model:IsA("Model") then model else root
+end
+
 -- What holds for this avatar now. nil is an avatar without any equipment.
 function GearStats.read(root: Instance?): Stats
-	local stats = {}
+	local stats, home = {}, if root then GearStats.home(root) else nil
 	for field, limit in GearStats.Limits do
-		stats[field] = GearStats.clean(field, if root then root:GetAttribute(limit.attribute) else nil)
+		stats[field] = GearStats.clean(field, if home then home:GetAttribute(limit.attribute) else nil)
 	end
 	return stats :: any
 end
 
 -- Server only.
 function GearStats.write(root: Instance, stats: Stats)
+	local home = GearStats.home(root)
 	for field, limit in GearStats.Limits do
 		local value = GearStats.clean(field, (stats :: any)[field])
-		if root:GetAttribute(limit.attribute) ~= value then
-			root:SetAttribute(limit.attribute, value)
+		if home:GetAttribute(limit.attribute) ~= value then
+			home:SetAttribute(limit.attribute, value)
 		end
 	end
 end

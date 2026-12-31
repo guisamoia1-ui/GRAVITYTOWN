@@ -11,14 +11,24 @@ PlayerInput.CONTEXT_NAME = "GravityLabContext"
 PlayerInput.ANCHOR_ACTION = "AnchorAction"
 PlayerInput.RECOVER_ACTION = "RecoverAction"
 PlayerInput.HOOK_ACTION = "HookAction"
+PlayerInput.DASH_ACTION = "DashAction"
+-- What a traveller has not earned yet: the server writes false on the Player (Ascension). Missing means allowed.
+PlayerInput.LOCKS = { [PlayerInput.HOOK_ACTION] = "CanHook", [PlayerInput.DASH_ACTION] = "CanDash" }
 -- One bit for each action, so that one number remembers what was down on the previous step.
-PlayerInput.BITS = { [PlayerInput.ANCHOR_ACTION] = 1, [PlayerInput.RECOVER_ACTION] = 2, [PlayerInput.HOOK_ACTION] = 4 }
+PlayerInput.BITS = { [PlayerInput.ANCHOR_ACTION] = 1, [PlayerInput.RECOVER_ACTION] = 2, [PlayerInput.HOOK_ACTION] = 4, [PlayerInput.DASH_ACTION] = 8 }
 
 local ACTIONS = {
 	{ name = PlayerInput.ANCHOR_ACTION, keys = { Enum.KeyCode.E, Enum.KeyCode.ButtonX } },
 	{ name = PlayerInput.RECOVER_ACTION, keys = { Enum.KeyCode.R, Enum.KeyCode.DPadDown } },
 	{ name = PlayerInput.HOOK_ACTION, keys = { Enum.KeyCode.G, Enum.KeyCode.ButtonR2 } },
+	{ name = PlayerInput.DASH_ACTION, keys = { Enum.KeyCode.Q, Enum.KeyCode.ButtonB } },
 }
+
+-- Whether this player has earned an action.
+function PlayerInput.isAllowed(player: Instance, name: string): boolean
+	local lock = PlayerInput.LOCKS[name]
+	return lock == nil or player:GetAttribute(lock) ~= false
+end
 
 function PlayerInput.latchName(name: string): string
 	return name .. "Latch"
