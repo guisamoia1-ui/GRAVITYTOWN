@@ -78,7 +78,8 @@ return function(t: any)
 			now += 1 / 30
 		end
 		expect.equal(heard.CLOCK_WARN, 2)
-		expect.equal(heard.CLOCK_BEAT, 10)
+		expect.equal(heard.CLOCK_BEAT, 8)
+		expect.equal(heard.CLOCK_THREE, 2) -- the bell once more, instead of the third beat
 		expect.equal(heard.FLIP_UP, 1) -- the first phase was already running when this player came
 		expect.equal(heard.FLIP_DOWN, nil)
 	end)

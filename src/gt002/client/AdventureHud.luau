@@ -28,6 +28,7 @@ local Reveal = require(script.Parent.Reveal)
 local Stride = require(script.Parent.Stride)
 local Toasts = require(script.Parent.Toasts)
 local TrialMarks = require(script.Parent.TrialMarks)
+local TurnWave = require(script.Parent.TurnWave)
 local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
@@ -111,6 +112,7 @@ local function ringField(field: LocalField.Field?)
 	if lastPull and lastPull ~= field.pull then
 		Audio.play(if field.kind == "VECTOR" then "FIELD_TURN" elseif field.pull.Y > 0 then "FLIP_UP" else "FLIP_DOWN")
 		Audio.duck("MUSIC", 0.45, 1.6)
+		TurnWave.turn(field.pull.Y > 0, false)
 		beats = 0
 	end
 	lastPull = field.pull
@@ -135,6 +137,35 @@ local function seconds(value: number): string
 	return string.format("%.1f", value)
 end
 
+-- The guardian: short words over the fight, and a line where something is over.
+local function encounter(say: Say, word: (string, Color3) -> (), data: any)
+	local event = data.event
+	if event == "CALL" then
+		Audio.play("PAGE")
+	elseif event == "START" then
+		Audio.play("CREATURE_WAKES")
+		word(UptownStrings.get("encounter.START"), C.gold)
+	elseif event == "PULSE" then
+		word(UptownStrings.get("encounter.PULSE"), C.gold)
+	elseif event == "DOWN" then
+		word(UptownStrings.get("encounter.DOWN"), C.redText)
+	elseif event == "UP" then
+		word(UptownStrings.get("encounter.UP"), TEAL)
+	elseif event == "HELPED" then
+		Audio.play("STEP_DONE")
+		word(UptownStrings.get("encounter.HELPED", { name = data.name or "" }), TEAL)
+	elseif event == "COMES" or event == "STAYS" then
+		say("", UptownStrings.get(`encounter.{event}`, { name = data.name or "" }), event == "COMES")
+	elseif event == "WON" then
+		Audio.play("MASTERY")
+		say(UptownStrings.get("encounter.WON"), UptownStrings.get(if data.count > 1 then "encounter.WON.team" else "encounter.WON.solo", { seconds = seconds(data.seconds) }), true, Toasts.SECONDS.long)
+	elseif event == "LOST" then
+		say(UptownStrings.get("encounter.LOST"), UptownStrings.get("encounter.LOST.about"), false, Toasts.SECONDS.long)
+	elseif event ~= "FRIEND_DOWN" then
+		say("", UptownStrings.get(`encounter.{event}`), false)
+	end
+end
+
 local function hear(say: Say, word: (string, Color3) -> (), flash: () -> ())
 	Courier.onNotice(function(kind, data)
 		if kind == "ASCENSION" then
@@ -142,6 +173,10 @@ local function hear(say: Say, word: (string, Color3) -> (), flash: () -> ())
 				TrialMarks.take()
 				Audio.play("STEP_DONE")
 				say(UptownStrings.get(`asc.{data.id}.done`), UptownStrings.get(`asc.{data.id}.won`), true, Toasts.SECONDS.good)
+				if data.id == "HOOK" and #Players:GetPlayers() > 1 then -- once, and only where there is somebody
+					local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+					say("", UptownStrings.get("party.hint", { key = if touch then "☰" else "[P]" }), true, Toasts.SECONDS.good)
+				end
 			elseif data.event == "MARK" then
 				TrialMarks.take()
 			end
@@ -178,6 +213,14 @@ local function hear(say: Say, word: (string, Color3) -> (), flash: () -> ())
 			elseif data.event == "LOST" then
 				say("", UptownStrings.get("rescue.apart"), false)
 			end
+		elseif kind == "PARTY" then
+			if data.event == "ASKED" then
+				Audio.play("PAGE")
+			else
+				say("", UptownStrings.get(`party.{data.event}`, { name = data.name or "" }), data.event == "JOINED")
+			end
+		elseif kind == "ENCOUNTER" then
+			encounter(say, word, data)
 		elseif kind == "FIGHT" then
 			if data.event == "HURT" then
 				flash()
@@ -267,7 +310,7 @@ function AdventureHud.create(gui: ScreenGui, say: Say, newAction: NewAction): (t
 		BrassKit.disc(layer, radius, radius, radius, theme.line, 1)
 		BrassKit.gradient(BrassKit.disc(layer, radius, radius, radius - 1.5, Color3.new(1, 1, 1), 2), BrassKit.metalOf(theme), 55)
 		BrassKit.gradient(BrassKit.disc(layer, radius, radius, radius - 8, Color3.new(1, 1, 1), 3), ColorSequence.new(theme.wineLight, theme.wineDeep), 70)
-		BrassKit.fist(layer, radius, radius, size.Y * 0.52, theme, 4)
+		BrassKit.impact(layer, radius, radius, size.Y * 0.58, theme, 4)
 	end)
 	local action = newAction("StrikeAction", { Enum.KeyCode.MouseLeftButton, Enum.KeyCode.ButtonR1 }, function()
 		if not overButton() then
@@ -313,16 +356,18 @@ function AdventureHud.create(gui: ScreenGui, say: Say, newAction: NewAction): (t
 		end
 		local size = gui.AbsoluteSize
 		local side = math.floor((thumbs.hold :: Rect).Width * 0.86)
-		local above = thumbs.safe or thumbs.hold :: Rect
-		local top = above.Min.Y
+		button.Size = UDim2.fromOffset(side, side)
+		local right, bottom = size.X - 12, (thumbs.safe or thumbs.hold :: Rect).Min.Y - 10
 		if size.Y > size.X then
 			for _, name in { "hook", "dash" } do
-				top = if thumbs[name] then math.min(top, thumbs[name].Min.Y) else top
+				bottom = if thumbs[name] then math.min(bottom, thumbs[name].Min.Y - 10) else bottom
 			end
+		else -- held across, the map stands over the thumb: beside the dash, over the hook
+			local beside = thumbs.dash or thumbs.hold :: Rect
+			right, bottom = beside.Min.X - 10, if thumbs.dash then beside.Max.Y else beside.Min.Y - 26
 		end
-		button.Size = UDim2.fromOffset(side, side)
-		button.Position = UDim2.fromOffset(size.X - 12, top - 10)
-		return Rect.new(size.X - 12 - side, top - 10 - side, size.X - 12, top - 10)
+		button.Position = UDim2.fromOffset(right, bottom)
+		return Rect.new(right - side, bottom - side, right, bottom)
 	end
 end
 

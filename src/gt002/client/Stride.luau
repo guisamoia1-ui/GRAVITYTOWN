@@ -37,6 +37,7 @@ local HarnessLook = require(script.Parent.HarnessLook)
 local HookLook = require(script.Parent.HookLook)
 local Nudge = require(script.Parent.Nudge)
 local Quality = require(script.Parent.Quality)
+local TurnWave = require(script.Parent.TurnWave)
 local Vista = require(script.Parent.Vista)
 
 type Joint = { joint: any, frame: CFrame, base: CFrame, written: CFrame?, turn: CFrame?, calm: number }
@@ -637,8 +638,8 @@ function Stride.start()
 	-- The usual camera only: a look (Vista) and the first screen have fields of their own.
 	RunService:BindToRenderStep(FIELD_STEP, Enum.RenderPriority.Camera.Value + 1, function()
 		local view = workspace.CurrentCamera
-		if view and view.CameraType == Enum.CameraType.Custom and not Vista.isPlaying() and math.abs(view.FieldOfView - usualField - wide) > 0.02 then
-			view.FieldOfView = usualField + wide
+		if view and view.CameraType == Enum.CameraType.Custom and not Vista.isPlaying() and math.abs(view.FieldOfView - usualField - wide - TurnWave.swell()) > 0.02 then
+			view.FieldOfView = usualField + wide + TurnWave.swell()
 		end
 	end)
 end

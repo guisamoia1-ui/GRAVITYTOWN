@@ -423,6 +423,21 @@ function BrassKit.hook(parent: Instance, x: number, y: number, size: number, the
 	BrassKit.triangle(parent, x - 15.5 * unit, y + 1.5 * unit, 12 * unit, "UP", theme.cream, z + 3)
 end
 
+-- A blow of gravity: eight rays around a bright middle, long and short by turns.
+function BrassKit.impact(parent: Instance, x: number, y: number, size: number, theme: Theme, order: number?)
+	local z = order or 1
+	local unit = size / 40
+	local middle = Vector2.new(x, y)
+	for pass, look in { { 9, theme.wineDeep }, { 5.4, theme.cream } } do
+		for ray = 0, 7 do
+			local angle = math.rad(ray * 45 + 22.5)
+			local way = Vector2.new(math.cos(angle), math.sin(angle))
+			BrassKit.line(parent, { middle + way * 10.5 * unit, middle + way * (if ray % 2 == 0 then 21 else 16) * unit }, (look[1] :: number) * unit, look[2] :: Color3, z + pass)
+		end
+	end
+	BrassKit.disc(parent, x, y, 6 * unit, theme.gold, z + 3)
+end
+
 -- A burst: three chevrons that fly to the right, the last one the largest.
 function BrassKit.dash(parent: Instance, x: number, y: number, size: number, theme: Theme, order: number?)
 	local z = order or 1

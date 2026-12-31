@@ -22,6 +22,7 @@ export type Content = {
 	cargo: string?,
 	saving: string?,
 	trouble: boolean, -- the saving line is a warning
+	parcel: boolean?, -- a delivery: a box on the emblem, not the orbit
 }
 
 export type Card = {
@@ -90,6 +91,7 @@ function ObjectiveCard.create(gui: ScreenGui): Card
 		BrassKit.triangle(layer, size.X / 2, size.Y / 2, size.X, "RIGHT", now.wineLight)
 	end)
 
+	local isParcel = false
 	local emblem = Instance.new("Frame")
 	emblem.Name = "Emblem"
 	emblem.BackgroundTransparency = 1
@@ -106,7 +108,19 @@ function ObjectiveCard.create(gui: ScreenGui): Card
 		local field = BrassKit.bar(layer, middle, middle, side - 8, side - 8, 45, Color3.new(1, 1, 1), 3)
 		BrassKit.round(field, 2)
 		BrassKit.gradient(field, ColorSequence.new(now.wineLight, now.wineDeep), 25)
-		BrassKit.parcel(layer, middle, middle, size.X * 0.42, now, 4)
+		local box, orbit = BrassKit.layer(layer, "Box", 4), BrassKit.layer(layer, "Orbit", 4)
+		BrassKit.parcel(box, middle, middle, size.X * 0.42, now, 4)
+		-- The sign of the Institute: a body, and what circles it.
+		local path = {}
+		for step = 0, 24 do
+			local angle = step / 24 * math.pi * 2
+			local u, v = math.cos(angle) * size.X * 0.3, math.sin(angle) * size.X * 0.115
+			table.insert(path, Vector2.new(middle + u * 0.86 + v * 0.5, middle - u * 0.5 + v * 0.86))
+		end
+		BrassKit.line(orbit, path, math.max(1.5, size.X * 0.045), now.gold, 5)
+		BrassKit.disc(orbit, middle, middle, size.X * 0.12, now.cream, 6)
+		BrassKit.disc(orbit, middle + size.X * 0.258, middle - size.X * 0.15, size.X * 0.055, now.cream, 7)
+		box.Visible, orbit.Visible = isParcel, not isParcel
 	end)
 
 	local below = Instance.new("Frame")
@@ -155,6 +169,15 @@ function ObjectiveCard.create(gui: ScreenGui): Card
 	end
 
 	local function set(content: Content)
+		if isParcel ~= (content.parcel == true) then
+			isParcel = content.parcel == true
+			for name, wanted in { Box = isParcel, Orbit = not isParcel } do
+				local picture = emblem:FindFirstChild(name, true)
+				if picture and picture:IsA("GuiObject") then
+					picture.Visible = wanted
+				end
+			end
+		end
 		halves = content.verb ~= nil and content.place ~= nil
 		verb.Text, place.Text = content.verb or "", content.place or ""
 		verbWidth.Text, placeWidth.Text = verb.Text, place.Text

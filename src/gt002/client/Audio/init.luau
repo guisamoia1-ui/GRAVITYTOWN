@@ -22,6 +22,8 @@ type Voice = {
 }
 
 local LOG = 60 -- the last cues, for the tests and the notes of a build
+local WORLD = { MUSIC = true, AMBIENCE = true, NPC_VOICE = true } -- what bends when gravity turns; hands and warnings never do
+local WARP_SECONDS = 1.3
 local LIFT = 2.5 -- the files are quiet, and a group at its usual place takes some more away
 local RAMP = TweenInfo.new(0.12)
 
@@ -36,6 +38,8 @@ local ducks: { [string]: { level: number, untilTime: number } } = {}
 local volumes: { [string]: number } = table.clone(SoundBook.Defaults)
 local muted = false
 local master: any, limiter: any, meter: any = nil, nil, nil
+local warper: { shifter: any, sweep: any, whirl: any }? = nil
+local warps = 0
 local voices: { [string]: { Voice } } = {}
 local lastAt: { [string]: number } = {}
 local lastTake: { [string]: number } = {}
@@ -116,6 +120,37 @@ function Audio.duck(group: string, level: number, seconds: number)
 	ducks[group] = { level = if before and now < before.untilTime then math.min(level, before.level) else level, untilTime = math.max(now + seconds, if before then before.untilTime else 0) }
 	refresh()
 	task.delay(seconds + 0.05, refresh)
+end
+
+-- A turn of gravity bends the town for a breath: its music, its air and its voices slide away and come back, while the
+-- hands of the player and every warning stay as they are. `strength` from 0 to 1.
+function Audio.warp(isUp: boolean, strength: number)
+	Audio.note("WARP", nil, true)
+	if not hears() or muted or warper == nil then
+		return
+	end
+	local shifter, sweep, whirl = warper.shifter, warper.sweep, warper.whirl
+	warps += 1
+	local mine = warps
+	shifter.Bypass, sweep.Bypass, whirl.Bypass = false, false, false
+	shifter.Pitch, sweep.Frequency, whirl.Mix = 1, 16000, 0
+	local away = TweenInfo.new(WARP_SECONDS * 0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local home = TweenInfo.new(WARP_SECONDS * 0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+	TweenService:Create(shifter, away, { Pitch = if isUp then 1 + 0.42 * strength else 1 - 0.36 * strength }):Play()
+	TweenService:Create(sweep, away, { Frequency = 16000 - (16000 - (if isUp then 1500 else 620)) * strength }):Play()
+	TweenService:Create(whirl, away, { Mix = 0.7 * strength }):Play()
+	task.delay(WARP_SECONDS * 0.36, function()
+		if mine == warps then
+			TweenService:Create(shifter, home, { Pitch = 1 }):Play()
+			TweenService:Create(sweep, home, { Frequency = 16000 }):Play()
+			TweenService:Create(whirl, home, { Mix = 0 }):Play()
+		end
+	end)
+	task.delay(WARP_SECONDS, function()
+		if mine == warps then -- out of the way again: a shifter that does nothing still costs a little time
+			shifter.Bypass, sweep.Bypass, whirl.Bypass = true, true, true
+		end
+	end)
 end
 
 -- What a longer sound plugs into: the fader of its group, or nil where nothing is heard.
@@ -332,9 +367,21 @@ function Audio.start()
 		Audio.wire(master, limiter)
 		Audio.wire(limiter, output)
 		Audio.wire(limiter, meter)
+		local world = master
+		pcall(function() -- without it the town simply does not bend
+			local shifter, sweep, whirl = make("AudioPitchShifter", "WarpPitch", folder), make("AudioFilter", "WarpSweep", folder), make("AudioFlanger", "WarpWhirl", folder)
+			shifter.Bypass, sweep.Bypass, whirl.Bypass = true, true, true
+			sweep.FilterType = Enum.AudioFilterType.Lowpass12dB
+			whirl.Depth, whirl.Rate = 0.6, 0.9
+			Audio.wire(shifter, sweep)
+			Audio.wire(sweep, whirl)
+			Audio.wire(whirl, master)
+			warper = { shifter = shifter, sweep = sweep, whirl = whirl }
+			world = shifter
+		end)
 		for _, group in SoundBook.Groups do
 			faders[group] = make("AudioFader", group, folder)
-			Audio.wire(faders[group], master)
+			Audio.wire(faders[group], if WORLD[group] then world else master)
 		end
 	end)
 	if not fine then

@@ -345,7 +345,7 @@ function HudController.start()
 			message.Position = UDim2.new(1, -fromRight - 35 - grip / 2, 1, -fromBottom - grip - 4)
 			message.AnchorPoint, message.TextXAlignment = Vector2.new(0.5, 1), Enum.TextXAlignment.Center
 			recoverButton.Position = UDim2.new(1, -12, 1, -fromBottom - height - 38)
-			recoverButton.Size = UDim2.fromOffset(140, 44)
+			recoverButton.Size = UDim2.fromOffset(120, 44) -- its left edge stays clear of the dash
 			-- Held across, the hook is beside Grip; held upright the other thumb's stick is there, so it goes above.
 			hookButton.Position = if size.Y > size.X
 				then UDim2.new(1, -12, 1, -fromBottom - height - 38 - 44 - 10)
