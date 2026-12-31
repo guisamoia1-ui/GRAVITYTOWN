@@ -13,7 +13,8 @@ local GAIN, GAIN_CAP = 12, 18
 local MIN_AXIS = 0.05
 
 -- What the camera calls ahead and right, on the plane that is the floor of this pull. Looking straight at that floor,
--- ahead is what is up on the screen, so the stick always moves the avatar the way it is pushed.
+-- ahead is what is up on the screen, so the stick always moves the avatar the way it is pushed. The camera stays upright
+-- when a ceiling is the floor: right is then still the right of the screen, not that of the avatar on its head.
 function SideGravity.axes(camera: CFrame, pull: Vector3): (Vector3, Vector3)
 	local up = -pull
 	local ahead = camera.LookVector + camera.UpVector * camera.LookVector:Dot(pull)
@@ -22,7 +23,8 @@ function SideGravity.axes(camera: CFrame, pull: Vector3): (Vector3, Vector3)
 		ahead = camera.UpVector - up * camera.UpVector:Dot(up)
 	end
 	ahead = if ahead.Magnitude < 1e-3 then up:Cross(Vector3.xAxis + Vector3.zAxis * 0.5).Unit else ahead.Unit
-	return ahead, ahead:Cross(up)
+	local aside = ahead:Cross(up)
+	return ahead, if pull.Y > 0.5 then -aside else aside
 end
 
 -- The stick of a humanoid (flat, by the yaw of the camera) as a direction on that plane, at most 1 long.

@@ -67,6 +67,22 @@ return function(t: any)
 		expect.truthy(fall:Dot(pull) <= 60 + 1e-3) -- and never faster than the cap
 	end)
 
+	test("on a floor and on a ceiling the stick goes where the screen says", function()
+		for _, look in { Vector3.new(0, 0, -1), Vector3.new(0.7, -0.5, 0.4), Vector3.new(-1, 0.6, 0.2) } do
+			local camera = CFrame.lookAt(Vector3.zero, look)
+			local flat = Vector3.new(look.X, 0, look.Z).Unit
+			for _, pull in { LocalField.DOWN, LocalField.UP } do
+				expect.near(SideGravity.steer(camera, flat, pull):Dot(flat), 1, 1e-4)
+				expect.near(SideGravity.steer(camera, camera.RightVector, pull):Dot(camera.RightVector), 1, 1e-4)
+			end
+		end
+		-- The wall one faces, and the one behind: right is right there as well.
+		local camera = CFrame.lookAt(Vector3.zero, Vector3.new(0, 0, -1))
+		for _, pull in { Vector3.new(0, 0, -1), Vector3.new(0, 0, 1) } do
+			expect.near(SideGravity.steer(camera, camera.RightVector, pull):Dot(camera.RightVector), 1, 1e-4)
+		end
+	end)
+
 	test("a leap goes in one straight line that was announced", function()
 		local kind = CreatureRules.Kinds.GUARDIAN
 		local from, target = Vector3.new(0, 5, 0), Vector3.new(10, 1, 0)
