@@ -27,10 +27,10 @@ local HOOPS: { [string]: Hoop } = {
 	HeartHoopC = { lean = 19, towards = 135, up = 40, swing = 0.8, spin = 0, start = 60 },
 }
 
-local GLOW_STUDS, GLOW_SIZE = 300, 256 -- how wide the light around the heart is, and the picture of it
+local GLOW_STUDS, GLOW_SIZE = 430, 256 -- how wide the light around the heart is, and the picture of it
 local GLOW_CLEAR = 0.24 -- how much one sees through it at rest, in the middle
 local RAYS = { { 9, 0.4, 0.34 }, { 14, 2.1, 0.22 }, { 5, 1.3, 0.3 } } -- fine rays, uneven like those of a star: how many pairs, from where, how strong
-local GLOW_BEFORE = 47 -- studs in front of the middle: it lies over the cut stone and the petals of its shell like the glare of a lamp
+local GLOW_BEFORE = 68 -- studs in front of the middle: it lies over the cut stone and the petals of its shell like the glare of a lamp
 local GLOW_WARM, GLOW_COOL = Color3.fromRGB(255, 240, 205), Color3.fromRGB(176, 224, 255)
 
 -- The globe of the Institute (tools/art/Institute.cs): the lamp at its foot shines through the glass.
@@ -143,7 +143,8 @@ function HeartMotion.start()
 				end)
 			end
 			if hoop and origin:IsA("BasePart") then
-				local frame = origin.CFrame * HeartMotion.pose(hoop, way)
+				local scale = origin:GetAttribute("Scale")
+				local frame = origin.CFrame * CFrame.new(0, hoop.up * ((if type(scale) == "number" then scale else 1) - 1), 0) * HeartMotion.pose(hoop, way)
 				for _, part in UptownArt.partsOf(origin) do
 					if part:IsA("BasePart") then
 						local rest = rests[part]

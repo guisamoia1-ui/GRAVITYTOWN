@@ -9,21 +9,20 @@ using System.Collections.Generic;
 public partial class WardPlan
 {
     const double HallX = 124, HallZ = 98; // half axes of the clear ellipse
-    // The five rings of the flight trial (TrainingRules.Flight.rings), and the way through each.
-    static readonly double[][] Orbits = { new double[] { -50, 16, 42, 130 }, new double[] { -29, 27, 20, 130 }, new double[] { -4, 38, 0, 124 }, new double[] { 24, 47, -16, 113 }, new double[] { 52, 50, -24, 95 } };
 
     void Academy(double[] at, double turn)
     {
         Here(at[0], at[1], at[2], turn); Dictionary<string, object> bare = Said("solid", new object[0]);
         foreach (string part in new string[] { "Institute", "InstituteHall", "InstituteDecks" }) { Module(part, 0, 0, 0, 0, bare); foreach (double[] b in Blend.Solids(part)) Stone(b); }
         Module("InstituteCore", 0, 112, -8, 0, null); Run(new object[] { "live", "InstituteHoops", 0.0, 112.0, -8.0, 0.0, null });
-        foreach (double[] r in Orbits) Module("InstituteRing", r[0], r[1], r[2], r[3], bare);
+        // The rings, arrows and plates of a trial are not here: they come with a session and go with it (client/SessionModules).
         // the chamber is in the world, down to where nothing is left to catch a fall
         Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Chamber", F = At(0, 75, 0, 0), X = HallX + 6, Y = 119, Z = HallZ + 6 });
         CalmOfHall(); LightOfHall();
         Run(new object[] { "checkpoint", "CP_ATRIUM", 0.0, 0.1, 84.0, 6.0, 6.0 });
-        double[] q = Wall.At(205, -5.5); Run(new object[] { "checkpoint", "CP_VECTORS", q[0], 26.1, q[1], 6.0, 6.0 }); q = Wall.At(150, -4.5); Run(new object[] { "person", "Instructor", "TownsfolkSimple", q[0], 26.0, q[1], q[2] + 180, Said("groups", new object[] { "Person1" }) });
-        Run(new object[] { "person", "Vesper", "TownsfolkSimple", 13.0, 0.0, 88.0, -150.0, Said("groups", new object[] { "Person4" }) }); Run(new object[] { "person", "Cadet", "TownsfolkSimple", -17.0, 0.0, 66.0, 120.0, Said("groups", new object[] { "Person2" }) });
+        double[] q = Wall.At(205, -5.5); Run(new object[] { "checkpoint", "CP_VECTORS", q[0], 26.1, q[1], 6.0, 6.0 }); q = Wall.At(150, -4.5); Run(new object[] { "person", "Instructor", "AgentB", q[0], 26.0, q[1], q[2] + 180, null });
+        // Vesper teaches beside the lectern, an agent greets at the entry, a cadet looks at the void (board GT-R03-GI-01).
+        Run(new object[] { "person", "Vesper", "AgentInstructor", -21.9, 0.0, 82.4, -118.0, null }); Run(new object[] { "person", "Greeter", "AgentA", 13.0, 0.0, 88.0, 140.0, null }); Run(new object[] { "person", "Cadet", "CadetB", -17.0, 0.0, 63.0, 20.0, null });
     }
 
     // What the lamps in the drawing throw on the stone around them: warm from the globe, the strips and the lancets, the light of

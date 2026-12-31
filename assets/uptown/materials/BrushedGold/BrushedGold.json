@@ -1,0 +1,14 @@
+{
+ "name": "GT_BrushedGold",
+ "kind": "tile",
+ "about": "brushed gold of rings, rails and trims, GT-RESET03 NPC-01",
+ "generator": "tools/blender/textures.py",
+ "studsPerTile": 4,
+ "resolution": 1024,
+ "baseMaterial": "Metal",
+ "maps": [
+  "BrushedGold_Color.jpg",
+  "BrushedGold_Normal.jpg",
+  "BrushedGold_Roughness.jpg"
+ ]
+}

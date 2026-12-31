@@ -712,7 +712,7 @@ public partial class WardPlan
         {
             KitFrame f = KitFrame.Facing(p.P[0], p.P[1], p.P[2], p.Yaw, false);
             if (p.Look == "spawn") Part(s, p.Id, f, p.S, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[1,1,1],\"Material\":\"SmoothPlastic\",\"Duration\":0,\"Neutral\":true,\"Enabled\":true,\"Tags\":[\"GravityCheckpoint\"]", "\"Id\":" + Q(p.Id) + ",\"Reach\":20", null, "SpawnLocation");
-            else if (p.Kind == "CHECKPOINT") Part(s, p.Id, f, p.S, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[0.796,0.718,0.584],\"Material\":\"Limestone\",\"Tags\":[\"GravityCheckpoint\"]", "\"Id\":" + Q(p.Id) + ",\"Reach\":20", null);
+            else if (p.Kind == "CHECKPOINT") Part(s, p.Id, f, p.S, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[0.796,0.718,0.584],\"Material\":\"Limestone\",\"Tags\":[\"GravityCheckpoint\"]", "\"Id\":" + Q(p.Id) + ",\"Reach\":" + (p.More.ContainsKey("reach") ? D(p.More["reach"]) : 20), null);
             else if (p.Kind == "ANCHOR") Part(s, p.Id, f, new double[] { 2, 2, 2 }, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[0.816,0.541,0.271],\"Material\":\"Metal\",\"Shape\":\"Ball\",\"Tags\":[\"GravityAnchor\"]", "\"Id\":" + Q(p.Id), null);
         }
         return "{\"name\":" + Q(Id) + ",\"className\":\"Folder\",\"children\":[" + s + "]}";
@@ -731,7 +731,9 @@ public partial class WardPlan
     }
 
     // A tree is drawn by its simple shape beyond the reach of small things: a hill keeps its wood however far one looks.
-    public static string FarOf(string name) { return (name.StartsWith("Wild") || name.StartsWith("Tree")) && Blend.HasFar(name) ? name + "Far" : null; }
+    public static string FarOf(string name) { return (name.StartsWith("Wild") || name.StartsWith("Tree")) && Blend.HasFar(name) || Coarse.HasEnd(name) ? name + "Far" : null; }
+    // Everything a piece of the library is also drawn as, with the distance: WardArt.luau looks for these names in the pack.
+    public static string[] ShapesOf(string name) { List<string> all = new List<string>(); foreach (string other in new string[] { Coarse.MidOf(name), FarOf(name) }) if (other != null) all.Add(other); return all.ToArray(); }
 
     // What the client puts together by itself: which piece of the library stands where.
     public string PackJson(Func<string, string> swap)
@@ -744,7 +746,7 @@ public partial class WardPlan
             if (scaled || w > 0) s.Append(",").Append(w); if (scaled) s.Append(",").Append(N(m.S[0])).Append(",").Append(N(m.S[1])).Append(",").Append(N(m.S[2])); if (m.Roll != 0) s.Append(",").Append(N(m.Roll)); s.Append("]");
         }
         foreach (WardPiece p in Pieces) { if (!p.Solid) continue; double[] r = p.Reach(0); for (int a = 0; a < 3; a++) { low[a] = Math.Min(low[a], p.F.O[a] - r[a]); high[a] = Math.Max(high[a], p.F.O[a] + r[a]); } }
-        foreach (string name in names.ToArray()) { string simple = FarOf(name); if (simple != null) names.Add(simple); }
+        foreach (string name in names.ToArray()) names.AddRange(ShapesOf(name));
         List<string> q = new List<string>(); foreach (string name in names) q.Add(Q(name)); List<string> t = new List<string>(); foreach (string name in swaps) t.Add(swap(name));
         return "{\"ward\":" + Q(Id) + ",\"low\":" + List(low) + ",\"high\":" + List(high) + ",\"modules\":[" + string.Join(",", q.ToArray()) + "],\"swaps\":[" + string.Join(",", t.ToArray()) + "],\"place\":[" + s + "]}";
     }

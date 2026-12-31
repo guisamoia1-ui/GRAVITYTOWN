@@ -19,7 +19,7 @@ local Audio = require(script.Parent.Audio)
 local Nudge = require(script.Parent.Nudge)
 local Quality = require(script.Parent.Quality)
 
-local CORE = Vector3.new(0, 235, -630) -- the Orbital Heart (art/districts/horizon.json)
+local CORE = Vector3.new(0, 288, -630) -- the Orbital Heart (art/districts/horizon.json)
 local SPEED, REACH = 880, 1500 -- studs a second, studs
 local FIRST = 60 -- studs: the ring is born around the core
 local ARCS = 16

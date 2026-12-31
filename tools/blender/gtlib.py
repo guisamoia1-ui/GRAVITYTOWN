@@ -24,6 +24,7 @@ with open(os.path.join(ROOT, "src", "gt002", "art", "catalog.json"), encoding="u
     CATALOG = json.load(f)["kit"]
 FAMILY = {m: (n, v) for n, v in CATALOG["families"].items() for m in v["of"]}
 SEE_THROUGH = {"Glass", "DomeGlass", "GlassBelow", "HallGlass", "Leaves", "Water", "Fall", "Mist", "Shade", "Halo", "Banner"}
+FADED = {"Fall", "Mist"}
 NO_AO = {"Glass", "CoreGlass", "DomeGlass", "GlassBelow", "HallGlass", "LampLit", "HeartLit", "GlowTeal", "Glow", "GlowOwn", "SkyGlow", "Water", "Fall", "Mist", "Halo"}
 
 
@@ -346,7 +347,7 @@ class Model:
 
     def _triangles(self, tess):
         """material -> corner arrays, in Blender axes."""
-        out = {}
+        out, seen = {}, {}
         dg = bpy.context.evaluated_depsgraph_get()
         for o in self.objects:
             ev = o.evaluated_get(dg)
@@ -409,13 +410,17 @@ class Model:
             c = np.array(rgb(o["gt_hex"]) if "gt_hex" in o else (1, 1, 1), np.float32)
             colour = np.repeat(c[None], n * 3, 0)
             layer = me.color_attributes.get("gt") if me.color_attributes else None
+            alpha = np.ones(n * 3, np.float32)
             if layer is not None:
                 raw = np.empty(len(layer.data) * 4, np.float32)
                 layer.data.foreach_get("color_srgb", raw)
-                raw = raw.reshape(-1, 4)[:, :3]
-                colour = colour * (raw[loops] if layer.domain == "CORNER" else raw[lv[loops]])
+                raw = raw.reshape(-1, 4)
+                raw = raw[loops] if layer.domain == "CORNER" else raw[lv[loops]]
+                colour, alpha = colour * raw[:, :3], raw[:, 3]
+            seen.setdefault(material, []).append(alpha)
             out.setdefault(material, []).append((co, nor, uv.astype(np.float32), colour, np.full(n * 3, o["gt_ao"], np.float32)))
             bpy.data.meshes.remove(me)
+        self._seen = {m: np.concatenate(parts) for m, parts in seen.items()}
         return {m: tuple(np.concatenate([p[i] for p in parts]) for i in range(5)) for m, parts in out.items()}
 
     def _occlude(self, tris, reach, rays, ground, strength):
@@ -477,6 +482,8 @@ class Model:
             n8 = np.clip(np.round(gn * 127), -127, 127).astype(np.int8)
             rec = np.zeros(len(co), dtype=[("p", "<f4", 3), ("n", "i1", 4), ("t", "<f4", 2), ("c", "u1", 4)])
             rec["p"], rec["n"][:, :3], rec["t"], rec["c"][:, :3], rec["c"][:, 3] = np.round(game, 3), n8, np.round(uv, 4), c8, 255
+            if m in FADED:  # how much one sees of a corner: water that comes apart in the air
+                rec["c"][:, 3] = np.round(np.clip(self._seen[m], 0, 1) * 12) * 255 // 12
             uniq, index = np.unique(rec, return_inverse=True)
             index = index.reshape(-1, 3).astype("<i4")
             index = index[(index[:, 0] != index[:, 1]) & (index[:, 1] != index[:, 2]) & (index[:, 0] != index[:, 2])]

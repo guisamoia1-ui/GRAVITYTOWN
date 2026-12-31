@@ -11,6 +11,7 @@ local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local Atlas = require(GravityTown:WaitForChild("Atlas"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
+local ExplorationRules = require(GravityTown:WaitForChild("ExplorationRules"))
 local StreetPlan = require(GravityTown:WaitForChild("StreetPlan"))
 local Terminals = require(GravityTown:WaitForChild("Terminals"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
@@ -271,10 +272,13 @@ function MiniMap.create(gui: ScreenGui): (deltaTime: number, view: Courier.View?
 			map:mark(new.point)
 			map:signs(MiniMap.signs(view, RADIUS))
 			local ward = view.situation.ward
-			if ward and ward ~= named then
-				named = ward
-				wardText.Text = string.upper(UptownStrings.get(`ward.{ward}`))
-				districtText.Text = UptownStrings.get(`district.{CityMap.Wards[ward].district}`)
+			-- On a square its own name, and the ward under it; between the squares the ward and its district.
+			local square = ExplorationRules.placeAt(feet)
+			local name = if square then square.id else ward
+			if ward and name ~= named then
+				named = name
+				wardText.Text = string.upper(UptownStrings.get(if square then `ex.{square.id}` else `ward.{ward}`))
+				districtText.Text = UptownStrings.get(if square then `ward.{ward}` else `district.{CityMap.Wards[ward].district}`)
 			end
 			plate.Visible = named ~= nil and area.Width >= PLATE.least
 		end

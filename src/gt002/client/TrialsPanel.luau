@@ -1,7 +1,8 @@
 --!strict
--- TrialsPanel: the lectern of the Institute as a page: on the left the Gravity Index of this player with its three axes, on
--- the right the trials as pictures, with what was won in each and a button that leads there. Everything on it follows from
--- the last state of the server (Preparation, TrainingRules); closed by default.
+-- TrialsPanel: the lectern of the Institute as a page: on the left the Gravity Index of this player with its three axes and
+-- what it recommends, on the right either the trials as pictures, with what each needs, what was won in it and a button that
+-- prepares the chamber for it (or leads there), or the list of what there is to find on the island. Everything on it follows
+-- from the last state of the server (Preparation, TrainingRules, SessionPlan, ExplorationRules); closed by default.
 
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -9,7 +10,10 @@ local UserInputService = game:GetService("UserInputService")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local EncounterRules = require(GravityTown:WaitForChild("EncounterRules"))
+local ExplorationRules = require(GravityTown:WaitForChild("ExplorationRules"))
 local Preparation = require(GravityTown:WaitForChild("Preparation"))
+local PulseRules = require(GravityTown:WaitForChild("PulseRules"))
+local SessionPlan = require(GravityTown:WaitForChild("SessionPlan"))
 local TrainingRules = require(GravityTown:WaitForChild("TrainingRules"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
@@ -22,11 +26,13 @@ local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
 local SIDE, CARD, GAP = 190, 158, 10
-local WIDTH, HEIGHT = 28 + SIDE + 3 * (CARD + GAP), 372
-local TALL = Vector2.new(350, 590) -- a phone held upright: the cards are rows
-local ROW = 122
+local WIDTH, HEIGHT = 28 + SIDE + 4 * (CARD + GAP), 408
+local TALL = Vector2.new(350, 640) -- a phone held upright: the cards are rows
+local TOP = 40 -- under the two tabs
+local ROW = 98
 local AWAY = 9 -- studs
-local TRIALS = { "FLIGHT", "VECTORS", "GUARDIAN" }
+local TRIALS = { "FLIGHT", "VECTORS", "HOOK", "GUARDIAN" }
+local PAGES = { "TRIALS", "EXPLORE" }
 local AXES = { "force", "control", "endurance" }
 local AXIS_COLORS = { force = Color3.fromHex("e2714a"), control = Color3.fromHex("5fe6d4"), endurance = Color3.fromHex("8fd08a") }
 
@@ -70,6 +76,13 @@ function TrialsPanel.picture(layer: Frame, trial: string, size: number, theme: B
 		for _, entry in { { m - s, b + s * 0.1, "DOWN" }, { b - s * 1.9, m + s, "RIGHT" }, { a + s * 0.0, m + s, "LEFT" }, { m - s, a + s * 1.9, "UP" } } do
 			BrassKit.triangle(layer, entry[1] :: number, entry[2] :: number, size * 0.12, entry[3] :: string, AXIS_COLORS.control, 5)
 		end
+	elseif trial == "HOOK" then
+		for index, at in { { 0.3, 0.74 }, { 0.68, 0.52 }, { 0.36, 0.3 } } do -- three ledges above each other, and the cable to the next
+			BrassKit.line(layer, { Vector2.new(size * (at[1] - 0.13), size * at[2]), Vector2.new(size * (at[1] + 0.13), size * at[2]) }, size * 0.055, if index == 3 then theme.gold else AXIS_COLORS.control, 4)
+		end
+		BrassKit.line(layer, { Vector2.new(size * 0.32, size * 0.7), Vector2.new(size * 0.64, size * 0.54) }, size * 0.02, theme.cream, 3)
+		BrassKit.line(layer, { Vector2.new(size * 0.66, size * 0.48), Vector2.new(size * 0.42, size * 0.33) }, size * 0.02, theme.cream, 3)
+		BrassKit.hook(layer, m, size * 0.5, size * 0.3, theme, 6)
 	else
 		BrassKit.line(layer, ellipse(m, m, size * 0.4, size * 0.13, 24), size * 0.032, theme.gold, 3)
 		BrassKit.line(layer, ellipse(m, m, size * 0.4, size * 0.13, -40), size * 0.026, theme.metalDark, 3)
@@ -191,7 +204,7 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 	dial.Parent = side
 	local arc: Path2D? = nil
 	local shownIndex, dialSize = -1, 0
-	BrassKit.skin(dial, function(layer, size, theme)
+	local redraw = BrassKit.skin(dial, function(layer, size, theme)
 		local middle = size.X / 2
 		BrassKit.disc(layer, middle, middle, middle, theme.line, 1)
 		BrassKit.gradient(BrassKit.disc(layer, middle, middle, middle - 1, Color3.new(1, 1, 1), 2), BrassKit.metalOf(theme), 55)
@@ -212,9 +225,51 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 		setAxis[axis] = TrialsPanel.newAxis(axes, axis, SIDE, order)
 	end
 
+	local advice = UiKit.text(side, "Advice", 13, true, C.gold)
+	advice.TextWrapped = true
+	advice.TextYAlignment = Enum.TextYAlignment.Top
+
+	-- Two pages: the trials, and what there is to find.
+	local page, tabs = "TRIALS", {} :: { [string]: TextButton }
+	for index, id in PAGES do
+		local tab = UiKit.button(panel, `Tab{id}`, 14)
+		tab.Text = UptownStrings.get(`tab.{id}`)
+		tab.ZIndex = 7
+		tab.LayoutOrder = index
+		tab.Activated:Connect(function()
+			page = id
+		end)
+		tabs[id] = tab
+	end
+
+	-- What there is to find: a line for each, and those one has not been to lead there.
+	local explore = Instance.new("Frame")
+	explore.Name = "Explore"
+	explore.BackgroundTransparency = 1
+	explore.Visible = false
+	explore.Parent = panel
+	local rank = UiKit.text(explore, "Rank", 15, true, C.gold)
+	local pulseLine = UiKit.text(explore, "Pulse", 13, false, C.muted)
+	local entries: { TextButton } = {}
+	for order, entry in ExplorationRules.Entries do
+		local row = UiKit.button(explore, entry.id, 13)
+		row.BackgroundTransparency = 1
+		row.TextXAlignment = Enum.TextXAlignment.Left
+		row.TextTruncate = Enum.TextTruncate.AtEnd
+		row.Activated:Connect(function()
+			if entry.at then
+				AscensionGuide.wants = entry.id
+				Courier.setLead(nil)
+				TrialsPanel.close()
+			end
+		end)
+		entries[order] = row
+	end
+
 	-- The trials.
-	type Card = { frame: Frame, picture: Frame, name: TextLabel, marks: TextLabel, best: TextLabel, go: TextButton }
+	type Card = { frame: Frame, picture: Frame, name: TextLabel, marks: TextLabel, best: TextLabel, needs: TextLabel, go: TextButton }
 	local cards: { [string]: Card } = {}
+	local atLectern, prepared = false, nil :: string?
 	for _, trial in TRIALS do
 		local frame = UiKit.plate(panel, trial)
 		frame.BackgroundColor3 = C.plateLight
@@ -229,22 +284,28 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 		name.Text = UptownStrings.get(`training.{trial}.name`)
 		local marks = UiKit.text(frame, "Marks", 20, true, C.gold)
 		local best = UiKit.text(frame, "Best", 13, false, C.muted)
+		local needs = UiKit.text(frame, "Needs", 12, false, C.muted)
 		local go = UiKit.button(frame, "Go", 15)
 		go.BackgroundColor3 = C.green
 		go.Text = UptownStrings.get("trials.go")
 		go.Activated:Connect(function()
-			AscensionGuide.wants = trial
-			Courier.setLead(nil)
+			if trial ~= "GUARDIAN" and atLectern then -- in the chamber: it is set up, or put away again
+				AscensionGuide.wants = nil
+				Courier.request("TRAIN", if prepared == trial then "CLEAR" else `SET_{trial}`)
+			else
+				AscensionGuide.wants = trial
+				Courier.setLead(nil)
+			end
 			TrialsPanel.close()
 		end)
-		cards[trial] = { frame = frame, picture = picture, name = name, marks = marks, best = best, go = go }
+		cards[trial] = { frame = frame, picture = picture, name = name, marks = marks, best = best, needs = needs, go = go }
 	end
 
 	local openedAt: Vector3? = nil
 	local wasTall: boolean? = nil
-	local function arrange(tall: boolean)
+	local function arrange(tall: boolean): boolean
 		if tall == wasTall then
-			return
+			return false
 		end
 		wasTall = tall
 		local compact = tall
@@ -252,29 +313,49 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 		side.Position = UDim2.fromOffset(0, 0)
 		side.Size = if tall then UDim2.fromOffset(TALL.X - 28, 164) else UDim2.fromOffset(SIDE - 12, HEIGHT - 24)
 		dial.Size = if tall then UDim2.fromOffset(112, 112) else UDim2.fromOffset(142, 142)
-		dial.Position = if tall then UDim2.fromOffset(0, 30) else UDim2.fromOffset((SIDE - 12 - 142) / 2, 28)
+		dial.Position = if tall then UDim2.fromOffset(0, 24) else UDim2.fromOffset((SIDE - 12 - 142) / 2, 28)
 		axes.Position = if tall then UDim2.fromOffset(128, 26) else UDim2.fromOffset(0, 184)
-		axes.Size = if tall then UDim2.fromOffset(TALL.X - 28 - 128, 130) else UDim2.fromOffset(SIDE - 12, 150)
+		axes.Size = if tall then UDim2.fromOffset(TALL.X - 28 - 128, 130) else UDim2.fromOffset(SIDE - 12, 130)
+		advice.Position = if tall then UDim2.fromOffset(0, 146) else UDim2.fromOffset(0, 322)
+		advice.Size = if tall then UDim2.fromOffset(TALL.X - 28, 18) else UDim2.fromOffset(SIDE - 12, 60)
+		for order, id in PAGES do
+			tabs[id].Size = UDim2.fromOffset(if tall then 150 else 150, 30)
+			tabs[id].Position = if tall then UDim2.fromOffset((order - 1) * 156, 166) else UDim2.fromOffset(SIDE + 6 + (order - 1) * 158, 0)
+		end
+		explore.Position = if tall then UDim2.fromOffset(0, 200) else UDim2.fromOffset(SIDE + 6, TOP)
+		explore.Size = if tall then UDim2.fromOffset(TALL.X - 28, TALL.Y - 224) else UDim2.fromOffset(4 * (CARD + GAP) - GAP, HEIGHT - 24 - TOP)
+		rank.Position, rank.Size = UDim2.fromOffset(4, 0), UDim2.new(1, -8, 0, 20)
+		pulseLine.Position, pulseLine.Size = UDim2.new(0, 4, 1, -20), UDim2.new(1, -8, 0, 18)
+		local columns, high = if tall then 2 else 3, if tall then 24 else 28
+		local rows = math.ceil(#entries / columns)
+		for order, row in entries do
+			row.Position = UDim2.new(((order - 1) // rows) / columns, 0, 0, 24 + ((order - 1) % rows) * high)
+			row.Size = UDim2.new(1 / columns, -6, 0, high - 4)
+		end
 		for index, trial in TRIALS do
 			local card = cards[trial]
 			local middle = if compact then Enum.TextXAlignment.Left else Enum.TextXAlignment.Center
 			card.name.TextXAlignment, card.marks.TextXAlignment, card.best.TextXAlignment = middle, middle, middle
+			card.needs.TextXAlignment = middle
 			if tall then
-				card.frame.Position, card.frame.Size = UDim2.fromOffset(0, 172 + (index - 1) * (ROW + 8)), UDim2.fromOffset(TALL.X - 28, ROW)
-				card.picture.Position, card.picture.Size = UDim2.fromOffset(12, 13), UDim2.fromOffset(96, 96)
-				card.name.Position, card.name.Size = UDim2.fromOffset(120, 10), UDim2.new(1, -130, 0, 20)
-				card.marks.Position, card.marks.Size = UDim2.fromOffset(120, 32), UDim2.new(1, -130, 0, 24)
-				card.best.Position, card.best.Size = UDim2.fromOffset(120, 56), UDim2.new(1, -130, 0, 18)
-				card.go.Position, card.go.Size = UDim2.new(0, 120, 1, -44), UDim2.fromOffset(110, 34)
+				card.frame.Position, card.frame.Size = UDim2.fromOffset(0, 202 + (index - 1) * (ROW + 6)), UDim2.fromOffset(TALL.X - 28, ROW)
+				card.picture.Position, card.picture.Size = UDim2.fromOffset(8, 6), UDim2.fromOffset(56, 56)
+				card.name.Position, card.name.Size = UDim2.fromOffset(72, 4), UDim2.new(1, -78, 0, 18)
+				card.marks.Position, card.marks.Size = UDim2.fromOffset(72, 21), UDim2.new(1, -78, 0, 20)
+				card.best.Position, card.best.Size = UDim2.fromOffset(72, 41), UDim2.new(1, -78, 0, 15)
+				card.needs.Position, card.needs.Size = UDim2.fromOffset(10, 63), UDim2.new(1, -132, 0, 31)
+				card.go.Position, card.go.Size = UDim2.new(1, -116, 1, -42), UDim2.fromOffset(108, 36)
 			else
-				card.frame.Position, card.frame.Size = UDim2.fromOffset(SIDE + 6 + (index - 1) * (CARD + GAP), 30), UDim2.fromOffset(CARD, HEIGHT - 56)
-				card.picture.Position, card.picture.Size = UDim2.fromOffset((CARD - 124) / 2, 14), UDim2.fromOffset(124, 124)
-				card.name.Position, card.name.Size = UDim2.fromOffset(8, 148), UDim2.new(1, -16, 0, 38)
-				card.marks.Position, card.marks.Size = UDim2.fromOffset(8, 190), UDim2.new(1, -16, 0, 24)
-				card.best.Position, card.best.Size = UDim2.fromOffset(8, 218), UDim2.new(1, -16, 0, 34)
-				card.go.Position, card.go.Size = UDim2.new(0, 14, 1, -48), UDim2.new(1, -28, 0, 36)
+				card.frame.Position, card.frame.Size = UDim2.fromOffset(SIDE + 6 + (index - 1) * (CARD + GAP), TOP), UDim2.fromOffset(CARD, HEIGHT - 24 - TOP)
+				card.picture.Position, card.picture.Size = UDim2.fromOffset((CARD - 112) / 2, 12), UDim2.fromOffset(112, 112)
+				card.name.Position, card.name.Size = UDim2.fromOffset(8, 130), UDim2.new(1, -16, 0, 38)
+				card.marks.Position, card.marks.Size = UDim2.fromOffset(8, 168), UDim2.new(1, -16, 0, 24)
+				card.best.Position, card.best.Size = UDim2.fromOffset(8, 194), UDim2.new(1, -16, 0, 32)
+				card.needs.Position, card.needs.Size = UDim2.fromOffset(8, 228), UDim2.new(1, -16, 0, 56)
+				card.go.Position, card.go.Size = UDim2.new(0, 14, 1, -48), UDim2.new(1, -28, 0, 38)
 			end
 		end
+		return true
 	end
 
 	return function(fit, view)
@@ -291,9 +372,12 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 			end
 		end
 		local tall = fit.compact and fit.portrait
-		arrange(tall)
+		local turned = arrange(tall)
 		local wanted = if tall then TALL else Vector2.new(WIDTH, HEIGHT)
 		fitScale.Scale = math.min((fit.size.X - 16) / wanted.X, (fit.size.Y - (if fit.compact then 12 else 150)) / wanted.Y, if fit.compact then 1 else 1.25)
+		if turned then
+			redraw() -- a phone that is turned may keep the size of the dial by chance, and not its scale
+		end
 		local snapshot = view.snapshot :: any
 		local mine = TrialsPanel.axesOf(snapshot)
 		for _, axis in AXES do
@@ -308,12 +392,51 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 			end
 			arc:SetControlPoints(points)
 		end
-		for _, trial in { "FLIGHT", "VECTORS" } :: { TrainingRules.Trial } do
-			local record, card = TrainingRules.record(snapshot.flags or {}, trial), cards[trial]
+		local flags = snapshot.flags or {}
+		atLectern = root ~= nil and TrainingRules.isInChamber(root.Position, TrainingRules.WALK)
+		local field = snapshot.field
+		prepared = if field and field.session then field.session.mode else nil
+		local best, axis = SessionPlan.recommend(flags, mine)
+		advice.Text = UptownStrings.get("trials.recommend", { trial = UptownStrings.get(`training.{best}.name`), reason = UptownStrings.get(`recommend.{axis}`) })
+		for id, tab in tabs do
+			tab.BackgroundColor3 = if id == page then C.green else C.plateLight
+		end
+		explore.Visible = page == "EXPLORE"
+		for _, card in cards do
+			card.frame.Visible = page == "TRIALS"
+		end
+		if page == "EXPLORE" then
+			local found, all = ExplorationRules.count(flags)
+			local title = ExplorationRules.title(flags)
+			rank.Text = UptownStrings.get("explore.count", { count = tostring(found), all = tostring(all) }) .. (if title then "  ·  " .. UptownStrings.get(title) else "")
+			for order, entry in ExplorationRules.Entries do
+				local has, row = ExplorationRules.has(flags, entry), entries[order]
+				row.Text = (if has then "  ●  " else "  ○  ") .. UptownStrings.get(if has or entry.group ~= "FIND" then `ex.{entry.id}` else `ex.{entry.id}.hint`)
+				row.TextColor3 = if has then C.gold elseif entry.at then C.cream else C.muted
+			end
+			local board = PulseRules.read(GravityTown)
+			if board then
+				local left = math.max(0, math.ceil(board.till - workspace:GetServerTimeNow()))
+				pulseLine.Text = UptownStrings.get(`pulse.board.{board.phase}`, { time = string.format("%d:%02d", left // 60, left % 60) })
+			end
+			return
+		end
+		local canHook = LocalAvatar.getRoot() ~= nil and game:GetService("Players").LocalPlayer:GetAttribute("CanHook") == true
+		for _, trial in TrainingRules.Modes do
+			local record, card = TrainingRules.record(flags, trial), cards[trial]
 			card.marks.Text = if record.mastered then UptownStrings.get("trials.mastered") else AscensionGuide.pips(record.clean, TrainingRules.MASTERY)
 			card.best.Text = if record.best then UptownStrings.get("trials.best", { seconds = string.format("%.1f", record.best) }) else UptownStrings.get("trials.new")
+			local needs, has = SessionPlan.needs(trial, canHook)
+			card.needs.Text = UptownStrings.get(if needs and not has then needs else `session.skill.{trial}`)
+			card.needs.TextColor3 = if has then C.muted else C.redText
+			card.go.Text = UptownStrings.get(if not atLectern then "trials.go" elseif prepared == trial then "session.clear" else "session.prepare")
+			card.go.BackgroundColor3 = if not has or (atLectern and prepared == trial) then C.plateLight else C.green
+		end
+		for trial, card in cards do
+			card.name.TextColor3 = if trial == best then C.gold else C.cream
 		end
 		local ready, guardian = EncounterRules.read("GUARDIAN", { mine }), cards.GUARDIAN
+		guardian.needs.Text = UptownStrings.get(if ready.advice then `advice.{ready.advice}` else "advice.READY")
 		guardian.marks.Text = UptownStrings.get(`ready.{ready.band}`)
 		guardian.best.Text = UptownStrings.get("trials.guardian")
 	end

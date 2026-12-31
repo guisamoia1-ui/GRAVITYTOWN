@@ -200,7 +200,7 @@ local function pose(person: Person, now: number, delta: number, avatar: Vector3?
 		local name = limb.part.Name
 		if name == "Head" or name == "Eyes" then
 			turn = CFrame.Angles(0, person.yaw, 0) * CFrame.Angles(person.pitch - nod, 0, 0.02 * math.sin(t * 0.7))
-		elseif name == "Arm" then
+		elseif name == "Arm" or name == "ArmR" then -- people with a trade have six limbs, like those who walk (Citizens)
 			local take = lift(now - person.takesAt, TAKE_SECONDS, 0.16)
 			local up = lift(now - person.greetedAt, GREET_SECONDS, 0.35) * (1 - take)
 			turn = CFrame.Angles(take * TAKE_ANGLE, 0, up * math.rad(150 + 14 * math.sin(now * 11)) + 0.02 * math.sin(t * 1.9))

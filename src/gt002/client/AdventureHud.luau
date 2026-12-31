@@ -11,12 +11,15 @@ local StarterGui = game:GetService("StarterGui")
 local UserInputService = game:GetService("UserInputService")
 
 local LocalField = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("LocalField"))
+local Strings = require(ReplicatedStorage.GravityLab:WaitForChild("Strings"))
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local CreatureRules = require(GravityTown:WaitForChild("CreatureRules"))
+local PulseRules = require(GravityTown:WaitForChild("PulseRules"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local BrassKit = require(lab:WaitForChild("BrassKit"))
 local DisplayClock = require(lab:WaitForChild("DisplayClock"))
+local FieldGauge = require(lab:WaitForChild("FieldGauge"))
 local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
 local ArtRig = require(script.Parent.ArtRig)
 local AscensionGuide = require(script.Parent.AscensionGuide)
@@ -34,6 +37,7 @@ local UiKit = require(script.Parent.UiKit)
 local C = UiKit.Colors
 local FIGHT_STUDS = 46 -- a creature this near is worth a request, and a button for the thumb
 local PULSE_SECONDS = 0.26
+local PULSE_STUDS = 760 -- from the deck of the Orbital Pulse: further away it is only seen in the sky
 local WORD_SECONDS = 0.7
 local EDGE_SECONDS = 0.55
 local TEAL = Color3.fromRGB(95, 230, 212)
@@ -190,6 +194,9 @@ local function hear(say: Say, word: (string, Color3) -> (), flash: () -> ())
 				TrialMarks.take()
 			elseif data.event == "START" then
 				Audio.play("TRIAL_GO")
+			elseif data.event == "PREPARED" then
+				Audio.play("PAGE")
+				say(UptownStrings.get(`training.{data.trial}.name`), UptownStrings.get("session.prepared"), true, Toasts.SECONDS.good)
 			elseif data.event == "DONE" then
 				TrialMarks.take()
 				Audio.play(if data.mastered then "MASTERY" else "STEP_DONE")
@@ -202,6 +209,39 @@ local function hear(say: Say, word: (string, Color3) -> (), flash: () -> ())
 				)
 			elseif data.event == "LATE" then
 				say("", UptownStrings.get("training.late"), false)
+			end
+		elseif kind == "FOUND" then
+			Audio.play("STEP_DONE")
+			local words = { count = tostring(data.count), all = tostring(data.all) }
+			say(string.upper(UptownStrings.get(`ex.{data.id}`)), UptownStrings.get(`explore.found.{data.group}`, words), true, Toasts.SECONDS.good)
+		elseif kind == "LOOKED" then
+			Audio.play("PAGE")
+			say(UptownStrings.get("starmap.title"), UptownStrings.get("starmap.line"), true, Toasts.SECONDS.long)
+		elseif kind == "ROOF" then
+			if data.event == "MARK" then
+				TrialMarks.take()
+			elseif data.event == "START" then
+				TrialMarks.take()
+				Audio.play("TRIAL_GO")
+				word(UptownStrings.get("roof.START"), C.gold)
+			elseif data.event == "DONE" then
+				TrialMarks.take()
+				Audio.play("MASTERY")
+				word(UptownStrings.get("roof.DONE", { seconds = seconds(data.seconds) }), C.gold)
+			else
+				say("", UptownStrings.get("roof.LATE"), false)
+			end
+		elseif kind == "PULSE" then
+			if data.event == "ANCHOR" then
+				TrialMarks.take()
+				word(UptownStrings.get("pulse.ANCHOR", { marks = AscensionGuide.pips(data.done, 3) }), TEAL)
+			elseif data.event == "WON" then
+				Audio.play("MASTERY")
+				say(UptownStrings.get("pulse.WON"), UptownStrings.get(if data.together > 1 then "pulse.WON.team" else "pulse.WON.solo", { times = tostring(data.times) }), true, Toasts.SECONDS.long)
+			elseif data.event == "JOINED" then
+				Audio.play("TRIAL_GO")
+			else
+				say("", UptownStrings.get(`pulse.{data.event}`), false)
 			end
 		elseif kind == "RESCUE" then
 			if data.event == "TAKEN" then
@@ -325,6 +365,11 @@ function AdventureHud.create(gui: ScreenGui, say: Say, newAction: NewAction): (t
 	RunService.PreRender:Connect(function()
 		drawPulse()
 		ringField(LocalField.of(Players.LocalPlayer, DisplayClock.now()))
+		if FieldGauge.title then
+			local snapshot = Courier.getSnapshot() :: any
+			local ofPulse = snapshot ~= nil and snapshot.field ~= nil and snapshot.field.pulse ~= nil
+			FieldGauge.title.Text = if ofPulse then UptownStrings.get("pulse.near") else Strings.get("field.title")
+		end
 		local hurt = math.clamp(1 - (os.clock() - hurtAt) / EDGE_SECONDS, 0, 1)
 		for _, edge in edges do
 			edge.BackgroundTransparency = 1 - 0.55 * hurt
@@ -336,8 +381,28 @@ function AdventureHud.create(gui: ScreenGui, say: Say, newAction: NewAction): (t
 		word.TextStrokeTransparency = 0.5 + 0.5 * math.clamp((age - 0.5) * 2, 0, 1)
 	end)
 
+	-- The Orbital Pulse is said once for every event, to whoever knows the island and is near enough to go there.
+	local toldSerial, lookedAt = 0, 0
+	local function announcePulse(root: BasePart?)
+		if os.clock() - lookedAt < 1 then
+			return
+		end
+		lookedAt = os.clock()
+		local board, snapshot = PulseRules.read(GravityTown), Courier.getSnapshot() :: any
+		local ascension = if snapshot and snapshot.field then snapshot.field.ascension else nil
+		if board and board.phase == "WARNING" and board.serial ~= toldSerial and root and ascension and ascension.id == "DONE" and not snapshot.field.training then
+			if (root.Position - PulseRules.CENTRE).Magnitude < PULSE_STUDS then
+				toldSerial = board.serial
+				if not PulseRules.isInside(root.Position) then
+					say(UptownStrings.get("pulse.near"), UptownStrings.get("pulse.near.line"), true, Toasts.SECONDS.good)
+				end
+			end
+		end
+	end
+
 	return function(thumbs, clear)
 		local root = LocalAvatar.getRoot()
+		announcePulse(root)
 		local humanoid = if root and root.Parent then root.Parent:FindFirstChildOfClass("Humanoid") else nil
 		local share = if humanoid then math.clamp(humanoid.Health / math.max(humanoid.MaxHealth, 1), 0, 1) else 1
 		health.Visible = clear and share < 0.995

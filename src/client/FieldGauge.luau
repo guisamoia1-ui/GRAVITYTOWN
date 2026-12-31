@@ -19,6 +19,8 @@ type Needle = { frame: Frame, scale: UIScale }
 
 local FieldGauge = {}
 
+FieldGauge.title = nil :: TextLabel? -- whose field it is, for whoever gives another one than the training
+
 local function newNeedle(layer: Frame, x: number, y: number, size: number, color: Color3, order: number): Needle
 	local frame = Instance.new("Frame")
 	frame.BackgroundTransparency = 1
@@ -67,6 +69,7 @@ function FieldGauge.new(gui: ScreenGui, panel: Frame): (field: LocalField.Field?
 		label.TextXAlignment = Enum.TextXAlignment.Left
 	end
 	title.Text = Strings.get("field.title")
+	FieldGauge.title = title
 	local now: Needle?, coming: Needle?, fill: Frame?, length = nil, nil, nil, 0
 	BrassKit.skin(plate, function(layer, size, colors)
 		local full = size.Y >= 60

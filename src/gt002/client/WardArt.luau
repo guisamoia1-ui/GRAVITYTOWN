@@ -26,23 +26,30 @@ local CHECK_SECONDS = 0.25
 local FETCH_STUDS = 420 -- from here on its data is asked for, so that it is here before it is needed
 local NEUTRAL_STUDS = 190 -- the same two for a neutral ward: nobody who arrives in their own city waits for the drawings of another place
 local PREPARE_STUDS = 300 -- from here on its models are built: more than four seconds of the quickest way in
-local SHOW_STUDS = { LOW = 80, BALANCED = 120, HIGH = 160 } -- the terraces lie open to each other: one looks a long way across them
+local SHOW_STUDS = { LOW = 80, BALANCED = 115, HIGH = 145 } -- the terraces lie open to each other: one looks a long way across them
 local LEAVE_STUDS = 25 -- so much further away it is a silhouette again
 local OPPOSITE_STUDS = 24 -- from the neutral ground; on the way down to it one already looks out
 local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forgotten
-local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street furniture is drawn; houses always are
+local SMALL_STUDS = { LOW = 90, BALANCED = 135, HIGH = 170 } -- how far street furniture is drawn; houses always are
 local HYSTERESIS_STUDS = 10
+-- Houses and landmarks have the same outline in up to three weights: whole, without what is too fine to be seen from there,
+-- and the simplest shape. From here on, from the eye to the box around them, the second and the third take over.
+local MID_STUDS = { LOW = 55, BALANCED = 75, HIGH = 95 }
+local END_STUDS = { LOW = 110, BALANCED = 155, HIGH = 200 }
+local SWAP_SECONDS = 0.05 -- the old shape stays until the new one is on the screen
 local SMALL_BUDGET = 0.0015 -- seconds of a frame for street furniture that comes or goes
 local FITTED = { "^House", "^Shell" } -- what loses its shutters and rails with the distance; a lighthouse keeps its stripes
 local HOUSES = { "^House", "^V[ABCDT]%d$" } -- drawn as long as their ward is
 local GRAND_STUDS = 24 -- a thing this large belongs to the view of the city: drawn as long as its ward is, like the houses
 local NO_SHADOW = { Lights = true, DomeGlass = true, Metals = true, Bronzes = true, Glazing = true, Foliage = true, DetailStreet = true, Leaves = true, Shade = true }
 local TREES = { "^Tree", "^Wild[^RF]", "^WildRose" } -- small, but a street without the shade of its trees looks like a table with models on it
-local SIMPLE = "Far" -- after the name of a tree: the shape it has beyond the reach of small things
+local SIMPLE = "Far" -- after the name of a tree: the shape it has beyond the reach of small things; of a house: at the far end of a ward
+local MID = "Mid" -- after the name of a house or a landmark
 local TREE_SHADOW = { Paint = true, Woods = true } -- the dark heart of its crown, and the trunk
 
 type Pack = { ward: string, modules: { string }, place: { { number } } }
 type Small = { parts: { BasePart }, simple: { BasePart }?, groups: { [string]: any }, position: Vector3, shown: boolean }
+type Large = { levels: { { BasePart } }, limits: { { [string]: number } }, frame: CFrame, half: Vector3, level: number }
 type State = {
 	id: string,
 	pack: Pack,
@@ -50,6 +57,7 @@ type State = {
 	folder: Folder?,
 	far: { MeshPart },
 	small: { Small },
+	large: { Large },
 	asked: boolean, -- its data is here or on its way
 	neutral: boolean,
 	gone: boolean, -- its courier has left for the other side of the city
@@ -214,9 +222,10 @@ end
 local function remove(state: State)
 	state.stage = "LEAVING"
 	setFar(state, true)
-	local folder, small = state.folder, table.clone(state.small)
+	local folder, small, large = state.folder, table.clone(state.small), table.clone(state.large)
 	state.folder = nil
 	table.clear(state.small)
+	table.clear(state.large)
 	for _, handler in shownHandlers do
 		handler(state.id, false)
 	end
@@ -233,6 +242,15 @@ local function remove(state: State)
 		end
 		UptownArt.breathe()
 	end
+	for _, entry in large do
+		for _, parts in entry.levels do
+			for _, part in parts do
+				part:SetAttribute(LookControl.AWAY, nil)
+				part:Destroy()
+			end
+		end
+		UptownArt.breathe()
+	end
 	if folder then
 		for _, part in folder:GetChildren() do
 			part:Destroy()
@@ -241,6 +259,39 @@ local function remove(state: State)
 		folder:Destroy()
 	end
 	state.stage = "READY"
+end
+
+-- The other shapes of a house or a landmark that already stands, out of the world until somebody is far enough away.
+local function addShapes(state: State, name: string, frame: CFrame, size: Vector3, parts: { BasePart })
+	local levels, limits = { parts }, {}
+	for _, other in { { MID, MID_STUDS }, { SIMPLE, END_STUDS } } :: { { any } } do
+		if table.find(state.pack.modules, name .. other[1]) then
+			local shape = put(name .. other[1], frame, size, nil, false)
+			for _, part in shape do
+				part:SetAttribute(LookControl.AWAY, true)
+			end
+			table.insert(levels, shape)
+			table.insert(limits, other[2])
+		end
+	end
+	if #levels > 1 then
+		local low, high = Vector3.one * math.huge, Vector3.one * -math.huge
+		for _, mesh in UptownArt.getMeshes(name) do
+			low, high = low:Min((mesh.Position - mesh.Size / 2) * size), high:Max((mesh.Position + mesh.Size / 2) * size)
+		end
+		table.insert(state.large, { levels = levels, limits = limits, frame = frame * CFrame.new((low + high) / 2), half = (high - low) / 2, level = 1 })
+	end
+end
+
+-- Which shape somebody sees at this distance. The one that is shown keeps its place a little longer. Pure.
+function WardArt.levelAt(distance: number, limits: { number }, now: number): number
+	local level = 1
+	for i, limit in limits do
+		if distance >= limit + (if now <= i then HYSTERESIS_STUDS else 0) then
+			level = i + 1
+		end
+	end
+	return level
 end
 
 local function place(state: State)
@@ -261,6 +312,8 @@ local function place(state: State)
 				local other = name .. SIMPLE
 				local simple = if table.find(state.pack.modules, other) then put(other, frame, size, nil, true) else nil
 				table.insert(state.small, { parts = parts, simple = simple, groups = (UptownArt.info(name) :: any).groups, position = frame.Position, shown = true })
+			else
+				addShapes(state, name, frame, size, parts)
 			end
 			UptownArt.breathe()
 		end
@@ -273,6 +326,7 @@ local function place(state: State)
 		folder:Destroy()
 		state.folder = nil
 		table.clear(state.small)
+		table.clear(state.large)
 		goPlain(state, message)
 		return
 	end
@@ -339,6 +393,53 @@ local function updateSmall(state: State, eye: Vector3, abroad: boolean)
 	end
 end
 
+-- The same for houses and landmarks: one of their shapes at a time, and never none.
+local function updateLarge(state: State, eye: Vector3)
+	local quality = Quality.getLevel()
+	for _, entry in state.large do
+		local at = entry.frame:PointToObjectSpace(eye)
+		local limits = table.create(#entry.limits)
+		for i, limit in entry.limits do
+			limits[i] = limit[quality]
+		end
+		local level = WardArt.levelAt(LookControl.distance(at, -entry.half, entry.half), limits, entry.level)
+		if level ~= entry.level then
+			if os.clock() > smallUntil then
+				unfinished = true
+				return
+			end
+			local old = entry.levels[entry.level]
+			entry.level = level
+			for _, part in entry.levels[level] do
+				part.Parent = state.folder
+				part:SetAttribute(LookControl.AWAY, nil)
+				Relief.refresh(part)
+			end
+			task.delay(SWAP_SECONDS, function()
+				if entry.levels[entry.level] ~= old then
+					for _, part in old do
+						if part.Parent then -- its ward may be gone by now
+							part:SetAttribute(LookControl.AWAY, true)
+							part.Parent = nil
+						end
+					end
+				end
+			end)
+		end
+	end
+end
+
+-- For tests and measurements: how many houses and landmarks are drawn in each of their shapes now.
+function WardArt.census(): { number }
+	local count = { 0, 0, 0 }
+	for _, state in states do
+		for _, entry in state.large do
+			count[entry.level] += 1
+		end
+	end
+	return count
+end
+
 local function update(eye: Vector3, avatar: Vector3)
 	local here = Atlas.wardAt(avatar)
 	local show = SHOW_STUDS[Quality.getLevel()]
@@ -366,6 +467,7 @@ local function update(eye: Vector3, avatar: Vector3)
 				task.spawn(remove, state)
 			else
 				updateSmall(state, eye, here ~= state.id)
+				updateLarge(state, eye)
 			end
 		end
 	end
@@ -426,6 +528,7 @@ local function open(side: string, dress: Instance, eye: Vector3)
 				folder = nil,
 				far = {},
 				small = {},
+				large = {},
 				asked = false,
 				neutral = CityMap.regionOf(id) == Regions.NEUTRAL,
 				gone = false,

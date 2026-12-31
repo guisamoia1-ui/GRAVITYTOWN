@@ -78,6 +78,7 @@ public class GltfMesh
         for (int a = 0; a < 2; a++) w.Write(uvMin[a]);
         for (int a = 0; a < 2; a++) w.Write(uvMax[a] - uvMin[a]);
         Dictionary<int, int> palette = new Dictionary<int, int>(); List<byte[]> paints = new List<byte[]>();
+        if (HasColor && HasAlpha) for (int step = 4; step <= 64; step *= 2) { HashSet<int> shades = new HashSet<int>(); foreach (int v in used) { byte[] c = Colors[v]; shades.Add(c[0] | c[1] << 8 | c[2] << 16 | c[3] << 24); } if (shades.Count <= 256) break; foreach (int v in used) { byte[] c = Colors[v]; for (int a = 0; a < 4; a++) c[a] = (byte)Math.Min(255, (c[a] + step / 2) / step * step); if (c[3] > 255 - step) c[3] = 255; } } // a see-through mesh has room for a palette only
         if (HasColor) foreach (int v in used) { byte[] c = Colors[v]; int key = c[0] | c[1] << 8 | c[2] << 16 | (HasAlpha ? c[3] << 24 : 0); if (!palette.ContainsKey(key)) { palette[key] = paints.Count; paints.Add(c); } }
         bool few = paints.Count <= 256; if (HasAlpha && !few) throw new InvalidDataException("too many shades in a see-through mesh");
         w.Write((byte)(!HasColor ? 0 : HasAlpha ? 3 : few ? 1 : 2)); w.Write((byte)0); w.Write((ushort)(few ? paints.Count : 0));

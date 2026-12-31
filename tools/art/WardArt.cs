@@ -58,6 +58,7 @@ public static partial class OldUptown
     // "House<type>_<depth>" or the name of a thing.
     public static CityKit Module(string name)
     {
+        if (Coarse.Is(name)) return Coarse.Of(Module(Coarse.From(name)), Coarse.Cube(Coarse.From(name)));
         CityKit k = new CityKit(); k.F = KitFrame.Facing(0, 0, 0, 0, false); k.Seed(name.Length * 31 + name[0]);
         string from = name.EndsWith("Far") ? name.Substring(0, name.Length - 3) + ".far" : name; if (Blend.Has(from)) { Blend.Into(k, from); return Finish(k); }
         if (name.StartsWith("House")) { House h = HouseTypes[name.Substring(5)]; HouseModule(k, h, HouseBacks[name.Substring(5)], 16); if (h.Low) Skin(k); }

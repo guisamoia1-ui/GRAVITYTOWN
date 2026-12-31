@@ -19,14 +19,14 @@ def hull_at(t):
 
 def ship():
     m = Model("SkyShip")
-    x0, x1, n = -27.0, 29.0, 18
+    x0, x1, n = -27.0, 29.0, 24
     rows = []
     for i in range(n + 1):
         t = i / n
         w, k, s = hull_at(t)
         h = s - k
         x = x0 + (x1 - x0) * t
-        half = [(0.0, k), (w * 0.5, k + h * 0.05), (w * 0.86, k + h * 0.27), (w, k + h * 0.56), (w * 1.04, k + h * 0.66), (w * 0.99, s - 0.35), (w * 1.05, s), (w * 0.9, s + 0.2)]
+        half = [(0.0, k), (w * 0.46, k + h * 0.04), (w * 0.84, k + h * 0.25), (w, k + h * 0.56), (w * 1.04, k + h * 0.66), (w * 0.99, s - 0.35), (w * 1.05, s), (w * 0.9, s + 0.2)]
         rows.append([(x, y, z) for y, z in half[::-1]] + [(x, -y, z) for y, z in half[1:]])
 
     def look(i, j):
@@ -34,13 +34,13 @@ def ship():
         if j in (0, 1):
             return BRASS
         if j == 2:
-            return DEEPTEAL if 2 <= i <= 14 else HULL
+            return DEEPTEAL if 3 <= i <= 19 else HULL
         if j == 3:
             return BRASS
         if j == 4:
             return HULL
-        return SHADE if j == 5 else BRASS if i > 14 else "#b9ab93"
-    skin(m, rows, look, smooth=35, flip=True)
+        return SHADE if j == 5 else BRASS if i > 19 else "#b9ab93"
+    skin(m, rows, look, smooth=58, flip=True)
     # deck and stern plate
     deck = [[(x0 + (x1 - x0) * i / n, s * hull_at(i / n)[0] * 0.9, hull_at(i / n)[2] - 0.5) for s in (1, 0, -1)] for i in range(n + 1)]
     skin(m, deck, lambda i, j: "WoodLight", flip=True)
@@ -50,7 +50,7 @@ def ship():
         m.lathe(BRASS, [(1.15, 0.0), (1.5, 0.3), (1.35, 1.4), (1.05, 1.5), (0.9, 0.6)], (x0 + 0.2, s * 1.9, 6.6), 12, axis=(-1, 0, 0), ao=False)
         m.lathe("GlowTeal", [(0.95, 0.7), (0, 0.9)], (x0 + 0.2, s * 1.9, 6.6), 12, axis=(-1, 0, 0), ao=False)
     # ribs of brass around the hull
-    for i in (3, 6, 9, 12, 15):
+    for i in (4, 8, 12, 16, 20):
         row = [Vector(p) for p in rows[i][2:-2]]
         c = Vector((row[0].x, 0, (row[0].z + row[7 - 2].z) / 2))
         v, f = [], []
@@ -89,7 +89,7 @@ def ship():
             rod(m, cab[i][j], cab[i + 1][j], 0.13, 3)
     # the balloon: long, white, with bands of teal and seams of brass
     cz, long_, r = 31.5, 39.0, 11.0
-    seg, ring_ = 20, 16
+    seg, ring_ = 28, 20
     shape = []
     for i in range(ring_ + 1):
         t = -1 + 2 * i / ring_
@@ -97,11 +97,11 @@ def ship():
         q = r * max(0.0, math.cos(t * math.pi / 2)) ** (0.72 if t > 0 else 0.86)
         shape.append((x, q))
     rows = [[(x, math.cos(TAU * j / seg) * q, cz + math.sin(TAU * j / seg) * q) for j in range(seg)] for x, q in shape]
-    skin(m, rows, lambda i, j: BRASS if i in (0, ring_ - 1) else DEEPTEAL if i in (3, 12) else TEAL_LIGHT if i in (4, 11) and j % 2 == 0 else HULL if j % 4 < 2 else "#e6dbc5", closed=True, smooth=80, flip=True)
-    for i, wide in ((3, 0.5), (4, 0.5), (12, 0.5), (13, 0.5)):
+    skin(m, rows, lambda i, j: BRASS if i in (0, ring_ - 1) else DEEPTEAL if i in (4, 15) else TEAL_LIGHT if i in (5, 14) and j % 2 == 0 else HULL if j % 4 < 2 else "#efe7d6", closed=True, smooth=80, flip=True)
+    for i, wide in ((4, 0.5), (5, 0.5), (15, 0.5), (16, 0.5)):
         x, q = shape[i]
         m.lathe(BRASS, [(q - 0.05, -wide), (q + 0.3, -wide * 0.6), (q + 0.3, wide * 0.6), (q - 0.05, wide)], (x, 0, cz), seg, axis=(1, 0, 0), ao=False)
-    for j in (0, 5, 10, 15):
+    for j in (0, 7, 14, 21):
         a = TAU * j / seg
         out = Vector((0, math.cos(a), math.sin(a)))
         pts = [Vector((x, 0, cz)) + out * (q + 0.02) for x, q in shape[1:-1]]

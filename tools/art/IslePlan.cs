@@ -61,8 +61,8 @@ public partial class WardPlan
         int steps = (int)(r * 2 * Math.PI / 2.5); bool forced = Yes(n.O, "parapet"); Func<int, bool> open = delegate(int i) { double g = i * 2 * Math.PI / steps, x = n.X + Math.Cos(g) * (r + 4), z = n.Z + Math.Sin(g) * (r + 4); return Mouth(n, g, r, 0.4) == null && !Built(x, z, 2.5) && !InHall(x, z) && (Land.Drop(x, z, n.Y) > 3 || forced && Land.Drop(n.X + Math.Cos(g) * (r + 14), n.Z + Math.Sin(g) * (r + 14), n.Y) > 6); };
         int first = 0; while (first < steps && open(first)) first++; if (first == steps) RailArc(n, 0, 360); else for (int i = 0; i < steps; ) { int a = first + i; if (!open(a % steps)) { i++; continue; } int b = a; while (b < first + steps && open(b % steps)) b++; if (b - a > 1) RailArc(n, (a - 0.5) * 360.0 / steps, (b - 0.5) * 360.0 / steps); i = b - first; }
         // checkpoints and people under the ring
-        object v; if (n.O.TryGetValue("checks", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; double g = D(a[1]) * Math.PI / 180, q = a.Length > 3 ? D(a[3]) : r - 5; Here(n.X + Math.Cos(g) * q, n.Y, n.Z + Math.Sin(g) * q, a.Length > 2 && a[2] != null ? D(a[2]) : TurnTo(-Math.Cos(g), -Math.Sin(g))); if ((string)a[0] == "CP_GROUND") { Run(new object[] { "spawn", a[0], 0.0, 0.1, 0.0, 180.0 }); Lay("ZONE", n.Id, At(0, LaneHigh / 2 - 0.5, -(r - q) / 2 + 4, 0), 9, LaneHigh / 2 + 0.5, (r - q) / 2 + 5, 0, null); } else Run(new object[] { "checkpoint", a[0], 0.0, 0.1, 0.0, 6.0, 6.0 }); }
-        if (n.O.TryGetValue("people", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; Stand(n, (string)a[0], "TownsfolkSimple", D(a[2]), Said("groups", new object[] { "Person" + Convert.ToString(a[1]) })); }
+        object v; if (n.O.TryGetValue("checks", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; double g = D(a[1]) * Math.PI / 180, q = a.Length > 3 ? D(a[3]) : r - 5; Here(n.X + Math.Cos(g) * q, n.Y, n.Z + Math.Sin(g) * q, a.Length > 2 && a[2] != null ? D(a[2]) : TurnTo(-Math.Cos(g), -Math.Sin(g))); if ((string)a[0] == "CP_GROUND") { Run(new object[] { "spawn", a[0], 0.0, 0.1, 0.0, 180.0 }); Lay("ZONE", n.Id, At(0, LaneHigh / 2 - 0.5, -(r - q) / 2 + 4, 0), 9, LaneHigh / 2 + 0.5, (r - q) / 2 + 5, 0, null); } else { Run(new object[] { "checkpoint", a[0], 0.0, 0.1, 0.0, 6.0, 6.0, a.Length > 4 ? Plain("reach", D(a[4])) : null }); } }
+        if (n.O.TryGetValue("people", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; string trade = a[1] as string; if (trade != null) Stand(n, (string)a[0], trade, D(a[2]), new Dictionary<string, object>()); else Stand(n, (string)a[0], "TownsfolkSimple", D(a[2]), Said("groups", new object[] { "Person" + Convert.ToString(a[1]) })); }
         if (n.O.TryGetValue("tellers", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; Stand(n, (string)a[0], (string)a[1], D(a[2]), a.Length > 3 ? Said("groups", new object[] { "Person" + Convert.ToString(a[3]) }) : new Dictionary<string, object>()); }
     }
     // The covered walk around a place. Where the mouths of two streets meet, the column between them stands beside the way that
@@ -134,6 +134,7 @@ public partial class WardPlan
         Sketch("isle.street", "street", s);
         StreetWalks(s);
         foreach (double[] b in s.Bridges) if (IsViaduct(s, b)) { int n = ViaductBays(b); for (int i = 0; i <= n; i++) foreach (double e in new double[] { -1, 1 }) { double[] p = s.Line.Off(b[0] + (b[1] - b[0]) * i / n, e * s.Wide * 0.344); Lay("BOX", "Pier", KitFrame.Facing(p[0], p[1] - 36, p[2], TurnTo(p[3], p[4]), false), s.Wide * 0.147, 34, 3, 0, Said("isle", "True")); } }
+        foreach (double[] b in s.Bridges) if (b.Length > 2) for (int i = 0; i < 8; i++) { double long_ = b[1] - b[0] + 6, a = b[0] - 3 + long_ * (i + 0.5) / 8, deep = -1 - ArchLow(b, a); double[] p = s.Line.At(a); Lay("BOX", "Arch", KitFrame.Facing(p[0], p[1] - 1 - deep / 2, p[2], TurnTo(p[3], p[4]), false), s.Wide / 2 + 0.2, deep / 2, long_ / 16 + 0.1, 0, Said("isle", "True")); }
         // rails where the ground falls away beside it, and all along a bridge
         foreach (double e in new double[] { -1, 1 })
         {
@@ -142,6 +143,8 @@ public partial class WardPlan
         }
         if (s.Kind == "grand") Median(s);
     }
+    // The underside of a bridge at `a`, from the street down: a flat bow over a brook, half an ellipse that springs from the walls of a rift.
+    public static double ArchLow(double[] b, double a) { double from = b[0] - 3, to = b[1] + 3, t = Math.Max(-1, Math.Min(1, (a - (from + to) / 2) / ((to - from) / 2))); if (b.Length < 3) return -2 - 8.5 * t * t; double most = Math.Min(30, 7 + (to - from) * 0.36); return -3.2 - most * (1 - Math.Sqrt(Math.Max(0, 1 - 0.985 * t * t))); }
     public static bool IsViaduct(IsleStreet s, double[] b) { return Yes(s.O, "viaduct") && b[1] - b[0] > 40; }
     public static int ViaductBays(double[] b) { return Math.Max(2, (int)Math.Round((b[1] - b[0]) / 24)); }
     // A stair of water down the middle of the great ascent, between beds of flowers; one crosses between its basins.

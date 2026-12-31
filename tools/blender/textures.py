@@ -90,23 +90,31 @@ face, block, d = bond(4, 4, (0.0,), 0.0038, 31, 0.002)
 warp = noise(32, 2, 10)
 vein = np.exp(-np.abs(noise(33, 1, 5, 1.8)) * 40) * ramp(noise(34, 1, 5), 0.05, 0.6)
 cloud, grit = noise(35, 2, 12), noise(36, 120, 400, 0.2)
-light = (0.962 + 0.05 * (block - 0.5) + 0.03 * cloud + 0.008 * grit) * (0.76 + 0.24 * face)
-colour = tint((228, 217, 196), light)
+light = (0.95 + 0.12 * (block - 0.5) + 0.05 * cloud + 0.012 * grit) * (0.62 + 0.38 * face) + 0.05 * ramp(d, 0.0038, 0.007) * (1 - ramp(d, 0.007, 0.016))
+colour = tint((211, 197, 174), light)
 colour *= 1 - 0.07 * vein[:, :, None] * np.array([0.7, 0.9, 1.1])
-rosy = (block > 0.8)[:, :, None] * face[:, :, None]
-colour *= 1 + rosy * (np.array([1.0, 0.972, 0.94]) - 1)
+rosy, grey = (block > 0.78)[:, :, None] * face[:, :, None], (block < 0.2)[:, :, None] * face[:, :, None]
+colour *= 1 + rosy * (np.array([1.0, 0.955, 0.91]) - 1) + grey * (np.array([0.94, 0.965, 1.0]) - 1)
 save("IvorySlabs", "polished slabs of the round squares, GT-RESET02 01-MASTER", 16, "Marble",
-     colour, 0.004 * face + 0.0004 * cloud, 1.0, 0.34 + 0.12 * cloud * 0.5 + 0.34 * (1 - face) + 0.08 * vein)
+     colour, 0.0065 * face + 0.0007 * cloud + 0.0016 * (block - 0.5) * face, 1.0, 0.4 + 0.14 * cloud * 0.5 + 0.34 * (1 - face) + 0.08 * vein)
 
 # flags of the streets: small warm stones in courses, worn round at their edges
 face, block, d = bond(6, 4, (0.0, 0.5, 0.22), 0.0072, 41, 0.012)
 cloud, dust, grit = noise(42, 2, 12), noise(43, 12, 70, 0.7), noise(44, 120, 400, 0.2)
-light = (0.95 + 0.13 * (block - 0.5) + 0.03 * cloud + 0.025 * dust + 0.018 * grit) * (0.66 + 0.34 * face)
-colour = tint((222, 211, 181), light)
+light = (0.95 + 0.17 * (block - 0.5) + 0.05 * cloud + 0.035 * dust + 0.02 * grit) * (0.58 + 0.42 * face)
+colour = tint((208, 189, 161), light)
 cool = ((block * 7.3) % 1 > 0.72)[:, :, None]
 colour *= 1 + cool * (np.array([0.965, 0.985, 1.02]) - 1)
 save("WarmFlags", "worn flags of the streets, GT-RESET02 02-VIEWS arrival", 12, "Pavement",
      colour, 0.0075 * face + 0.0012 * dust + 0.0004 * grit + 0.0012 * (block - 0.5) * face, 1.0, 0.7 + 0.08 * dust + 0.15 * (1 - face))
+
+# brushed gold (GT-RESET03, NPC-01 and GI-01): soft, a slow cloud, brush marks that only the light finds. No dark streaks: with
+# them every hoop and rail of the town looked like stained wood
+brush = np.repeat(np.fft.ifft(np.fft.fft(np.random.default_rng(61).standard_normal((N, 1)), axis=0) * np.where(np.abs(np.fft.fftfreq(N, 1 / N)) > 60, 1, 0)[:, None], axis=0).real, N, 1)
+brush = brush / np.abs(brush).max() * (0.6 + 0.4 * noise(62, 1, 7))
+cloud, dust = noise(63, 1, 5), noise(64, 8, 40, 0.8)
+save("BrushedGold", "brushed gold of rings, rails and trims, GT-RESET03 NPC-01", 4, "Metal",
+     tint((196, 188, 176), 0.97 + 0.04 * cloud + 0.018 * dust + 0.014 * brush), 0.0006 * cloud + 0.00012 * brush, 1.0, 0.3 + 0.07 * cloud + 0.05 * dust + 0.05 * brush)
 
 # glazed tiles: rows of scallops that overlap downwards, each with its own shade
 ROWS, COLS = 10, 8

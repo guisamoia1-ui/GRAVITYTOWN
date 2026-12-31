@@ -1,8 +1,9 @@
 """The waterfalls of the boards (01 MASTER, 02 VIEWS): bright blue-white veils that fall free into the clouds. `blend.sh rock_falls`.
 
-A fall is made of ribbons: a see-through sheet (Fall) that splits into strands, each of which narrows to a point at a height of its
-own, foam strands (Mist) before it, and puffs of spray where it ends: nothing is cut off straight. UV of every ribbon: u across and
-v along the water (growing downwards), one unit for 24 studs in both, so the game can let the picture run by moving v."""
+A fall is made of ribbons: a see-through sheet (Fall) that splits into strands, each of which narrows and fades away at a height of
+its own, foam strands (Mist) before it, and puffs of spray where it ends: nothing is cut off straight, and every border is soft (the
+fourth part of a corner's colour says how much one sees of it). UV of every ribbon: u across and v along the water (growing
+downwards), one unit for 24 studs in both, so the game can let the picture run by moving v."""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from rock import *
@@ -25,11 +26,19 @@ def along(way, d):
     return float(np.interp(d, k, [p[0] for p in way])), float(np.interp(d, k, [p[1] for p in way]))
 
 
-def ribbon(m, material, way, left, right, start, end, rows, colour, off=0.0, arch=0.0, both=False, head=False, columns=1, point=True):
+def soft(t, q, tail=0.45, head=0.0):
+    """How much one sees of a ribbon whose borders are soft: all of its middle, nothing at its sides, less and less at its end."""
+    return math.sin(math.pi * q) ** 0.8 * (1 - clamp((t - (1 - tail)) / tail) ** 1.3) * (clamp(t / head) if head else 1)
+
+
+def ribbon(m, material, way, left, right, start, end, rows, colour, off=0.0, arch=0.0, both=False, head=False, cuts=(0, 1), point=True, seen=None):
     """A ribbon along the water from distance `start` to `end`. left(t), right(t): its borders, t from 0 to 1; off: how far before
-    the way; arch: how much its middle stands out. It ends in a point; head: it begins in one too."""
+    the way; arch: how much its middle stands out; cuts: where across it its lines run; seen(t, q): how much one sees of it. It ends
+    in a point; head: it begins in one too."""
     verts, uvs, tones, faces = [], [], [], []
-    w = columns + 1 if not arch else max(3, columns + 1)
+    if arch and len(cuts) < 3:
+        cuts = (0, 0.5, 1)
+    w = len(cuts)
     first = 6 if start < 6 else 0
     ds = [start + (12 - start) * i / first for i in range(first)] if first and end > 20 else []
     begin = 12 if ds else start
@@ -41,12 +50,11 @@ def ribbon(m, material, way, left, right, start, end, rows, colour, off=0.0, arc
         a, b = left(t), right(t)
         if point and t > 0.999 or head and t < 0.001:
             a = b = (a + b) / 2
-        for i in range(w):
-            q = i / (w - 1)
+        for q in cuts:
             x = a + (b - a) * q
             verts.append((x, y - off * clamp(d / 14) - arch * 4 * q * (1 - q) * clamp(d / 10), z + off * 0.25 * (1 - clamp(d / 14))))
             uvs.append((x / UNIT, d / UNIT))
-            tones.append(np.clip(colour(t, q), 0, 1))
+            tones.append((*np.clip(colour(t, q), 0, 1), clamp(seen(t, q)) if seen else 1.0))
     for i in range(len(ds) - 1):
         for k in range(w - 1):
             a, b = i * w + k, i * w + k + 1
@@ -57,16 +65,16 @@ def ribbon(m, material, way, left, right, start, end, rows, colour, off=0.0, arc
     me = o.data
     layer = me.uv_layers.new(name="UVMap")
     ca = me.color_attributes.new("gt", "BYTE_COLOR", "POINT")
-    ca.data.foreach_set("color_srgb", np.array([[*t, 1] for t in tones], np.float32).reshape(-1))
+    ca.data.foreach_set("color_srgb", np.array(tones, np.float32).reshape(-1))
     for loop in me.loops:
         u, v = uvs[loop.vertex_index]
         layer.uv[loop.index].vector = (u, 1 - v)
     return o
 
 
-def puff(m, rnd, at, r, tone_=FOAM, flat=0.62, rings=(1.0, 0.68, 0.36)):
-    """Spray: discs one before the other, so that a see-through cloud is dense in the middle and thin at its border."""
-    n = 9
+def puff(m, rnd, at, r, tone_=FOAM, flat=0.62, rings=(1.0,)):
+    """Spray: a disc that is dense in the middle and nothing at its border."""
+    n = 10
     for i, k in enumerate(rings):
         a0 = rnd.uniform(0, 6.28)
         pts = [(at[0], at[1] - i * 0.5, at[2])]
@@ -79,7 +87,8 @@ def puff(m, rnd, at, r, tone_=FOAM, flat=0.62, rings=(1.0, 0.68, 0.36)):
         for loop in o.data.loops:
             p = o.data.vertices[loop.vertex_index].co
             uv.uv[loop.index].vector = (p.x / UNIT, 1 + p.z / UNIT)
-        m.tint(o, lambda p: tuple(tone_))
+        ca = o.data.color_attributes.new("gt", "BYTE_COLOR", "POINT")
+        ca.data.foreach_set("color_srgb", np.array([[*tone_, 1.0 if j == 0 else 0.0] for j in range(n + 1)], np.float32).reshape(-1))
 
 
 def drops(m, rnd, way, x0, half, start, end, count):
@@ -135,8 +144,13 @@ def veil(m, rnd, way, x0, wide, high, strands, foams, spread=1.12, two_sided=Tru
                 k = 1.0 if t < part else 1 - ((t - part) / (1 - part)) ** 1.7
                 return c + h * lean_ * 2 * clamp((t - part) / (1 - part)) + which * h * k
             return at
-        dark = rnd.uniform(0.88, 1.0)
-        ribbon(m, "Fall", way, side(-1), side(1), 0, end, 5, lambda t, q, dark=dark: lerp(PALE, BLUE, clamp(t * 1.3)) * dark, both=two_sided)
+        dark, first, last = rnd.uniform(0.92, 1.0), i == 0, i == strands - 1
+
+        def seen(t, q, part=part, first=first, last=last):  # its outer border is soft from the lip on, one it shares when they part
+            gone = 1 - clamp((t - part * 0.9) / 0.3)
+            rim = (0.0 if first else gone) if q == 0 else (0.0 if last else gone) if q == 1 else 1.0
+            return rim * (1 - clamp((t - part) / (1 - part)) ** 1.5)
+        ribbon(m, "Fall", way, side(-1), side(1), 0, end, 6, lambda t, q, dark=dark: lerp(lerp(FOAM, PALE, clamp(t * 6)), BLUE, clamp(t * 1.1)) * dark, both=two_sided, cuts=(0, 0.26, 0.74, 1), seen=seen)
     # foam: narrower strands before it, white above, pale blue below
     for i in range(foams):
         q = -0.94 + 1.88 * (i + rnd.uniform(0.2, 0.8)) / foams
@@ -152,12 +166,12 @@ def veil(m, rnd, way, x0, wide, high, strands, foams, spread=1.12, two_sided=Tru
                 k = 1 if t < 0.55 else 1 - ((t - 0.55) / 0.45) ** 1.5
                 return line(start + (end - start) * t) + which * w * body * k
             return at
-        ribbon(m, "Mist", way, side(-1), side(1), start, end, 5 if end - start < 130 else 6, lambda t, q: lerp(FOAM, np.array(rgb("#bfe3ee")), clamp(t * 1.15)), off=off, arch=w * 0.35, head=start > 2)
+        ribbon(m, "Mist", way, side(-1), side(1), start, end, 5 if end - start < 130 else 6, lambda t, q: lerp(FOAM, np.array(rgb("#bfe3ee")), clamp(t * 1.15)), off=off, arch=w * 0.35, head=start > 2, seen=lambda t, q, late=start > 2: soft(t, q, 0.5, 0.12 if late else 0))
     if lipfoam:
         n = round(wide / 3.6)
         for i in range(n):  # white where it breaks over the lip: short tongues side by side
             c, w = x0 - half + wide * (i + 0.5) / n, wide / n * rnd.uniform(0.5, 0.62)
-            ribbon(m, "Mist", way, lambda t, c=c, w=w: c - w * (1 - t * t), lambda t, c=c, w=w: c + w * (1 - t * t), 5.4, rnd.uniform(13, 21) - 1.1, 3, lambda t, q: FOAM, off=0.3)
+            ribbon(m, "Mist", way, lambda t, c=c, w=w: c - w * (1.1 - 0.4 * t), lambda t, c=c, w=w: c + w * (1.1 - 0.4 * t), 5.4, rnd.uniform(15, 24), 3, lambda t, q: FOAM, off=0.3, cuts=(0, 0.5, 1), point=False, seen=lambda t, q: soft(t, q, 0.7))
     if spray:
         drops(m, rnd, way, x0, wide * 0.5 * spread, total * 0.5, total * 1.04, round(26 + wide * 0.7))
     return total
@@ -168,7 +182,7 @@ def rush(m, rnd, x0, wide, at, r):
     n = max(4, round(wide / 5.6))
     for i in range(n):
         x = x0 - wide / 2 + wide * (i + 0.5) / n + rnd.uniform(-0.8, 0.8)
-        puff(m, rnd, (x, at[0] - rnd.uniform(0.3, 1.5), at[1] + rnd.uniform(-0.2, 1.0)), r * rnd.uniform(0.75, 1.25), FOAM, rings=(1.0, 0.6))
+        puff(m, rnd, (x, at[0] - rnd.uniform(0.3, 1.5), at[1] + rnd.uniform(-0.2, 1.0)), r * rnd.uniform(0.95, 1.5), FOAM)
 
 
 def shelf(m, rnd, wide, y, z, seed):
@@ -228,12 +242,11 @@ if __name__ == "__main__":
 
         def sheet(way, x0, wide, foams, grow=1.06):
             end = measure(way)[-1]
-            for a, b in ((-1, -0.35), (-0.35, 0.4), (0.4, 1)):
-                ribbon(m, "Fall", way, lambda t, a=a: x0 + a * wide / 2 * lerp(1, grow, t), lambda t, b=b: x0 + b * wide / 2 * lerp(1, grow, t), 0, end - 0.01, 5, lambda t, q: lerp(PALE, BLUE, t), point=False)
+            ribbon(m, "Fall", way, lambda t: x0 - wide / 2 * lerp(1, grow, t), lambda t: x0 + wide / 2 * lerp(1, grow, t), 0, end - 0.01, 5, lambda t, q: lerp(lerp(FOAM, PALE, clamp(t * 6)), BLUE, t * 0.8), point=False, cuts=(0, 0.1, 0.36, 0.68, 0.9, 1), seen=lambda t, q: 0.0 if q in (0, 1) else 1.0)
             for i in range(foams):
                 q = -0.9 + 1.8 * (i + rnd.uniform(0.2, 0.8)) / foams
                 w = rnd.uniform(0.7, 1.7)
-                ribbon(m, "Mist", way, lambda t, q=q, w=w: x0 + q * wide / 2 * lerp(1, grow, t) - w * (1 - 0.6 * t), lambda t, q=q, w=w: x0 + q * wide / 2 * lerp(1, grow, t) + w * (1 - 0.6 * t), 1.0, end * rnd.uniform(0.7, 1.0), 4, lambda t, q: lerp(FOAM, PALE, t), off=rnd.uniform(0.4, 1.2))
+                ribbon(m, "Mist", way, lambda t, q=q, w=w: x0 + q * wide / 2 * lerp(1, grow, t) - w * (1 - 0.6 * t), lambda t, q=q, w=w: x0 + q * wide / 2 * lerp(1, grow, t) + w * (1 - 0.6 * t), 1.0, end * rnd.uniform(0.7, 1.0), 4, lambda t, q: lerp(FOAM, PALE, t), off=rnd.uniform(0.4, 1.2), cuts=(0, 0.5, 1), seen=lambda t, q: soft(t, q, 0.4))
         sheet(one, 0, 22, 5)
         rush(m, rnd, 0, 23, (-6.2, -32.2), 3.7)
         sheet(two, 0.8, 20, 5)

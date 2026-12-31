@@ -47,11 +47,7 @@ AscensionRules.Steps = {
 	-- off the hook.
 	{
 		id = "HOOK",
-		marks = {
-			disc(HALL.X + 114.5, HALL.Y + 26, HALL.Z + 32, "HOOK", HALL + Vector3.new(119, 0, 40)),
-			disc(HALL.X + 77.5, HALL.Y + 44, HALL.Z - 65.5, "HOOK", HALL + Vector3.new(80, 26, -34)),
-			disc(HALL.X + 57, HALL.Y + 74, HALL.Z - 85, "HOOK", HALL + Vector3.new(62, 44, -78)),
-		},
+		marks = TrainingRules.Hook.marks :: { Mark },
 	},
 	-- Everything together: up on the arcade of the Institute's court, along the roof of the cliff walk, through the air and down
 	-- among the columns.
@@ -67,11 +63,11 @@ AscensionRules.Steps = {
 	},
 	{ id = "CREATURE", marks = {}, at = Vector3.new(594, 188, -333) },
 	{ id = "RESCUE", marks = {} },
-	{ id = "TRIALS", marks = {}, at = HALL + Vector3.new(-14.5, 0, 82.5) }, -- in front of the lectern
+	{ id = "TRIALS", marks = {}, at = HALL + Vector3.new(-18.5, 0, 84.5) }, -- in front of the lectern
 } :: { Step }
 
 -- The lectern of the trials, on the balcony where one comes in: it looks at whoever stands before the great void.
-AscensionRules.Lectern = CFrame.lookAt(HALL + Vector3.new(-19, 0, 86), HALL + Vector3.new(0, 0, 68))
+AscensionRules.Lectern = CFrame.lookAt(HALL + Vector3.new(-23, 0, 89), HALL + Vector3.new(-4, 0, 71))
 
 -- The square on which the city's pull waits for a newcomer who has not been lifted yet.
 AscensionRules.Plaza = { centre = Vector3.new(0, 120, 0), radius = 78 }

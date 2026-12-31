@@ -65,18 +65,30 @@ public static partial class OldUptown
     {
         double dx = b[0] - a[0], dz = b[2] - a[2], d = Math.Sqrt(dx * dx + dz * dz); if (d < 0.05) return; double nx = dz / d, nz = -dx / d; // a to b with the street on the right hand side of who walks it backwards: outwards is (nx, nz)
         double deep = bridge ? 1.2 : Math.Max(3.2, Math.Min(26, plan.Land.Drop((a[0] + b[0]) / 2 + nx * 3, (a[2] + b[2]) / 2 + nz * 3, (a[1] + b[1]) / 2) + 3)); if (!bridge && !plan.Land.LandAt((a[0] + b[0]) / 2 + nx * 3, (a[2] + b[2]) / 2 + nz * 3)) deep = 14;
-        k.Face("IvoryStone", V(a[0], a[1] - deep, a[2]), V(b[0], b[1] - deep, b[2]), V(b[0], b[1] - 0.8, b[2]), V(a[0], a[1] - 0.8, a[2])); double q = 0.3; double[] a1 = V(a[0] + nx * q, a[1] - 0.85, a[2] + nz * q), b1 = V(b[0] + nx * q, b[1] - 0.85, b[2] + nz * q), a2 = V(a[0] + nx * q, a[1] + 0.06, a[2] + nz * q), b2 = V(b[0] + nx * q, b[1] + 0.06, b[2] + nz * q); k.Face("WhiteStone", a1, b1, b2, a2); k.Face("WhiteStone", V(a[0] - nx * q, a[1] + 0.06, a[2] - nz * q), a2, b2, V(b[0] - nx * q, b[1] + 0.06, b[2] - nz * q)); if (!distant) k.Face("WhiteStone", V(a[0], a[1] - 0.85, a[2]), V(b[0], b[1] - 0.85, b[2]), b1, a1);
+        k.Face("IvoryStone", V(b[0], b[1] - deep, b[2]), V(a[0], a[1] - deep, a[2]), V(a[0], a[1] - 0.8, a[2]), V(b[0], b[1] - 0.8, b[2])); double q = 0.3; double[] a1 = V(a[0] + nx * q, a[1] - 0.85, a[2] + nz * q), b1 = V(b[0] + nx * q, b[1] - 0.85, b[2] + nz * q), a2 = V(a[0] + nx * q, a[1] + 0.06, a[2] + nz * q), b2 = V(b[0] + nx * q, b[1] + 0.06, b[2] + nz * q); k.Face("WhiteStone", b1, a1, a2, b2); k.Face("WhiteStone", V(b[0] - nx * q, b[1] + 0.06, b[2] - nz * q), b2, a2, V(a[0] - nx * q, a[1] + 0.06, a[2] - nz * q)); if (!distant) k.Face("WhiteStone", a1, b1, V(b[0], b[1] - 0.85, b[2]), V(a[0], a[1] - 0.85, a[2]));
     }
     // One arch of stone over the water, its foot in both banks.
     static void BridgeArt(CityKit k, IsleStreet s, double[] b)
     {
-        IsleLine l = s.Line; double from = b[0] - 3, to = b[1] + 3, mid = (from + to) / 2, reach = (to - from) / 2; int n = distant ? 6 : 14; Func<double, double> low = delegate(double a) { double t = (a - mid) / reach; return -2 - 8.5 * t * t; };
+        bool great = b.Length > 2; IsleLine l = s.Line; double from = b[0] - 3, to = b[1] + 3, mid = (from + to) / 2, reach = (to - from) / 2; int n = great ? distant ? 10 : 24 : distant ? 6 : 14; Func<double, double> low = delegate(double a) { return WardPlan.ArchLow(b, a); };
         foreach (double e in new double[] { -1, 1 }) for (int i = 0; i < n; i++)
             {
-                double a0 = from + (to - from) * i / n, a1 = from + (to - from) * (i + 1) / n; double[] p = l.Off(a0, e * (s.Wide / 2 + 0.25)), q = l.Off(a1, e * (s.Wide / 2 + 0.25)); double[] m0 = P3(p, low(a0)), m1 = P3(q, low(a1)), m2 = P3(q, -0.8), m3 = P3(p, -0.8); if (e > 0) k.Face("IvoryStone", m1, m0, m3, m2); else k.Face("IvoryStone", m0, m1, m2, m3); if (distant) continue;
-                p = l.Off(a0, e * (s.Wide / 2 + 0.55)); q = l.Off(a1, e * (s.Wide / 2 + 0.55)); m0 = P3(p, low(a0) - 0.1); m1 = P3(q, low(a1) - 0.1); m2 = P3(q, low(a1) + 1); m3 = P3(p, low(a0) + 1); if (e > 0) k.Face("WhiteStone", m1, m0, m3, m2); else k.Face("WhiteStone", m0, m1, m2, m3);
+                double a0 = from + (to - from) * i / n, a1 = from + (to - from) * (i + 1) / n; double[] p = l.Off(a0, e * (s.Wide / 2 + 0.25)), q = l.Off(a1, e * (s.Wide / 2 + 0.25)); double[] m0 = P3(p, low(a0)), m1 = P3(q, low(a1)), m2 = P3(q, -0.8), m3 = P3(p, -0.8); if (e < 0) k.Face("IvoryStone", m1, m0, m3, m2); else k.Face("IvoryStone", m0, m1, m2, m3); if (distant) continue;
+                p = l.Off(a0, e * (s.Wide / 2 + 0.55)); q = l.Off(a1, e * (s.Wide / 2 + 0.55)); m0 = P3(p, low(a0) - 0.1); m1 = P3(q, low(a1) - 0.1); m2 = P3(q, low(a1) + 1); m3 = P3(p, low(a0) + 1); if (e < 0) k.Face("WhiteStone", m1, m0, m3, m2); else k.Face("WhiteStone", m0, m1, m2, m3);
             }
         for (int i = 0; i < n; i++) { double a0 = from + (to - from) * i / n, a1 = from + (to - from) * (i + 1) / n, h = s.Wide / 2 + 0.55; k.Face("WhiteStone", P3(l.Off(a0, -h), low(a0)), P3(l.Off(a1, -h), low(a1)), P3(l.Off(a1, h), low(a1)), P3(l.Off(a0, h), low(a0))); }
+        if (!great || distant) return; // over a rift: a cornice, a hem of brass along the arch, pilasters over its shoulders and the orbit in its crown
+        foreach (double e in new double[] { -1, 1 })
+        {
+            double h = s.Wide / 2 + 0.25; for (int i = 0; i < n; i++)
+            {
+                double a0 = from + (to - from) * i / n, a1 = from + (to - from) * (i + 1) / n; Action<string, double, double, double, double, double> strip = delegate(string m, double o0, double o1, double y0, double y1, double turn) { double[] p0 = P3(l.Off(a0, e * (h + o0)), y0), p1 = P3(l.Off(a1, e * (h + o0)), y0 + turn), p2 = P3(l.Off(a1, e * (h + o1)), y1 + turn), p3 = P3(l.Off(a0, e * (h + o1)), y1); if (e < 0) k.Face(m, p1, p0, p3, p2); else k.Face(m, p0, p1, p2, p3); };
+                strip("WhiteStone", 0, 0.9, -2.6, -2.0, 0); strip("WhiteStone", 0.9, 0.9, -2.0, -1.5, 0); strip("WhiteStone", 0.9, 0, -1.5, -1.5, 0); double rise = low(a1) - low(a0); strip(CityKit.Brass, 0.42, 0.42, low(a0) + 1.05, low(a0) + 1.4, rise);
+            }
+            foreach (double t in new double[] { -0.86, -0.62, 0.62, 0.86 }) { double a = mid + reach * t, deep = low(a) + 1.2; if (deep > -5) continue; double[] p = l.Off(a, e * h); k.F = new KitFrame(p[0], p[1], p[2], V(0, 1, 0), V(-p[4] * e, 0, p[3] * e)); k.Box("WhiteStone", -0.9, deep, 0, 0.9, -2.4, 0.55, "bd"); k.Box(CityKit.Brass, -1.05, -3.4, 0, 1.05, -3.0, 0.7, "d"); }
+            { double[] p = l.Off(mid, e * (h + 0.3)); k.F = new KitFrame(p[0], p[1] - 3.1, p[2], V(0, 1, 0), V(-p[4] * e, 0, p[3] * e)); k.Lathe("WhiteStone", V(0, 0, 0), V(0, 0, 1), 20, V(0, 0, 0), V(2.3, 0, 0), V(2.3, 0.5, 0), V(1.9, 0.7, 0), V(0, 0.7, 0)); k.Colour("#2f7577"); k.Disc(CityKit.Paint, 0, 0, 0.74, 1.75, 20); k.Ring(CityKit.Brass, 0, 0, 1.75, 2.0, 0.6, 0.95, 0, 360, 20, 1); k.Ring(CityKit.Brass, 0, 0, 1.0, 1.2, 0.74, 0.95, 0, 360, 18, 0.45); k.Ball(CityKit.Brass, 0, 0, 0.8, 0.5, 0.5, 0.3, 10, 5); }
+            k.F = World0;
+        }
     }
     // Two orbits and their sun, in brass, let into the paving.
     static void Inlay(CityKit k, double[] at, double slope, double r)

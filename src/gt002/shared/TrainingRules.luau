@@ -1,24 +1,30 @@
 --!strict
--- TrainingRules: the two trials of the Gravity Institute, both in its great open chamber (tools/blender/institute_shape.py
--- says where everything in it is). Pure.
+-- TrainingRules: the three trials of the Gravity Institute, all in its great open chamber (tools/blender/institute_shape.py
+-- says where everything in it is). Pure. What stands in the chamber for a trial is no part of it: SessionPlan says it.
 --
 --   FLIGHT   from the launch pad on the western rim through five suspended rings to the landing deck across the void. While
 --            it runs, the pull on whoever flies breathes slowly: up, down, up. A ring that was missed comes back with the
 --            next breath.
 --   VECTORS  the whole chamber as one room: deck, inverted deck, the track on the western wall, both training wings, the
 --            walk. Standing on a mark announces the next face, then that one is the floor and everybody falls towards it.
+--   HOOK     from the walk around the void to three ledges above each other, every one off the hook, and down again onto the
+--            landing deck. Gravity stays where it is.
 --
--- Both can be done again and again and only the way it was done counts: finishing once is the proof, mastery takes several
+-- All can be done again and again and only the way it was done counts: finishing once is the proof, mastery takes several
 -- clean runs. Time spent in a trial earns nothing.
 
 export type Medal = "BRONZE" | "SILVER" | "GOLD"
-export type Trial = "FLIGHT" | "VECTORS"
+export type Trial = "FLIGHT" | "VECTORS" | "HOOK"
+export type Ledge = { at: Vector3, kind: "DISC", need: "HOOK", radius: number, from: Vector3 } -- an AscensionRules.Mark
 export type Pad = { at: Vector3, pull: Vector3, right: Vector3, up: Vector3, half: Vector2 }
 
 local TrainingRules = {}
 
 TrainingRules.MASTERY = 3 -- clean runs
 TrainingRules.PATIENCE = 120 -- seconds after which a run that goes nowhere ends
+TrainingRules.Modes = { "FLIGHT", "VECTORS", "HOOK" } :: { Trial }
+TrainingRules.NEAR = 40 -- studs around the void in which the chamber stays prepared for somebody
+TrainingRules.WALK = 13 -- the walk under the arches belongs to the chamber too, for whoever hooks up from it
 
 -- The chamber -----------------------------------------------------------------------------------------------------
 
@@ -80,13 +86,38 @@ TrainingRules.Vectors = {
 	seconds = { GOLD = 40, SILVER = 56 },
 }
 
+-- The hook --------------------------------------------------------------------------------------------------------
+
+local function ledge(x: number, y: number, z: number, from: Vector3): Ledge
+	return { at = at(x, y, z), kind = "DISC", need = "HOOK", radius = 5.5, from = from }
+end
+
+TrainingRules.Hook = {
+	start = at(119, 0, 40),
+	startRadius = 6,
+	marks = {
+		ledge(114.5, 26, 32, at(119, 0, 40)), -- the landing of the stair
+		ledge(77.5, 44, -65.5, at(80, 26, -34)), -- the gallery
+		ledge(57, 74, -85, at(62, 44, -78)), -- the crescent above it
+	},
+	landing = at(84, 26, -12),
+	landingRadius = 12,
+	low = 5, -- standing this far below what was reached already is a slip
+	seconds = { GOLD = 22, SILVER = 38 },
+}
+
 -- Standing on this pad, with half a stud to spare? `position` is the middle of the avatar.
 function TrainingRules.isOnPad(pad: Pad, position: Vector3): boolean
 	local offset = position - pad.at
 	return math.abs(offset:Dot(pad.right)) <= pad.half.X + 0.8 and math.abs(offset:Dot(pad.up)) <= pad.half.Y + 0.8 and -offset:Dot(pad.pull) < 4.5
 end
 
--- Where a trial can be begun: two calm places, which hold whoever stands there while the minute of the city turns.
+-- Where a trial begins, to be led there.
+function TrainingRules.startOf(trial: Trial): Vector3
+	return if trial == "FLIGHT" then TrainingRules.Flight.start elseif trial == "VECTORS" then TrainingRules.Vectors.pads[1].at else TrainingRules.Hook.start
+end
+
+-- Where a trial can be begun: three calm places, which hold whoever stands there while the minute of the city turns.
 function TrainingRules.startAt(position: Vector3): Trial?
 	local pads, flight = TrainingRules.Vectors.pads, TrainingRules.Flight
 	local offset = position - flight.start
@@ -94,14 +125,27 @@ function TrainingRules.startAt(position: Vector3): Trial?
 		return "FLIGHT"
 	end
 	offset = position - pads[1].at
-	return if offset.Y > -1 and offset.Y < 9 and Vector2.new(offset.X, offset.Z).Magnitude < flight.landingRadius then "VECTORS" else nil
+	if offset.Y > -1 and offset.Y < 9 and Vector2.new(offset.X, offset.Z).Magnitude < flight.landingRadius then
+		return "VECTORS"
+	end
+	offset = position - TrainingRules.Hook.start
+	return if offset.Y > -1 and offset.Y < 9 and Vector2.new(offset.X, offset.Z).Magnitude < TrainingRules.Hook.startRadius then "HOOK" else nil
+end
+
+-- Is somebody who does this trial still in its room? The hook is learned from the walk around the void.
+function TrainingRules.isInTrial(trial: Trial, position: Vector3): boolean
+	return TrainingRules.isInChamber(position, if trial == "HOOK" then TrainingRules.WALK else nil)
 end
 
 -- Results ---------------------------------------------------------------------------------------------------------
 
 -- `slips`: landings beside a pad, or turns that were needed again. Gold is only for a run without any.
+function TrainingRules.limitsOf(trial: Trial): { GOLD: number, SILVER: number }
+	return if trial == "FLIGHT" then TrainingRules.Flight.seconds elseif trial == "VECTORS" then TrainingRules.Vectors.seconds else TrainingRules.Hook.seconds
+end
+
 function TrainingRules.medal(trial: Trial, seconds: number, slips: number): Medal
-	local limits = if trial == "FLIGHT" then TrainingRules.Flight.seconds else TrainingRules.Vectors.seconds
+	local limits = TrainingRules.limitsOf(trial)
 	return if seconds <= limits.GOLD and slips == 0 then "GOLD" elseif seconds <= limits.SILVER then "SILVER" else "BRONZE"
 end
 

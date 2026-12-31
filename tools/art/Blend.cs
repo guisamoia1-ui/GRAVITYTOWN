@@ -37,7 +37,7 @@ public static class Blend
             {
                 double[] p = f.Point(new double[] { BitConverter.ToSingle(raw, at), BitConverter.ToSingle(raw, at + 4), BitConverter.ToSingle(raw, at + 8) }); double a = (sbyte)raw[at + 12] / 127.0, b = (sbyte)raw[at + 13] / 127.0, c = (sbyte)raw[at + 14] / 127.0;
                 to.Positions.Add(new float[] { (float)p[0], (float)p[1], (float)p[2] }); to.Normals.Add(new float[] { (float)(r[0] * a + u[0] * b + w[0] * c), (float)(r[1] * a + u[1] * b + w[1] * c), (float)(r[2] * a + u[2] * b + w[2] * c) });
-                to.Uvs.Add(new float[] { BitConverter.ToSingle(raw, at + 16), BitConverter.ToSingle(raw, at + 20) }); to.Colors.Add(Shaded(Pale.Contains(material), raw[at + 24], raw[at + 25], raw[at + 26]));
+                to.Uvs.Add(new float[] { BitConverter.ToSingle(raw, at + 16), BitConverter.ToSingle(raw, at + 20) }); byte[] tone = Shaded(Pale.Contains(material), raw[at + 24], raw[at + 25], raw[at + 26]); if (raw[at + 27] < 255) { tone[3] = raw[at + 27]; to.HasAlpha = true; } to.Colors.Add(tone);
             }
             for (int i = 0; i < faces; i++, at += 12) to.Triangles.Add(new int[] { BitConverter.ToInt32(raw, at) + first, BitConverter.ToInt32(raw, at + 4) + first, BitConverter.ToInt32(raw, at + 8) + first });
         }

@@ -17,6 +17,8 @@ function Adventure.start()
 	require(script.Ascension).start()
 	require(script.Party).start()
 	require(script.Encounters).start()
+	require(script.OrbitalPulse).start()
+	require(script.Discovery).start()
 end
 
 return Adventure

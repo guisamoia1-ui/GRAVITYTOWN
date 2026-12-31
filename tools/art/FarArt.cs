@@ -36,7 +36,7 @@ public static partial class OldUptown
         foreach (WardModule m in plan.Modules)
         {
             if (m.Live) continue; k.F = KitFrame.Facing(m.P[0], m.P[1], m.P[2], m.Yaw, false); if (m.Roll != 0) k.F = Rolled(k.F, m.Roll); double w = m.S[0], h = m.S[1];
-            if (Blend.Has(m.Name)) { if (Blend.HasFar(m.Name) && !Villa.Kinds.ContainsKey(m.Name)) Shape(k, m.Name + ".far", k.F, m.S); else if (m.Name.StartsWith("Fall")) Shape(k, m.Name, k.F, m.S); Weigh(k, "far module " + m.Name); continue; }
+            if (Blend.Has(m.Name)) { if (Blend.HasFar(m.Name) && !Villa.Kinds.ContainsKey(m.Name)) Shape(k, m.Name + ".far", k.F, m.S, Coarse.Beyond(m.Name)); else if (m.Name.StartsWith("Fall")) Shape(k, m.Name, k.F, m.S); Weigh(k, "far module " + m.Name); continue; }
             if (m.Name.StartsWith("Wild")) { if (m.Name.StartsWith("WildRock") || m.Name == "WildFlowers") continue; FarTree(k, "Tree" + m.Name.Substring(4), w * 1.1, h); Weigh(k, "far module Wild"); continue; }
             if (m.Name.StartsWith("Tree")) { FarTree(k, m.Name, w, h); Weigh(k, "far module " + m.Name); continue; }
             if (m.Name == "PalmPot" || m.Name == "LanternTree") { k.Box(CityKit.Wood, -0.4 * w, 0, -0.4 * w, 0.4 * w, 6 * h, 0.4 * w, "td"); k.Ball(CityKit.Leaf, 0, 9 * h, 0, 4.6 * w, 3.2 * h, 4.6 * w, 6, 4); }
@@ -73,10 +73,15 @@ public static partial class OldUptown
     // A model of Blender as it is, somewhere in a bigger drawing.
     static readonly Dictionary<string, CityKit> shapes = new Dictionary<string, CityKit>();
     static CityKit ShapeOf(string name) { CityKit from; if (!shapes.TryGetValue(name, out from)) { from = new CityKit(); from.F = KitFrame.Facing(0, 0, 0, 0, false); Blend.Into(from, name); shapes[name] = from; } return from; }
-    static void Shape(CityKit k, string name, KitFrame f, double[] s) { foreach (KeyValuePair<string, GltfMesh> e in ShapeOf(name).Meshes) Take(k, e.Key, e.Value, f, s); }
+    static void Shape(CityKit k, string name, KitFrame f, double[] s) { Shape(k, name, f, s, 0); }
+    static void Shape(CityKit k, string name, KitFrame f, double[] s, double cube)
+    {
+        CityKit from = ShapeOf(name); if (cube > 0) { string key = name + "~"; if (!shapes.ContainsKey(key)) shapes[key] = Coarse.Of(from, cube); from = shapes[key]; }
+        foreach (KeyValuePair<string, GltfMesh> e in from.Meshes) Take(k, e.Key, e.Value, f, s);
+    }
     static void Take(CityKit k, string material, GltfMesh from, KitFrame f, double[] s)
     {
-        GltfMesh to; if (!k.Meshes.TryGetValue(material, out to)) { to = new GltfMesh(); to.HasColor = from.HasColor; k.Meshes[material] = to; } int first = to.Positions.Count;
+        GltfMesh to; if (!k.Meshes.TryGetValue(material, out to)) { to = new GltfMesh(); to.HasColor = from.HasColor; k.Meshes[material] = to; } to.HasAlpha |= from.HasAlpha; int first = to.Positions.Count;
         for (int i = 0; i < from.Positions.Count; i++) { float[] p = from.Positions[i], n = from.Normals[i]; double[] q = f.Point(V(p[0] * s[0], p[1] * s[1], p[2] * s[2])); double[] r = f.R, u = f.U, w = f.W; to.Positions.Add(new float[] { (float)q[0], (float)q[1], (float)q[2] }); to.Normals.Add(new float[] { (float)(r[0] * n[0] + u[0] * n[1] + w[0] * n[2]), (float)(r[1] * n[0] + u[1] * n[1] + w[1] * n[2]), (float)(r[2] * n[0] + u[2] * n[1] + w[2] * n[2]) }); to.Uvs.Add(from.Uvs[i]); if (from.HasColor) to.Colors.Add(from.Colors[i]); }
         foreach (int[] t in from.Triangles) to.Triangles.Add(new int[] { t[0] + first, t[1] + first, t[2] + first });
     }
@@ -91,7 +96,7 @@ public static partial class OldUptown
             byte[] c; if (name == "Glass") c = new byte[] { 132, 176, 178, 255 }; else if (name == "Recess") c = new byte[] { 118, 106, 90, 255 }; else if (!CityKit.Colours.TryGetValue(name, out c)) c = new byte[] { 190, 180, 165, 255 };
             // up close the grain of a material takes some of its light away; without that a far ward is a white cut-out
             double dim = name == "WhiteStone" || name == "WhiteAshlar" ? 0.8 : name == "Stone" || name == "Ashlar" ? 0.88 : 0.93; c = name == "Fall" ? new byte[] { 226, 242, 247, 255 } : new byte[] { (byte)(c[0] * dim), (byte)(c[1] * dim), (byte)(c[2] * Math.Min(1, dim + 0.02)), 255 };
-            GltfMesh m = e.Value; if (!m.HasColor) { m.HasColor = true; m.Colors.Clear(); for (int i = 0; i < m.Positions.Count; i++) m.Colors.Add(c); } Take(k, CityKit.Paint, Large(m, 3), none, one);
+            GltfMesh m = e.Value; if (!m.HasColor) { m.HasColor = true; m.Colors.Clear(); for (int i = 0; i < m.Positions.Count; i++) m.Colors.Add(c); } if (name == "Fall") { m = Large(m, 200); if (m.Triangles.Count > 0) Take(k, name, m, none, one); continue; } /* the great falls stay water, with soft borders */ Take(k, CityKit.Paint, Large(m, 3), none, one);
         }
         return k;
     }

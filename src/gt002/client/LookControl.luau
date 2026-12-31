@@ -49,6 +49,7 @@ local LookControl = {}
 -- Small things and the fittings of the houses are drawn up to this many studs, and less far when they stand in another ward
 -- than the avatar.
 LookControl.ABROAD_STUDS = 100
+LookControl.AWAY = "Away" -- on a part that another shape of the same thing stands in for just now (WardArt)
 local OWN_STUDS = 140
 local FITTINGS = { Metals = true, Bronzes = true, Leaves = true, Shade = true, Foliage = true, Paint = true, Woods = true, Glazing = true, CanvasStripeTeal = true, CanvasStripeCopper = true, LowCloths = true }
 local LANDMARKS = { ClockTower = true, Ironwork = true, SquareNet = true, Airship = true }
@@ -209,7 +210,7 @@ end
 local function applyShadows()
 	local shadows = Quality.getLook().shadows
 	for part in casters do
-		if part.Parent then
+		if part.Parent or part:GetAttribute(LookControl.AWAY) then
 			part.CastShadow = shadows
 		else
 			casters[part] = nil

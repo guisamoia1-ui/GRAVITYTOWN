@@ -36,11 +36,11 @@
         "Technology": "Unified",
         "LightingStyle": "Realistic",
         "PrioritizeLightingQuality": false,
-        "Ambient": [0.65, 0.565, 0.545],
-        "OutdoorAmbient": [0.58, 0.53, 0.555],
-        "Brightness": 2.6,
+        "Ambient": [0.46, 0.44, 0.49],
+        "OutdoorAmbient": [0.47, 0.47, 0.57],
+        "Brightness": 2.25,
         "ColorShift_Top": [0.13, 0.1, 0.02],
-        "EnvironmentDiffuseScale": 0.25,
+        "EnvironmentDiffuseScale": 0.3,
         "EnvironmentSpecularScale": 0.6,
         "ClockTime": 14.15,
         "GeographicLatitude": 62,
@@ -61,7 +61,7 @@
       },
       "CanonGrade": {
         "$className": "ColorCorrectionEffect",
-        "$properties": { "Saturation": 0.06, "Contrast": 0.12, "TintColor": [1, 0.99, 0.955] }
+        "$properties": { "Saturation": 0.1, "Contrast": 0.15, "TintColor": [1, 0.99, 0.955] }
       },
       "SunRays": {
         "$className": "SunRaysEffect",
@@ -109,6 +109,7 @@
       "TrialTestServer": { "$path": "tests/gtb/integration/TrialServer.server.luau" },
       "PartyTestServer": { "$path": "tests/gtreset/integration/PartyServer.server.luau" },
       "ReturnTestServer": { "$path": "tests/gtreset/integration/ReturnServer.server.luau" },
+      "LivingTestServer": { "$path": "tests/gtreset/integration/LivingServer.server.luau" },
       "WorldTestServer": { "$path": "tests/gtw/integration/WorldServer.server.luau" },
         "WorldTestHands": { "$path": "tests/gtw/integration/WorldHands.luau" }
     },
@@ -153,6 +154,7 @@
         "SidesTestClient": { "$path": "tests/gtd/integration/SidesClient.client.luau" },
         "TrialTestClient": { "$path": "tests/gtb/integration/TrialClient.client.luau" },
         "PartyTestClient": { "$path": "tests/gtreset/integration/PartyClient.client.luau" },
+        "LivingTestClient": { "$path": "tests/gtreset/integration/LivingClient.client.luau" },
         "WorldTestClient": { "$path": "tests/gtw/integration/WorldClient.client.luau" },
         "WorldTestKit": { "$path": "tests/gtw/integration/WorldKit.luau" },
         "WorldTestScenes": { "$path": "tests/gtw/integration/Scenes", "FLOW": { "$path": "tests/gtb/integration/Scenes/FLOW.luau" }, "HOOK": { "$path": "tests/gtb/integration/Scenes/HOOK.luau" }, "HARNESS": { "$path": "tests/gtb/integration/Scenes/HARNESS.luau" }, "CONVERGENCE": { "$path": "tests/gtb/integration/Scenes/CONVERGENCE.luau" } },

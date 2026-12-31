@@ -34,10 +34,32 @@ local REACH = 95 -- nobody strolls farther than this from cover
 local RING_SHARE = 0.5 -- of those outside, so many hold a ring although a roof would be in reach
 local OUTSIDE_SHARE = 0.65 -- while gravity points down, so many of those who appear are out under the sky if there is room
 local RING_STUDS = 34
+local SHADE_STUDS = { LOW = 0, BALANCED = 45, HIGH = 65 } -- only those near the eye cast a shadow: each is six moving meshes
 local CLEAR, SOLID = 4.5, 7.5 -- studs from the eye: closer than the first nobody is drawn, beyond the second in full
 local ARM, SHOULDER = 1.86, 3.8
 local SWING_SECONDS = 1.3
 local KINDS = 8 -- roles; every role has two sets of colours
+-- People with a trade (board GT-R03-NPC-01): their kind is the place in this list behind the sixteen citizens. In a ward
+-- that has some, TRADE_SHARE of those who walk there are of it: agents at the Institute, crews in the harbour.
+local CAST = { "AgentA", "AgentB", "AgentC", "CadetA", "CadetB", "NavigatorA", "NavigatorB", "ResearcherA", "ResearcherB", "MerchantA", "MerchantB", "MerchantC", "GardenerA", "GardenerB" }
+local TRADE_SHARE = 0.55
+local TRADES = {
+	GRAVITY_INSTITUTE = { 1, 2, 3, 4, 5, 4, 5 },
+	WHITE_STAIRS = { 1, 3, 4 },
+	CLOCKGATE = { 10, 11, 12 },
+	OBSERVATORY_QUAY = { 8, 9 },
+	LONG_PIER = { 6, 7 },
+	TRAMSHED = { 6, 12 },
+	BONDED_STORES = { 10, 7 },
+	RIGGERS_REST = { 6, 7 },
+	GLASSHOUSE_TERRACES = { 13, 14 },
+	APOTHECARY_WALK = { 13, 14, 9 },
+	KITE_GREEN = { 13, 14 },
+	WATERSTAIR = { 14, 12 },
+	ROOFLINE = { 10, 11 },
+	CHIMNEY_ROW = { 11, 12 },
+	MILLRACE = { 10, 12 },
+} :: { [string]: { number } }
 
 -- Who walks where, by role: 0 porter, 1 lady, 2 gentleman, 3 grocer, 4 messenger, 5 docker, 6 clerk, 7 gardener.
 local CROWDS = {
@@ -49,7 +71,7 @@ local CROWDS = {
 	THE_DIVIDE = { 4, 0, 3, 5, 2, 1, 4, 5 },
 } :: { [string]: { number } }
 
-type Figure = { kind: number, limbs: { [string]: BasePart }, rests: { [string]: CFrame }, pivots: { [string]: CFrame }, load: BasePart?, loadKind: string? }
+type Figure = { shade: boolean?, kind: number, limbs: { [string]: BasePart }, rests: { [string]: CFrame }, pivots: { [string]: CFrame }, load: BasePart?, loadKind: string? }
 type Mode = "WALK" | "PAUSE" | "ALARM" | "HURRY" | "GRIP" | "HOLD" | "WORK" | "BACK"
 type Spot = { place: Vector3, facing: number, act: string, trade: number, ward: string, id: string }
 type Citizen = {
@@ -115,7 +137,7 @@ local function figureOf(kind: number): Figure?
 	if free and #free > 0 then
 		return table.remove(free)
 	end
-	local ok, meshes = pcall(UptownArt.getMeshes, `Citizen{kind}`)
+	local ok, meshes = pcall(UptownArt.getMeshes, CAST[kind - KINDS * 2 + 1] or `Citizen{kind}`)
 	if not ok then
 		if not warned then
 			warned = true
@@ -126,7 +148,7 @@ local function figureOf(kind: number): Figure?
 	local figure: Figure = { kind = kind, limbs = {}, rests = {}, pivots = {} }
 	for _, mesh in meshes do
 		local part = mesh:Clone()
-		part.CastShadow = true
+		part.CastShadow = false
 		figure.limbs[part.Name] = part
 		figure.rests[part.Name] = mesh.CFrame
 		figure.pivots[part.Name] = mesh.CFrame * mesh.PivotOffset
@@ -301,14 +323,16 @@ local function appear(person: Citizen, eye: CFrame, dry: boolean): boolean
 			if not crowded then
 				local ward = net.ward[index]
 				local crowd = CROWDS[if CityMap.Wards[ward] then CityMap.Wards[ward].district else ""] or CROWDS.OLD_UPTOWN
-				local kind = crowd[random:NextInteger(1, #crowd)] + (if dice() < 0.5 then KINDS else 0)
+				local trades = TRADES[ward]
+				local kind = if trades and dice() < TRADE_SHARE then KINDS * 2 - 1 + trades[random:NextInteger(1, #trades)] else crowd[random:NextInteger(1, #crowd)] + (if dice() < 0.5 then KINDS else 0)
+				local plain = kind < KINDS * 2
 				person.building = true
 				person.at, person.position = index, net.at[index]
 				person.floor = nil
 				person.pace, person.side = 0.88 + dice() * 0.26, 0.4 + dice() * 1.1
 				person.size = 0.94 + dice() * 0.12
 				person.step, person.speed, person.swing = dice() * 6, 0, 0
-				person.loads = kind % KINDS ~= 1 and kind % KINDS ~= 2 and dice() < (if kind % KINDS == 0 or kind % KINDS == 5 then 0.55 else 0.3)
+				person.loads = plain and kind % KINDS ~= 1 and kind % KINDS ~= 2 and dice() < (if kind % KINDS == 0 or kind % KINDS == 5 then 0.55 else 0.3)
 				person.facing = dice() * math.pi * 2
 				nextStroll(person, dry)
 				task.spawn(function()
@@ -803,6 +827,13 @@ function Citizens.start()
 						if (person.mode == "WALK" or person.mode == "HURRY") and far < 90 and (frame + index) % 4 == 0 then -- feet on the steps of a stair
 							local hit = workspace:Raycast(person.position + Vector3.new(0, 3, 0), Vector3.new(0, -6, 0), rayParams)
 							person.floor = if hit then (person.floor or hit.Position.Y) + (hit.Position.Y - (person.floor or hit.Position.Y)) * 0.6 else nil
+						end
+						local shade = far < SHADE_STUDS[Quality.getLevel()] + (if figure.shade then 6 else 0)
+						if shade ~= figure.shade then
+							figure.shade = shade
+							for _, limb in figure.limbs do
+								limb.CastShadow = shade
+							end
 						end
 						pose(person, figure, now, avatar, parts, frames)
 						draw(person, Citizens.veiled(eye, person.position, if person.ring then 9 else 5.5))
