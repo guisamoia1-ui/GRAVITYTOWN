@@ -1,0 +1,14 @@
+{
+ "name": "GT_IvoryPlaster",
+ "kind": "tile",
+ "about": "smooth ivory plaster and cut trim, GT-RESET02 03-KIT C",
+ "generator": "tools/blender/textures.py",
+ "studsPerTile": 6,
+ "resolution": 1024,
+ "baseMaterial": "Plaster",
+ "maps": [
+  "IvoryPlaster_Color.jpg",
+  "IvoryPlaster_Normal.jpg",
+  "IvoryPlaster_Roughness.jpg"
+ ]
+}

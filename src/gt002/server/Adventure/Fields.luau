@@ -27,18 +27,18 @@ local function take(player: Player, owner: string): boolean
 	return true
 end
 
--- This pull from `since` on, and `coming` from `at` on. Everything in simulation time.
-function Fields.turn(player: Player, owner: string, kind: LocalField.Kind, pull: Vector3, coming: Vector3, since: number, at: number): boolean
+-- This pull from `since` on, and `coming` from `at` on, no faster than `pace`. Everything in simulation time.
+function Fields.turn(player: Player, owner: string, kind: LocalField.Kind, pull: Vector3, coming: Vector3, since: number, at: number, pace: number?): boolean
 	if not take(player, owner) then
 		return false
 	end
-	LocalField.write(player, kind, pull, coming, since, at)
+	LocalField.write(player, kind, pull, coming, since, at, pace)
 	return true
 end
 
 -- This pull until further notice.
-function Fields.steady(player: Player, owner: string, kind: LocalField.Kind, pull: Vector3, since: number): boolean
-	return Fields.turn(player, owner, kind, pull, pull, since, 0)
+function Fields.steady(player: Player, owner: string, kind: LocalField.Kind, pull: Vector3, since: number, pace: number?): boolean
+	return Fields.turn(player, owner, kind, pull, pull, since, 0, pace)
 end
 
 function Fields.drop(player: Player, owner: string)

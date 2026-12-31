@@ -24,6 +24,7 @@ public partial class WardCheck
         plan = p;
         foreach (WardPiece q in p.Pieces) { if (q.Solid) { solids.Add(q); double[] r = q.Reach(0); for (int a = 0; a < 3; a++) { low[a] = Math.Min(low[a], q.F.O[a] - r[a]); high[a] = Math.Max(high[a], q.F.O[a] + r[a]); } } if (q.Kind == "ZONE") zones.Add(q); }
         for (int a = 0; a < 3; a++) { low[a] -= 8; high[a] += 8; }
+        if (p.OnIsle && p.Land != null) { HashSet<string> own = new HashSet<string>(); foreach (WardPiece q in p.Pieces) if (q.Name == "Column") own.Add(Text(q.F.O)); foreach (WardPiece q in WardPlan.Columns(p.Land)) if (!own.Contains(Text(q.F.O)) && q.F.O[0] > low[0] && q.F.O[0] < high[0] && q.F.O[1] > low[1] && q.F.O[1] < high[1] && q.F.O[2] > low[2] && q.F.O[2] < high[2]) solids.Add(q); } // those of the next ward, at the gates
         if (around != null) solids.AddRange(around);
         nx = (int)((high[0] - low[0]) / Step) + 1; ny = (int)((high[1] - low[1]) / Step) + 1; nz = (int)((high[2] - low[2]) / Step) + 1;
         if ((long)nx * ny * nz > 1500000000L) throw new InvalidOperationException("the ward is too large to check in one go");
@@ -122,7 +123,7 @@ public partial class WardCheck
     public void Reachable()
     {
         Array.Clear(grid, 0, grid.Length);
-        List<WardPiece> all = new List<WardPiece>(solids); foreach (WardPoint p in plan.Points) if (p.Kind == "PERSON") all.Add(Body(p));
+        List<WardPiece> all = new List<WardPiece>(solids); foreach (WardPoint p in plan.Points) if (p.Kind == "PERSON") all.Add(Body(p)); else if (p.Kind == "ANCHOR" && plan.OnIsle) all.Add(new WardPiece { Kind = "BOX", Name = p.Id, F = KitFrame.Facing(p.P[0], p.P[1] - 1.8, p.P[2], 0, false), X = 1, Y = 2.7, Z = 1 }); // and the post of a ring
         foreach (WardPiece s in all) Mark(s, 1.15, 0.9, Solid);
         foreach (WardPiece s in all) if (s.Kind != "FLOOR" && s.Kind != "RAMP") { Narrow(s, 2, 0, Tight); bodies.Add(s); } else if (s.Kind == "RAMP") Narrow(s, 2.5, 2.5, Slope); // its end is a lip of cubes that is not there
         // where one can stand under cover: something below, room for the head above

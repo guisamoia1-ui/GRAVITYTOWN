@@ -19,9 +19,9 @@ local Audio = require(script.Parent.Audio)
 local Nudge = require(script.Parent.Nudge)
 local Quality = require(script.Parent.Quality)
 
-local CORE = Vector3.new(40, 214, -330) -- above the first body (horizon.json), as high as the roofs of the upper town
+local CORE = Vector3.new(0, 235, -630) -- the Orbital Heart (art/districts/horizon.json)
 local SPEED, REACH = 880, 1500 -- studs a second, studs
-local FIRST = 46 -- studs: the ring is born around the core
+local FIRST = 60 -- studs: the ring is born around the core
 local ARCS = 16
 local WIDE = 13 -- studs from edge to edge of the band
 local AMBER, TEAL = Color3.fromRGB(255, 190, 96), Color3.fromRGB(120, 240, 222)
@@ -99,22 +99,18 @@ local function newRing()
 	hub.Anchored, hub.Transparency, hub.Size, hub.Position = true, 1, Vector3.one, CORE
 	hub.CanCollide, hub.CanQuery, hub.CanTouch, hub.CastShadow = false, false, false, false
 	hub.Parent = ringFolder
-	local points: { Attachment } = {}
-	for index = 1, ARCS do
-		local point = Instance.new("Attachment")
-		point.Name = tostring(index)
-		point.Parent = hub
-		table.insert(points, point)
-	end
 	for index = 1, ARCS do
 		local beam = Instance.new("Beam")
-		beam.Attachment0, beam.Attachment1 = points[index], points[index % ARCS + 1]
+		local from, to = Instance.new("Attachment"), Instance.new("Attachment")
+		from.Name, to.Name = index .. "a", index .. "b"
+		from.Parent, to.Parent = hub, hub
+		beam.Attachment0, beam.Attachment1 = from, to
 		beam.FaceCamera = true
-		beam.Segments = 12
+		beam.Segments = 20
 		beam.LightEmission, beam.LightInfluence, beam.Brightness = 1, 0, 2.2
 		beam.Enabled = false
 		beam.Parent = hub
-		table.insert(ring, { beam = beam, from = points[index], to = points[index % ARCS + 1] })
+		table.insert(ring, { beam = beam, from = from, to = to })
 	end
 	ringFolder.Parent = workspace
 end
@@ -133,12 +129,14 @@ local function drawRing(now: number)
 		return
 	end
 	local step = math.pi * 2 / ARCS
-	local bow = 4 / 3 * math.tan(step / 4) * radius -- the handle of a curve that follows a circle
+	local lap = step / 40 -- every arc runs a little over the next one: the band has no seam
+	local bow = 4 / 3 * math.tan((step + lap * 2) / 4) * radius -- the handle of a curve that follows a circle
 	local clearness = NumberSequence.new(1 - 0.85 * clear)
 	for index, arc in ring do
-		local angle = (index - 1) * step
-		local out = Vector3.new(math.cos(angle), 0, math.sin(angle))
-		arc.from.CFrame = CFrame.fromMatrix(out * radius, Vector3.new(-math.sin(angle), 0, math.cos(angle)), Vector3.yAxis)
+		for point, angle in { [arc.from] = (index - 1) * step - lap, [arc.to] = index * step + lap } do
+			local out = Vector3.new(math.cos(angle), 0, math.sin(angle))
+			point.CFrame = CFrame.fromMatrix(out * radius, Vector3.new(-math.sin(angle), 0, math.cos(angle)), Vector3.yAxis)
+		end
 		arc.beam.CurveSize0, arc.beam.CurveSize1 = bow, bow
 		arc.beam.Width0, arc.beam.Width1 = WIDE, WIDE
 		arc.beam.Transparency = clearness

@@ -1,0 +1,14 @@
+{
+ "name": "GT_GlazedTiles",
+ "kind": "tile",
+ "about": "scalloped glazed tiles of the roofs and domes, GT-RESET02 03-KIT C",
+ "generator": "tools/blender/textures.py",
+ "studsPerTile": 6,
+ "resolution": 1024,
+ "baseMaterial": "Slate",
+ "maps": [
+  "GlazedTiles_Color.jpg",
+  "GlazedTiles_Normal.jpg",
+  "GlazedTiles_Roughness.jpg"
+ ]
+}

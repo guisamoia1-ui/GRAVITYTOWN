@@ -17,7 +17,7 @@ public static partial class OldUptown
         {
             case "isle.street": StreetArt(k, plan, (IsleStreet)p.More["street"]); break;
             case "isle.place": PlaceArt(k, plan, (IsleNode)p.More["node"], s); break;
-            case "isle.lane": LaneArt(k, (IsleLine)p.More["line"], (double)p.More["from"], (double)p.More["to"], (double)p.More["side"], (double)p.More["half"], (List<double[]>)p.More["columns"], (string)p.More["style"], (string)p.More["closed"] == "True"); break;
+            case "isle.lane": LaneArt(k, (IsleLine)p.More["line"], (double)p.More["side"], (double)p.More["half"], (int)p.More["street"], (List<double[]>)p.More["bays"], (string)p.More["style"], (string)p.More["closed"] == "True"); break;
             case "isle.basins": if (p.More.TryGetValue("street", out v)) BasinArt(k, (IsleStreet)v); break;
         }
         k.F = World0;
@@ -42,13 +42,19 @@ public static partial class OldUptown
                 {
                     if (!stair || distant) { k.Face(of[c], P3(was[c], 0), P3(was[c + 1], 0), P3(row[c + 1], 0), P3(row[c], 0)); continue; }
                     double a = (was[c][1] + row[c][1]) / 2, b = (was[c + 1][1] + row[c + 1][1]) / 2, y = (a + b) / 2; double[] q0 = V(was[c][0], y, was[c][2]), q1 = V(was[c + 1][0], y, was[c + 1][2]), q2 = V(row[c + 1][0], y, row[c + 1][2]), q3 = V(row[c][0], y, row[c][2]); k.Face(of[c], q0, q1, q2, q3); // a tread; its riser stands at the lower end
-                    double next = Math.Abs(row[c][1] - was[c][1]); if (next < 0.02) continue; if (row[c][1] > was[c][1]) k.Face("WhiteStone", V(q1[0], y - next, q1[2]), V(q0[0], y - next, q0[2]), q0, q1); else k.Face("WhiteStone", V(q3[0], y - next, q3[2]), V(q2[0], y - next, q2[2]), q2, q3);
+                    double next = Math.Abs(row[c][1] - was[c][1]); if (next < 0.02) continue; if (row[c][1] > was[c][1]) k.Face("WhiteStone", V(q0[0], y - next, q0[2]), V(q1[0], y - next, q1[2]), q1, q0); else k.Face("WhiteStone", V(q2[0], y - next, q2[2]), V(q3[0], y - next, q3[2]), q3, q2);
                 }
                 int e = cut.Count - 1; double mid = (from[0] + (till[0] - from[0]) * (i - 0.5) / n); Flank(k, plan, was[0], row[0], 1, OnBridgeAt(s, mid)); Flank(k, plan, row[e], was[e], 1, OnBridgeAt(s, mid));
             }
             was = row;
         }
-        foreach (double[] b in s.Bridges) BridgeArt(k, s, b); if (distant) return;
+        foreach (bool last in new bool[] { false, true }) // up to the round kerb of the place, which curves away from the first and last row
+        {
+            IsleNode at = last ? s.To : s.From; double[] e0 = l.At(last ? all : 0), e1 = l.At(last ? Math.Max(0, all - 3) : Math.Min(all, 3)); double dx = e0[0] - e1[0], dz = e0[2] - e1[2], d = Math.Sqrt(dx * dx + dz * dz); if (d < 0.1) continue; dx /= d; dz /= d; double[][] outer = new double[cut.Count][], inner = new double[cut.Count][];
+            for (int c = 0; c < cut.Count; c++) { double[] p = l.Off(last ? till[c] : from[c], cut[c]); double rx = p[0] - at.X, rz = p[2] - at.Z, b = rx * dx + rz * dz, q = rx * rx + rz * rz - (at.R + 0.05) * (at.R + 0.05), t = q <= 0 || b * b < q ? 0 : Math.Min(14, -b - Math.Sqrt(b * b - q)); outer[c] = p; inner[c] = t <= 0.03 ? null : V(p[0] + dx * t, at.Y + 0.01, p[2] + dz * t); }
+            for (int c = 0; c + 1 < cut.Count; c++) { if (inner[c] == null && inner[c + 1] == null) continue; double[] a = inner[c] ?? P3(outer[c], 0), b = inner[c + 1] ?? P3(outer[c + 1], 0); if (last) k.Face(of[c], P3(outer[c], 0), P3(outer[c + 1], 0), b, a); else k.Face(of[c], a, b, P3(outer[c + 1], 0), P3(outer[c], 0)); }
+        }
+        foreach (double[] b in s.Bridges) if (WardPlan.IsViaduct(s, b)) ViaductArt(k, s, b); else BridgeArt(k, s, b); if (distant) return;
         if (!stair && s.Wide >= 26 && s.Kind != "grand") for (double a = 24; a < all - 18; a += 44) { double[] q = l.Off(a, lanes.Count == 1 ? -lanes[0][1] * s.CoverWide / 2 : 0); double slope = (l.At(a + 3)[1] - l.At(a - 3)[1]) / 6; Inlay(k, q, slope, 5.2); }
     }
     static bool OnBridgeAt(IsleStreet s, double a) { foreach (double[] b in s.Bridges) if (a > b[0] - 2 && a < b[1] + 2) return true; return false; }
@@ -85,7 +91,7 @@ public static partial class OldUptown
         for (int i = 0; i < m; i++)
         {
             double g0 = i * 2 * Math.PI / m, g1 = (i + 1) * 2 * Math.PI / m, gm = (g0 + g1) / 2, x = n.X + Math.Cos(gm) * (r + 3), z = n.Z + Math.Sin(gm) * (r + 3), deep = plan.Land.LandAt(x, z) ? Math.Max(3.5, Math.Min(30, plan.Land.Drop(x, z, n.Y) + 3)) : 24; double[] a = V(n.X + Math.Cos(g0) * r, n.Y, n.Z + Math.Sin(g0) * r), b = V(n.X + Math.Cos(g1) * r, n.Y, n.Z + Math.Sin(g1) * r);
-            k.Face("IvoryStone", P3(b, -deep), P3(a, -deep), P3(a, -0.8), P3(b, -0.8)); double o = (r + 0.35) / r; double[] a1 = V(n.X + Math.Cos(g0) * r * o, n.Y, n.Z + Math.Sin(g0) * r * o), b1 = V(n.X + Math.Cos(g1) * r * o, n.Y, n.Z + Math.Sin(g1) * r * o); k.Face("WhiteStone", P3(b1, -0.9), P3(a1, -0.9), P3(a1, 0.05), P3(b1, 0.05)); k.Face("WhiteStone", P3(a, 0.05), P3(b, 0.05), P3(b1, 0.05), P3(a1, 0.05)); if (distant || deep < 9 || i % 2 == 1) continue;
+            k.Face("IvoryStone", P3(b, -deep), P3(a, -deep), P3(a, -0.8), P3(b, -0.8)); double o = (r + 0.35) / r; double[] a1 = V(n.X + Math.Cos(g0) * r * o, n.Y, n.Z + Math.Sin(g0) * r * o), b1 = V(n.X + Math.Cos(g1) * r * o, n.Y, n.Z + Math.Sin(g1) * r * o); k.Face("WhiteStone", P3(b1, -0.9), P3(a1, -0.9), P3(a1, 0.05), P3(b1, 0.05)); k.Face("WhiteStone", P3(a, 0), P3(b, 0), P3(b1, 0.05), P3(a1, 0.05)); if (distant || deep < 9 || i % 2 == 1) continue;
             k.F = new KitFrame(a[0], a[1], a[2], V(0, 1, 0), V(Math.Cos(g0), 0, Math.Sin(g0))); k.Box("IvoryStone", -0.8, -deep, 0, 0.8, -1.4, 0.9, "bdt"); k.Box("WhiteStone", -1, -1.9, 0, 1, -1.2, 1.15, "b"); k.F = World0;
         }
         if (distant) return; k.F = FlatAt(n.X, n.Y, n.Z); k.Ring(CityKit.Brass, 0, 0, lane - 1.6, lane - 1.35, 0, 0.05, 0, 360, m, 1);
@@ -94,44 +100,58 @@ public static partial class OldUptown
         k.F = World0;
     }
 
+    // --- models that follow a line ---------------------------------------------------------------------------------------------------------
+
+    static readonly Dictionary<string, CityKit> bendable = new Dictionary<string, CityKit>();
+    // A model of Blender along a line: its x from `x0` to `x1` becomes the way from `a0` to `a1` (against the line when `turn` is -1),
+    // its z the way beside the line, `side` + turn * z * `deep`; heights are kept. Only what lies between `x0 + keep` and `x1 - keep` is
+    // stretched, so columns keep their shape.
+    static void Bend(CityKit k, string model, IsleLine l, double a0, double a1, int turn, double side, double x0, double x1, double keep, double deep, double lift, bool closed)
+    {
+        double turned = Math.Abs(Heading(l, a0, closed) - Heading(l, a1, closed)) % 360; if (turned > 180) turned = 360 - turned; int cuts = Math.Min(6, (int)Math.Round(turned / 12)); string key = model + "/" + cuts;
+        CityKit from; if (!bendable.TryGetValue(key, out from)) { from = new CityKit(); from.F = World0; Blend.Into(from, model); for (int i = 1; i < cuts; i++) foreach (GltfMesh whole in from.Meshes.Values) Slice(whole, x0 + keep + (x1 - x0 - 2 * keep) * i / cuts); bendable[key] = from; } double free = x1 - x0 - 2 * keep, want = a1 - a0 - 2 * keep, by = free > 0.01 ? want / free : 1, all = l.Length;
+        foreach (KeyValuePair<string, GltfMesh> mesh in from.Meshes)
+        {
+            GltfMesh m = mesh.Value, to; if (!k.Meshes.TryGetValue(mesh.Key, out to)) { to = new GltfMesh(); k.Meshes[mesh.Key] = to; } if (!to.HasColor) { to.HasColor = true; to.Colors.Clear(); for (int i = 0; i < to.Positions.Count; i++) to.Colors.Add(new byte[] { 255, 255, 255, 255 }); } int first = to.Positions.Count;
+            for (int i = 0; i < m.Positions.Count; i++)
+            {
+                double x = m.Positions[i][0], u = x < x0 + keep ? x - x0 : x > x1 - keep ? a1 - a0 - (x1 - x) : keep + (x - x0 - keep) * by, a = turn > 0 ? a0 + u : a1 - u; if (closed) a = (a % all + all) % all; double[] p = l.At(a), q = l.At(a + 0.5 > all ? a - 0.5 : a + 0.5); double over = closed ? 0 : a < 0 ? a : a > all ? a - all : 0, slope = Math.Abs(over) > 0 ? 0 : (q[1] - p[1]) / (a + 0.5 > all ? -0.5 : 0.5), t = side + turn * m.Positions[i][2] * deep, dx = p[3], dz = p[4];
+                to.Positions.Add(new float[] { (float)(p[0] + dx * over - dz * t), (float)(p[1] + m.Positions[i][1] + lift), (float)(p[2] + dz * over + dx * t) }); double nx = m.Normals[i][0], ny = m.Normals[i][1], nz = m.Normals[i][2]; nx = nx * turn - slope * ny; double r = nz * turn, vx = dx * nx - dz * r, vz = dz * nx + dx * r, len = Math.Sqrt(vx * vx + ny * ny + vz * vz); to.Normals.Add(new float[] { (float)(vx / len), (float)(ny / len), (float)(vz / len) }); to.Uvs.Add(m.Uvs[i]); to.Colors.Add(m.Colors[i]);
+            }
+            foreach (int[] f in m.Triangles) to.Triangles.Add(new int[] { f[0] + first, f[1] + first, f[2] + first });
+        }
+    }
+
+    static double Heading(IsleLine l, double a, bool closed) { double all = l.Length; double[] p = l.At(closed ? (a % all + all) % all : Math.Max(0, Math.Min(all, a))); return Math.Atan2(p[3], p[4]) * 180 / Math.PI; }
+    // Cuts every triangle that crosses x = `at` there. Around a small place a bay turns by more than forty degrees: without these
+    // cuts its roof went straight on from pier to pier and left the arch, which follows the ring, standing alone outside it.
+    static void Slice(GltfMesh m, double at)
+    {
+        const double near = 0.02; List<int[]> all = m.Triangles; m.Triangles = new List<int[]>(); Dictionary<long, int> made = new Dictionary<long, int>();
+        Func<int, int, int> between = delegate(int a, int b)
+        {
+            long key = a < b ? ((long)a << 32) | (uint)b : ((long)b << 32) | (uint)a; int id; if (made.TryGetValue(key, out id)) return id; float t = (float)((at - m.Positions[a][0]) / (m.Positions[b][0] - m.Positions[a][0])); Func<float[], float[], float[]> mix = delegate(float[] p, float[] q) { float[] r = new float[p.Length]; for (int i = 0; i < r.Length; i++) r[i] = p[i] + (q[i] - p[i]) * t; return r; };
+            id = m.Positions.Count; m.Positions.Add(mix(m.Positions[a], m.Positions[b])); m.Normals.Add(mix(m.Normals[a], m.Normals[b])); m.Uvs.Add(mix(m.Uvs[a], m.Uvs[b])); byte[] c = m.Colors[a], d = m.Colors[b], e = new byte[c.Length]; for (int i = 0; i < e.Length; i++) e[i] = (byte)Math.Round(c[i] + (d[i] - c[i]) * t); m.Colors.Add(e); made[key] = id; return id;
+        };
+        foreach (int[] f in all)
+        {
+            int[] s = new int[3]; for (int i = 0; i < 3; i++) { double d = m.Positions[f[i]][0] - at; s[i] = d > near ? 1 : d < -near ? -1 : 0; } if (Math.Min(s[0], Math.Min(s[1], s[2])) >= 0 || Math.Max(s[0], Math.Max(s[1], s[2])) <= 0) { m.Triangles.Add(f); continue; }
+            int one = 0; for (int i = 0; i < 3; i++) if (s[i] == 0 || s[(i + 1) % 3] == s[(i + 2) % 3]) one = i; int p = f[one], q = f[(one + 1) % 3], r = f[(one + 2) % 3]; // the corner on the cut, or the one alone on its side
+            if (s[one] == 0) { int n = between(q, r); m.Triangles.Add(new int[] { p, q, n }); m.Triangles.Add(new int[] { p, n, r }); } else { int n = between(p, q), o = between(p, r); m.Triangles.Add(new int[] { p, n, o }); m.Triangles.Add(new int[] { n, q, r }); m.Triangles.Add(new int[] { n, r, o }); }
+        }
+    }
+
     // --- the covered walks --------------------------------------------------------------------------------------------------------------
 
-    // stone: white columns, round arches between them, a shallow roof of teal tiles. pergola: slim columns, timber and glass with green on it.
-    static void LaneArt(CityKit k, IsleLine l, double from, double to, double side, double half, List<double[]> columns, string style, bool closed)
+    // An arcade of round arches on piers with bands of brass (board 03 KIT, module A), a garden on every third roof.
+    static void LaneArt(CityKit k, IsleLine l, double side, double half, int street, List<double[]> bays, string style, bool closed)
     {
-        bool wood = style == "pergola"; double under = 11, step = distant ? 10 : 4.4; int n = Math.Max(2, (int)Math.Round((to - from) / step)); double edge = half + 0.55, beam = wood ? 0.9 : 1.5, eave = under + beam, ridge = eave + (wood ? 0.45 : 1.25); Func<double, double, double, double[]> at = delegate(double a, double t, double v) { double[] p = l.Off(a, side + t); return V(p[0], p[1] + v, p[2]); };
-        for (int i = 0; i < n; i++)
-        {
-            double a = from + (to - from) * i / n, b = from + (to - from) * (i + 1) / n; Action<string, double, double, double, double> strip = delegate(string m, double t0, double v0, double t1, double v1) { k.Face(m, at(a, t0, v0), at(a, t1, v1), at(b, t1, v1), at(b, t0, v0)); }; // seen from above when t0 < t1
-            string top = wood ? "Glass" : "RoofTeal"; strip(top, -edge, eave, 0, ridge); strip(top, 0, ridge, edge, eave); if (distant) { strip("WhiteStone", -edge, under, -edge, eave); strip("WhiteStone", edge, eave, edge, under); continue; }
-            if (wood) { strip("GlassBelow", 0, ridge - 0.05, -edge, eave - 0.05); strip("GlassBelow", edge, eave - 0.05, 0, ridge - 0.05); } else strip("WoodLight", half, under + 0.05, -half, under + 0.05);
-            foreach (double e in new double[] { -1, 1 }) { double t0 = e * (half - 0.55), t1 = e * edge; string m = "WhiteStone"; if (e > 0) { strip(m, t0, under - 0.1, t0, eave); strip(m, t1, eave + 0.12, t1, under - 0.1); strip(m, t1, under - 0.1, t0, under - 0.1); strip(m, t0, eave + 0.12, t1, eave + 0.12); } else { strip(m, t0, eave, t0, under - 0.1); strip(m, t1, under - 0.1, t1, eave + 0.12); strip(m, t0, under - 0.1, t1, under - 0.1); strip(m, t1, eave + 0.12, t0, eave + 0.12); } }
-            if (!wood) { k.Bar(CityKit.Copper, at(a, 0, ridge + 0.04), at(b, 0, ridge + 0.04), 0.3); foreach (double e in new double[] { -1, 1 }) k.Bar(CityKit.Brass, at(a, e * (edge + 0.08), under + 0.45), at(b, e * (edge + 0.08), under + 0.45), 0.13); k.Bar("LampLit", at(a, half - 0.7, under - 0.02), at(b, half - 0.7, under - 0.02), 0.16); if (i % 2 == 0) { k.Bar("WhiteStone", at(a, -half, under - 0.12), at(a, half, under - 0.12), 0.42); } }
-            else { k.Bar(CityKit.Petrol, at(a, 0, ridge), at(b, 0, ridge), 0.22); for (int q = 0; q < 2; q++) { double c = a + (b - a) * (q + 0.5) / 2; k.Bar("WoodLight", at(c, -edge - 0.7, eave - 0.25), at(c, edge + 0.7, eave - 0.25), 0.34); } if (i % 3 == 1) { double t = k.Lot(-half * 0.6, half * 0.6); double[] p = at((a + b) / 2, t, ridge + 0.1); k.Crown(p[0], p[1], p[2], 2.4, 0.7, 2.4, 9, 1.0, i % 2 == 0 ? CityKit.Fresh : CityKit.Olive, 0); if (i % 2 == 0) for (int q = 0; q < 4; q++) { double[] f = at((a + b) / 2 + k.Lot(-2, 2), t + k.Lot(-1.6, 1.6), ridge + 0.75); k.Bush(f[0], f[1], f[2], 0.6, "#e9a0b4"); } } }
-        }
-        // columns, and an arch from each to the next one on the same side
-        foreach (double e in new double[] { -1, 1 })
-        {
-            List<double[]> row = columns.FindAll(delegate(double[] c) { return c[1] * e > 0; }); row.Sort(delegate(double[] a, double[] b) { return a[0].CompareTo(b[0]); }); foreach (double[] c in row) Column(k, at(c[0], c[1], 0), l.At(c[0]), wood);
-            if (distant) continue; for (int i = 0; i < row.Count; i++)
-            {
-                double[] a = row[i], b = row[(i + 1) % row.Count]; double end = b[0]; if (i + 1 == row.Count) { if (!closed || row.Count < 3) continue; end += to - from; } double gap = end - a[0], t = a[1]; if (gap < 2.2 || gap > 27) continue; Func<double, double> wrap = delegate(double q) { return closed ? from + (q - from) % (to - from) : q; };
-                double x0 = a[0] + 0.5, x1 = end - 0.5, r = (x1 - x0) / 2, rise = Math.Min(wood ? 1.6 : 3.1, r * 0.8), spring = under - 0.15 - rise; int steps = gap > 14 ? 12 : wood ? 4 : 6;
-                for (int q = 0; q < steps; q++)
-                {
-                    double g0 = Math.PI - Math.PI * q / steps, g1 = Math.PI - Math.PI * (q + 1) / steps, u0 = (x0 + x1) / 2 + Math.Cos(g0) * r, u1 = (x0 + x1) / 2 + Math.Cos(g1) * r, v0 = spring + Math.Sin(g0) * rise, v1 = spring + Math.Sin(g1) * rise; const double w = 0.36; double[] n0 = at(wrap(u0), t - w, v0), n1 = at(wrap(u1), t - w, v1), n2 = at(wrap(u1), t - w, under), n3 = at(wrap(u0), t - w, under), f0 = at(wrap(u0), t + w, v0), f1 = at(wrap(u1), t + w, v1), f2 = at(wrap(u1), t + w, under), f3 = at(wrap(u0), t + w, under);
-                    k.Face("Ivory", n0, n1, n2, n3); k.Face("Ivory", f1, f0, f3, f2); k.Face("WhiteStone", f0, f1, n1, n0);
-                }
-            }
-        }
-        if (distant) return; double every = wood ? 17 : 13; int lamps = Math.Max(1, (int)Math.Round((to - from) / every)); for (int i = 0; i < lamps; i++) { double[] p = at(from + (to - from) * (i + 0.5) / lamps, 0, under); k.F = Side(World0, p[0], p[1], p[2], 0); k.Lantern(0, 0, 0, 0.7, 0.8); k.F = World0; }
+        bool green = style == "pergola"; double front = side + street * (half + 0.4); for (int i = 0; i < bays.Count; i++) { double[] b = bays[i]; bool planted = (green ? i % 2 == 0 : i % 3 == 1) && b[1] - b[0] < 18; Bend(k, distant ? "LaneBay.far" : planted ? "LaneBayGreen" : "LaneBay", l, b[0], b[1], street, front, -6, 6, 1.6, 1, 0, closed); }
+        if (closed || bays.Count == 0) return; double end = street > 0 ? bays[bays.Count - 1][1] : bays[0][0]; Bend(k, distant && Blend.HasFar("LaneEnd") ? "LaneEnd.far" : "LaneEnd", l, end - 1.5, end + 1.5, street, front, -1.5, 1.5, 1.5, 1, 0, false);
     }
-    static void Column(CityKit k, double[] at, double[] line, bool wood)
-    {
-        if (distant) { k.F = Side(World0, at[0], at[1], at[2], 0); k.Box("WhiteStone", -0.5, -1, -0.5, 0.5, 11, 0.5, "dt"); k.F = World0; return; }
-        k.F = Side(World0, at[0], at[1], at[2], Math.Atan2(line[3], line[4]) * 180 / Math.PI); double r = wood ? 0.34 : 0.55; k.Box("WhiteStone", -r - 0.4, -1.5, -r - 0.4, r + 0.4, 0.7, r + 0.4, "d"); int sides = wood ? 7 : 9;
-        k.Tube("WhiteStone", V(0, 0.7, 0), V(0, 1.05, 0), r + 0.32, r + 0.12, sides, false); k.Tube(wood ? CityKit.Petrol : "WhiteStone", V(0, 1.05, 0), V(0, 7.6, 0), r + 0.04, r * 0.86, sides, false); k.Tube(CityKit.Brass, V(0, 7.6, 0), V(0, 7.85, 0), r + 0.12, r + 0.12, sides, false); k.Tube("WhiteStone", V(0, 7.85, 0), V(0, 8.5, 0), r * 0.9, r + 0.38, sides, false); k.Box("WhiteStone", -r - 0.42, 8.5, -r - 0.42, r + 0.42, 8.9, r + 0.42); k.Box("WhiteStone", -r * 0.85, 8.9, -r * 0.7, r * 0.85, 11, r * 0.7, "dt"); k.F = World0;
-    }
+
+    // A bridge of many arches on tall piers over the void (board 02 VIEWS, lower face).
+    static void ViaductArt(CityKit k, IsleStreet s, double[] b) { int n = WardPlan.ViaductBays(b); for (int i = 0; i < n; i++) Bend(k, distant ? "ViaductBay.far" : "ViaductBay", s.Line, b[0] + (b[1] - b[0]) * i / n, b[0] + (b[1] - b[0]) * (i + 1) / n, 1, 0, -12, 12, 0, (s.Wide / 2 + 0.3) / 17.3, -0.35, false); }
 
     // --- the stair of water -------------------------------------------------------------------------------------------------------------------
 

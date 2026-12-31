@@ -1,7 +1,8 @@
 --!strict
--- LiveProps: single models of a ward that move: the plumb bob of Bridge Market, the sails of the mills on Windmill Rise. The plan says where one stands (`live`), its
--- ward brings its drawing with the others (WardArt), and this module puts one copy of it there and turns it every frame. All
--- of it is a picture on this client; nothing stands on a live prop and nothing asks where it is.
+-- LiveProps: single models of a ward that move: the sails of the mills on Windmill Rise, the hoops around the core of the
+-- Institute. The plan says where one stands (`live`), its ward brings its drawing with the others (WardArt), and this module
+-- puts one copy of it there and turns it every frame. All of it is a picture on this client; nothing stands on a live prop
+-- and nothing asks where it is.
 
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -45,6 +46,14 @@ local movers: { [string]: Mover } = {
 		prop.speed += (wanted - prop.speed) * (1 - math.exp(-0.5 * deltaTime))
 		prop.angle += prop.speed * deltaTime
 		return CFrame.Angles(0, 0, prop.angle)
+	end,
+	-- The hoops of the core lean to the side that pulls, tremble before it changes and swing over with it.
+	InstituteHoops = function(prop, clock, deltaTime)
+		local isUp = clock ~= nil and clock.phase == "UP"
+		prop.speed += ((if isUp then -1 else 1) - prop.speed) * (1 - math.exp(-0.7 * deltaTime))
+		prop.angle += prop.speed * 0.16 * deltaTime
+		local tremble = if clock and clock.remaining < 10 then math.sin(os.clock() * 19) * 0.02 * (1 - clock.remaining / 10) else 0
+		return CFrame.Angles(0.22 * prop.speed + tremble, prop.angle, 0.14 * prop.speed)
 	end,
 }
 

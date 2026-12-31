@@ -44,14 +44,14 @@ local FOLDED = Color3.fromRGB(206, 205, 204) -- the wings of a dove, a shade und
 
 -- On the open floor of the squares, beside the ways; and in the sky.
 Birds.Places = {
-	{ at = Vector3.new(-31, 120, -27), radius = 21, high = 21, count = 7, doves = true },
-	{ at = Vector3.new(28, 150, 264), radius = 24, high = 42, count = 7, doves = true },
-	{ at = Vector3.new(-443, 184, 4), radius = 20, high = 24, count = 6, doves = true },
-	{ at = Vector3.new(0, 170, 607), radius = 18, high = 22, count = 6, doves = true },
-	{ at = Vector3.new(40, 196, -330), radius = 92, high = 0, count = 7, doves = false },
-	{ at = Vector3.new(60, 236, 500), radius = 104, high = 0, count = 6, doves = false },
-	{ at = Vector3.new(-458, 322, -140), radius = 112, high = 0, count = 6, doves = false },
-	{ at = Vector3.new(730, 176, 190), radius = 96, high = 0, count = 7, doves = false },
+	{ at = Vector3.new(-36, 120, -30), radius = 21, high = 21, count = 7, doves = true },
+	{ at = Vector3.new(26, 150, -318), radius = 22, high = 42, count = 7, doves = true },
+	{ at = Vector3.new(454, 190, -380), radius = 18, high = 24, count = 6, doves = true },
+	{ at = Vector3.new(-380, 276, -800), radius = 18, high = 22, count = 6, doves = true },
+	{ at = Vector3.new(20, 214, -120), radius = 92, high = 0, count = 7, doves = false },
+	{ at = Vector3.new(-40, 258, -560), radius = 118, high = 0, count = 7, doves = false },
+	{ at = Vector3.new(-600, 322, -430), radius = 104, high = 0, count = 6, doves = false },
+	{ at = Vector3.new(330, 318, -1120), radius = 96, high = 0, count = 6, doves = false },
 } :: { Place }
 
 -- Do sitting doves leave now? Pure.

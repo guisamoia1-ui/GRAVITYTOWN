@@ -35,7 +35,7 @@ public partial class WardPlan
         foreach (IsleLot l in Land.Lots) if (l.Ward == Id) LotPieces(l); foreach (Dictionary<string, object> h in Land.Halls) if (Str(h, "ward", "") == Id) HallPieces(h);
         foreach (IsleStreet s in Land.Streets) { GateOf(s, s.From, false); GateOf(s, s.To, true); }
         foreach (IsleNode n in Land.Nodes.Values) if (n.Ward == Id) FurnishPlace(n); foreach (IsleStreet s in Land.Streets) if (s.Ward == Id) FurnishStreet(s);
-        Wild(); Falls(); BoundsOfIsle(); Here(0, 0, 0, 0);
+        Wild(); Rims(); Falls(); BoundsOfIsle(); Here(0, 0, 0, 0);
     }
 
     // --- what is near a point -------------------------------------------------------------------------------------------------------
@@ -56,63 +56,94 @@ public partial class WardPlan
     {
         // the floor reaches a little past the circle, so that no crack opens towards the houses
         const int m = 9; double r = n.R, c = r, s = r * Math.Tan(Math.PI / 2 / m); for (int i = 0; i < m; i++) Lay("FLOOR", n.Id, KitFrame.Facing(n.X, n.Y - 0.5, n.Z, i * 180.0 / m, false), s, 0.5, c, 0, Said("rock", "True", "isle", "True"));
-        Sketch("isle.place", "node", n); double[] cover = CoverOf(n); IsleLine line = Arc(n, r - 5, cover[0], cover[1]); List<double[]> columns = new List<double[]>(); bool all = cover[1] - cover[0] >= 359;
-        double inner = r - 9.3, outer = r - 0.9; int bays = Math.Max(4, (int)Math.Round((cover[1] - cover[0]) * Math.PI / 180 * inner / 8.6)); if (bays % 2 == 1) bays++;
-        for (int i = 0; i <= bays; i++) { if (all && i == bays) continue; double at = line.Length * i / bays; double[] p = line.At(at); double g = Math.Atan2(p[2] - n.Z, p[0] - n.X); IsleArm door = Mouth(n, g, inner, -1); if (door == null) columns.Add(new double[] { at, inner - (r - 5) }); if (Mouth(n, g, outer, 1) == null && !Built(n.X + Math.Cos(g) * (r + 2), n.Z + Math.Sin(g) * (r + 2), 1)) columns.Add(new double[] { at, outer - (r - 5) }); }
-        foreach (IsleArm a in n.Arms) { if (!Covered(n, a.Angle)) continue; double at = AtAngle(n, line, cover, a.Angle); int k = a.Street.Wide > 40 ? 3 : 1; foreach (double e in new double[] { -1, 1 }) for (int q = 0; q < k; q++) { double off = e * (q == 0 ? a.Street.Wide / 2 : q == 1 ? 15 : 6.5) / inner * (r - 5), w = at + off; if (all) w = (w + line.Length) % line.Length; if (w < 0.6 || w > line.Length - 0.6) continue; bool near = false; foreach (double[] o in columns) if (o[1] < 0 && Math.Abs(o[0] - w) < 3.4) near = true; if (!near) columns.Add(new double[] { w, inner - (r - 5) }); } }
-        Lane(line, 0, line.Length, 0, 5.2, columns, Str(n.O, "style", "stone"), n.Id, all, 0.5);
+        Sketch("isle.place", "node", n); RingWalk(n);
         // a rail where one could fall
         int steps = (int)(r * 2 * Math.PI / 2.5); bool forced = Yes(n.O, "parapet"); Func<int, bool> open = delegate(int i) { double g = i * 2 * Math.PI / steps, x = n.X + Math.Cos(g) * (r + 4), z = n.Z + Math.Sin(g) * (r + 4); return Mouth(n, g, r, 0.4) == null && !Built(x, z, 2.5) && !InHall(x, z) && (Land.Drop(x, z, n.Y) > 3 || forced && Land.Drop(n.X + Math.Cos(g) * (r + 14), n.Z + Math.Sin(g) * (r + 14), n.Y) > 6); };
         int first = 0; while (first < steps && open(first)) first++; if (first == steps) RailArc(n, 0, 360); else for (int i = 0; i < steps; ) { int a = first + i; if (!open(a % steps)) { i++; continue; } int b = a; while (b < first + steps && open(b % steps)) b++; if (b - a > 1) RailArc(n, (a - 0.5) * 360.0 / steps, (b - 0.5) * 360.0 / steps); i = b - first; }
         // checkpoints and people under the ring
-        object v; if (n.O.TryGetValue("checks", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; double g = D(a[1]) * Math.PI / 180, q = r - 5; Here(n.X + Math.Cos(g) * q, n.Y, n.Z + Math.Sin(g) * q, a.Length > 2 ? D(a[2]) : TurnTo(-Math.Cos(g), -Math.Sin(g))); if ((string)a[0] == "CP_GROUND") Run(new object[] { "spawn", a[0], 0.0, 0.1, 0.0, 180.0 }); else Run(new object[] { "checkpoint", a[0], 0.0, 0.1, 0.0, 6.0, 6.0 }); }
+        object v; if (n.O.TryGetValue("checks", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; double g = D(a[1]) * Math.PI / 180, q = a.Length > 3 ? D(a[3]) : r - 5; Here(n.X + Math.Cos(g) * q, n.Y, n.Z + Math.Sin(g) * q, a.Length > 2 && a[2] != null ? D(a[2]) : TurnTo(-Math.Cos(g), -Math.Sin(g))); if ((string)a[0] == "CP_GROUND") { Run(new object[] { "spawn", a[0], 0.0, 0.1, 0.0, 180.0 }); Lay("ZONE", n.Id, At(0, LaneHigh / 2 - 0.5, -(r - q) / 2 + 4, 0), 9, LaneHigh / 2 + 0.5, (r - q) / 2 + 5, 0, null); } else Run(new object[] { "checkpoint", a[0], 0.0, 0.1, 0.0, 6.0, 6.0 }); }
         if (n.O.TryGetValue("people", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; Stand(n, (string)a[0], "TownsfolkSimple", D(a[2]), Said("groups", new object[] { "Person" + Convert.ToString(a[1]) })); }
         if (n.O.TryGetValue("tellers", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; Stand(n, (string)a[0], (string)a[1], D(a[2]), a.Length > 3 ? Said("groups", new object[] { "Person" + Convert.ToString(a[3]) }) : new Dictionary<string, object>()); }
     }
+    // The covered walk around a place. Where the mouths of two streets meet, the column between them stands beside the way that
+    // leads in from each covered walk, never on it.
+    void RingWalk(IsleNode n)
+    {
+        double r = n.R; double[] cover = CoverOf(n); IsleLine line = Arc(n, r - 5, cover[0], cover[1]); bool all = cover[1] - cover[0] >= 359; List<double[]> open_ = new List<double[]>(); List<double> ways = new List<double>();
+        foreach (IsleArm a in n.Arms) { if (!Covered(n, a.Angle)) continue; double at = AtAngle(n, line, cover, a.Angle), k = (r - 5) / (r - 7), w = a.Street.Wide / 2; if (w > 14) { open_.Add(new double[] { at - (w + 1.2) * k, at - (w - 9.6) * k }); open_.Add(new double[] { at - (w - 9.6) * k, at + (w - 9.6) * k }); open_.Add(new double[] { at + (w - 9.6) * k, at + (w + 1.2) * k }); } else open_.Add(new double[] { at - (w + 1.2) * k, at + (w + 1.2) * k }); }
+        foreach (IsleStreet s in Land.Streets) foreach (bool end in new bool[] { false, true }) if ((end ? s.To : s.From) == n) foreach (double[] lane in LanesOf(s)) { double[] foot = s.Line.Off(end ? s.Line.Length : 0, lane[0]); double g = Math.Atan2(foot[2] - n.Z, foot[0] - n.X); if (Covered(n, g)) ways.Add(AtAngle(n, line, cover, g)); }
+        Lane(line, 0, line.Length, 0, 5.2, -1, open_, Str(n.O, "style", "stone"), n.Id, all, 0.5, ways);
+    }
+    // Every column of the covered walks of the island, whichever ward it belongs to: the ways of a ward pass those of its neighbours too.
+    static Isle columnsOf; static List<WardPiece> columns;
+    public static List<WardPiece> Columns(Isle land)
+    {
+        if (columnsOf == land) return columns; WardPlan all = new WardPlan(); all.Id = "ALL"; all.Land = land; foreach (IsleNode n in land.Nodes.Values) all.RingWalk(n); foreach (IsleStreet s in land.Streets) all.StreetWalks(s);
+        columns = all.Pieces.FindAll(delegate(WardPiece p) { return p.Name == "Column"; }); columnsOf = land; return columns;
+    }
     static double TurnTo(double dx, double dz) { return Math.Atan2(dx, dz) * 180 / Math.PI; } // the yaw that looks that way
     static double AtAngle(IsleNode n, IsleLine line, double[] cover, double angle) { double d = (angle * 180 / Math.PI % 360 + 720) % 360; if (d < cover[0]) d += 360; return line.Length * (cover[1] - d) / (cover[1] - cover[0]); }
-    void Stand(IsleNode n, string id, string look, double degrees, Dictionary<string, object> o) { double g = degrees * Math.PI / 180, q = n.R - 3.4; for (int t = 0; t < 40; t++) { double h = g + (t % 2 == 0 ? 1 : -1) * ((t + 1) / 2) * 0.05, x = n.X + Math.Cos(h) * q, z = n.Z + Math.Sin(h) * q; bool ok = Mouth(n, h, n.R, 1) == null; foreach (WardPoint p in Points) if ((p.Kind == "PERSON" || p.Kind == "CHECKPOINT") && Math.Pow(p.P[0] - x, 2) + Math.Pow(p.P[2] - z, 2) < 30) ok = false; foreach (IsleLot l in Land.Lots) if (l.Type == "ROOM" && Math.Pow(l.X - x, 2) + Math.Pow(l.Z - z, 2) < 40) ok = false; if (!ok) continue; Here(x, n.Y, z, TurnTo(-Math.Cos(h), -Math.Sin(h))); Run(new object[] { "person", id, look, 0.0, 0.0, 0.0, 0.0, o }); return; } throw new InvalidOperationException("no room for " + id + " at " + n.Id); }
+    void Stand(IsleNode n, string id, string look, double degrees, Dictionary<string, object> o) { double g = degrees * Math.PI / 180, q = n.R - 3.4; for (int t = 0; t < 40; t++) { double h = g + (t % 2 == 0 ? 1 : -1) * ((t + 1) / 2) * 0.05, x = n.X + Math.Cos(h) * q, z = n.Z + Math.Sin(h) * q; bool ok = Mouth(n, h, n.R, 1) == null; foreach (WardPoint p in Points) if ((p.Kind == "PERSON" || p.Kind == "CHECKPOINT") && Math.Pow(p.P[0] - x, 2) + Math.Pow(p.P[2] - z, 2) < 30) ok = false; foreach (WardPiece p in Pieces) if (p.Name == "Column" && Math.Pow(p.F.O[0] - x, 2) + Math.Pow(p.F.O[2] - z, 2) < 6.3) ok = false; foreach (IsleLot l in Land.Lots) if (l.Type == "ROOM" && Math.Pow(l.X - x, 2) + Math.Pow(l.Z - z, 2) < 40) ok = false; if (!ok) continue; Here(x, n.Y, z, TurnTo(-Math.Cos(h), -Math.Sin(h))); Run(new object[] { "person", id, look, 0.0, 0.0, 0.0, 0.0, o }); return; } throw new InvalidOperationException("no room for " + id + " at " + n.Id); }
     void RailArc(IsleNode n, double from, double to) { IsleLine l = Arc(n, n.R - 0.6, from, to); Along(l, 0, l.Length, 9, 0, 0.2, RailHeight / 2, delegate(KitFrame f, double h, double climb, double a0, double a1) { Lay("RAIL", n.Id, f, 0.2, RailHeight / 2, h - 0.1, 0, null); }); }
-    bool InHall(double x, double z) { foreach (Dictionary<string, object> h in Land.Halls) { double[] at = Row(h["at"]), foot = Row(h["foot"]); if (Isle.FromRect(x, z, at[0], at[2], foot[0] / 2 + 3, foot[1] / 2 + 3, Num(h, "yaw", 0)) < 0) return true; } return false; }
+    bool InHall(double x, double z) { foreach (Dictionary<string, object> h in Land.Halls) { double[] at = Row(h["at"]), foot = Row(h["foot"]); if (Isle.FromRect(x, z, at[0], at[2], foot[0] / 2 + 3, foot[1] / 2 + 3, Num(h, "yaw", 0)) < 0) return true; } foreach (double[] r in Land.Reserved) if (Isle.FromRect(x, z, r[0], r[1], r[2] + 2, r[3] + 2, r[4]) < 0) return true; return false; }
 
     // --- covered walks ----------------------------------------------------------------------------------------------------------------
 
-    // Under it both phases are the same: a stable zone, a roof, columns. `columns`: { along, beside the middle of the lane }.
-    void Lane(IsleLine line, double from, double to, double side, double half, List<double[]> columns, string style, string name, bool closed, double more)
+    // Under it both phases are the same: a stable zone, a roof, an arcade of bays (LaneBay). `street`: the side it opens to, 1 right
+    // of the line, -1 left; `open`: what has to be one opening, as { from, to }: the mouth of a street, a door.
+    void Lane(IsleLine line, double from, double to, double side, double half, int street, List<double[]> open, string style, string name, bool closed, double more, List<double> ways)
     {
         Along(line, from, to, 8, side, half, LaneHigh / 2 - 0.5, delegate(KitFrame f, double h, double climb, double a0, double a1) { Lay("ZONE", name, f, half + more * 0.5, LaneHigh / 2 + 0.5, h + (a0 <= from || a1 >= to ? 1.6 : 0), climb, null); });
-        double thick = style == "pergola" ? 1.4 : Lintel; Along(line, from, to, 8, side, half, LaneHigh + thick / 2, delegate(KitFrame f, double h, double climb, double a0, double a1) { Lay("ROOF", name, f, half + 0.5, thick / 2, h, climb, Said("look", "arcade", "isle", "True")); });
-        foreach (double[] c in columns) { double[] p = line.Off(c[0], side + c[1]); Lay("BOX", "Column", KitFrame.Facing(p[0], p[1] + LaneHigh / 2, p[2], TurnTo(p[3], p[4]), false), 0.6, LaneHigh / 2, 0.6, 0, Said("isle", "True")); }
-        Sketch("isle.lane", "line", line, "from", from, "to", to, "side", side, "half", half, "columns", columns, "style", style, "closed", closed ? "True" : "");
+        Along(line, from, to, 8, side + street * (half - 4.6), 5.3, LaneHigh + 0.8, delegate(KitFrame f, double h, double climb, double a0, double a1) { Lay("ROOF", name, f, 5.3, 0.8, h, climb, Said("look", "arcade", "isle", "True")); });
+        foreach (IsleLot l in Land.Lots) { double at; if (l.Type != "ROOM" || Math.Abs(l.Y - line.At(0)[1]) > 60 || line.Near(l.X, l.Z, out at) > half + Math.Abs(side) + 3 || at < from + 2 || at > to - 2) continue; double[] foot = line.Off(at, side); if (Math.Pow(foot[0] - l.X, 2) + Math.Pow(foot[2] - l.Z, 2) > Math.Pow(half + 3, 2)) continue; bool inside = false; foreach (double[] o in open) if (at > o[0] - 4 && at < o[1] + 4) inside = true; if (!inside) open.Add(new double[] { at - 5.7, at + 5.7 }); }
+        List<double[]> bays = BaysOf(from, to, open, closed, ways); List<double> feet = new List<double>(); foreach (double[] b in bays) { feet.Add(b[0]); feet.Add(b[1]); } feet.Sort(); double last = double.NaN;
+        foreach (double a in feet) { if (Math.Abs(a - last) < 0.5) continue; last = a; if (closed && a > from + line.Length - 0.5) continue; foreach (double[] c in new double[][] { new double[] { 0.8, 1.15 }, new double[] { 8.6, 0.95 } }) { double[] p = line.Off(closed ? (a - from + line.Length) % line.Length + from : a, side + street * (half - c[0])); Lay("BOX", "Column", KitFrame.Facing(p[0], p[1] + LaneHigh / 2, p[2], TurnTo(p[3], p[4]), false), c[1], LaneHigh / 2, c[1], 0, Said("isle", "True")); } }
+        Sketch("isle.lane", "line", line, "side", side, "half", half, "street", street, "bays", bays, "style", style, "closed", closed ? "True" : "");
         int lights = Math.Max(1, (int)Math.Round((to - from) / 30)); for (int i = 0; i < lights; i++) { double[] p = line.Off(from + (to - from) * (i + 0.5) / lights, side); Here(p[0], p[1], p[2], 0); Run(new object[] { "light", 0.0, 8.5, 0.0, 26.0, 0.8 }); }
+    }
+
+    // The place nearest to `m` that leaves 3.4 studs to every way through the arcade: within `room` of it, or a little further.
+    static double Beside(double m, double room, List<double> ways, double round)
+    {
+        if (ways == null) return m; double best = m, most = -1; for (int i = 0; i <= (room + 4) / 0.25; i++) foreach (int e in new int[] { 1, -1 }) { double at = m + e * i * 0.25, least = 1e9; foreach (double w in ways) { double d = Math.Abs(at - w); if (round > 0) d = Math.Min(d, Math.Abs(round - d)); least = Math.Min(least, d); } if (least >= 3.4) return at; if (least > most) { most = least; best = at; } } return best;
+    }
+
+    // The bays of an arcade between its openings, each 9 to 16 studs long, as { from, to }; a ring of them has no end.
+    static List<double[]> BaysOf(double from, double to, List<double[]> open, bool closed, List<double> ways)
+    {
+        List<double[]> all = new List<double[]>(), cuts = new List<double[]>(); double long_ = to - from; foreach (double[] o in open) cuts.Add(new double[] { o[0], o[1] }); cuts.Sort(delegate(double[] a, double[] b) { return a[0].CompareTo(b[0]); });
+        for (int i = 0; i + 1 < cuts.Count; ) { if (cuts[i + 1][0] < cuts[i][1] - 0.5) { double m = Beside((cuts[i + 1][0] + cuts[i][1]) / 2, (cuts[i][1] - cuts[i + 1][0]) / 2, ways, closed ? long_ : 0); cuts[i][1] = m; cuts[i + 1][0] = m; } i++; }
+        if (ways != null) foreach (double[] o in cuts) { o[0] = Beside(o[0], 0, ways, closed ? long_ : 0); o[1] = Beside(o[1], 0, ways, closed ? long_ : 0); }
+        if (!closed) { cuts.RemoveAll(delegate(double[] o) { return o[1] < from + 4 || o[0] > to - 4; }); foreach (double[] o in cuts) { o[0] = Math.Max(from + 1.3, o[0]); o[1] = Math.Min(to - 1.3, o[1]); } }
+        double at = closed ? (cuts.Count > 0 ? cuts[cuts.Count - 1][1] - long_ : from) : from + 1.3; for (int i = 0; i <= cuts.Count; i++)
+        {
+            double till = i < cuts.Count ? cuts[i][0] : closed ? at + (cuts.Count > 0 ? 0 : long_) : to - 1.3, gap = till - at; if (gap > 0.4) { if (gap < 5 && all.Count > 0 && i < cuts.Count) { cuts[i][0] = at; } else { int n = Math.Max(1, (int)Math.Round(gap / 12.2)); for (int q = 0; q < n; q++) all.Add(new double[] { at + gap * q / n, at + gap * (q + 1) / n }); } }
+            if (i < cuts.Count) { all.Add(cuts[i]); at = cuts[i][1]; }
+        }
+        return all;
     }
 
     // --- streets ------------------------------------------------------------------------------------------------------------------------
 
     static bool OnBridge(IsleStreet s, double a0, double a1) { foreach (double[] b in s.Bridges) if (a1 > b[0] && a0 < b[1]) return true; return false; }
     public static List<double[]> LanesOf(IsleStreet s) { List<double[]> r = new List<double[]>(); double off = s.Wide / 2 - s.CoverWide / 2; if (s.Cover == "") return r; double first = s.Cover == "l" ? -1 : 1; r.Add(new double[] { first * off, first }); if (Yes(s.O, "both")) r.Add(new double[] { -first * off, -first }); return r; }
+    void StreetWalks(IsleStreet s) { foreach (double[] lane in LanesOf(s)) Lane(s.Line, 0, s.Line.Length, lane[0], s.CoverWide / 2, -(int)lane[1], new List<double[]>(), Str(s.O, "style", "stone"), s.Id, false, 0.4, null); }
     void StreetPieces(IsleStreet s)
     {
         double all = s.Line.Length; Along(s.Line, 0, all, 11, 0, s.Wide / 2, -0.5, delegate(KitFrame f, double h, double climb, double a0, double a1) { Dictionary<string, object> o = Said("isle", "True"); if (!OnBridge(s, a0, a1)) o["rock"] = "True"; Lay(Math.Abs(climb) < 0.04 ? "FLOOR" : "RAMP", s.Id, f, s.Wide / 2 + 0.15, 0.5, h + (a0 <= 0 || a1 >= all ? 1.2 : 0), climb, o); });
-        Sketch("isle.street", "street", s); string style = Str(s.O, "style", "stone");
-        foreach (double[] lane in LanesOf(s))
-        {
-            List<double[]> columns = new List<double[]>(); double e = lane[1]; int n = Math.Max(1, (int)Math.Round((all - 3) / 9.2)); for (int i = 0; i <= n; i++)
-            {
-                double a = 1.5 + (all - 3) * i / n; IsleNode end = i == 0 ? s.From : i == n ? s.To : null; if (end != null) { double[] foot = s.Line.Off(a, lane[0]); if (Covered(end, Math.Atan2(foot[2] - end.Z, foot[0] - end.X))) continue; } // the ring of the place carries the roof there, and one turns under it
-                columns.Add(new double[] { a, -e * (s.CoverWide / 2 - 0.7) }); double[] p = s.Line.Off(a, e * (s.Wide / 2 + 2)); bool door = false; foreach (double d in s.Doors) if (e == LanesOf(s)[0][1] && Math.Abs(d - a) < 5) door = true;
-                if (!door && !Built(p[0], p[2], 1.2)) columns.Add(new double[] { a, e * (s.CoverWide / 2 - 0.7) });
-            }
-            Lane(s.Line, 0, all, lane[0], s.CoverWide / 2, columns, style, s.Id, false, 0.4);
-        }
+        Sketch("isle.street", "street", s);
+        StreetWalks(s);
+        foreach (double[] b in s.Bridges) if (IsViaduct(s, b)) { int n = ViaductBays(b); for (int i = 0; i <= n; i++) foreach (double e in new double[] { -1, 1 }) { double[] p = s.Line.Off(b[0] + (b[1] - b[0]) * i / n, e * s.Wide * 0.344); Lay("BOX", "Pier", KitFrame.Facing(p[0], p[1] - 36, p[2], TurnTo(p[3], p[4]), false), s.Wide * 0.147, 34, 3, 0, Said("isle", "True")); } }
         // rails where the ground falls away beside it, and all along a bridge
         foreach (double e in new double[] { -1, 1 })
         {
-            int steps = (int)(all / 2.5); Func<int, bool> open = delegate(int i) { double a = Math.Min(all, i * 2.5); double[] p = s.Line.Off(a, e * (s.Wide / 2 + 3)), q = s.Line.Off(a, e * (s.Wide / 2 + 0.6)); if (OnPlace(q[0], q[2], 0.2, null) || OnStreet(q[0], q[2], 0.2, s) || Built(p[0], p[2], 1.5)) return false; bool bridge = OnBridge(s, a - 1, a + 1); return bridge || Land.Drop(p[0], p[2], p[1]) > 3; };
+            int steps = (int)(all / 2.5); Func<int, bool> open = delegate(int i) { double a = Math.Min(all, i * 2.5); double[] p = s.Line.Off(a, e * (s.Wide / 2 + 3)), q = s.Line.Off(a, e * (s.Wide / 2 + 0.6)); if (OnPlace(q[0], q[2], 0.2, null) || OnStreet(q[0], q[2], 0.2, s) || Built(p[0], p[2], 1.5) || InHall(p[0], p[2])) return false; bool bridge = OnBridge(s, a - 1, a + 1); return bridge || Land.Drop(p[0], p[2], p[1]) > 3; };
             for (int i = 0; i <= steps; ) { if (!open(i)) { i++; continue; } int b = i; while (b + 1 <= steps && open(b + 1)) b++; double a0 = Math.Max(0, i * 2.5 - 1.25), a1 = Math.Min(all, b * 2.5 + 1.25); if (a1 - a0 > 2) Along(s.Line, a0, a1, 10, e * (s.Wide / 2 - 0.35), 0.2, RailHeight / 2, delegate(KitFrame f, double h, double climb, double c0, double c1) { Lay("RAIL", s.Id, f, 0.2, RailHeight / 2, h - 0.1, climb, null); }); i = b + 1; }
         }
         if (s.Kind == "grand") Median(s);
     }
+    public static bool IsViaduct(IsleStreet s, double[] b) { return Yes(s.O, "viaduct") && b[1] - b[0] > 40; }
+    public static int ViaductBays(double[] b) { return Math.Max(2, (int)Math.Round((b[1] - b[0]) / 24)); }
     // A stair of water down the middle of the great ascent, between beds of flowers; one crosses between its basins.
     public static List<double[]> BasinsOf(IsleStreet s) { List<double[]> r = new List<double[]>(); double all = s.Line.Length, from = 20, to = all - 26; int n = Math.Max(2, (int)Math.Round((to - from) / 22)); for (int i = 0; i < n; i++) { double a = from + (to - from) * i / n, b = from + (to - from) * (i + 1) / n - (i % 2 == 1 ? 8 : 0); r.Add(new double[] { a, b, Math.Max(s.Line.At(a)[1], s.Line.At(b)[1]) + 1.3 }); } return r; }
     void Median(IsleStreet s) { foreach (double[] b in BasinsOf(s)) { double[] p = s.Line.At((b[0] + b[1]) / 2); double low = Math.Min(s.Line.At(b[0])[1], s.Line.At(b[1])[1]) - 1; Lay("BOX", "Basin", KitFrame.Facing(p[0], (low + b[2]) / 2, p[2], TurnTo(p[3], p[4]), false), 5, (b[2] - low) / 2, (b[1] - b[0]) / 2, 0, Said("isle", "True")); } Sketch("isle.basins", "street", s); }
@@ -130,7 +161,11 @@ public partial class WardPlan
     }
     void Body(Villa v, double wide, double deep)
     {
-        bool first = true; foreach (double[] s in v.Solids(wide, deep))
+        bool first = true; List<double[]> own = Blend.Has(v.Name) ? Blend.Solids(v.Name) : new List<double[]>(); if (own.Count > 0)
+        {
+            KitFrame home = At(0, 0, 0, 0); double[] by = { wide / v.Wide, 1, deep / v.Deep }; foreach (double[] b in own) { for (int i = 0; i < 6; i++) b[i] *= by[i % 3]; WardPiece p = Lay(first ? "HOUSE" : "BOX", v.Name, Leaning(home, yaw, b), b[3] / 2, b[4] / 2, b[5] / 2, 0, Said("isle", "True")); if (first) { p.Look = v.Name; p.Tall = v.Top; p.More["home"] = home; p.More["by"] = by; } first = false; } return;
+        }
+        foreach (double[] s in v.Solids(wide, deep))
         {
             WardPiece p = Lay(first ? "HOUSE" : "BOX", v.Name, At(s[1], s[2], s[3], s[7]), s[4] / 2, s[5] / 2, s[6] / 2, 0, Said("isle", "True")); if (first) { p.Look = v.Name; p.Tall = v.Top; } if (s[0] > 0) p.More["shape"] = s[0] == 1 ? "Wedge" : "CornerWedge"; first = false;
         }
@@ -138,8 +173,13 @@ public partial class WardPlan
     void HallPieces(Dictionary<string, object> h)
     {
         double[] at = Row(h["at"]), foot = Row(h["foot"]); string name = Str(h, "module", ""); double turn = Num(h, "yaw", 0), scale = Num(h, "scale", 1); if (name == "Institute") { Academy(at, turn); return; }
+        if (Yes(h, "air"))
+        {
+            Here(at[0], at[1], at[2], turn); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale)); object air; // it hangs: nothing under it but its own model
+            if (h.TryGetValue("bounds", out air)) { double[] b = Row(air); Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(at[0], at[1] + b[1] / 2 - 6, at[2], turn, false), X = b[0], Y = b[1] / 2 + 6, Z = b[2] }); } return;
+        }
         Here(at[0], at[1], at[2], turn); Dictionary<string, object> o = Said("rock", "True", "look", "way", "skirt", 4.0); double x = foot[0] / 2 + 2, z = foot[1] / 2 + 2; Floor("Hall", -x, x, 0, -z, z, o); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale));
-        if (name == "WindmillSmall") Run(new object[] { "live", "MillSails", 0.0, 8.9 * scale, 2.1 * scale, 0.0, Said("scale", scale) });
+        if (name == "WindmillSmall") Run(new object[] { "live", "MillSails", 0.0, 11.4 * scale, 4.2 * scale, 0.0, Said("scale", scale) });
     }
 
     // --- gates between wards ----------------------------------------------------------------------------------------------------------------
@@ -164,42 +204,87 @@ public partial class WardPlan
     {
         if (!Free(x, y, z, room)) return; Here(x, y, z, turn); if (what == "Ring") Ring(0, 0, 0); else if (what == "OrbitLamp") { Module("OrbitLamp", 0, 0, 0, 0, null); Run(new object[] { "light", 0.0, 9.0, 0.0, 28.0, 0.9 }); } else Module(what, 0, 0, 0, 0, null);
     }
+    // What stands around a place, from its east side on to the south, and what stands farther in: every place is known by it. The
+    // arrival is the one of board 01-MASTER: stalls on the right hand, blossom and cypresses on the left.
+    static readonly Dictionary<string, string[]> Casts = new Dictionary<string, string[]> {
+        { "ARRIVAL", new string[] { "MarketStallA MarketStallB StreetTable MarketStallC TreeRose - - - TreeRose Bench PlanterCypress TreeWisteria PlanterLong Bench TreeRose PlanterCypress OrbitLamp - - OrbitLamp PlanterCypress TreeRose BannerMast MarketStallB", "Ring Hydrangea - Hydrangea Ring Hydrangea - Hydrangea", "OrbitLamp" } }, // clear on the axis, from where one arrives to the Heart
+        { "ORBIT", new string[] { "PlanterCypress OrbitLamp BannerMast PlanterLong TreeClipped Bench Ring PlanterRound PlanterCypress OrbitLamp BannerMast PlanterLong TreeClipped Bench OrbitLamp PlanterCypress Bench PlanterLong PlanterLong Bench PlanterCypress OrbitLamp BannerMast PlanterRound", "GardenBedA Ring", "" } }, // only low things to the north: nothing stands between the square and the Heart
+        { "INST", new string[] { "BannerMast OrbitLamp PlanterCypress Ring Bench PlanterRound", "Ring PlanterRound", "" } },
+        { "ARCH", new string[] { "TreeOlive OrbitLamp Ring Bench PlanterRound Ring" } }, { "MILL", new string[] { "Hydrangea Ring Bench OrbitLamp" } }, { "TANNER", new string[] { "StreetTable OrbitLamp PlanterRound Ring TreeClipped Ring" } },
+        { "GLASS", new string[] { "FlowerBed Ring TreeWisteria OrbitLamp Hydrangea Bench" } }, { "MEADOW", new string[] { "TreeRose Ring FlowerBed OrbitLamp" } }, { "KITE", new string[] { "WindVane Ring Bench TreeOlive OrbitLamp FlowerBed" } }, { "LAKE", new string[] { "TreeWisteria Ring StreetTable OrbitLamp" } },
+        { "CHIMNEY", new string[] { "StreetTable Ring PlanterRound OrbitLamp TreeGold Bench" } }, { "ROOFLINE", new string[] { "TreeClipped Ring PlanterLong OrbitLamp StreetTable BannerMast" } }, { "PALACE", new string[] { "PlanterCypress Ring BannerMast OrbitLamp" } },
+        { "BOND", new string[] { "MarketStallB Ring PlanterRound MarketStallC OrbitLamp BannerMast" } }, { "TRAM", new string[] { "MarketStallC OrbitLamp StreetTable Ring MarketStallA TreeRose" } }, { "RIGGERS", new string[] { "MarketStallA Ring OrbitLamp PlanterRound" } },
+        { "OBS", new string[] { "PlanterCypress Ring OrbitLamp Bench" } }, { "PIER", new string[] { "WindVane OrbitLamp Ring BannerMast Bench PlanterRound" } }, { "CROSSING", new string[] { "BannerMast Ring OrbitLamp PlanterCypress" } }, { "RUIN", new string[] { "TreeOlive Ring FlowerBed Bench" } }, { "ARENA", new string[] { "- - - -" } } };
+    static readonly string[][] Ways = { // along the streets: the market side, the homes, the paths through the green
+        new string[] { "OrbitLamp", "MarketStallA", "Ring", "PlanterCypress", "StreetTable", "OrbitLamp", "TreeRose", "MarketStallC", "BannerMast", "Ring", "PlanterLong", "MarketStallB" },
+        new string[] { "OrbitLamp", "TreeWisteria", "Ring", "PlanterRound", "Bench", "TreeCypress", "OrbitLamp", "PlanterLong", "Ring", "TreeRose", "PlanterCypress", "StreetTable" },
+        new string[] { "OrbitLamp", "TreeOlive", "Ring", "FlowerBed", "TreeRose", "Bench", "OrbitLamp", "Hydrangea", "Ring", "GardenArch", "TreeCypress", "PlanterRound" } };
+    static double Room(string what) { return what.StartsWith("Tree") ? 2.4 : what.StartsWith("MarketStall") ? 3.6 : what == "PlanterLong" || what == "FlowerBed" || what == "GardenArch" ? 3 : what == "StreetTable" || what == "PlanterCypress" ? 2.4 : what.StartsWith("GardenBed") ? 7 : 1.6; }
+    void Around(IsleNode n, string cast, int count, double shift, Func<double, double> radius) { string[] of = cast.Split(' '); if (cast != "") for (int i = 0; i < count; i++) { string what = of[i % of.Length]; double g = (i + shift) * 2 * Math.PI / count, r = radius(g); if (what == "-" || Mouth(n, g, r, 1.5) != null) continue; if ((what.StartsWith("Tree") || what == "PlanterCypress") && NearReturn(n, n.X + Math.Cos(g) * r, n.Z + Math.Sin(g) * r)) what = "PlanterRound"; Set(what, n.X + Math.Cos(g) * r, n.Y, n.Z + Math.Sin(g) * r, TurnTo(-Math.Cos(g), -Math.Sin(g)), Room(what)); } }
+    // Where a player comes back after a fall no crown may hang between the camera and them.
+    static bool NearReturn(IsleNode n, double x, double z)
+    {
+        object v; if (!n.O.TryGetValue("checks", out v)) return false;
+        foreach (object item in (object[])v) { object[] a = (object[])item; double g = D(a[1]) * Math.PI / 180, q = a.Length > 3 ? D(a[3]) : n.R - 5, dx = n.X + Math.Cos(g) * q - x, dz = n.Z + Math.Sin(g) * q - z; if (dx * dx + dz * dz < 13 * 13) return true; }
+        return false;
+    }
     void FurnishPlace(IsleNode n)
     {
-        string center = Str(n.O, "center", ""); double turn = Num(n.O, "turn", 0); Here(n.X, n.Y, n.Z, turn); if (center != "" && center != "Compass") Module(center, 0, 0, 0, 0, null); double inner = n.R - 10, open = inner - 3.5; bool big = n.R > 40; double[] cover = CoverOf(n);
-        int count = big ? 24 : 12; string[] cast = big ? new string[] { "OrbitLamp", "Bench", "FlowerBed", "Ring", "Tree", "Bench", "OrbitLamp", "Planter" } : new string[] { "OrbitLamp", "Ring", "Bench", "Planter" };
-        for (int i = 0; i < count; i++) { double g = (i + 0.5) * 2 * Math.PI / count, r = Covered(n, g) ? open : n.R - 3; if (Mouth(n, g, r, 1.5) != null) continue; Set(cast[i % cast.Length], n.X + Math.Cos(g) * r, n.Y, n.Z + Math.Sin(g) * r, TurnTo(-Math.Cos(g), -Math.Sin(g)), 1.6); }
-        if (big) for (int i = 0; i < 8; i++) { double g = (i + 0.25) * Math.PI / 4, r = open * 0.62; Set(i % 2 == 0 ? "Ring" : "FlowerBed", n.X + Math.Cos(g) * r, n.Y, n.Z + Math.Sin(g) * r, TurnTo(-Math.Cos(g), -Math.Sin(g)), 3); }
+        string center = Str(n.O, "center", ""); double turn = Num(n.O, "turn", 0); Here(n.X, n.Y, n.Z, turn); if (center != "" && center != "Compass") Module(center, 0, 0, 0, 0, null); double inner = n.R - 10, open = inner - 3.5; bool big = n.R > 40; string[] cast; if (!Casts.TryGetValue(n.Id, out cast)) cast = new string[] { "OrbitLamp Ring Bench PlanterRound" };
+        Around(n, cast[0], big ? n.R > 60 ? 24 : 18 : 12, 0.5, delegate(double g) { return Covered(n, g) ? open : n.R - 3; }); bool axis = cast.Length > 2 && cast[2] != ""; if (cast.Length > 1) Around(n, cast[1], 8, axis ? 0 : 0.25, delegate(double g) { return open * 0.62; }); if (axis) Around(n, cast[2], 8, 0.5, delegate(double g) { return open * 0.8; });
+        // green that hangs over the rim where the ground falls away
+        int m = Math.Max(6, (int)(n.R * 2 * Math.PI / 19)); for (int i = 0; i < m; i++) { double g = (i + 0.35) * 2 * Math.PI / m, x = Math.Cos(g), z = Math.Sin(g); if (Mouth(n, g, n.R, 7) == null) Drape(n.X + x * (n.R + 0.5), n.Y - 0.5, n.Z + z * (n.R + 0.5), x, z, i + n.Id.Length); }
+    }
+    // A curtain of leaves and blossom over an edge that looks to (dx, dz), when there is room for it below.
+    void Drape(double x, double y, double z, double dx, double dz, int number)
+    {
+        double px = x + dx * 4, pz = z + dz * 4, drop = Land.LandAt(px, pz) ? Land.Drop(px, pz, y) : 40; if (drop < 7 || Built(px, pz, 5) || OnPlace(px, pz, 2, null) || OnStreet(px, pz, 2, null) || InHall(px, pz)) return; double h = Isle.Hash(x * 0.37, z * 0.23); if (h < 0.22) return;
+        string what = drop > 26 && h > 0.6 ? "HangGreenC" : drop > 15 ? "HangGreenB" : "HangGreenA"; double own = what == "HangGreenC" ? 22 : what == "HangGreenB" ? 14 : 8, size = Math.Round(Math.Min(1.35, Math.Max(0.7, 0.9 + 0.5 * h)), 2); Here(x, y, z, TurnTo(dx, dz)); Module(what, 0, 0, 0, 0, Said("scale", new object[] { size, Math.Round(Math.Min(size, drop / own), 2), 1.0 }));
     }
     void FurnishStreet(IsleStreet s)
     {
-        double all = s.Line.Length; string[] cast = { "OrbitLamp", "Tree", "Ring", "Planter", "OrbitLamp", "Ring", "Bench", "Tree" }; int n = (int)((all - 8) / 9.5), start = s.Id.Length % 8; List<double[]> lanes = LanesOf(s); double e = lanes.Count == 0 ? 1 : -lanes[0][1]; bool wild = Str(s.O, "style", "") == "pergola";
-        for (int i = 0; i < n; i++) { double a = 5 + (all - 10) * (i + 0.5) / n; string what = cast[(i + start) % 8]; if (lanes.Count == 2) { foreach (double d in new double[] { -1, 1 }) { if (what == "Bench") continue; double[] q = s.Line.Off(a, d * (s.Wide / 2 - s.CoverWide - 1.6)); Set(what == "Tree" ? "Planter" : what, q[0], q[1], q[2], TurnTo(q[4] * d, -q[3] * d), 1.4); } continue; } double[] p = s.Line.Off(a, e * (s.Wide / 2 - 2.3)); Set(what, p[0], p[1], p[2], TurnTo(p[4] * e, -p[3] * e), what == "Tree" ? 2.4 : 1.4); }
+        double all = s.Line.Length; bool wild = Str(s.O, "style", "") == "pergola"; string[] cast = Ways[s.Id == "EAST_AVENUE" || s.Id == "TRAM_STREET" || s.Id == "RIGGER_ROAD" || s.Id == "INSTITUTE_WAY" || s.Id == "RIGGERS_RISE" ? 0 : wild ? 2 : 1]; int n = (int)((all - 8) / 9.5), start = s.Id.Length % cast.Length; List<double[]> lanes = LanesOf(s); double e = lanes.Count == 0 ? 1 : -lanes[0][1];
+        for (int i = 0; i < n; i++)
+        {
+            double a = 5 + (all - 10) * (i + 0.5) / n; string what = cast[(i + start) % cast.Length]; bool steep = Math.Abs(s.Line.At(Math.Min(all, a + 3))[1] - s.Line.At(Math.Max(0, a - 3))[1]) > 1.3; if (steep && Room(what) > 2.5) what = "PlanterRound"; if (OnBridge(s, a - 3, a + 3) && what.StartsWith("Tree")) what = "BannerMast";
+            if (lanes.Count == 2) { foreach (double d in new double[] { -1, 1 }) { if (what == "Bench") continue; double[] q = s.Line.Off(a, d * (s.Wide / 2 - s.CoverWide - 1.6)); Set(Room(what) > 2 ? "PlanterRound" : what, q[0], q[1], q[2], TurnTo(q[4] * d, -q[3] * d), 1.4); } continue; }
+            double[] p = s.Line.Off(a, e * (s.Wide / 2 - (what.StartsWith("MarketStall") ? 3.4 : what == "GardenArch" ? 5 : 2.3))); Set(what, p[0], p[1], p[2], what == "GardenArch" ? TurnTo(p[3], p[4]) : TurnTo(p[4] * e, -p[3] * e), what == "GardenArch" ? 1.4 : Math.Min(3.4, Room(what)));
+        }
+        foreach (double d in new double[] { -1, 1 }) for (double a = 9; a < all - 8; a += 17) { if (OnBridge(s, a - 6, a + 6)) continue; double[] p = s.Line.Off(a, d * (s.Wide / 2 + 0.5)); Drape(p[0], p[1] - 0.5, p[2], -p[4] * d, p[3] * d, (int)a); }
     }
 
     // --- woods and rocks -------------------------------------------------------------------------------------------------------------------------
 
     void Wild()
     {
-        const double step = 13; Isle o = Land; for (double z = o.Z0; z < o.Z0 + o.NZ * Isle.Cell; z += step) for (double x = o.X0; x < o.X0 + o.NX * Isle.Cell; x += step)
+        const double step = 12; Isle o = Land; for (double z = o.Z0; z < o.Z0 + o.NZ * Isle.Cell; z += step) for (double x = o.X0; x < o.X0 + o.NX * Isle.Cell; x += step)
             {
                 double h1 = Isle.Hash(x * 0.13, z * 0.17), h2 = Isle.Hash(x * 0.31 + 5, z * 0.07), h3 = Isle.Hash(x * 0.05, z * 0.29 + 9), px = x + (h1 - 0.5) * step, pz = z + (h2 - 0.5) * step; int c = o.CellAt(px, pz); if (c < 0 || !o.Land[c] || o.WardOf[c] != Id || o.Wet[c] != 0 || o.Inner[c] < 9 || o.Away[c] < 6 || InHall(px, pz)) continue;
                 double y = o.HeightAt(px, pz), slope = Math.Max(Math.Abs(o.HeightAt(px + 4, pz) - y), Math.Abs(o.HeightAt(px, pz + 4) - y)) / 4, wood = 0.5 + 0.5 * Isle.Noise(px / 62, pz / 62, 31) + 0.22 * Isle.Noise(px / 21, pz / 21, 32); if (slope > 1.1) continue;
-                if (h3 > 0.16 + wood * 0.62) { if (h3 > 0.93 && slope < 0.9) Grown(h1 < 0.5 ? "WildRock" : "WildRock2", px, y - 0.6, pz, h2 * 360, 0.7 + h1 * 1.1); else if (h3 > 0.84) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 0.9 + h1 * 0.6); continue; }
+                bool verge = o.Away[c] < 22; if (h3 > 0.26 + wood * 0.66) { if (verge && slope < 0.6 && h3 < 0.8) { Grown(h2 < 0.45 ? "Hydrangea" : h2 < 0.75 ? "Bush" : "WildFlowers", px, y - 0.15, pz, h1 * 360, 0.8 + h2 * 0.5); continue; } if (h3 > 0.93 && slope < 0.9) Grown(h1 < 0.5 ? "WildRock" : "WildRock2", px, y - 0.6, pz, h2 * 360, 0.7 + h1 * 1.1); else if (h3 > 0.76) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 0.9 + h1 * 0.6); continue; }
                 double tone = Isle.Noise(px / 90, pz / 90, 41); string kind = y > 225 || slope > 0.62 ? "WildCypress" : tone > 0.32 ? (h1 < 0.65 ? "WildRose" : "WildOlive") : tone < -0.3 ? (h1 < 0.6 ? "WildDeep" : "WildCypress") : h1 < 0.4 ? "WildDeep" : h1 < 0.72 ? "WildLeaf" : h1 < 0.88 ? "WildOlive" : "WildCypress"; Grown(kind, px, y - 0.5, pz, h2 * 360, (y > 225 ? 0.8 : 1.05) + 0.55 * h2);
             }
     }
     void Grown(string name, double x, double y, double z, double turn, double size) { Here(x, y, z, turn); Module(name, 0, 0, 0, 0, Said("scale", Math.Round(size, 2))); }
 
     // Where a river ends at the rim, and where it comes out of the hill.
-    void Falls() { for (int r = 0; r < Land.Rivers.Count; r++) { IsleLine l = Land.Rivers[r]; double[] p = l.At(l.Length); int c = Land.CellAt(p[0], p[2]); string at = c < 0 ? null : Land.WardOf[c]; if (at != Id || Land.Inner[c] > 40) continue; Here(p[0], p[1] - 90.6, p[2], TurnTo(p[3], p[4])); Run(new object[] { "draw", "fall", -Land.RiverWide[r] / 2, Land.RiverWide[r] / 2, -90.0, 90.0, 0.0, 3.0, new Dictionary<string, object>() }); } }
+    void Falls()
+    {
+        for (int r = 0; r < Land.Rivers.Count; r++)
+        {
+            IsleLine l = Land.Rivers[r]; double a = l.Length; while (a > 0 && !Land.LandAt(l.At(a)[0], l.At(a)[2])) a -= 1; double[] p = l.At(a); int c = Land.CellAt(p[0], p[2]); if (c < 0 || Land.WardOf[c] != Id || Land.Inner[c] > 40) continue; IsleCrag by = null; double best = 1e9; foreach (IsleCrag g in Land.Crags) { double dx = g.B[0] - g.A[0], dz = g.B[2] - g.A[2], t = Math.Max(0, Math.Min(1, ((p[0] - g.A[0]) * dx + (p[2] - g.A[2]) * dz) / (dx * dx + dz * dz))), d = Math.Pow(g.A[0] + dx * t - p[0], 2) + Math.Pow(g.A[2] + dz * t - p[2], 2); if (d < best) { best = d; by = g; } }
+            double wide = Land.RiverWide[r]; string what = wide > 26 ? "FallGreat" : wide > 19 ? "FallTwin" : wide > 14 ? "FallStep" : "FallTall"; double own = what == "FallGreat" ? 35 : what == "FallTwin" ? 26 : what == "FallStep" ? 26 : 17, size = Math.Round(Math.Max(0.8, Math.Min(1.25, wide / own)), 2), turn = by == null ? TurnTo(p[3], p[4]) : by.Yaw; Here(p[0], p[1] + 0.35, p[2], turn); Module(what, 0, 0, 3, 0, Said("scale", new object[] { size, 1.0, 1.0 }));
+        }
+        foreach (double[] f in Land.Springs) if (Land.WardOf[Land.CellAt(f[0], f[2])] == Id) { Here(f[0], f[1], f[2], f[3]); Module("Fall" + (f[4] == 0 ? "Tall" : f[4] == 1 ? "Twin" : "Step"), 0, 0, 0, 0, null); }
+    }
 
     // --- the air of a ward -----------------------------------------------------------------------------------------------------------------------------
 
     void BoundsOfIsle()
     {
-        Isle o = Land; foreach (WardPiece p in Pieces) if (p.Kind == "FLOOR" || p.Kind == "RAMP") { double[] r = p.Reach(0); Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Bounds", F = KitFrame.Facing(p.F.O[0], p.F.O[1] + 5.5, p.F.O[2], 0, false), X = r[0] + 1.5, Y = r[1] + 7.5, Z = r[2] + 1.5 }); }
+        Isle o = Land; double high = -1e9; foreach (WardPiece p in Pieces) if (p.Kind == "FLOOR" || p.Kind == "RAMP") { double[] r = p.Reach(0); high = Math.Max(high, p.F.O[1] + r[1]); Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Bounds", F = KitFrame.Facing(p.F.O[0], p.F.O[1] + 5.5, p.F.O[2], 0, false), X = r[0] + 1.5, Y = r[1] + 7.5, Z = r[2] + 1.5 }); }
+        double up = Math.Max(high + 150, Id == "GRAVITY_INSTITUTE" ? 450 : 0); // whoever falls into the sky is brought back within seconds; over the dome there is still room to fly
         const int b = 12; int nx = (o.NX + b - 1) / b, nz = (o.NZ + b - 1) / b; bool[,] mine = new bool[nx, nz]; for (int k = 0; k < nz; k++) for (int i = 0; i < nx; i++) { int n = 0, all = 0; for (int w = 0; w < b; w++) for (int u = 0; u < b; u++) { int x = i * b + u, z = k * b + w; if (x >= o.NX || z >= o.NZ) continue; all++; if (o.WardOf[z * o.NX + x] == Id) n++; } mine[i, k] = n * 5 > all; }
-        for (int k = 0; k < nz; k++) for (int i = 0; i < nx; i++) { if (!mine[i, k]) continue; int i1 = i; while (i1 < nx && mine[i1, k]) i1++; int k1 = k + 1; for (; k1 < nz; k1++) { bool full = true; for (int q = i; q < i1; q++) full &= mine[q, k1]; if (!full) break; } for (int c = k; c < k1; c++) for (int q = i; q < i1; q++) mine[q, c] = false; double s = b * Isle.Cell; Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(o.X0 + (i + i1) * s / 2, 170, o.Z0 + (k + k1) * s / 2, 0, false), X = (i1 - i) * s / 2 + 4, Y = 250, Z = (k1 - k) * s / 2 + 4 }); }
+        for (int k = 0; k < nz; k++) for (int i = 0; i < nx; i++) { if (!mine[i, k]) continue; int i1 = i; while (i1 < nx && mine[i1, k]) i1++; int k1 = k + 1; for (; k1 < nz; k1++) { bool full = true; for (int q = i; q < i1; q++) full &= mine[q, k1]; if (!full) break; } for (int c = k; c < k1; c++) for (int q = i; q < i1; q++) mine[q, c] = false; double s = b * Isle.Cell; Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(o.X0 + (i + i1) * s / 2, (up - 80) / 2, o.Z0 + (k + k1) * s / 2, 0, false), X = (i1 - i) * s / 2 + 4, Y = (up + 80) / 2, Z = (k1 - k) * s / 2 + 4 }); }
     }
 }

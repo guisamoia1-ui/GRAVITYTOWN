@@ -21,8 +21,9 @@ Set-StrictMode -Version 2
 $root = Split-Path -Parent $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $pieceLength = 180000
-Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'Greens.cs', 'Crafts.cs', 'Relief.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'RoofWalk.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'OpenTown.cs', 'WardCheck.cs', 'WardArt.cs', 'OpenArt.cs', 'Landmarks.cs', 'Monuments.cs', 'FarArt.cs', 'Rock.cs', 'Isle.cs', 'IslePlan.cs', 'IsleArt.cs', 'Ivory.cs', 'Orbit.cs', 'Institute.cs', 'Spiral.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs', 'HookKit.cs', 'HarnessKit.cs', 'AdventureKit.cs', 'Walks.cs', 'Citizens.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Core -IgnoreWarnings
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'Greens.cs', 'Crafts.cs', 'Relief.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'RoofWalk.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'OpenTown.cs', 'WardCheck.cs', 'WardArt.cs', 'OpenArt.cs', 'Landmarks.cs', 'Monuments.cs', 'FarArt.cs', 'Rock.cs', 'Isle.cs', 'IslePlan.cs', 'IsleArt.cs', 'Ivory.cs', 'Orbit.cs', 'Institute.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs', 'HookKit.cs', 'HarnessKit.cs', 'AdventureKit.cs', 'Walks.cs', 'Citizens.cs', 'Blend.cs', 'IsleRim.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Core -IgnoreWarnings
 
+[Blend]::Folder = Join-Path $root 'assets/gravity-town/models'
 $catalog = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/catalog.json'), $utf8) | ConvertFrom-Json
 $districtFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/districts') -Filter '*.json' | Sort-Object Name)
 $target = Join-Path $root $OutputDirectory
@@ -77,6 +78,9 @@ function Add-Texture([string]$name, [byte[]]$file, [int]$size) {
 }
 
 $textures['Leaves'] = Write-Blob 't.Leaves' ([LeafArt]::Encode()) # sprays, ivy, grass and blossom with cut-out edges (Greens.cs)
+
+$sky = [ordered]@{} # the painted sky and its clouds, as tools/blender/sky.py left them (SkyCodec.luau)
+foreach ($file in @(Get-ChildItem -LiteralPath (Join-Path $root 'assets/gravity-town') -Directory -Filter 'sky' | Get-ChildItem -File -Filter '*.bin' | Sort-Object Name)) { $sky[$file.BaseName] = Write-Blob "s.$($file.BaseName)" ([IO.File]::ReadAllBytes($file.FullName)) }
 
 $grains = @{} # how light the grain of each family is
 # The middle colour of each material, and the families: materials that differ only in colour become one mesh, with one
@@ -223,7 +227,7 @@ function Add-Drawing([string]$name, $kit, [bool]$far, [string]$folder = $data) {
 }
 $planFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/wards') -Filter '*.json' | Sort-Object Name)
 foreach ($file in $planFiles) { [void][OldUptown]::Built.Add([string]([IO.File]::ReadAllText($file.FullName, $utf8) | ConvertFrom-Json).id) } # their silhouettes leave the horizon
-foreach ($name in $catalog.kit.compositions) { if ($left -contains $name) { continue } Add-Drawing $name ([OldUptown]::Build($name)) ($name -like 'Skyline*' -or $name -eq 'Chasm') (Get-Folder $name) }
+foreach ($name in $catalog.kit.compositions) { if ($left -contains $name) { continue } Add-Drawing $name ([OldUptown]::Build($name)) ($name -like 'Skyline*' -or $name -like 'Heart*' -or $name -eq 'Chasm') (Get-Folder $name) }
 
 # --- the wards: one plan each (src/gt002/art/wards), checked before anything is drawn from it
 [OldUptown]::LoadKit((Join-Path $root 'src/gt002/art/ward-kit.json'))
@@ -238,7 +242,7 @@ foreach ($file in $planFiles) {
     if ($check.Problems.Count) { throw "$($file.Name): $($check.Problems -join '; ')" }
     Add-Drawing "Shell$($plan.Id)" ([OldUptown]::Shell($plan)) $false $shelf
     Add-Drawing "Far$($plan.Id)" ([OldUptown]::Silhouette($plan)) $true $shelf
-    foreach ($module in $plan.Modules) { [void]$library.Add($module.Name) }
+    foreach ($module in $plan.Modules) { [void]$library.Add($module.Name); $simple = [WardPlan]::FarOf($module.Name); if ($simple) { [void]$library.Add($simple) } }
     foreach ($point in $plan.Points) { if (('PERSON', 'ASSET') -contains $point.Kind -and -not $assets.Contains($point.Look)) { throw "$($file.Name): '$($point.Id)' uses unknown asset '$($point.Look)'" } }
     [IO.File]::WriteAllText((Join-Path $wardWorld "$($plan.Id).model.json"), $plan.WorldJson(), $utf8)
     [IO.File]::WriteAllText((Join-Path $wardRules "$($plan.Id).model.json"), $plan.RulesJson(), $utf8)
@@ -279,7 +283,7 @@ foreach ($entry in $catalog.kit.reliefs.PSObject.Properties) {
     # A part with relief takes its colour either from a picture or from its vertices, not from both: a family with a grain keeps its vertices.
     if ($grains.Contains($entry.Name)) { $reliefs[$entry.Name].shade = [Math]::Round($grains[$entry.Name], 3) } else { $reliefs[$entry.Name].texture = $r.from; if (-not $textures.Contains($r.from)) { $reliefs.Remove($entry.Name); continue } } # nothing here is made of it
 }
-$index = [ordered]@{ version = 1; assets = $assets; textures = $textures; reliefs = $reliefs; wards = $wards; later = $later; shelf = @($wards.Keys | ForEach-Object { "Shell$_"; "Far$_" }) + @($library) + @($homePack) + $people + $below; home = @($homePack); below = $below; people = $people }
+$index = [ordered]@{ version = 1; assets = $assets; textures = $textures; sky = $sky; reliefs = $reliefs; wards = $wards; later = $later; shelf = @($wards.Keys | ForEach-Object { "Shell$_"; "Far$_" }) + @($library) + @($homePack) + $people + $below; home = @($homePack); below = $below; people = $people }
 [IO.File]::WriteAllText((Join-Path $data 'Index.txt'), ($index | ConvertTo-Json -Depth 8 -Compress), $utf8)
 
 # --- world: one folder per placement, with its origin and its collision boxes

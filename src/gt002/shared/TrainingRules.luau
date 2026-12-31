@@ -1,12 +1,15 @@
 --!strict
--- TrainingRules: the two chambers of the Gravity Institute (tools/art/Institute.cs draws them). Pure.
+-- TrainingRules: the two trials of the Gravity Institute, both in its great open chamber (tools/blender/institute_shape.py
+-- says where everything in it is). Pure.
 --
---   FLIGHT   the west tower. A field that turns every few seconds: up through the openings of the shelves, over the top one,
---            and down again on to the mark. Rings in one order; whoever misses one gets it with the next turn.
---   VECTORS  the east cube. Six faces, a pad on each: standing on a pad announces the next face, then that one is the floor.
+--   FLIGHT   from the launch pad on the western rim through five suspended rings to the landing deck across the void. While
+--            it runs, the pull on whoever flies breathes slowly: up, down, up. A ring that was missed comes back with the
+--            next breath.
+--   VECTORS  the whole chamber as one room: deck, inverted deck, the track on the western wall, both training wings, the
+--            walk. Standing on a mark announces the next face, then that one is the floor and everybody falls towards it.
 --
 -- Both can be done again and again and only the way it was done counts: finishing once is the proof, mastery takes several
--- clean runs. Time spent in a chamber earns nothing.
+-- clean runs. Time spent in a trial earns nothing.
 
 export type Medal = "BRONZE" | "SILVER" | "GOLD"
 export type Trial = "FLIGHT" | "VECTORS"
@@ -17,83 +20,81 @@ local TrainingRules = {}
 TrainingRules.MASTERY = 3 -- clean runs
 TrainingRules.PATIENCE = 120 -- seconds after which a run that goes nowhere ends
 
--- The tower -------------------------------------------------------------------------------------------------------
+-- The chamber -----------------------------------------------------------------------------------------------------
 
-local TOWER = Vector3.new(-524, 184, -204)
+local CHAMBER = Vector3.new(440, 204, -560) -- its middle, at the level of the entry (art/isle.json)
 
--- By the angle and the distance from its middle, as the builder of the shelves counts them.
-local function inTower(angle: number, away: number, high: number): Vector3
-	return TOWER + Vector3.new(math.sin(math.rad(angle)) * away, high, math.cos(math.rad(angle)) * away)
+local function at(x: number, y: number, z: number): Vector3
+	return CHAMBER + Vector3.new(x, y, z)
 end
+
+TrainingRules.Chamber = {
+	centre = CHAMBER,
+	half = Vector2.new(124, 98), -- of the clear ellipse: x, z
+	low = -34, -- under the lower arcade there is only sky
+	high = 126,
+	entry = at(0, 0, 84), -- on the landing behind the portal
+	gate = at(0, -14, 150), -- before the great stairs
+}
+
+-- `around`: that many studs beyond the void: 2 by itself, 13 with the walk under the arches.
+function TrainingRules.isInChamber(position: Vector3, around: number?): boolean
+	local offset, hall, more = position - CHAMBER, TrainingRules.Chamber, around or 2
+	return offset.Y > hall.low and offset.Y < hall.high and (offset.X / (hall.half.X + more)) ^ 2 + (offset.Z / (hall.half.Y + more)) ^ 2 < 1
+end
+
+-- The flight ------------------------------------------------------------------------------------------------------
 
 TrainingRules.Flight = {
-	centre = TOWER,
-	radius = 27.5,
-	high = 90,
-	start = inTower(330, 9, 0),
+	start = at(-72, 0, 60),
+	startRadius = 12,
 	warn = 3,
 	phase = 6.2, -- seconds of every pull
-	ring = 4.6,
-	rings = { inTower(150, 8, 22), inTower(188, 14, 49), inTower(130, 13, 78), inTower(188, 12, 59) },
-	landing = inTower(200, 18.5, 18),
-	landingRadius = 5.5,
-	seconds = { GOLD = 13.5, SILVER = 26 },
+	pace = 8.5, -- studs a second, up as well as down
+	last = 0.8, -- behind the last ring the pull turns down for good, after this warning
+	ring = 9, -- so near the middle of a ring counts: its opening
+	rings = { at(-50, 16, 42), at(-29, 27, 20), at(-4, 38, 0), at(24, 47, -16), at(52, 50, -24) },
+	landing = at(84, 26, -12),
+	landingRadius = 12,
+	seconds = { GOLD = 10, SILVER = 26 },
 }
 
-function TrainingRules.isInTower(position: Vector3): boolean
-	local offset = position - TOWER
-	return Vector3.new(offset.X, 0, offset.Z).Magnitude < TrainingRules.Flight.radius and offset.Y > -2 and offset.Y < TrainingRules.Flight.high
+-- The vectors -----------------------------------------------------------------------------------------------------
+
+local function face(place: Vector3, pull: Vector3, up: Vector3, half: Vector2): Pad
+	return { at = place, pull = pull, right = up:Cross(-pull), up = up, half = half }
 end
 
--- The cube --------------------------------------------------------------------------------------------------------
-
-local CUBE = CFrame.new(-392, 207, -204) * CFrame.Angles(0, math.rad(45), 0)
-local HALF = 23
--- Of the six faces: which way is out of the wall, and which way is up on it.
-local FACES = {
-	{ out = Vector3.new(0, 1, 0), up = Vector3.new(0, 0, -1) },
-	{ out = Vector3.new(0, -1, 0), up = Vector3.new(0, 0, 1) },
-	{ out = Vector3.new(1, 0, 0), up = Vector3.new(0, 1, 0) },
-	{ out = Vector3.new(-1, 0, 0), up = Vector3.new(0, 1, 0) },
-	{ out = Vector3.new(0, 0, 1), up = Vector3.new(0, 1, 0) },
-	{ out = Vector3.new(0, 0, -1), up = Vector3.new(0, 1, 0) },
-}
--- face, across, up, half sizes: InstituteShape.Pads
-local PADS = { { 1, 0, 15, 6, 5 }, { 4, -4, 6, 7, 6 }, { 2, 8, 0, 7, 7 }, { 3, 4, -8, 7, 6 }, { 5, 0, 2, 7, 7 }, { 1, 8, -12, 6, 6 } }
-
-local function padOf(entry: { number }): Pad
-	local face = FACES[entry[1]]
-	local right = face.up:Cross(face.out)
-	local at = face.out * -HALF + right * entry[2] + face.up * entry[3]
-	return {
-		at = CUBE:PointToWorldSpace(at),
-		pull = CUBE:VectorToWorldSpace(-face.out),
-		right = CUBE:VectorToWorldSpace(right),
-		up = CUBE:VectorToWorldSpace(face.up),
-		half = Vector2.new(entry[4], entry[5]),
-	}
-end
+local DOWN, UP, NORTH = Vector3.new(0, -1, 0), Vector3.new(0, 1, 0), Vector3.new(0, 0, -1)
 
 TrainingRules.Vectors = {
-	frame = CUBE,
-	half = HALF,
-	pads = {} :: { Pad },
+	pads = {
+		face(at(86, 26, -10), DOWN, NORTH, Vector2.new(6, 6)), -- the landing deck
+		face(at(82, 102, -4), UP, NORTH, Vector2.new(8, 8)), -- the inverted deck above it
+		face(at(-124, 27, 0), Vector3.new(-1, 0, 0), UP, Vector2.new(10, 7)), -- the track on the western wall
+		face(at(-98, 28, -46), Vector3.new(0, 0, -1), UP, Vector2.new(7, 7)), -- the northern wing
+		face(at(-98, 28, 46), Vector3.new(0, 0, 1), UP, Vector2.new(7, 7)), -- the southern wing
+		face(at(-105.5, 0, 42), DOWN, NORTH, Vector2.new(5, 6)), -- the walk
+	} :: { Pad },
 	warn = 3, -- seconds between standing on a pad and the turn
-	seconds = { GOLD = 32, SILVER = 46 },
+	seconds = { GOLD = 40, SILVER = 56 },
 }
-for _, entry in PADS do
-	table.insert(TrainingRules.Vectors.pads, padOf(entry))
-end
-
-function TrainingRules.isInCube(position: Vector3): boolean
-	local offset = CUBE:PointToObjectSpace(position)
-	return math.max(math.abs(offset.X), math.abs(offset.Y), math.abs(offset.Z)) < HALF + 0.5
-end
 
 -- Standing on this pad, with half a stud to spare? `position` is the middle of the avatar.
 function TrainingRules.isOnPad(pad: Pad, position: Vector3): boolean
 	local offset = position - pad.at
 	return math.abs(offset:Dot(pad.right)) <= pad.half.X + 0.8 and math.abs(offset:Dot(pad.up)) <= pad.half.Y + 0.8 and -offset:Dot(pad.pull) < 4.5
+end
+
+-- Where a trial can be begun: two calm places, which hold whoever stands there while the minute of the city turns.
+function TrainingRules.startAt(position: Vector3): Trial?
+	local pads, flight = TrainingRules.Vectors.pads, TrainingRules.Flight
+	local offset = position - flight.start
+	if offset.Y > -1 and offset.Y < 9 and Vector2.new(offset.X, offset.Z).Magnitude < flight.startRadius then
+		return "FLIGHT"
+	end
+	offset = position - pads[1].at
+	return if offset.Y > -1 and offset.Y < 9 and Vector2.new(offset.X, offset.Z).Magnitude < flight.landingRadius then "VECTORS" else nil
 end
 
 -- Results ---------------------------------------------------------------------------------------------------------

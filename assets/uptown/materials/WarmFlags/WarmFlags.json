@@ -1,0 +1,14 @@
+{
+ "name": "GT_WarmFlags",
+ "kind": "tile",
+ "about": "worn flags of the streets, GT-RESET02 02-VIEWS arrival",
+ "generator": "tools/blender/textures.py",
+ "studsPerTile": 12,
+ "resolution": 1024,
+ "baseMaterial": "Pavement",
+ "maps": [
+  "WarmFlags_Color.jpg",
+  "WarmFlags_Normal.jpg",
+  "WarmFlags_Roughness.jpg"
+ ]
+}

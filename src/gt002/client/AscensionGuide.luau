@@ -25,7 +25,7 @@ export type Shown = {
 	next: boolean, -- the one to go to now; false: the one after it
 }
 
-local INSTITUTE = Vector3.new(-458, 184, -120)
+
 local LECTERN_STUDS = 9
 local NEAR = 170 -- studs: closer than this one is led straight to a mark, not along the streets
 local STAND_STUDS = 6 -- this close to the place a mark is taken from, one is told to look up and fire
@@ -76,9 +76,9 @@ local function promptAt(position: Vector3, isFree: boolean): FieldGuide.Request?
 		return { action = "TRIALS", id = "" }
 	elseif (position - EncounterRules.List.GUARDIAN.gate).Magnitude < EncounterRules.Fight.GateStuds - 2 then
 		return { action = "GUARDIAN_GATE", id = "" } -- opens a page; nothing is asked of the server (CourierHud)
-	elseif TrainingRules.isInTower(position) and position.Y < TrainingRules.Flight.centre.Y + 6 then
+	elseif TrainingRules.startAt(position) == "FLIGHT" then
 		return { action = "TRAIN", id = "FLIGHT" }
-	elseif TrainingRules.isInCube(position) and TrainingRules.isOnPad(TrainingRules.Vectors.pads[1], position) then
+	elseif TrainingRules.isOnPad(TrainingRules.Vectors.pads[1], position) then
 		return { action = "TRAIN", id = "VECTORS" }
 	end
 	local id, at = nearestLost(position)
@@ -230,7 +230,7 @@ function AscensionGuide.read(snapshot: any, position: Vector3): FieldGuide.Advic
 	local mark = step.marks[state.mark]
 	local words = { marks = pips(state.mark - 1, #step.marks) }
 	if step.id == "HOOK" and not AscensionRules.isInAtrium(position) then
-		advice.lead = lead("asc/institute", INSTITUTE, "asc.HOOK.way", words)
+		advice.lead = lead("asc/institute", TrainingRules.Chamber.entry, "asc.HOOK.way", words)
 	elseif mark then
 		local from = mark.from
 		local early = from ~= nil and position.Y < mark.at.Y and (position - from - Vector3.new(0, 3, 0)).Magnitude > STAND_STUDS
@@ -266,13 +266,13 @@ function AscensionGuide.marks(snapshot: any, position: Vector3): { Shown }
 		table.insert(shown, { id = id, kind = "RING", need = need, at = CFrame.lookAt(at, at + way, up), radius = radius, next = isNext })
 	end
 	if run and run.trial == "FLIGHT" then
-		local tower = TrainingRules.Flight
-		for index = run.mark, math.min(run.mark + 1, #tower.rings) do
-			local at = tower.rings[index]
-			ring(`FLIGHT/{index}`, at, at - Vector3.new(0, if index == #tower.rings then -1 else 1, 0) * 4, "PASS", tower.ring, index == run.mark)
+		local flight = TrainingRules.Flight
+		for index = run.mark, math.min(run.mark + 1, #flight.rings) do
+			local at, from = flight.rings[index], flight.rings[index - 1] or flight.start
+			ring(`FLIGHT/{index}`, at, Vector3.new(from.X, at.Y, from.Z), "PASS", flight.ring * 0.9, index == run.mark) -- inside the great ring that hangs there
 		end
-		if run.mark >= #tower.rings then
-			table.insert(shown, { id = "FLIGHT/LAND", kind = "DISC", need = "LAND", at = CFrame.new(tower.landing), radius = tower.landingRadius, next = run.mark > #tower.rings })
+		if run.mark >= #flight.rings then
+			table.insert(shown, { id = "FLIGHT/LAND", kind = "DISC", need = "LAND", at = CFrame.new(flight.landing), radius = flight.landingRadius * 0.75, next = run.mark > #flight.rings })
 		end
 		return shown
 	elseif run then
@@ -281,10 +281,10 @@ function AscensionGuide.marks(snapshot: any, position: Vector3): { Shown }
 		return { { id = `VECTORS/{run.mark + 1}`, kind = "DISC", need = "LAND", at = CFrame.fromMatrix(pad.at, pad.right, -pad.pull), radius = 5.4, next = true } }
 	elseif rescue and rescue.carrying then
 		return { { id = "HOME", kind = "DISC", need = "HOME", at = CFrame.new(RescueRules.Shelter), radius = RescueRules.SHELTER_STUDS, next = true } }
-	elseif TrainingRules.isInTower(position) then
+	elseif TrainingRules.startAt(position) == "FLIGHT" then
 		return { { id = "FLIGHT/START", kind = "DISC", need = "LAND", at = CFrame.new(TrainingRules.Flight.start), radius = 5.5, next = true } }
-	elseif TrainingRules.isInCube(position) then
-		return { { id = "VECTORS/START", kind = "DISC", need = "LAND", at = CFrame.new(TrainingRules.Vectors.pads[1].at), radius = 4.6, next = true } }
+	elseif TrainingRules.startAt(position) == "VECTORS" and (state == nil or state.id ~= "HOOK") then
+		return { { id = "VECTORS/START", kind = "DISC", need = "LAND", at = CFrame.new(TrainingRules.Vectors.pads[1].at), radius = 5.4, next = true } }
 	elseif state == nil or state.id == "DONE" or state.lifting then
 		return shown
 	end

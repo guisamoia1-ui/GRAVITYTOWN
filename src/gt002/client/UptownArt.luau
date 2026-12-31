@@ -44,7 +44,7 @@ export type GroupInfo = {
 }
 export type Surface = { pieces: number, metal: number, texture: string?, shade: number? }
 type AssetInfo = { groups: { [string]: GroupInfo }, attachments: { [string]: { number } } }
-type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number }, reliefs: { [string]: Surface }, wards: { [string]: number }, later: { string }, shelf: { string }, home: { string } }
+type Index = { version: number, assets: { [string]: AssetInfo }, textures: { [string]: number }, sky: { [string]: number }?, reliefs: { [string]: Surface }, wards: { [string]: number }, later: { string }, shelf: { string }, home: { string } }
 
 local ORIGIN_TAG = "UptownArtOrigin"
 local SLICE_SHARE = 0.25 -- building may use this much of each frame: as much of a second on a slow device as on a quick one
@@ -54,6 +54,8 @@ local SLICE_COVERED = 0.022 -- while a still picture hides the town (ChoiceScree
 local EDITABLE_PATIENCE_SECONDS = 10
 local PIECES_IN_WORK = 12 -- decoded pieces held in memory at the same time
 local HORIZON = 10000 -- farther than anything else: what is horizon and nothing more
+local HEART = "^Heart" -- of that, what stands in the middle of the view from the first square (ArtShelf sends it first)
+local OPENING_SECONDS, OPENING_SHARE = 20, 0.42 -- once one can walk, the town around the first square is still arriving
 local EDITABLES_IN_WORK = 3
 local CARGO_ASSETS = { CrateMedium = true, CargoBoxRoof7 = true } -- the boxes of the contracts: they always show, if only as a plain box
 
@@ -90,11 +92,15 @@ local drawnHandlers: { (MeshPart, GroupInfo) -> () } = {}
 -- two calls must be short, whatever the size of the model: the frame waits for it.
 local frame, sliceFrame, sliceStartedAt, slice = 0, -1, 0, SLICE_SECONDS.Min
 local covered = false
-local usualFrame = 1 / 60
+local usualFrame, openFor = 1 / 60, 0
 RunService.Heartbeat:Connect(function(deltaTime)
 	frame += 1
 	usualFrame += (math.min(deltaTime, 0.1) - usualFrame) * 0.05
-	slice = if covered then SLICE_COVERED elseif SyncGate.isOpen() then math.clamp(usualFrame * SLICE_SHARE, SLICE_SECONDS.Min, SLICE_SECONDS.Max) else SLICE_BEFORE_CONTROL
+	if SyncGate.isOpen() then
+		openFor += deltaTime
+	end
+	local share = if openFor < OPENING_SECONDS then OPENING_SHARE else SLICE_SHARE
+	slice = if covered then SLICE_COVERED elseif openFor > 0 then math.clamp(usualFrame * share, SLICE_SECONDS.Min, SLICE_SECONDS.Max) else SLICE_BEFORE_CONTROL
 end)
 local function breathe()
 	while true do
@@ -166,14 +172,14 @@ local function vector(values: { number }): Vector3
 end
 
 -- Each piece is a whole number of Base64 groups (tools/build-art.ps1), so the pieces are decoded one by one.
-local function readBlob(name: string, pieces: number, parcel: { [string]: string }?): buffer
+local function readBlob(name: string, pieces: number, parcel: { [string]: string }?, pause: (() -> ())?): buffer
 	local parts, size = table.create(pieces), 0
 	for i = 1, pieces do
 		local piece = `{name}.{i}`
 		local text = if parcel then parcel[piece] else (data:WaitForChild(piece) :: StringValue).Value
 		parts[i] = EncodingService:Base64Decode(buffer.fromstring(text))
-		size += buffer.len(parts[i])
-		breathe()
+		size += buffer.len(parts[i]);
+		(pause or breathe)()
 	end
 	if pieces == 1 then
 		return parts[1]
@@ -318,6 +324,13 @@ end
 -- The pixels of a texture of the place. Yields.
 function UptownArt.pixels(name: string): (buffer, Vector2)
 	return ArtDecoder.texture(readBlob(`t.{name}`, index.textures[name]), breathe)
+end
+
+-- One of the files of the sky (tools/blender/sky.py), still packed, or nil when this build has none. The painting of
+-- the sky has its own share of a frame: `pause`. Yields.
+function UptownArt.sky(name: string, pause: () -> ()): buffer?
+	local pieces = if index.sky then index.sky[name] else nil
+	return if pieces then readBlob(`s.{name}`, pieces, nil, pause) else nil
 end
 
 -- The packed relief of a family, or nil when it does not come. Yields.
@@ -612,7 +625,14 @@ function UptownArt.start()
 			print(string.format("[UptownArt] drawn in %.2f s", os.clock() - startedAt))
 		end
 		for _, origin in horizon do
-			tryDress(origin)
+			if string.find(origin:GetAttribute("Asset"), HEART) then
+				together(tryDress, origin)
+			end
+		end
+		for _, origin in horizon do
+			if not string.find(origin:GetAttribute("Asset"), HEART) then
+				tryDress(origin)
+			end
 		end
 	end)
 end

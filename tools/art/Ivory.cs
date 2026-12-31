@@ -34,6 +34,12 @@ public class Villa
         Add("VB4", 11, 11, 3, "door", "steep", "Ivory", delegate(Villa v) { v.Shutters = true; v.Flower = "#c9a4d8"; });
         Add("VC1", 28, 18, 2, "arcade", "dome", "IvoryStone", delegate(Villa v) { v.Balcony = true; v.Quoins = true; v.Turret = 2; });
         Add("VC2", 24, 17, 3, "arcade", "hip", "IvoryStone", delegate(Villa v) { v.Balcony = true; v.Quoins = true; v.Dormers = 3; });
+        Add("VC3", 26, 18, 2, "arcade", "dome", "IvoryStone", delegate(Villa v) { v.Balcony = true; v.Quoins = true; });
+        Add("VC4", 22, 16, 2, "arcade", "terrace", "IvoryStone", delegate(Villa v) { v.Balcony = true; v.Quoins = true; });
+        Add("VD1", 18, 15, 2, "door", "terrace", "Ivory", delegate(Villa v) { v.Balcony = true; });
+        Add("VD2", 15, 16, 2, "door", "terrace", "IvorySand", delegate(Villa v) { v.Balcony = true; v.Flower = "#c9a4d8"; });
+        Add("VD3", 22, 15, 1, "arcade", "terrace", "Ivory", delegate(Villa v) { v.Balcony = true; v.Flower = "#f3ead6"; });
+        Add("VD4", 14, 12, 2, "door", "terrace", "IvoryBlush", delegate(Villa v) { v.Balcony = true; v.Flower = "#f0c35a"; });
         Add("VT1", 24, 18, 2, "none", "hip", "Ivory", delegate(Villa v) { v.Balcony = true; v.Dormers = 2; v.Quoins = true; });
         Add("VT2", 24, 18, 1, "none", "terrace", "Ivory", delegate(Villa v) { v.Balcony = true; v.Flower = "#f0c35a"; });
         Add("VT3", 24, 18, 2, "none", "dome", "IvoryStone", delegate(Villa v) { v.Balcony = true; v.Quoins = true; });

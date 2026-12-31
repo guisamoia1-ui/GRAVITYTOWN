@@ -20,12 +20,15 @@ export type Step = {
 }
 export type Flags = { [string]: number }
 
+local TrainingRules = require(script.Parent.TrainingRules)
+
 local AscensionRules = {}
 
 AscensionRules.KEY = "asc.step" -- how many steps are behind this player
 AscensionRules.DASH, AscensionRules.HOOK = "asc.dash", "asc.hook"
 
 local RING, DISC = 4.8, 5.5
+local HALL = TrainingRules.Chamber.centre -- the middle of the great chamber, at the level of the entry
 
 local function ring(x: number, y: number, z: number, need: "PASS" | "DASH"): Mark
 	return { at = Vector3.new(x, y, z), kind = "RING", need = need, radius = RING }
@@ -37,40 +40,41 @@ end
 
 AscensionRules.Steps = {
 	-- The first lift: a personal turn of gravity over the plaza, announced like the city's own.
-	{ id = "LIFT", marks = { disc(0, 120, 0, "LAND") } },
-	{ id = "DASH", marks = { ring(-20, 127.8, -10, "DASH"), ring(-4, 128.6, -30, "DASH"), ring(22, 128.6, -20, "DASH") } },
-	-- The proof in the atrium: floor, first gallery, second gallery, gallery of the sky. Every one off the hook.
+	-- Right before whoever arrives; then the rings lead past the fountain to the foot of the Grand Ascent, towards the Heart.
+	{ id = "LIFT", marks = { disc(36, 120, 21, "LAND") } },
+	{ id = "DASH", marks = { ring(30, 127.8, -12, "DASH"), ring(20, 128.6, -38, "DASH"), ring(-2, 128.6, -54, "DASH") } },
+	-- The proof in the chamber: from the walk around the void up to the landing, to the gallery, to the crescent above. Every one
+	-- off the hook.
 	{
 		id = "HOOK",
 		marks = {
-			disc(-458, 204, -189, "HOOK", Vector3.new(-458, 184, -167)),
-			disc(-419.8, 228, -104.2, "HOOK", Vector3.new(-409, 204, -123.9)),
-			disc(-439.5, 250, -112.5, "HOOK", Vector3.new(-425.7, 228, -96.6)),
+			disc(HALL.X + 114.5, HALL.Y + 26, HALL.Z + 32, "HOOK", HALL + Vector3.new(119, 0, 40)),
+			disc(HALL.X + 77.5, HALL.Y + 44, HALL.Z - 65.5, "HOOK", HALL + Vector3.new(80, 26, -34)),
+			disc(HALL.X + 57, HALL.Y + 74, HALL.Z - 85, "HOOK", HALL + Vector3.new(62, 44, -78)),
 		},
 	},
-	-- Everything together: up on the pergola of the cliff walk, along it, through the air and down among the columns.
+	-- Everything together: up on the arcade of the Institute's court, along the roof of the cliff walk, through the air and down
+	-- among the columns.
 	{
 		id = "ROUTE",
 		marks = {
-			disc(-491, 197.2, -25, "HOOK", Vector3.new(-477, 184, -25)),
-			ring(-535, 202.8, -27, "PASS"),
-			ring(-580, 204.6, -14.5, "DASH"),
-			ring(-632, 199.5, 19, "PASS"),
-			disc(-643, 188, 24, "LAND"),
+			disc(436, 202.6, -317, "HOOK", Vector3.new(438, 190, -340)),
+			ring(484, 208.2, -333, "PASS"),
+			ring(526, 209.4, -324, "DASH"),
+			ring(575, 203.6, -328.5, "PASS"),
+			disc(588, 188, -329, "LAND"),
 		},
 	},
-	{ id = "CREATURE", marks = {}, at = Vector3.new(-646, 188, 8) },
+	{ id = "CREATURE", marks = {}, at = Vector3.new(594, 188, -333) },
 	{ id = "RESCUE", marks = {} },
-	{ id = "TRIALS", marks = {}, at = Vector3.new(-474, 184, -190.5) }, -- in front of the lectern
+	{ id = "TRIALS", marks = {}, at = HALL + Vector3.new(-14.5, 0, 82.5) }, -- in front of the lectern
 } :: { Step }
 
--- The lectern of the trials, under the gallery beside the way to the terrace: it looks at whoever comes from the hall.
-AscensionRules.Lectern = CFrame.lookAt(Vector3.new(-475.4, 184, -195.2), Vector3.new(-458, 184, -138)) -- at the wall, clear of the walk around the hall
+-- The lectern of the trials, on the balcony where one comes in: it looks at whoever stands before the great void.
+AscensionRules.Lectern = CFrame.lookAt(HALL + Vector3.new(-19, 0, 86), HALL + Vector3.new(0, 0, 68))
 
--- The hall of the hook proof: whoever is on that step has a hook to learn with in here.
-AscensionRules.Atrium = { centre = Vector3.new(-458, 184, -138), radius = 63, low = -4, high = 118 }
 -- The square on which the city's pull waits for a newcomer who has not been lifted yet.
-AscensionRules.Plaza = { centre = Vector3.new(0, 120, 10), radius = 84 }
+AscensionRules.Plaza = { centre = Vector3.new(0, 120, 0), radius = 78 }
 AscensionRules.Lift = { Warn = 3.2, Up = 4.3, Settle = 0.7 } -- seconds
 
 function AscensionRules.count(flags: Flags): number
@@ -112,10 +116,9 @@ function AscensionRules.takes(mark: Mark, doing: Doing): boolean
 	return flat <= mark.radius and offset.Y > 0.5 and offset.Y < 6 and (doing.standing or doing.hooked) and (mark.need ~= "HOOK" or doing.hooked)
 end
 
+-- The chamber of the hook proof: whoever is on that step has a hook to learn with in here.
 function AscensionRules.isInAtrium(position: Vector3): boolean
-	local hall = AscensionRules.Atrium
-	local offset = position - hall.centre
-	return offset.Y > hall.low and offset.Y < hall.high and Vector3.new(offset.X, 0, offset.Z).Magnitude < hall.radius
+	return TrainingRules.isInChamber(position, 13)
 end
 
 function AscensionRules.isOnPlaza(position: Vector3): boolean

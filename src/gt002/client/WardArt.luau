@@ -33,15 +33,16 @@ local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forg
 local SMALL_STUDS = { LOW = 90, BALANCED = 150, HIGH = 190 } -- how far street furniture is drawn; houses always are
 local HYSTERESIS_STUDS = 10
 local SMALL_BUDGET = 0.0015 -- seconds of a frame for street furniture that comes or goes
-local HOUSE = "^House"
-local FITTED = { HOUSE, "^Shell" } -- what loses its shutters and rails with the distance; a lighthouse keeps its stripes
+local FITTED = { "^House", "^Shell" } -- what loses its shutters and rails with the distance; a lighthouse keeps its stripes
+local HOUSES = { "^House", "^V[ABCDT]%d$" } -- drawn as long as their ward is
 local GRAND_STUDS = 24 -- a thing this large belongs to the view of the city: drawn as long as its ward is, like the houses
-local NO_SHADOW = { Lights = true, Metals = true, Bronzes = true, Glazing = true, Foliage = true, DetailStreet = true, Leaves = true, Shade = true }
-local TREE = "^Tree" -- small, but a street without the shade of its trees looks like a table with models on it
+local NO_SHADOW = { Lights = true, DomeGlass = true, Metals = true, Bronzes = true, Glazing = true, Foliage = true, DetailStreet = true, Leaves = true, Shade = true }
+local TREES = { "^Tree", "^Wild[^RF]", "^WildRose" } -- small, but a street without the shade of its trees looks like a table with models on it
+local SIMPLE = "Far" -- after the name of a tree: the shape it has beyond the reach of small things
 local TREE_SHADOW = { Paint = true, Woods = true } -- the dark heart of its crown, and the trunk
 
 type Pack = { ward: string, modules: { string }, place: { { number } } }
-type Small = { parts: { BasePart }, groups: { [string]: any }, position: Vector3, shown: boolean }
+type Small = { parts: { BasePart }, simple: { BasePart }?, groups: { [string]: any }, position: Vector3, shown: boolean }
 type State = {
 	id: string,
 	pack: Pack,
@@ -165,10 +166,21 @@ local function prepare(state: State)
 	end
 end
 
--- Street furniture, as opposed to houses and monuments.
+local function isOne(name: string, patterns: { string }): boolean
+	for _, pattern in patterns do
+		if string.find(name, pattern) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Street furniture and trees, as opposed to houses and monuments.
 local function isSmall(name: string): boolean
-	if string.find(name, HOUSE) then
+	if isOne(name, HOUSES) then
 		return false
+	elseif isOne(name, TREES) then
+		return true
 	end
 	for _, mesh in UptownArt.getMeshes(name) do
 		if math.max(mesh.Size.X, mesh.Size.Y, mesh.Size.Z) > GRAND_STUDS then
@@ -180,9 +192,9 @@ end
 
 -- Puts clones of a model at `frame`, stretched by `size`. Returns them. Small things cast no shadow, and of a house only
 -- its big surfaces do: the rest would cost a draw call each for a shadow nobody can tell apart.
-local function put(name: string, frame: CFrame, size: Vector3, parent: Instance, small: boolean): { BasePart }
-	local parts, tree = {}, string.find(name, TREE) ~= nil
-	local whole = small or not (string.find(name, FITTED[1]) or string.find(name, FITTED[2]))
+local function put(name: string, frame: CFrame, size: Vector3, parent: Instance?, small: boolean): { BasePart }
+	local parts, tree = {}, isOne(name, TREES) and string.sub(name, -#SIMPLE) ~= SIMPLE
+	local whole = small or not isOne(name, FITTED)
 	local groups = (UptownArt.info(name) :: any).groups
 	for _, mesh in UptownArt.getMeshes(name) do
 		local part = mesh:Clone()
@@ -216,6 +228,9 @@ local function remove(state: State)
 		for _, part in entry.parts do
 			part:Destroy()
 		end
+		for _, part in entry.simple or {} do
+			part:Destroy()
+		end
 		UptownArt.breathe()
 	end
 	if folder then
@@ -238,12 +253,14 @@ local function place(state: State)
 		put(shellOf(state), CFrame.identity, Vector3.one, folder, false)
 		for _, entry in state.pack.place do
 			local name = state.pack.modules[entry[1]]
-			local frame = CFrame.new(entry[2], entry[3], entry[4]) * CFrame.Angles(0, math.rad(entry[5]), 0)
+			local frame = CFrame.new(entry[2], entry[3], entry[4]) * CFrame.Angles(0, math.rad(entry[5]), math.rad(entry[10] or 0))
 			local size = if entry[7] then Vector3.new(entry[7], entry[8], entry[9]) else Vector3.one
 			local small = isSmall(name)
 			local parts = put(name, frame, size, folder, small)
 			if small then
-				table.insert(state.small, { parts = parts, groups = (UptownArt.info(name) :: any).groups, position = frame.Position, shown = true })
+				local other = name .. SIMPLE
+				local simple = if table.find(state.pack.modules, other) then put(other, frame, size, nil, true) else nil
+				table.insert(state.small, { parts = parts, simple = simple, groups = (UptownArt.info(name) :: any).groups, position = frame.Position, shown = true })
 			end
 			UptownArt.breathe()
 		end
@@ -292,18 +309,22 @@ end
 local smallUntil, unfinished = 0, false
 
 local function updateSmall(state: State, eye: Vector3, abroad: boolean)
-	local reach = SMALL_STUDS[Quality.getLevel()]
+	local full = SMALL_STUDS[Quality.getLevel()]
+	local reach = full
 	if abroad then
 		reach = math.min(reach, LookControl.ABROAD_STUDS)
 	end
 	for _, entry in state.small do
-		local shown = (entry.position - eye).Magnitude < reach + (if entry.shown then HYSTERESIS_STUDS else 0)
+		local shown = (entry.position - eye).Magnitude < (if entry.simple then full else reach) + (if entry.shown then HYSTERESIS_STUDS else 0)
 		if shown ~= entry.shown then
 			if os.clock() > smallUntil then
 				unfinished = true -- the rest in the next frame
 				return
 			end
 			entry.shown = shown
+			for _, part in entry.simple or {} do
+				part.Parent = if shown then nil else state.folder
+			end
 			for _, part in entry.parts do
 				part.Parent = if shown then state.folder else nil
 				if shown then

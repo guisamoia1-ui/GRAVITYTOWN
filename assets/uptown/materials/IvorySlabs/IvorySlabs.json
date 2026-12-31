@@ -1,0 +1,14 @@
+{
+ "name": "GT_IvorySlabs",
+ "kind": "tile",
+ "about": "polished slabs of the round squares, GT-RESET02 01-MASTER",
+ "generator": "tools/blender/textures.py",
+ "studsPerTile": 16,
+ "resolution": 1024,
+ "baseMaterial": "Marble",
+ "maps": [
+  "IvorySlabs_Color.jpg",
+  "IvorySlabs_Normal.jpg",
+  "IvorySlabs_Roughness.jpg"
+ ]
+}

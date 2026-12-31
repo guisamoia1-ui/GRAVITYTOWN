@@ -41,7 +41,7 @@ public static partial class OldUptown
     public static void LoadKit(string path)
     {
         Dictionary<string, object> kit = (Dictionary<string, object>)new JavaScriptSerializer().DeserializeObject(File.ReadAllText(path, Encoding.UTF8)); int seed = 200;
-        foreach (KeyValuePair<string, object> entry in (Dictionary<string, object>)kit["props"]) WardPlan.Props[entry.Key] = (object[])entry.Value;
+        foreach (KeyValuePair<string, object> entry in (Dictionary<string, object>)kit["props"]) WardPlan.Props[entry.Key] = (object[])entry.Value; Blend.Tell(WardPlan.Props);
         foreach (KeyValuePair<string, object> entry in (Dictionary<string, object>)kit["houses"])
         {
             Dictionary<string, object> o = (Dictionary<string, object>)entry.Value; seed++;
@@ -59,6 +59,7 @@ public static partial class OldUptown
     public static CityKit Module(string name)
     {
         CityKit k = new CityKit(); k.F = KitFrame.Facing(0, 0, 0, 0, false); k.Seed(name.Length * 31 + name[0]);
+        string from = name.EndsWith("Far") ? name.Substring(0, name.Length - 3) + ".far" : name; if (Blend.Has(from)) { Blend.Into(k, from); return Finish(k); }
         if (name.StartsWith("House")) { House h = HouseTypes[name.Substring(5)]; HouseModule(k, h, HouseBacks[name.Substring(5)], 16); if (h.Low) Skin(k); }
         else if (Villa.Kinds.ContainsKey(name)) VillaHouse(k, Villa.Kinds[name]);
         else if (name.StartsWith("Low")) { if (!ThingLow(k, name.Substring(3)) && !ThingDivide(k, name.Substring(3))) Thing(k, name.Substring(3)); Skin(k); }

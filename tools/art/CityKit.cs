@@ -41,6 +41,7 @@ public partial class CityKit
 
     public SortedDictionary<string, GltfMesh> Meshes = new SortedDictionary<string, GltfMesh>(StringComparer.Ordinal);
     public KitFrame F = KitFrame.Facing(0, 0, 0, 0, false);
+    static readonly byte[] White = { 255, 255, 255, 255 };
     byte[] paint = { 255, 255, 255, 255 }, tint = { 255, 255, 255, 255 };
     public static Dictionary<string, byte[]> Colours = new Dictionary<string, byte[]>(); // the middle colour of every material
     // True while small things are drawn that nobody sees from afar: they go into one painted mesh, "Detail".
@@ -74,6 +75,7 @@ public partial class CityKit
         if (OwnLight && material == "GlowTeal") material = "GlowOwn";
         else if (Small) { if (material != Paint && !Colours.TryGetValue(material, out tint)) throw new KeyNotFoundException("no colour known for " + material); material = "Detail"; }
         if (!Meshes.TryGetValue(material, out mesh)) { mesh = new GltfMesh(); mesh.HasColor = material == Paint || material == "Mist" || material == "Detail"; Meshes[material] = mesh; }
+        if (material != Paint && material != "Mist" && material != "Detail") tint = White; // the paint colours only what is painted, also where a model of Blender already gave this material shades
         return mesh;
     }
 

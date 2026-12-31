@@ -4,7 +4,7 @@
 --   StudioTestService:ExecuteMultiplayerTestAsync(2, { suite = "RETURN" })
 -- The first step is really gone through. The steps between it and the rescue have suites and drives of their own, so the
 -- number of the step is set here. The client half is that of the party suite. The store is the in-memory one: it proves the
--- game's side of saving, not Roblox's data stores. About a minute.
+-- game's side of saving, not Roblox's data stores. One to two minutes: the fall at the end waits for gravity DOWN.
 
 local RunService = game:GetService("RunService")
 if not RunService:IsStudio() then
@@ -30,6 +30,7 @@ local ProfileService = require(town:WaitForChild("Profile"):WaitForChild("Profil
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local AscensionRules = require(GravityTown:WaitForChild("AscensionRules"))
 local RescueRules = require(GravityTown:WaitForChild("RescueRules"))
+local GravityState = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("GravityState"))
 
 local HIP = Vector3.new(0, 3, 0)
 local ROLES = { "NEWCOMER", "WITNESS", "RETURNED" }
@@ -256,8 +257,12 @@ local function run()
 	end))
 
 	-- Over the edge -------------------------------------------------------------------------------------------------------------
-	local off = Vector3.new(0, 122, -94) -- north of the first square, just past its edge: nothing below
+	local off = Vector3.new(0, 153, -420) -- over the bay, just past the northern rim of Orbit Square: nothing below
 	local below = workspace:Raycast(off, Vector3.new(0, -400, 0))
+	waitUntil(75, function() -- in the other half of the cycle one rises from here instead of falling
+		local clock = GravityState.resolve(time())
+		return clock ~= nil and clock.phase == "DOWN" and clock.remaining > 24
+	end)
 	place(c, off)
 	local lowest = math.huge
 	local caught = waitUntil(20, function()

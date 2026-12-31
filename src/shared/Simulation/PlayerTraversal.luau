@@ -496,6 +496,7 @@ function PlayerTraversal.step(
 
 	local stable = field == nil and WorldRegistry.isStable(root.Position)
 	local pulledUp = clock.phase == "UP" and not stable
+	local pace = if field then field.pace else nil -- a field of the flight trial breathes slowly, both ways
 
 	-- The dash. It takes an avatar off a cable, a ledge or an anchor as well.
 	local dashConfig = GravityConfig.dash()
@@ -578,7 +579,7 @@ function PlayerTraversal.step(
 	if pulledUp then
 		state.State = "FREE"
 		steerInAir(state, humanoid, root, deltaTime, stats, config)
-		local target = GravityMotion.nextVerticalSpeed(speed, "UP", ramp, deltaTime, workspace.Gravity, MOTION, stats.RiseSpeedCap)
+		local target = GravityMotion.nextVerticalSpeed(speed, "UP", ramp, deltaTime, workspace.Gravity, MOTION, math.min(stats.RiseSpeedCap, pace or math.huge))
 		if not airborne then
 			target = math.max(target, MOTION.LiftOffSpeed)
 		elseif isHeldInOrbit(state, player, now) then
@@ -596,6 +597,8 @@ function PlayerTraversal.step(
 			target = math.clamp(target, -VAULT.DropSpeed, 0)
 		elseif isHeldInOrbit(state, player, now) then
 			target = math.max(target, -GravityConfig.Stabilizer.FallSpeed)
+		elseif pace then
+			target = math.max(target, math.min(-pace, speed + MOTION.BrakeAcceleration * deltaTime))
 		end
 		applyVertical(root, target, deltaTime)
 	else

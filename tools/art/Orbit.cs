@@ -8,7 +8,7 @@ public static partial class OldUptown
 {
     static bool OrbitThing(CityKit k, string name)
     {
-        if (name.StartsWith("Institute")) return InstituteThing(k, name); if (name == "Armillary") { k.Lathe("WhiteStone", V(0, 0, 0), V(0, 1, 0), 16, new double[] { 3.6, 0 }, new double[] { 3.6, 0.6 }, new double[] { 3, 0.9 }, new double[] { 3, 1.6 }, new double[] { 1.4, 2.2 }, new double[] { 1.1, 4.2 }, new double[] { 1.9, 4.8 }, new double[] { 0, 4.8 }); k.Ball("RoofTeal", 0, 8.6, 0, 1.2, 1.2, 1.2, 14, 9); Orbit(k, CityKit.Brass, 0, 8.6, 0, 4, 0.4, 0.3, 40, 0.3, 0.2, null); Orbit(k, CityKit.Brass, 0, 8.6, 0, 3.4, 0.35, 0.28, 36, Math.PI / 2, 0.8, null); Orbit(k, CityKit.Brass, 0, 8.6, 0, 2.7, 0.3, 0.25, 32, -0.8, 1.6, "LampLit"); k.Bar(CityKit.Brass, V(-1.6, 4.6, 0), V(1.6, 12.6, 0), 0.2); return true; }
+        if (name == "Armillary") { k.Lathe("WhiteStone", V(0, 0, 0), V(0, 1, 0), 16, new double[] { 3.6, 0 }, new double[] { 3.6, 0.6 }, new double[] { 3, 0.9 }, new double[] { 3, 1.6 }, new double[] { 1.4, 2.2 }, new double[] { 1.1, 4.2 }, new double[] { 1.9, 4.8 }, new double[] { 0, 4.8 }); k.Ball("RoofTeal", 0, 8.6, 0, 1.2, 1.2, 1.2, 14, 9); Orbit(k, CityKit.Brass, 0, 8.6, 0, 4, 0.4, 0.3, 40, 0.3, 0.2, null); Orbit(k, CityKit.Brass, 0, 8.6, 0, 3.4, 0.35, 0.28, 36, Math.PI / 2, 0.8, null); Orbit(k, CityKit.Brass, 0, 8.6, 0, 2.7, 0.3, 0.25, 32, -0.8, 1.6, "LampLit"); k.Bar(CityKit.Brass, V(-1.6, 4.6, 0), V(1.6, 12.6, 0), 0.2); return true; }
         if (name.StartsWith("Wild")) { WildThing(k, name.Substring(4)); return true; }
         switch (name)
         {
@@ -18,6 +18,18 @@ public static partial class OldUptown
         }
         return false;
     }
+    static double[] Ap(double g, double r, double y) { double a = g * Math.PI / 180; return V(Math.Sin(a) * r, y, Math.Cos(a) * r); } // around the frame's own axis, g from w towards u
+    // A curved slab with its edges; the top may climb. Materials: top, under, edge.
+    static void Bow(CityKit k, string top, string under, string edge, double g0, double g1, double r0, double r1, double y0, double y1, double thick, double step)
+    {
+        if (g1 < g0) { double t = g0; g0 = g1; g1 = t; t = y0; y0 = y1; y1 = t; } int n = Math.Max(1, (int)Math.Round((g1 - g0) / step)); for (int i = 0; i < n; i++)
+        {
+            double a = g0 + (g1 - g0) * i / n, b = g0 + (g1 - g0) * (i + 1) / n, ya = y0 + (y1 - y0) * i / n, yb = y0 + (y1 - y0) * (i + 1) / n; k.Face(top, Ap(a, r1, ya), Ap(b, r1, yb), Ap(b, r0, yb), Ap(a, r0, ya)); k.Face(under, Ap(a, r0, ya - thick), Ap(b, r0, yb - thick), Ap(b, r1, yb - thick), Ap(a, r1, ya - thick)); k.Face(edge, Ap(b, r0, yb - thick), Ap(a, r0, ya - thick), Ap(a, r0, ya), Ap(b, r0, yb)); k.Face(edge, Ap(a, r1, ya - thick), Ap(b, r1, yb - thick), Ap(b, r1, yb), Ap(a, r1, ya));
+        }
+        if (g1 - g0 > 359) return; k.Face(edge, Ap(g0, r0, y0 - thick), Ap(g0, r1, y0 - thick), Ap(g0, r1, y0), Ap(g0, r0, y0)); k.Face(edge, Ap(g1, r1, y1 - thick), Ap(g1, r0, y1 - thick), Ap(g1, r0, y1), Ap(g1, r1, y1));
+    }
+    // A band standing on a circle, seen from its inner (or outer) side.
+    static void Hoop0(CityKit k, string m, double g0, double g1, double r, double y0, double y1, double climb, double step, bool inside) { int n = Math.Max(1, (int)Math.Round((g1 - g0) / step)); for (int i = 0; i < n; i++) { double a = g0 + (g1 - g0) * i / n, b = g0 + (g1 - g0) * (i + 1) / n, ya = climb * i / n, yb = climb * (i + 1) / n; if (inside) k.Face(m, Ap(b, r, y0 + yb), Ap(a, r, y0 + ya), Ap(a, r, y1 + ya), Ap(b, r, y1 + yb)); else k.Face(m, Ap(a, r, y0 + ya), Ap(b, r, y0 + yb), Ap(b, r, y1 + yb), Ap(a, r, y1 + ya)); } }
     static void Around(CityKit k, int n, double r, double y, double start, Action<int> draw) { KitFrame f = k.F; for (int i = 0; i < n; i++) { double g = start + i * 360.0 / n, a = g * Math.PI / 180; k.F = Side(f, Math.Sin(a) * r, y, Math.Cos(a) * r, g); draw(i); } k.F = f; }
     // A ring of a flat band (outside r, high h, thick t) whose plane is tilted: brass outside, a line of light inside.
     static void Orbit(CityKit k, string m, double x, double y, double z, double r, double high, double thick, int steps, double tilt, double turn, string light)

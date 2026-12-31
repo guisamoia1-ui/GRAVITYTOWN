@@ -77,7 +77,8 @@ return function(t: any)
 	end)
 
 	test("gold is fast and without a slip", function()
-		expect.equal(TrainingRules.medal("FLIGHT", 13, 0), "GOLD")
+		expect.equal(TrainingRules.medal("FLIGHT", 10, 0), "GOLD")
+		expect.equal(TrainingRules.medal("FLIGHT", 10, 1), "SILVER")
 		expect.equal(TrainingRules.medal("FLIGHT", 13, 1), "SILVER")
 		expect.equal(TrainingRules.medal("VECTORS", 60, 0), "BRONZE")
 	end)
@@ -87,7 +88,7 @@ return function(t: any)
 		for _, pad in TrainingRules.Vectors.pads do
 			local key = `{math.round(pad.pull.X * 10)},{math.round(pad.pull.Y * 10)},{math.round(pad.pull.Z * 10)}`
 			seen[key] = true
-			expect.equal(TrainingRules.isInCube(pad.at - pad.pull * 3), true)
+			expect.equal(TrainingRules.isInChamber(pad.at - pad.pull * 3), true)
 			expect.equal(TrainingRules.isOnPad(pad, pad.at - pad.pull * 3), true)
 			expect.equal(TrainingRules.isOnPad(pad, pad.at - pad.pull * 9), false)
 		end

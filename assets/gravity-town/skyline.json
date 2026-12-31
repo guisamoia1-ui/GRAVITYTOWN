@@ -1,0 +1,22 @@
+{
+  "about": "What stands in the sky around Gravity Town (tools/blender/isles.py): the islands of the ascending spiral, small cities, rocks and skiffs. Game axes: x east, y up, z south; yaw in degrees as CFrame.Angles(0, rad(yaw), 0): the front of a model looks to +z when it is 0. Far proxies without collisions.",
+  "isles": [
+    {"asset": "SkylineVerdant", "at": [2238, 400, -1490], "yaw": -64.7, "scale": 0.8},
+    {"asset": "SkylineAzure", "at": [2506, 690, -3863], "yaw": -36.1, "scale": 1},
+    {"asset": "SkylineSunfall", "at": [1370, 890, -5326], "yaw": -15.6, "scale": 1.1},
+    {"asset": "SkylineTempest", "at": [-1625, 990, -5156], "yaw": 19.0, "scale": 1.2},
+    {"asset": "SkylineFrost", "at": [-2735, 1040, -2713], "yaw": 32.1, "scale": 0.95},
+    {"asset": "SkylineMeridian", "at": [-3316, 1110, -763], "yaw": 48.3, "scale": 1},
+    {"asset": "SkylineCityA", "at": [1730, 310, -540], "yaw": -86.4, "scale": 1.0},
+    {"asset": "SkylineCityB", "at": [1230, 120, 120], "yaw": -114.1, "scale": 1.0},
+    {"asset": "SkylineCityB", "at": [-1540, 230, 150], "yaw": 110.6, "scale": 1.2},
+    {"asset": "SkylineRockA", "at": [1290, 95, -235], "yaw": -98.6, "scale": 1.0},
+    {"asset": "SkylineRockC", "at": [700, 190, -1690], "yaw": -29.1, "scale": 1.2},
+    {"asset": "SkylineRockB", "at": [-1020, 95, 380], "yaw": 128.5, "scale": 1.0},
+    {"asset": "SkylineRockA", "at": [620, 70, 760], "yaw": -112.5, "scale": 0.9},
+    {"asset": "SkylineRockC", "at": [-420, 40, 980], "yaw": 163.4, "scale": 1.1},
+    {"asset": "SkylineSkiff", "at": [640, 420, -1500], "yaw": -5.9, "scale": 1.4},
+    {"asset": "SkylineSkiff", "at": [-760, 300, -1250], "yaw": 42.8, "scale": 1.2},
+    {"asset": "SkylineSkiff", "at": [880, 235, -40], "yaw": -53.9, "scale": 1.0}
+  ]
+}

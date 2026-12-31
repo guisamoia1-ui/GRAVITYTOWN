@@ -63,18 +63,24 @@ public class Rock
     {
         List<WardPiece> room = new List<WardPiece>(); List<double[]> islets = new List<double[]>(); foreach (WardPlan plan in open) { foreach (WardPiece p in plan.Pieces) if (p.Kind == "FLOOR" || p.Kind == "RAMP" || p.Kind == "ZONE" || p.Kind == "HOLLOW") room.Add(p); islets.AddRange(plan.Islets); foreach (WardGate g in plan.Gates) room.Add(g.Box); }
         double high = 0; foreach (double h in o.Height) high = Math.Max(high, h); foreach (double[] s in islets) high = Math.Max(high, s[1]); Rock r = new Rock(); r.X0 = o.X0; r.Z0 = o.Z0; r.Y0 = -272; r.NX = o.NX; r.NZ = o.NZ; r.NY = (int)((high + 24 - r.Y0) / Cell) + 1; r.cols = r.NX * r.NZ; r.land = o;
-        r.region = o.Land; r.top = o.Height; r.inner = o.Inner; r.foot = new bool[r.cols]; r.isle = new int[r.cols]; r.thick = new double[r.cols]; r.refer = new double[r.cols]; double most = 0; for (int c = 0; c < r.cols; c++) if (o.Land[c]) most = Math.Max(most, o.Inner[c]); r.deepest = new List<double>(new double[] { 0, most });
-        for (int c = 0; c < r.cols; c++) if (o.Land[c]) { double x = c % r.NX * Cell, z = c / r.NX * Cell; r.isle[c] = 1; r.thick[c] = 330 * (1 + 0.42 * Noise(x / 205, 8, z / 205)); r.refer[c] = Math.Min(o.Height[c], 128 + (o.Height[c] - 128) * 0.45); }
-        r.Fill(islets, -262); foreach (WardPiece p in room) r.Carve(p, p.Kind == "HOLLOW" ? 0 : 1.2, p.Kind == "ZONE" || p.Kind == "HOLLOW" ? 0.5 : 13, 0); r.Loose(); r.Dress(); r.Clothe(); return r;
+        r.region = o.Land; r.top = o.Height; r.inner = o.Inner; r.foot = new bool[r.cols]; r.isle = new int[r.cols]; r.thick = new double[r.cols]; r.refer = new double[r.cols]; r.deepest = new List<double>(new double[] { 0, o.Most() });
+        for (int c = 0; c < r.cols; c++) if (o.Land[c]) { r.isle[c] = 1; r.refer[c] = o.Refer(o.Height[c]); }
+        r.Fill(islets, -262); foreach (WardPiece p in room) r.Carve(p, p.Kind == "HOLLOW" ? 0 : 1.2, p.Kind == "ZONE" || p.Kind == "HOLLOW" ? 0.5 : 13, 0); r.Clear(); r.Loose(); r.Dress(); r.Clothe(); return r;
     }
     Isle land;
-    // Grass on gentle ground, bare rock where it is steep, sand and pebbles around water, and the water itself.
+    // The rock rounds itself up into the wall of the chamber: from a step above its foot it stays behind the blind arcade.
+    void Clear()
+    {
+        if (!land.Open) return;
+        for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++) { if (land.Shell(X0 + (i + 0.5) * Cell, Z0 + (k + 0.5) * Cell) > 1) continue; for (int j = Math.Max(0, (int)((land.Foot + 6 - Y0) / Cell)); j < NY; j++) Full[At(i, j, k)] = 0; }
+    }
+    // Grass on gentle ground and down to the water, bare rock where it is steep, and the water itself.
     void Clothe()
     {
         int layer = NX * NZ; for (int k = 1; k + 1 < NZ; k++) for (int i = 1; i + 1 < NX; i++)
             {
                 int c = Col(i, k); if (!region[c]) continue; double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell, slope = Math.Sqrt(Math.Pow(top[c + 1] - top[c - 1], 2) + Math.Pow(top[c + NX] - top[c - NX], 2)) / (2 * Cell), n = Noise(x / 27, 4, z / 27), wood = Noise(x / 62, 31, z / 62); bool shore = false; for (int b = -2; b <= 2 && !shore; b++) for (int a = -2; a <= 2 && !shore; a++) { int e = c + a + b * NX; if (e >= 0 && e < cols && land.Wet[e] != 0) shore = true; }
-                byte kind = slope > 1.25 + 0.35 * n ? (n > 0.25 ? Light : n < -0.35 ? Dark : Stone) : shore ? Light : wood > 0.12 || slope > 0.75 ? Leaf : Grass; int j1 = Math.Min(NY - 1, (int)((top[c] - Y0) / Cell) + 1); for (int j = j1; j >= Math.Max(0, j1 - 3); j--) { int at = At(i, j, k); if (Full[at] > 0 && Kind[at] >= Grass) Kind[at] = kind; }
+                byte kind = slope > 1.55 + 0.35 * n ? Stone : shore || wood > 0.12 || slope > 0.75 ? Leaf : Grass; int j1 = Math.Min(NY - 1, (int)((top[c] - Y0) / Cell) + 1); for (int j = j1; j >= Math.Max(0, j1 - 3); j--) { int at = At(i, j, k); if (Full[at] > 0 && Kind[at] != Water && (Kind[at] >= Grass || kind >= Grass && Y0 + (j + 1) * Cell > top[c] - 5)) Kind[at] = kind; } // the engine mixes in what lies right under the top
                 if (land.Wet[c] == 0) continue; double level = land.WaterY[c]; for (int j = 0; j < NY; j++) { double y = Y0 + j * Cell; int at = At(i, j, k); if (y >= level || y + Cell < top[c] - 0.5 || Kind[at] == Water && Full[at] > 0) continue; double solid = Full[at] / 250.0, wet = Math.Min(1, (level - y) / Cell); if (wet <= solid + 0.05) continue; if (solid > 0.5) continue; Full[at] = (byte)(wet * 250); Kind[at] = Water; }
             }
     }
@@ -133,7 +139,7 @@ public class Rock
     // How thick the rock is `d` studs in from the rim of its island, before the ledges.
     double Under(int c, double d, double x, double z)
     {
-        if (d <= 0) return 0; double t = Math.Min(1, d / deepest[isle[c]]), lumps = 0.78 + 0.34 * Noise(x / 74, 1.5, z / 74) + 0.2 * Noise(x / 31, 4.5, z / 31); return Math.Min(30, 8 + d * 2.2) + thick[c] * Math.Pow(t, 0.8) * Math.Max(0.3, lumps);
+        if (d <= 0) return 0; if (land != null) return land.Keel(x, z, 0, d, deepest[1]); double t = Math.Min(1, d / deepest[isle[c]]), lumps = 0.78 + 0.34 * Noise(x / 74, 1.5, z / 74) + 0.2 * Noise(x / 31, 4.5, z / 31); return Math.Min(30, 8 + d * 2.2) + thick[c] * Math.Pow(t, 0.8) * Math.Max(0.3, lumps);
     }
     static double Ledge(double y, double x, double z) { double band = y / 13 + 0.35 * Noise(x / 90, 2, z / 90); int n = (int)Math.Floor(band); double f = band - n, a = Hash(n, 5, 1), b = Hash(n + 1, 5, 1), t = f < 0.7 ? 0 : (f - 0.7) / 0.3; return (a + (b - a) * t) * 13; }
 
@@ -148,7 +154,7 @@ public class Rock
                 for (int j = j1; j >= 0; j--)
                 {
                     double y = Y0 + (j + 0.5) * Cell; if (y < lowest) break; double deep = refer[c] - y, over = (top[c] - (Y0 + j * Cell)) / Cell;
-                    double cut = Math.Max(0, Ledge(y, x, z) * Math.Min(1, Math.Max(0, (top[c] - y - 6) / 14)) + 3.5 * Noise(x / 11, y / 9, z / 11)), rest = Under(c, inner[c] - cut, x, z) - deep;
+                    double cut = Math.Max(0, Ledge(y, x, z) * Math.Min(1, Math.Max(0, (top[c] - y - 6) / 14)) + 3.5 * Noise(x / 11, y / 9, z / 11)), rest = Under(c, inner[c] - cut, x, z) - deep; if (land != null) rest = Math.Min(rest, 5 + 3 * Math.Max(0, inner[c] - 6) - (top[c] - y)); // at the rim a thin edge: before it hang the cliffs of IsleRim.cs
                     double full = Math.Min(over, rest / Cell + 0.5); if (full <= 0.02) { if (deep > 40 && rest < -60) break; continue; } Full[At(i, j, k)] = (byte)Math.Round(Math.Min(1, full) * 250);
                 }
             }

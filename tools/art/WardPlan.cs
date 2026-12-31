@@ -36,7 +36,7 @@ public class WardPiece
 }
 
 public class WardPoint { public string Kind, Id, Look; public double[] P; public double Yaw; public double[] S; public Dictionary<string, object> More = new Dictionary<string, object>(); }
-public class WardModule { public string Name; public double[] P; public double Yaw; public double[] S = { 1, 1, 1 }; public string Swap = ""; public bool Live; /* drawn from the library, moved by the game: LiveProps.luau */ }
+public class WardModule { public string Name; public double[] P; public double Yaw, Roll; /* around the axis it looks along: cliffs lean with the rim */ public double[] S = { 1, 1, 1 }; public string Swap = ""; public bool Live; /* drawn from the library, moved by the game: LiveProps.luau */ }
 public class WardGate { public bool Leap; /* only gravity carries through it: a shaft */ public string Id, From, To, License; public double[] A, B; public WardPiece Box; }
 public class WardPortal { public string Name; public double[] P; public double Yaw, Wide, High; } // yaw: looking out of the deck
 
@@ -111,7 +111,7 @@ public partial class WardPlan
     static Dictionary<string, object> Opts(object[] a) { Dictionary<string, object> o = a[a.Length - 1] as Dictionary<string, object>; return o ?? new Dictionary<string, object>(); }
     public static string Str(Dictionary<string, object> o, string key, string fallback) { object v; return o.TryGetValue(key, out v) && v != null ? Convert.ToString(v, CultureInfo.InvariantCulture) : fallback; }
     public static double Num(Dictionary<string, object> o, string key, double fallback) { object v; return o.TryGetValue(key, out v) && v != null ? D(v) : fallback; }
-    static bool Yes(Dictionary<string, object> o, string key) { object v; return o.TryGetValue(key, out v) && v is bool && (bool)v; }
+    public static bool Yes(Dictionary<string, object> o, string key) { object v; return o.TryGetValue(key, out v) && v is bool && (bool)v; }
     static double[] Row(object value) { object[] list = (object[])value; double[] r = new double[list.Length]; for (int i = 0; i < r.Length; i++) r[i] = D(list[i]); return r; }
 
     public KitFrame At(double x, double y, double z, double turn) { double[] p = frame.Point(new double[] { x, y, z }); return KitFrame.Facing(p[0], p[1], p[2], yaw + turn, false); }
@@ -200,11 +200,16 @@ public partial class WardPlan
         KitFrame f = At(x, y, z, turn);
         foreach (object item in boxes)
         {
-            double[] b = Row(item); for (int i = 0; i < 6; i++) b[i] *= m.S[i % 3]; double[] c = f.Point(new double[] { b[0], b[1], b[2] });
-            Pieces.Add(new WardPiece { Kind = "BOX", Name = name, F = KitFrame.Facing(c[0], c[1], c[2], yaw + turn, false), X = b[3] / 2, Y = b[4] / 2, Z = b[5] / 2 });
+            double[] b = Row(item); for (int i = 0; i < 6; i++) b[i] *= m.S[i % 3]; Pieces.Add(new WardPiece { Kind = "BOX", Name = name, F = Leaning(f, yaw + turn, b), X = b[3] / 2, Y = b[4] / 2, Z = b[5] / 2 });
         }
         if (name == "Tree" && !Below) m.Name = OldUptown.TreeAt(StyleName, m.P); // its species; what is solid of it is the same
         Modules.Add(m); Shelter(name, f, yaw + turn, m.S);
+    }
+    // The frame of a collision box of a model that stands in `f`: plain, turned by b[6], or turned freely by b[6..14].
+    static KitFrame Leaning(KitFrame f, double turned, double[] b)
+    {
+        double[] c = f.Point(new double[] { b[0], b[1], b[2] }); if (b.Length < 15) return KitFrame.Facing(c[0], c[1], c[2], turned + (b.Length > 6 ? b[6] : 0), false);
+        return new KitFrame(c[0], c[1], c[2], f.Turn(new double[] { b[7], b[10], b[13] }), f.Turn(new double[] { b[8], b[11], b[14] }));
     }
     void Ring(double x, double y, double z)
     {
@@ -570,7 +575,7 @@ public partial class WardPlan
             case "lamp": Module("LampPost", D(a[1]), D(a[2]), D(a[3]), a.Length > 4 && !(a[4] is Dictionary<string, object>) ? D(a[4]) : 0, null); Box("BOX", "Lamp", D(a[1]) - 0.3, D(a[1]) + 0.3, D(a[2]), D(a[2]) + 9, D(a[3]) - 0.3, D(a[3]) + 0.3, null); { WardPoint p = Point("LIGHT", "Light", D(a[1]), D(a[2]) + 8, D(a[3]), 0, null); p.S = new double[] { 26, 0.9 }; } break;
             case "lantern": Module("Lantern", D(a[1]), D(a[2]), D(a[3]), 0, null); { WardPoint p = Point("LIGHT", "Light", D(a[1]), D(a[2]) - 2, D(a[3]), 0, null); p.S = new double[] { 22, 0.9 }; } break;
             case "posts": Posts((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), D(a[7]), D(a[8])); break;
-            case "light": { WardPoint p = Point("LIGHT", "Light", D(a[1]), D(a[2]), D(a[3]), 0, o); p.S = new double[] { D(a[4]), D(a[5]) }; break; }
+            case "light": { WardPoint p = Point("LIGHT", "Light", D(a[1]), D(a[2]), D(a[3]), 0, o); p.S = new double[] { D(a[4]), D(a[5]) }; if (o != null && o.ContainsKey("cool")) p.Look = "cool"; break; }
             // rock behind a ward, out of reach: only drawn
             case "cliff": Box("CLIFF", "Cliff", D(a[1]), D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), o); break;
             // where a courier of this side stands up: id, x, y, z, yaw
@@ -657,7 +662,8 @@ public partial class WardPlan
         {
             if (!p.Solid) continue;
             bool wall = (p.Kind == "HOUSE" || p.Kind == "WALL" || p.Kind == "BOX") && p.Y >= 3.5 && Math.Max(p.X, p.Z) >= 2 && Math.Min(p.X, p.Z) > 0.35 || p.Kind == "ROOF" && p.Look != "riser"
-                || p.Kind == "RAMP" || p.Kind == "FLOOR"; // going down a stair, the camera would end up under it
+                || p.Kind == "RAMP" || p.Kind == "FLOOR" // going down a stair, the camera would end up under it
+                || (p.Kind == "BOX" || p.Kind == "HOUSE") && Math.Min(p.X, p.Z) >= 3; // decks, galleries and terraces: looking up from them, it would sink into their floor
             string stop = wall ? "\"UptownWall\"" : p.Kind == "BOX" && (p.Look == "pillar" || p.Name == "Column") ? "\"UptownPillar\"" : ""; // CameraWalls
             string tags = stop + (Hookable(p) ? (stop != "" ? "," : "") + "\"GravityHook\"" : "");
             KitFrame at = p.F; double[] size = Twice(p); double crown = Crown(p); if (crown > 0) { at = new KitFrame(0, 0, 0, p.F.U, p.F.W); at.O = p.F.Point(new double[] { 0, crown / 2, 0 }); size[1] += crown; }
@@ -679,7 +685,7 @@ public partial class WardPlan
             else if (p.Kind == "FOLK") Part(folders, p.Id, f, dot, Ghost + ",\"Tags\":[\"FolkSpot\"]", "\"Act\":" + Q(p.Look) + ",\"Trade\":" + N(p.S[0]) + ",\"Ward\":" + Q(Id), null);
             else if (p.Kind == "LIVE") Part(folders, p.Id, f, dot, Ghost + ",\"Tags\":[\"LiveProp\"]", "\"Model\":" + Q(p.Look) + ",\"Ward\":" + Q(Id), null);
             else if (p.Kind == "VENT") Part(vents, "Vent", f, dot, Ghost + ",\"Tags\":[\"UptownVent\"]", "\"Scale\":" + N(p.S[0]), null);
-            else if (p.Kind == "LIGHT") Part(lights, "Light", f, dot, Ghost, null, "{\"name\":\"PointLight\",\"className\":\"PointLight\",\"properties\":{\"Color\":[1,0.698,0.369],\"Range\":" + N(p.S[0]) + ",\"Brightness\":" + N(Math.Round(p.S[1] * DayLamp, 2)) + ",\"Shadows\":false}}");
+            else if (p.Kind == "LIGHT") Part(lights, "Light", f, dot, Ghost, null, "{\"name\":\"PointLight\",\"className\":\"PointLight\",\"properties\":{\"Color\":" + (p.Look == "cool" ? "[0.45,1,0.95]" : "[1,0.84,0.62]") + ",\"Range\":" + N(p.S[0]) + ",\"Brightness\":" + N(Math.Round(p.S[1] * DayLamp, 2)) + ",\"Shadows\":false}}");
             else if (p.Kind == "PERSON" || p.Kind == "ASSET")
             {
                 StringBuilder parts = new StringBuilder(); string attributes = "\"Asset\":" + Q(p.Look) + ",\"Ward\":" + Q(Id); object v; List<string> tags = new List<string>(); tags.Add("UptownArtOrigin");
@@ -724,6 +730,9 @@ public partial class WardPlan
         return s.Append("\t\t},\n").Append(streets).Append("\t},\n").ToString();
     }
 
+    // A tree is drawn by its simple shape beyond the reach of small things: a hill keeps its wood however far one looks.
+    public static string FarOf(string name) { return (name.StartsWith("Wild") || name.StartsWith("Tree")) && Blend.HasFar(name) ? name + "Far" : null; }
+
     // What the client puts together by itself: which piece of the library stands where.
     public string PackJson(Func<string, string> swap)
     {
@@ -731,10 +740,11 @@ public partial class WardPlan
         foreach (WardModule m in Modules)
         {
             int n = names.IndexOf(m.Name); if (n < 0) { n = names.Count; names.Add(m.Name); } if (m.Live) continue; int w = 0; if (m.Swap != "") { w = swaps.IndexOf(m.Swap); if (w < 0) { w = swaps.Count; swaps.Add(m.Swap); } w++; }
-            if (s.Length > 0) s.Append(","); s.Append("[").Append(n + 1).Append(",").Append(N(m.P[0])).Append(",").Append(N(m.P[1])).Append(",").Append(N(m.P[2])).Append(",").Append(N(m.Yaw)); bool scaled = m.S[0] != 1 || m.S[1] != 1 || m.S[2] != 1;
-            if (scaled || w > 0) s.Append(",").Append(w); if (scaled) s.Append(",").Append(N(m.S[0])).Append(",").Append(N(m.S[1])).Append(",").Append(N(m.S[2])); s.Append("]");
+            if (s.Length > 0) s.Append(","); s.Append("[").Append(n + 1).Append(",").Append(N(m.P[0])).Append(",").Append(N(m.P[1])).Append(",").Append(N(m.P[2])).Append(",").Append(N(m.Yaw)); bool scaled = m.S[0] != 1 || m.S[1] != 1 || m.S[2] != 1 || m.Roll != 0;
+            if (scaled || w > 0) s.Append(",").Append(w); if (scaled) s.Append(",").Append(N(m.S[0])).Append(",").Append(N(m.S[1])).Append(",").Append(N(m.S[2])); if (m.Roll != 0) s.Append(",").Append(N(m.Roll)); s.Append("]");
         }
         foreach (WardPiece p in Pieces) { if (!p.Solid) continue; double[] r = p.Reach(0); for (int a = 0; a < 3; a++) { low[a] = Math.Min(low[a], p.F.O[a] - r[a]); high[a] = Math.Max(high[a], p.F.O[a] + r[a]); } }
+        foreach (string name in names.ToArray()) { string simple = FarOf(name); if (simple != null) names.Add(simple); }
         List<string> q = new List<string>(); foreach (string name in names) q.Add(Q(name)); List<string> t = new List<string>(); foreach (string name in swaps) t.Add(swap(name));
         return "{\"ward\":" + Q(Id) + ",\"low\":" + List(low) + ",\"high\":" + List(high) + ",\"modules\":[" + string.Join(",", q.ToArray()) + "],\"swaps\":[" + string.Join(",", t.ToArray()) + "],\"place\":[" + s + "]}";
     }

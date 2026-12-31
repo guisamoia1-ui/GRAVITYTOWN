@@ -17,7 +17,7 @@
       "Terrain": {
         "$className": "Terrain",
         "$smoothGrid": "build/art/terrain.txt",
-        "$materialColors": { "Rock": "#a09f9c", "Basalt": "#88847f", "Sandstone": "#a69a84", "Grass": "#6f9150", "LeafyGrass": "#4f7d4c" },
+        "$materialColors": { "Rock": "#a69f98", "Basalt": "#8d8781", "Sandstone": "#ada08a", "Grass": "#7da048", "LeafyGrass": "#62904a" },
         "Clouds": { "$className": "Clouds", "$properties": { "Cover": 0.52, "Density": 0.6, "Color": [1, 0.98, 0.957] } }
       },
       "GT002Art": { "$path": "build/art/world.model.json" },
@@ -36,20 +36,20 @@
         "Technology": "Unified",
         "LightingStyle": "Realistic",
         "PrioritizeLightingQuality": false,
-        "Ambient": [0.25, 0.25, 0.29],
-        "OutdoorAmbient": [0.42, 0.43, 0.5],
-        "Brightness": 3,
-        "ColorShift_Top": [0.14, 0.09, 0.02],
-        "EnvironmentDiffuseScale": 0.6,
-        "EnvironmentSpecularScale": 0.85,
-        "ClockTime": 8.7,
+        "Ambient": [0.65, 0.565, 0.545],
+        "OutdoorAmbient": [0.58, 0.53, 0.555],
+        "Brightness": 2.6,
+        "ColorShift_Top": [0.13, 0.1, 0.02],
+        "EnvironmentDiffuseScale": 0.25,
+        "EnvironmentSpecularScale": 0.6,
+        "ClockTime": 14.15,
         "GeographicLatitude": 62,
         "ShadowSoftness": 0.3,
         "GlobalShadows": true
       },
       "Atmosphere": {
         "$className": "Atmosphere",
-        "$properties": { "Color": [0.839, 0.871, 0.902], "Decay": [0.792, 0.816, 0.855], "Density": 0.23, "Haze": 0.6, "Glare": 0.2, "Offset": 0.05 }
+        "$properties": { "Color": [0.667, 0.784, 0.933], "Decay": [0.471, 0.627, 0.843], "Density": 0.16, "Haze": 0, "Glare": 0.1, "Offset": 0 }
       },
       "Bloom": {
         "$className": "BloomEffect",
@@ -61,7 +61,7 @@
       },
       "CanonGrade": {
         "$className": "ColorCorrectionEffect",
-        "$properties": { "Saturation": 0.06, "Contrast": 0.12, "TintColor": [1, 0.98, 0.955] }
+        "$properties": { "Saturation": 0.06, "Contrast": 0.12, "TintColor": [1, 0.99, 0.955] }
       },
       "SunRays": {
         "$className": "SunRaysEffect",

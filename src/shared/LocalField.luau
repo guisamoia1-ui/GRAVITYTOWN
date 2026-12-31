@@ -19,9 +19,10 @@ export type Field = {
 	coming: Vector3, -- the pull after this one; the same when nothing is announced
 	elapsed: number,
 	remaining: number, -- until it turns; math.huge when nothing is announced
+	pace: number?, -- VERTICAL: no faster than this along the pull; nil: as in the city
 }
 
-local KIND, PULL, NEXT, SINCE, AT = "GT_FieldKind", "GT_FieldPull", "GT_FieldNext", "GT_FieldSince", "GT_FieldAt"
+local KIND, PULL, NEXT, SINCE, AT, PACE = "GT_FieldKind", "GT_FieldPull", "GT_FieldNext", "GT_FieldSince", "GT_FieldAt", "GT_FieldPace"
 
 local LocalField = {}
 
@@ -29,17 +30,18 @@ LocalField.DOWN = Vector3.new(0, -1, 0)
 LocalField.UP = Vector3.new(0, 1, 0)
 
 -- Pure: the field of these values at `now`.
-function LocalField.resolve(kind: any, pull: any, coming: any, since: any, at: any, now: number): Field?
+function LocalField.resolve(kind: any, pull: any, coming: any, since: any, at: any, now: number, pace: any?): Field?
 	if (kind ~= "VERTICAL" and kind ~= "VECTOR") or typeof(pull) ~= "Vector3" or typeof(coming) ~= "Vector3" or type(since) ~= "number" or type(at) ~= "number" then
 		return nil
 	end
 	if now < since then
 		return nil -- announced, not here yet
 	end
+	local slow: number? = if type(pace) == "number" and pace > 0 then pace else nil
 	if at > 0 and now >= at then -- it has turned; whoever wrote it says later what comes after that
-		return { kind = kind, pull = coming, coming = coming, elapsed = now - at, remaining = math.huge }
+		return { kind = kind, pull = coming, coming = coming, elapsed = now - at, remaining = math.huge, pace = slow }
 	end
-	return { kind = kind, pull = pull, coming = coming, elapsed = now - since, remaining = if at > 0 then at - now else math.huge }
+	return { kind = kind, pull = pull, coming = coming, elapsed = now - since, remaining = if at > 0 then at - now else math.huge, pace = slow }
 end
 
 function LocalField.of(player: Instance, now: number): Field?
@@ -49,7 +51,8 @@ function LocalField.of(player: Instance, now: number): Field?
 		player:GetAttribute(NEXT),
 		player:GetAttribute(SINCE),
 		player:GetAttribute(AT),
-		now
+		now,
+		player:GetAttribute(PACE)
 	)
 end
 
@@ -68,7 +71,8 @@ function LocalField.asClock(field: Field): GravityClock.Resolved
 end
 
 -- Server only. `since` and `at` are simulation time (time()); at = 0: it stays as it is.
-function LocalField.write(player: Instance, kind: Kind, pull: Vector3, coming: Vector3, since: number, at: number)
+function LocalField.write(player: Instance, kind: Kind, pull: Vector3, coming: Vector3, since: number, at: number, pace: number?)
+	player:SetAttribute(PACE, pace)
 	player:SetAttribute(PULL, pull)
 	player:SetAttribute(NEXT, coming)
 	player:SetAttribute(SINCE, since)
@@ -77,7 +81,7 @@ function LocalField.write(player: Instance, kind: Kind, pull: Vector3, coming: V
 end
 
 function LocalField.clear(player: Instance)
-	for _, name in { KIND, PULL, NEXT, SINCE, AT } do
+	for _, name in { KIND, PULL, NEXT, SINCE, AT, PACE } do
 		if player:GetAttribute(name) ~= nil then
 			player:SetAttribute(name, nil)
 		end

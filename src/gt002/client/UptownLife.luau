@@ -18,7 +18,7 @@ local UptownArt = require(script.Parent.UptownArt)
 local TAG = "UptownVent"
 local CHECK_SECONDS = 0.5
 local AIRSHIP_TAG = "UptownAirship"
-local AIRSHIP_CENTER = Vector3.new(0, 0, 120) -- of the island
+local AIRSHIP_CENTER = Vector3.new(0, 0, -500) -- of the island
 local AIRSHIP_LAP_SECONDS = 420
 local LIFT = { DOWN = Vector3.new(0.5, 1.2, 0.2), UP = Vector3.new(0.5, -3.2, 0.2) }
 local PAPER_TAG = "UptownPaper"

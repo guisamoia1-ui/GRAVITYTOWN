@@ -293,4 +293,7 @@ public static partial class OldUptown
         else if (look == "fall" && y > 60) SkyFall(k, 0, y, z, 0, x * 2, y * 2, "Fall"); else if (look == "fall") Cascade(k, -x, x, y, z, y * 2, 0.8);
         else k.Box(mat ?? s.Trim, -x, -y, -z, x, y, z);
     }
+
+    // Water that leaves an edge: broad at its lip, narrow and torn at its end.
+    static void SkyFall(CityKit k, double x, double y, double z, double turn, double wide, double drop, string m) { KitFrame f = k.F; k.F = Side(f, x, y, z, turn); const int n = 5; double[] w = { 0.5, 0.52, 0.44, 0.34, 0.2, 0.05 }, o = { 0, 0.05, 0.07, 0.08, 0.085, 0.09 }; for (int s = 0; s < 3; s++) { double c = (s - 1) * wide * 0.3, part = s == 1 ? 1 : 0.62; for (int i = 0; i < n; i++) { double a = drop * part * i / n, b = drop * part * (i + 1) / n; k.Face(m, V(c - wide * w[i + 1] * 0.62, -b, o[i + 1] * drop), V(c + wide * w[i + 1] * 0.62, -b, o[i + 1] * drop), V(c + wide * w[i] * 0.62, -a, o[i] * drop), V(c - wide * w[i] * 0.62, -a, o[i] * drop)); } } k.F = f; }
 }

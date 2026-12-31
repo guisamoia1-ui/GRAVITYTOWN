@@ -14,7 +14,7 @@ public static partial class OldUptown
 
     public static CityKit Build(string name)
     {
-        CityKit k = new CityKit();
+        CityKit k = new CityKit(); string from = name.EndsWith("Far") ? name.Substring(0, name.Length - 3) + ".far" : name; if (Blend.Has(from)) { k.F = KitFrame.Facing(0, 0, 0, 0, false); Blend.Into(k, from); return Finish(k); }
         switch (name)
         {
             case "StreetNorth": North(k); break;

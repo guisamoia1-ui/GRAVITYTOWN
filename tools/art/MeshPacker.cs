@@ -114,7 +114,8 @@ public static class MeshPacker
         GltfMesh into = Family(kit, family); int first = into.Positions.Count;
         for (int i = 0; i < from.Positions.Count; i++)
         {
-            into.Positions.Add(from.Positions[i]); into.Normals.Add(from.Normals[i]); into.Colors.Add(tint);
+            byte[] own = from.HasColor ? from.Colors[i] : null; // the shade that a model brings with it
+            into.Positions.Add(from.Positions[i]); into.Normals.Add(from.Normals[i]); into.Colors.Add(own == null ? tint : new byte[] { (byte)(tint[0] * own[0] / 255), (byte)(tint[1] * own[1] / 255), (byte)(tint[2] * own[2] / 255), 255 });
             float[] uv = from.Uvs[i];
             if (cell == 3) uv = new float[] { 0.75f, 0.75f };
             else if (cell >= 0) uv = new float[] { uv[0] / 2 + cell % 2 * 0.5f, uv[1] / 2 + cell / 2 * 0.5f };

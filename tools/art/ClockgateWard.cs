@@ -36,7 +36,7 @@ public static partial class OldUptown
             case "CrateLoose": TrialCrate(k, 0); break;
             case "CrateTied": TrialCrate(k, 1); break;
             case "CrateFixed": TrialCrate(k, 2); break;
-            default: World(k); return SpiralThing(k, name) || Walk(k, name) || Terminal(k, name);
+            default: World(k); return Walk(k, name) || Terminal(k, name);
         }
         return true;
     }

@@ -61,7 +61,7 @@ public class IsleArm { public IsleStreet Street; public bool End; public double 
 public class IsleNode { public string Id, Ward, Kind; public double X, Y, Z, R; public Dictionary<string, object> O; public List<IsleArm> Arms = new List<IsleArm>(); public double CoverWide = 9; }
 public class IsleStreet { public string Id, Ward, Kind, Cover; public IsleNode From, To; public double Wide, CoverWide = 9; public IsleLine Line; public Dictionary<string, object> O; public List<double[]> Bridges = new List<double[]>(); public List<double> Doors = new List<double>(); }
 public class IsleLot { public string Ward, Type, Room, Of; public double X, Y, Z, Yaw, W, D; public Dictionary<string, object> O; } // x, z: the middle of the front, on the street; the front looks along yaw
-public class IsleSpot { public double X, Z, HX, HZ, Yaw, R; public string What; public double Y; } // reserved ground: a turned rectangle, or a circle when R > 0
+public class IsleSpot { public double X, Z, HX, HZ, Yaw, R; public string What; public double Y; public bool Air; /* nothing under it asks for ground */ } // reserved ground: a turned rectangle, or a circle when R > 0
 
 public partial class Isle
 {
@@ -69,6 +69,15 @@ public partial class Isle
     public double[] WaterY; public string[] WardOf; public Dictionary<string, object> Raw; public string Folder;
     public Dictionary<string, IsleNode> Nodes = new Dictionary<string, IsleNode>(); public List<IsleStreet> Streets = new List<IsleStreet>(); public List<IsleLot> Lots = new List<IsleLot>(); public List<IsleSpot> Spots = new List<IsleSpot>();
     public List<Dictionary<string, object>> Halls = new List<Dictionary<string, object>>(); public List<double[]> Coast; public List<IsleLine> Rivers = new List<IsleLine>(); public List<double> RiverWide = new List<double>(); public List<List<double[]>> Lakes = new List<List<double[]>>(); public List<double> LakeY = new List<double>(); public List<string> Report = new List<string>();
+
+    public List<double[]> Reserved = new List<double[]>(); // x, z, half x, half z, turn: kept free of houses and trees
+    // The open chamber of the Institute: a hole in the island, and a ring of rock around it that carries its walls, low at both
+    // sides and as high as the ground before and behind it.
+    double[] chamber; public double Shaft(double x, double z, int which) { if (chamber == null) return 9; double a = (x - chamber[0]) / chamber[2 + which * 2], b = (z - chamber[1]) / chamber[3 + which * 2]; return Math.Sqrt(a * a + b * b); }
+    // Where the columns of its decks come down the ring of rock reaches out under them.
+    List<double[]> capes = new List<double[]>(); bool Cape(double x, double z) { foreach (double[] c in capes) { double dx = c[3] - c[0], dz = c[4] - c[1], t = Math.Max(0, Math.Min(1, ((x - c[0]) * dx + (z - c[1]) * dz) / (dx * dx + dz * dz))), ox = x - c[0] - dx * t, oz = z - c[1] - dz * t; if (Math.Sqrt(ox * ox + oz * oz) < c[2] + 9 * t) return true; } return false; }
+    public bool Open { get { return chamber != null; } } public double Foot { get { return chamber[6]; } }
+    public double Shell(double x, double z) { double a = (x - chamber[0]) / (chamber[2] - 2), b = (z - chamber[1]) / (chamber[3] - 2); return Math.Sqrt(a * a + b * b); }
 
     static Isle one; static string known;
     public static Isle Of(string folder) { string path = Path.Combine(folder, "isle.json"); string stamp = path + File.GetLastWriteTimeUtc(path).Ticks; if (one == null || known != stamp) { one = new Isle(path); known = stamp; } return one; }
@@ -88,12 +97,14 @@ public partial class Isle
         JavaScriptSerializer json = new JavaScriptSerializer(); json.MaxJsonLength = int.MaxValue; Raw = (Dictionary<string, object>)json.DeserializeObject(File.ReadAllText(path, Encoding.UTF8)); Folder = Path.GetDirectoryName(path);
         List<double[]> coast = new List<double[]>(); foreach (object p in List(Raw, "coast")) coast.Add(Row(p)); Coast = IsleLine.Curve(coast, true, 6);
         foreach (object item in List(Raw, "nodes")) { Dictionary<string, object> o = (Dictionary<string, object>)item; double[] at = Row(o["at"]); IsleNode n = new IsleNode { Id = Str(o, "id", ""), Ward = Str(o, "ward", ""), Kind = Str(o, "kind", "circle"), X = at[0], Y = at[1], Z = at[2], R = Num(o, "r", 20), O = o }; Nodes[n.Id] = n; Spots.Add(new IsleSpot { X = n.X, Z = n.Z, R = n.R, What = "node " + n.Id, Y = n.Y }); }
+        object said; if (Raw.TryGetValue("chamber", out said)) { Dictionary<string, object> o = (Dictionary<string, object>)said; double[] at = Row(o["at"]), hole = Row(o["hole"]), wall = Row(o["wall"]), high = Row(o["high"]); chamber = new double[] { at[0], at[2], hole[0], hole[1], wall[0], wall[1], Num(o, "low", 0), high[0], high[1] }; if (o.ContainsKey("capes")) foreach (object item in (object[])o["capes"]) { double[] c = Row(item); double far = 1.05 / Shaft(c[0], c[1], 0); capes.Add(new double[] { c[0], c[1], c[2], at[0] + (c[0] - at[0]) * far, at[2] + (c[1] - at[2]) * far }); } }
+        foreach (object item in List(Raw, "reserved")) { double[] r = Row(item); Reserved.Add(r); Spots.Add(new IsleSpot { X = r[0], Z = r[1], HX = r[2], HZ = r[3], Yaw = r[4], What = "reserved", Air = true }); }
         foreach (object item in List(Raw, "rivers")) { Dictionary<string, object> o = (Dictionary<string, object>)item; Rivers.Add(LineOf(List(o, "path"), 3)); RiverWide.Add(Num(o, "wide", 16)); }
         foreach (object item in List(Raw, "lakes")) { Dictionary<string, object> o = (Dictionary<string, object>)item; List<double[]> c = new List<double[]>(); foreach (object p in List(o, "shore")) c.Add(Row(p)); Lakes.Add(IsleLine.Curve(c, true, 5)); LakeY.Add(Num(o, "y", 0)); }
         foreach (object item in List(Raw, "streets")) Streets.Add(StreetOf((Dictionary<string, object>)item));
         foreach (IsleNode n in Nodes.Values) n.Arms.Sort(delegate(IsleArm a, IsleArm b) { return a.Angle.CompareTo(b.Angle); });
-        foreach (object item in List(Raw, "halls")) { Dictionary<string, object> o = (Dictionary<string, object>)item; Halls.Add(o); double[] at = Row(o["at"]), foot = Row(o["foot"]); if (foot[0] > 0) Spots.Add(new IsleSpot { X = at[0], Z = at[2], HX = foot[0] / 2, HZ = foot[1] / 2, Yaw = Num(o, "yaw", 0), What = "hall " + Str(o, "module", ""), Y = at[1] }); }
-        Ground0(); foreach (IsleStreet s in Streets) RoomsOf(s); foreach (IsleNode n in Nodes.Values) RoomsOf(n); foreach (IsleNode n in Nodes.Values) RowsOf(n); foreach (IsleStreet s in Streets) RowsOf(s); Ground1(); Wards();
+        foreach (object item in List(Raw, "halls")) { Dictionary<string, object> o = (Dictionary<string, object>)item; Halls.Add(o); double[] at = Row(o["at"]), foot = Row(o["foot"]); if (foot[0] > 0) Spots.Add(new IsleSpot { X = at[0], Z = at[2], HX = foot[0] / 2, HZ = foot[1] / 2, Yaw = Num(o, "yaw", 0), What = "hall " + Str(o, "module", ""), Y = at[1], Air = WardPlan.Yes(o, "air") }); }
+        Ground0(); foreach (IsleStreet s in Streets) RoomsOf(s); foreach (IsleNode n in Nodes.Values) RoomsOf(n); foreach (IsleNode n in Nodes.Values) RowsOf(n); foreach (IsleStreet s in Streets) RowsOf(s); Wards(); Ground1(); Rims(); Hang();
     }
 
     IsleLine LineOf(object[] points, double step)
@@ -107,7 +118,7 @@ public partial class Isle
         List<double> ks = new List<double>(), ky = new List<double>(); foreach (double[] p in c) { if (double.IsNaN(p[2])) continue; int best = 0; double d = 1e18; for (int i = 0; i < s.Length; i++) { double e = Math.Pow(xz[i][0] - p[0], 2) + Math.Pow(xz[i][1] - p[1], 2); if (e < d) { d = e; best = i; } } ks.Add(s[best]); ky.Add(p[2]); }
         double all = s[s.Length - 1]; if (flat0 > 0) ks[0] = Math.Min(flat0, all * 0.4); if (flat1 > 0) ks[ks.Count - 1] = Math.Max(all - flat1, all * 0.6);
         double[] y = new double[s.Length]; for (int i = 0; i < y.Length; i++) { int k = 0; while (k < ks.Count - 1 && s[i] > ks[k + 1]) k++; y[i] = s[i] <= ks[0] ? ky[0] : k >= ks.Count - 1 ? ky[ky.Count - 1] : ky[k] + (ky[k + 1] - ky[k]) * (s[i] - ks[k]) / (ks[k + 1] - ks[k]); }
-        for (int round = 0; round < 40; round++) { double[] n = (double[])y.Clone(); for (int i = 1; i + 1 < y.Length; i++) if (s[i] > flat0 * 0.6 && s[i] < all - flat1 * 0.6) n[i] = (y[i - 1] + y[i] * 2 + y[i + 1]) / 4; y = n; }
+        for (int round = 0; round < 40; round++) { double[] n = (double[])y.Clone(); for (int i = 1; i + 1 < y.Length; i++) if (s[i] > Math.Max(0, ks[0] - 1.6) && s[i] < all - Math.Max(0, all - ks[ks.Count - 1] - 1.6)) n[i] = (y[i - 1] + y[i] * 2 + y[i + 1]) / 4; y = n; }
         IsleLine l = new IsleLine(); for (int i = 0; i < y.Length; i++) l.Add(xz[i][0], y[i], xz[i][1]); return l;
     }
 
@@ -115,7 +126,8 @@ public partial class Isle
     {
         IsleStreet s = new IsleStreet { Id = Str(o, "id", ""), Ward = Str(o, "ward", ""), Kind = Str(o, "kind", "street"), Cover = Str(o, "cover", "l"), Wide = Num(o, "wide", 22), CoverWide = Num(o, "coverWide", 9), O = o, From = Nodes[Str(o, "from", "")], To = Nodes[Str(o, "to", "")] };
         List<double[]> c = new List<double[]>(); c.Add(new double[] { s.From.X, s.From.Z, s.From.Y }); foreach (object p in List(o, "by")) { double[] q = Row(p); c.Add(new double[] { q[0], q[q.Length - 1], q.Length > 2 ? q[1] : double.NaN }); } c.Add(new double[] { s.To.X, s.To.Z, s.To.Y });
-        double r0 = Rim(s.From, s.Wide), r1 = Rim(s.To, s.Wide); IsleLine whole = Smooth(c, 1.5, r0 + 4, r1 + 4); IsleLine cut = new IsleLine();
+        // The street is level up to the round kerb of the place, or a step stands open there.
+        double r0 = Rim(s.From, s.Wide), r1 = Rim(s.To, s.Wide); IsleLine whole = Smooth(c, 1.5, s.From.R + 2.4, s.To.R + 2.4); IsleLine cut = new IsleLine();
         int first = 0; while (Far(whole.P[first], s.From) < r0) first++; int last = whole.P.Count - 1; while (Far(whole.P[last], s.To) < r1) last--; if (last - first < 4) throw new InvalidDataException("the street " + s.Id + " has no length");
         for (int i = first; i <= last; i++) cut.Add(whole.P[i][0], whole.P[i][1], whole.P[i][2]); s.Line = cut;
         double steep = 0; for (int i = 6; i < cut.P.Count; i++) steep = Math.Max(steep, Math.Abs(cut.P[i][1] - cut.P[i - 6][1]) / (cut.S[i] - cut.S[i - 6])); Report.Add(string.Format(CultureInfo.InvariantCulture, "{0}: {1:0} studs, steepest {2:0.00}", s.Id, cut.Length, steep));
@@ -174,7 +186,7 @@ public partial class Isle
         object[] pool = List(o, "pool"); double gap = Num(o, "gap", 1.2), at = from; int n = 0, seed = name.Length * 13 + (int)(from * 7) + (int)Num(o, "seed", 0), last = -1;
         while (at < to)
         {
-            int pick = (int)(Hash(seed + n * 3.7, side) * pool.Length); if (pick == last) pick = (pick + 1) % pool.Length; IsleLot l = null; for (int q = 0; q < pool.Length && l == null; q++) { string type = (string)pool[(pick + q) % pool.Length]; double[] size = Villa.Size(type); if (at + size[0] > to + 1) continue; l = Put(line, at + size[0] / 2, side, half, size[0], size[1], ward, type, mine, Math.Min(0.4, gap)); if (l != null) { last = (pick + q) % pool.Length; at += size[0] + gap * (0.6 + 0.8 * Hash(n, seed)); n++; } } if (l == null) at += 2.5;
+            int pick = (int)(Hash(seed + n * 3.7, side) * pool.Length); if (pick == last) pick = (pick + 1) % pool.Length; IsleLot l = null; for (int q = 0; q < pool.Length && l == null; q++) { string type = (string)pool[(pick + q) % pool.Length]; double[] size = Villa.Size(type); if (at + size[0] > to + 1) continue; l = Put(line, at + size[0] / 2, side, half, size[0], size[1], ward, type, mine, Math.Min(0.4, gap)); if (l != null) { double lift = Num(o, "lift", 0); l.Y += lift; Spots[Spots.Count - 1].Y += lift; last = (pick + q) % pool.Length; at += size[0] + gap * (0.6 + 0.8 * Hash(n, seed)); n++; } } if (l == null) at += 2.5;
         }
         Report.Add("  " + name + ": " + n + " houses");
     }
@@ -186,11 +198,12 @@ public partial class Isle
     {
         double x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; foreach (double[] p in Coast) { x0 = Math.Min(x0, p[0]); x1 = Math.Max(x1, p[0]); z0 = Math.Min(z0, p[1]); z1 = Math.Max(z1, p[1]); }
         X0 = Math.Floor((x0 - 60) / 16) * 16; Z0 = Math.Floor((z0 - 60) / 16) * 16; NX = (int)((x1 + 60 - X0) / Cell) + 1; NZ = (int)((z1 + 60 - Z0) / Cell) + 1; int cols = NX * NZ; Land = new bool[cols]; Height = new double[cols]; Wet = new byte[cols]; WaterY = new double[cols];
-        for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++) { double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell; Land[k * NX + i] = Inside(Coast, x + 7 * Noise(x / 38, z / 38, 3) + 3 * Noise(x / 13, z / 13, 4), z + 7 * Noise(x / 38, z / 38, 7) + 3 * Noise(x / 13, z / 13, 8)); }
+        for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++) { double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell; Land[k * NX + i] = Inside(Coast, x + 3 * Noise(x / 38, z / 38, 3) + 2 * Noise(x / 13, z / 13, 4), z + 3 * Noise(x / 38, z / 38, 7) + 2 * Noise(x / 13, z / 13, 8)); } // the curtains of rock (IsleRim.cs) give the rim its shape
         // whatever is built stands on land
         Action<double, double, double> disc = delegate(double x, double z, double r) { for (int k = Math.Max(0, (int)((z - r - Z0) / Cell)); k <= Math.Min(NZ - 1, (int)((z + r - Z0) / Cell)); k++) for (int i = Math.Max(0, (int)((x - r - X0) / Cell)); i <= Math.Min(NX - 1, (int)((x + r - X0) / Cell)); i++) { double a = X0 + (i + 0.5) * Cell - x, b = Z0 + (k + 0.5) * Cell - z; if (a * a + b * b < r * r) Land[k * NX + i] = true; } };
-        foreach (IsleNode n in Nodes.Values) disc(n.X, n.Z, n.R + 6); foreach (IsleStreet s in Streets) for (double a = 0; a < s.Line.Length; a += 5) { bool over = false; foreach (double[] b in s.Bridges) over |= a > b[0] && a < b[1]; if (over) continue; double[] p = s.Line.At(a); disc(p[0], p[2], s.Wide / 2 + 6); } foreach (IsleSpot s in Spots) if (s.R <= 0) disc(s.X, s.Z, Math.Sqrt(s.HX * s.HX + s.HZ * s.HZ) + 5);
-        Inner = Distance(delegate(int c) { return !Land[c]; });
+        foreach (IsleNode n in Nodes.Values) disc(n.X, n.Z, n.R + 6); foreach (IsleStreet s in Streets) for (double a = 0; a < s.Line.Length; a += 5) { bool over = false; foreach (double[] b in s.Bridges) over |= a > b[0] && a < b[1]; if (over) continue; double[] p = s.Line.At(a); disc(p[0], p[2], s.Wide / 2 + 6); } foreach (IsleSpot s in Spots) if (s.R <= 0 && !s.Air) disc(s.X, s.Z, Math.Sqrt(s.HX * s.HX + s.HZ * s.HZ) + 5);
+        if (chamber != null) for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++) { double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell; if (Shaft(x, z, 0) < 1) Land[k * NX + i] = Cape(x, z); else if (Shaft(x, z, 1) < 1) Land[k * NX + i] = true; }
+        Coastline(); Inner = Distance(delegate(int c) { return !Land[c]; });
     }
     public double[] Distance(Func<int, bool> from)
     {
@@ -205,14 +218,15 @@ public partial class Isle
     void Ask(double x, double z, double reach, Func<double, double, double> far, double y, double under)
     {
         for (int k = Math.Max(0, (int)((z - reach - Z0) / Cell)); k <= Math.Min(NZ - 1, (int)((z + reach - Z0) / Cell)); k++) for (int i = Math.Max(0, (int)((x - reach - X0) / Cell)); i <= Math.Min(NX - 1, (int)((x + reach - X0) / Cell)); i++)
-            { int c = k * NX + i; double e = far(X0 + (i + 0.5) * Cell, Z0 + (k + 0.5) * Cell); if (e > 5.5 || e >= fixedAt[c]) continue; fixedAt[c] = e; target[c] = e < -1.2 ? y - under : y - 0.55; }
+            { int c = k * NX + i; double e = far(X0 + (i + 0.5) * Cell, Z0 + (k + 0.5) * Cell); if (e > 5.5 || e >= fixedAt[c]) continue; fixedAt[c] = e; target[c] = e < -1.2 ? y - under : y - (under > 4 ? 1.1 : 0.55); }
     }
     void Ground1()
     {
         int cols = NX * NZ; fixedAt = new double[cols]; target = new double[cols]; for (int c = 0; c < cols; c++) fixedAt[c] = 1e9;
         foreach (IsleNode n in Nodes.Values) { IsleNode m = n; Ask(n.X, n.Z, n.R + 8, delegate(double x, double z) { return Math.Sqrt((x - m.X) * (x - m.X) + (z - m.Z) * (z - m.Z)) - m.R; }, n.Y, 5); }
-        foreach (IsleStreet s in Streets) for (double a = 0; a <= s.Line.Length; a += 2) { bool over = false; foreach (double[] b in s.Bridges) over |= a > b[0] + 4 && a < b[1] - 4; if (over) continue; double[] p = s.Line.At(a); double half = s.Wide / 2; Ask(p[0], p[2], half + 8, delegate(double x, double z) { return Math.Sqrt((x - p[0]) * (x - p[0]) + (z - p[2]) * (z - p[2])) - half; }, p[1], 2.4); }
-        foreach (IsleSpot s in Spots) if (s.R <= 0) { IsleSpot m = s; Ask(s.X, s.Z, Math.Sqrt(s.HX * s.HX + s.HZ * s.HZ) + 8, delegate(double x, double z) { return FromRect(x, z, m.X, m.Z, m.HX, m.HZ, m.Yaw); }, s.Y, 1.8); }
+        foreach (IsleStreet s in Streets) for (double a = 0; a <= s.Line.Length; a += 2) { bool over = false; foreach (double[] b in s.Bridges) over |= a > b[0] + 4 && a < b[1] - 4; if (over) continue; double[] p = s.Line.At(a); double half = s.Wide / 2; Ask(p[0], p[2], half + 8, delegate(double x, double z) { return Math.Sqrt((x - p[0]) * (x - p[0]) + (z - p[2]) * (z - p[2])) - half; }, p[1], 4.4); } // the rock of the engine rounds itself up between its cells
+        if (chamber != null) for (int c = 0; c < cols; c++) { double x = X0 + (c % NX + 0.5) * Cell, z = Z0 + (c / NX + 0.5) * Cell; if (!Land[c] || Shaft(x, z, 1) >= 1) continue; double g = Math.Atan2(z - chamber[1], x - chamber[0]), t = Ease((Math.Abs(Math.Sin(g)) - 0.62) / 0.24); fixedAt[c] = -1; target[c] = Shaft(x, z, 0) < 1 ? chamber[6] + 1.5 : chamber[6] + ((Math.Sin(g) > 0 ? chamber[7] : chamber[8]) - chamber[6]) * t; }
+        foreach (IsleSpot s in Spots) if (s.R <= 0 && !s.Air) { IsleSpot m = s; Ask(s.X, s.Z, Math.Sqrt(s.HX * s.HX + s.HZ * s.HZ) + 8, delegate(double x, double z) { return FromRect(x, z, m.X, m.Z, m.HX, m.HZ, m.Yaw); }, s.Y, 1.8); }
         foreach (object item in List(Raw, "heights")) { double[] h = Row(item); double r = h.Length > 3 ? h[3] : 8; for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++) { double dx = X0 + (i + 0.5) * Cell - h[0], dz = Z0 + (k + 0.5) * Cell - h[1]; int c = k * NX + i; if (dx * dx + dz * dz < r * r && fixedAt[c] > 6) { fixedAt[c] = 7; target[c] = h[2]; } } }
         // water: a bed below its level, a bank a little above it
         for (int n = 0; n < Lakes.Count; n++) { List<double[]> shore = Lakes[n]; double y = LakeY[n]; for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++) { double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell; int c = k * NX + i; double d = 1e9; foreach (double[] p in shore) d = Math.Min(d, Math.Pow(p[0] - x, 2) + Math.Pow(p[1] - z, 2)); d = Math.Sqrt(d); if (d > 300) continue; bool inside = Inside(shore, x, z); if (inside) { Wet[c] = 1; WaterY[c] = y; fixedAt[c] = -50; target[c] = y - 2.6 - Math.Min(2.2, d / 9); } else if (d < 7 && fixedAt[c] > 0) { fixedAt[c] = 0; target[c] = y + 0.9; } } }
@@ -221,11 +235,13 @@ public partial class Isle
         double[] h0 = new double[cols]; int[] near = new int[cols]; Nearest(near, delegate(int c) { return fixedAt[c] < 8; }); for (int c = 0; c < cols; c++) h0[c] = target[near[c]];
         for (int round = 0; round < 900; round++) for (int color = 0; color < 2; color++) for (int k = 1; k + 1 < NZ; k++) for (int i = 1 + (k + color) % 2; i + 1 < NX; i += 2) { int c = k * NX + i; if (fixedAt[c] < 8) continue; h0[c] += 1.82 * ((h0[c - 1] + h0[c + 1] + h0[c - NX] + h0[c + NX]) / 4 - h0[c]); }
         Away = Distance(delegate(int c) { return fixedAt[c] < 8; }); object[] peaks = List(Raw, "peaks");
+        double step = 0; HashSet<string> stepped = new HashSet<string>(); object said; if (Raw.TryGetValue("terraces", out said)) { step = Num((Dictionary<string, object>)said, "step", 0); foreach (object w in List((Dictionary<string, object>)said, "wards")) stepped.Add((string)w); }
         for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++)
             {
                 int c = k * NX + i; double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell, free = Ease((Away[c] - 5) / 42), h = h0[c]; if (fixedAt[c] < 8) { Height[c] = h; continue; }
                 foreach (object item in peaks) { double[] p = Row(item); double dx = x - p[0], dz = z - p[1], g = Math.Atan2(dz, dx), d = Math.Sqrt(dx * dx + dz * dz) / (p[2] * (1 + 0.24 * Noise(Math.Cos(g) * 1.6 + p[0], Math.Sin(g) * 1.6, 11) + 0.12 * Noise(Math.Cos(g) * 4, Math.Sin(g) * 4 + p[1], 12))); if (d >= 1) continue; double ridge = 1 - Math.Abs(Noise(x / 46 + p[0], z / 46, 13)), ridge2 = 1 - Math.Abs(Noise(x / 19, z / 19 + p[1], 14)), rise = Math.Pow(1 - d, 1.25) * (0.7 + 0.36 * ridge + 0.12 * ridge2); h += p[3] * rise * Ease((Away[c] - 3) / 30); }
-                h += free * (3.2 * Noise(x / 47, z / 47, 15) + 1.3 * Noise(x / 17, z / 17, 16)); double rim = Inner[c]; h -= 5 * Math.Exp(-rim / 4.5) * Math.Min(1, Away[c] / 8); Height[c] = h;
+                h += free * (3.2 * Noise(x / 47, z / 47, 15) + 1.3 * Noise(x / 17, z / 17, 16)); double rim = Inner[c]; if (step > 0 && stepped.Contains(WardOf[c])) { double q = h / step, low = Math.Floor(q), up = Ease((q - low - 0.66) / 0.34); h += (step * (low + up) - h) * Ease((Away[c] - 4) / 9); } // terraces: level gardens with a face of rock between them
+                h -= 5 * Math.Exp(-rim / 4.5) * Math.Min(1, Away[c] / 8); Height[c] = h;
             }
         for (int round = 0; round < 2; round++) { double[] n = (double[])Height.Clone(); for (int k = 1; k + 1 < NZ; k++) for (int i = 1; i + 1 < NX; i++) { int c = k * NX + i; if (fixedAt[c] < 8) continue; n[c] = (Height[c] * 4 + Height[c - 1] + Height[c + 1] + Height[c - NX] + Height[c + NX]) / 8; } Height = n; }
     }

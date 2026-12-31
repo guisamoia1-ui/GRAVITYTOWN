@@ -1,8 +1,9 @@
 --!strict
--- Training: runs the two chambers of the Institute (TrainingRules). Whoever is in a chamber is held by its field: steady
--- until a run begins, then turning as the chamber says, always announced. Everything that counts is read from the avatar the
--- server simulates; a client can only ask to begin or to stop. A run can fail, be left or begun again at any time, and
--- costs nothing.
+-- Training: runs the two trials of the Institute (TrainingRules) in its great chamber. Where a trial begins one is held by a
+-- steady field; while it runs the field goes with whoever does it through the whole chamber and turns as the trial says,
+-- always announced. Everybody else in the chamber keeps the pull of the city. Everything that counts is read from the avatar
+-- the server simulates; a client can only ask to begin or to stop. A run can fail, be left or begun again at any time, and
+-- costs nothing: whoever breaks it off over the void falls, and stands on the landing again.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -33,12 +34,9 @@ type Run = {
 local Training = {}
 
 local runs: { [Player]: Run } = {}
-local chambers: { [Player]: TrainingRules.Trial } = {}
+local chambers: { [Player]: TrainingRules.Trial } = {} -- whose field one is in
+local settling: { [Player]: boolean } = {} -- a run was broken off in the air: down, whatever the city does
 local roots: { [Player]: BasePart } = {}
-
-local function chamberAt(position: Vector3): TrainingRules.Trial?
-	return if TrainingRules.isInTower(position) then "FLIGHT" elseif TrainingRules.isInCube(position) then "VECTORS" else nil
-end
 
 local function tell(player: Player, event: string, run: Run, more: { [string]: any }?)
 	local data: { [string]: any } = { event = event, trial = run.trial, mark = run.mark }
@@ -89,6 +87,7 @@ local function stop(player: Player, now: number, event: string)
 	local run = runs[player]
 	if run then
 		runs[player] = nil
+		settling[player] = true
 		if chambers[player] then
 			calm(player, now)
 		end
@@ -97,8 +96,8 @@ local function stop(player: Player, now: number, event: string)
 end
 
 local function fly(player: Player, run: Run, position: Vector3, standing: boolean, now: number)
-	local tower = TrainingRules.Flight
-	local ring = tower.rings[run.mark]
+	local flight = TrainingRules.Flight
+	local ring = flight.rings[run.mark]
 	if run.turnAt > 0 and now >= run.turnAt then
 		run.up = not run.up
 		run.ups += if run.up then 1 else 0
@@ -108,23 +107,28 @@ local function fly(player: Player, run: Run, position: Vector3, standing: boolea
 			run.turnAt = 0
 		else
 			local pull, coming = if run.up then LocalField.UP else LocalField.DOWN, if run.up then LocalField.DOWN else LocalField.UP
-			Fields.turn(player, OWNER, "VERTICAL", pull, coming, run.turnAt, run.turnAt + tower.phase)
-			run.turnAt += tower.phase
+			Fields.turn(player, OWNER, "VERTICAL", pull, coming, run.turnAt, run.turnAt + flight.phase, flight.pace)
+			run.turnAt += flight.phase
 		end
 	end
 	if ring then
-		if now >= run.begunAt and (position - ring).Magnitude <= tower.ring then
+		if now >= run.begunAt and (position - ring).Magnitude <= flight.ring then
 			run.mark += 1
-			if run.mark > #tower.rings and not run.up then
-				Fields.steady(player, OWNER, "VERTICAL", LocalField.DOWN, now)
-				run.turnAt = 0
+			if run.mark > #flight.rings then
+				if run.up then
+					run.turnAt = math.min(run.turnAt, now + flight.last)
+					Fields.turn(player, OWNER, "VERTICAL", LocalField.UP, LocalField.DOWN, now, run.turnAt, flight.pace)
+				else
+					Fields.steady(player, OWNER, "VERTICAL", LocalField.DOWN, now)
+					run.turnAt = 0
+				end
 			end
 			tell(player, "MARK", run)
 		end
 		return
 	end
-	local offset = position - tower.landing
-	if standing and Vector3.new(offset.X, 0, offset.Z).Magnitude <= tower.landingRadius and offset.Y > 0 and offset.Y < 5 then
+	local offset = position - flight.landing
+	if standing and Vector3.new(offset.X, 0, offset.Z).Magnitude <= flight.landingRadius and offset.Y > 0 and offset.Y < 5 then
 		done(player, run, now)
 	end
 end
@@ -163,7 +167,7 @@ local function begin(player: Player, trial: TrainingRules.Trial, now: number): b
 	if trial == "FLIGHT" then
 		run.begunAt = now + TrainingRules.Flight.warn
 		run.turnAt = run.begunAt
-		if not Fields.turn(player, OWNER, "VERTICAL", LocalField.DOWN, LocalField.UP, now, run.turnAt) then
+		if not Fields.turn(player, OWNER, "VERTICAL", LocalField.DOWN, LocalField.UP, now, run.turnAt, TrainingRules.Flight.pace) then
 			return false
 		end
 	else
@@ -186,11 +190,23 @@ end
 local function step(player: Player, now: number)
 	local avatar = CourierService.avatarOf(player)
 	local root = if avatar then avatar.root else nil
-	local chamber = if root and CourierService.accountOf(player) then chamberAt(root.Position) else nil
 	if root and roots[player] ~= root then
 		roots[player] = root
-		runs[player] = nil
+		runs[player], settling[player] = nil, nil
 		Training.equip(player)
+	end
+	local chamber: TrainingRules.Trial? = nil
+	if root and CourierService.accountOf(player) then
+		local position, going = root.Position, runs[player]
+		local inside = TrainingRules.isInChamber(position)
+		if settling[player] and (not inside or root:GetAttribute("GT_State") == "GROUNDED" or root:GetAttribute("GT_State") == "RECOVERING") then
+			settling[player] = nil
+		end
+		if going then
+			chamber = if inside then going.trial else nil
+		else
+			chamber = TrainingRules.startAt(position) or (if settling[player] then chambers[player] else nil)
+		end
 	end
 	if chamber ~= chambers[player] then
 		chambers[player] = chamber
@@ -230,9 +246,9 @@ function Training.start()
 			return nil
 		elseif runs[player] then
 			return "NOT_READY"
-		elseif id == "FLIGHT" and TrainingRules.isInTower(position) and position.Y < TrainingRules.Flight.centre.Y + 7 then
+		elseif id == "FLIGHT" and TrainingRules.startAt(position) == "FLIGHT" then
 			return if begin(player, "FLIGHT", now) then nil else "NOT_READY"
-		elseif id == "VECTORS" and TrainingRules.isInCube(position) and TrainingRules.isOnPad(TrainingRules.Vectors.pads[1], position) then
+		elseif id == "VECTORS" and TrainingRules.isOnPad(TrainingRules.Vectors.pads[1], position) then
 			return if begin(player, "VECTORS", now) then nil else "NOT_READY"
 		end
 		return "WRONG_PLACE"
@@ -245,7 +261,7 @@ function Training.start()
 		return if run then { trial = run.trial, mark = run.mark, begunAt = run.begunAt, slips = run.slips } else nil
 	end)
 	Players.PlayerRemoving:Connect(function(player)
-		runs[player], chambers[player], roots[player] = nil, nil, nil
+		runs[player], chambers[player], settling[player], roots[player] = nil, nil, nil, nil
 	end)
 	RunService.PostSimulation:Connect(function()
 		local now = time()

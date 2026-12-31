@@ -53,13 +53,14 @@ ArtShelf.BYTES_PER_SECOND = 1e6
 ArtShelf.UNREAD_BYTES = 8e6 -- copies that one client may leave unacknowledged
 ArtShelf.WINDOW_BYTES = 300e3 -- on their way to one player at once
 ArtShelf.KEEP_SECONDS = 90 -- a client that never says GOT does not hold the copies for ever
-ArtShelf.PACE_BYTES = 1.5e6 -- a second to one player. All at once, the game's own messages would have to wait behind the drawings
+ArtShelf.PACE_BYTES = 3e6 -- a second to one player. All at once, the game's own messages would have to wait behind the drawings
 ArtShelf.HOME_PACE_BYTES = 5e6 -- the ward where this courier arrives: everybody waits for it, and nothing else is going on yet
-ArtShelf.SERVER_PACE_BYTES = 8e6 -- a second to all players together: five who join at once still get the full pace
+ArtShelf.SERVER_PACE_BYTES = 15e6 -- a second to all players together: five who join at once still get the full pace
 ArtShelf.ASKS = NumberRange.new(40, 300) -- requests a second, and at once: a client names all models of the wards around it
 ArtShelf.FINISH_STUDS = 40 -- a ward nearer than this goes before what only finishes the town: relief, and the rock under it
 local BREATH_SECONDS = 0.05
 local LONGEST_NAME = 60
+local HEART = "^Heart" -- the middle of the view from the first square: it does not wait like the rest of the horizon
 
 local models: { [string]: Model } = {}
 local finish: { [string]: boolean } = {} -- the models nobody waits for
@@ -290,7 +291,7 @@ local function readWards()
 		for _, group in index.assets[name].groups do
 			horizon = horizon and group.far == true
 		end
-		finish[name] = if horizon then true else nil
+		finish[name] = if horizon and not string.find(name, HEART) then true else nil
 	end
 	for family in index.reliefs or {} do -- how the surfaces stand out, the same everywhere (Relief)
 		add(`Relief{family}`, HomeWard.id)

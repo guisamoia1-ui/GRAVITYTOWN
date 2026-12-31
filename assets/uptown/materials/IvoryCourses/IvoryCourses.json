@@ -1,0 +1,14 @@
+{
+ "name": "GT_IvoryCourses",
+ "kind": "tile",
+ "about": "large smooth courses of ivory stone, GT-RESET02 03-KIT A and GI-KIT",
+ "generator": "tools/blender/textures.py",
+ "studsPerTile": 8,
+ "resolution": 1024,
+ "baseMaterial": "Limestone",
+ "maps": [
+  "IvoryCourses_Color.jpg",
+  "IvoryCourses_Normal.jpg",
+  "IvoryCourses_Roughness.jpg"
+ ]
+}
