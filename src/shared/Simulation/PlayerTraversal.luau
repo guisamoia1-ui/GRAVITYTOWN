@@ -281,7 +281,11 @@ local function onCable(state: State, humanoid: Humanoid, root: BasePart, now: nu
 				state.RejectReason, state.RejectAt = "HOOK_WALL", now
 				return false
 			end
-			root.AssemblyLinearVelocity = HookRules.pull(position, velocity, state.HoldPoint, HookRules.speed(stats.CargoControl, config), deltaTime, config) + balance
+			local wanted = HookRules.pull(position, velocity, state.HoldPoint, HookRules.speed(stats.CargoControl, config), deltaTime, config)
+			if not pulledUp and humanoid.FloorMaterial ~= Enum.Material.Air then
+				wanted = Vector3.new(wanted.X, math.max(wanted.Y, LET_GO), wanted.Z) -- feet on a floor hold on to it: a flat cable never got them off
+			end
+			root.AssemblyLinearVelocity = wanted + balance
 			return true
 		end
 		local landing = HookWorld.landing(state.HoldPoint, state.AirVelocity.Unit, config)
