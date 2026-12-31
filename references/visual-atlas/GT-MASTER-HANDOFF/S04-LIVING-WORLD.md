@@ -1,0 +1,18 @@
+# S04 · Ilha viva — exploração, descobertas e eventos
+[Prompt mestre](PROMPT-MASTER-03.md). Leia [Prompt2 §4](../01-GRAVITY-TOWN/GT-RESET-03-LIVING-ISLAND/PROMPT-02-GT-RESET-03-LIVING-ISLAND.md), [D-PLAY06](../../../systems/GT-DPLAY06-LIVING-EXPEDITIONS.md), [Living Routes](boards/GT-P03-POI-01-LIVING-ROUTES.jpg) e [Orbital Pulse](boards/GT-P03-EVENT-01-ORBITAL-PULSE.jpg). Adotar tudo que já foi entregue. 
+## Rede com propósito
+Criar matriz das 21 praças/17 bairros reais (id, posição, função, landmark/rota, campo, atividade/recompensa, volta/recuperação, custo, status). Não redesenhar mapa a partir de render; A chegada, B Instituto, C mercado, D jardins, E skyport, F Heart. Manter caminho caminhável, vias, grandes vazios visuais agradáveis, não espaços mortos. Heurística ~30–60 s entre motivo visível em exploração ativa, não temporizador rígido. Priorizar 3–5 famílias completas e reutilizáveis, não dezenas de baús/NPCs iguais. 
+| Região da Ilha 1 | Experiência proposta |
+| A/C chegada/boulevard/mercado | vista da espiral; vida, agente/placa breve, escolha de caminho e SkyLine |
+| Instituto B / ARENA | treino e guardião com readiness |
+| Roofline / D | SkyLine, dash e hook em terraço vertical; recorde opcional e descoberta, atalho retorno |
+| Lower gallery / inner crescent | caminhar de fato na face inferior UP, arcos e glifo de observação, recuperação segura em ambos vetores |
+| Observatory / Archive Hill | investigação curta de glifo/fragmento em mirante, registro único, história opcional |
+| Glasshouse / Waterstair / Kite | pequeno desafio ambiental/resgate ou Driftling existente; proteger rua, escolher um |
+| E Skyport | panorama das outras ilhas, caminho e partida bloqueada honestamente até conquista |
+| F Heart | vista monumental e mirante seguro; não assumir núcleo jogável |
+Cada POI precisa ter começo legível (formas/luz/seta/dica curta), habilidade concreta, resultado, registro/recompensa justificada e volta. Não chamar de conteúdo uma decoração sem interação. NPCs são personagens com papel e pouco diálogo, não texto obrigatório. Solo e coop opcional. Distinção segredo/descoberta/prova/encounter/evento. Discovery server valida ID único+posição/ação, salva flag/receipt idempotente, não aumenta força por caminhar ou AFK; prêmio real conforme economia existente ou marca/cosmetic aprovado, nada de novo payout numérico arbitrário.
+## Evento público Orbital Pulse (se já funciona, adotar)
+Feixe curto/anel visível à distância sem destruir céu, anúncio real/mapa, 2–3 âncoras bronze/ivory em praça segura fora do spawn. IDLE→WARN→ACTIVE→SUCCESS/FAIL→COOLDOWN, tempo server. Ativar/estabilizar cada ponto com gancho/dash/âncora durante inversões anunciadas; solo sequencial possível (não 3 corpos simultâneos obrigatórios), 1–4 players podem cooperar independentes; entrada/saída tardia, não precisa esperar horas. Indicador ativo/completo por forma/contraste, sem partículas ou luz por pilar em loop. Campo efetivo autorizado, não override global; respeitar outros jogadores. Reaproveitar Fields/Party/EncounterRules/UI; um evento ativo no piloto, cleanup e recuperar campos/objeto, reward por contribuição e dedupe, nada de prêmio AFK, RNG pago ou FOMO. Se Prompt2 fez outra variante funcional, validar e só melhorar em vez de acrescentar boss novo.
+## Gate
+Vídeo real: novato vê destino → escolhe SkyLine → atravessa POI/descoberta → combate opcional → volta. Testar rota inferior UP/saída DOWN, cidade segura, evento solo/2–4, jogador não participante, late join/mute/death/return/rejoin, no dup. Medir tempo de trânsito e instâncias, frame cost, qualidade/densidade. Status de todos os locais e do piloto, screenshots intencionais, preservar perfil. S05 termina UI/maestria sem outro Index. Não começar Ilha 2.

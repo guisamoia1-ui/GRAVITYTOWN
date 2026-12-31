@@ -3,6 +3,10 @@
 
 Objetivo: parar de entregar apenas imagens bonitas isoladas. Cada ilha recebe um pacote de produção com mapa de geometria do mesmo espaço, vistas distintas, módulos, marcos, rotas/lei regional, vida e desafios. Este atlas estende, sem substituir, a identidade documentada em D-PLAY-04–11 e D-RESET-01. A produção visual foi solicitada pelo criador; NOMES, ordem das ilhas futuras, dimensões, poderes, criaturas e layout detalhado continuam **propostas de direção** a validar, não um novo despacho para Claude.
 
+## Continuação mestre por etapas (após Prompt 2)
+
+**[MASTER HANDOFF 03 — Comece aqui](GT-MASTER-HANDOFF/00-START-HERE.md)** · [Mega prompt definitivo](GT-MASTER-HANDOFF/PROMPT-MASTER-03.md) · [Índice integrado de 59 referências](GT-MASTER-HANDOFF/01-REFERENCE-MAP.md). O pacote inclui tutorial/som, estabilizador opcional, SkyLines, combate, exploração, evento, progressão, otimização e roteiro de futuras regiões com gates; não substituir a candidata runtime ou avançar sem autorização. O atlas original está preservado.
+
 ## Pronto para despacho individual
 
 [Comece por aqui: ordem de envio ao Claude](START-HERE-TOMORROW.md). Cada região tem as cinco pranchas, um dossiê e um prompt individual **CLAUDE-IMPLEMENTATION-PROMPT.md**. A primeira região tem ainda o pack de cinco pranchas do Instituto. São **47 imagens** e **8 prompts**; [direção de iluminação profissional](PROFESSIONAL-LIGHTING.md) é um documento comum a todos os prompts. Nenhuma implementação foi iniciada por este atlas.

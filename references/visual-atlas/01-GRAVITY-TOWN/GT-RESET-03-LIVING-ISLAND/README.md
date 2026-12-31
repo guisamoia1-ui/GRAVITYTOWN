@@ -2,6 +2,10 @@
 
 **PROPOSED / design-only.** Nova direção após Prompt 1, revisão do candidato GT-RESET-02 (commit `9188e20`, 31/12/2026). A branch contém o atlas original (47 referências) preservado e dois conceitos complementares. Nenhum runtime alterado; não fazer merge desta branch em main ou na execução. O criador despacha explicitamente o prompt depois da revisão.
 
+## Continuação depois do Prompt 2
+
+[MASTER HANDOFF 03 — ponto inicial](../../GT-MASTER-HANDOFF/00-START-HERE.md) reúne as instruções, pranchas, ledger e próximos passos numerados. Não interromper Prompt 2; executar cada etapa sob o novo despacho do criador. O documento atual permanece como referência da entrega original.
+
 ## Para Claude
 
 Abra [PROMPT-02-GT-RESET-03-LIVING-ISLAND.md](PROMPT-02-GT-RESET-03-LIVING-ISLAND.md). A base de runtime é [GT-RESET-02](https://github.com/guisamoia1-ui/GRAVITYTOWN/tree/9188e20e2b717757fb416bf9e57cc1fa72052cca); não a branch de direção. As propostas são detalhadas e sujeitas a gate do criador; não iniciar Ilha 2. O [QA de Claude](https://github.com/guisamoia1-ui/GRAVITYTOWN/blob/9188e20e2b717757fb416bf9e57cc1fa72052cca/development/qa/GT-RESET-02-QA.md) documenta principais lacunas e números.
