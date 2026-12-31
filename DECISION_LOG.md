@@ -1,5 +1,9 @@
 # Registro de decisões
 
+> **D-RESET-01 — prioridade vigente: Gravity First / reconstrução integral (30/12/2026).** [Despacho noturno GT-RESET-01](prompts/GT-RESET-01-GRAVITY-FIRST-FULL-ISLAND.md) | [Party/Gravity Index](systems/GT-DPLAY11-PARTY-READINESS.md) | [Identidades regionais](world/GT-RESET01-ISLAND-IDENTITY.md). O criador + ChatGPT orientam decisões de produto; Claude executa, corrige e escolhe soluções técnicas dentro do contrato, não muda a visão sem aprovação. Nova identidade RPG de aventura gravitacional (D-PLAY-04–10), não delivery-first/facção obrigatória. Primeira ilha Gravity Town inteira reconstruída, não fatia; prioridade A macro integral → B tutorial/Instituto → C party/prontidão → D QA e candidata. Tarefas futuras ficam em design. A autorização local só se inicia com despacho do criador; sem microaprovações durante a fila, sem publicar/merge main/settings/gastos/dados reais. Preservar baseline e evidências; não apagar histórico. Esta decisão prevalece sobre filas, escopos e direção antigos conflitantes abaixo; critérios de segurança, direitos e QA proporcional D-FAST-02 seguem vigentes. 
+
+D-RESET-01 — BASELINE de produto e escopo local noturno; D-PLAY-11 — BASELINE de conceito social, tuning/capacidade e critérios de encontro em EXPERIMENTO; D-PLAY-04–10 — direção de produto adotada para primeiro marco, detalhes de regiões futuras seguem ABERTO. D-001/D-002 e a sequência de tarefas delivery-first/facção obrigatória estão SUPERSEDED no que conflitam; decisões de infraestrutura seguem preservadas. 
+
 Estados: BASELINE (direção aceita em conceito), EXPERIMENTO (a testar), ABERTO (sem decisão), SUPERSEDED (substituída). Uma baseline guia o projeto, não comprova implementação.
 
 | ID | Estado | Decisão | Motivo |
