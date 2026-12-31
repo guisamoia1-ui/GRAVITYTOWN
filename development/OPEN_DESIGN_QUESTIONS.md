@@ -2,6 +2,18 @@
 
 Coisas que apareceram na construção e que **são decisão dos criadores**. Nada daqui foi posto no jogo. Correções técnicas ficam no [backlog](BACKLOG.md).
 
+## Da GT-RESET-03 (31/12/2026)
+| # | Pergunta | Hoje | Opções |
+|---|---|---|---|
+| I | **O que uma descoberta deve dar?** | registro e título em texto | manter; um visual; créditos, uma vez só |
+| II | **E o Pulso Orbital?** | registro; três vitórias dão um título | manter; um visual; créditos com limite por dia |
+| III | **As provas propostas entram?** Resistência, Precisão, Força e Domínio combinado | só escritas, sem código | escolher uma para começar; esperar |
+| IV | **Bonded Stores, Tramshed e Riggers' Rest** precisam de atividade? | gente, vista e caminho | uma atividade em cada; deixar como respiro |
+| V | **Nome da galeria** sob a praça | a tela diz "White Stairs" | um nome de vocês |
+| VI | **Nomes** do Pulso Orbital e dos agentes | provisórios: Orbital Pulse, Vesper | nomes de vocês |
+
+As perguntas A e C, abaixo, foram respondidas pelo documento da GT-RESET-03: as massas foram separadas e a galeria existe.
+
 ## Da GT-RESET-02 (31/12/2026)
 | # | Pergunta | Hoje | Opções |
 |---|---|---|---|

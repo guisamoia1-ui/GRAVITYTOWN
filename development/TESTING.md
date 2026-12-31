@@ -77,6 +77,20 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
 
+## Matriz GT-RESET-03
+Resultados: [relatório](qa/GT-RESET-03-QA.md). Valem também os cenários da GT-RESET-02 e da GT-RESET-01, abaixo.
+| ID | Cenário | Esperado |
+|---|---|---|
+| L01 | Entrar no Instituto sem falar com ninguém | câmara vazia; nenhum anel no ar |
+| L02 | Dois jogadores preparam provas diferentes | cada um vê só a sua; o servidor não desenha nada |
+| L03 | Trocar de prova, parar no meio, sair andando | a câmara volta a ficar vazia; nada fica preso |
+| L04 | Descer à galeria, ler o mapa e voltar | a pé, sem ferramenta especial além do dash; quem cai volta ao alto da escada |
+| L05 | Corrida dos telhados | cinco marcas em 90 s; conta uma vez |
+| L06 | Pulso Orbital, uma e duas pessoas | dá para vencer; quem só olha não ganha registro |
+| L07 | No teto, empurrar para a direita da tela | o avatar vai para a direita da tela |
+| L08 | Cliente mentir que descobriu, venceu ou preparou | o servidor recusa |
+| L09 | Pulso e luta com 3 ou 4 pessoas; celular | **NOT RUN** |
+
 ## Matriz GT-RESET-02
 Resultados: [relatório](qa/GT-RESET-02-QA.md). Valem também todos os cenários da GT-RESET-01, abaixo.
 | ID | Cenário | Esperado |

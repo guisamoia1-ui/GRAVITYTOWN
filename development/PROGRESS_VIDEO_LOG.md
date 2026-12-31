@@ -272,4 +272,16 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **Files:** `2026-12-31_GT-RESET-02_e170759_v01_arrival-institute-trials-fall-turn.mp4`, 23.2 MB, SHA-256 `5ae3972c525bd7d94a132f2bd954ee68bca4d9bfc197c1eb443c2e85a6ad489f`; `2026-12-31_GT-RESET-02_e170759_v02_west-crescent-palace-heart.mp4`, 12.9 MB, SHA-256 `c7c7c7cc64d6cee358061f15e17c6886e9d54ac23aa1b25060462be5c5cfe36a`.
 - **Original:** the two full-quality takes and the scripts that repeat them are kept outside the repository, on the PC that recorded them.
 
+## 2026-12-31 — GT-RESET-03 v01 living-island
+- **Capture:** a real Studio test on one PC, one server and two clients. **One take of 3 min 19 s with no cut inside**, 1280×720, 30 fps, no filters, nothing sped up or slowed down. Only the idle start was left out.
+- **Sound:** none was recorded.
+- **Controls:** a script plays with the real actions of the game (run, jump, dash, launch pad, marks, back to safety). It knows the way and does not read. **Three things were set by the recording copy:** gravity DOWN is held for 15 minutes, so the countdown is not the 60 s of the game; the seven steps of the First Ascension were already done; and the Orbital Pulse was called when the avatar was on its way. Both trials were prepared by the same request the buttons of the panel send, but the buttons were not clicked with a mouse. This is not a manual playtest, and these are not the times of a new player.
+- **Timeline:** 0:01 arrival, the Heart and the skyline · 0:07 Grand Ascent · 0:17 the stair under Orbit Square, a leap with a dash, the old star map, and back up · 0:38 East Avenue · 0:59 the empty chamber of the Institute · 1:03 Vesper's lectern and the panel · 1:12 the rings of the Flight Trial appear, 7.3 s, gold · 1:28 the chamber changes to the Trial of Vectors, 31.8 s, gold, on the ceiling and on two walls · 2:07 back to safety and the road to the Observatory, with the beam in the sky · 2:39 Orbital Pulse with a second avatar, three anchors, won · 3:15 the Heart.
+- **Seen in the footage:** in the Pulse, a column of the deck covers part of the picture for some seconds, because the script does not turn the camera away from it; close to walls the avatar fades. The second avatar is also a script.
+- **Not shown:** the Hook Trial, the run over the roofs, the guardian and the creature, the Exploration page, the west of the island, low graphics, touch, gamepad, a physical phone, a published experience.
+- **Two takes were thrown away.** In the first, both avatars walked off the deck of the Pulse: left and right were swapped while gravity pulls up. In the second, an arrow of the Trial of Vectors stood in front of the camera. Both defects were fixed in the game and everything was filmed again.
+- **Build:** the delivered build GT-RESET-03 (code `c004c42`), plus the recording scripts.
+- **File:** `2026-12-31_GT-RESET-03_c004c42_v01_living-island.mp4`, 24.9 MB, SHA-256 `99eb4a7e24f4aaac3d7afe01738653b0ea62dbcf4b156422a61340441b90cd24`.
+- **Original:** the full-quality take and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

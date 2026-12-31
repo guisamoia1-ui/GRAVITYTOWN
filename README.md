@@ -19,8 +19,11 @@
 | [development/BACKLOG.md](development/BACKLOG.md) | Tarefas ordenadas com dependências |
 | [prompts/GT-001-PROTOTYPE.md](prompts/GT-001-PROTOTYPE.md) | Primeiro prompt de implementação |
 | [development/GT-001-RUNBOOK.md](development/GT-001-RUNBOOK.md) | Abrir, jogar e testar o protótipo Gravity Lab |
-| [development/GT-RESET-02-PLAYTEST.md](development/GT-RESET-02-PLAYTEST.md) | **Jogar a build atual (GT-RESET-02)**, a ilha remodelada, 10 a 15 min |
-| [development/qa/GT-RESET-02-QA.md](development/qa/GT-RESET-02-QA.md) | Pranchas e jogo lado a lado, testes e desempenho |
+| [development/GT-RESET-03-PLAYTEST.md](development/GT-RESET-03-PLAYTEST.md) | **Jogar a build atual (GT-RESET-03)**, a Ilha Viva, 15 a 25 min |
+| [development/qa/GT-RESET-03-QA.md](development/qa/GT-RESET-03-QA.md) | O que foi pedido, o que ficou pronto, testes e desempenho |
+| [world/GT-RESET03-LIVING-ISLAND.md](world/GT-RESET03-LIVING-ISLAND.md) | O que se faz em cada uma das 21 praças, Instituto, evento e índice |
+| [development/GT-RESET-02-PLAYTEST.md](development/GT-RESET-02-PLAYTEST.md) | Playtest da GT-RESET-02, 10 a 15 min |
+| [development/qa/GT-RESET-02-QA.md](development/qa/GT-RESET-02-QA.md) | Pranchas e jogo lado a lado, na GT-RESET-02 |
 | [world/GT-RESET02-GRAVITY-TOWN-RING.md](world/GT-RESET02-GRAVITY-TOWN-RING.md) | Planta técnica da ilha em anel e do Instituto |
 | [development/GT-RESET-01-PLAYTEST.md](development/GT-RESET-01-PLAYTEST.md) | Playtest das regras (GT-RESET-01), 15 a 20 min |
 | [development/qa/GT-001-QA.md](development/qa/GT-001-QA.md) | Resultados de teste do protótipo |

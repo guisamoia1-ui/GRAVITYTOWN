@@ -314,6 +314,16 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### GT-RESET-03, Ilha Viva (31/12/2026)
+Escolhas técnicas do executor dentro do documento e das pranchas da GT-RESET-03. O que é produto está em [perguntas em aberto](development/OPEN_DESIGN_QUESTIONS.md).
+- **D-RESET03-01, três massas com cinco ligações largas.** Responde ao pedido da prancha sem cortar os caminhos a pé de que bairros e contratos dependem.
+- **D-RESET03-02, o treino é desenhado só no computador de quem treina.** O servidor guarda qual prova foi preparada e a regra; as peças não têm colisão nem sombra. Alternativa descartada: anéis no mapa, que todos veriam.
+- **D-RESET03-03, o Pulso usa o campo pessoal que já existe.** Mesma regra de gravidade do Instituto, sem segundo relógio. Conta quem firmou âncora, nunca quem só estava perto.
+- **D-RESET03-04, descoberta vira registro, não prêmio.** O servidor anota ao ver o avatar no lugar, no perfil que já existe. Nenhum crédito ou força foi inventado.
+- **D-RESET03-05, a galeria fica sob a praça alta.** É onde todos passam, e a rocha dá altura para o vão.
+- **D-RESET03-06, aliviar o que está longe, não o que está perto.** Copas, casas e penhascos distantes ganharam formas mais simples; nada some em gráfico baixo.
+- **D-RESET03-07, no teto o comando segue a tela.** A câmera não gira com o avatar, então direita é a direita de quem olha.
+
 ### GT-RESET-02, fidelidade visual (31/12/2026)
 Escolhas técnicas do executor dentro das pranchas e dos contratos do atlas. Onde a prancha e o jogo diferem, a diferença está no [QA](development/qa/GT-RESET-02-QA.md).
 - **D-RESET02-01, a planta inteira mudou de meia-lua para anel.** As pranchas põem o Coração no meio, e a planta anterior não permitia. Alternativa descartada: só trocar os modelos na planta antiga.

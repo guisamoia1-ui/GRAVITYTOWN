@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.23.0-living-island — 2026-12-31 (GT-RESET-03, candidata local; aguardando os criadores)
+A primeira ilha ganhou motivos para sair do caminho. Física, relógio, contas, preços e pesos do Gravity Index não mudaram.
+
+**Added**
+- **Instituto adaptável:** a câmara fica vazia, e monta só o treino que a pessoa prepara. **Hook Trial**, prova nova.
+- **Agentes do Instituto**, com uniforme, e roupa por ofício para os moradores.
+- **Galeria inferior**, sob a praça alta, com um mapa antigo para achar.
+- **Corrida dos telhados**, na Roofline: cinco marcas em até 90 segundos.
+- **Pulso Orbital**, evento público para 1 a 4 pessoas, com gravidade própria que troca a cada 8 segundos.
+- **Exploration Index**, aba do painel que já existia: 29 registros e cinco títulos em texto. Não dá força nem créditos.
+
+**Changed**
+- **A ilha se lê como três massas**, com vazio entre elas e ligações largas. O Coração está mais alto e maior.
+- Luz com mais contraste e sombra azulada; bronze, laje e pedra novos.
+- Formas de longe mais leves: 20 a 26 % menos triângulos na qualidade alta, com a mesma silhueta.
+
+**Fixed**
+- Com a gravidade para cima dentro de um campo próprio, esquerda e direita estavam trocadas. Vinha da GT-RESET-01.
+- Painel das provas cortado no telefone em pé.
+
+**Tests:** [relatório](development/qa/GT-RESET-03-QA.md), com a mesma falha conhecida: entregas curtas pagam demais. As builds anteriores não mudaram.
+
 ## v0.22.0-visual-fidelity — 2026-12-31 (GT-RESET-02, candidata local; aguardando os criadores)
 A primeira ilha ganhou outro corpo, feito a partir das dez pranchas. Nenhuma regra, preço ou conta mudou.
 

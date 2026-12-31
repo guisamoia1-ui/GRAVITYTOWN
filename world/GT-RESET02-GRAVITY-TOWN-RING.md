@@ -1,5 +1,7 @@
 # Gravity Town em anel: planta técnica e montagem (GT-RESET-02)
 
+> **A GT-RESET-03 mudou parte desta planta:** três massas em vez de um anel, Coração mais alto e maior, luz, anéis do Instituto só em treino e uma galeria sob a praça. A lista está em [Ilha Viva](GT-RESET03-LIVING-ISLAND.md). Esta página fica como registro da GT-RESET-02.
+
 O que está construído no arquivo entregue. Provas, comparação com as pranchas e o que falta: [QA](../development/qa/GT-RESET-02-QA.md). A [planta anterior](GT-RESET01-GRAVITY-TOWN-COVERAGE.md), em meia-lua, continua valendo só para a GT-RESET-01.
 
 ![A ilha de cima, ao lado da prancha](../development/qa/gtreset02/C11-TOP-PLAN.jpg)

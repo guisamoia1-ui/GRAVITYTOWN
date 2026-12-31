@@ -1,5 +1,16 @@
 # Backlog primário
 
+> **GT-RESET-03, Ilha Viva — estado em 31/12/2026.** Candidata local à espera do [playtest dos criadores](GT-RESET-03-PLAYTEST.md). [QA](qa/GT-RESET-03-QA.md).
+>
+> | ID | Prioridade | Estado | Tarefa |
+> |---|---|---|---|
+> | GT-RESET-03-ISLE | P0 de produto | IN_REVIEW, candidata local | três massas, Instituto adaptável, agentes, galeria, telhados, Pulso, índice |
+> | GT-RESET-03-LOAD | P1 antes de publicar | OPEN | engasgo de cerca de 2 s no segundo 2 da entrada; já existia |
+> | GT-RESET-03-PHONE | P1 antes de publicar | OPEN | medir em celular de verdade |
+> | GT-RESET-03-QUIET | P2 | OPEN, espera decisão | atividade própria para Bonded Stores, Tramshed e Riggers' Rest |
+> | GT-RESET-03-NAME | P3 | OPEN | nome próprio da galeria na placa do lugar |
+> | GT-RESET-02-MASS · UNDER · PERF | — | DONE nesta entrega, menos o celular | massas, galeria e triângulos |
+
 > **GT-RESET-02, fidelidade visual e céu — estado em 31/12/2026.** Candidata local à espera do [playtest dos criadores](GT-RESET-02-PLAYTEST.md). [QA e comparação](qa/GT-RESET-02-QA.md).
 >
 > | ID | Prioridade | Estado | Tarefa |
