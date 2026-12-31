@@ -199,12 +199,21 @@ public static partial class OldUptown
 
     static void RoomWall(CityKit k, WardPiece p, double x, double y, double z, string mat, Style s)
     {
-        k.Box(mat, -x, -y, -z, x, y, z); double t = 0.08; string face = WardPlan.Str(p.More, "face", ""); if (y > 3) k.Box("WoodDark", -x - (x < z ? t : 0), -y, -z - (x < z ? 0 : t), x + (x < z ? t : 0), -y + 2.6, z + (x < z ? 0 : t), "dt"); if (face == "") return;
+        k.Box(mat, -x, -y, -z, x, y, z); double t = 0.08; string face = WardPlan.Str(p.More, "face", ""); if (y > 3) k.Box("WoodDark", -x - (x < z ? t : 0), -y, -z - (x < z ? 0 : t), x + (x < z ? t : 0), -y + 2.6, z + (x < z ? 0 : t), "dt"); if (face == "") { RoomBack(k, p, x, y, z, s); return; }
         bool ends = face[1] == 'x'; double sign = face[0] == '+' ? 1 : -1, half = ends ? z : x; k.F = Side(p.F, ends ? sign * x : 0, -y, ends ? 0 : sign * z, ends ? sign * 90 : sign > 0 ? 0 : 180); double tall = y * 2;
         string wood = WardPlan.Str(p.More, "front", "") == "True" ? CityKit.Petrol : WardPlan.Str(p.More, "front", CityKit.Petrol);
         k.Box(wood, -half, tall - 2.6, 0, half, tall - 0.3, 0.5, "b"); k.Box(CityKit.Brass, -half, tall - 2.75, 0, half, tall - 2.55, 0.62, "b"); k.Box(s.Trim, -half, tall - 0.4, -0.2, half, tall + 1, 0.9, "b"); if (tall < 5) return; // the lintel over the door
         k.Box(wood, -half, 0, 0, half, 2.5, 0.35, "bd"); foreach (double e in new double[] { -1, 1 }) { double a = e < 0 ? -half : half - 0.9; k.Box(wood, a, 0, 0, a + 0.9, tall - 2.6, 0.6, "bd"); k.Box(CityKit.Brass, a + 0.1, 2.5, 0.55, a + 0.8, 2.7, 0.7, "b"); }
         if (half < 2) return; double u0 = -half + 1.1, u1 = half - 1.1, v0 = 2.6, v1 = tall - 2.9; int panes = Math.Max(1, (int)Math.Round((u1 - u0) / 3)); for (int i = 0; i < panes; i++) { double a = u0 + (u1 - u0) * i / panes, b = u0 + (u1 - u0) * (i + 1) / panes; k.Picture("WindowLit_" + "ABC"[i % 3], V(a, v0, 0.12), V(b, v0, 0.12), V(b, v1, 0.12), V(a, v1, 0.12)); k.Box(wood, a - 0.12, v0, 0.1, a + 0.12, v1, 0.34, "bdt"); } k.Box(wood, u0, v1 - 1.6, 0.1, u1, v1 - 1.4, 0.32, "b");
+    }
+
+    // The other walls of a room, seen from the street or the garden: a stone foot, windows with round heads and a green thing.
+    static void RoomBack(CityKit k, WardPiece p, double x, double y, double z, Style s)
+    {
+        string face = WardPlan.Str(p.More, "out", ""); if (face == "" || y < 4) return; bool ends = face[1] == 'x'; double sign = face[0] == '+' ? 1 : -1, half = ends ? z : x, tall = y * 2; KitFrame was = k.F;
+        k.F = Side(p.F, ends ? sign * x : 0, -y, ends ? 0 : sign * z, ends ? sign * 90 : sign > 0 ? 0 : 180); k.Box("IvoryStone", -half, 0, 0, half, 2.7, 0.32, "bd"); k.Box(s.Trim, -half, 2.7, 0, half, 3, 0.45, "b"); if (half < 3) { k.F = was; return; }
+        int n = Math.Max(1, (int)Math.Round(half * 2 / 8)); for (int i = 0; i < n; i++) { double c = -half + half * 2 * (i + 0.5) / n; int kind = (i + (int)Math.Abs(p.F.O[0] + p.F.O[2])) % 3; if (kind == 1) { k.Ring(s.Trim, c, tall * 0.5, 1.7, 2.1, 0, 0.3, 0, 180, 9, 1); k.Box(s.Trim, c - 2.1, 3, 0, c - 1.7, tall * 0.5, 0.3, "b"); k.Box(s.Trim, c + 1.7, 3, 0, c + 2.1, tall * 0.5, 0.3, "b"); k.Ivy(c, tall * 0.76, 0.3, tall * 0.62, 3); } else LancetWindow(k, c, 3.6, 2.6, Math.Min(6, tall - 5), kind == 0 ? "WindowLit_A" : "GlassDark"); }
+        foreach (double e in new double[] { -1, 1 }) for (double v = 3; v < tall - 1.6; v += 1.5) k.Box("IvoryStone", e < 0 ? -half : half - 0.9, v, 0, e < 0 ? -half + 0.9 : half, v + 1.3, 0.16, "bd"); k.F = was;
     }
 
     // The house above a room that has no other: a storey of windows and a mansard on four sides.

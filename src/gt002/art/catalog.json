@@ -325,6 +325,7 @@
       "HallGlass": { "color": "#ffdc9e", "material": "SmoothPlastic", "transparency": 0.72 },
       "LampLit": { "color": "#ffd98f", "material": "Neon" },
       "GlowTeal": { "color": "#5fe6d4", "material": "Neon" },
+      "GlowOwn": { "color": "#5fe6d4", "material": "Neon" },
       "BeltRubber": { "color": "#34322e", "material": "SmoothPlastic" },
       "CheckerPlate": { "texture": "CheckerPlate", "material": "Metal" },
       "Cardboard": { "texture": "Cardboard", "material": "Cardboard" },

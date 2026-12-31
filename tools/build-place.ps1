@@ -284,6 +284,7 @@ function Add-ProjectChildren($node) {
 function Add-ProjectNode($node, [string]$name) {
     $path = Get-Field $node '$path'
     if ($null -ne $path) {
+        if ($null -ne (Get-Field $node '$attributes')) { throw "'$name': `$attributes are not read together with `$path" }
         Add-Path (Join-Path $root $path) $name { Add-ProjectChildren $node }.GetNewClosure()
         return
     }

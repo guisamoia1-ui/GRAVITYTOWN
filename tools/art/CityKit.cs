@@ -45,6 +45,7 @@ public partial class CityKit
     public static Dictionary<string, byte[]> Colours = new Dictionary<string, byte[]>(); // the middle colour of every material
     // True while small things are drawn that nobody sees from afar: they go into one painted mesh, "Detail".
     public bool Small;
+    public bool OwnLight; // and with this what glows on them stays a piece of its own, which the game may give another colour
     uint seed = 7;
 
     public const string Stone = "Stone", Petrol = "EnamelTeal", Iron = "IronDark", Copper = "CopperMetal", Brass = "BrassMetal", Wood = "WoodDark", Paint = "Paint", Glow = "Glow", Leaf = "Foliage";
@@ -70,7 +71,8 @@ public partial class CityKit
     GltfMesh Mesh(string material)
     {
         GltfMesh mesh; tint = paint;
-        if (Small) { if (material != Paint && !Colours.TryGetValue(material, out tint)) throw new KeyNotFoundException("no colour known for " + material); material = "Detail"; }
+        if (OwnLight && material == "GlowTeal") material = "GlowOwn";
+        else if (Small) { if (material != Paint && !Colours.TryGetValue(material, out tint)) throw new KeyNotFoundException("no colour known for " + material); material = "Detail"; }
         if (!Meshes.TryGetValue(material, out mesh)) { mesh = new GltfMesh(); mesh.HasColor = material == Paint || material == "Mist" || material == "Detail"; Meshes[material] = mesh; }
         return mesh;
     }

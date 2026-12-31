@@ -115,7 +115,7 @@ ask.OnServerInvoke = function(player: Player, what: string, value: any): any
 	local role = tostring(player:GetAttribute("TestRole"))
 	if what == "truth" then
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-		return { state = CourierService.getSnapshot(player), save = ProfileService.getState(player), airControl = root and root:GetAttribute("GT_AirControl") }
+		return { state = CourierService.getSnapshot(player), save = ProfileService.getState(player), airControl = root and root.Parent:GetAttribute("GT_AirControl") }
 	elseif what == "stored" then
 		return stored(role)
 	elseif what == "faults" then

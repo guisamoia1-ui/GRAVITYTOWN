@@ -76,7 +76,6 @@
       },
       "GravityTown": {
         "$path": "src/gt002/shared",
-        "$attributes": { "FirstShift": false },
         "WardAtlas": { "$path": "build/art/WardAtlas.luau" },
         "CityStreets": { "$path": "build/art/CityStreets.luau" },
         "Net": {

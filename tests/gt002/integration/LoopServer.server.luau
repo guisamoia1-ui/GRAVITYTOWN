@@ -94,7 +94,7 @@ ask.OnServerInvoke = function(player: Player, request: string, value: any): any
 		local targetRoot = if target then rootOf(target) else nil
 		return {
 			state = if target then CourierService.getSnapshot(target) else nil,
-			airControl = if targetRoot then targetRoot:GetAttribute("GT_AirControl") else nil,
+			airControl = if targetRoot then targetRoot.Parent:GetAttribute("GT_AirControl") else nil,
 			at = if targetRoot then `{targetRoot.Position}, {targetRoot:GetAttribute("GT_State")}` else "nowhere",
 			cargo = if target then countNamed(target.Character, "CarriedCargo") else 0,
 			wrists = if target then countNamed(target.Character, "GravityControllerMkII") else 0,

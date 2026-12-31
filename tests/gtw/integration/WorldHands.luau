@@ -147,7 +147,7 @@ return function(answers: { [string]: (player: Player, value: any) -> any }, _: a
 	function answers.weigh(player, control)
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 		if root then
-			root:SetAttribute("GT_CargoControl", control)
+			root.Parent:SetAttribute("GT_CargoControl", control)
 		end
 	end
 	-- The two switches of build T1, on this side; a client sets the second one for its own prediction.
@@ -160,6 +160,6 @@ return function(answers: { [string]: (player: Player, value: any) -> any }, _: a
 	end
 	function answers.control(player)
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-		return root and root:GetAttributes()
+		return root and root.Parent:GetAttributes()
 	end
 end

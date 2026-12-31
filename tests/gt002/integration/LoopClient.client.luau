@@ -392,7 +392,7 @@ local function rival()
 	local answered = statesSeen - before
 	check("D07", "a flood of 300 requests is mostly dropped", answered >= 1 and answered <= 20, `{answered} answered`)
 	-- What a client writes on its own avatar stays there
-	root():SetAttribute("GT_AirControl", 1.5)
+	root().Parent:SetAttribute("GT_AirControl", 1.5)
 	task.wait(0.3)
 	check("D07", "a client cannot give itself the bonus", truth().airControl == 1, `server has {truth().airControl}`)
 

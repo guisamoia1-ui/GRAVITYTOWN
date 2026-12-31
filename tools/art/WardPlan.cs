@@ -521,7 +521,7 @@ public partial class WardPlan
             bool ends = side[1] == 'x'; double at = side == "+x" ? x1 : side == "-x" ? x0 : side == "+z" ? z1 : z0, into = side[0] == '+' ? -t : t;
             Action<double, double, double, double> wall = delegate(double a, double b, double v0, double v1) { if (b - a < 0.05) return; if (ends) Box("WALL", name, at, at + into, v0, v1, a, b, w); else Box("WALL", name, a, b, v0, v1, at, at + into, w); };
             double lo = ends ? z0 : x0, hi = ends ? z1 : x1;
-            if (side != dir) { wall(lo, hi, y, y + high); continue; } if (o.ContainsKey("front")) { w = new Dictionary<string, object>(w); w["face"] = dir; }
+            if (side != dir) { Dictionary<string, object> kept = w; w = new Dictionary<string, object>(o); w["look"] = "room"; w["out"] = side; wall(lo, hi, y, y + high); w = kept; continue; } if (o.ContainsKey("front")) { w = new Dictionary<string, object>(w); w["face"] = dir; }
             wall(lo, door - wide / 2, y, y + high); wall(door + wide / 2, hi, y, y + high); wall(door - wide / 2, door + wide / 2, y + 8.6, y + high);
         }
     }
@@ -705,8 +705,8 @@ public partial class WardPlan
         foreach (WardPoint p in Points)
         {
             KitFrame f = KitFrame.Facing(p.P[0], p.P[1], p.P[2], p.Yaw, false);
-            if (p.Look == "spawn") Part(s, p.Id, f, p.S, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[1,1,1],\"Material\":\"SmoothPlastic\",\"Duration\":0,\"Neutral\":true,\"Enabled\":true,\"Tags\":[\"GravityCheckpoint\"]", "\"Id\":" + Q(p.Id), null, "SpawnLocation");
-            else if (p.Kind == "CHECKPOINT") Part(s, p.Id, f, p.S, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[0.796,0.718,0.584],\"Material\":\"Limestone\",\"Tags\":[\"GravityCheckpoint\"]", "\"Id\":" + Q(p.Id), null);
+            if (p.Look == "spawn") Part(s, p.Id, f, p.S, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[1,1,1],\"Material\":\"SmoothPlastic\",\"Duration\":0,\"Neutral\":true,\"Enabled\":true,\"Tags\":[\"GravityCheckpoint\"]", "\"Id\":" + Q(p.Id) + ",\"Reach\":20", null, "SpawnLocation");
+            else if (p.Kind == "CHECKPOINT") Part(s, p.Id, f, p.S, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[0.796,0.718,0.584],\"Material\":\"Limestone\",\"Tags\":[\"GravityCheckpoint\"]", "\"Id\":" + Q(p.Id) + ",\"Reach\":20", null);
             else if (p.Kind == "ANCHOR") Part(s, p.Id, f, new double[] { 2, 2, 2 }, ",\"CastShadow\":false,\"Transparency\":1,\"Color\":[0.816,0.541,0.271],\"Material\":\"Metal\",\"Shape\":\"Ball\",\"Tags\":[\"GravityAnchor\"]", "\"Id\":" + Q(p.Id), null);
         }
         return "{\"name\":" + Q(Id) + ",\"className\":\"Folder\",\"children\":[" + s + "]}";
