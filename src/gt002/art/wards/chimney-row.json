@@ -1,49 +1,9 @@
 {
-  "id": "CHIMNEY_ROW",
-  "district": "UPPER_DISTRICT",
-  "open": true,
-  "pool": "TA TC UB UD UE TD",
-  "canopy": "canopy",
-  "about": "Bakers and smiths behind Crown Square: Stack Yard under three great chimneys, and the furnace terrace above it. City axes: x east, z south, y the height of the city.",
-  "sections": [
-    { "frame": [0, 0, 0, 0], "do": [
-      ["gate", "COOPERS_STAIR", "ROOFLINE", "CHIMNEY_ROW", [-252, 60, -148], [-252, 60, -155], [-261, -243, 59.4, 70.4, -151.6, -150.4]],
-      ["gate", "CHIMNEY_STAIR", "TANNERS_STEPS", "CHIMNEY_ROW", [-89, 44, -268], [-96, 44, -268], [-92.6, -91.4, 43.4, 55, -283.5, -262.5]],
-      ["way", "ChimneyRamp", [-92.2, 44, -273], [-172, 60, -273], { "wide": 22, "cover": "r", "coverWide": 10, "lamps": 28, "rings": 19, "arches": 8, "span": 27 }],
-      ["ground", "Yard", 60, [
-        ["row", -330, -262, -168, -152, { "dir": "-z" }], ["row", -242, -172, -168, -152, { "dir": "-z" }],
-        ["cover", -262, -242, -180, -151, { "look": "glass" }],
-        ["cover", -330, -172, -180, -168, {}],
-        ["open", -318, -184, -246, -180, { "zones": ["SetWorkshop", "SetCafeWarm", "SetPost"], "lamps": 28, "rings": 20, "benches": 34, "planters": 34 }],
-        ["cover", -330, -318, -246, -180, {}],
-        ["cover", -330, -184, -258, -246, { "look": "arcade" }],
-        ["cover", -184, -172, -284, -180, {}],
-        ["cover", -330, -306, -285, -258, { "look": "glass" }],
-        ["row", -306, -262, -274, -258, { "dir": "+z" }],
-        ["cover", -262, -242, -274, -258, { "look": "glass" }],
-        ["row", -242, -210, -274, -258, { "dir": "+z" }],
-        ["room", -210, -184, -274, -258, { "dir": "+z", "terminal": "BAKERY", "person": ["Ignace", "Greengrocer"], "sign": "sign.ignace", "goods": ["BreadRack", "Oven", "BreadRack"], "sides": ["Sacks", "Sacks"], "pool": "TA TC TD" }]
-      ], { "wall": 40 }],
-      ["prop", "GreatChimney", -292, 60, -214, 0, {}], ["prop", "GreatChimney", -252, 60, -214, 0, {}], ["prop", "GreatChimney", -212, 60, -214, 0, {}],
-      ["prop", "CoalHeap", -272, 60, -212, 0, {}], ["prop", "Cart", -232, 60, -204, 40, {}], ["prop", "Conveyor", -232, 60, -222, 0, {}],
-      ["checkpoint", "CP_CHIMNEY_ROW", -196, 60.1, -174, 8, 6], ["person", "RowWalker", "TownsfolkSimple", -300, 60, -174, 180, { "groups": ["Person0"] }],
-      ["sign", "sign.chimney", -252, 70.4, -180.6, 0, 10, 1.4], ["sign", "sign.to.capital", -178, 70.4, -262, -90, 9, 1.3],
-      ["way", "StackSteps", [-252, 60, -274], [-252, 90, -326], { "wide": 18, "cover": "l", "coverWide": 9, "level": 3, "skirt": 12 }],
-      ["well", "Flue", -318, -292, 60, 90, "+z", "-z", { "up": "sign.flue.up", "down": "sign.flue.down", "floor": true }],
-      ["ground", "Stack", 90, [
-        ["cover", -328, -308, -326, -299, { "look": "glass" }],
-        ["cover", -330, -180, -338, -326, {}],
-        ["open", -318, -192, -372, -338, { "zones": ["SetCargo", "SetLookout"], "lamps": 26, "rings": 19, "bollards": 30 }],
-        ["cover", -330, -318, -372, -338, {}], ["cover", -192, -180, -372, -338, {}],
-        ["cover", -330, -180, -384, -372, { "look": "arcade" }],
-        ["row", -330, -266, -400, -384, { "dir": "+z" }],
-        ["room", -266, -240, -402, -384, { "dir": "+z", "terminal": "SMITHY", "person": ["Petra", "CafeRegular"], "sign": "sign.smithy", "goods": ["GoodsShelf", "Oven", "GoodsShelf"], "sides": ["Anvil", "Crucible"], "pool": "TA TC UB" }],
-        ["row", -240, -180, -400, -384, { "dir": "+z" }]
-      ], { "wall": 44 }],
-      ["prop", "BlastFurnace", -288, 90, -355, 0, {}], ["prop", "WaterTower", -210, 90, -355, 0, {}], ["prop", "CoalHeap", -262, 90, -352, 0, {}], ["prop", "BellMould", -238, 90, -354, 0, {}],
-      ["checkpoint", "CP_STACK_WALK", -220, 90.1, -332, 8, 6], ["person", "Sweep", "TownsfolkSimple", -290, 90, -378, 180, { "groups": ["Person3"] }],
-      ["sign", "sign.stack", -247, 100.4, -338.6, 0, 9, 1.4],
-      ["vent", -292, 60, -194, 1.3], ["vent", -252, 60, -194, 1.3], ["vent", -212, 60, -194, 1.3], ["vent", -300, 90, -344, 1.1]
-    ] }
-  ]
+  "about" : "Ridge quarter: bakers and smiths on the hill east of the lake.",
+  "district" : "UPPER_DISTRICT",
+  "id" : "CHIMNEY_ROW",
+  "isle" : true,
+  "open" : true,
+  "sections" : [],
+  "style" : "GRAVITY_TOWN"
 }

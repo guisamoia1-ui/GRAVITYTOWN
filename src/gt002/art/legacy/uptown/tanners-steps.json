@@ -1,0 +1,67 @@
+{
+  "id": "TANNERS_STEPS",
+  "district": "OLD_UPTOWN",
+  "open": true,
+  "pool": "TA TB TC TD TE HA UB",
+  "canopy": "canopy",
+  "about": "Door to door by number: tanners and shoemakers on three terraces that climb the rock behind the square (GT-B02). Section 1 is the lane under the north row of Clockgate, x west and z north from it; section 2 is in city axes: x east, z south, y the height of the city.",
+  "sections": [
+    { "frame": [7.6, 0, -54.2, 180], "do": [
+      ["ramp", "LaneSlope", 0, 0, -19.5, 0, 3.2, -11.4, 5.8, {}], ["floor", "Lane", -3.2, 3.2, 3.2, -11.4, 0.4, {}],
+      ["cover", "LaneGlass", -3.4, 3.4, 0, 11.6, -22.6, -9.8, { "look": "glass" }], ["posts", "LaneGlass", -3.4, 3.4, 0, 11.6, -22.6, -9.8, 12], ["zone", "Lane", -3.2, 3.2, -0.5, 12.6, -10, 1],
+      ["sign", "sign.tanners", 0, 13.8, -10.5, 0, 8, 1.3], ["lantern", 0, 11.6, -16],
+      ["gate", "TANNERS_LANE", "CLOCKGATE", "TANNERS_STEPS", [0, 0, -19.2], [0, 3.2, 1.6], [-3.9, 3.9, 2.6, 12.8, -0.6, 0.4]]
+    ] },
+    { "frame": [0, 0, 0, 0], "do": [
+      ["way", "LowerSteps", [7.6, 3.2, -54.4], [7.6, 12, -76], { "wide": 10, "level": 2, "cover": "all", "skirt": 9, "stairs": true }],
+      ["ground", "Tanyard", 12, [
+        ["open", -56, 52, -122, -90, { "zones": ["SetWorkshop", "SetCafeWarm"], "lamps": 28, "rings": 20, "trees": 40 }],
+        ["cover", -66, 62, -90, -76, {}],
+        ["cover", -66, 62, -132, -122, { "look": "arcade" }],
+        ["cover", -66, -56, -122, -90, {}], ["cover", 52, 62, -122, -90, {}],
+        ["room", -66, -44, -148, -132, { "dir": "+z", "terminal": "TANNERY", "person": ["Gerrit", "CafeRegular"], "sign": "sign.tannery", "goods": ["GoodsShelf", "Hides", "GoodsShelf"], "sides": ["Hides", "Barrels"], "pool": "TA TB TC TD" }],
+        ["row", -44, -14, -148, -132, { "dir": "+z" }],
+        ["open", -14, 14, -140, -132, {}],
+        ["row", 14, 46, -148, -132, { "dir": "+z" }],
+        ["cover", 46, 62, -152, -132, { "look": "glass" }]
+      ], { "wall": 20 }],
+      ["prop", "Vat", -40, 12, -110, 0, {}], ["prop", "Vat", -33, 12, -104, 0, {}], ["prop", "Vat", -40, 12, -100, 0, {}], ["prop", "Hides", -26, 12, -112, 0, {}], ["prop", "Hides", -20, 12, -100, 90, {}],
+      ["prop", "Hides", 36, 12, -108, 90, {}], ["prop", "Hides", 44, 12, -108, 90, {}], ["prop", "Cart", 26, 12, -96, 30, {}], ["prop", "Hoist", 46, 12, -114, 0, {}], ["prop", "Fountain", 8, 12, -106, 0, {}],
+      ["checkpoint", "CP_TANYARD", 22, 12.1, -83, 8, 6], ["person", "Yardhand", "TownsfolkSimple", 34, 12, -86, 20, { "groups": ["Person1"] }],
+      ["sign", "sign.tanyard", 7.6, 22.4, -90.6, 180, 9, 1.4], ["sign", "sign.up.middle", 0, 22.4, -122.4, 0, 9, 1.4],
+
+      ["way", "MiddleSteps", [0, 12, -140], [0, 28, -172], { "wide": 24, "cover": "l", "coverWide": 9, "level": 3, "skirt": 12 }],
+      ["cover", "StairFoot", 3, 12, 12, 11, -141, -131.9, { "look": "glass" }],
+      ["well", "Hoistway", 53, -159, 12, 28, "+z", "-z", { "up": "sign.hoist.up", "down": "sign.hoist.down", "floor": true }],
+      ["ground", "Middle", 28, [
+        ["cover", -86, 72, -184, -172, {}], ["cover", 46, 60, -172, -166, { "look": "glass" }],
+        ["open", -74, 72, -212, -184, { "zones": ["SetMarket", "SetGardenB"], "lamps": 27, "rings": 20, "benches": 30, "planters": 36 }],
+        ["cover", -86, -74, -222, -184, {}],
+        ["cover", -86, 72, -222, -212, { "look": "arcade" }],
+        ["row", -86, -52, -238, -222, { "dir": "+z" }],
+        ["room", -52, -28, -238, -222, { "dir": "+z", "terminal": "NUMBER_SEVEN", "person": ["Odette", "TownsfolkSimple", { "groups": ["Person2"] }], "sign": "sign.number7", "goods": ["BookShelf", "Desk", "BookShelf"], "sides": ["JarShelf", "Planter"], "pool": "TB TC TD HA" }],
+        ["row", -28, 18, -238, -222, { "dir": "+z" }],
+        ["open", 18, 44, -230, -222, {}],
+        ["row", 44, 72, -238, -222, { "dir": "+z" }]
+      ], { "wall": 24 }],
+      ["prop", "BellTower", -34, 28, -198, 0, {}], ["prop", "Fountain", 20, 28, -198, 0, {}], ["prop", "Clothesline", 58, 28, -200, 0, {}],
+      ["checkpoint", "CP_MIDDLE_STEPS", -60, 28.1, -178, 8, 6], ["sign", "sign.middle", 0, 38.4, -184.6, 180, 10, 1.4],
+
+      ["way", "UpperSteps", [31, 28, -230], [31, 44, -262], { "wide": 22, "cover": "r", "coverWide": 9, "level": 3, "skirt": 12 }],
+      ["cover", "UpperFoot", 20, 29, 28, 11, -231, -221.9, { "look": "glass" }],
+      ["ground", "Upper", 44, [
+        ["cover", -92, 76, -274, -262, {}],
+        ["open", -80, 64, -302, -274, { "zones": ["SetPost", "SetLookout"], "lamps": 28, "rings": 21, "trees": 30 }],
+        ["cover", -92, -80, -312, -274, {}], ["cover", 64, 76, -312, -274, {}],
+        ["cover", -92, 76, -312, -302, { "look": "arcade" }],
+        ["row", -92, -40, -328, -312, { "dir": "+z" }],
+        ["room", -40, -16, -328, -312, { "dir": "+z", "terminal": "CORDWAINER", "person": ["Marit", "Greengrocer"], "sign": "sign.cordwainer", "goods": ["GoodsShelf", "Hides", "GoodsShelf"], "sides": ["Spools", "Barrels"], "pool": "TA TC HA TD" }],
+        ["row", -16, 76, -328, -312, { "dir": "+z" }]
+      ], { "wall": 30 }],
+      ["prop", "Rotunda", -8, 44, -288, 0, {}], ["prop", "WaterTower", 50, 44, -290, 0, {}], ["prop", "Cart", -56, 44, -292, 60, {}],
+      ["checkpoint", "CP_CORDWAINERS", -62, 44.1, -268, 8, 6], ["person", "Walker", "TownsfolkSimple", 30, 44, -307, 20, { "groups": ["Person4"] }],
+      ["sign", "sign.landing", 31, 54.4, -274.6, 180, 9, 1.4],
+      ["gate", "CHIMNEY_STAIR", "TANNERS_STEPS", "CHIMNEY_ROW", [-89, 44, -268], [-96, 44, -268], [-92.6, -91.4, 43.4, 55, -283.5, -262.5]], ["sign", "sign.to.chimney", -91, 54.4, -268, 90, 10, 1.4]
+    ] }
+  ]
+}

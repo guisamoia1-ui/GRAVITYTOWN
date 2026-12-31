@@ -1,0 +1,19 @@
+{
+  "name": "Horizon",
+  "about": "What is seen from Gravity Town and cannot be reached yet: the first body over the bay and the six islands of the ascending spiral (GT-DPLAY04, GT-DPLAY08). Far proxies without solids (tools/art/Spiral.cs). They look at the arrival terrace.",
+  "placements": [
+    { "name": "FirstBody", "asset": "SkylineCore", "position": [40, 165, -330], "yaw": 0, "colliders": [] },
+    { "name": "VerdantCrown", "asset": "SkylineVerdant", "position": [682, 150, -731], "yaw": -43, "colliders": [] },
+    { "name": "AzureSanctum", "asset": "SkylineAzure", "position": [634, 460, -1425], "yaw": -24, "colliders": [] },
+    { "name": "Sunfall", "asset": "SkylineSunfall", "position": [321, 750, -1822], "yaw": -10, "colliders": [] },
+    { "name": "TempestVeil", "asset": "SkylineTempest", "position": [-256, 940, -2084], "yaw": 7, "colliders": [] },
+    { "name": "Frostveil", "asset": "SkylineFrost", "position": [-915, 1070, -2055], "yaw": 24, "colliders": [] },
+    { "name": "Meridian", "asset": "SkylineMeridian", "position": [-1568, 1110, -1682], "yaw": 43, "colliders": [] },
+    { "name": "SpiralWay", "asset": "SkylineTrail", "position": [0, 0, 0], "yaw": 0, "colliders": [] },
+    { "name": "SpiralWayHigh", "asset": "SkylineTrailHigh", "position": [0, 0, 0], "yaw": 0, "colliders": [] },
+    { "name": "SkiffA", "asset": "SkylineSkiff", "tag": "UptownAirship", "position": [380, 214, -760], "yaw": 0, "colliders": [] },
+    { "name": "SkiffB", "asset": "SkylineSkiff", "tag": "UptownAirship", "position": [-220, 262, -540], "yaw": 0, "colliders": [] },
+    { "name": "SkiffC", "asset": "SkylineSkiff", "tag": "UptownAirship", "position": [40, 190, -1120], "yaw": 0, "colliders": [] }
+  ],
+  "blocks": [], "cameraWalls": [], "signs": [], "terminals": [], "lights": [], "steam": []
+}

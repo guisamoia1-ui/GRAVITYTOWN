@@ -22,6 +22,7 @@ local LINE = 1.2 -- px round a street
 local MOST_PIECES, MOST_LAND = 420, 260
 local LEVEL_STEP = 2 -- studs of height that are not worth laying it again
 local SHORE, BEACH = 7, 1.6 -- studs of rock round everything that stands on it, and px of its edge
+local COAST = 2.4 -- px of the edge of open country
 local LEAST_LAND = 30 -- square studs of a quarter piece: smaller ones change no outline
 local SIGN = 15 -- px of a counter or a gate
 local FADED = 0.55 -- of a sign on another level
@@ -191,6 +192,13 @@ function PlanView.new(parent: Instance): PlanView
 			local piece = city.pieces[index]
 			if land.used >= MOST_LAND then
 				break
+			elseif piece.kind == StreetPlan.GROUND then
+				local at = Vector2.new(piece.x, piece.z)
+				local width, height = piece.halfX * 2 * scale + 1, piece.halfZ * 2 * scale + 1
+				put(take(land), at, width + 2 * COAST, height + 2 * COAST, 0, theme.shore, ORDER.shore)
+				put(take(land), at, width, height, 0, theme.land:Lerp(theme.lawn, 0.55), ORDER.land)
+			elseif city.country then
+				continue -- the outline is that of the land itself
 			elseif StreetPlan.isLand(piece) and piece.halfX * piece.halfZ > LEAST_LAND then
 				local at = Vector2.new(piece.x, piece.z)
 				local width, height = (piece.halfX + SHORE) * 2 * scale, (piece.halfZ + SHORE) * 2 * scale
@@ -207,7 +215,7 @@ function PlanView.new(parent: Instance): PlanView
 			end
 			local piece = city.pieces[index]
 			local shade = StreetPlan.shade(piece, laidLevel)
-			if shade == nil then
+			if shade == nil or piece.kind == StreetPlan.GROUND then
 				continue
 			end
 			local at = Vector2.new(piece.x, piece.z)

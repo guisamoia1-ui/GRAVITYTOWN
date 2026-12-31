@@ -1,0 +1,87 @@
+{
+  "id": "ROOFLINE",
+  "district": "UPPER_DISTRICT",
+  "open": true,
+  "pool": "UA UB UC UD UE UF UG",
+  "canopy": "canopy",
+  "about": "The Upper District: Windlass Court beside Clockgate, Cable Terrace, Crown Square at the head of the Grand Ascent, the Ridge Ramp and Rooflight Station on its viaducts (WORLD-04 A and C, D-ART-04). City axes: x east, z south, y the height of the city.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["gate", "WINDLASS_GARDEN", "CLOCKGATE", "ROOFLINE", [-84, 0, -19], [-90.5, 0, -19], [-88.2, -86.6, -1.5, 11.2, -24, 23]],
+      ["gate", "WINDLASS_GALLERY", "CLOCKGATE", "ROOFLINE", [-76, 60, -16], [-83, 60, -16], [-79.8, -78.4, 58.5, 71, -21, -11]],
+      ["ground", "Court", 0, [
+        ["open", -132, -99, -34, 26, { "zones": ["SetCafe"], "lamps": 26, "rings": 16, "trees": 24, "benches": 24 }],
+        ["cover", -99, -87.4, -44, 26, {}],
+        ["cover", -132, -87.4, -44, -34, {}],
+        ["cover", -132, -122, -42, -24, { "look": "glass" }]
+      ], { "wall": 16 }],
+      ["prop", "Fountain", -114, 0, 4, 0, {}], ["prop", "Winch", -126, 0, -14, 90, {}],
+      ["way", "CourtSteps", [-108, 0, -44], [-108, 30, -104], { "wide": 16, "cover": "all", "level": 3, "skirt": 10 }],
+      ["well", "CableShaft", -139, -33, 0, 60, "+x", "-x", { "up": "sign.rise", "down": "sign.drop", "floor": true }],
+      ["way", "WindlassBridge", [-79.1, 60, -16], [-146, 60, -16], { "wide": 10, "cover": "all", "look": "glass", "arches": 40, "span": 70 }],
+
+      ["ground", "Cable", 30, [
+        ["open", -160, -108, -130, -114, { "lamps": 24, "rings": 16, "benches": 24 }],
+        ["cover", -172, -96, -114, -104, {}],
+        ["cover", -172, -96, -142, -130, { "look": "arcade" }],
+        ["cover", -172, -160, -130, -114, {}], ["cover", -108, -96, -130, -114, {}],
+        ["row", -172, -146, -158, -142, { "dir": "+z" }],
+        ["room", -146, -121, -158, -142, { "dir": "+z", "terminal": "NUMBER_THREE", "person": ["Ottilie", "TownsfolkSimple", { "groups": ["Person2"] }], "sign": "sign.number3", "goods": ["BookShelf", "Desk"], "sides": ["Planter", "JarShelf"], "pool": "UA UB UD" }],
+        ["room", -121, -96, -158, -142, { "dir": "+z", "terminal": "NET_LOFT", "person": ["Brannoch", "CafeRegular"], "sign": "sign.netloft", "goods": ["RopeShelf", "GoodsShelf", "RopeShelf"], "sides": ["NetRack", "Spools"], "pool": "UB UC UE" }]
+      ], { "wall": 30 }],
+      ["person", "Washer", "TownsfolkSimple", -166, 30, -122, 90, { "groups": ["Person0"] }], ["prop", "Clothesline", -150, 30, -122, 0, {}],
+      ["sign", "sign.laundry", -138, 40.4, -114.6, 0, 9, 1.3],
+      ["way", "CableSteps", [-160, 30, -104], [-160, 60, -42], { "wide": 15, "cover": "all", "level": 3, "skirt": 10 }],
+
+      ["ground", "Crown", 60, [
+        ["open", -190, -146, -30, -2, { "lamps": 20, "rings": 18, "bollards": 14 }],
+        ["cover", -190, -146, -42, -30, {}],
+        ["cover", -158, -146, -42, -6, {}],
+        ["cover", -190, -172, -58, -42, {}],
+        ["open", -318, -172, -122, -70, { "zones": ["SetMarket", "SetLookout", "SetGardenA"], "lamps": 28, "trees": 24, "rings": 21, "benches": 28 }],
+        ["cover", -330, -172, -70, -58, {}],
+        ["open", -246, -226, -58, -42, {}], ["cover", -226, -216, -70, -42, {}], ["open", -246, -226, -70, -58, {}],
+        ["cover", -330, -172, -134, -122, { "look": "arcade" }],
+        ["cover", -330, -318, -122, -95, {}], ["open", -330, -318, -95, -70, {}],
+        ["cover", -184, -172, -122, -70, {}],
+        ["row", -330, -246, -58, -42, { "dir": "-z" }], ["row", -216, -190, -58, -42, { "dir": "-z" }],
+        ["row", -330, -262, -150, -134, { "dir": "+z" }],
+        ["cover", -262, -242, -151, -134, { "look": "glass" }],
+        ["room", -242, -216, -152, -134, { "dir": "+z", "terminal": "HALYARD", "person": ["Halyard", "CafeRegular"], "sign": "sign.halyard", "goods": ["GoodsShelf", "RopeShelf", "Spools"], "sides": ["GoodsShelf", "Barrels"], "pool": "UA UC UE" }],
+        ["row", -216, -172, -150, -134, { "dir": "+z" }]
+      ], { "wall": 36 }],
+      ["prop", "BellTower", -292, 60, -96, 0, {}], ["prop", "GrandFountain", -236, 60, -96, 0, {}], ["draw", "medallion", -262, -210, 59.5, 60.04, -122, -70, {}],
+      ["prop", "RopeDrum", -182, 60, -12, 0, {}], ["prop", "Winch", -168, 60, -8, 0, {}],
+      ["checkpoint", "CP_WINDLASS_DOCK", -178, 60.1, -36, 8, 6], ["checkpoint", "CP_RIDGE_STREET", -204, 60.1, -64, 8, 6],
+      ["person", "Halden", "CafeRegular", -164, 60, -33, 180, {}], ["person", "Daughter", "TownsfolkSimple", -222, 60, -130, 180, { "groups": ["Person3"] }], ["person", "Sella", "Greengrocer", -198, 60, -128, 180, {}],
+      ["person", "RidgeWalker1", "TownsfolkSimple", -300, 60, -64, 0, { "groups": ["Person1"] }],
+      ["asset", "DockBoard", "GravityFlipBoard", -158.6, 69.9, -16, -90, { "display": [0, 0, -0.27, 8.55, 2.36, 0.06] }],
+      ["sign", "sign.windlass", -99.4, 9.8, -4, 90, 9, 1.3], ["sign", "sign.gallery", -146.6, 69.8, -16, 90, 8, 1.2], ["sign", "sign.dock", -181, 69.8, -58.6, 0, 9, 1.3], ["sign", "sign.ridge", -221, 70.4, -70.6, 180, 9, 1.4], ["sign", "sign.cooper", -252, 70.4, -121.4, 180, 10, 1.4], ["sign", "sign.to.chimney", -252, 70.4, -150.6, 180, 10, 1.3],
+      ["vent", -286, 60, -78, 1], ["vent", -178, 60, -20, 0.8],
+      ["gate", "GRAND_ASCENT", "MILLRACE", "ROOFLINE", [-221, 60, -39], [-221, 60, -46], [-246, -216, 59, 74, -42.6, -41.4]],
+      ["gate", "COOPERS_STAIR", "ROOFLINE", "CHIMNEY_ROW", [-252, 60, -148], [-252, 60, -155], [-261, -243, 59.4, 70.4, -151.6, -150.4]],
+
+      ["way", "RidgeRamp", [-330, 60, -91], [-446, 96, -91], { "wide": 26, "cover": "l", "coverWide": 10, "landings": 1, "rest": 12, "lamps": 28, "rings": 19, "arches": 6, "span": 30 }],
+      ["ground", "Station", 96, [
+        ["open", -518, -474, -138, 8, {}],
+        ["cover", -474, -462, -150, 20, {}],
+        ["cover", -462, -446, -108, -74, { "look": "glass" }],
+        ["cover", -532, -518, -150, 20, {}],
+        ["cover", -518, -474, -150, -138, {}],
+        ["cover", -518, -474, 8, 20, {}],
+        ["row", -462, -446, -150, -108, { "dir": "-x" }],
+        ["room", -462, -444, -74, -49, { "dir": "-x", "terminal": "ROOFLIGHT", "person": ["Wren", "Nico"], "sign": "sign.station", "goods": ["SortShelf", "MailShelf", "SortShelf"], "sides": ["CrateStack", "Spools"], "pool": "UA UB UC" }],
+        ["row", -462, -446, -49, 20, { "dir": "-x" }]
+      ], { "wall": 40 }],
+      ["prop", "RailStation", -496, 96, -66, 0, {}],
+      ["draw", "rails", -511, -504.4, 95.5, 96.05, -138, 8, {}], ["draw", "rails", -487.6, -481, 95.5, 96.05, -138, 8, {}],
+      ["prop", "Locomotive", -507.7, 96.1, -44, 90, {}], ["prop", "MailWagon", -507.7, 96.1, -72, 90, {}], ["prop", "Tram", -484.3, 96.1, -88, 90, {}], ["prop", "Buffer", -507.7, 96, -120, 0, {}],
+      ["checkpoint", "CP_ROOFLIGHT_STATION", -468, 96.1, -96, 6, 8], ["person", "RidgeWalker2", "TownsfolkSimple", -524, 96, -60, 90, { "groups": ["Person4"] }],
+      ["asset", "StationBoard", "GravityFlipBoard", -469, 105.6, -87, -90, { "display": [0, 0, -0.27, 8.55, 2.36, 0.06] }],
+      ["sign", "sign.to.kites", -531.4, 106.4, -5, -90, 9, 1.3], ["sign", "sign.to.gardens", -480, 106.4, -149.4, 180, 9, 1.3], ["sign", "sign.to.harbor", -498, 106.4, 19.4, 0, 9, 1.3], ["sign", "sign.walk", -330.6, 70.4, -100, -90, 8, 1.3],
+      ["gate", "KITE_STAIR", "ROOFLINE", "KITE_GREEN", [-529, 96, -5], [-536, 96, -5], [-532.6, -531.4, 95.4, 107, -10, 10]],
+      ["gate", "VINE_LIFT", "ROOFLINE", "GLASSHOUSE_TERRACES", [-480, 96, -147], [-480, 96, -154], [-501, -475, 95.4, 107, -151.2, -149.9]],
+      ["gate", "HARBOR_LINE", "ROOFLINE", "LONG_PIER", [-498, 96, 17], [-498, 96, 24], [-503, -477, 95.4, 107, 19.9, 21.2]]
+    ] }
+  ]
+}

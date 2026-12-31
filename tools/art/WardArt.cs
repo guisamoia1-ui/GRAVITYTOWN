@@ -16,6 +16,7 @@ public static partial class OldUptown
     public static string FloorOf(string style) { return Styles[style].Floor; }
     static readonly Dictionary<string, Style> Styles = new Dictionary<string, Style>
     {
+        { "GRAVITY_TOWN", new Style { Floor = "StonePaving", Wall = "Ivory", Trim = "WhiteStone", Top = "RoofTeal", Under = "WoodLight", Beam = "EnamelTeal", Edge = "BrassMetal", Pier = "IvoryStone", Far = "#ece0c8" } },
         { "OLD_UPTOWN", new Style { Floor = "StonePaving", Wall = "BrickRed", Trim = "Stone", Top = "RoofMetal", Under = "WoodLight", Beam = "EnamelTeal", Edge = "CopperMetal", Pier = "BrickRed", Far = "#a5644a" } },
         { "UPPER_DISTRICT", new Style { Floor = "StonePaving", Wall = "BrickCream", Trim = "Stone", Top = "RoofMetal", Under = "WoodLight", Beam = "EnamelTeal", Edge = "CopperMetal", Pier = "BrickCream", Far = "#c9a783" } },
         { "HANGING_GARDENS", new Style { Floor = "StonePaving", Wall = "PlasterTeal", Trim = "Stone", Top = "Glass", Under = null, Beam = "EnamelTeal", Edge = "BrassMetal", Pier = "BrickCream", Far = "#8fa88a" } },
@@ -59,9 +60,10 @@ public static partial class OldUptown
     {
         CityKit k = new CityKit(); k.F = KitFrame.Facing(0, 0, 0, 0, false); k.Seed(name.Length * 31 + name[0]);
         if (name.StartsWith("House")) { House h = HouseTypes[name.Substring(5)]; HouseModule(k, h, HouseBacks[name.Substring(5)], 16); if (h.Low) Skin(k); }
+        else if (Villa.Kinds.ContainsKey(name)) VillaHouse(k, Villa.Kinds[name]);
         else if (name.StartsWith("Low")) { if (!ThingLow(k, name.Substring(3)) && !ThingDivide(k, name.Substring(3))) Thing(k, name.Substring(3)); Skin(k); }
-        else if (!Landmark(k, name) && !Monument(k, name) && !ThingDivide(k, name)) Thing(k, name);
-        if (!name.StartsWith("House")) Ground(k);
+        else if (!OrbitThing(k, name) && !Landmark(k, name) && !Monument(k, name) && !ThingDivide(k, name)) Thing(k, name);
+        if (!name.StartsWith("House") && !Villa.Kinds.ContainsKey(name)) Ground(k);
         return Finish(k);
     }
 

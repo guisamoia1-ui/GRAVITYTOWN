@@ -55,7 +55,7 @@ $enums = @{
     Technology = @{ ShadowMap = 3; Future = 4; Unified = 5 }
     LightingStyle = @{ Realistic = 0; Soft = 1 }
     TonemapperPreset = @{ Default = 0; Retro = 1 }
-    Shape = @{ Ball = 0; Block = 1; Cylinder = 2 }
+    Shape = @{ Ball = 0; Block = 1; Cylinder = 2; Wedge = 3; CornerWedge = 4 }
     ModelStreamingMode = @{ Default = 0; Atomic = 1; Persistent = 2; PersistentPerPlayer = 3; Nonatomic = 4 }
     # Always given for parts: a file without them loads as Studs/Inlet, and the engine then joins touching parts.
     TopSurface = @{ Smooth = 0 }

@@ -19,7 +19,7 @@ public static partial class OldUptown
             case "Observatory": Observatory(k); return true;
             case "Rotunda": Rotunda(k); return true;
             case "TriumphArch": TriumphArch(k); return true;
-            case "BellTower": BellTower(k, "BrickRed", CityKit.Stone, "RoofTeal"); return true;
+            case "BellTower": BellTower(k, "IvoryStone", "WhiteStone", "RoofTeal"); return true;
             case "WhiteTower": BellTower(k, "PlasterCream", "WhiteStone", "RoofBlue"); return true;
             case "Lighthouse": Lighthouse(k); return true;
             case "HarborCrane": HarborCrane(k); return true;

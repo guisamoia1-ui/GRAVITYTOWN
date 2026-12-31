@@ -4,6 +4,7 @@
 -- The plans behind it: world/UPTOWN_TOPOLOGY.md and world/DOWNTOWN_TOPOLOGY.md. A name here is a proposal until its ward is PLAYABLE_OPEN, and a ward is
 -- only that when it was built: a plan that passed the checks, and a module in Wards with work and a way back.
 
+local Realm = require(script.Parent.Realm)
 local Regions = require(script.Parent.Regions)
 local Wards = require(script.Parent.Wards)
 
@@ -13,7 +14,7 @@ export type Ward = { id: string, district: string, status: Status, region: strin
 local CityMap = {}
 
 CityMap.Districts = {} :: { string }
-for _, id in Regions.Order do
+for _, id in Regions.Order :: { string } do
 	for _, district in Regions.List[id].districts do
 		table.insert(CityMap.Districts, district)
 	end
@@ -39,6 +40,7 @@ local wards: any = {
 	WHITE_STAIRS = { id = "WHITE_STAIRS", district = "SKY_CAPITAL", status = "HORIZON_ONLY" },
 	ARCHIVE_HILL = { id = "ARCHIVE_HILL", district = "SKY_CAPITAL", status = "HORIZON_ONLY" },
 	OBSERVATORY_QUAY = { id = "OBSERVATORY_QUAY", district = "SKY_CAPITAL", status = "HORIZON_ONLY" },
+	GRAVITY_INSTITUTE = { id = "GRAVITY_INSTITUTE", district = "SKY_CAPITAL", status = "PLANNED" },
 
 	DROPGATE = { id = "DROPGATE", district = "SCRAPMARKET", status = "PLANNED" },
 	TIN_BAZAAR = { id = "TIN_BAZAAR", district = "SCRAPMARKET", status = "PLANNED" },
@@ -57,6 +59,13 @@ local wards: any = {
 	INSPECTION_BRIDGE = { id = "INSPECTION_BRIDGE", district = "THE_DIVIDE", status = "PLANNED" },
 	LIFT_EXCHANGE = { id = "LIFT_EXCHANGE", district = "THE_DIVIDE", status = "PLANNED" },
 }
+if not Realm.Downtown then -- what this build does not hold is on no map
+	for id, ward in table.clone(wards) do
+		if Regions.ofDistrict(ward.district) ~= "UPTOWN" and not (Realm.Divide and ward.district == "THE_DIVIDE") then
+			wards[id] = nil
+		end
+	end
+end
 for _, ward in wards do
 	ward.region = Regions.ofDistrict(ward.district)
 end

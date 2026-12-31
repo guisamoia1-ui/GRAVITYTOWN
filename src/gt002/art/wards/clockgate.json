@@ -1,0 +1,9 @@
+{
+  "about" : "Arrival Terrace: where every newcomer lands, on the bay side of Gravity Town, with the first dispatch hall and the market.",
+  "district" : "OLD_UPTOWN",
+  "id" : "CLOCKGATE",
+  "isle" : true,
+  "open" : true,
+  "sections" : [],
+  "style" : "GRAVITY_TOWN"
+}

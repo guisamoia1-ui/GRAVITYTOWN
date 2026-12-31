@@ -14,7 +14,6 @@ local RunService = game:GetService("RunService")
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local Atlas = require(GravityTown:WaitForChild("Atlas"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
-local HomeWard = require(GravityTown:WaitForChild("HomeWard"))
 local Regions = require(GravityTown:WaitForChild("Regions"))
 local LookControl = require(script.Parent.LookControl)
 local PlainTown = require(script.Parent.PlainTown)
@@ -73,7 +72,7 @@ end
 -- Is the place where couriers of this side arrive drawn by now?
 function WardArt.isHomeShown(): boolean
 	local home = Regions.of(Side.world()).home
-	return UptownArt.isReady() and (home == HomeWard.id or WardArt.isShown(home))
+	return UptownArt.isReady() and WardArt.isShown(home)
 end
 
 -- Is it drawn with its models, and not as plain boxes?

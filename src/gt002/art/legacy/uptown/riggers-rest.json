@@ -1,0 +1,41 @@
+{
+  "id": "RIGGERS_REST",
+  "district": "CLOUD_HARBOR",
+  "open": true,
+  "pool": "HA HB HD HC",
+  "canopy": "canopy",
+  "about": "Where the riggers of the sky ships live, west of the quay, Topmast above it, and the grand white stair to Sky Capital. City axes: x east, z south, y the height of the city.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["gate", "RIGGER_STAIR", "LONG_PIER", "RIGGERS_REST", [-607, 96, 284], [-614, 96, 284], [-611.2, -609.9, 95.4, 107, 262, 288]],
+      ["way", "RiggerRamp", [-610.6, 96, 275], [-700, 128, 275], { "mat": "StonePaving", "wide": 26, "cover": "r", "coverWide": 10, "level": 3, "lamps": 28, "rings": 19, "arches": 40, "span": 30 }],
+      ["ground", "Rest", 128, [
+        ["cover", -712, -700, 262, 370, {}],
+        ["open", -808, -712, 274, 358, { "zones": ["SetRigger", "SetMarket", "SetCafeWarm"], "lamps": 28, "rings": 20, "trees": 30, "benches": 30, "bollards": 40 }],
+        ["cover", -820, -700, 262, 274, {}], ["cover", -820, -808, 274, 358, {}], ["cover", -820, -700, 358, 370, {}],
+        ["row", -820, -776, 370, 386, { "dir": "-z" }],
+        ["room", -776, -750, 370, 388, { "dir": "-z", "terminal": "SPLICE_LOFT", "person": ["Tove", "Greengrocer"], "sign": "sign.spliceloft", "goods": ["RopeShelf", "Spools", "RopeShelf"], "sides": ["RopeDrum", "Spools"], "pool": "HA HB HD" }],
+        ["row", -750, -700, 370, 386, { "dir": "-z" }]
+      ], { "wall": 44, "mat": "StonePaving" }],
+      ["prop", "Mast", -760, 128, 316, 0, {}], ["prop", "RopeWalk", -790, 128, 322, 90, {}], ["prop", "RopeDrum", -736, 128, 340, 0, {}], ["prop", "NetRack", -728, 128, 300, 0, {}],
+      ["prop", "SkyShip", -868, 124, 320, 90, {}],
+      ["checkpoint", "CP_RIGGERS_REST", -740, 128.1, 364, 8, 6], ["person", "Splicer", "TownsfolkSimple", -806, 128, 364, 0, { "groups": ["Person1"] }],
+      ["sign", "sign.riggers", -712.6, 138.4, 284, -90, 10, 1.4], ["sign", "sign.to.topmast", -764, 138.4, 262.6, 180, 9, 1.3],
+      ["way", "TopmastSteps", [-764, 128, 262], [-764, 180, 180], { "mat": "StonePaving", "wide": 24, "cover": "l", "coverWide": 10, "level": 3, "skirt": 14, "lamps": 28 }],
+      ["well", "CrowsNest", -720, 255, 128, 180, "+z", "-z", { "up": "sign.crow.up", "down": "sign.crow.down", "floor": true }],
+      ["ground", "Topmast", 180, [
+        ["cover", -730, -710, 180, 248, {}],
+        ["cover", -820, -700, 168, 180, {}],
+        ["open", -808, -712, 92, 168, { "zones": ["SetKites", "SetLookout", "SetRigger"], "lamps": 28, "rings": 20, "trees": 30, "benches": 30, "planters": 34 }],
+        ["cover", -712, -700, 80, 168, {}], ["cover", -820, -808, 80, 168, {}], ["cover", -808, -712, 80, 92, {}],
+        ["row", -820, -778, 64, 80, { "dir": "+z" }],
+        ["room", -778, -752, 62, 80, { "dir": "+z", "terminal": "TOPMAST", "person": ["Aldo", "CafeRegular"], "sign": "sign.topmast", "goods": ["RopeShelf", "Desk", "SortShelf"], "sides": ["Windsock", "GaugeWall"], "pool": "HA HB HD" }],
+        ["row", -752, -700, 64, 80, { "dir": "+z" }]
+      ], { "wall": 48, "mat": "StonePaving" }],
+      ["prop", "Mast", -742, 180, 130, 0, {}], ["prop", "Fountain", -776, 180, 130, 0, {}], ["prop", "WatchTower", -724, 180, 106, 0, {}],
+      ["checkpoint", "CP_TOPMAST", -790, 180.1, 174, 8, 6], ["person", "Climber", "TownsfolkSimple", -706, 180, 120, -90, { "groups": ["Person3"] }],
+      ["sign", "sign.to.capital", -819.4, 190.4, 139, -90, 10, 1.4],
+      ["gate", "WHITE_LIFT", "RIGGERS_REST", "WHITE_STAIRS", [-817, 180, 139], [-824, 180, 139], [-821.2, -819.9, 179.4, 192, 114, 146]]
+    ] }
+  ]
+}

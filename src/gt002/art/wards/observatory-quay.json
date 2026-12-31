@@ -1,44 +1,9 @@
 {
-  "id": "OBSERVATORY_QUAY",
-  "district": "SKY_CAPITAL",
-  "open": true,
-  "pool": "CA CB CC CD",
-  "canopy": "arcade",
-  "about": "The quay of the capital's own ships and the observatory over it, the highest terrace of Uptown. City axes: x east, z south, y the height of the city.",
-  "sections": [
-    { "frame": [0, 0, 0, 0], "do": [
-      ["gate", "STAR_STAIR", "ARCHIVE_HILL", "OBSERVATORY_QUAY", [-1226, 320, -156], [-1226, 320, -149], [-1240, -1220, 319.4, 332, -153.1, -151.8]],
-      ["gate", "OBSERVATORY_STAIR", "WHITE_STAIRS", "OBSERVATORY_QUAY", [-1147, 290, -31], [-1154, 290, -31], [-1151.2, -1149.9, 289.4, 302, -48, -24]],
-      ["way", "StarBridge", [-1230, 320, -152.4], [-1230, 320, -70], { "wide": 20, "cover": "all", "look": "arcade", "arches": 210, "span": 42 }],
-      ["way", "ObservatorySteps", [-1150.6, 290, -36], [-1220, 320, -36], { "wide": 24, "cover": "r", "coverWide": 10, "level": 3, "lamps": 28, "arches": 200, "span": 34 }],
-      ["ground", "Quay", 320, [
-        ["cover", -1340, -1220, -70, -58, {}],
-        ["cover", -1232, -1220, -58, 50, {}], ["cover", -1340, -1328, -58, 50, {}],
-        ["open", -1328, -1232, -58, 38, { "zones": ["SetPost", "SetCafe", "SetCargo"], "lamps": 30, "trees": 30, "benches": 28, "rings": 20, "bollards": 40 }],
-        ["cover", -1328, -1232, 38, 50, {}],
-        ["row", -1340, -1318, 50, 66, { "dir": "-z" }],
-        ["room", -1318, -1292, 50, 68, { "dir": "-z", "terminal": "QUAY_OFFICE", "person": ["Percival", "CafeRegular"], "sign": "sign.quayoffice", "goods": ["GoodsShelf", "SortShelf", "GoodsShelf"], "sides": ["Desk", "GaugeWall"], "pool": "CA CC CB" }],
-        ["cover", -1292, -1268, 50, 66, {}],
-        ["row", -1268, -1240, 50, 66, { "dir": "-z" }],
-        ["cover", -1240, -1220, 50, 66, {}]
-      ], { "wall": 60 }],
-      ["prop", "GrandFountain", -1280, 320, -10, 0, {}], ["prop", "Telescope", -1322, 320, 26, -90, {}], ["prop", "SkyShip", -1378, 312, -10, 90, {}],
-      ["checkpoint", "CP_OBSERVATORY_QUAY", -1260, 320.1, -64, 8, 6], ["checkpoint", "CP_STAR_LANDING", -1226, 320.1, 20, 6, 8],
-      ["person", "Stargazer", "TownsfolkSimple", -1334, 320, 10, 90, { "groups": ["Person0"] }],
-      ["sign", "sign.observatoryquay", -1232.6, 330.4, -31, 90, 11, 1.5],
-      ["way", "StarSteps", [-1280, 320, 66], [-1280, 352, 122], { "wide": 22, "cover": "l", "coverWide": 10, "level": 3, "skirt": 12 }],
-      ["well", "Meridian", -1230, 73, 320, 352, "-z", "+z", { "up": "sign.meridian.up", "down": "sign.meridian.down", "floor": true }],
-      ["ground", "Star", 352, [
-        ["cover", -1240, -1220, 80, 122, {}],
-        ["cover", -1350, -1210, 122, 134, {}],
-        ["open", -1338, -1222, 134, 214, { "zones": ["SetParterre", "SetLookout"], "lamps": 30, "trees": 32, "benches": 28, "planters": 30, "rings": 20 }],
-        ["cover", -1350, -1338, 134, 226, {}], ["cover", -1222, -1210, 134, 226, {}], ["cover", -1338, -1222, 214, 226, {}],
-        ["row", -1366, -1350, 122, 160, { "dir": "+x" }],
-        ["room", -1368, -1350, 160, 186, { "dir": "+x", "terminal": "OBSERVATORY", "person": ["Elspeth", "Mara"], "sign": "sign.observatory", "goods": ["BookShelf", "Orrery", "BookShelf"], "sides": ["Telescope", "Desk"], "pool": "CA CB CC" }],
-        ["row", -1366, -1350, 186, 226, { "dir": "+x" }]
-      ], { "wall": 64 }],
-      ["prop", "Observatory", -1280, 352, 176, 180, {}], ["prop", "Telescope", -1236, 352, 200, 60, {}],
-      ["checkpoint", "CP_OBSERVATORY", -1310, 352.1, 128, 8, 6], ["person", "Lamplighter", "TownsfolkSimple", -1216, 352, 180, -90, { "groups": ["Person3"] }]
-    ] }
-  ]
+  "about" : "The observatory on the northern horn and the ring gate at its tip, facing the next island.",
+  "district" : "SKY_CAPITAL",
+  "id" : "OBSERVATORY_QUAY",
+  "isle" : true,
+  "open" : true,
+  "sections" : [],
+  "style" : "GRAVITY_TOWN"
 }

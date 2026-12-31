@@ -715,7 +715,9 @@ function settle(player: Player)
 	if session.account == nil and account and account.faction == nil then
 		if session.choice == nil then
 			session.choice = "OPEN"
-			local given = sideOfTest()
+			-- With one island there is nothing to choose: whoever is new is simply here. The profile still needs a side to be complete,
+			-- so it gets the first one, without a word about it (GT-RESET-01).
+			local given = sideOfTest() or (if #Regions.Order == 1 then Regions.Order[1] else nil)
 			if given then
 				choose(player, session, given)
 				return

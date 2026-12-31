@@ -7,7 +7,7 @@ using System.Collections.Generic;
 public static partial class OldUptown
 {
     // The great things that make the skyline are drawn in full; of the others only what is large.
-    static readonly HashSet<string> Skyline = new HashSet<string>(new string[] { "GreatClock", "SortingHall", "AscentGate", "GlassDome", "GreatGlasshouse", "WhitePalace", "Observatory", "Hangar", "HarborCrane", "Airship", "SkyLift", "WindmillSmall", "WaterTower", "Lighthouse", "GrandStation", "StabiliserRing", "BellTower", "WhiteTower", "GreatFall", "Colonnade", "TriumphArch", "HeadHouse", "RailStation", "GreatChimney", "Rotunda" });
+    static readonly HashSet<string> Skyline = new HashSet<string>(new string[] { "GreatClock", "SortingHall", "AscentGate", "GlassDome", "GreatGlasshouse", "WhitePalace", "Observatory", "Hangar", "HarborCrane", "Airship", "SkyLift", "WindmillSmall", "WaterTower", "Lighthouse", "GrandStation", "StabiliserRing", "BellTower", "WhiteTower", "GreatFall", "Colonnade", "TriumphArch", "HeadHouse", "RailStation", "GreatChimney", "Rotunda", "Institute", "CrossingRing", "OrbitFountain", "SkyShip" });
 
     static CityKit FarOpen(WardPlan plan) { distant = true; try { return FarOpenOf(plan); } finally { distant = false; } }
     static CityKit FarOpenOf(WardPlan plan)
@@ -15,6 +15,10 @@ public static partial class OldUptown
         CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 13 + 1); string stone = s.Trim == "WhiteStone" ? "WhiteAshlar" : "Ashlar";
         weighed = 0; foreach (WardPiece p in plan.Pieces)
         {
+            if (WardPlan.Str(p.More, "isle", "") == "True")
+            {
+                Villa v; if (p.Kind == "DRAW") IsleArt(k, plan, p, s); else if (p.Kind == "HOUSE" && Villa.Kinds.TryGetValue(p.Look ?? "", out v)) { double foot = p.Y * 2 - v.Top; k.F = Side(p.F, 0, foot - p.Y, 0, 0); FarVilla(k, v, p.X, p.Z, foot); } Weigh(k, "far " + p.Kind + " " + p.Look); continue;
+            }
             k.F = p.F; double x = p.X, y = p.Y, z = p.Z, size = Math.Max(x, z) * 2; string look = p.Look ?? "", mat = p.Material == null || p.Material == "" ? null : p.Material;
             switch (p.Kind)
             {
@@ -32,6 +36,7 @@ public static partial class OldUptown
         foreach (WardModule m in plan.Modules)
         {
             if (m.Live) continue; k.F = KitFrame.Facing(m.P[0], m.P[1], m.P[2], m.Yaw, false); double w = m.S[0], h = m.S[1];
+            if (m.Name.StartsWith("Wild")) { if (m.Name.StartsWith("WildRock") || m.Name == "WildFlowers") continue; FarTree(k, "Tree" + m.Name.Substring(4), w * 1.1, h); Weigh(k, "far module Wild"); continue; }
             if (m.Name.StartsWith("Tree")) { FarTree(k, m.Name, w, h); Weigh(k, "far module " + m.Name); continue; }
             if (m.Name == "PalmPot" || m.Name == "LanternTree") { k.Box(CityKit.Wood, -0.4 * w, 0, -0.4 * w, 0.4 * w, 6 * h, 0.4 * w, "td"); k.Ball(CityKit.Leaf, 0, 9 * h, 0, 4.6 * w, 3.2 * h, 4.6 * w, 6, 4); }
             else if (Skyline.Contains(m.Name)) { CityKit from = Module(m.Name); foreach (KeyValuePair<string, GltfMesh> e in from.Meshes) Take(k, e.Key, e.Value, k.F, m.S); if (m.Name == "WindmillSmall") foreach (KeyValuePair<string, GltfMesh> e in Module("MillSails").Meshes) Take(k, e.Key, e.Value, Side(k.F, 0, 8.9 * h, 2.1 * w, 0), new double[] { 1, 1, 1 }); }

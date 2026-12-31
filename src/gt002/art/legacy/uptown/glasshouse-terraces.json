@@ -1,0 +1,48 @@
+{
+  "id": "GLASSHOUSE_TERRACES",
+  "district": "HANGING_GARDENS",
+  "open": true,
+  "pool": "GA GB GC GD",
+  "canopy": "glass",
+  "about": "The first gardens above Rooflight Station: the vine viaduct, the great glasshouse and the dome, and the nursery behind them (WORLD-04 A). City axes: x east, z south, y the height of the city.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["gate", "VINE_LIFT", "ROOFLINE", "GLASSHOUSE_TERRACES", [-480, 96, -147], [-480, 96, -154], [-501, -475, 95.4, 107, -151.2, -149.9]],
+      ["way", "VineViaduct", [-488, 96, -150.6], [-488, 150, -330], { "wide": 26, "cover": "l", "coverWide": 10, "landings": 2, "lamps": 28, "rings": 20, "arches": 30, "span": 36 }],
+      ["ground", "Glass", 150, [
+        ["cover", -560, -400, -342, -330, {}],
+        ["open", -548, -412, -430, -342, { "zones": ["SetNursery", "SetCafe", "SetGardenC", "SetGardenA"], "lamps": 30, "trees": 26, "beds": 28, "benches": 30, "rings": 22 }],
+        ["cover", -560, -548, -430, -342, {}], ["cover", -412, -400, -430, -342, {}],
+        ["cover", -560, -400, -442, -430, { "look": "arcade" }],
+        ["row", -560, -502, -458, -442, { "dir": "+z" }],
+        ["room", -502, -476, -460, -442, { "dir": "+z", "terminal": "GLASSHOUSE_ONE", "person": ["Philippa", "Greengrocer"], "sign": "sign.glasshouse.one", "goods": ["GoodsShelf", "JarShelf", "GoodsShelf"], "sides": ["PalmPot", "Planter"], "pool": "GA GC GD" }],
+        ["cover", -476, -456, -458, -442, {}],
+        ["row", -456, -420, -458, -442, { "dir": "+z" }],
+        ["cover", -420, -400, -458, -442, {}]
+      ], { "wall": 44 }],
+      ["prop", "GreatGlasshouse", -522, 150, -386, 0, {}], ["prop", "GlassDome", -440, 150, -386, 0, {}], ["prop", "Fountain", -486, 150, -386, 0, {}],
+      ["prop", "PalmPot", -522, 150, -400, 0, {}], ["prop", "PalmPot", -522, 150, -372, 0, {}], ["prop", "PlantBed", -522, 150, -386, 0, {}], ["prop", "Tree", -440, 150, -386, 0, {}],
+      ["checkpoint", "CP_GLASSHOUSE", -460, 150.1, -336, 8, 6], ["person", "Waterer", "TownsfolkSimple", -554, 150, -390, 90, { "groups": ["Person2"] }], ["person", "Stroller", "TownsfolkSimple", -430, 150, -336, 0, { "groups": ["Person4"] }],
+      ["sign", "sign.glasshouse", -480, 160.4, -342.6, 0, 11, 1.5], ["sign", "sign.nursery", -466, 160.4, -442.6, 0, 9, 1.3],
+      ["way", "NurserySteps", [-466, 150, -458], [-466, 172, -500], { "wide": 18, "cover": "l", "coverWide": 9, "level": 3, "skirt": 12 }],
+      ["well", "VineLift", -410, -465, 150, 172, "+z", "-z", { "up": "sign.vine.up", "down": "sign.vine.down", "floor": true }],
+      ["ground", "Nursery", 172, [
+        ["cover", -420, -400, -500, -472, {}],
+        ["cover", -560, -400, -516, -500, {}],
+        ["lawn", -548, -412, -568, -516, { "zones": ["SetNursery", "SetGardenB"], "lamps": 30, "trees": 30, "beds": 26, "benches": 30, "rings": 22 }],
+        ["open", -512, -488, -568, -516, {}], ["open", -548, -412, -546, -538, {}],
+        ["cover", -560, -548, -568, -516, {}], ["cover", -412, -400, -568, -516, {}],
+        ["cover", -560, -400, -580, -568, {}],
+        ["row", -576, -560, -580, -560, { "dir": "+x" }],
+        ["room", -578, -560, -560, -534, { "dir": "+x", "terminal": "SEED_STORE", "person": ["Basil", "CafeRegular"], "sign": "sign.seedstore", "goods": ["SortShelf", "JarShelf", "SortShelf"], "sides": ["Sacks", "Sacks"], "pool": "GA GB GC" }],
+        ["row", -576, -560, -534, -516, { "dir": "+x" }]
+      ], { "wall": 44 }],
+      ["prop", "VegBed", -530, 172, -530, 0, {}], ["prop", "VegBed", -530, 172, -554, 0, {}], ["prop", "VegBed", -470, 172, -530, 0, {}], ["prop", "VegBed", -470, 172, -554, 0, {}], ["prop", "Cistern", -440, 172, -554, 0, {}], ["prop", "Rotunda", -440, 172, -529, 0, { "scale": 0.8 }],
+      ["checkpoint", "CP_NURSERY", -450, 172.1, -508, 8, 6], ["person", "Seedling", "TownsfolkSimple", -520, 172, -574, 180, { "groups": ["Person1"] }],
+      ["sign", "sign.to.waterstair", -495, 182.4, -579.4, 180, 10, 1.3], ["sign", "sign.to.apothecary", -559.4, 182.4, -511, -90, 9, 1.3],
+      ["gate", "HERB_WALK", "GLASSHOUSE_TERRACES", "APOTHECARY_WALK", [-557, 172, -511.5], [-564, 172, -511.5], [-561.2, -559.9, 171.4, 183, -516, -500]],
+      ["gate", "WATER_STEPS", "GLASSHOUSE_TERRACES", "WATERSTAIR", [-493, 172, -577], [-493, 172, -584], [-512, -488, 171.4, 183, -581.2, -579.9]],
+      ["gate", "CASCADE", "GLASSHOUSE_TERRACES", "WATERSTAIR", [-430, 172, -575], [-430, 172, -585], [-437, -423, 171.4, 182, -581.2, -579.9], { "leap": true }], ["sign", "sign.cascade.up", -430, 181.4, -579.2, 180, 10, 1.2]
+    ] }
+  ]
+}

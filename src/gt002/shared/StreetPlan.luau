@@ -6,13 +6,14 @@
 -- North is -Z and up on the map, east is +X.
 
 export type Piece = { kind: number, y: number, rise: number, x: number, z: number, halfX: number, halfZ: number, turn: number }
-export type Plan = { pieces: { Piece }, cells: { [string]: { number } } }
+export type Plan = { pieces: { Piece }, cells: { [string]: { number } }, country: boolean? }
 
 local StreetPlan = {}
 
 StreetPlan.FLOOR, StreetPlan.HOUSE, StreetPlan.STAIR, StreetPlan.TRACK, StreetPlan.RAIL = 1, 2, 3, 4, 5
 StreetPlan.LAWN, StreetPlan.WATER, StreetPlan.COVER = 6, 7, 8 -- a cover is a covered way: safe in both phases
 StreetPlan.SPAN = 9 -- a bridge or a landing: a street with air under it
+StreetPlan.GROUND = 10 -- open country: the grass and the rock of an island, whatever its height
 StreetPlan.STOREY = 12 -- studs: what the level strip counts as one floor
 StreetPlan.SAME_LEVEL = 7 -- studs: a street this much higher or lower is still the one underfoot
 
@@ -47,6 +48,7 @@ function StreetPlan.new(raw: { [string]: { number } }): Plan
 				halfZ = row[at + 6],
 				turn = row[at + 7],
 			}
+			plan.country = plan.country or piece.kind == StreetPlan.GROUND
 			table.insert(plan.pieces, piece)
 			local index = #plan.pieces
 			local reachX, reachZ = StreetPlan.reach(piece)

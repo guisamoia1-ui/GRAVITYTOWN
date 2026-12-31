@@ -21,7 +21,7 @@ Set-StrictMode -Version 2
 $root = Split-Path -Parent $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $pieceLength = 180000
-Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'Greens.cs', 'Crafts.cs', 'Relief.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'RoofWalk.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'OpenTown.cs', 'WardCheck.cs', 'WardArt.cs', 'OpenArt.cs', 'Landmarks.cs', 'Monuments.cs', 'FarArt.cs', 'Rock.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs', 'HookKit.cs', 'HarnessKit.cs', 'Walks.cs', 'Citizens.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Core -IgnoreWarnings
+Add-Type -Path @('GltfArt.cs', 'CityKit.cs', 'Greens.cs', 'Crafts.cs', 'Relief.cs', 'OldUptown.cs', 'ClockgateWard.cs', 'RoofWalk.cs', 'ArrivalWard.cs', 'Horizon.cs', 'MeshPacker.cs', 'WardPlan.cs', 'OpenTown.cs', 'WardCheck.cs', 'WardArt.cs', 'OpenArt.cs', 'Landmarks.cs', 'Monuments.cs', 'FarArt.cs', 'Rock.cs', 'Isle.cs', 'IslePlan.cs', 'IsleArt.cs', 'Ivory.cs', 'Orbit.cs', 'Institute.cs', 'Spiral.cs', 'LowerCity.cs', 'DivideKit.cs', 'GuildKit.cs', 'GrandTerminal.cs', 'MapPlan.cs', 'EquipmentKit.cs', 'HookKit.cs', 'HarnessKit.cs', 'Walks.cs', 'Citizens.cs' | ForEach-Object { Join-Path $PSScriptRoot "art/$_" }) -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.Core -IgnoreWarnings
 
 $catalog = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/catalog.json'), $utf8) | ConvertFrom-Json
 $districtFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/districts') -Filter '*.json' | Sort-Object Name)
@@ -62,6 +62,7 @@ foreach ($file in Get-ChildItem -LiteralPath (Join-Path $root 'src/gt002/art/war
         foreach ($command in $section.do) { if ($command[0] -eq 'person' -or $command[0] -eq 'asset') { [void]$inWards.Add([string]$command[2]) } }
     }
 }
+foreach ($match in [regex]::Matches([IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/isle.json'), $utf8), '"(CafeRegular|Greengrocer|Mara|Nico|TownsfolkSimple|DockBell|DispatchConveyor|GravityFlipBoard|RailSignaler)"')) { [void]$inWards.Add($match.Groups[1].Value) } # who lives on the island (Isle.cs)
 $homePack = New-Object 'Collections.Generic.SortedSet[string]'
 foreach ($districtFile in $districtFiles) {
     foreach ($place in ([IO.File]::ReadAllText($districtFile.FullName, $utf8) | ConvertFrom-Json).placements) { if (-not $inWards.Contains($place.asset)) { [void]$homePack.Add($place.asset) } }
@@ -124,6 +125,7 @@ foreach ($entry in $catalog.kit.families.PSObject.Properties) {
 $assets = [ordered]@{}
 $report = New-Object System.Collections.ArrayList
 foreach ($entry in $catalog.assets.PSObject.Properties) {
+    if (-not $inWards.Contains($entry.Name) -and -not $homePack.Contains($entry.Name) -and $catalog.always -notcontains $entry.Name) { continue } # nobody would see it: it is not downloaded
     $asset = $entry.Value
     $file = New-Object GltfFile (Get-SourcePath $asset.glb)
     $groups = [ordered]@{}
@@ -273,7 +275,7 @@ foreach ($entry in $catalog.kit.reliefs.PSObject.Properties) {
     $blob = [ReliefArt]::Encode((Join-Path $root "assets/uptown/materials/$($r.from)"), $r.size, (Get-Field $r 'depth' 1), [bool](Get-Field $r 'own' $false))
     $reliefs[$entry.Name] = [ordered]@{ pieces = Write-Blob "m.Relief$($entry.Name).Map" $blob $shelf; metal = Get-Field $r 'metal' 0 }
     # A part with relief takes its colour either from a picture or from its vertices, not from both: a family with a grain keeps its vertices.
-    if ($grains.Contains($entry.Name)) { $reliefs[$entry.Name].shade = [Math]::Round($grains[$entry.Name], 3) } else { $reliefs[$entry.Name].texture = $r.from; if (-not $textures.Contains($r.from)) { throw "relief $($entry.Name): no texture $($r.from)" } }
+    if ($grains.Contains($entry.Name)) { $reliefs[$entry.Name].shade = [Math]::Round($grains[$entry.Name], 3) } else { $reliefs[$entry.Name].texture = $r.from; if (-not $textures.Contains($r.from)) { $reliefs.Remove($entry.Name); continue } } # nothing here is made of it
 }
 $index = [ordered]@{ version = 1; assets = $assets; textures = $textures; reliefs = $reliefs; wards = $wards; later = $later; shelf = @($wards.Keys | ForEach-Object { "Shell$_"; "Far$_" }) + @($library) + @($homePack) + $people + $below; home = @($homePack); below = $below; people = $people }
 [IO.File]::WriteAllText((Join-Path $data 'Index.txt'), ($index | ConvertTo-Json -Depth 8 -Compress), $utf8)
@@ -383,44 +385,8 @@ $world = [ordered]@{ className = 'Model'; properties = [ordered]@{ ModelStreamin
 $rules = [ordered]@{ className = 'Model'; properties = [ordered]@{ ModelStreamingMode = 'Persistent' }; children = $play.ToArray() }
 [IO.File]::WriteAllText((Join-Path $target 'play.model.json'), ($rules | ConvertTo-Json -Depth 10), $utf8)
 
-# --- the lab with its GT-002 look. Position and size are copied as they are.
-$labSource = [IO.File]::ReadAllText((Join-Path $root 'src/world/GravityLab.model.json'), $utf8) | ConvertFrom-Json
-$labLook = [IO.File]::ReadAllText((Join-Path $root 'src/gt002/art/lab-look.json'), $utf8) | ConvertFrom-Json
-$looks = @{}
-foreach ($entry in $labLook.parts.PSObject.Properties) { foreach ($name in $entry.Name.Split('|')) { $looks[$name] = $entry.Value } }
-$allowed = 'Color', 'Material', 'Transparency', 'CastShadow', 'QaLabel', 'Hook'
-$styled = @{}
-function Set-Look($node) {
-    if ($node.PSObject.Properties['name'] -and $looks.ContainsKey($node.name)) {
-        $styled[$node.name] = $true
-        foreach ($change in $looks[$node.name].PSObject.Properties) {
-            if ($allowed -notcontains $change.Name) { throw "lab-look.json may not change '$($change.Name)' of $($node.name)" }
-            if ($change.Name -eq 'QaLabel') { $node.properties.Tags = @('LabLabelQa'); continue }
-            if ($change.Name -eq 'Hook') { $node.properties | Add-Member -NotePropertyName Tags -NotePropertyValue (@(Get-Field $node.properties 'Tags' @()) + @('GravityHook')) -Force; continue }
-            $value = if ($change.Name -eq 'Color') { , @(ConvertTo-Rgb $change.Value | ForEach-Object { [Math]::Round($_ / 255, 4) }) } else { $change.Value }
-            $node.properties | Add-Member -NotePropertyName $change.Name -NotePropertyValue $value -Force
-        }
-    }
-    if ($node.PSObject.Properties['children']) { foreach ($child in $node.children) { Set-Look $child } }
-}
-# What of the lab has nothing to do with gravity may stand elsewhere in the town ("moved"); the lab of its own place stays as it is.
-$stays = 'Ground', 'Upper(East|West|North|South|DockPad)', 'Lower', 'Stable', 'SafetyNet', 'LaunchPad', 'Handle', 'Glass'
-foreach ($entry in (Get-Field $labLook 'moved' ([pscustomobject]@{})).PSObject.Properties) {
-    if ($stays | Where-Object { $entry.Name -match $_ }) { throw "lab-look.json may not move '$($entry.Name)'" }
-    $script:found = $null
-    function Find-Part($node) { if ($node.PSObject.Properties['name'] -and $node.name -eq $entry.Name) { $script:found = $node }; if ($node.PSObject.Properties['children']) { foreach ($child in $node.children) { Find-Part $child } } }
-    Find-Part $labSource
-    if ($null -eq $script:found) { throw "lab-look.json moves a part that is not in the lab: $($entry.Name)" }
-    $turn = Get-Field $entry.Value 'yaw'; $rest = if ($null -ne $turn) { Get-Matrix $turn } else { @($script:found.properties.CFrame[3..11]) }
-    $script:found.properties.CFrame = @($entry.Value.position) + @($rest)
-    $size = Get-Field $entry.Value 'size'; if ($null -ne $size) { $script:found.properties.Size = $size }
-}
-Set-Look $labSource
-foreach ($name in $looks.Keys) { if (-not $styled.ContainsKey($name)) { throw "lab-look.json names a part that is not in the lab: $name" } }
-[IO.File]::WriteAllText((Join-Path $target 'lab.model.json'), ($labSource | ConvertTo-Json -Depth 12), $utf8)
-
-# --- where the townspeople of the founding ward walk, from the boxes that were just written
-$founding = [WardCheck]::OfClockgate($target, $gateways); $founding.Walks(); [IO.File]::WriteAllText((Join-Path $data 'Walk.CLOCKGATE.txt'), $founding.WalksText(), $utf8)
+# The lab (src/world/GravityLab.model.json) is a place of its own since GT-RESET-01 (default.project.json): the first island has no
+# founding block any more. Its old plans and look are in src/gt002/art/legacy/home and in the history.
 
 $report | ForEach-Object { Write-Output $_ }
 Write-Output ("Built $OutputDirectory ({0} textures, {1:N2} MB of mesh and texture data)" -f $textures.Count, ($script:totalBytes / 1MB))

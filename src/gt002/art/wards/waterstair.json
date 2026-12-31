@@ -1,45 +1,9 @@
 {
-  "id": "WATERSTAIR",
-  "district": "HANGING_GARDENS",
-  "open": true,
-  "pool": "GA GB GC GD",
-  "canopy": "glass",
-  "about": "Water comes down three terraces of the garden mountain, between two flights of stairs, from the round temple on the crest. City axes: x east, z south, y the height of the city.",
-  "sections": [
-    { "frame": [0, 0, 0, 0], "do": [
-      ["gate", "WATER_STEPS", "GLASSHOUSE_TERRACES", "WATERSTAIR", [-493, 172, -577], [-493, 172, -584], [-512, -488, 171.4, 183, -581.2, -579.9]],
-      ["gate", "CASCADE", "GLASSHOUSE_TERRACES", "WATERSTAIR", [-430, 172, -575], [-430, 172, -585], [-437, -423, 171.4, 182, -581.2, -579.9], { "leap": true }],
-      ["way", "WaterSteps", [-500, 172, -580.6], [-500, 200, -640], { "wide": 24, "cover": "l", "coverWide": 10, "level": 3, "skirt": 12, "lamps": 26 }],
-      ["well", "Cascade", -430, -587.4, 172, 200, "+z", "-z", { "down": "sign.cascade.down", "floor": true }],
-      ["ground", "Basin", 200, [
-        ["cover", -440, -420, -640, -594.4, {}],
-        ["cover", -560, -400, -652, -640, {}],
-        ["open", -548, -412, -708, -652, { "zones": ["SetCafe", "SetGardenA", "SetLookout"], "lamps": 28, "trees": 26, "benches": 30, "beds": 28, "rings": 21 }],
-        ["cover", -560, -548, -708, -652, {}], ["cover", -412, -400, -708, -652, {}],
-        ["cover", -560, -400, -720, -708, {}],
-        ["row", -576, -560, -720, -696, { "dir": "+x" }],
-        ["room", -578, -560, -696, -670, { "dir": "+x", "terminal": "LOCK_KEEPER", "person": ["Marlow", "CafeRegular"], "sign": "sign.lockkeeper", "goods": ["GoodsShelf", "Winch", "GoodsShelf"], "sides": ["GaugeWall", "Barrels"], "pool": "GA GC GD" }],
-        ["row", -576, -560, -670, -640, { "dir": "+x" }]
-      ], { "wall": 44 }],
-      ["draw", "water", -504, -456, 199.5, 200.06, -704, -662, {}], ["prop", "GrandFountain", -480, 200, -683, 0, {}], ["prop", "WaterGate", -540, 200, -668, 90, {}],
-      ["checkpoint", "CP_WATERSTAIR", -470, 200.1, -646, 8, 6], ["person", "Angler2", "TownsfolkSimple", -406, 200, -680, -90, { "groups": ["Person3"] }], ["person", "Sluicer", "TownsfolkSimple", -520, 200, -714, 180, { "groups": ["Person0"] }],
-      ["sign", "sign.waterstair", -495, 210.4, -652.6, 0, 11, 1.5], ["sign", "sign.second", -534, 210.4, -707.4, 180, 9, 1.3],
-      ["way", "CrestSteps", [-530, 200, -720], [-530, 236, -780], { "wide": 20, "cover": "l", "coverWide": 10, "level": 3, "skirt": 12 }],
-      ["way", "CrestStepsEast", [-430, 200, -720], [-430, 236, -780], { "wide": 20, "cover": "r", "coverWide": 10, "level": 3, "skirt": 12 }],
-      ["draw", "fall", -500, -460, 200, 236, -782, -779, {}], ["draw", "water", -500, -460, 199.4, 200.02, -779, -720, {}],
-      ["ground", "Crest", 236, [
-        ["cover", -560, -400, -792, -780, {}],
-        ["lawn", -548, -412, -848, -792, { "zones": ["SetNursery", "SetGardenC"], "lamps": 28, "trees": 24, "beds": 26, "benches": 30, "rings": 21 }],
-        ["open", -506, -454, -848, -792, {}],
-        ["cover", -560, -548, -848, -792, {}], ["cover", -412, -400, -848, -792, {}],
-        ["cover", -560, -400, -860, -848, { "look": "arcade" }],
-        ["row", -560, -493, -876, -860, { "dir": "+z" }],
-        ["room", -493, -467, -878, -860, { "dir": "+z", "terminal": "HEAD_WARDEN", "person": ["Isolde", "TownsfolkSimple", { "groups": ["Person2"] }], "sign": "sign.headwarden", "goods": ["BookShelf", "Desk", "BookShelf"], "sides": ["PalmPot", "Planter"], "pool": "GA GB GD" }],
-        ["row", -467, -400, -876, -860, { "dir": "+z" }]
-      ], { "wall": 46 }],
-      ["draw", "water", -498, -462, 235.5, 236.06, -806, -794, {}], ["prop", "Rotunda", -480, 236, -826, 0, { "scale": 1.3 }],
-      ["checkpoint", "CP_CREST", -520, 236.1, -786, 8, 6], ["person", "Painter", "TownsfolkSimple", -430, 236, -854, 180, { "groups": ["Person4"] }],
-      ["sign", "sign.crest", -525, 246.4, -792.6, 0, 9, 1.4]
-    ] }
-  ]
+  "about" : "The lake, its promenade and the White Palace beyond it.",
+  "district" : "HANGING_GARDENS",
+  "id" : "WATERSTAIR",
+  "isle" : true,
+  "open" : true,
+  "sections" : [],
+  "style" : "GRAVITY_TOWN"
 }

@@ -25,6 +25,7 @@ public static partial class OldUptown
         CityKit k = new CityKit(); Style s = Styles[plan.StyleName]; k.Seed(plan.Id.Length * 77 + 5);
         foreach (WardPiece p in plan.Pieces)
         {
+            if (WardPlan.Str(p.More, "isle", "") == "True") { if (p.Kind == "DRAW") { IsleArt(k, plan, p, s); Weigh(k, "shell " + p.Look); } continue; }
             k.F = p.F; double x = p.X, y = p.Y, z = p.Z; string mat = p.Material == null || p.Material == "" ? null : p.Material, look = p.Look ?? "";
             switch (p.Kind)
             {
@@ -280,7 +281,7 @@ public static partial class OldUptown
             for (int i = 0; i < 8; i++) { double g = i * Math.PI / 4, c = Math.Cos(g), d = Math.Sin(g), l = r * (i % 2 == 0 ? 0.96 : 0.7), w = r * 0.09; k.Face(i % 2 == 0 ? CityKit.Petrol : CityKit.Copper, V(c * l, d * l, 0.045), V(-d * w + c * r * 0.18, c * w + d * r * 0.18, 0.045), V(0, 0, 0.045), V(d * w + c * r * 0.18, -c * w + d * r * 0.18, 0.045)); } k.F = f;
         }
         else if (look == "water") Water(k, x, y, z, s.Trim);
-        else if (look == "fall") Cascade(k, -x, x, y, z, y * 2, 0.8);
+        else if (look == "fall" && y > 60) SkyFall(k, 0, y, z, 0, x * 2, y * 2, "Fall"); else if (look == "fall") Cascade(k, -x, x, y, z, y * 2, 0.8);
         else k.Box(mat ?? s.Trim, -x, -y, -z, x, y, z);
     }
 }

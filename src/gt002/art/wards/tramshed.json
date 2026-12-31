@@ -1,60 +1,9 @@
 {
-  "id": "TRAMSHED",
-  "district": "OLD_UPTOWN",
-  "open": true,
-  "pool": "UA UB UC TB TC UE HC",
-  "canopy": "canopy",
-  "about": "The tram station east of the shaft: a vault of glass over the tracks, sorting rooms along it, and Signal Terrace over The Divide (WORLD-04 A). City axes: x east, z south, y the height of the city.",
-  "sections": [
-    { "frame": [0, 0, 0, 0], "do": [
-      ["cover", "ShaftCorner", 14.2, 26, 0, 10, -31, -18, { "look": "glass" }], ["cover", "ShaftWalk", 26, 53.2, 0, 10, -23.8, -18, { "look": "glass" }], ["posts", "ShaftWalk", 27, 53, 0, 10, -23.6, -18, 13],
-      ["lantern", 20, 10, -26], ["lantern", 40, 10, -21],
-      ["gate", "SHAFT_WALK", "CLOCKGATE", "TRAMSHED", [50, 0, -21], [57, 0, -21], [53, 54.2, -0.6, 9.4, -23.9, -18.1]],
-      ["sign", "sign.tramshed", 25.6, 8.6, -21, 90, 5.4, 1.1],
-      ["way", "ShedWalk", [54.2, 0, -21], [66, 0, -21], { "wide": 6, "cover": "all", "level": 5, "skirt": 9 }],
-
-      ["ground", "Yard", 0, [
-        ["open", 66, 200, -112, -44, { "rings": 25, "lamps": 34 }],
-        ["cover", 66, 76, -124, 18, {}],
-        ["open", 76, 200, -44, 8, { "zones": ["SetPlatform", "SetMarket", "SetGardenC"], "lamps": 30, "rings": 21, "trees": 32, "benches": 32 }],
-        ["cover", 66, 200, 8, 18, {}],
-        ["cover", 66, 200, -124, -112, { "look": "arcade" }],
-        ["cover", 188, 200, -124, 18, {}],
-        ["cover", 176, 188, -70, -62, { "look": "glass" }],
-        ["row", 66, 104, -140, -124, { "dir": "+z" }],
-        ["room", 104, 132, -142, -124, { "dir": "+z", "terminal": "SORTING", "person": ["Wendell", "CafeRegular"], "sign": "sign.sorting", "signWide": 13, "goods": ["SortShelf", "SortShelf", "MailShelf"], "sides": ["CrateStack", "Sacks"], "pool": "UA UB UC UE" }],
-        ["row", 132, 200, -140, -124, { "dir": "+z" }],
-        ["row", 66, 112, 18, 34, { "dir": "-z" }],
-        ["room", 112, 138, 18, 36, { "dir": "-z", "terminal": "WORKSHOP", "person": ["Ada", "Greengrocer"], "sign": "sign.workshop", "signWide": 13, "goods": ["GoodsShelf", "Winch", "GoodsShelf"], "sides": ["Anvil", "Spools"], "pool": "UB TB TC UE" }],
-        ["row", 138, 200, 18, 34, { "dir": "-z" }],
-        ["cover", 200, 220, -14, 4, { "look": "glass" }]
-      ], { "wall": 16 }],
-      ["prop", "RailStation", 128, 0, -78, 90, {}],
-      ["draw", "rails", 76, 188, -0.5, 0.05, -88, -81.4, {}], ["draw", "rails", 76, 188, -0.5, 0.05, -74.6, -68, {}],
-      ["prop", "Tram", 112, 0.1, -84.7, 0, {}], ["prop", "Tram", 150, 0.1, -71.3, 180, {}], ["prop", "MailWagon", 92, 0.1, -71.3, 0, {}], ["prop", "Buffer", 82, 0, -84.7, 90, {}], ["prop", "Buffer", 182, 0, -71.3, -90, {}],
-      ["draw", "rails", 80, 186, -0.5, 0.05, -26, -19.4, {}], ["prop", "Tram", 156, 0.1, -22.7, 0, {}], ["prop", "GrandFountain", 108, 0, -8, 0, { "scale": 0.8 }],
-      ["prop", "Cart", 170, 0, 2, 0, {}], ["prop", "Barrels", 184, 0, -40, 0, {}],
-      ["checkpoint", "CP_TRAMSHED", 71, 0.1, -40, 6, 8], ["person", "Conductor", "TownsfolkSimple", 118, 0, -64, 0, { "groups": ["Person0"] }], ["person", "Passenger", "TownsfolkSimple", 150, 0, 13, 0, { "groups": ["Person3"] }],
-      ["sign", "sign.sheds", 76.4, 9.6, -21, -90, 9, 1.3], ["sign", "sign.to.signal", 200.6, 9.6, -52, 90, 9, 1.3],
-
-      ["way", "SignalSteps", [200, 0, -46], [240, 22, -46], { "wide": 16, "cover": "r", "coverWide": 8, "level": 2, "skirt": 9 }],
-      ["well", "CarLift", 227, -5, 0, 22, "-x", "+x", { "up": "sign.lift.up", "down": "sign.lift.down", "floor": true }],
-      ["ground", "Signal", 22, [
-        ["open", 234, 244, -38, -30, {}],
-        ["cover", 234, 242, -30, 16, {}],
-        ["cover", 240, 244, -54, -30, { "posts": false }],
-        ["cover", 242, 262, -30, -20, {}],
-        ["open", 242, 270, -20, 16, { "zones": ["SetLookout"], "lamps": 24, "rings": 20, "benches": 24 }],
-        ["cover", 242, 270, -12, -4, { "look": "glass" }],
-        ["room", 270, 288, -22, 4, { "dir": "-x", "terminal": "SIGNAL_BOX", "person": ["Rufus", "CafeRegular"], "sign": "sign.signalbox", "goods": ["SortShelf", "Desk", "SortShelf"], "sides": ["GaugeWall", "Safe"], "pool": "UB UC TB UE" }],
-        ["row", 270, 288, 4, 16, { "dir": "-x" }],
-        ["open", 262, 296, -58, -22, { "rings": 20, "lamps": 24, "planters": 22 }]
-      ], { "wall": 26 }],
-      ["gate", "TRAM_STAIR", "TRAMSHED", "BRIDGE_MARKET", [238, 22, 12], [238, 22, 20], [234.4, 241.6, 21.4, 31.4, 16, 17.2]],
-      ["gate", "TRAM_DROP", "TRAMSHED", "BRIDGE_MARKET", [252, 22, -26], [252, 22, -35], [245, 259, 21.4, 33.4, -31.2, -30], { "leap": true }],
-      ["passage", 240.2, 246, 21, 32, -36, -22], ["prop", "MarkEdge", 252, 22, -29.6, 180, {}], ["sign", "sign.divide.down", 252, 31.4, -29.2, 180, 12, 1.2], ["sign", "sign.divide.stair", 238, 31.6, 15.4, 0, 8, 1.2],
-      ["prop", "Signal", 266, 22, 11, 0, {}], ["prop", "Telescope", 290, 22, -50, 120, {}], ["prop", "Windsock", 268, 22, -52, 0, {}],
-      ["checkpoint", "CP_SIGNAL", 238, 22.1, -20, 5, 8], ["sign", "sign.signal", 245.6, 31.4, -46, 90, 9, 1.3]
-    ] }
-  ]
+  "about" : "Station quarter between the avenue and the harbour.",
+  "district" : "OLD_UPTOWN",
+  "id" : "TRAMSHED",
+  "isle" : true,
+  "open" : true,
+  "sections" : [],
+  "style" : "GRAVITY_TOWN"
 }

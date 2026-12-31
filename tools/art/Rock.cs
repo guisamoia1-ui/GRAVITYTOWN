@@ -39,6 +39,7 @@ public class Rock
 
     public static Rock Grow(string root, List<WardPlan> open, List<WardPlan> others)
     {
+        foreach (WardPlan p in open) if (p.OnIsle) return GrowIsle(p.Land, open);
         JavaScriptSerializer json = new JavaScriptSerializer(); Dictionary<string, object> extra = (Dictionary<string, object>)json.DeserializeObject(File.ReadAllText(Path.Combine(root, "src/gt002/art/rock.json"), Encoding.UTF8));
         List<WardPiece> ground = new List<WardPiece>(), walls = new List<WardPiece>(), room = new List<WardPiece>(), around = new List<WardPiece>(); List<double[]> islets = new List<double[]>();
         foreach (object item in (object[])extra["ground"]) { double[] b = Row(item); ground.Add(Block(b[0], b[1], b[4] - 1, b[4], b[2], b[3])); }
@@ -57,6 +58,27 @@ public class Rock
         foreach (object item in (object[])extra["carve"]) { double[] b = Row(item); r.Carve(Block(b[0], b[1], b[2], b[3], b[4], b[5]), 0, 0, 0); }
         r.Loose(); r.Dress(); return r;
     }
+    // The one island of GT-RESET-01: its ground comes from Isle.cs; here it gets its body, its cliffs and its water.
+    static Rock GrowIsle(Isle o, List<WardPlan> open)
+    {
+        List<WardPiece> room = new List<WardPiece>(); List<double[]> islets = new List<double[]>(); foreach (WardPlan plan in open) { foreach (WardPiece p in plan.Pieces) if (p.Kind == "FLOOR" || p.Kind == "RAMP" || p.Kind == "ZONE" || p.Kind == "HOLLOW") room.Add(p); islets.AddRange(plan.Islets); foreach (WardGate g in plan.Gates) room.Add(g.Box); }
+        double high = 0; foreach (double h in o.Height) high = Math.Max(high, h); foreach (double[] s in islets) high = Math.Max(high, s[1]); Rock r = new Rock(); r.X0 = o.X0; r.Z0 = o.Z0; r.Y0 = -272; r.NX = o.NX; r.NZ = o.NZ; r.NY = (int)((high + 24 - r.Y0) / Cell) + 1; r.cols = r.NX * r.NZ; r.land = o;
+        r.region = o.Land; r.top = o.Height; r.inner = o.Inner; r.foot = new bool[r.cols]; r.isle = new int[r.cols]; r.thick = new double[r.cols]; r.refer = new double[r.cols]; double most = 0; for (int c = 0; c < r.cols; c++) if (o.Land[c]) most = Math.Max(most, o.Inner[c]); r.deepest = new List<double>(new double[] { 0, most });
+        for (int c = 0; c < r.cols; c++) if (o.Land[c]) { double x = c % r.NX * Cell, z = c / r.NX * Cell; r.isle[c] = 1; r.thick[c] = 330 * (1 + 0.42 * Noise(x / 205, 8, z / 205)); r.refer[c] = Math.Min(o.Height[c], 128 + (o.Height[c] - 128) * 0.45); }
+        r.Fill(islets, -262); foreach (WardPiece p in room) r.Carve(p, p.Kind == "HOLLOW" ? 0 : 1.2, p.Kind == "ZONE" || p.Kind == "HOLLOW" ? 0.5 : 13, 0); r.Loose(); r.Dress(); r.Clothe(); return r;
+    }
+    Isle land;
+    // Grass on gentle ground, bare rock where it is steep, sand and pebbles around water, and the water itself.
+    void Clothe()
+    {
+        int layer = NX * NZ; for (int k = 1; k + 1 < NZ; k++) for (int i = 1; i + 1 < NX; i++)
+            {
+                int c = Col(i, k); if (!region[c]) continue; double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell, slope = Math.Sqrt(Math.Pow(top[c + 1] - top[c - 1], 2) + Math.Pow(top[c + NX] - top[c - NX], 2)) / (2 * Cell), n = Noise(x / 27, 4, z / 27), wood = Noise(x / 62, 31, z / 62); bool shore = false; for (int b = -2; b <= 2 && !shore; b++) for (int a = -2; a <= 2 && !shore; a++) { int e = c + a + b * NX; if (e >= 0 && e < cols && land.Wet[e] != 0) shore = true; }
+                byte kind = slope > 1.25 + 0.35 * n ? (n > 0.25 ? Light : n < -0.35 ? Dark : Stone) : shore ? Light : wood > 0.12 || slope > 0.75 ? Leaf : Grass; int j1 = Math.Min(NY - 1, (int)((top[c] - Y0) / Cell) + 1); for (int j = j1; j >= Math.Max(0, j1 - 3); j--) { int at = At(i, j, k); if (Full[at] > 0 && Kind[at] >= Grass) Kind[at] = kind; }
+                if (land.Wet[c] == 0) continue; double level = land.WaterY[c]; for (int j = 0; j < NY; j++) { double y = Y0 + j * Cell; int at = At(i, j, k); if (y >= level || y + Cell < top[c] - 0.5 || Kind[at] == Water && Full[at] > 0) continue; double solid = Full[at] / 250.0, wet = Math.Min(1, (level - y) / Cell); if (wet <= solid + 0.05) continue; if (solid > 0.5) continue; Full[at] = (byte)(wet * 250); Kind[at] = Water; }
+            }
+    }
+    public const byte Water = 6;
     static WardPiece Block(double x0, double x1, double y0, double y1, double z0, double z1) { return new WardPiece { Kind = "BOX", F = KitFrame.Facing((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, 0, false), X = (x1 - x0) / 2, Y = (y1 - y0) / 2, Z = (z1 - z0) / 2 }; }
 
     // Two passes over the grid: the distance to the nearest column for which `from` holds, in studs, and which one it is.
@@ -189,7 +211,7 @@ public class Rock
     // Workspace.Terrain.SmoothGrid: a version and the size of a chunk (2 to the 5th), then the chunks of 32 x 32 x 32 cubes: how far
     // each is from the one before (x, y, z, their bytes interleaved, high first) and its runs: material, 0x40 when an
     // occupancy follows, 0x80 when a length follows. In a chunk y goes slowest and x fastest.
-    static readonly byte[] Materials = { 0, 8, 13, 11, 2, 19 }; // air, rock, basalt, sandstone (limestone has ribs like a sheet of tin, slate is smooth and mauve), grass, leafy grass
+    static readonly byte[] Materials = { 0, 8, 13, 11, 2, 19, 1 }; // air, rock, basalt, sandstone (limestone has ribs like a sheet of tin, slate is smooth and mauve), grass, leafy grass, water
     public byte[] SmoothGrid()
     {
         MemoryStream m = new MemoryStream(); m.WriteByte(1); m.WriteByte(5); int ox = (int)(X0 / Cell), oy = (int)(Y0 / Cell), oz = (int)(Z0 / Cell); int[] last = new int[3];
@@ -209,15 +231,15 @@ public class Rock
         const int n = 4; Rock r = new Rock { NX = NX / n + 3, NY = NY / n + 3, NZ = NZ / n + 3, scale = n }; r.X0 = X0 - n * Cell; r.Y0 = Y0 - n * Cell; r.Z0 = Z0 - n * Cell; r.Full = new byte[r.NX * r.NY * r.NZ]; r.Kind = new byte[r.Full.Length];
         for (int j = 1; j < r.NY; j++) for (int k = 1; k < r.NZ; k++) for (int i = 1; i < r.NX; i++)
                 {
-                    int sum = 0; int[] kinds = new int[6]; for (int b = 0; b < n; b++) for (int c = 0; c < n; c++) for (int a = 0; a < n; a++) { int x = (i - 1) * n + a, y = (j - 1) * n + b, z = (k - 1) * n + c; if (x >= NX || y >= NY || z >= NZ) continue; int at = At(x, y, z); sum += Full[at]; if (Full[at] > 0) kinds[Kind[at]] += Kind[at] >= Grass ? 5 : 1; }
-                    double full = sum / (250.0 * n * n * n); int to = r.At(i, j, k); r.Full[to] = (byte)(Math.Max(0, Math.Min(1, full * 1.15 - 0.3)) * 250); int best = 1; for (int q = 2; q < 6; q++) if (kinds[q] > kinds[best]) best = q; r.Kind[to] = (byte)best;
+                    int sum = 0; int[] kinds = new int[7]; for (int b = 0; b < n; b++) for (int c = 0; c < n; c++) for (int a = 0; a < n; a++) { int x = (i - 1) * n + a, y = (j - 1) * n + b, z = (k - 1) * n + c; if (x >= NX || y >= NY || z >= NZ) continue; int at = At(x, y, z); sum += Full[at]; if (Full[at] > 0) kinds[Kind[at]] += Kind[at] >= Grass ? 5 : 1; }
+                    double full = sum / (250.0 * n * n * n); int to = r.At(i, j, k); r.Full[to] = (byte)(Math.Max(0, Math.Min(1, full * 1.15 - 0.3)) * 250); int best = 1; for (int q = 2; q < 7; q++) if (kinds[q] > kinds[best]) best = q; r.Kind[to] = (byte)best;
                 }
         CityKit raw = new CityKit(); r.Draw(raw); foreach (KeyValuePair<string, GltfMesh> e in OldUptown.Flat(raw).Meshes) kit.Meshes[e.Key] = e.Value;
     }
     int scale = 1;
 
     // The surface as a mesh, for the sketches: one point in every cube that the surface crosses.
-    static readonly string[] Looks = { "Cliff", "Cliff", "CliffDark", "CliffLight", "Lawn", "Lawn" };
+    static readonly string[] Looks = { "Cliff", "Cliff", "CliffDark", "CliffLight", "Lawn", "Lawn", "Water" };
     public void Draw(CityKit kit)
     {
         int[] point = new int[Full.Length]; List<double[]> p = new List<double[]>(); int layer = NX * NZ; kit.F = KitFrame.Facing(0, 0, 0, 0, false);

@@ -42,6 +42,7 @@ public class WardPortal { public string Name; public double[] P; public double Y
 
 public partial class WardPlan
 {
+    const double DayLamp = 0.4; // of the light of a lamp: the island lives in full day
     public string Id, District, About;
     // Downtown: its street things are the same ones in other materials ("Low" before their names, LowerCity.cs).
     // `style` in a plan names its look when that is not the one of its district: The Divide goes from one to the other.
@@ -67,7 +68,7 @@ public partial class WardPlan
     public static WardPlan Load(string path)
     {
         JavaScriptSerializer json = new JavaScriptSerializer(); json.MaxJsonLength = int.MaxValue;
-        WardPlan plan = new WardPlan();
+        WardPlan plan = new WardPlan(); if (ArtFolder == null) ArtFolder = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(path)));
         plan.Raw = (Dictionary<string, object>)json.DeserializeObject(File.ReadAllText(path, Encoding.UTF8));
         plan.Id = (string)plan.Raw["id"]; plan.District = (string)plan.Raw["district"];
         foreach (bool halls in new bool[] { false, true }) foreach (object item in (object[])plan.Raw["sections"]) // halls last: they join the portals of all sections
@@ -82,7 +83,7 @@ public partial class WardPlan
                 catch (Exception e) { throw new InvalidDataException(Path.GetFileName(path) + ": " + json.Serialize(a) + ": " + e.Message, e); }
             }
         }
-        if (plan.Open) plan.FinishGround();
+        if (plan.OnIsle) plan.Island(); if (plan.Open) plan.FinishGround();
         plan.Clean();
         return plan;
     }
@@ -635,7 +636,7 @@ public partial class WardPlan
     // a shed; not flower pots, steps and rails. Whether there is room to land is asked in the game (HookWorld).
     static bool Hookable(WardPiece p)
     {
-        if (Math.Abs(p.F.U[1]) < 0.9995 || Math.Min(p.X, p.Z) < 1.25 || p.Look == "riser") return false; // half sizes
+        if (Math.Abs(p.F.U[1]) < 0.9995 || Math.Min(p.X, p.Z) < 1.25 || p.Look == "riser" || p.More.ContainsKey("shape")) return false; // half sizes
         return p.Kind == "HOUSE" || p.Kind == "ROOF" || p.Kind == "FLOOR" || p.Kind == "WALL" || p.Kind == "BOX" && p.Y >= 2 && Math.Min(p.X, p.Z) >= 2;
     }
 
@@ -660,7 +661,7 @@ public partial class WardPlan
             string stop = wall ? "\"UptownWall\"" : p.Kind == "BOX" && p.Look == "pillar" ? "\"UptownPillar\"" : ""; // CameraWalls
             string tags = stop + (Hookable(p) ? (stop != "" ? "," : "") + "\"GravityHook\"" : "");
             KitFrame at = p.F; double[] size = Twice(p); double crown = Crown(p); if (crown > 0) { at = new KitFrame(0, 0, 0, p.F.U, p.F.W); at.O = p.F.Point(new double[] { 0, crown / 2, 0 }); size[1] += crown; }
-            string walk = WalkOf(p); Part(solid, p.Kind, at, size, SolidLook + (tags != "" ? ",\"Tags\":[" + tags + "]" : ""), walk == null ? null : "\"Walk\":" + Q(walk), null);
+            string walk = WalkOf(p); Part(solid, p.Kind, at, size, SolidLook + (p.More.ContainsKey("shape") ? ",\"Shape\":" + Q((string)p.More["shape"]) : "") + (tags != "" ? ",\"Tags\":[" + tags + "]" : ""), walk == null ? null : "\"Walk\":" + Q(walk), null);
         }
         int heard = 0; // where water runs and where a mill turns, for the ears
         foreach (WardModule m in Modules)
@@ -678,7 +679,7 @@ public partial class WardPlan
             else if (p.Kind == "FOLK") Part(folders, p.Id, f, dot, Ghost + ",\"Tags\":[\"FolkSpot\"]", "\"Act\":" + Q(p.Look) + ",\"Trade\":" + N(p.S[0]) + ",\"Ward\":" + Q(Id), null);
             else if (p.Kind == "LIVE") Part(folders, p.Id, f, dot, Ghost + ",\"Tags\":[\"LiveProp\"]", "\"Model\":" + Q(p.Look) + ",\"Ward\":" + Q(Id), null);
             else if (p.Kind == "VENT") Part(vents, "Vent", f, dot, Ghost + ",\"Tags\":[\"UptownVent\"]", "\"Scale\":" + N(p.S[0]), null);
-            else if (p.Kind == "LIGHT") Part(lights, "Light", f, dot, Ghost, null, "{\"name\":\"PointLight\",\"className\":\"PointLight\",\"properties\":{\"Color\":[1,0.698,0.369],\"Range\":" + N(p.S[0]) + ",\"Brightness\":" + N(p.S[1]) + ",\"Shadows\":false}}");
+            else if (p.Kind == "LIGHT") Part(lights, "Light", f, dot, Ghost, null, "{\"name\":\"PointLight\",\"className\":\"PointLight\",\"properties\":{\"Color\":[1,0.698,0.369],\"Range\":" + N(p.S[0]) + ",\"Brightness\":" + N(Math.Round(p.S[1] * DayLamp, 2)) + ",\"Shadows\":false}}");
             else if (p.Kind == "PERSON" || p.Kind == "ASSET")
             {
                 StringBuilder parts = new StringBuilder(); string attributes = "\"Asset\":" + Q(p.Look) + ",\"Ward\":" + Q(Id); object v; List<string> tags = new List<string>(); tags.Add("UptownArtOrigin");

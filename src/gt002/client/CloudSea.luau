@@ -6,9 +6,9 @@ local RunService = game:GetService("RunService")
 
 local Quality = require(script.Parent.Quality)
 
-local CENTRE = Vector3.new(-480, 0, 0) -- of the islands
+local CENTRE = Vector3.new(0, 0, 120) -- of the island
 local SECONDS = 20 -- the longest that a puff lives
-local GONE_BELOW = -70 -- studs: whoever goes down into the chasm has rock around them, not clouds
+local GONE_BELOW = -400 -- studs: whoever goes down into the chasm has rock around them, not clouds
 local CHECK_SECONDS = 0.5
 local SHARE = { LOW = 0.35, BALANCED = 0.7, HIGH = 1 } -- of the puffs
 
@@ -60,10 +60,10 @@ function CloudSea.start()
 		table.insert(banks, { emitter = emitter, rate = rate })
 	end
 	for i = 1, 24 do -- around, out to the horizon
-		bank(i / 24 * math.pi * 2, random:NextNumber(950, 1900), random:NextNumber(-340, -210), Vector3.new(520, 60, 520), 250, 0.8, 0.5)
+		bank(i / 24 * math.pi * 2, random:NextNumber(1050, 1900), random:NextNumber(-130, -20), Vector3.new(520, 60, 520), 250, 1.2, 0.3)
 	end
-	for i = 1, 7 do -- under the city
-		bank(i / 7 * math.pi * 2, 430, -340, Vector3.new(420, 40, 420), 200, 0.8, 0.55)
+	for i = 1, 8 do -- under the island and in its bay
+		bank(i / 8 * math.pi * 2, 560, -120, Vector3.new(420, 40, 420), 210, 1.1, 0.35)
 	end
 	folder.Parent = workspace
 

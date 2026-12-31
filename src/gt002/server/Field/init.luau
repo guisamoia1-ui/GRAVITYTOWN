@@ -12,11 +12,16 @@ local Operation = require(script.Operation)
 local Rescue = require(script.Rescue)
 local SalvageYard = require(script.SalvageYard)
 
+local Realm = require(game:GetService("ReplicatedStorage"):WaitForChild("GravityTown").Realm)
+
 local TICK = 0.1
 
 local Field = {}
 
 function Field.start()
+	if not Realm.Divide then
+		return -- its places lie in The Divide, which this world does not have
+	end
 	Invites.start()
 	Rescue.start()
 	Crew.start()

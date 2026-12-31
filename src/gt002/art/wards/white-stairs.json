@@ -1,68 +1,9 @@
 {
-  "id": "WHITE_STAIRS",
-  "district": "SKY_CAPITAL",
-  "open": true,
-  "pool": "CA CB CC CD",
-  "canopy": "arcade",
-  "about": "The white city: two courts, the great stairs and White Square before the palace (WORLD-04 A, the capital on the horizon, now under one's feet). City axes: x east, z south, y the height of the city.",
-  "sections": [
-    { "frame": [0, 0, 0, 0], "do": [
-      ["gate", "CAPITAL_LIFT", "APOTHECARY_WALK", "WHITE_STAIRS", [-767, 190, -398], [-774, 190, -398], [-771.2, -769.9, 189.4, 202, -404, -374]],
-      ["gate", "WHITE_LIFT", "RIGGERS_REST", "WHITE_STAIRS", [-817, 180, 139], [-824, 180, 139], [-821.2, -819.9, 179.4, 192, 114, 146]],
-      ["way", "CapitalRamp", [-770.6, 190, -389], [-960, 250, -389], { "wide": 30, "cover": "l", "coverWide": 11, "landings": 1, "rest": 14, "lamps": 28, "rings": 20, "arches": 110, "span": 38 }],
-      ["way", "GrandWhiteStair", [-820.6, 180, 130], [-960, 250, 130], { "wide": 32, "cover": "r", "coverWide": 12, "landings": 1, "rest": 12, "lamps": 28, "rings": 20, "arches": 100, "span": 35 }],
-
-      ["ground", "NorthCourt", 250, [
-        ["cover", -972, -960, -430, -330, {}], ["cover", -1080, -1068, -430, -330, {}],
-        ["open", -1068, -972, -418, -342, { "zones": ["SetReading", "SetPost"], "lamps": 28, "trees": 24, "benches": 28, "beds": 26, "rings": 20 }],
-        ["cover", -1068, -972, -430, -418, {}], ["cover", -1068, -972, -342, -330, {}],
-        ["row", -1080, -1033, -446, -430, { "dir": "+z" }],
-        ["room", -1033, -1007, -448, -430, { "dir": "+z", "terminal": "REGISTRY", "person": ["Septima", "CafeRegular"], "sign": "sign.registry", "goods": ["BookShelf", "SortShelf", "BookShelf"], "sides": ["Desk", "Safe"], "pool": "CA CB CC" }],
-        ["row", -1007, -960, -446, -430, { "dir": "+z" }]
-      ], { "wall": 60 }],
-      ["prop", "GrandFountain", -1020, 250, -380, 0, {}], ["prop", "Obelisk", -1052, 250, -380, 0, {}], ["prop", "Obelisk", -988, 250, -380, 0, {}],
-      ["way", "NorthStair", [-1020, 250, -330], [-1020, 290, -240], { "wide": 40, "cover": "l", "coverWide": 11, "landings": 1, "rest": 12, "skirt": 14, "lamps": 28 }],
-      ["well", "CapitalLift", -1066, -323, 250, 290, "-z", "+z", { "up": "sign.capitallift.up", "down": "sign.capitallift.down", "floor": true }],
-
-      ["ground", "White", 290, [
-        ["cover", -1150, -960, -240, -228, {}],
-        ["cover", -972, -960, -228, -5, {}],
-        ["cover", -1150, -960, -17, -5, {}],
-        ["open", -1138, -972, -228, -17, { "zones": ["SetParterre", "SetCafe", "SetReading"], "lamps": 34, "trees": 30, "benches": 34, "beds": 32, "rings": 22 }],
-        ["open", -1100, -1080, -176, -68, {}],
-        ["cover", -1150, -1138, -228, -178, {}], ["cover", -1150, -1138, -66, -17, {}],
-        ["open", -1150, -1080, -178, -66, {}],
-        ["lawn", -1070, -1032, -190, -140, { "trees": 18, "beds": 16 }], ["lawn", -1008, -978, -190, -140, { "trees": 18, "beds": 16 }],
-        ["lawn", -1070, -1032, -104, -54, { "trees": 18, "beds": 16 }], ["lawn", -1008, -978, -104, -54, { "trees": 18, "beds": 16 }],
-        ["cover", -1076, -1056, -316, -240, {}],
-        ["row", -1150, -1102, -256, -240, { "dir": "+z" }],
-        ["room", -1102, -1076, -258, -240, { "dir": "+z", "terminal": "CHANCERY", "person": ["Aurelia", "Mara"], "sign": "sign.chancery", "goods": ["BookShelf", "Desk", "BookShelf"], "sides": ["PalmPot", "PalmPot"], "pool": "CA CB CC" }],
-        ["row", -1056, -1040, -256, -240, { "dir": "+z" }], ["row", -1000, -960, -256, -240, { "dir": "+z" }],
-        ["cover", -1076, -1056, -5, 71, {}],
-        ["row", -1150, -1076, -5, 11, { "dir": "-z" }], ["row", -1056, -1040, -5, 11, { "dir": "-z" }], ["row", -1000, -960, -5, 11, { "dir": "-z" }]
-      ], { "wall": 60 }],
-      ["prop", "WhitePalace", -1122, 290, -122, 90, {}], ["prop", "TriumphArch", -1020, 290, -212, 0, {}], ["prop", "TriumphArch", -1020, 290, -32, 0, {}],
-      ["prop", "GrandFountain", -1020, 290, -122, 0, { "scale": 1.5 }], ["draw", "medallion", -1062, -978, 289.5, 290.04, -138, -106, {}],
-      ["prop", "WhiteTower", -984, 290, -122, 90, {}], ["prop", "Statue", -1020, 290, -165, 0, {}], ["prop", "Statue", -1020, 290, -79, 180, {}],
-
-      ["ground", "SouthCourt", 250, [
-        ["cover", -972, -960, 85, 185, {}], ["cover", -1080, -1068, 85, 185, {}],
-        ["open", -1068, -972, 97, 173, { "zones": ["SetPost", "SetGardenC"], "lamps": 28, "trees": 24, "benches": 28, "beds": 26, "rings": 20 }],
-        ["cover", -1068, -972, 85, 97, {}], ["cover", -1068, -972, 173, 185, {}],
-        ["row", -1080, -1033, 185, 201, { "dir": "-z" }],
-        ["room", -1033, -1007, 185, 203, { "dir": "-z", "terminal": "LETTER_HALL", "person": ["Osgood", "Nico"], "sign": "sign.letterhall", "goods": ["SortShelf", "MailShelf", "SortShelf"], "sides": ["Desk", "LetterPile"], "pool": "CA CC CB" }],
-        ["row", -1007, -960, 185, 201, { "dir": "-z" }]
-      ], { "wall": 60 }],
-      ["prop", "Rotunda", -1020, 250, 135, 0, {}],
-      ["way", "SouthStair", [-1020, 250, 85], [-1020, 290, -5], { "wide": 40, "cover": "l", "coverWide": 11, "landings": 1, "rest": 12, "skirt": 14, "lamps": 28 }],
-      ["well", "WhiteLift", -1066, 78, 250, 290, "+z", "-z", { "up": "sign.whitelift.up", "down": "sign.whitelift.down", "floor": true }],
-
-      ["checkpoint", "CP_REGISTRY", -990, 250.1, -336, 8, 6], ["checkpoint", "CP_LETTER_HALL", -1050, 250.1, 179, 8, 6], ["checkpoint", "CP_WHITE_STAIRS", -990, 290.1, -234, 8, 6], ["checkpoint", "CP_SQUARE_WEST", -1130, 290.1, -11, 8, 6],
-      ["person", "Usher", "TownsfolkSimple", -1056, 250, -336, 0, { "groups": ["Person2"] }], ["person", "Messenger", "TownsfolkSimple", -966, 250, 160, -90, { "groups": ["Person0"] }], ["person", "Petitioner", "TownsfolkSimple", -1116, 290, -234, 0, { "groups": ["Person3"] }], ["person", "Gardener2", "TownsfolkSimple", -966, 290, -60, -90, { "groups": ["Person1"] }],
-      ["sign", "sign.whitestairs", -972.6, 260.4, -398, 90, 11, 1.5], ["sign", "sign.to.square", -1034, 260.4, -330.6, 180, 9, 1.3], ["sign", "sign.whitesquare", -1034.5, 300.4, -227.4, 180, 11, 1.5],
-      ["sign", "sign.to.archive", -1149.4, 300.4, -208, -90, 9, 1.3], ["sign", "sign.to.observatory", -1149.4, 300.4, -32, -90, 9, 1.3],
-      ["gate", "ARCHIVE_STAIR", "WHITE_STAIRS", "ARCHIVE_HILL", [-1147, 290, -203], [-1154, 290, -203], [-1151.2, -1149.9, 289.4, 302, -220, -196]],
-      ["gate", "OBSERVATORY_STAIR", "WHITE_STAIRS", "OBSERVATORY_QUAY", [-1147, 290, -31], [-1154, 290, -31], [-1151.2, -1149.9, 289.4, 302, -48, -24]]
-    ] }
-  ]
+  "about" : "Orbit Plaza and the Great Ascent: the heart of the town, around the fountain of the first body.",
+  "district" : "SKY_CAPITAL",
+  "id" : "WHITE_STAIRS",
+  "isle" : true,
+  "open" : true,
+  "sections" : [],
+  "style" : "GRAVITY_TOWN"
 }

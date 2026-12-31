@@ -1,0 +1,3392 @@
+{
+ "about" : "Gravity Town, the first island (GT-RESET-01). x east, z south, y up, in studs. Read by tools/art/Isle.cs. Boards: GT-DPLAY04 (crescent around a luminous core, white town, terraces, water falling off the rim), GT-DPLAY08 (round plaza with an orbital fountain, ivory walls, teal roofs, the spiral of islands beyond), GT-DPLAY10 (the Institute).",
+ "coast" : [
+  [
+   -520,
+   -300
+  ],
+  [
+   -430,
+   -292
+  ],
+  [
+   -350,
+   -240
+  ],
+  [
+   -322,
+   -150
+  ],
+  [
+   -335,
+   -60
+  ],
+  [
+   -305,
+   25
+  ],
+  [
+   -235,
+   52
+  ],
+  [
+   -165,
+   40
+  ],
+  [
+   -108,
+   18
+  ],
+  [
+   -72,
+   -45
+  ],
+  [
+   0,
+   -74
+  ],
+  [
+   72,
+   -45
+  ],
+  [
+   118,
+   0
+  ],
+  [
+   190,
+   38
+  ],
+  [
+   270,
+   72
+  ],
+  [
+   345,
+   28
+  ],
+  [
+   396,
+   -60
+  ],
+  [
+   424,
+   -170
+  ],
+  [
+   478,
+   -290
+  ],
+  [
+   556,
+   -384
+  ],
+  [
+   640,
+   -384
+  ],
+  [
+   664,
+   -300
+  ],
+  [
+   622,
+   -200
+  ],
+  [
+   600,
+   -90
+  ],
+  [
+   614,
+   10
+  ],
+  [
+   664,
+   42
+  ],
+  [
+   760,
+   62
+  ],
+  [
+   842,
+   140
+  ],
+  [
+   850,
+   222
+  ],
+  [
+   780,
+   262
+  ],
+  [
+   694,
+   252
+  ],
+  [
+   642,
+   330
+  ],
+  [
+   642,
+   430
+  ],
+  [
+   592,
+   520
+  ],
+  [
+   522,
+   622
+  ],
+  [
+   440,
+   692
+  ],
+  [
+   330,
+   694
+  ],
+  [
+   232,
+   664
+  ],
+  [
+   140,
+   694
+  ],
+  [
+   60,
+   724
+  ],
+  [
+   -40,
+   728
+  ],
+  [
+   -130,
+   694
+  ],
+  [
+   -220,
+   672
+  ],
+  [
+   -330,
+   652
+  ],
+  [
+   -440,
+   612
+  ],
+  [
+   -542,
+   540
+  ],
+  [
+   -612,
+   440
+  ],
+  [
+   -662,
+   330
+  ],
+  [
+   -722,
+   220
+  ],
+  [
+   -738,
+   90
+  ],
+  [
+   -712,
+   -20
+  ],
+  [
+   -652,
+   -90
+  ],
+  [
+   -622,
+   -190
+  ],
+  [
+   -592,
+   -270
+  ]
+ ],
+ "halls" : [
+  {
+   "at" : [
+    -458,
+    184,
+    -152
+   ],
+   "foot" : [
+    188,
+    172
+   ],
+   "module" : "Institute",
+   "ward" : "GRAVITY_INSTITUTE",
+   "yaw" : 0
+  },
+  {
+   "at" : [
+    -528,
+    198,
+    318
+   ],
+   "foot" : [
+    38,
+    86
+   ],
+   "module" : "GreatGlasshouse",
+   "ward" : "GLASSHOUSE_TERRACES",
+   "yaw" : 60
+  },
+  {
+   "at" : [
+    -14,
+    170,
+    667
+   ],
+   "foot" : [
+    112,
+    50
+   ],
+   "module" : "WhitePalace",
+   "ward" : "WATERSTAIR",
+   "yaw" : 180
+  },
+  {
+   "at" : [
+    -262,
+    168,
+    234
+   ],
+   "foot" : [
+    18,
+    18
+   ],
+   "module" : "BellTower",
+   "ward" : "ARCHIVE_HILL",
+   "yaw" : 0
+  },
+  {
+   "at" : [
+    330,
+    178,
+    424
+   ],
+   "foot" : [
+    48,
+    48
+   ],
+   "module" : "GlassDome",
+   "ward" : "ROOFLINE",
+   "yaw" : 90
+  },
+  {
+   "at" : [
+    464,
+    150,
+    -196
+   ],
+   "foot" : [
+    44,
+    44
+   ],
+   "module" : "Observatory",
+   "ward" : "OBSERVATORY_QUAY",
+   "yaw" : 40
+  },
+  {
+   "at" : [
+    530,
+    108,
+    150
+   ],
+   "foot" : [
+    50,
+    100
+   ],
+   "module" : "RailStation",
+   "ward" : "TRAMSHED",
+   "yaw" : 14
+  },
+  {
+   "at" : [
+    722,
+    98,
+    96
+   ],
+   "foot" : [
+    72,
+    64
+   ],
+   "module" : "Hangar",
+   "ward" : "LONG_PIER",
+   "yaw" : 6
+  },
+  {
+   "at" : [
+    812,
+    98,
+    196
+   ],
+   "foot" : [
+    24,
+    24
+   ],
+   "module" : "Lighthouse",
+   "ward" : "LONG_PIER",
+   "yaw" : 0
+  },
+  {
+   "at" : [
+    452,
+    150,
+    640
+   ],
+   "foot" : [
+    10,
+    10
+   ],
+   "module" : "WindmillSmall",
+   "sails" : 14,
+   "scale" : 1.5,
+   "ward" : "KITE_GREEN",
+   "yaw" : 20
+  },
+  {
+   "at" : [
+    386,
+    152,
+    660
+   ],
+   "foot" : [
+    10,
+    10
+   ],
+   "module" : "WindmillSmall",
+   "sails" : 0,
+   "scale" : 1.7,
+   "ward" : "KITE_GREEN",
+   "yaw" : -10
+  },
+  {
+   "at" : [
+    324,
+    156,
+    652
+   ],
+   "foot" : [
+    10,
+    10
+   ],
+   "module" : "WindmillSmall",
+   "sails" : -12,
+   "scale" : 1.4,
+   "ward" : "KITE_GREEN",
+   "yaw" : -30
+  },
+  {
+   "at" : [
+    -246,
+    160,
+    140
+   ],
+   "foot" : [
+    26,
+    26
+   ],
+   "module" : "Rotunda",
+   "ward" : "ARCHIVE_HILL",
+   "yaw" : 0
+  }
+ ],
+ "heights" : [
+  [
+   -560,
+   -262,
+   176,
+   12
+  ],
+  [
+   -400,
+   -262,
+   178,
+   10
+  ],
+  [
+   -660,
+   40,
+   192,
+   16
+  ],
+  [
+   -690,
+   150,
+   190,
+   14
+  ],
+  [
+   -560,
+   40,
+   190,
+   10
+  ],
+  [
+   -560,
+   180,
+   198,
+   12
+  ],
+  [
+   -420,
+   120,
+   186,
+   10
+  ],
+  [
+   -240,
+   120,
+   152,
+   10
+  ],
+  [
+   -80,
+   170,
+   128,
+   10
+  ],
+  [
+   90,
+   170,
+   126,
+   10
+  ],
+  [
+   90,
+   60,
+   120,
+   8
+  ],
+  [
+   200,
+   150,
+   130,
+   8
+  ],
+  [
+   210,
+   310,
+   150,
+   10
+  ],
+  [
+   380,
+   330,
+   142,
+   10
+  ],
+  [
+   430,
+   250,
+   118,
+   8
+  ],
+  [
+   420,
+   60,
+   132,
+   8
+  ],
+  [
+   560,
+   -20,
+   140,
+   10
+  ],
+  [
+   580,
+   -260,
+   158,
+   8
+  ],
+  [
+   610,
+   330,
+   112,
+   8
+  ],
+  [
+   640,
+   200,
+   98,
+   8
+  ],
+  [
+   780,
+   140,
+   96,
+   10
+  ],
+  [
+   330,
+   650,
+   150,
+   14
+  ],
+  [
+   450,
+   640,
+   146,
+   12
+  ],
+  [
+   440,
+   470,
+   142,
+   10
+  ],
+  [
+   230,
+   620,
+   176,
+   10
+  ],
+  [
+   60,
+   640,
+   170,
+   8
+  ],
+  [
+   -110,
+   650,
+   178,
+   8
+  ],
+  [
+   -560,
+   400,
+   206,
+   12
+  ],
+  [
+   -620,
+   260,
+   196,
+   10
+  ],
+  [
+   -470,
+   420,
+   214,
+   10
+  ],
+  [
+   -60,
+   390,
+   163,
+   8
+  ],
+  [
+   -60,
+   230,
+   140,
+   8
+  ]
+ ],
+ "lakes" : [
+  {
+   "shore" : [
+    [
+     -94,
+     508
+    ],
+    [
+     -88,
+     478
+    ],
+    [
+     -52,
+     468
+    ],
+    [
+     -10,
+     474
+    ],
+    [
+     36,
+     476
+    ],
+    [
+     62,
+     500
+    ],
+    [
+     60,
+     534
+    ],
+    [
+     30,
+     556
+    ],
+    [
+     -16,
+     560
+    ],
+    [
+     -62,
+     548
+    ]
+   ],
+   "y" : 160
+  }
+ ],
+ "nodes" : [
+  {
+   "at" : [
+    0,
+    120,
+    0
+   ],
+   "center" : "Compass",
+   "checks" : [
+    [
+     "CP_GROUND",
+     112
+    ],
+    [
+     "CP_ASCENT",
+     68
+    ]
+   ],
+   "cover" : [
+    18,
+    162
+   ],
+   "id" : "ARRIVAL",
+   "kind" : "terrace",
+   "parapet" : true,
+   "r" : 58,
+   "rooms" : [
+    {
+     "angle" : 38,
+     "goods" : [
+      "SortShelf",
+      "MailShelf",
+      "SortShelf"
+     ],
+     "id" : "DISPATCH_GROUND",
+     "person" : [
+      "Nico",
+      "Nico"
+     ],
+     "sides" : [
+      "Desk",
+      "CrateStack"
+     ],
+     "sign" : "sign.dispatch",
+     "top" : "VT1"
+    },
+    {
+     "angle" : 142,
+     "goods" : [
+      "GoodsShelf",
+      "BreadRack",
+      "GoodsShelf"
+     ],
+     "id" : "MARKET_PIP",
+     "person" : [
+      "Pip",
+      "Greengrocer"
+     ],
+     "sides" : [
+      "Sacks",
+      "Barrels"
+     ],
+     "sign" : "sign.market",
+     "top" : "VT2"
+    }
+   ],
+   "ward" : "CLOCKGATE"
+  },
+  {
+   "at" : [
+    0,
+    150,
+    290
+   ],
+   "center" : "OrbitFountain",
+   "checks" : [
+    [
+     "CP_WHITE_STAIRS",
+     248
+    ],
+    [
+     "CP_REGISTRY",
+     226
+    ],
+    [
+     "CP_LETTER_HALL",
+     60
+    ],
+    [
+     "CP_SQUARE_WEST",
+     175
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "ORBIT",
+   "kind" : "plaza",
+   "lots" : [
+    {
+     "from" : 0,
+     "gap" : 3,
+     "pool" : [
+      "VC1",
+      "VC2"
+     ],
+     "set" : 1.5,
+     "to" : 360
+    }
+   ],
+   "people" : [
+    [
+     "Usher",
+     2,
+     232
+    ],
+    [
+     "Messenger",
+     0,
+     52
+    ],
+    [
+     "Petitioner",
+     3,
+     128
+    ],
+    [
+     "Gardener2",
+     1,
+     300
+    ]
+   ],
+   "r" : 64,
+   "rooms" : [
+    {
+     "angle" : 232,
+     "goods" : [
+      "BookShelf",
+      "SortShelf",
+      "BookShelf"
+     ],
+     "id" : "REGISTRY",
+     "person" : [
+      "Septima",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "Desk",
+      "Safe"
+     ],
+     "sign" : "sign.registry",
+     "top" : "VT3",
+     "wide" : 26
+    },
+    {
+     "angle" : 122,
+     "goods" : [
+      "BookShelf",
+      "Desk",
+      "BookShelf"
+     ],
+     "id" : "CHANCERY",
+     "person" : [
+      "Aurelia",
+      "Mara"
+     ],
+     "sides" : [
+      "PalmPot",
+      "PalmPot"
+     ],
+     "sign" : "sign.chancery",
+     "top" : "VT3",
+     "wide" : 26
+    },
+    {
+     "angle" : 62,
+     "goods" : [
+      "SortShelf",
+      "MailShelf",
+      "SortShelf"
+     ],
+     "id" : "LETTER_HALL",
+     "person" : [
+      "Osgood",
+      "Nico"
+     ],
+     "sides" : [
+      "Desk",
+      "LetterPile"
+     ],
+     "sign" : "sign.letterhall",
+     "top" : "VT3",
+     "wide" : 26
+    },
+    {
+     "angle" : 306,
+     "goods" : [
+      "BookShelf",
+      "GaugeWall",
+      "BookShelf"
+     ],
+     "id" : "TOWER_CLOCK",
+     "person" : [
+      "Clockwarden",
+      "TownsfolkSimple",
+      {
+       "groups" : [
+        "Person2"
+       ]
+      }
+     ],
+     "sides" : [
+      "Desk",
+      "GaugeWall"
+     ],
+     "sign" : "sign.clock",
+     "top" : "VT1",
+     "wide" : 24
+    }
+   ],
+   "ward" : "WHITE_STAIRS"
+  },
+  {
+   "at" : [
+    -290,
+    168,
+    180
+   ],
+   "center" : "Armillary",
+   "checks" : [
+    [
+     "CP_READING_COURT",
+     0
+    ],
+    [
+     "CP_STORY_TERRACE",
+     70
+    ],
+    [
+     "CP_ARCHIVE",
+     250
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "ARCH",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Reader",
+     2,
+     40
+    ],
+    [
+     "Copyist",
+     4,
+     265
+    ]
+   ],
+   "r" : 34,
+   "rooms" : [],
+   "tellers" : [
+    [
+     "Storyteller",
+     "Greengrocer",
+     105
+    ],
+    [
+     "Child",
+     "TownsfolkSimple",
+     118,
+     1
+    ]
+   ],
+   "ward" : "ARCHIVE_HILL"
+  },
+  {
+   "at" : [
+    -455,
+    184,
+    -18
+   ],
+   "center" : "OrbitPool",
+   "checks" : [
+    [
+     "CP_INSTITUTE",
+     60
+    ],
+    [
+     "CP_INSTITUTE_WEST",
+     130
+    ]
+   ],
+   "cover" : [
+    0,
+    270
+   ],
+   "id" : "INST",
+   "kind" : "plaza",
+   "people" : [
+    [
+     "Cadet",
+     1,
+     95
+    ],
+    [
+     "Fellow",
+     2,
+     40
+    ]
+   ],
+   "r" : 42,
+   "ward" : "GRAVITY_INSTITUTE"
+  },
+  {
+   "at" : [
+    -470,
+    198,
+    272
+   ],
+   "center" : "TreeRing",
+   "checks" : [
+    [
+     "CP_GLASSHOUSE",
+     60
+    ],
+    [
+     "CP_NURSERY",
+     200
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "GLASS",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Waterer",
+     2,
+     20
+    ],
+    [
+     "Stroller",
+     4,
+     150
+    ],
+    [
+     "Seedling",
+     1,
+     300
+    ]
+   ],
+   "r" : 27,
+   "rooms" : [
+    {
+     "angle" : 100,
+     "goods" : [
+      "GoodsShelf",
+      "JarShelf",
+      "GoodsShelf"
+     ],
+     "id" : "GLASSHOUSE_ONE",
+     "person" : [
+      "Philippa",
+      "Greengrocer"
+     ],
+     "sides" : [
+      "PalmPot",
+      "Planter"
+     ],
+     "sign" : "sign.glasshouse.one",
+     "top" : "VT2"
+    },
+    {
+     "angle" : 262,
+     "goods" : [
+      "SortShelf",
+      "JarShelf",
+      "SortShelf"
+     ],
+     "id" : "SEED_STORE",
+     "person" : [
+      "Basil",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "Sacks",
+      "Sacks"
+     ],
+     "sign" : "sign.seedstore",
+     "top" : "VT4"
+    }
+   ],
+   "style" : "pergola",
+   "ward" : "GLASSHOUSE_TERRACES"
+  },
+  {
+   "at" : [
+    -612,
+    190,
+    112
+   ],
+   "center" : "Fountain",
+   "checks" : [
+    [
+     "CP_APOTHECARY",
+     60
+    ],
+    [
+     "CP_PHYSIC_STREET",
+     280
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "MEADOW",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Pestle",
+     1,
+     30
+    ],
+    [
+     "Convalescent",
+     3,
+     150
+    ]
+   ],
+   "r" : 26,
+   "rooms" : [
+    {
+     "angle" : 90,
+     "goods" : [
+      "JarShelf",
+      "JarShelf",
+      "JarShelf"
+     ],
+     "id" : "APOTHECARY",
+     "person" : [
+      "Quillon",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "Desk",
+      "Still"
+     ],
+     "sign" : "sign.apothecary",
+     "top" : "VT4"
+    },
+    {
+     "angle" : 185,
+     "goods" : [
+      "JarShelf",
+      "Still",
+      "JarShelf"
+     ],
+     "id" : "STILLHOUSE",
+     "person" : [
+      "Rosalind",
+      "Greengrocer"
+     ],
+     "sides" : [
+      "Barrels",
+      "Barrels"
+     ],
+     "sign" : "sign.stillhouse",
+     "top" : "VT2"
+    }
+   ],
+   "style" : "pergola",
+   "ward" : "APOTHECARY_WALK"
+  },
+  {
+   "at" : [
+    -196,
+    172,
+    404
+   ],
+   "center" : "TreeRing",
+   "checks" : [
+    [
+     "CP_MILL_QUAY",
+     20
+    ],
+    [
+     "CP_LOW_RACE",
+     250
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "MILL",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Warden",
+     2,
+     60
+    ],
+    [
+     "Sealkeeper",
+     0,
+     130
+    ],
+    [
+     "Millhand",
+     1,
+     215
+    ],
+    [
+     "Angler",
+     4,
+     290
+    ]
+   ],
+   "r" : 26,
+   "rooms" : [
+    {
+     "angle" : 75,
+     "goods" : [
+      "GoodsShelf",
+      "Sacks",
+      "GoodsShelf"
+     ],
+     "id" : "MILL",
+     "person" : [
+      "Osric",
+      "Greengrocer"
+     ],
+     "sides" : [
+      "Sacks",
+      "Sacks"
+     ],
+     "sign" : "sign.mill",
+     "top" : "VT4"
+    },
+    {
+     "angle" : 250,
+     "goods" : [
+      "GoodsShelf",
+      "Anvil",
+      "GoodsShelf"
+     ],
+     "id" : "WHEELWRIGHT",
+     "person" : [
+      "Thea",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "Spools",
+      "Barrels"
+     ],
+     "sign" : "sign.wheelwright",
+     "top" : "VT4"
+    }
+   ],
+   "style" : "pergola",
+   "ward" : "MILLRACE"
+  },
+  {
+   "at" : [
+    -336,
+    208,
+    402
+   ],
+   "center" : "Statue",
+   "checks" : [
+    [
+     "CP_TANYARD",
+     40
+    ],
+    [
+     "CP_MIDDLE_STEPS",
+     150
+    ],
+    [
+     "CP_CORDWAINERS",
+     230
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "TANNER",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Yardhand",
+     1,
+     80
+    ],
+    [
+     "Walker",
+     4,
+     190
+    ]
+   ],
+   "r" : 26,
+   "rooms" : [
+    {
+     "angle" : 75,
+     "goods" : [
+      "GoodsShelf",
+      "Hides",
+      "GoodsShelf"
+     ],
+     "id" : "TANNERY",
+     "person" : [
+      "Gerrit",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "Hides",
+      "Barrels"
+     ],
+     "sign" : "sign.tannery",
+     "top" : "VT4"
+    },
+    {
+     "angle" : 135,
+     "goods" : [
+      "GoodsShelf",
+      "Hides",
+      "GoodsShelf"
+     ],
+     "id" : "CORDWAINER",
+     "person" : [
+      "Marit",
+      "Greengrocer"
+     ],
+     "sides" : [
+      "Spools",
+      "Barrels"
+     ],
+     "sign" : "sign.cordwainer",
+     "top" : "VT4"
+    },
+    {
+     "angle" : 330,
+     "goods" : [
+      "BookShelf",
+      "Desk",
+      "BookShelf"
+     ],
+     "id" : "NUMBER_SEVEN",
+     "person" : [
+      "Odette",
+      "TownsfolkSimple",
+      {
+       "groups" : [
+        "Person2"
+       ]
+      }
+     ],
+     "sides" : [
+      "JarShelf",
+      "Planter"
+     ],
+     "sign" : "sign.number7",
+     "top" : "VT4"
+    }
+   ],
+   "ward" : "TANNERS_STEPS"
+  },
+  {
+   "at" : [
+    16,
+    162,
+    442
+   ],
+   "center" : "Fountain",
+   "checks" : [
+    [
+     "CP_WATERSTAIR",
+     60
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "LAKE",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Angler2",
+     3,
+     100
+    ],
+    [
+     "Sluicer",
+     0,
+     30
+    ]
+   ],
+   "r" : 25,
+   "rooms" : [
+    {
+     "angle" : 170,
+     "goods" : [
+      "GoodsShelf",
+      "Winch",
+      "GoodsShelf"
+     ],
+     "id" : "LOCK_KEEPER",
+     "person" : [
+      "Marlow",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "GaugeWall",
+      "Barrels"
+     ],
+     "sign" : "sign.lockkeeper",
+     "top" : "VT4"
+    }
+   ],
+   "style" : "pergola",
+   "ward" : "WATERSTAIR"
+  },
+  {
+   "at" : [
+    -14,
+    170,
+    612
+   ],
+   "center" : "TreeRing",
+   "checks" : [
+    [
+     "CP_CREST",
+     250
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "PALACE",
+   "kind" : "plaza",
+   "people" : [
+    [
+     "Painter",
+     4,
+     215
+    ]
+   ],
+   "r" : 27,
+   "rooms" : [
+    {
+     "angle" : 180,
+     "goods" : [
+      "BookShelf",
+      "Desk",
+      "BookShelf"
+     ],
+     "id" : "HEAD_WARDEN",
+     "person" : [
+      "Isolde",
+      "TownsfolkSimple",
+      {
+       "groups" : [
+        "Person2"
+       ]
+      }
+     ],
+     "sides" : [
+      "PalmPot",
+      "Planter"
+     ],
+     "sign" : "sign.headwarden",
+     "top" : "VT3"
+    }
+   ],
+   "ward" : "WATERSTAIR"
+  },
+  {
+   "at" : [
+    166,
+    184,
+    546
+   ],
+   "center" : "OrbStand",
+   "checks" : [
+    [
+     "CP_CHIMNEY_ROW",
+     30
+    ],
+    [
+     "CP_STACK_WALK",
+     240
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "CHIMNEY",
+   "kind" : "circle",
+   "people" : [
+    [
+     "RowWalker",
+     0,
+     200
+    ],
+    [
+     "Sweep",
+     3,
+     60
+    ]
+   ],
+   "r" : 26,
+   "rooms" : [
+    {
+     "angle" : 270,
+     "goods" : [
+      "BreadRack",
+      "Oven",
+      "BreadRack"
+     ],
+     "id" : "BAKERY",
+     "person" : [
+      "Ignace",
+      "Greengrocer"
+     ],
+     "sides" : [
+      "Sacks",
+      "Sacks"
+     ],
+     "sign" : "sign.ignace",
+     "top" : "VT1"
+    },
+    {
+     "angle" : 90,
+     "goods" : [
+      "GoodsShelf",
+      "Oven",
+      "GoodsShelf"
+     ],
+     "id" : "SMITHY",
+     "person" : [
+      "Petra",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "Anvil",
+      "Crucible"
+     ],
+     "sign" : "sign.smithy",
+     "top" : "VT4"
+    }
+   ],
+   "ward" : "CHIMNEY_ROW"
+  },
+  {
+   "at" : [
+    262,
+    178,
+    430
+   ],
+   "center" : "Fountain",
+   "checks" : [
+    [
+     "CP_WINDLASS_DOCK",
+     20
+    ],
+    [
+     "CP_RIDGE_STREET",
+     120
+    ],
+    [
+     "CP_ROOFLIGHT_STATION",
+     250
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "ROOFLINE",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Washer",
+     0,
+     60
+    ],
+    [
+     "RidgeWalker1",
+     1,
+     150
+    ],
+    [
+     "RidgeWalker2",
+     4,
+     300
+    ]
+   ],
+   "r" : 35,
+   "rooms" : [
+    {
+     "angle" : 45,
+     "goods" : [
+      "RopeShelf",
+      "GoodsShelf",
+      "RopeShelf"
+     ],
+     "id" : "NET_LOFT",
+     "person" : [
+      "Brannoch",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "NetRack",
+      "Spools"
+     ],
+     "sign" : "sign.netloft",
+     "top" : "VT1"
+    },
+    {
+     "angle" : 0,
+     "goods" : [
+      "GoodsShelf",
+      "RopeShelf",
+      "Spools"
+     ],
+     "id" : "HALYARD",
+     "person" : [
+      "Halyard",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "GoodsShelf",
+      "Barrels"
+     ],
+     "sign" : "sign.halyard",
+     "top" : "VT1"
+    }
+   ],
+   "tellers" : [
+    [
+     "Halden",
+     "CafeRegular",
+     35
+    ],
+    [
+     "Daughter",
+     "TownsfolkSimple",
+     95,
+     3
+    ],
+    [
+     "Sella",
+     "Greengrocer",
+     105
+    ]
+   ],
+   "ward" : "ROOFLINE"
+  },
+  {
+   "at" : [
+    300,
+    132,
+    180
+   ],
+   "center" : "Statue",
+   "checks" : [
+    [
+     "CP_BOND_STREET",
+     60
+    ],
+    [
+     "CP_THE_CAGE",
+     300
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "BOND",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Weigher",
+     4,
+     100
+    ],
+    [
+     "Porter",
+     0,
+     330
+    ]
+   ],
+   "r" : 34,
+   "rooms" : [
+    {
+     "angle" : 60,
+     "goods" : [
+      "BookShelf",
+      "SortShelf",
+      "BookShelf"
+     ],
+     "id" : "COUNTING_HOUSE",
+     "person" : [
+      "Fennimore",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "Desk",
+      "Safe"
+     ],
+     "sign" : "sign.countinghouse",
+     "top" : "VT1"
+    }
+   ],
+   "ward" : "BONDED_STORES"
+  },
+  {
+   "at" : [
+    520,
+    148,
+    -128
+   ],
+   "center" : "Armillary",
+   "checks" : [
+    [
+     "CP_OBSERVATORY_QUAY",
+     80
+    ],
+    [
+     "CP_STAR_LANDING",
+     180
+    ],
+    [
+     "CP_OBSERVATORY",
+     250
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "OBS",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Stargazer",
+     0,
+     215
+    ],
+    [
+     "Lamplighter",
+     3,
+     30
+    ]
+   ],
+   "r" : 31,
+   "rooms" : [
+    {
+     "angle" : 0,
+     "goods" : [
+      "GoodsShelf",
+      "SortShelf",
+      "GoodsShelf"
+     ],
+     "id" : "QUAY_OFFICE",
+     "person" : [
+      "Percival",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "Desk",
+      "GaugeWall"
+     ],
+     "sign" : "sign.quayoffice",
+     "top" : "VT3"
+    },
+    {
+     "angle" : 165,
+     "goods" : [
+      "BookShelf",
+      "Orrery",
+      "BookShelf"
+     ],
+     "id" : "OBSERVATORY",
+     "person" : [
+      "Elspeth",
+      "Mara"
+     ],
+     "sides" : [
+      "Telescope",
+      "Desk"
+     ],
+     "sign" : "sign.observatory",
+     "top" : "VT2"
+    }
+   ],
+   "ward" : "OBSERVATORY_QUAY"
+  },
+  {
+   "at" : [
+    594,
+    160,
+    -322
+   ],
+   "center" : "CrossingRing",
+   "checks" : [
+    [
+     "CP_CROSSING",
+     90
+    ]
+   ],
+   "cover" : [
+    20,
+    160
+   ],
+   "id" : "CROSSING",
+   "kind" : "terrace",
+   "parapet" : true,
+   "r" : 30,
+   "ward" : "OBSERVATORY_QUAY"
+  },
+  {
+   "at" : [
+    500,
+    108,
+    240
+   ],
+   "center" : "Fountain",
+   "checks" : [
+    [
+     "CP_TRAMSHED",
+     250
+    ],
+    [
+     "CP_SIGNAL",
+     130
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "TRAM",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Conductor",
+     0,
+     275
+    ],
+    [
+     "Passenger",
+     3,
+     60
+    ]
+   ],
+   "r" : 32,
+   "rooms" : [
+    {
+     "angle" : 120,
+     "goods" : [
+      "SortShelf",
+      "Desk",
+      "SortShelf"
+     ],
+     "id" : "SIGNAL_BOX",
+     "person" : [
+      "Rufus",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "GaugeWall",
+      "Safe"
+     ],
+     "sign" : "sign.signalbox",
+     "top" : "VT1"
+    },
+    {
+     "angle" : 230,
+     "goods" : [
+      "SortShelf",
+      "SortShelf",
+      "MailShelf"
+     ],
+     "id" : "SORTING",
+     "person" : [
+      "Wendell",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "CrateStack",
+      "Sacks"
+     ],
+     "sign" : "sign.sorting",
+     "top" : "VT3"
+    }
+   ],
+   "ward" : "TRAMSHED"
+  },
+  {
+   "at" : [
+    706,
+    98,
+    166
+   ],
+   "center" : "OrbStand",
+   "checks" : [
+    [
+     "CP_QUAY",
+     200
+    ],
+    [
+     "CP_LONG_PIER",
+     40
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "PIER",
+   "kind" : "plaza",
+   "people" : [
+    [
+     "Docker",
+     0,
+     150
+    ],
+    [
+     "Traveller",
+     2,
+     320
+    ]
+   ],
+   "r" : 33,
+   "rooms" : [
+    {
+     "angle" : 130,
+     "goods" : [
+      "BookShelf",
+      "SortShelf",
+      "BookShelf"
+     ],
+     "id" : "HARBOR_OFFICE",
+     "person" : [
+      "Corliss",
+      "Nico"
+     ],
+     "sides" : [
+      "Desk",
+      "GaugeWall"
+     ],
+     "sign" : "sign.harboroffice",
+     "top" : "VT1"
+    },
+    {
+     "angle" : 75,
+     "goods" : [
+      "GoodsShelf",
+      "Oven",
+      "GoodsShelf"
+     ],
+     "id" : "CREW_MESS",
+     "person" : [
+      "Dorrit",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "Barrels",
+      "Barrels"
+     ],
+     "sign" : "sign.crewmess",
+     "top" : "VT4"
+    },
+    {
+     "angle" : 225,
+     "goods" : [
+      "RopeShelf",
+      "GoodsShelf",
+      "RopeShelf"
+     ],
+     "id" : "BERTH_TWO",
+     "person" : [
+      "Halloran",
+      "Greengrocer"
+     ],
+     "sides" : [
+      "Desk",
+      "Winch"
+     ],
+     "sign" : "sign.berth2",
+     "top" : "VT4"
+    }
+   ],
+   "ward" : "LONG_PIER"
+  },
+  {
+   "at" : [
+    562,
+    122,
+    410
+   ],
+   "center" : "TreeRing",
+   "checks" : [
+    [
+     "CP_RIGGERS_REST",
+     0
+    ],
+    [
+     "CP_TOPMAST",
+     180
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "RIGGERS",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Splicer",
+     1,
+     35
+    ],
+    [
+     "Climber",
+     3,
+     215
+    ]
+   ],
+   "r" : 26,
+   "rooms" : [
+    {
+     "angle" : 10,
+     "goods" : [
+      "RopeShelf",
+      "Spools",
+      "RopeShelf"
+     ],
+     "id" : "SPLICE_LOFT",
+     "person" : [
+      "Tove",
+      "Greengrocer"
+     ],
+     "sides" : [
+      "RopeDrum",
+      "Spools"
+     ],
+     "sign" : "sign.spliceloft",
+     "top" : "VT4"
+    },
+    {
+     "angle" : 190,
+     "goods" : [
+      "RopeShelf",
+      "Desk",
+      "SortShelf"
+     ],
+     "id" : "TOPMAST",
+     "person" : [
+      "Aldo",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "Windsock",
+      "GaugeWall"
+     ],
+     "sign" : "sign.topmast",
+     "top" : "VT1"
+    }
+   ],
+   "style" : "pergola",
+   "ward" : "RIGGERS_REST"
+  },
+  {
+   "at" : [
+    410,
+    156,
+    566
+   ],
+   "center" : "OrbStand",
+   "checks" : [
+    [
+     "CP_KITE_GREEN",
+     300
+    ],
+    [
+     "CP_WINDMILL_RISE",
+     100
+    ]
+   ],
+   "cover" : [
+    0,
+    360
+   ],
+   "id" : "KITE",
+   "kind" : "circle",
+   "people" : [
+    [
+     "Gardener",
+     2,
+     60
+    ],
+    [
+     "KiteChild",
+     1,
+     130
+    ]
+   ],
+   "r" : 27,
+   "rooms" : [
+    {
+     "angle" : 250,
+     "goods" : [
+      "KiteFrame",
+      "GoodsShelf",
+      "KiteFrame"
+     ],
+     "id" : "KITE_LOFT",
+     "person" : [
+      "Anselm",
+      "Greengrocer"
+     ],
+     "sides" : [
+      "Spools",
+      "KiteFrame"
+     ],
+     "sign" : "sign.kiteloft",
+     "top" : "VT2"
+    },
+    {
+     "angle" : 20,
+     "goods" : [
+      "BookShelf",
+      "Desk",
+      "BookShelf"
+     ],
+     "id" : "WIND_HOUSE",
+     "person" : [
+      "Verity",
+      "CafeRegular"
+     ],
+     "sides" : [
+      "GaugeWall",
+      "Telescope"
+     ],
+     "sign" : "sign.windhouse",
+     "top" : "VT4"
+    }
+   ],
+   "style" : "pergola",
+   "ward" : "KITE_GREEN"
+  },
+  {
+   "at" : [
+    -640,
+    188,
+    20
+   ],
+   "center" : "RuinRing",
+   "checks" : [
+    [
+     "CP_CLIFF",
+     20
+    ]
+   ],
+   "cover" : [
+    310,
+    460
+   ],
+   "id" : "RUIN",
+   "kind" : "circle",
+   "parapet" : true,
+   "r" : 28,
+   "style" : "pergola",
+   "ward" : "APOTHECARY_WALK"
+  }
+ ],
+ "peaks" : [
+  [
+   -205,
+   560,
+   150,
+   168
+  ],
+  [
+   -330,
+   575,
+   150,
+   120
+  ],
+  [
+   -455,
+   530,
+   120,
+   86
+  ],
+  [
+   -120,
+   640,
+   90,
+   64
+  ],
+  [
+   150,
+   640,
+   90,
+   58
+  ],
+  [
+   -560,
+   330,
+   90,
+   44
+  ],
+  [
+   -690,
+   40,
+   70,
+   26
+  ],
+  [
+   250,
+   560,
+   60,
+   22
+  ]
+ ],
+ "rivers" : [
+  {
+   "path" : [
+    [
+     -168,
+     250,
+     556
+    ],
+    [
+     -140,
+     214,
+     538
+    ],
+    [
+     -112,
+     172,
+     522
+    ],
+    [
+     -92,
+     161,
+     508
+    ]
+   ],
+   "wide" : 13
+  },
+  {
+   "path" : [
+    [
+     -84,
+     160,
+     486
+    ],
+    [
+     -118,
+     158,
+     452
+    ],
+    [
+     -136,
+     156,
+     412
+    ],
+    [
+     -142,
+     152,
+     372
+    ],
+    [
+     -152,
+     147,
+     310
+    ],
+    [
+     -168,
+     140,
+     238
+    ],
+    [
+     -178,
+     133,
+     164
+    ],
+    [
+     -172,
+     126,
+     96
+    ],
+    [
+     -166,
+     121,
+     34
+    ]
+   ],
+   "wide" : 17
+  }
+ ],
+ "streets" : [
+  {
+   "cover" : "l",
+   "coverWide" : 10,
+   "from" : "ARRIVAL",
+   "id" : "GRAND_ASCENT",
+   "kind" : "grand",
+   "lots" : [
+    {
+     "gap" : 2,
+     "pool" : [
+      "VC2",
+      "VA3",
+      "VA1",
+      "VA6"
+     ],
+     "set" : 1,
+     "side" : "r"
+    },
+    {
+     "gap" : 1,
+     "pool" : [
+      "VA5",
+      "VA1",
+      "VA8",
+      "VA3"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    }
+   ],
+   "to" : "ORBIT",
+   "ward" : "WHITE_STAIRS",
+   "wide" : 46
+  },
+  {
+   "by" : [
+    [
+     -96,
+     121,
+     46
+    ],
+    [
+     -172,
+     130,
+     78
+    ],
+    [
+     -240,
+     150,
+     118
+    ]
+   ],
+   "cover" : "l",
+   "from" : "ARRIVAL",
+   "id" : "BAY_WALK_WEST",
+   "lots" : [
+    {
+     "from" : 60,
+     "gap" : 7,
+     "pool" : [
+      "VB1",
+      "VB2",
+      "VA7"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    }
+   ],
+   "style" : "pergola",
+   "to" : "ARCH",
+   "ward" : "CLOCKGATE",
+   "wide" : 20
+  },
+  {
+   "by" : [
+    [
+     96,
+     121,
+     44
+    ],
+    [
+     182,
+     126,
+     86
+    ],
+    [
+     248,
+     130,
+     132
+    ]
+   ],
+   "cover" : "r",
+   "from" : "ARRIVAL",
+   "id" : "BAY_WALK_EAST",
+   "lots" : [
+    {
+     "from" : 30,
+     "gap" : 6,
+     "pool" : [
+      "VA7",
+      "VB2",
+      "VB1",
+      "VA4"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    }
+   ],
+   "style" : "pergola",
+   "to" : "BOND",
+   "ward" : "CLOCKGATE",
+   "wide" : 20
+  },
+  {
+   "by" : [
+    [
+     -104,
+     152,
+     272
+    ],
+    [
+     -196,
+     158,
+     232
+    ]
+   ],
+   "cover" : "l",
+   "from" : "ORBIT",
+   "id" : "WEST_AVENUE",
+   "lots" : [
+    {
+     "gap" : 1,
+     "pool" : [
+      "VA1",
+      "VA5",
+      "VA2",
+      "VA8",
+      "VA3"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    },
+    {
+     "gap" : 2.5,
+     "pool" : [
+      "VA2",
+      "VA4",
+      "VA7",
+      "VA1"
+     ],
+     "set" : 0.6,
+     "side" : "r"
+    }
+   ],
+   "rooms" : [
+    {
+     "at" : 0.62,
+     "goods" : [
+      "BookShelf",
+      "SortShelf",
+      "BookShelf"
+     ],
+     "id" : "INDEX_ROOM",
+     "person" : [
+      "Thaddeus",
+      "Nico"
+     ],
+     "side" : "l",
+     "sides" : [
+      "Desk",
+      "BookShelf"
+     ],
+     "sign" : "sign.indexroom",
+     "top" : "VT3"
+    },
+    {
+     "at" : 0.84,
+     "goods" : [
+      "BookShelf",
+      "SortShelf",
+      "BookShelf"
+     ],
+     "id" : "ARCHIVE",
+     "person" : [
+      "Cordelia",
+      "Mara"
+     ],
+     "side" : "l",
+     "sides" : [
+      "BookShelf",
+      "Desk"
+     ],
+     "sign" : "sign.archive",
+     "top" : "VT3"
+    }
+   ],
+   "to" : "ARCH",
+   "ward" : "ARCHIVE_HILL",
+   "wide" : 27
+  },
+  {
+   "by" : [
+    [
+     -352,
+     175,
+     112
+    ],
+    [
+     -408,
+     181,
+     54
+    ]
+   ],
+   "cover" : "l",
+   "coverWide" : 10,
+   "from" : "ARCH",
+   "id" : "INSTITUTE_WAY",
+   "kind" : "grand2",
+   "lots" : [
+    {
+     "gap" : 5,
+     "pool" : [
+      "VA4",
+      "VA6",
+      "VA3"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    }
+   ],
+   "to" : "INST",
+   "ward" : "GRAVITY_INSTITUTE",
+   "wide" : 30
+  },
+  {
+   "by" : [
+    [
+     -346,
+     180,
+     222
+    ],
+    [
+     -404,
+     192,
+     262
+    ]
+   ],
+   "cover" : "l",
+   "from" : "ARCH",
+   "id" : "GLASS_ROAD",
+   "lots" : [
+    {
+     "gap" : 4,
+     "pool" : [
+      "VB1",
+      "VA7",
+      "VB3",
+      "VB2"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    },
+    {
+     "gap" : 8,
+     "pool" : [
+      "VB2",
+      "VA4",
+      "VB1"
+     ],
+     "set" : 1,
+     "side" : "r"
+    }
+   ],
+   "style" : "pergola",
+   "to" : "GLASS",
+   "ward" : "GLASSHOUSE_TERRACES",
+   "wide" : 22
+  },
+  {
+   "by" : [
+    [
+     -540,
+     199,
+     236
+    ],
+    [
+     -592,
+     195,
+     178
+    ]
+   ],
+   "cover" : "r",
+   "from" : "GLASS",
+   "id" : "MEADOW_ROAD",
+   "lots" : [
+    {
+     "gap" : 9,
+     "pool" : [
+      "VB1",
+      "VB2",
+      "VB3"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    }
+   ],
+   "style" : "pergola",
+   "to" : "MEADOW",
+   "ward" : "APOTHECARY_WALK",
+   "wide" : 20
+  },
+  {
+   "by" : [
+    [
+     -520,
+     186,
+     -22
+    ],
+    [
+     -585,
+     188,
+     -6
+    ]
+   ],
+   "cover" : "r",
+   "from" : "INST",
+   "id" : "CLIFF_WALK",
+   "lots" : [],
+   "style" : "pergola",
+   "to" : "RUIN",
+   "ward" : "GRAVITY_INSTITUTE",
+   "wide" : 20
+  },
+  {
+   "by" : [
+    [
+     -92,
+     159,
+     362
+    ],
+    [
+     -142,
+     165,
+     384
+    ]
+   ],
+   "cover" : "l",
+   "from" : "ORBIT",
+   "id" : "MILL_LANE",
+   "lots" : [
+    {
+     "gap" : 1.5,
+     "pool" : [
+      "VB1",
+      "VA2",
+      "VB2"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    },
+    {
+     "gap" : 3,
+     "pool" : [
+      "VA7",
+      "VB1",
+      "VB3"
+     ],
+     "set" : 0.8,
+     "side" : "r"
+    }
+   ],
+   "to" : "MILL",
+   "ward" : "MILLRACE",
+   "wide" : 20
+  },
+  {
+   "by" : [
+    [
+     -262,
+     190,
+     424
+    ]
+   ],
+   "cover" : "l",
+   "from" : "MILL",
+   "id" : "TANNERS_STAIR",
+   "kind" : "stair",
+   "lots" : [
+    {
+     "gap" : 1,
+     "pool" : [
+      "VB1",
+      "VB3",
+      "VB4"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    },
+    {
+     "gap" : 1.5,
+     "pool" : [
+      "VB2",
+      "VB1",
+      "VB4"
+     ],
+     "set" : 0.6,
+     "side" : "r"
+    }
+   ],
+   "to" : "TANNER",
+   "ward" : "TANNERS_STEPS",
+   "wide" : 19
+  },
+  {
+   "by" : [
+    [
+     -352,
+     192,
+     326
+    ],
+    [
+     -326,
+     177,
+     254
+    ]
+   ],
+   "cover" : "r",
+   "from" : "TANNER",
+   "id" : "LANTERN_STAIR",
+   "kind" : "stair",
+   "lots" : [
+    {
+     "gap" : 1,
+     "pool" : [
+      "VB4",
+      "VB1",
+      "VB2",
+      "VB3"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    },
+    {
+     "gap" : 3,
+     "pool" : [
+      "VB1",
+      "VB2"
+     ],
+     "set" : 0.8,
+     "side" : "l"
+    }
+   ],
+   "to" : "ARCH",
+   "ward" : "TANNERS_STEPS",
+   "wide" : 19
+  },
+  {
+   "by" : [
+    [
+     -408,
+     206,
+     352
+    ]
+   ],
+   "cover" : "r",
+   "from" : "TANNER",
+   "id" : "HIGH_TERRACE",
+   "lots" : [
+    {
+     "gap" : 5,
+     "pool" : [
+      "VB2",
+      "VB1",
+      "VB3"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    }
+   ],
+   "style" : "pergola",
+   "to" : "GLASS",
+   "ward" : "GLASSHOUSE_TERRACES",
+   "wide" : 19
+  },
+  {
+   "by" : [],
+   "cover" : "l",
+   "from" : "ORBIT",
+   "id" : "LAKE_WALK",
+   "lots" : [
+    {
+     "gap" : 2,
+     "pool" : [
+      "VA2",
+      "VB1"
+     ],
+     "set" : 0.6,
+     "side" : "r"
+    },
+    {
+     "gap" : 2,
+     "pool" : [
+      "VA1",
+      "VA2"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    }
+   ],
+   "to" : "LAKE",
+   "ward" : "WATERSTAIR",
+   "wide" : 26
+  },
+  {
+   "by" : [
+    [
+     84,
+     170,
+     452
+    ],
+    [
+     136,
+     179,
+     488
+    ]
+   ],
+   "cover" : "l",
+   "from" : "LAKE",
+   "id" : "LAKE_STREET",
+   "lots" : [
+    {
+     "gap" : 1,
+     "pool" : [
+      "VA2",
+      "VB1",
+      "VB4",
+      "VA7"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    },
+    {
+     "gap" : 6,
+     "pool" : [
+      "VB1",
+      "VB2"
+     ],
+     "set" : 0.8,
+     "side" : "r"
+    }
+   ],
+   "to" : "CHIMNEY",
+   "ward" : "CHIMNEY_ROW",
+   "wide" : 21
+  },
+  {
+   "by" : [
+    [
+     104,
+     178,
+     596
+    ],
+    [
+     48,
+     171,
+     612
+    ]
+   ],
+   "cover" : "l",
+   "from" : "CHIMNEY",
+   "id" : "PALACE_WALK",
+   "lots" : [
+    {
+     "gap" : 6,
+     "pool" : [
+      "VA4",
+      "VB2",
+      "VA7"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    }
+   ],
+   "style" : "pergola",
+   "to" : "PALACE",
+   "ward" : "WATERSTAIR",
+   "wide" : 20
+  },
+  {
+   "by" : [
+    [
+     218,
+     182,
+     504
+    ]
+   ],
+   "cover" : "r",
+   "from" : "CHIMNEY",
+   "id" : "RIDGE_STREET",
+   "lots" : [
+    {
+     "gap" : 1,
+     "pool" : [
+      "VB4",
+      "VA2",
+      "VA7",
+      "VB1"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    },
+    {
+     "gap" : 1,
+     "pool" : [
+      "VA1",
+      "VB4",
+      "VA2"
+     ],
+     "set" : 0.6,
+     "side" : "l"
+    }
+   ],
+   "to" : "ROOFLINE",
+   "ward" : "CHIMNEY_ROW",
+   "wide" : 21
+  },
+  {
+   "by" : [
+    [
+     186,
+     171,
+     392
+    ],
+    [
+     112,
+     157,
+     338
+    ]
+   ],
+   "cover" : "l",
+   "from" : "ROOFLINE",
+   "id" : "ROOFLINE_STREET",
+   "lots" : [
+    {
+     "gap" : 0.8,
+     "pool" : [
+      "VA5",
+      "VA1",
+      "VA2",
+      "VA3",
+      "VA8"
+     ],
+     "set" : 0.3,
+     "side" : "l"
+    },
+    {
+     "gap" : 1,
+     "pool" : [
+      "VA2",
+      "VA1",
+      "VA6",
+      "VA5"
+     ],
+     "set" : 0.6,
+     "side" : "r"
+    }
+   ],
+   "rooms" : [
+    {
+     "at" : 0.72,
+     "goods" : [
+      "SortShelf",
+      "MailShelf",
+      "SortShelf"
+     ],
+     "id" : "ROOFLIGHT",
+     "person" : [
+      "Wren",
+      "Nico"
+     ],
+     "side" : "l",
+     "sides" : [
+      "CrateStack",
+      "Spools"
+     ],
+     "sign" : "sign.station",
+     "top" : "VT3"
+    },
+    {
+     "at" : 0.5,
+     "goods" : [
+      "BookShelf",
+      "Desk",
+      "BookShelf"
+     ],
+     "id" : "NUMBER_THREE",
+     "person" : [
+      "Ottilie",
+      "TownsfolkSimple",
+      {
+       "groups" : [
+        "Person2"
+       ]
+      }
+     ],
+     "side" : "l",
+     "sides" : [
+      "Planter",
+      "JarShelf"
+     ],
+     "sign" : "sign.number3",
+     "top" : "VT4"
+    },
+    {
+     "at" : 0.86,
+     "goods" : [
+      "BookShelf",
+      "SortShelf",
+      "BookShelf"
+     ],
+     "id" : "ROOF7_UPPER",
+     "person" : [
+      "Mara",
+      "Mara"
+     ],
+     "side" : "l",
+     "sides" : [
+      "Telescope",
+      "PalmPot"
+     ],
+     "sign" : "sign.roof7",
+     "top" : "VT2"
+    }
+   ],
+   "to" : "ORBIT",
+   "ward" : "ROOFLINE",
+   "wide" : 24
+  },
+  {
+   "by" : [
+    [
+     322,
+     162,
+     356
+    ],
+    [
+     326,
+     144,
+     262
+    ]
+   ],
+   "cover" : "r",
+   "from" : "ROOFLINE",
+   "id" : "HILL_STREET",
+   "lots" : [
+    {
+     "gap" : 1,
+     "pool" : [
+      "VA1",
+      "VA2",
+      "VA5",
+      "VA7"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    },
+    {
+     "gap" : 5,
+     "pool" : [
+      "VA2",
+      "VB2",
+      "VA4"
+     ],
+     "set" : 0.6,
+     "side" : "l"
+    }
+   ],
+   "to" : "BOND",
+   "ward" : "ROOFLINE",
+   "wide" : 22
+  },
+  {
+   "by" : [
+    [
+     112,
+     147,
+     266
+    ],
+    [
+     208,
+     139,
+     222
+    ]
+   ],
+   "cover" : "r",
+   "from" : "ORBIT",
+   "id" : "EAST_AVENUE",
+   "lots" : [
+    {
+     "gap" : 1,
+     "pool" : [
+      "VA3",
+      "VA1",
+      "VA5",
+      "VA2",
+      "VA8"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    },
+    {
+     "gap" : 2.5,
+     "pool" : [
+      "VA1",
+      "VA4",
+      "VA2",
+      "VA7"
+     ],
+     "set" : 0.6,
+     "side" : "l"
+    }
+   ],
+   "rooms" : [
+    {
+     "at" : 0.72,
+     "goods" : [
+      "GoodsShelf",
+      "CrateStack",
+      "GoodsShelf"
+     ],
+     "id" : "WAREHOUSE_NINE",
+     "person" : [
+      "Ingram",
+      "Greengrocer"
+     ],
+     "side" : "r",
+     "sides" : [
+      "CrateStack",
+      "Sacks"
+     ],
+     "sign" : "sign.warehouse9",
+     "top" : "VT3"
+    },
+    {
+     "at" : 0.88,
+     "goods" : [
+      "BookShelf",
+      "SortShelf",
+      "BookShelf"
+     ],
+     "id" : "MARA_GROUND",
+     "person" : [
+      "Bettina",
+      "TownsfolkSimple",
+      {
+       "groups" : [
+        "Person1"
+       ]
+      }
+     ],
+     "side" : "r",
+     "sides" : [
+      "Desk",
+      "PalmPot"
+     ],
+     "sign" : "sign.parcels",
+     "top" : "VT4"
+    }
+   ],
+   "to" : "BOND",
+   "ward" : "BONDED_STORES",
+   "wide" : 27
+  },
+  {
+   "by" : [
+    [
+     384,
+     135,
+     116
+    ],
+    [
+     446,
+     140,
+     18
+    ],
+    [
+     484,
+     145,
+     -60
+    ]
+   ],
+   "cover" : "r",
+   "from" : "BOND",
+   "id" : "STAR_ROAD",
+   "lots" : [
+    {
+     "gap" : 6,
+     "pool" : [
+      "VA4",
+      "VA7",
+      "VA2",
+      "VA6"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    }
+   ],
+   "to" : "OBS",
+   "ward" : "OBSERVATORY_QUAY",
+   "wide" : 24
+  },
+  {
+   "by" : [
+    [
+     560,
+     153,
+     -214
+    ]
+   ],
+   "cover" : "r",
+   "from" : "OBS",
+   "id" : "CROSSING_WALK",
+   "lots" : [],
+   "to" : "CROSSING",
+   "ward" : "OBSERVATORY_QUAY",
+   "wide" : 24
+  },
+  {
+   "by" : [
+    [
+     384,
+     120,
+     214
+    ]
+   ],
+   "cover" : "r",
+   "from" : "BOND",
+   "id" : "TRAM_STREET",
+   "lots" : [
+    {
+     "gap" : 1,
+     "pool" : [
+      "VA5",
+      "VA1",
+      "VA2"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    },
+    {
+     "gap" : 2,
+     "pool" : [
+      "VA2",
+      "VA1",
+      "VA7"
+     ],
+     "set" : 0.6,
+     "side" : "l"
+    }
+   ],
+   "rooms" : [
+    {
+     "at" : 0.6,
+     "goods" : [
+      "GoodsShelf",
+      "Winch",
+      "GoodsShelf"
+     ],
+     "id" : "WORKSHOP",
+     "person" : [
+      "Ada",
+      "Greengrocer"
+     ],
+     "side" : "r",
+     "sides" : [
+      "Anvil",
+      "Spools"
+     ],
+     "sign" : "sign.workshop",
+     "top" : "VT4"
+    }
+   ],
+   "to" : "TRAM",
+   "ward" : "TRAMSHED",
+   "wide" : 24
+  },
+  {
+   "by" : [
+    [
+     602,
+     102,
+     214
+    ]
+   ],
+   "cover" : "r",
+   "from" : "TRAM",
+   "id" : "HARBOR_ROAD",
+   "lots" : [
+    {
+     "gap" : 2,
+     "pool" : [
+      "VB3",
+      "VA1",
+      "VB1"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    }
+   ],
+   "to" : "PIER",
+   "ward" : "LONG_PIER",
+   "wide" : 24
+  },
+  {
+   "by" : [
+    [
+     542,
+     112,
+     326
+    ]
+   ],
+   "cover" : "r",
+   "from" : "TRAM",
+   "id" : "RIGGER_ROAD",
+   "lots" : [
+    {
+     "gap" : 2,
+     "pool" : [
+      "VB1",
+      "VB3",
+      "VB4"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    },
+    {
+     "gap" : 6,
+     "pool" : [
+      "VB2",
+      "VB1"
+     ],
+     "set" : 0.8,
+     "side" : "l"
+    }
+   ],
+   "to" : "RIGGERS",
+   "ward" : "RIGGERS_REST",
+   "wide" : 21
+  },
+  {
+   "by" : [
+    [
+     520,
+     138,
+     498
+    ]
+   ],
+   "cover" : "r",
+   "from" : "RIGGERS",
+   "id" : "WIND_ROAD",
+   "lots" : [
+    {
+     "gap" : 9,
+     "pool" : [
+      "VB2",
+      "VB1"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    }
+   ],
+   "style" : "pergola",
+   "to" : "KITE",
+   "ward" : "KITE_GREEN",
+   "wide" : 20
+  },
+  {
+   "by" : [
+    [
+     320,
+     172,
+     600
+    ],
+    [
+     244,
+     180,
+     588
+    ]
+   ],
+   "cover" : "r",
+   "from" : "KITE",
+   "id" : "KITE_ROAD",
+   "lots" : [
+    {
+     "gap" : 9,
+     "pool" : [
+      "VB1",
+      "VB2",
+      "VB4"
+     ],
+     "set" : 0.3,
+     "side" : "r"
+    }
+   ],
+   "style" : "pergola",
+   "to" : "CHIMNEY",
+   "ward" : "KITE_GREEN",
+   "wide" : 20
+  },
+  {
+   "by" : [],
+   "cover" : "r",
+   "from" : "RUIN",
+   "id" : "WEST_RIM",
+   "lots" : [],
+   "style" : "pergola",
+   "to" : "MEADOW",
+   "ward" : "APOTHECARY_WALK",
+   "wide" : 20
+  }
+ ]
+}

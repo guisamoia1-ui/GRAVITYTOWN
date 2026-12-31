@@ -18,12 +18,14 @@ export type Region = {
 	districts: { string }, -- in the order of the map
 }
 
+local Realm = require(script.Parent.Realm)
+
 local Regions = {}
 
 Regions.DEFAULT = "UPTOWN"
-Regions.Order = { "UPTOWN", "DOWNTOWN" } -- the two sides
+Regions.Order = if Realm.Downtown then { "UPTOWN", "DOWNTOWN" } else { "UPTOWN" } -- the sides that are built
 Regions.NEUTRAL = "NEUTRAL"
-Regions.NeutralDistricts = { "THE_DIVIDE" }
+Regions.NeutralDistricts = if Realm.Divide then { "THE_DIVIDE" } else {}
 
 Regions.List = {
 	UPTOWN = {
@@ -48,9 +50,7 @@ for id, region in Regions.List do
 		ofDistrict[district] = id
 	end
 end
-for _, district in Regions.NeutralDistricts do
-	ofDistrict[district] = Regions.NEUTRAL
-end
+ofDistrict.THE_DIVIDE = Regions.NEUTRAL
 
 -- May this name be a faction? Only the exact names above.
 function Regions.isFaction(value: any): boolean

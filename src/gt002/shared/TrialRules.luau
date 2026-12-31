@@ -17,9 +17,11 @@ export type Beat = {
 }
 export type Flags = { [string]: number }
 
+local Realm = require(script.Parent.Realm)
+
 local TrialRules = {}
 
-TrialRules.ENABLED = true
+TrialRules.ENABLED = Realm.Downtown -- it asks which side of the old city somebody leans to; the first island has none (GT-RESET-01)
 TrialRules.KEY, TrialRules.SKIPPED = "TRIAL", "TRIAL_SKIPPED"
 TrialRules.ACTS = 3
 TrialRules.Answers = { "UNION", "UNDERTOW" } -- by the number that is kept

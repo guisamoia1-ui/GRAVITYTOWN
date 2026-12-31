@@ -1,0 +1,43 @@
+{
+  "id": "ARCHIVE_HILL",
+  "district": "SKY_CAPITAL",
+  "open": true,
+  "pool": "CA CB CC CD",
+  "canopy": "arcade",
+  "about": "The reading court of the city archive and Story Terrace above it, the highest streets of Uptown but one. City axes: x east, z south, y the height of the city.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["gate", "ARCHIVE_STAIR", "WHITE_STAIRS", "ARCHIVE_HILL", [-1147, 290, -203], [-1154, 290, -203], [-1151.2, -1149.9, 289.4, 302, -220, -196]],
+      ["way", "ArchiveSteps", [-1150.6, 290, -208], [-1220, 320, -208], { "wide": 24, "cover": "r", "coverWide": 10, "level": 3, "lamps": 28, "arches": 200, "span": 34 }],
+      ["ground", "Reading", 320, [
+        ["cover", -1232, -1220, -263, -153, {}], ["cover", -1340, -1328, -263, -153, {}],
+        ["lawn", -1328, -1232, -251, -165, { "zones": ["SetReading", "SetGardenA"], "lamps": 30, "trees": 24, "benches": 26, "beds": 28, "rings": 21 }],
+        ["open", -1292, -1268, -251, -165, {}], ["open", -1328, -1232, -220, -196, {}],
+        ["cover", -1328, -1232, -263, -251, {}], ["cover", -1328, -1232, -165, -153, {}],
+        ["row", -1340, -1310, -153, -137, { "dir": "-z" }],
+        ["room", -1310, -1284, -153, -135, { "dir": "-z", "terminal": "INDEX_ROOM", "person": ["Thaddeus", "Nico"], "sign": "sign.indexroom", "goods": ["BookShelf", "SortShelf", "BookShelf"], "sides": ["Desk", "BookShelf"], "pool": "CA CB CC" }],
+        ["row", -1284, -1240, -153, -137, { "dir": "-z" }]
+      ], { "wall": 60 }],
+      ["prop", "Rotunda", -1280, 320, -208, 0, { "scale": 1.1 }],
+      ["checkpoint", "CP_READING_COURT", -1226, 320.1, -240, 6, 8], ["person", "Reader", "TownsfolkSimple", -1334, 320, -200, 90, { "groups": ["Person2"] }],
+      ["sign", "sign.archivehill", -1232.6, 330.4, -203, 90, 11, 1.5], ["sign", "sign.to.observatory", -1230, 330.4, -153.6, 0, 9, 1.3], ["sign", "sign.to.stories", -1270, 330.4, -262.4, 180, 9, 1.3],
+      ["way", "StorySteps", [-1276, 320, -263], [-1276, 345, -308], { "wide": 22, "cover": "l", "coverWide": 10, "level": 3, "skirt": 12 }],
+      ["well", "PageLift", -1331, -270, 320, 345, "+z", "-z", { "up": "sign.pagelift.up", "down": "sign.pagelift.down", "floor": true }],
+      ["ground", "Story", 345, [
+        ["cover", -1341, -1321, -308, -277, {}],
+        ["cover", -1350, -1210, -320, -308, {}],
+        ["open", -1338, -1222, -396, -320, { "zones": ["SetReading", "SetParterre", "SetLookout"], "lamps": 30, "trees": 28, "benches": 28, "planters": 30, "rings": 21 }],
+        ["cover", -1350, -1338, -396, -320, {}], ["cover", -1222, -1210, -396, -320, {}],
+        ["cover", -1350, -1210, -408, -396, {}],
+        ["row", -1350, -1293, -424, -408, { "dir": "+z" }],
+        ["room", -1293, -1267, -426, -408, { "dir": "+z", "terminal": "ARCHIVE", "person": ["Cordelia", "Mara"], "sign": "sign.archive", "goods": ["BookShelf", "SortShelf", "BookShelf"], "sides": ["BookShelf", "Desk"], "pool": "CA CB CC" }],
+        ["row", -1267, -1210, -424, -408, { "dir": "+z" }]
+      ], { "wall": 64 }],
+      ["prop", "GlassDome", -1280, 345, -360, 0, {}], ["prop", "WhiteTower", -1240, 345, -360, 0, { "scale": 0.8 }], ["prop", "Statue", -1280, 345, -360, 0, {}], ["prop", "Fountain", -1322, 345, -360, 0, {}],
+      ["checkpoint", "CP_STORY_TERRACE", -1240, 345.1, -314, 8, 6], ["checkpoint", "CP_ARCHIVE", -1310, 345.1, -402, 8, 6],
+      ["person", "Storyteller", "Greengrocer", -1300, 345, -314, 180, {}], ["person", "Child", "TownsfolkSimple", -1295, 345, -318, 0, { "groups": ["Person1"] }], ["person", "Copyist", "TownsfolkSimple", -1216, 345, -370, -90, { "groups": ["Person4"] }],
+      ["sign", "sign.stories", -1271, 355.4, -320.6, 0, 10, 1.4], ["sign", "sign.to.archivedoor", -1280, 355.4, -395.4, 180, 9, 1.3],
+      ["gate", "STAR_STAIR", "ARCHIVE_HILL", "OBSERVATORY_QUAY", [-1226, 320, -156], [-1226, 320, -149], [-1240, -1220, 319.4, 332, -153.1, -151.8]]
+    ] }
+  ]
+}

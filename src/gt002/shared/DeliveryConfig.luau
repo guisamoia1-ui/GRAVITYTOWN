@@ -7,6 +7,7 @@
 
 local CargoRules = require(script.Parent.CargoRules)
 local Gear = require(script.Parent.Gear)
+local Realm = require(script.Parent.Realm)
 local Regions = require(script.Parent.Regions)
 local Wards = require(script.Parent.Wards)
 
@@ -162,6 +163,18 @@ for _, ward in Wards.list do -- once every counter exists
 		for _, templateId in offers do
 			table.insert(DeliveryConfig.Terminals[terminalId].offers, templateId)
 		end
+	end
+end
+
+-- On the island every counter is reached on foot, under cover, whichever way gravity points: no delivery waits for a turn, and
+-- the hints speak of the arcades and of the open air, not of the shafts and stairs of the old city (GT-RESET-01).
+if not Realm.Downtown then
+	for _, template in DeliveryConfig.Templates :: { [string]: any } do
+		template.route = "LEVEL"
+		template.levelHints = if template.levelHints then { DOWN = "hint.isle.down", UP = "hint.isle.up" } else nil
+	end
+	for id, ward in { DISPATCH_GROUND = "CLOCKGATE", MARKET_PIP = "CLOCKGATE", MARA_GROUND = "BONDED_STORES", ROOF7_UPPER = "ROOFLINE", TOWER_CLOCK = "WHITE_STAIRS" } do
+		DeliveryConfig.Terminals[id].ward = ward
 	end
 end
 

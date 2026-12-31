@@ -1,0 +1,52 @@
+{
+  "id": "APOTHECARY_WALK",
+  "district": "HANGING_GARDENS",
+  "open": true,
+  "pool": "GA GB GC GD",
+  "canopy": "glass",
+  "about": "The physic garden, the stillhouse street behind it and the belvedere on top. City axes: x east, z south, y the height of the city.",
+  "sections": [
+    { "frame": [0, 0, 0, 0], "do": [
+      ["gate", "HERB_LIFT", "KITE_GREEN", "APOTHECARY_WALK", [-635, 140, -207], [-635, 140, -214], [-650, -630, 139.4, 151, -211.2, -209.9]],
+      ["gate", "HERB_WALK", "GLASSHOUSE_TERRACES", "APOTHECARY_WALK", [-557, 172, -511.5], [-564, 172, -511.5], [-561.2, -559.9, 171.4, 183, -516, -500]],
+      ["way", "HerbViaduct", [-640, 140, -210.6], [-640, 190, -350], { "wide": 20, "cover": "l", "coverWide": 10, "lamps": 28, "rings": 19, "arches": 60, "span": 35 }],
+      ["way", "HerbWalk", [-560.6, 172, -508], [-620, 190, -508], { "wide": 16, "cover": "l", "coverWide": 9, "lamps": 24, "arches": 120, "span": 30 }],
+      ["ground", "Physic", 190, [
+        ["cover", -770, -620, -362, -350, {}],
+        ["cover", -632, -620, -520, -362, {}], ["cover", -770, -758, -520, -362, {}],
+        ["lawn", -758, -632, -430, -362, { "zones": ["SetNursery", "SetGardenA"], "lamps": 30, "trees": 28, "beds": 26, "benches": 32, "rings": 22 }],
+        ["open", -712, -680, -430, -362, {}], ["open", -758, -632, -402, -388, {}],
+        ["cover", -758, -632, -442, -430, { "look": "arcade" }],
+        ["row", -758, -738, -458, -442, { "dir": "+z" }],
+        ["room", -738, -712, -460, -442, { "dir": "+z", "terminal": "APOTHECARY", "person": ["Quillon", "CafeRegular"], "sign": "sign.apothecary", "goods": ["JarShelf", "JarShelf", "JarShelf"], "sides": ["Desk", "Still"], "pool": "GA GB GC" }],
+        ["row", -712, -690, -458, -442, { "dir": "+z" }],
+        ["open", -758, -632, -508, -458, { "zones": ["SetCafe", "SetMarket"], "lamps": 28, "trees": 28, "benches": 30, "planters": 30, "rings": 21 }],
+        ["cover", -690, -670, -508, -442, { "look": "glass" }],
+        ["row", -670, -632, -458, -442, { "dir": "+z" }],
+        ["cover", -758, -632, -520, -508, {}],
+        ["row", -770, -730, -536, -520, { "dir": "+z" }],
+        ["cover", -730, -710, -536, -520, {}],
+        ["room", -710, -684, -538, -520, { "dir": "+z", "terminal": "STILLHOUSE", "person": ["Rosalind", "Greengrocer"], "sign": "sign.stillhouse", "goods": ["JarShelf", "Still", "JarShelf"], "sides": ["Barrels", "Barrels"], "pool": "GA GC GD" }],
+        ["row", -684, -660, -536, -520, { "dir": "+z" }],
+        ["cover", -660, -640, -536, -520, {}],
+        ["row", -640, -620, -536, -520, { "dir": "+z" }]
+      ], { "wall": 46 }],
+      ["prop", "GlassDome", -696, 190, -396, 0, {}], ["prop", "PlantBed", -696, 190, -396, 0, {}], ["prop", "Fountain", -650, 190, -395, 0, {}], ["prop", "Fountain", -742, 190, -395, 0, {}], ["prop", "GrandFountain", -720, 190, -483, 0, { "scale": 0.7 }], ["prop", "Rotunda", -650, 190, -483, 0, { "scale": 0.8 }],
+      ["checkpoint", "CP_APOTHECARY", -660, 190.1, -356, 8, 6], ["checkpoint", "CP_PHYSIC_STREET", -746, 190.1, -514, 8, 6],
+      ["person", "Pestle", "TownsfolkSimple", -700, 190, -436, 180, { "groups": ["Person1"] }], ["person", "Convalescent", "TownsfolkSimple", -764, 190, -430, 90, { "groups": ["Person3"] }],
+      ["sign", "sign.physic", -680, 200.4, -507.4, 180, 10, 1.4], ["sign", "sign.to.glasshouse", -620.6, 200.4, -511.5, 90, 9, 1.3], ["sign", "sign.to.capital", -769.4, 200.4, -398, -90, 10, 1.4], ["sign", "sign.gate.highline", -635, 200.4, -349.4, 180, 9, 1.3],
+      ["way", "LoftSteps", [-650, 190, -536], [-650, 214, -576], { "wide": 16, "cover": "all", "level": 2.5, "skirt": 12 }],
+      ["well", "HerbHoist", -720, -543, 190, 214, "+z", "-z", { "up": "sign.herb.up", "down": "sign.herb.down", "floor": true }],
+      ["ground", "Belvedere", 214, [
+        ["cover", -730, -710, -576, -550, {}],
+        ["cover", -770, -640, -588, -576, {}],
+        ["lawn", -758, -652, -628, -588, { "zones": ["SetLookout", "SetGardenB"], "lamps": 30, "trees": 26, "beds": 24, "benches": 30, "rings": 21 }],
+        ["open", -724, -686, -628, -588, {}],
+        ["cover", -770, -758, -640, -588, {}], ["cover", -652, -640, -640, -588, {}],
+        ["cover", -758, -652, -640, -628, {}]
+      ], { "wall": 46 }],
+      ["prop", "Rotunda", -705, 214, -608, 0, {}], ["prop", "Telescope", -748, 214, -622, -40, {}],
+      ["gate", "CAPITAL_LIFT", "APOTHECARY_WALK", "WHITE_STAIRS", [-767, 190, -398], [-774, 190, -398], [-771.2, -769.9, 189.4, 202, -404, -374]]
+    ] }
+  ]
+}
