@@ -337,6 +337,20 @@ SoundBook.Cues = {
 		takes = { { { file = WIND, cut = { 1, 2.6 }, speed = 1.5, volume = 0.8, low = 2600, fade = 0.8, glide = 0.7 }, { file = RUMBLE, cut = { 0.1, 0.8 }, speed = 0.8, volume = 0.13, low = 140, fade = 0.6 }, { file = BELL, speed = 0.754, volume = 0.24 }, { file = BELL, speed = 1.129, volume = 0.2, after = 0.12 } } },
 	},
 
+	-- the doves of the squares, all at once
+	WINGS = {
+		group = "FOLEY", near = 8, far = 55, pause = 1.5, loose = 0.08,
+		takes = {
+			{
+				{ file = RUSTLE, speed = 2.3, volume = 0.3, high = 900 },
+				{ file = RUSTLE, speed = 2.6, volume = 0.26, high = 900, after = 0.09 },
+				{ file = RUSTLE, speed = 2.2, volume = 0.22, high = 900, after = 0.2 },
+				{ file = RUSTLE, speed = 2.7, volume = 0.16, high = 1100, after = 0.33 },
+				{ file = RUSTLE, speed = 2.4, volume = 0.1, high = 1100, after = 0.5 },
+			},
+		},
+	},
+
 	-- the creatures: stone that hums, never an animal
 	CREATURE_WAKES = { group = "ACTION", near = 10, far = 90, pause = 0.5, loose = 0.06, takes = { { { file = BELL, speed = 1.42, volume = 0.24, ring = { 420, 0.8 }, fade = 0.5 }, { file = BELL, speed = 1.9, volume = 0.2, after = 0.12 }, { file = STEPS, cut = FEET[4], speed = 1.6, volume = 0.3, high = 900, ring = { 620, 0.85 }, fade = 0.4 } } } },
 	CREATURE_GATHERS = { group = "ACTION", near = 12, far = 90, pause = 0.3, loose = 0.04, takes = { { { file = WIND, cut = { 0, 1 }, speed = 1.2, volume = 0.9, high = 300, low = 2400, fade = 0.5, glide = 3 }, { file = STEPS, cut = FEET[2], speed = 1.3, volume = 0.3, ring = { 300, 0.92 }, fade = 0.6 }, { file = BELL, speed = 0.6, volume = 0.14, after = 0.1 } } } },
