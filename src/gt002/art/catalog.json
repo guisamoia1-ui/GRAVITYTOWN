@@ -333,7 +333,7 @@
       "Ashlar": { "texture": "AshlarStone", "material": "Limestone", "relief": "Ashlar" },
       "HallSlab": { "texture": "TerminalSlab", "material": "Marble", "relief": "HallSlab" },
       "HallGlass": { "color": "#ffdc9e", "material": "SmoothPlastic", "transparency": 0.72 },
-      "LampLit": { "color": "#e4be8c", "material": "Neon" },
+      "LampLit": { "color": "#ada08c", "material": "Neon" },
       "HeartLit": { "color": "#fffaf0", "material": "Neon" },
       "CloudLit": { "color": "#ffffff", "material": "Neon" },
       "GlowTeal": { "color": "#4fdfcd", "material": "Neon" },

@@ -14,6 +14,7 @@ local SkyLine = require(GravityLab:WaitForChild("SkyLine"))
 local WorldRegistry = require(GravityLab:WaitForChild("WorldRegistry"))
 local Audio = require(script.Parent.Audio)
 local UptownArt = require(script.Parent.UptownArt)
+local Quality = require(script.Parent.Quality)
 local WardArt = require(script.Parent.WardArt)
 
 type Drawn = { [BasePart]: CFrame } -- the pieces of one model, about its origin
@@ -28,6 +29,8 @@ local LENS = 9 -- studs: nor is a ring that the camera passes through
 local PASSED, LET_GO = 6, 1.5 -- studs, seconds: right after letting go the camera comes past the cable, and it stays a shadow
 local FADE = 0.9
 local SEEN_FROM = 320 -- studs: a trolley with its rider
+local DRESS_STUDS = { LOW = 260, BALANCED = 420, HIGH = 620 } -- rings and waiting trolleys; from further away only the cable is seen
+local DRESS_SECONDS = 0.5
 local REACH = 5 -- studs along the line between the state and the drawn body that are believed
 local WAITING = 7 -- a trolley that waits in a tower is the one that the next rider takes
 local TICK_STUDS = 9 -- the wheels run over the lay of the rope
@@ -42,6 +45,8 @@ local folder: Folder
 local hasArt = false
 local pieces: { [string]: { BasePart } } = {} -- of each line
 local ringParts: { BasePart } = {}
+local dressed: { { drawn: Drawn, at: Vector3, shown: boolean } } = {}
+local dressedAt = 0
 local faded: { [BasePart]: number } = {}
 local rodeAt = -math.huge -- when this player was last on a line
 
@@ -176,6 +181,19 @@ local function put(drawn: Drawn, frame: CFrame)
 	end
 end
 
+local function updateDress(eye: Vector3)
+	local reach = DRESS_STUDS[Quality.getLevel()]
+	for _, entry in dressed do
+		local shown = (entry.at - eye).Magnitude < reach + (if entry.shown then 20 else 0)
+		if shown ~= entry.shown then
+			entry.shown = shown
+			for part in entry.drawn do
+				part.Parent = if shown then folder else nil
+			end
+		end
+	end
+end
+
 -- What needs the models: they come with the quarter that the lines start from.
 local function dress(net: SkyLine.Net)
 	for _, ring in net.rings do
@@ -186,6 +204,7 @@ local function dress(net: SkyLine.Net)
 			for part in drawn do
 				table.insert(ringParts, part)
 			end
+			table.insert(dressed, { drawn = drawn, at = at, shown = true })
 		end
 	end
 	for _, dock in net.docks do
@@ -195,6 +214,7 @@ local function dress(net: SkyLine.Net)
 			local at, way = SkyLine.sample(line, if line.from == dock then 0 else line.length)
 			put(drawn, CFrame.lookAt(at, at + way))
 			table.insert(waiting, { drawn = drawn, at = at, hidden = false })
+			table.insert(dressed, { drawn = drawn, at = at, shown = true })
 		end
 	end
 end
@@ -335,6 +355,10 @@ function SkyLook.start()
 		local camera = workspace.CurrentCamera
 		if camera == nil then
 			return
+		end
+		if os.clock() - dressedAt > DRESS_SECONDS then
+			dressedAt = os.clock()
+			updateDress(camera.CFrame.Position)
 		end
 		local taken: { Vector3 } = {}
 		local own, ownLine = nil :: CFrame?, nil :: string?

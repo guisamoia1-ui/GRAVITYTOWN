@@ -79,7 +79,7 @@ def heart_orb():
     for f in bm.faces:
         c = f.calc_center_median().normalized()
         star = max(abs(c.x), abs(c.y), abs(c.z)) > 0.93  # the six points where the light breaks through
-        t = "#fff0c8" if star else ("#eebf80", "#f5cf96", "#e3b070", "#fbdfb2")[rnd.randrange(4)]  # gold, not white: a cut stone has to be seen in the light
+        t = "#fff0c8" if star else ("#b59c74", "#baaa8a", "#ad8f62", "#bfb8a4")[rnd.randrange(4)]  # gold, not white: a cut stone has to be seen in the light
         faces.append(tuple(range(len(verts), len(verts) + 3)))
         verts += [v.co.copy() for v in f.verts]
         tones += [t] * 3

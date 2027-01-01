@@ -31,15 +31,22 @@ def soft(t, q, tail=0.45, head=0.0):
     return math.sin(math.pi * q) ** 0.8 * (1 - clamp((t - (1 - tail)) / tail) ** 1.3) * (clamp(t / head) if head else 1)
 
 
+COARSE = False  # the shape for a long distance: half the rows, no foam
+
+
 def ribbon(m, material, way, left, right, start, end, rows, colour, off=0.0, arch=0.0, both=False, head=False, cuts=(0, 1), point=True, seen=None):
     """A ribbon along the water from distance `start` to `end`. left(t), right(t): its borders, t from 0 to 1; off: how far before
     the way; arch: how much its middle stands out; cuts: where across it its lines run; seen(t, q): how much one sees of it. It ends
     in a point; head: it begins in one too."""
     verts, uvs, tones, faces = [], [], [], []
+    if COARSE:
+        if material == "Mist":
+            return
+        cuts, rows, both = (0, 0.5, 1), max(2, rows // 2), False
     if arch and len(cuts) < 3:
         cuts = (0, 0.5, 1)
     w = len(cuts)
-    first = 6 if start < 6 else 0
+    first = (2 if COARSE else 6) if start < 6 else 0
     ds = [start + (12 - start) * i / first for i in range(first)] if first and end > 20 else []
     begin = 12 if ds else start
     n = rows
@@ -228,8 +235,14 @@ def low(m, rnd, wide, high):
     ca.data.foreach_set("color_srgb", np.array([[*FOAM, 0.95 if j == 0 else 0.0] for j in range(n + 1)], np.float32).reshape(-1))
 
 
-def finish(m, cams, high):
+def finish(m, cams, high, again):
+    global COARSE
     m.save(ao=0.0, ground=None)
+    COARSE = True
+    f = Model(m.name)
+    again(f)
+    f.save(ao=0.0, ground=None, far=True)
+    COARSE = False
     assemble(m.name, [(m.name, 0, 0, 0, 0), ("CliffC", 0, 6.5, 0, 0)], cams, people=[(m_x(m), 7, 0.1)], floor=False, size=(960, 600), samples=48)
 
 
@@ -241,17 +254,22 @@ if __name__ == "__main__":
     for name, (wide, high, strands, foams, seed) in FALLS.items():
         if wanted(name):
             reset()
-            rnd = random.Random(seed)
+
+            def build(m, wide=wide, high=high, strands=strands, foams=foams, seed=seed):
+                veil(m, random.Random(seed), WAY, 0, wide, high, strands, foams, spray=not COARSE)
             m = Model(name)
-            veil(m, rnd, WAY, 0, wide, high, strands, foams)
-            finish(m, [((-60, -260, -30), (0, 0, -high * 0.42), 34), ((24, -44, 12), (0, 0, -9), 30)], high)
+            build(m)
+            finish(m, [((-60, -260, -30), (0, 0, -high * 0.42), 34), ((24, -44, 12), (0, 0, -9), 30)], high, build)
     if wanted("FallTwin"):
         reset()
-        rnd = random.Random(21)
+
+        def twin(m):
+            rnd = random.Random(21)
+            veil(m, rnd, WAY, -7.6, 10.8, 220, 4, 6, two_sided=True, spray=not COARSE)
+            veil(m, rnd, WAY, 8.4, 9.2, 196, 3, 5, two_sided=True, spray=not COARSE)
         m = Model("FallTwin")
-        veil(m, rnd, WAY, -7.6, 10.8, 220, 4, 6, two_sided=True)
-        veil(m, rnd, WAY, 8.4, 9.2, 196, 3, 5, two_sided=True)
-        finish(m, [((-60, -260, -30), (0, 0, -92), 34)], 220)
+        twin(m)
+        finish(m, [((-60, -260, -30), (0, 0, -92), 34)], 220, twin)
     if wanted("FallLow"):
         reset()
         rnd = random.Random(45)
@@ -269,7 +287,7 @@ if __name__ == "__main__":
         shelf(m, rnd, 24, -4.5, -33.6, 5)
         shelf(m, rnd, 27, -8.8, -79.6, 6)
 
-        def sheet(way, x0, wide, foams, grow=1.06):
+        def sheet(way, x0, wide, foams, grow=1.06, m=m):
             end = measure(way)[-1]
             ribbon(m, "Fall", way, lambda t: x0 - wide / 2 * lerp(1, grow, t), lambda t: x0 + wide / 2 * lerp(1, grow, t), 0, end - 0.01, 5, lambda t, q: lerp(lerp(FOAM, PALE, clamp(t * 6)), BLUE, t * 0.8), point=False, cuts=(0, 0.1, 0.36, 0.68, 0.9, 1), seen=lambda t, q: 0.0 if q in (0, 1) else 1.0)
             for i in range(foams):
@@ -281,4 +299,9 @@ if __name__ == "__main__":
         sheet(two, 0.8, 20, 5)
         rush(m, rnd, 0.8, 22, (-11.0, -78.2), 4.0)
         veil(m, rnd, three, 0, 21, 186, 3, 5, spread=1.2, lipfoam=False)
-        finish(m, [((-60, -230, -20), (0, 0, -84), 34), ((30, -60, -18), (0, -4, -44), 30)], 190)
+
+        def step(f):
+            sheet(one, 0, 22, 5, m=f)
+            sheet(two, 0.8, 20, 5, m=f)
+            veil(f, rnd, three, 0, 21, 186, 3, 5, spread=1.2, lipfoam=False, spray=False)
+        finish(m, [((-60, -230, -20), (0, 0, -84), 34), ((30, -60, -18), (0, -4, -44), 30)], 190, step)

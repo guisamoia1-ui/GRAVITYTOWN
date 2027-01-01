@@ -530,7 +530,7 @@ return {
 	["ex.CREST.title"] = "A VISTA DA CRISTA",
 	["ex.CREST.line"] = "A cidade inteira num olhar. Os cabos do céu saem dos telhados logo abaixo.",
 	["ex.BELOW"] = "Passos no Teto",
-	["ex.BELOW.hint"] = "Gravidade PARA CIMA: o arco a oeste do Coração",
+	["ex.BELOW.hint"] = "PARA CIMA: o arco a oeste",
 	["ex.BELOW.title"] = "PASSOS NO TETO",
 	["ex.BELOW.line"] = "Alguém já andou aqui, e deixou uma página para quem cai para cima.",
 	["starmap.title"] = "O VELHO MAPA ESTELAR",

@@ -22,8 +22,8 @@ local UptownArt = require(script.Parent.UptownArt)
 local CHECK_SECONDS = 0.25
 local HYSTERESIS_STUDS = 8 -- what is shown stays a little longer, so nothing flickers at the limit
 local FLAT_CHECKS = 6 -- checks in a row without a shadow before the light follows
-local FLAT_SUN, FLAT_EXPOSURE = 0.56, -0.7 -- the engine draws no shadows at its lower graphics levels
-local OPEN_SUN = 0.75 -- the engine draws shadows, but LOW keeps the buildings out of them (both: parts of the full sun)
+local FLAT_SUN, FLAT_EXPOSURE = 0.62, -0.34 -- where no shadows are drawn: in Fast Mode, and at the lower graphics levels of the engine
+
 -- The two halves of the city have two lights. On the neutral ground between them the one becomes the other with the depth.
 -- Downtown lies in a chasm: little sky, mist the colour of slate and soot, and lamps that do the work of the sun (REF-002 A).
 local BELOW: { [string]: { [string]: any } } = {
@@ -49,7 +49,7 @@ local LookControl = {}
 -- Small things and the fittings of the houses are drawn up to this many studs, and less far when they stand in another ward
 -- than the avatar.
 LookControl.ABROAD_STUDS = 100
-LookControl.AWAY = "Away" -- on a part that another shape of the same thing stands in for just now (WardArt)
+
 local OWN_STUDS = 140
 local FITTINGS = { Metals = true, Bronzes = true, Boughs = true, BoughsB = true, FarBoughs = true, Shade = true, Foliage = true, Paint = true, Woods = true, Glazing = true, CanvasStripeTeal = true, CanvasStripeCopper = true, LowCloths = true }
 local LANDMARKS = { ClockTower = true, Ironwork = true, SquareNet = true, Airship = true }
@@ -58,7 +58,7 @@ local TRINKET_STUDS = 14 -- the longest side of a small thing
 local near: { Near } = {}
 local fittings: { Fitting } = {}
 local here: string? = nil
-local casters: { [BasePart]: boolean } = {}
+
 local lamps: { PointLight } = {}
 local flatChecks = 0
 local flat = false
@@ -144,13 +144,19 @@ local function update(eye: Vector3)
 end
 
 local function applyLight()
-	local sun = fullSun * (if flat then FLAT_SUN elseif Quality.getLook().shadows then 1 else OPEN_SUN)
-	Lighting.Brightness = sun
-	Lighting.ExposureCompensation = fullExposure + if flat then FLAT_EXPOSURE else 0
+	local shadows = Quality.getLook().shadows
+	local isFlat = flat or not shadows
+	Lighting.GlobalShadows = shadows
+	Lighting.Brightness = fullSun * (if isFlat then FLAT_SUN else 1)
+	Lighting.ExposureCompensation = fullExposure + if isFlat then FLAT_EXPOSURE else 0
 end
 
 -- The avatar always casts a shadow, so no shadow triangle at all means that the engine draws none on this device.
 local function watchShadows()
+	if not Quality.getLook().shadows then -- that there are none was our own wish
+		flatChecks = 0
+		return
+	end
 	local ok, triangles = pcall(function(): number
 		return (Stats :: any).ShadowsTriangleCount
 	end)
@@ -207,17 +213,6 @@ local function updateDusk(side: string, at: Vector3, deltaTime: number)
 	end
 end
 
-local function applyShadows()
-	local shadows = Quality.getLook().shadows
-	for part in casters do
-		if part.Parent or part:GetAttribute(LookControl.AWAY) then
-			part.CastShadow = shadows
-		else
-			casters[part] = nil
-		end
-	end
-	applyLight()
-end
 
 function LookControl.start()
 	UptownArt.onDrawn(function(part, group, furniture)
@@ -229,9 +224,6 @@ function LookControl.start()
 		if group.near then
 			local half = part.Size / 2
 			table.insert(near, { part = part, low = part.Position - half, high = part.Position + half, shown = true })
-		elseif part.CastShadow and part.Anchored then
-			casters[part] = true
-			part.CastShadow = Quality.getLook().shadows
 		end
 	end)
 	local function addLamp(light: Instance)
@@ -247,7 +239,7 @@ function LookControl.start()
 			addLamp(light)
 		end
 	end
-	Quality.onChanged(applyShadows)
+	Quality.onChanged(applyLight)
 	for name, values in BELOW do
 		local thing: any = if name == "Lighting" then Lighting else Lighting:FindFirstChildOfClass("Atmosphere")
 		above[name] = {}

@@ -277,6 +277,10 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		panel.Size = UDim2.fromOffset(width, 0)
 		local natural = panel.AbsoluteSize.Y / squeeze.Scale
 		squeeze.Scale = math.clamp((gui.AbsoluteSize.Y - at.Y - 4) / math.max(1, natural), 0.7, 1)
+		local right = at.X + width * squeeze.Scale
+		if compact and left < right and top + side > at.Y then -- what opened it has to close it: it moves out from under it
+			button.Position = UDim2.fromOffset(right, top)
+		end
 		local snapshot = Courier.getSnapshot()
 		purse.Visible = snapshot ~= nil
 		if snapshot then

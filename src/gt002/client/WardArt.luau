@@ -27,16 +27,16 @@ local CHECK_SECONDS = 0.25
 local FETCH_STUDS = 420 -- from here on its data is asked for, so that it is here before it is needed
 local NEUTRAL_STUDS = 190 -- the same two for a neutral ward: nobody who arrives in their own city waits for the drawings of another place
 local PREPARE_STUDS = 300 -- from here on its models are built: more than four seconds of the quickest way in
-local SHOW_STUDS = { LOW = 80, BALANCED = 115, HIGH = 145 } -- the terraces lie open to each other: one looks a long way across them
+local SHOW_STUDS = { LOW = 66, BALANCED = 115, HIGH = 145 } -- the terraces lie open to each other: one looks a long way across them
 local LEAVE_STUDS = 25 -- so much further away it is a silhouette again
 local OPPOSITE_STUDS = 24 -- from the neutral ground; on the way down to it one already looks out
 local RELEASE_STUDS = 700 -- models that only a ward this far away uses are forgotten
-local SMALL_STUDS = { LOW = 90, BALANCED = 135, HIGH = 170 } -- how far street furniture is drawn; houses always are
+local SMALL_STUDS = { LOW = 74, BALANCED = 135, HIGH = 170 } -- how far street furniture is drawn; houses always are
 local HYSTERESIS_STUDS = 10
 -- Houses and landmarks have the same outline in up to three weights: whole, without what is too fine to be seen from there,
 -- and the simplest shape. From here on, from the eye to the box around them, the second and the third take over.
-local MID_STUDS = { LOW = 55, BALANCED = 75, HIGH = 95 }
-local END_STUDS = { LOW = 110, BALANCED = 155, HIGH = 200 }
+local MID_STUDS = { LOW = 42, BALANCED = 75, HIGH = 95 }
+local END_STUDS = { LOW = 84, BALANCED = 155, HIGH = 200 }
 local SWAP_SECONDS = 0.05 -- the old shape stays until the new one is on the screen
 local SMALL_BUDGET = 0.0015 -- seconds of a frame for street furniture that comes or goes
 local FITTED = { "^House", "^Shell" } -- what loses its shutters and rails with the distance; a lighthouse keeps its stripes
@@ -266,7 +266,6 @@ local function remove(state: State)
 	for _, entry in large do
 		for _, parts in entry.levels do
 			for _, part in parts do
-				part:SetAttribute(LookControl.AWAY, nil)
 				part:Destroy()
 			end
 		end
@@ -287,11 +286,7 @@ local function addShapes(state: State, name: string, frame: CFrame, size: Vector
 	local levels, limits = { parts }, {}
 	for _, other in { { MID, MID_STUDS }, { SIMPLE, END_STUDS } } :: { { any } } do
 		if table.find(state.pack.modules, name .. other[1]) then
-			local shape = put(name .. other[1], frame, size, nil, false, tint)
-			for _, part in shape do
-				part:SetAttribute(LookControl.AWAY, true)
-			end
-			table.insert(levels, shape)
+			table.insert(levels, put(name .. other[1], frame, size, nil, false, tint))
 			table.insert(limits, other[2])
 		end
 	end
@@ -439,14 +434,12 @@ local function updateLarge(state: State, eye: Vector3)
 			entry.level = level
 			for _, part in entry.levels[level] do
 				part.Parent = state.folder
-				part:SetAttribute(LookControl.AWAY, nil)
 				Relief.refresh(part)
 			end
 			task.delay(SWAP_SECONDS, function()
 				if entry.levels[entry.level] ~= old then
 					for _, part in old do
 						if part.Parent then -- its ward may be gone by now
-							part:SetAttribute(LookControl.AWAY, true)
 							part.Parent = nil
 						end
 					end

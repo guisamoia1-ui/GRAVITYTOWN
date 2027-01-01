@@ -411,11 +411,11 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 			home.Position, home.Size = UDim2.fromOffset(0, y - 8), UDim2.fromOffset(across, 26)
 			list.CanvasSize = UDim2.fromOffset(0, y + 20)
 		else
-			local y = putGroup("PLACE", 0, 0, 290, 2, 26)
-			y = putGroup("STONE", 0, y + 8, 290, 2, 30)
-			local deep = putGroup("FIND", 302, 0, 200, 1, 32)
-			local last = putGroup("MEETING", 514, putGroup("TRIAL", 514, 0, 148, 1, 32) + 8, 148, 1, 26)
-			home.Position, home.Size = UDim2.fromOffset(514, last), UDim2.fromOffset(148, 26)
+			local y = putGroup("PLACE", 0, 0, 286, 2, 26)
+			y = putGroup("STONE", 0, y + 8, 286, 2, 30)
+			local deep = putGroup("FIND", 296, 0, 206, 1, 32)
+			local last = putGroup("MEETING", 512, putGroup("TRIAL", 512, 0, 140, 1, 32) + 8, 140, 1, 26) -- clear of the bar
+			home.Position, home.Size = UDim2.fromOffset(512, last), UDim2.fromOffset(140, 26)
 			list.CanvasSize = UDim2.fromOffset(0, math.max(y, deep, last + 26))
 		end
 		for index, trial in TRIALS do

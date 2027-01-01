@@ -80,12 +80,12 @@ def lane_bay(name, green=False, gala=False):
         solid(m, (-6, y, (SPRING + CLEAR) / 2 + 0.6), (4.4, d, CLEAR - SPRING - 1.2))
     m.save(reach=9)
 
-    def simple(f):
+    def simple(f):  # the arches on the street; of the row behind only the piers, which one sees through them
         for y, w in ((FRONT, 1.9), (BACK, 1.5)):
-            f.box(STONE, (-6, y, SPRING / 2), (w, w, SPRING), skip="td")
-            v = [(-6, SPRING), (-4.6, SPRING), (-3.4, 9.2), (0, 10.1), (3.4, 9.2), (4.6, SPRING), (6, SPRING), (6, CLEAR), (-6, CLEAR)]
-            f.mesh(STONE, [(x, y - w * 0.4, z) for x, z in v], [(0, 1, 2, 8), (2, 3, 7, 8), (3, 4, 7), (4, 5, 6, 7)])
-            f.mesh(STONE, [(x, y + w * 0.4, z) for x, z in v], [(8, 2, 1, 0), (8, 7, 3, 2), (7, 4, 3), (7, 6, 5, 4)])
+            f.box(STONE, (-6, y, SPRING / 2), (w, w, SPRING), skip="td" if y == FRONT else "tdb")
+        y, w = FRONT, 1.9
+        v = [(-6, SPRING), (-4.6, SPRING), (-3.4, 9.2), (0, 10.1), (3.4, 9.2), (4.6, SPRING), (6, SPRING), (6, CLEAR), (-6, CLEAR)]
+        f.mesh(STONE, [(x, y - w * 0.4, z) for x, z in v], [(0, 1, 2, 8), (2, 3, 7, 8), (3, 4, 7), (4, 5, 6, 7)])
         f.box(TRIM, (-1.25, 5, (CLEAR + TOP) / 2), (12, 10.9, TOP - CLEAR), skip="lr")
         if green:
             for i, c in enumerate(("#7fae58", "#d79ad0", "#86b45e", "#c08fdd")):
