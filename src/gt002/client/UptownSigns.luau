@@ -4,6 +4,7 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Language = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("Language"))
 local UptownStrings = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("UptownStrings"))
 
 local TAG = "UptownSign"
@@ -85,6 +86,15 @@ function UptownSigns.start()
 	for _, sign in CollectionService:GetTagged(TAG) do
 		decorate(sign)
 	end
+	Language.onChanged(function() -- every sign is painted again
+		for _, sign in CollectionService:GetTagged(TAG) do
+			local old = sign:FindFirstChild("SignGui")
+			if old then
+				old:Destroy()
+			end
+			decorate(sign)
+		end
+	end)
 end
 
 return UptownSigns

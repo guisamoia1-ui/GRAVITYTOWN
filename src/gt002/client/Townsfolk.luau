@@ -30,6 +30,12 @@ local HEAD_YAW, HEAD_PITCH = math.rad(62), math.rad(22)
 local BODY_YAW = math.rad(28)
 local LOOK_SPEED = 5 -- higher turns faster
 local EYE_HEIGHT = 4.3
+local WALK_SPEED, TURN_SPEED = 7.5, 9 -- studs in a second; higher turns faster
+local STRIDE, SWING = 1.45, math.rad(30) -- of the legs: radians for every stud walked, and how far they swing
+local KNEEL_SPEED = 5.5
+local KNEEL_DROP, KNEEL_AHEAD = 1, 0.72 -- studs: the body comes down, the foot in front stays where it was and a little ahead
+local KNEEL_BACK, KNEEL_LEAN = math.rad(-72), math.rad(-7)
+local HIPS = CFrame.new(0, 2.05, 0)
 
 type Limb = { part: BasePart, rest: CFrame, pivot: CFrame }
 type Person = {
@@ -42,6 +48,11 @@ type Person = {
 	noddedAt: number,
 	takesAt: number,
 	whole: boolean, -- one piece: the body turns, because there is no head to turn
+	at: CFrame, -- where the feet are on this screen: the origin, unless somebody was asked to come closer
+	goal: CFrame?,
+	walked: number, -- studs, since they set out
+	kneels: boolean,
+	knee: number, -- 0 upright, 1 on one knee
 }
 
 local Townsfolk = {}
@@ -63,6 +74,11 @@ local function adopt(origin: Instance)
 		noddedAt = -NOD_SECONDS,
 		takesAt = -TAKE_SECONDS,
 		whole = true,
+		at = origin.CFrame,
+		goal = nil,
+		walked = 0,
+		kneels = false,
+		knee = 0,
 	}
 	people[origin] = person
 	local function add(part: Instance)
@@ -133,6 +149,35 @@ function Townsfolk.receive(name: string)
 	end
 end
 
+-- Somebody with six limbs comes to `goal` (the feet, looking along it), or goes back to where they belong: nil. Only a picture
+-- on this screen: the person is still found, spoken to and counted at the place of the plan.
+function Townsfolk.come(name: string, goal: CFrame?)
+	for origin, person in people do
+		if origin.Parent and origin.Parent.Name == name then
+			person.goal = goal
+		end
+	end
+end
+
+-- Down on one knee with the hands towards whoever stands in front, or up again.
+function Townsfolk.kneel(name: string, down: boolean)
+	for origin, person in people do
+		if origin.Parent and origin.Parent.Name == name then
+			person.kneels = down
+		end
+	end
+end
+
+-- Where the body of this person is now: what they hold is measured from it. Nil: nobody of that name is drawn.
+function Townsfolk.bodyOf(name: string): CFrame?
+	for origin, person in people do
+		if origin.Parent and origin.Parent.Name == name then
+			return person.at * CFrame.new(0, -KNEEL_DROP * person.knee, 0)
+		end
+	end
+	return nil
+end
+
 -- Where the hands of this person are for somebody at `position`, or nil. Of two with the same name the nearer one counts.
 function Townsfolk.handsOf(name: string, position: Vector3): Vector3?
 	local hands: Vector3?, best = nil, math.huge
@@ -173,8 +218,34 @@ local function lift(since: number, seconds: number, ramp: number): number
 	return up * up * (3 - 2 * up)
 end
 
+-- One step of the way to where somebody was asked to come: they look where they walk, and at the end where they should. True
+-- while they walk.
+local function walk(person: Person, delta: number): boolean
+	local goal = person.goal or person.origin.CFrame
+	local way = goal.Position - person.at.Position
+	local flat = Vector3.new(way.X, 0, way.Z)
+	local gap = flat.Magnitude
+	local step = math.min(gap, WALK_SPEED * delta)
+	local walks = gap > 0.05
+	local place = if walks then person.at.Position:Lerp(goal.Position, step / gap) else goal.Position
+	local look = if gap > 1.2 then CFrame.lookAt(Vector3.zero, flat).Rotation else goal.Rotation
+	person.at = CFrame.new(place) * person.at.Rotation:Lerp(look, 1 - math.exp(-TURN_SPEED * delta))
+	person.walked = if walks then person.walked + step else 0
+	return walks
+end
+
 local function pose(person: Person, now: number, delta: number, avatar: Vector3?, alert: boolean, parts: { BasePart }, frames: { CFrame })
-	local origin = person.origin.CFrame
+	local walks = false
+	if person.goal or person.at ~= person.origin.CFrame then
+		walks = walk(person, delta)
+		if person.goal == nil and not walks and person.at.LookVector:Dot(person.origin.CFrame.LookVector) > 0.9999 then
+			person.at = person.origin.CFrame -- home
+		end
+	end
+	local wantedKnee = if person.kneels and not walks then 1 else 0
+	person.knee += math.clamp(wantedKnee - person.knee, -KNEEL_SPEED * delta, KNEEL_SPEED * delta)
+	local knee = person.knee * person.knee * (3 - 2 * person.knee)
+	local origin = person.at
 	local wantedYaw, wantedPitch = 0, 0
 	if avatar then
 		local toAvatar = origin:PointToObjectSpace(avatar)
@@ -185,7 +256,7 @@ local function pose(person: Person, now: number, delta: number, avatar: Vector3?
 				local limit = if person.whole then BODY_YAW else HEAD_YAW
 				wantedYaw = math.clamp(yaw, -limit, limit)
 				wantedPitch = math.clamp(math.atan2(toAvatar.Y - EYE_HEIGHT, flat), -HEAD_PITCH, HEAD_PITCH)
-				if flat < GREET_RANGE and now - person.greetedAt > GREET_PAUSE_SECONDS then
+				if flat < GREET_RANGE and now - person.greetedAt > GREET_PAUSE_SECONDS and person.goal == nil then
 					person.greetedAt = now
 				end
 			end
@@ -202,23 +273,31 @@ local function pose(person: Person, now: number, delta: number, avatar: Vector3?
 	local breath = CFrame.new(0, 0.02 * math.sin(t * 1.9), 0) * CFrame.Angles(0, 0, 0.012 * math.sin(t * 1.1))
 	local sinceNod = now - person.noddedAt
 	local nod = if sinceNod < NOD_SECONDS then math.sin(sinceNod / NOD_SECONDS * 2 * math.pi) ^ 2 * NOD_ANGLE else 0
-	local body = origin * breath
+	local body = origin * CFrame.new(0, -KNEEL_DROP * knee, 0) * breath
 		* (if person.whole then CFrame.Angles(0, person.yaw, 0) * CFrame.Angles(person.pitch * 0.35 - nod, 0, 0) else CFrame.identity)
+	local chest = if knee > 0 then body * HIPS * CFrame.Angles(KNEEL_LEAN * knee, 0, 0) * HIPS:Inverse() else body
+	local swing = if walks then math.sin(person.walked * STRIDE) * SWING else 0
 	for _, limb in person.limbs do
-		local turn = CFrame.identity
+		local turn, from = CFrame.identity, chest
 		local name = limb.part.Name
 		if name == "Head" or name == "Eyes" then
 			turn = CFrame.Angles(0, person.yaw, 0) * CFrame.Angles(person.pitch - nod, 0, 0.02 * math.sin(t * 0.7))
 		elseif name == "Arm" or name == "ArmR" then -- people with a trade have six limbs, like those who walk (Citizens)
 			local take = lift(now - person.takesAt, TAKE_SECONDS, 0.16)
 			local up = lift(now - person.greetedAt, GREET_SECONDS, 0.35) * (1 - take)
-			turn = CFrame.Angles(take * TAKE_ANGLE, 0, up * math.rad(150 + 14 * math.sin(now * 11)) + 0.02 * math.sin(t * 1.9))
+			turn = CFrame.Angles(math.max(take, knee) * TAKE_ANGLE + swing * 0.8, 0, up * (1 - knee) * math.rad(150 + 14 * math.sin(now * 11)) + 0.02 * math.sin(t * 1.9))
+		elseif name == "LegR" then
+			from = body
+			turn = CFrame.Angles(KNEEL_BACK * knee - swing, 0, 0)
+		elseif name == "LegL" then
+			from = body * CFrame.new(0, KNEEL_DROP * knee, -KNEEL_AHEAD * knee)
+			turn = CFrame.Angles(swing, 0, 0)
 		elseif name == "Tail" then
 			local happy = wantedYaw ~= 0
 			turn = CFrame.Angles(0, (if happy then 0.6 else 0.2) * math.sin(now * (if happy then 16 else 5)), 0)
 		end
 		table.insert(parts, limb.part)
-		table.insert(frames, body * limb.pivot * turn * limb.pivot:ToObjectSpace(limb.rest))
+		table.insert(frames, from * limb.pivot * turn * limb.pivot:ToObjectSpace(limb.rest))
 	end
 end
 

@@ -77,6 +77,7 @@ public partial class Isle
     // Where the columns of its decks come down the ring of rock reaches out under them.
     List<double[]> capes = new List<double[]>(); bool Cape(double x, double z) { foreach (double[] c in capes) { double dx = c[3] - c[0], dz = c[4] - c[1], t = Math.Max(0, Math.Min(1, ((x - c[0]) * dx + (z - c[1]) * dz) / (dx * dx + dz * dz))), ox = x - c[0] - dx * t, oz = z - c[1] - dz * t; if (Math.Sqrt(ox * ox + oz * oz) < c[2] + 9 * t) return true; } return false; }
     public bool Open { get { return chamber != null; } } public double Foot { get { return chamber[6]; } }
+    public double North(double z) { return (chamber[1] - z) / chamber[3]; } // 1 at the chamber's north end
     public double Shell(double x, double z) { double a = (x - chamber[0]) / (chamber[2] - 2), b = (z - chamber[1]) / (chamber[3] - 2); return Math.Sqrt(a * a + b * b); }
 
     static Isle one; static string known;

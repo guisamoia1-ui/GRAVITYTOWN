@@ -181,7 +181,6 @@ function CityPlan.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vie
 	foot.AnchorPoint = Vector2.new(0, 1)
 	foot.Position = UDim2.fromScale(0, 1)
 	foot.Size = UDim2.new(1, 0, 0, 20)
-	foot.Text = UptownStrings.get("map.count", { open = tostring(open + between), all = tostring(all + betweenAll) })
 
 	local upright: boolean? = nil -- how it is laid out now
 	local size, streets = Vector2.zero, Vector2.zero
@@ -229,6 +228,7 @@ function CityPlan.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.Vie
 		map:signs(MiniMap.signs(view, reach))
 		map:route(StreetPlan.dots(reading.line, reading.left, DOT_PIXELS / scale, reach, MOST_DOTS))
 		local ward = view.situation.ward
+		foot.Text = UptownStrings.get("map.count", { open = tostring(open + between), all = tostring(all + betweenAll) })
 		me.Text = if ward then UptownStrings.get("map.me", { ward = UptownStrings.get(`ward.{ward}`), level = StreetPlan.floorName(0) }) else ""
 		goal.Text = if reading.target
 			then UptownStrings.get("map.goal", { place = UptownStrings.get(view.pointKey), level = floorText(StreetPlan.floors(reading.level, reading.target)) })

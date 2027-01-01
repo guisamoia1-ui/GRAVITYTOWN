@@ -361,11 +361,12 @@ public partial class WardPlan
 
     // --- woods and rocks -------------------------------------------------------------------------------------------------------------------------
 
+
     void Wild()
     {
         const double step = 12; Isle o = Land; for (double z = o.Z0; z < o.Z0 + o.NZ * Isle.Cell; z += step) for (double x = o.X0; x < o.X0 + o.NX * Isle.Cell; x += step)
             {
-                double h1 = Isle.Hash(x * 0.13, z * 0.17), h2 = Isle.Hash(x * 0.31 + 5, z * 0.07), h3 = Isle.Hash(x * 0.05, z * 0.29 + 9), px = x + (h1 - 0.5) * step, pz = z + (h2 - 0.5) * step; int c = o.CellAt(px, pz); if (c < 0 || !o.Land[c] || o.WardOf[c] != Id || o.Wet[c] != 0 || o.Inner[c] < 9 || o.Away[c] < 6 || InHall(px, pz)) continue;
+                double h1 = Isle.Hash(x * 0.13, z * 0.17), h2 = Isle.Hash(x * 0.31 + 5, z * 0.07), h3 = Isle.Hash(x * 0.05, z * 0.29 + 9), px = x + (h1 - 0.5) * step, pz = z + (h2 - 0.5) * step; int c = o.CellAt(px, pz); if (c < 0 || !o.Land[c] || o.WardOf[c] != Id || o.Wet[c] != 0 || o.Inner[c] < 9 || o.Away[c] < 6 || InHall(px, pz) || Land.Hollowed(px, pz)) continue;
                 double y = o.HeightAt(px, pz), slope = Math.Max(Math.Abs(o.HeightAt(px + 4, pz) - y), Math.Abs(o.HeightAt(px, pz + 4) - y)) / 4, wood = 0.5 + 0.5 * Isle.Noise(px / 62, pz / 62, 31) + 0.22 * Isle.Noise(px / 21, pz / 21, 32); if (slope > 1.1) continue;
                 bool verge = o.Away[c] < 22; if (h3 > 0.26 + wood * 0.66) { if (verge && slope < 0.6 && h3 < 0.8) { Grown(h2 < 0.45 ? "Hydrangea" : h2 < 0.75 ? "Bush" : "WildFlowers", px, y - 0.15, pz, h1 * 360, 0.8 + h2 * 0.5); continue; } if (h3 > 0.93 && slope < 0.9) Grown(h1 < 0.5 ? "WildRock" : "WildRock2", px, y - 0.6, pz, h2 * 360, 0.7 + h1 * 1.1); else if (h3 > 0.76) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 0.9 + h1 * 0.6); continue; }
                 double tone = Isle.Noise(px / 90, pz / 90, 41); string kind = y > 225 || slope > 0.62 ? "WildCypress" : tone > 0.32 ? (h1 < 0.65 ? "WildRose" : "WildOlive") : tone < -0.3 ? (h1 < 0.6 ? "WildDeep" : "WildCypress") : h1 < 0.4 ? "WildDeep" : h1 < 0.72 ? "WildLeaf" : h1 < 0.88 ? "WildOlive" : "WildCypress"; Grown(kind, px, y - 0.5, pz, h2 * 360, (y > 225 ? 0.8 : 1.05) + 0.55 * h2);

@@ -46,6 +46,7 @@ local TEAL = Color3.fromRGB(95, 230, 212)
 
 type NewAction = (name: string, keys: { Enum.KeyCode }, handler: () -> ()) -> InputAction
 type Say = (heading: string, text: string, good: boolean, seconds: number?) -> ()
+type Found = (id: string, group: string, name: string, tally: string) -> ()
 
 local AdventureHud = {}
 
@@ -173,7 +174,7 @@ local function encounter(say: Say, word: (string, Color3) -> (), data: any)
 	end
 end
 
-local function hear(say: Say, word: (string, Color3) -> (), flash: () -> ())
+local function hear(say: Say, found: Found, word: (string, Color3) -> (), flash: () -> ())
 	Courier.onNotice(function(kind, data)
 		if kind == "ASCENSION" then
 			if data.event == "STEP" then
@@ -219,7 +220,7 @@ local function hear(say: Say, word: (string, Color3) -> (), flash: () -> ())
 		elseif kind == "FOUND" then
 			Audio.play("STEP_DONE")
 			local words = { count = tostring(data.count), all = tostring(data.all) }
-			say(string.upper(UptownStrings.get(`ex.{data.id}`)), UptownStrings.get(`explore.found.{data.group}`, words), true, Toasts.SECONDS.good)
+			found(data.id, data.group, UptownStrings.get(`ex.{data.id}`), UptownStrings.get(`explore.found.{data.group}`, words))
 		elseif kind == "LOOKED" then
 			Audio.play("PAGE")
 			local key = if data.id == "STARMAP" then "starmap" else `ex.{data.id}`
@@ -286,7 +287,7 @@ end
 -- The screen -------------------------------------------------------------------------------------------------------
 
 -- Returns the function that keeps it up to date: `thumbs` are the round buttons that are already there (CourierHud).
-function AdventureHud.create(gui: ScreenGui, say: Say, newAction: NewAction): (thumbs: { [string]: Rect }, clear: boolean) -> Rect?
+function AdventureHud.create(gui: ScreenGui, say: Say, found: Found, newAction: NewAction): (thumbs: { [string]: Rect }, clear: boolean) -> Rect?
 	local edges: { Frame } = {}
 	for index, turn in { 0, 90, 180, 270 } do
 		local edge = Instance.new("Frame")
@@ -318,7 +319,7 @@ function AdventureHud.create(gui: ScreenGui, say: Say, newAction: NewAction): (t
 	word.Visible = false
 	local wordAt = -math.huge
 
-	hear(say, function(text, color)
+	hear(say, found, function(text, color)
 		word.Text, word.TextColor3, wordAt = text, color, os.clock()
 	end, function()
 		hurtAt = os.clock()

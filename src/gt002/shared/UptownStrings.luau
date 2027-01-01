@@ -3,6 +3,11 @@
 -- hardcode text elsewhere. The wards beyond the founding block bring their own words (Wards/<ID>.luau), and so does the
 -- other side of the city (DowntownStrings): there a key with .DOWNTOWN at its end takes the place of the same key.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
+local Language = require(GravityLab:WaitForChild("Language"))
+local Strings = require(GravityLab:WaitForChild("Strings"))
 local AscensionStrings = require(script.Parent.AscensionStrings)
 local DowntownStrings = require(script.Parent.DowntownStrings)
 local Wards = require(script.Parent.Wards)
@@ -198,6 +203,9 @@ local en: { [string]: string } = {
 	["menu.shift.SKIPPED"] = "FIRST SHIFT {count}/{total}  ·  RESUME",
 	["menu.shift.DONE"] = "FIRST SHIFT COMPLETE",
 	["menu.visuals"] = "VISUALS\n{level}",
+	["menu.language"] = "LANGUAGE\nENGLISH",
+	["menu.index"] = "INDEX  [J]\nEXPLORATION",
+	["menu.index.touch"] = "INDEX\nEXPLORATION",
 	["menu.assist.on"] = "ASSIST\nON",
 	["menu.assist.off"] = "ASSIST\nOFF",
 	["menu.sound"] = "SOUND\n{level}",
@@ -835,15 +843,22 @@ for _, more in { DowntownStrings, AscensionStrings } do
 		en[key] = text
 	end
 end
+local pt: { [string]: string } = {} -- Brazilian Portuguese; what is missing in it is shown in English
+for _, more in { require(script.Parent.PortugueseWards), require(script.Parent.PortugueseStrings) } do
+	for key, text in more do
+		pt[key] = text
+	end
+end
 for _, ward in Wards.list do
 	for key, text in ward.text do
 		en[key] = text
 	end
 	for id in ward.counters do
 		for _, moment in { "next", "pickup", "deliver" } do
-			local key = `objective.{moment}.{id}`
+			local key, whole = `objective.{moment}.{id}`, `objective.{moment}`
 			if en[key] == nil then
-				en[key] = string.gsub(en[`objective.{moment}`], "{place}", en[`terminal.{id}`])
+				en[key] = string.gsub(en[whole], "{place}", en[`terminal.{id}`])
+				pt[key] = string.gsub(pt[whole] or en[whole], "{place}", pt[`terminal.{id}`] or en[`terminal.{id}`])
 			end
 		end
 	end
@@ -862,8 +877,50 @@ function UptownStrings.has(key: string): boolean
 	return en[key] ~= nil
 end
 
+-- What stands for a key in a language, for the side this client reads for: nothing where there is no such key.
+local function find(key: string, portuguese: boolean): string?
+	local own = key .. suffix
+	local chosen = if en[own] ~= nil then own else key
+	return (if portuguese then pt[chosen] else nil) or en[chosen]
+end
+
+-- Every whole text in one language with what it is in the other, for a text on the screen that was written only once. Texts
+-- with a {place} in them are written again and again anyway.
+function UptownStrings.swap(from: Language.Code, to: Language.Code): { [string]: string }
+	local map: { [string]: string } = {}
+	local function add(before: string?, after: string?)
+		if before and after and before ~= after and map[before] == nil and not string.find(before, "{", 1, true) then
+			map[before] = after
+		end
+	end
+	local labEnglish, labPortuguese = Strings.both()
+	for key, text in labEnglish do
+		add(if from == "pt" then labPortuguese[key] else text, if to == "pt" then labPortuguese[key] else text)
+	end
+	for key in en do
+		add(find(key, from == "pt"), find(key, to == "pt"))
+	end
+	return map
+end
+
+-- The Portuguese of a key alone, or nil: for tests.
+function UptownStrings.portuguese(key: string): string?
+	return pt[key]
+end
+
+-- The keys that begin with `start` and have no Portuguese yet: for tests.
+function UptownStrings.portugueseGaps(start: string): { [string]: boolean }
+	local gaps: { [string]: boolean } = {}
+	for key in en do
+		if string.sub(key, 1, #start) == start and pt[key] == nil then
+			gaps[key] = true
+		end
+	end
+	return gaps
+end
+
 function UptownStrings.get(key: string, args: { [string]: string }?): string
-	local text = en[key .. suffix] or en[key]
+	local text = find(key, Language.isPortuguese())
 	if text == nil then
 		return key -- a missing key shows itself instead of failing silently
 	end

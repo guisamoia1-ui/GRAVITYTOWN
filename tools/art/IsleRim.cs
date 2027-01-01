@@ -45,6 +45,14 @@ public partial class Isle
     }
     static double Far2(double[] a, double[] b) { return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]); }
 
+    const double Sunk = 3.4; // studs
+    // Where the ground is taken away under something that brings its own floor ("carve" of isle.json): nothing grows there.
+    public bool Hollowed(double x, double z)
+    {
+        object carve; if (Raw.TryGetValue("carve", out carve)) foreach (object item in (object[])carve) { double[] b = Row(item); if (x > b[0] - 3 && x < b[1] + 3 && z > b[4] - 3 && z < b[5] + 3) return true; }
+        return false;
+    }
+
     // The rim lies as the ground behind it does, evenly from corner to corner; the free ground near it follows.
     void Rims()
     {
@@ -57,7 +65,9 @@ public partial class Isle
             foreach (KeyValuePair<string, int> w in wards) if (g.Ward == null || w.Value > wards[g.Ward]) g.Ward = w.Key; double want = Math.Max(110, Math.Min(270, 95 + wide * 1.15 + 60 * (Hash(g.A[0] * 0.01, g.A[2] * 0.01) - 0.4))); int pick = 0; for (int i = 0; i < 6; i++) { double off = Math.Abs(Deep[i] - want) + (i == was ? 200 : i == before ? 60 : 0) + (i == 5 && g.Ward == "GRAVITY_INSTITUTE" ? 1000 : 0), o = /* the Institute carries the heaviest models of the town: five kinds of crag there, not six, keep it inside what one ward may weigh */ Math.Abs(Deep[pick] - want) + (pick == was ? 200 : pick == before ? 60 : 0); if (off < o) pick = i; } before = was; was = pick;
             g.Model = "Cliff" + "ABCDEF"[pick]; g.Tall = Math.Max(0.85, Math.Min(1.2, want / Deep[pick])); g.Wide = (l + 14) / 84; g.Yaw = Math.Atan2(nx, nz) * 180 / Math.PI; g.Roll = Math.Atan2(g.A[1] - g.B[1], l) * 180 / Math.PI; g.P = new double[] { (g.A[0] + g.B[0]) / 2 - nx * 4, (g.A[1] + g.B[1]) / 2, (g.A[2] + g.B[2]) / 2 - nz * 4 };
         }
-        Crags.RemoveAll(delegate(IsleCrag g) { return g.Model == null; }); double[] most = new double[NX * NZ];
+        Crags.RemoveAll(delegate(IsleCrag g) { return g.Model == null; });
+        foreach (IsleCrag g in Crags) { bool under = false; for (double t = 0; t <= 1; t += 0.05) { double x = g.A[0] + (g.B[0] - g.A[0]) * t, z = g.A[2] + (g.B[2] - g.A[2]) * t; if (!Hollowed(x, z)) continue; under = true; } if (under) g.P[1] -= Sunk; } // its crown of grass stays under the floor that covers it
+        double[] most = new double[NX * NZ];
         foreach (IsleCrag g in Crags)
         {
             if (chamber != null && Shaft((g.A[0] + g.B[0]) / 2, (g.A[2] + g.B[2]) / 2, 0) < 1.2) { g.A[1] = g.B[1] = g.P[1] = chamber[6] + 1; g.Roll = 0; continue; } // around the chamber the rock begins at the foot of its lower arcade

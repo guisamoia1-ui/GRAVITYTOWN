@@ -19,6 +19,7 @@ local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local BrassKit = require(lab:WaitForChild("BrassKit"))
 local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
 local ScreenFit = require(lab:WaitForChild("ScreenFit"))
+local BoardKit = require(script.Parent.BoardKit)
 local Courier = require(script.Parent.Courier)
 local TrialsPanel = require(script.Parent.TrialsPanel)
 local UiKit = require(script.Parent.UiKit)
@@ -63,7 +64,7 @@ function PartyPanel.open(encounter: boolean?)
 	isEncounter, openedAt, listAt = encounter == true, nil, nil
 	panel.Visible = true
 	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
-		GuiService.SelectedObject = panel:FindFirstChild(if isEncounter then "Solo" else "Invite", true) :: GuiObject?
+		GuiService.SelectedObject = panel:FindFirstChild(if isEncounter then "Train" else "Invite", true) :: GuiObject?
 	end
 end
 
@@ -213,27 +214,26 @@ end
 -- The page -------------------------------------------------------------------------------------------------------------
 
 function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.View?) -> ()
-	panel = UiKit.plate(gui, "PartyPanel")
-	panel.BackgroundTransparency = 0.06
+	local inside
+	panel, inside = BoardKit.page(gui, "PartyPanel", "PEOPLE")
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.52)
 	panel.Active, panel.Visible, panel.ZIndex = true, false, 6
-	UiKit.pad(panel, 14, 12)
 	local scale = Instance.new("UIScale")
 	scale.Parent = panel
-	local title = UiKit.text(panel, "Title", 17, true, C.gold)
-	title.Size = UDim2.new(1, -40, 0, 22)
-	title.TextWrapped = false
-	local close = UiKit.button(panel, "Close", 16)
-	close.AnchorPoint = Vector2.new(1, 0)
-	close.Position, close.Size, close.Text, close.ZIndex = UDim2.new(1, 4, 0, -4), UDim2.fromOffset(34, 34), "X", 8
-	close.Activated:Connect(PartyPanel.close)
+	local heading, title = BoardKit.heading(inside, "Title", 17)
+	heading.Position = UDim2.fromOffset(0, 6)
+	local close = BoardKit.key(inside, "Close", 16)
+	close.button.AnchorPoint = Vector2.new(1, 0)
+	close.button.Position, close.button.Size, close.button.ZIndex = UDim2.new(1, 2, 0, -2), UDim2.fromOffset(34, 32), 8
+	close.show("X", "DARK")
+	close.button.Activated:Connect(PartyPanel.close)
 
 	-- The encounter: what it is, and what is missing.
 	local side = Instance.new("Frame")
 	side.Name = "Encounter"
 	side.BackgroundTransparency = 1
-	side.Parent = panel
+	side.Parent = inside
 	local picture = Instance.new("Frame")
 	picture.Name = "Picture"
 	picture.BackgroundTransparency = 1
@@ -246,16 +246,21 @@ function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.V
 	local advice = UiKit.text(side, "Advice", 14, true)
 	local note = UiKit.text(side, "Note", 12, false, C.muted)
 	note.Text = UptownStrings.get("trials.guardian")
+	for _, label in { advice, note } do
+		label.TextXAlignment, label.TextYAlignment = Enum.TextXAlignment.Center, Enum.TextYAlignment.Top
+	end
 
 	-- The places.
 	type Card = {
-		frame: Frame, portrait: Portrait, name: TextLabel, index: TextLabel, chip: TextLabel, act: TextButton, bars: Frame,
+		frame: Frame, portrait: Portrait, name: TextLabel, index: TextLabel, chip: TextLabel, act: BoardKit.Key, bars: Frame, state: BoardKit.State, redraw: () -> (),
 		axes: { [string]: (number, number?) -> () }, list: Frame, rows: { TextButton }, empty: TextLabel, plus: TextLabel, member: Member?, people: { Player },
 	}
 	local cards: { Card } = {}
 	for place = 1, MOST do
-		local frame = UiKit.plate(panel, `Place{place}`)
-		frame.BackgroundColor3 = C.plateLight
+		local frame = Instance.new("Frame")
+		frame.Name = `Place{place}`
+		frame.BackgroundTransparency = 1
+		frame.Parent = inside
 		local portrait = newPortrait(frame, PORTRAIT)
 		local name = UiKit.text(frame, "Name", 15, true)
 		name.TextXAlignment, name.TextWrapped, name.TextTruncate = Enum.TextXAlignment.Center, false, Enum.TextTruncate.AtEnd
@@ -272,7 +277,7 @@ function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.V
 		end
 		local plus = UiKit.text(frame, "Plus", 44, true, C.muted)
 		plus.TextXAlignment, plus.Text = Enum.TextXAlignment.Center, "+"
-		local act = UiKit.button(frame, "Invite", 13)
+		local act = BoardKit.key(frame, "Invite", 13)
 		local list = Instance.new("Frame")
 		list.Name = "People"
 		list.BackgroundTransparency = 1
@@ -282,7 +287,10 @@ function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.V
 		local empty = UiKit.text(list, "Empty", 13, false, C.muted)
 		empty.Text, empty.LayoutOrder = UptownStrings.get("party.nobody"), 99
 		empty.AutomaticSize = Enum.AutomaticSize.Y
-		local card: Card = { frame = frame, portrait = portrait, name = name, index = index, chip = newChip(frame), act = act, bars = bars, axes = axes, list = list, rows = {}, empty = empty, plus = plus, member = nil, people = {} }
+		local card: Card = { frame = frame, portrait = portrait, name = name, index = index, chip = newChip(frame), act = act, bars = bars, axes = axes, list = list, rows = {}, empty = empty, plus = plus, member = nil, people = {}, state = "CARD", redraw = function() end }
+		card.redraw = BoardKit.card(frame, function()
+			return card.state
+		end)
 		for row = 1, ROWS do
 			local entry = UiKit.button(list, `Person{row}`, 13)
 			entry.Size, entry.LayoutOrder, entry.TextTruncate = UDim2.new(1, 0, 0, 34), row, Enum.TextTruncate.AtEnd
@@ -295,7 +303,7 @@ function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.V
 			end)
 			card.rows[row] = entry
 		end
-		act.Activated:Connect(function()
+		act.button.Activated:Connect(function()
 			local member = card.member
 			if member == nil then
 				listAt = if listAt == place then nil else place
@@ -309,24 +317,25 @@ function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.V
 	end
 
 	-- What the whole party does.
-	local function button(name: string, color: Color3, handler: () -> ()): TextButton
-		local new = UiKit.button(panel, name, 15)
-		new.BackgroundColor3 = color
-		new.Activated:Connect(handler)
+	local function key(name: string, handler: () -> ()): BoardKit.Key
+		local new = BoardKit.key(inside, name, 15)
+		new.button.Activated:Connect(handler)
 		return new
 	end
 	local state: Now? = nil
-	local solo = button("Solo", C.green, function()
+	local solo = key("Solo", function()
 		request(ID, "SOLO")
 	end)
-	solo.Text = UptownStrings.get("party.solo")
-	local team = button("Team", C.copper, function()
+	local team = key("Team", function()
 		request(ID, if state and state.call then "GO" else "TEAM")
 	end)
-	local leave = button("Leave", C.plateLight, function()
+	local leave = key("Leave", function()
 		request("PARTY_LEAVE")
 	end)
-	leave.Text = UptownStrings.get("party.leave")
+	local train = key("Train", function() -- the index, and what it recommends
+		PartyPanel.close()
+		TrialsPanel.open()
+	end)
 
 	local function arrange(tall: boolean): Vector2
 		side.Visible = isEncounter
@@ -341,8 +350,8 @@ function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.V
 			side.Position, side.Size = UDim2.fromOffset(0, top), UDim2.fromOffset(SIDE - 14, HIGH)
 			picture.Position, picture.Size = UDim2.fromOffset((SIDE - 14 - 128) / 2, 0), UDim2.fromOffset(128, 128)
 			band.Position, band.Size = UDim2.fromOffset(0, 138), UDim2.new(1, 0, 0, 28)
-			advice.Position, advice.Size = UDim2.fromOffset(0, 174), UDim2.new(1, 0, 0, 58)
-			note.Position, note.Size = UDim2.fromOffset(0, 236), UDim2.new(1, 0, 0, 34)
+			advice.Position, advice.Size = UDim2.fromOffset(0, 174), UDim2.new(1, 0, 0, 54)
+			note.Position, note.Size = UDim2.fromOffset(0, 236), UDim2.new(1, 0, 0, 48)
 		end
 		local first = if not isEncounter then Vector2.new(0, top) elseif tall then Vector2.new(0, top + TALL_HIGH) else Vector2.new(SIDE, top)
 		local wide, high = if tall then TALL_CARD.X else CARD, if tall then TALL_CARD.Y else HIGH
@@ -360,22 +369,22 @@ function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.V
 			card.chip.Position, card.chip.Size = UDim2.fromOffset(8, if tall then 68 else 139), UDim2.new(1, -16, 0, 20)
 			card.bars.Position, card.bars.Size = UDim2.fromOffset(10, if tall then 94 else 163), UDim2.new(1, -20, 0, 80)
 			card.plus.Position, card.plus.Size = UDim2.new(0, 0, 0.5, -48), UDim2.new(1, 0, 0, 60)
-			card.act.Position, card.act.Size = UDim2.new(0, 8, 1, -42), UDim2.new(1, -16, 0, 34)
+			card.act.button.Position, card.act.button.Size = UDim2.new(0, 10, 1, -44), UDim2.new(1, -20, 0, 34)
 		end
 		local width = (if tall then 2 else MOST) * (wide + GAP) - GAP + (if isEncounter and not tall then SIDE else 0)
 		local below = first.Y + (if tall then 2 * (high + GAP) else high + GAP) + 2
 		local shown = {}
-		for _, item in { leave, team, solo } do
+		for _, item in { leave.button, team.button, solo.button, train.button } do
 			if item.Visible then
 				table.insert(shown, item)
 			end
 		end
-		local each = math.min(200, (width - (#shown - 1) * GAP) / math.max(#shown, 1))
+		local each = math.min(210, (width - (#shown - 1) * GAP) / math.max(#shown, 1))
 		for index, item in shown do
-			item.Size = UDim2.fromOffset(each, 40)
+			item.Size = UDim2.fromOffset(each, 42)
 			item.Position = UDim2.fromOffset(width - (#shown - index + 1) * (each + GAP) + GAP, below)
 		end
-		return Vector2.new(width + 28, below + (if #shown > 0 then 40 else -GAP) + 24)
+		return Vector2.new(width + 32, below + (if #shown > 0 then 42 else -GAP) + 28)
 	end
 
 	local function fill(now: Now, reading: EncounterRules.Reading?)
@@ -402,13 +411,16 @@ function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.V
 				end
 				card.empty.Visible = #alone == 0
 			end
+			local look: BoardKit.State = if isOpen and place > #places + 1 then "EMPTY" elseif member and member.id == Players.LocalPlayer.UserId then "LIT" else "CARD"
+			if look ~= card.state then
+				card.state = look
+				card.redraw()
+			end
 			if member == nil then
-				card.act.Visible = now.isLeader and place == #places + 1
-				card.act.Text = UptownStrings.get(if choosing then "party.back" else "party.invite")
-				card.frame.BackgroundTransparency = if place == #places + 1 then 0.1 else 0.55
+				card.act.button.Visible = now.isLeader and place == #places + 1
+				card.act.show(UptownStrings.get(if choosing then "party.back" else "party.invite"), "DARK")
 				continue
 			end
-			card.frame.BackgroundTransparency = 0.06
 			card.portrait.set(member.id, member.name, member.id == now.leader, nil)
 			card.name.Text = member.name
 			card.bars.Visible = member.index ~= nil
@@ -431,8 +443,8 @@ function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.V
 			card.chip.Visible = word ~= nil
 			card.chip.Text, card.chip.BackgroundColor3 = word or "", color
 			local isMe = member.id == Players.LocalPlayer.UserId
-			card.act.Visible = member.till ~= nil or (now.isLeader and now.leader ~= nil and not isMe)
-			card.act.Text = UptownStrings.get(if member.till then "party.cancel" else "party.lead")
+			card.act.button.Visible = member.till ~= nil or (now.isLeader and now.leader ~= nil and not isMe)
+			card.act.show(UptownStrings.get(if member.till then "party.cancel" else "party.lead"), "DARK")
 		end
 	end
 
@@ -476,20 +488,26 @@ function PartyPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.V
 		end
 		title.Text = if isEncounter then UptownStrings.get("training.GUARDIAN.name") else UptownStrings.get("party.title")
 		local together = #now.members > 1
-		solo.Visible = isEncounter
-		team.Visible = isEncounter and together and now.isLeader
-		if team.Visible then
+		-- The next step is the cream one: to train while something is missing, to begin when nothing is. Neither is ever shut.
+		local ready = reading ~= nil and reading.band == "READY"
+		solo.button.Visible, train.button.Visible = isEncounter, isEncounter
+		solo.show(UptownStrings.get(if ready or together then "party.solo" else "party.anyway"), if ready and not together then "CREAM" else "DARK", "NEXT")
+		train.show(UptownStrings.get(if ready then "party.train.small" else "party.train"), if ready then "DARK" else "CREAM", "NEXT")
+		leave.show(UptownStrings.get("party.leave"), "DARK")
+		team.button.Visible = isEncounter and together and now.isLeader
+		if team.button.Visible then
 			local yes = 0
 			for _, word in now.answers do
 				yes += if word == "YES" then 1 else 0
 			end
-			team.Text = if now.call then UptownStrings.get("party.go", { count = tostring(yes), all = tostring(#now.members) }) else UptownStrings.get("party.call")
+			team.show(if now.call then UptownStrings.get("party.go", { count = tostring(yes), all = tostring(#now.members) }) else UptownStrings.get("party.call"), if ready then "CREAM" else "DARK", "NEXT")
 		end
-		leave.Visible = together
+		leave.button.Visible = together
 		local tall = fit.compact and fit.portrait
 		local wanted = arrange(tall)
 		panel.Size = UDim2.fromOffset(wanted.X, wanted.Y)
-		scale.Scale = math.min((fit.size.X - 16) / wanted.X, (fit.size.Y - (if fit.compact then 12 else 150)) / wanted.Y, if fit.compact then 1 else 1.2)
+		scale.Scale = math.min((fit.size.X - 12) / wanted.X, (fit.size.Y - (if fit.compact then 8 else 150)) / (wanted.Y + BoardKit.CREST), if fit.compact then 1 else 1.2)
+		panel.Position = UDim2.new(0.5, 0, 0.5, math.round((BoardKit.CREST / 2) * scale.Scale) + (if fit.compact then 0 else 14))
 		fill(now, reading)
 	end
 end

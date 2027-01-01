@@ -1,0 +1,57 @@
+--!strict
+-- StringsPortuguese: the words of the gravity clock and of the controls in Brazilian Portuguese, by the keys of Strings. A key
+-- that is missing here shows its English.
+
+return {
+	["hud.phase.down"] = "GRAVIDADE PARA BAIXO ↓",
+	["hud.phase.up"] = "GRAVIDADE PARA CIMA ↑",
+	["hud.next.up"] = "SOBE EM",
+	["hud.next.down"] = "DESCE EM",
+	["hud.warning.up"] = "SOBE em {seconds}s — Segure-se ou prepare o salto",
+	["hud.warning.down"] = "DESCE em {seconds}s — Prepare o pouso",
+	["hud.warning.sheltered"] = "SOBE em {seconds}s — Você está em área coberta",
+	["hud.short.up"] = "SEGURE-SE!",
+	["hud.short.down"] = "PREPARE O POUSO!",
+	["hud.now.up"] = "GRAVIDADE PARA CIMA — SUBINDO",
+	["hud.now.down"] = "GRAVIDADE PARA BAIXO — CAINDO",
+	["hud.sheltered"] = "EM ABRIGO",
+	["hud.syncing"] = "Acertando a gravidade…",
+
+	["action.hold"] = "Segurar",
+	["action.unlatch"] = "Soltar",
+	["action.release"] = "Largar",
+	["action.ride"] = "Embarcar",
+	["action.recover"] = "Lugar seguro",
+	["action.hook"] = "Gancho",
+	["action.dash"] = "Dash",
+
+	["state.anchored"] = "Seguro",
+	["state.free"] = "Solto",
+	["state.grounded"] = "No chão",
+	["state.hooked"] = "No cabo",
+	["state.ledge"] = "Na beirada",
+	["state.recovering"] = "Voltando ao lugar seguro...",
+	["state.riding"] = "No elevador",
+	["state.gliding"] = "Na SkyLine",
+	["state.syncing"] = "Preparando...",
+
+	["reject.NO_TARGET"] = "Nada para segurar por perto",
+	["reject.BLOCKED"] = "Tem algo no caminho",
+	["reject.HOOK_NONE"] = "Nada para prender ali. Mire num telhado ou numa parede",
+	["reject.HOOK_FAR"] = "Longe demais para o cabo",
+	["reject.HOOK_WALL"] = "O cabo não tem caminho livre",
+	["reject.HOOK_AREA"] = "Nada para prender por aqui",
+	["reject.HOOK_LOCKED"] = "O gancho se conquista no Instituto",
+	["reject.LINE_BLOCKED"] = "Tem algo no caminho da linha",
+	["reject.LINE_CLOSED"] = "Esta SkyLine está fechada por enquanto",
+	["reject.LINE_FIELD"] = "Saia do campo de treino primeiro",
+	["reject.DASH_LOCKED"] = "O dash se aprende no Instituto",
+	["reject.DASH_SPENT"] = "Um dash por voo. Toque o chão primeiro",
+
+	["field.title"] = "CAMPO DE TREINO",
+	["field.turns"] = "VIRA EM",
+	["field.steady"] = "ESTÁVEL",
+	["field.DOWN"] = "PARA BAIXO",
+	["field.UP"] = "PARA CIMA",
+	["field.SIDE"] = "PARA O LADO",
+} :: { [string]: string }

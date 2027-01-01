@@ -12,6 +12,7 @@ local Chapter = require(GravityTown:WaitForChild("Chapter"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local DeliveryConfig = require(GravityTown:WaitForChild("DeliveryConfig"))
 local Licenses = require(GravityTown:WaitForChild("Licenses"))
+local Language = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("Language"))
 local Realm = require(GravityTown:WaitForChild("Realm"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local Assist = require(script.Parent.Assist)
@@ -39,6 +40,7 @@ TownMenu.onGear = function() end
 -- Replaced by the HUD: opens the courier's ledger.
 TownMenu.onLedger = function() end
 TownMenu.onParty = function() end
+TownMenu.onIndex = function() end
 -- Replaced by the HUD: opens the sliders of the sound.
 TownMenu.onSound = function() end
 
@@ -213,10 +215,24 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		choice.Size = UDim2.new(1 / 3, -4, 1, 0)
 		choice.TextWrapped = true
 	end
-	for order, row in { places, errand, shift, stabilizer, display } :: { GuiObject } do
+	local self = Instance.new("Frame") -- how ready one is, and the words one reads
+	self.Name = "Self"
+	self.BackgroundTransparency = 1
+	self.Parent = panel
+	local index = UiKit.button(self, "Index", 12)
+	index.Text = UptownStrings.get("menu.index")
+	index.Size = UDim2.new(0.5, -2, 1, 0)
+	local language = UiKit.button(self, "Language", 12)
+	language.Position, language.Size = UDim2.new(0.5, 2, 0, 0), UDim2.new(0.5, -2, 1, 0)
+	for order, row in { places, self, errand, shift, stabilizer, display } :: { GuiObject } do
 		row.LayoutOrder = 10 + order
 		row.Size = UDim2.new(1, 0, 0, ROW)
 	end
+	language.Activated:Connect(Language.toggle)
+	index.Activated:Connect(function()
+		TownMenu.close()
+		TownMenu.onIndex()
+	end)
 	map.Activated:Connect(function()
 		TownMenu.close()
 		TownMenu.onMap()
@@ -283,6 +299,8 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		if stabilizer.Visible then
 			stabilizer.Text = UptownStrings.get(`menu.stabilizer.{mode}`)
 		end
+		language.Text = UptownStrings.get("menu.language")
+		index.Text = UptownStrings.get(if UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then "menu.index" else "menu.index.touch")
 		visuals.Text = UptownStrings.get("menu.visuals", { level = UptownStrings.get(`quality.{Quality.getChoice()}`) })
 		assist.Text = UptownStrings.get(if Assist.isOn() then "menu.assist.on" else "menu.assist.off")
 		sound.Text = UptownStrings.get("menu.sound", {

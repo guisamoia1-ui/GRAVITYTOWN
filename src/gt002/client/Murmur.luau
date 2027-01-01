@@ -8,6 +8,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Language = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("Language"))
 local Town = ReplicatedStorage:WaitForChild("GravityTown")
 local SoundBook = require(Town:WaitForChild("SoundBook"))
 local MurmurRules = require(Town:WaitForChild("MurmurRules"))
@@ -91,7 +92,8 @@ local function fetch(parent: Instance)
 	task.wait(LOAD_AFTER)
 	for pair = 1, MurmurRules.PAIRS do
 		for turn, speaker in SPEAKERS do
-			while Town:GetAttribute("Sounds") == false or Audio.isMuted() or Audio.getVolume("NPC_VOICE") == 0 do
+			-- These voices speak English: in Portuguese the words over the heads are all there is.
+			while Town:GetAttribute("Sounds") == false or Audio.isMuted() or Audio.getVolume("NPC_VOICE") == 0 or Language.isPortuguese() do
 				task.wait(2)
 			end
 			local key = MurmurRules.key(pair, turn)
@@ -120,7 +122,7 @@ local function say(talk: Talk)
 	mouth.label.Text = text
 	mouth.board.Enabled = captions
 	local length = MurmurRules.reading(text)
-	local voice = lines[key]
+	local voice = if Language.isPortuguese() then nil else lines[key]
 	if voice and mouth.emitter then
 		for _, wire in voice:GetChildren() do
 			if wire:IsA("Wire") then

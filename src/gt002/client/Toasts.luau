@@ -1,7 +1,8 @@
 --!strict
 -- Toasts: short messages, one at a time, under the gauge. A delivery is a cream receipt that gets its red stamp; anything
--- else is a small plate. Good news queue up, because one delivery can bring a receipt, a licence and the end of the shift at
--- once. A refusal answers what was just pressed, so it goes first.
+-- else is a small plate, and a place that was found is a card with its picture (board GT-P03-UI-01, panel 5). Good news queue
+-- up, because one delivery can bring a receipt, a licence and the end of the shift at once. A refusal answers what was just
+-- pressed, so it goes first.
 
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -9,6 +10,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local BrassKit = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("BrassKit"))
+local BoardKit = require(script.Parent.BoardKit)
+local Engravings = require(script.Parent.Engravings)
 local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
@@ -17,11 +20,12 @@ local SHARED_SECONDS = 2.2 -- of a good message while another one waits behind i
 local STAMP_AFTER, STAMP_SECONDS = 0.25, 0.16 -- the receipt lies there for a moment, then the stamp comes down
 local STAMP_FROM = 1.7 -- times its size
 
-type Toast = { heading: string, text: string, good: boolean, left: number, shown: boolean, receipt: boolean, age: number, kind: string? }
+type Toast = { heading: string, text: string, good: boolean, left: number, shown: boolean, receipt: boolean, age: number, kind: string?, found: { id: string, group: string }? }
 
 export type Toasts = {
 	say: (heading: string, text: string, good: boolean, seconds: number?) -> (),
 	receipt: (id: string?, reward: string, detail: string, kind: string?) -> (),
+	found: (id: string, group: string, name: string, tally: string) -> (),
 	show: (deltaTime: number, at: Vector2, width: number, compact: boolean) -> (),
 	isShown: () -> boolean,
 }
@@ -94,6 +98,32 @@ function Toasts.create(gui: ScreenGui): Toasts
 		stamp.TextColor3, stampEdge.Color = now.alarm, now.alarm
 	end)
 
+	-- What was found: its picture engraved in gold, a tick, its name, and the line of the log.
+	local card = Instance.new("Frame")
+	card.Name = "Found"
+	card.AnchorPoint = Vector2.new(0.5, 0)
+	card.BackgroundTransparency = 1
+	card.Visible = false
+	card.ZIndex = 4
+	card.Parent = gui
+	local drawnId = "ORBIT"
+	local redrawCard = BrassKit.skin(card, function(layer, size, now)
+		BrassKit.plate(layer, 0, 0, size.X, size.Y, BoardKit.NAVY, now, { cut = "SLANT", corner = 10, thickness = 2 })
+		local picture = size.Y * 1.3
+		BrassKit.plate(layer, 9, 9, picture, size.Y - 18, BoardKit.NAVY_LIGHT, now, { cut = "SLANT", corner = 7, thickness = 1, plain = true, order = 2 })
+		Engravings.draw(layer, drawnId, 15, 14, picture - 12, size.Y - 28, BrassKit.metalOf(now), 4)
+		BoardKit.badge(layer, "CHECK", picture + 7, 11, size.Y * 0.12, BoardKit.GLOW, now, 5)
+		BoardKit.sign(layer, "BOOK", picture + 9 + size.Y * 0.24, size.Y * 0.76, size.Y * 0.26, now.cream, 4)
+		BrassKit.box(layer, picture + 22, math.round(size.Y * 0.56), size.X - picture - 36, 1, now.metalDark, 3)
+	end)
+	local foundKind = UiKit.text(card, "Kind", 12, true, C.gold)
+	local foundName = UiKit.text(card, "Name", 19, true)
+	local foundLog = UiKit.text(card, "Log", 12, true)
+	local foundTally = UiKit.text(card, "Tally", 12, false, C.muted)
+	for _, label in { foundKind, foundName, foundLog, foundTally } do
+		label.TextWrapped, label.TextTruncate, label.ZIndex = false, Enum.TextTruncate.AtEnd, 3
+	end
+
 	local waiting: { Toast } = {}
 	local paid: { [string]: boolean } = {} -- one delivery is one receipt, whatever the network does
 
@@ -117,6 +147,30 @@ function Toasts.create(gui: ScreenGui): Toasts
 			paid[id] = true
 		end
 		table.insert(waiting, { heading = detail, text = reward, good = true, left = SECONDS.good, shown = false, receipt = true, age = 0, kind = kind })
+	end
+
+	local function found(id: string, group: string, name: string, tally: string)
+		table.insert(waiting, { heading = name, text = tally, good = true, left = SECONDS.good + 1, shown = false, receipt = false, age = 0, found = { id = id, group = group } })
+	end
+
+	local function showFound(now: Toast, place: { id: string, group: string }, width: number, compact: boolean)
+		local high = if compact then 82 else 104
+		local wide = math.min(width, if compact then 300 else 388)
+		card.Size = UDim2.fromOffset(wide, high)
+		if drawnId ~= place.id then
+			drawnId = place.id
+			redrawCard()
+		end
+		local left = high * 1.3 + 22
+		foundKind.TextSize, foundName.TextSize, foundLog.TextSize, foundTally.TextSize = if compact then 11 else 13, if compact then 15 else 20, if compact then 10 else 12, if compact then 11 else 13
+		foundKind.Position, foundKind.Size = UDim2.new(0, left + 8, 0.1, 0), UDim2.new(1, -left - 18, 0.16, 0)
+		foundName.Position, foundName.Size = UDim2.new(0, left, 0.27, 0), UDim2.new(1, -left - 12, 0.26, 0)
+		local beside = left + high * 0.27
+		foundLog.Position, foundLog.Size = UDim2.new(0, beside, 0.6, 0), UDim2.new(1, -beside - 12, 0.15, 0)
+		foundTally.Position, foundTally.Size = UDim2.new(0, beside, 0.76, 0), UDim2.new(1, -beside - 12, 0.16, 0)
+		foundKind.Text = UptownStrings.get(`found.{place.group}`)
+		foundName.Text, foundTally.Text = now.heading, now.text
+		foundLog.Text = UptownStrings.get("found.log")
 	end
 
 	local function showSlip(now: Toast, width: number, compact: boolean)
@@ -144,8 +198,9 @@ function Toasts.create(gui: ScreenGui): Toasts
 
 	local function show(deltaTime: number, at: Vector2, width: number, compact: boolean)
 		local now = waiting[1]
-		toast.Visible = now ~= nil and not now.receipt
+		toast.Visible = now ~= nil and not now.receipt and now.found == nil
 		slip.Visible = now ~= nil and now.receipt
+		card.Visible = now ~= nil and now.found ~= nil
 		if now == nil then
 			return
 		end
@@ -153,6 +208,9 @@ function Toasts.create(gui: ScreenGui): Toasts
 		if now.receipt then
 			slip.Position = UDim2.fromOffset(at.X, at.Y)
 			showSlip(now, width, compact)
+		elseif now.found then
+			card.Position = UDim2.fromOffset(at.X, at.Y)
+			showFound(now, now.found, width, compact)
 		else
 			toast.Position = UDim2.fromOffset(at.X, at.Y)
 			for _, limit in limits do
@@ -185,9 +243,10 @@ function Toasts.create(gui: ScreenGui): Toasts
 	return {
 		say = say,
 		receipt = receipt,
+		found = found,
 		show = show,
 		isShown = function()
-			return toast.Visible or slip.Visible
+			return toast.Visible or slip.Visible or card.Visible
 		end,
 	}
 end

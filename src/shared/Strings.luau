@@ -65,10 +65,18 @@ local en: { [string]: string } = {
 	["label.blocked"] = "TEST: anchor behind glass",
 }
 
+local Language = require(script.Parent.Language)
+local pt = require(script.Parent.StringsPortuguese)
+
 local Strings = {}
 
+-- Every text in both languages, for who wrote one only once (UptownStrings.swap).
+function Strings.both(): ({ [string]: string }, { [string]: string })
+	return en, pt
+end
+
 function Strings.get(key: string, args: { [string]: string }?): string
-	local text = en[key]
+	local text = (if Language.isPortuguese() then pt[key] else nil) or en[key]
 	if text == nil then
 		return key -- a missing key shows itself instead of failing silently
 	end

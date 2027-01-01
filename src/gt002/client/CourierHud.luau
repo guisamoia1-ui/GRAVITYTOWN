@@ -272,10 +272,15 @@ function CourierHud.start()
 			PartyPanel.toggle()
 		end
 	end)
+	newAction("IndexAction", { Enum.KeyCode.J }, function()
+		if #placePanels > 0 then
+			TrialsPanel.toggle()
+		end
+	end)
 	newAction("SkipTrialAction", { Enum.KeyCode.K, Enum.KeyCode.DPadDown }, TrialGuide.skip)
 
 	local showField = FieldHud.create(gui, newAction)
-	local showAdventure = AdventureHud.create(gui, say, newAction)
+	local showAdventure = AdventureHud.create(gui, say, toasts.found, newAction)
 
 	ContractBoard.create(gui)
 	local function toggleMap()
@@ -289,6 +294,7 @@ function CourierHud.start()
 	TownMenu.onLedger = LedgerPanel.toggle
 	TownMenu.onSound = SoundPanel.toggle
 	TownMenu.onParty = PartyPanel.toggle
+	TownMenu.onIndex = TrialsPanel.toggle
 	ContractBoard.onGear(function(gearId)
 		ContractBoard.close()
 		GearPanel.open(gearId)

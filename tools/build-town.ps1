@@ -31,7 +31,7 @@
     powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-town.ps1
 #>
 [CmdletBinding()]
-param([string]$Output = 'build/GravityTown-GTM03S04-preview.rbxlx')
+param([string]$Output = 'build/GravityTown-GTM03S05-preview.rbxlx')
 
 $ErrorActionPreference = 'Stop'
 if (@('GravityLab.rbxlx', 'GravityTown-GT002.rbxlx', 'GravityTown-GTU01-preview.rbxlx', 'GravityTown-GT004U-preview.rbxlx', 'GravityTown-GT005-preview.rbxlx', 'GravityTown-GTU02A-preview.rbxlx', 'GravityTown-GTU02B-preview.rbxlx', 'GravityTown-GTU02C-preview.rbxlx', 'GravityTown-GTU03-preview.rbxlx', 'GravityTown-GTU04-preview.rbxlx', 'GravityTown-GTU05-preview.rbxlx', 'GravityTown-GTU06-preview.rbxlx', 'GravityTown-GTU07-preview.rbxlx', 'GravityTown-GTD04-preview.rbxlx', 'GravityTown-GTW03-preview.rbxlx', 'GravityTown-GTB01-T1-preview.rbxlx', 'GravityTown-GTB01-T15-preview.rbxlx', 'GravityTown-GTB02-T2AX-preview.rbxlx', 'GravityTown-GTB02-T2AX1-preview.rbxlx', 'GravityTown-GTRESET01-preview.rbxlx', 'GravityTown-GTRESET02-preview.rbxlx', 'GravityTown-GTRESET03-preview.rbxlx', 'GravityTown-GTM03S00-preview.rbxlx', 'GravityTown-GTM03S01-preview.rbxlx', 'GravityTown-GTM03S02-preview.rbxlx', 'GravityTown-GTM03S03-preview.rbxlx') -contains (Split-Path -Leaf $Output)) { throw "$Output is a frozen build: choose another name" }

@@ -68,6 +68,7 @@ function FieldGauge.new(gui: ScreenGui, panel: Frame): (field: LocalField.Field?
 		label.ZIndex = 9
 		label.TextXAlignment = Enum.TextXAlignment.Left
 	end
+	left.TextXAlignment = Enum.TextXAlignment.Right
 	title.Text = Strings.get("field.title")
 	FieldGauge.title = title
 	local now: Needle?, coming: Needle?, fill: Frame?, length = nil, nil, nil, 0

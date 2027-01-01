@@ -65,14 +65,21 @@ public class Rock
         double high = 0; foreach (double h in o.Height) high = Math.Max(high, h); foreach (double[] s in islets) high = Math.Max(high, s[1]); Rock r = new Rock(); r.X0 = o.X0; r.Z0 = o.Z0; r.Y0 = -272; r.NX = o.NX; r.NZ = o.NZ; r.NY = (int)((high + 24 - r.Y0) / Cell) + 1; r.cols = r.NX * r.NZ; r.land = o;
         r.region = o.Land; r.top = o.Height; r.inner = o.Inner; r.foot = new bool[r.cols]; r.isle = new int[r.cols]; r.thick = new double[r.cols]; r.refer = new double[r.cols]; r.deepest = new List<double>(new double[] { 0, o.Most() });
         for (int c = 0; c < r.cols; c++) if (o.Land[c]) { r.isle[c] = 1; r.refer[c] = o.Refer(o.Height[c]); }
-        r.Fill(islets, -262); foreach (WardPiece p in room) r.Carve(p, p.Kind == "HOLLOW" ? 0 : 1.2, p.Kind == "ZONE" || p.Kind == "HOLLOW" ? 0.5 : 13, 0); r.Clear(); r.Loose(); r.Dress(); r.Clothe(); return r;
+        r.Fill(islets, -262); foreach (WardPiece p in room) r.Carve(p, p.Kind == "HOLLOW" ? 0 : 1.2, p.Kind == "ZONE" || p.Kind == "HOLLOW" ? 0.5 : 13, 0);
+        object carve; if (o.Raw.TryGetValue("carve", out carve)) foreach (object item in (object[])carve) { double[] b = Row(item); r.Carve(Block(b[0], b[1], b[2], b[3], b[4], b[5]), 0, 0, 0); } // under what brings its own floor
+        r.Clear(); r.Loose(); r.Dress(); r.Clothe(); return r;
     }
     Isle land;
-    // The rock rounds itself up into the wall of the chamber: from a step above its foot it stays behind the blind arcade.
+    // The rock rounds itself up into the wall of the chamber: from a step above its foot it stays behind the blind arcade, and on
+    // the garden's side it stays behind the clouds that one sees through the arches, all the way up to the soil.
     void Clear()
     {
         if (!land.Open) return;
-        for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++) { if (land.Shell(X0 + (i + 0.5) * Cell, Z0 + (k + 0.5) * Cell) > 1) continue; for (int j = Math.Max(0, (int)((land.Foot + 6 - Y0) / Cell)); j < NY; j++) Full[At(i, j, k)] = 0; }
+        for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++)
+            {
+                double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell, shell = land.Shell(x, z); bool garden = shell > 1 && shell <= 1.22 && land.North(z) > 0.3; if (shell > 1 && !garden) continue;
+                for (int j = Math.Max(0, (int)((land.Foot + (garden ? 14 : 6) - Y0) / Cell)); j < NY; j++) { if (garden && Y0 + (j + 0.5) * Cell > land.Foot + 44.5) break; Full[At(i, j, k)] = 0; }
+            }
     }
     // Grass on gentle ground and down to the water, bare rock where it is steep, and the water itself.
     void Clothe()

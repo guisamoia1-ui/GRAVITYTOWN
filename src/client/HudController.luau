@@ -179,8 +179,8 @@ function HudController.start()
 
 		if full then
 			put(phaseText, left, top + 4, length, 18, 17)
-			put(nextText, left, top + 23, 66, 20, 15)
-			put(countdownText, left + 66, top + 19, 84, 27, 28)
+			put(nextText, left, top + 23, 70, 20, 14)
+			put(countdownText, left + 71, top + 19, 80, 27, 27)
 			put(shelterText, right - 84, top + 24, 84, 18, 12)
 		else
 			local words = size.Y >= 38 -- the smallest bars have room for the figures only
