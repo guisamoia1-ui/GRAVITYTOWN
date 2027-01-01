@@ -4,12 +4,12 @@
   "sha256": "c9a0ce10c34e372d7b43dbb698fa233f2e61b8c7b4ecc71b2c5c938dbcd7d775"
  },
  "GT_B01_ORBITAL_COLOSSUS.blend": {
-  "bytes": 4890141,
-  "sha256": "8a6c06999db6db3d25f628a7192ef8a0c0063cb11531c28f338fb8a263d793c0"
+  "bytes": 4925499,
+  "sha256": "2253b024cc60e2975190a37d0cf903b479c31057dce0b70946e42c4f547df133"
  },
  "GT_B01_ORBITAL_COLOSSUS.json": {
-  "bytes": 81931,
-  "sha256": "eae289b128664395b06d35b5d248aab8114403df8c15290cf107600c2e6a0678"
+  "bytes": 82096,
+  "sha256": "71579e5f8bf0866d3173bff8b59a82bc908f71d1680ee946283ec7d4b7ccded4"
  },
  "GT_B01_ORBITAL_COLOSSUS.lod0.cfz": {
   "bytes": 1069147,
@@ -20,7 +20,7 @@
   "sha256": "337fbec4a036ef4e773de4ab6cc6e890cd89663ac4cd662c2d61ba90c8599e69"
  },
  "GT_B01_ORBITAL_COLOSSUS.lod2.cfz": {
-  "bytes": 203577,
-  "sha256": "c9d9851968e0f935ce20269511a07f6b8ea2d9ee0931380e0900e86fd8b1a89b"
+  "bytes": 234872,
+  "sha256": "79956dbc5af67871eda21032178fd6ce943bcd22daa19e7b9281940232b8501f"
  }
 }

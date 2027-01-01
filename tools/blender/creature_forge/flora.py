@@ -5,7 +5,7 @@ import numpy as np
 
 from mathutils import Vector
 
-from .forge import Chunk, arr, basis, curve, euler, join, lerp, noise, resample, unit
+from .forge import Chunk, Look, arr, basis, curve, euler, lerp, noise, resample, rgb, smoothstep, unit
 
 
 def frames(p, up=(0, 0, 1)):
@@ -83,7 +83,7 @@ def scatter(k, places, size, tints, slim=0.34, flat=True, seed=0):
     return c
 
 
-GREENS = [(1, 1, 1), (1.18, 1.12, 0.75), (0.78, 0.9, 0.85), (1.3, 1.22, 0.7), (0.9, 1.05, 0.9)]
+GREENS = [(1, 1, 1), (1.1, 1.06, 0.82), (0.8, 0.9, 0.88), (1.18, 1.12, 0.8), (0.9, 1.05, 0.9)]
 
 
 def foliage(k, centre, radius, count, size, tints=GREENS, heart=0.72, seed=0):
@@ -134,13 +134,13 @@ def fern(k, base, direction, up, length, width, pairs=9, droop=0.55, tint=(1, 1,
     tip = spine[-1]
     rib = k.tube(spine, np.linspace(width * 0.07, width * 0.02, len(spine)), 4, smooth=False)
     rib.tint = np.tile(arr(tint) * 0.8, (len(rib.v), 1))
-    return join([Chunk(leaf.v, leaf.f, angle=20), Chunk(rib.v, rib.f, angle=60)]) if False else [leaf, rib]
+    return [leaf, rib]
 
 
-def pad(k, at, normal, size, height=0.35, seed=0):
+def pad(k, at, normal, size, height=0.35, seed=0, sides=11):
     """A cushion of moss on a surface."""
-    b = k.ball((size, size * k.u(0.75, 1.1), size * height), 11)
-    b.roughen(size * 0.10, 2.6 / size, seed)
+    b = k.ball((size, size * k.u(0.75, 1.1), size * height), sides)
+    b.roughen(size * 0.13, 3.4 / size, seed)
     return b.turn(basis(unit(np.cross(arr(normal), (0.3, 0.9, 0.2))), normal)).move(at)
 
 
@@ -156,3 +156,46 @@ def shelf(k, at, out, size):
     c = k.lathe([(0, 0.34), (0.45, 0.32), (0.85, 0.2), (1.0, 0.02), (0.9, -0.08), (0.4, -0.12), (0, -0.2)], 14, angle=50)
     c.scale((size, size * 0.8, size * 0.8))
     return c.turn(f).move(at)
+
+
+def bigleaf(k, base, direction, up, length, half, bend=30.0, fold=0.3, tint=(1, 1, 1), point=0.62):
+    """One leaf with a keel, seen from both sides."""
+    f = basis(direction, up)
+    rows = (5, 4, 3)[k.lod]
+    v, t = [], []
+    for i in range(rows + 1):
+        q = i / rows
+        a = math.radians(bend) * q
+        c = arr(base) + f[:, 1] * length * (math.sin(a) / max(1e-6, math.radians(bend)) if abs(bend) > 0.1 else q) + f[:, 2] * length * (-(1 - math.cos(a)) / max(1e-6, math.radians(bend)) if abs(bend) > 0.1 else 0)
+        w = half * (math.sin(math.pi * (0.06 + 0.94 * q) ** point) + (0.12 if q < 1 else 0)) if q < 1 else 0.0
+        n = f[:, 2] * math.cos(a) + f[:, 1] * math.sin(a)
+        v += [c - f[:, 0] * w + n * w * fold, c, c + f[:, 0] * w + n * w * fold]
+        g = 0.78 + 0.3 * q
+        t += [arr(tint) * g * 1.06, arr(tint) * g * 0.8, arr(tint) * g * 1.06]
+    fs = []
+    for i in range(rows):
+        for j in (0, 1):
+            a, b = i * 3 + j, i * 3 + j + 1
+            q = [(a, b, b + 3, a + 3)] if i < rows - 1 else [(a, b, b + 3)] if j == 0 else [(a, b, a + 3)]
+            fs += q + [tuple(reversed(x)) for x in q]
+    c = Chunk(arr(v), fs, angle=25)
+    c.tint = arr(t)
+    return c
+
+
+def wood(moss=0.85, tile=5.0, bark="#614D3A", leaf="#55804A", glow="#F0A93C", freq=0.5):
+    """The four materials of the small creatures of the forest."""
+    def paint(p, n, c, ao, joint):
+        m = smoothstep(0.35, 0.95, n[:, 2]) * smoothstep(-0.25, 0.35, noise(p, freq, 5, 3))
+        return lerp(c, rgb("#6E8740"), (m * moss)[:, None])
+
+    return [
+        Look("Bark", bark, "#211911", "#AC9468", "bark", tile=tile, ao=1.0, edge=0.55, vary=0.12, rough=0.85, paint=paint),
+        Look("Moss", "#617F38", "#22331A", "#A3BF5C", "moss", tile=tile * 0.7, ao=0.9, edge=0.35, vary=0.14, rough=0.95),
+        Look("Leaf", leaf, "#1F3D22", "#A9C47C", None, ao=0.75, edge=0.0, vary=0.12, rough=0.8),
+        Look("Glow", glow, glow, glow, None, ao=0, edge=0, vary=0, glow=2.2),
+    ]
+
+
+DARK = rgb("#2A2018")
+PALE = rgb("#C99B5E")

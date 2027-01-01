@@ -1,0 +1,26 @@
+{
+ "GT_B02_ROOT_TITAN.anim.cfz": {
+  "bytes": 172023,
+  "sha256": "dfda8a36cc5dab72bbe22c28960335882ab8ed0c4e72d25cdcce274ed767842a"
+ },
+ "GT_B02_ROOT_TITAN.blend": {
+  "bytes": 6520066,
+  "sha256": "29af4f83853e0c4d9357794c72c428f5c25945633d38e3a8fa75c559c862c2e0"
+ },
+ "GT_B02_ROOT_TITAN.json": {
+  "bytes": 52337,
+  "sha256": "d4bfa93cf6eab47ea64379644cfb5b4d40cca6e11b0d9115c1ab137e7174a660"
+ },
+ "GT_B02_ROOT_TITAN.lod0.cfz": {
+  "bytes": 1874342,
+  "sha256": "b6ed3f554bf786068f683ddf0d0580e5813a1953851973eb97b98e1812c4a458"
+ },
+ "GT_B02_ROOT_TITAN.lod1.cfz": {
+  "bytes": 610727,
+  "sha256": "6a689deca73dae464d6604a3f651529d35ad94a483da78a3e0aeb790739347a7"
+ },
+ "GT_B02_ROOT_TITAN.lod2.cfz": {
+  "bytes": 224257,
+  "sha256": "b061f59a64ef20b062752b04de21d01599b5a972bd360cd8a7888a08591e0792"
+ }
+}

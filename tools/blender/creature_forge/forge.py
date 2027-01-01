@@ -957,6 +957,7 @@ class Look:
 
 class Creature:
     def __init__(self, ident, lod, seed, looks, reach=6.0):
+        self.ident = ident
         self.id, self.lod, self.seed, self.reach = ident, lod, seed, reach
         self.k = Kit(lod, seed)
         self.looks = {l.name: l for l in looks}
@@ -1071,6 +1072,49 @@ def sphere_rays(count):
     z = np.sqrt(1 - i / count)  # cosine weighted around +z
     r = np.sqrt(i / count)
     return np.stack([np.cos(phi) * r, np.sin(phi) * r, z], axis=1)
+
+
+BUDGET = {  # triangles by level of detail: (living body, what it hides in)
+    "boss": ((70000, 30000, 10000), (35000, 15000, 5000)),
+    "mini": ((15000, 6000, 2000), (12000, 4500, 1600)),
+}
+
+
+def trim(c, report=True):
+    """Holds a creature inside the budget of its level: closed stones and roots lose triangles, each in proportion.
+    Leaves, sheets with weights and very small pieces stay as they are."""
+    live, hide = BUDGET["boss" if "_B0" in c.ident else "mini"]
+    for dormant, limit in ((False, live[c.lod]), (True, hide[c.lod])):
+        group = [p for p in c.pieces if bool(p["dormant"]) == dormant]
+        have = sum(p["chunk"].tris() for p in group)
+        if have <= limit:
+            continue
+        soft = [p for p in group if p["chunk"].tint is None and p["chunk"].w is None and p["chunk"].tris() > 14 and c.looks[p["look"]].glow == 0]
+        size = {id(p): p["chunk"].tris() for p in soft}
+        fixed = have - sum(size.values())
+        ratio = (limit * 0.985 - fixed) / max(1, sum(size.values()))
+        floor = 0.3
+        small = {k for k, n in size.items() if n * ratio < 10}
+        for _ in range(4):  # what the small ones may not give, the others give
+            rest = sum(n for k, n in size.items() if k not in small)
+            r = (limit * 0.985 - fixed - 10 * len(small)) / max(1, rest)
+            more = {k for k, n in size.items() if k not in small and n * r < 10}
+            if not more:
+                break
+            small |= more
+        r = max(floor, r)
+        for p in soft:
+            old = p["chunk"]
+            n = size[id(p)]
+            new = decimate(old, max(10, int(n * r)))
+            if new is not old:
+                if old.fc is not None and len(old.fc):
+                    new.fc = np.tile(np.mean(np.asarray(old.fc), axis=0), (len(new.f), 1))
+                new.angle = max(old.angle, 50.0)
+                p["chunk"] = new
+        now = sum(p["chunk"].tris() for p in group)
+        if report:
+            print(f"  trim LOD{c.lod} {'dormant' if dormant else 'live'}: {have} -> {now} (limit {limit}, ratio {r:.2f})", flush=True)
 
 
 def bake(c, rays=20, report=True):

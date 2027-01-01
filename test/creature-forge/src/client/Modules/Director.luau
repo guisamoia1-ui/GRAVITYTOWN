@@ -17,7 +17,10 @@ local function say(text: string)
 end
 
 local function box(info: any, clip: string): (Vector3, Vector3)
-	local b = info.bounds.swept[clip] or info.bounds.active
+	local b = info.bounds.swept[clip]
+	if not b or info.bounds.active.hi[2] < 20 then -- the small ones: the body alone, without the tree or the mound it left
+		b = info.bounds.active
+	end
 	local lo, hi = Vector3.new(b.lo[1], b.lo[2], b.lo[3]), Vector3.new(b.hi[1], b.hi[2], b.hi[3])
 	return (lo + hi) / 2, hi - lo
 end
@@ -82,7 +85,7 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 	local centre = if site.boss then height * 0.47 else height * 0.55
 	local goal = Vector3.new(0, centre, if site.boss then 0 else -4)
 	take(function(_t)
-		return root.Position + side, site.at + goal, if site.boss then 70 else 52
+		return root.Position + side, site.at + (site.gaze or goal), if site.boss then 70 elseif site.gaze then 36 else 52
 	end)
 	local connection = RunService.PreRender:Connect(function()
 		local from, to, fov = shot(os.clock() - began)
@@ -108,9 +111,15 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 			if state == "WATCHING" and not committed then
 				committed = true
 				say(`{site.id} {mode} watching`)
-				task.wait(if fast then 1 else 2)
+				task.wait(if fast then 0.6 else 1.2)
 				local volume = site.commit
 				if volume then
+					local eye = site.at + (site.gaze or goal)
+					take(function(t) -- through the passage: from the one who hides to the one who stands
+						local k = math.clamp((t - 2) / 3, 0, 1)
+						k = k * k * (3 - 2 * k)
+						return root.Position + side, eye:Lerp(site.at + goal, k), 70 + 12 * k
+					end)
 					humanoid:MoveTo(site.at + volume.at * Vector3.new(1, 0, 1) + Vector3.new(0, 0, volume.size.Z * 0.35))
 				end
 				limit = os.clock() + 30
@@ -119,14 +128,15 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 	end
 	say(`{site.id} {mode} ready`)
 	local middle, size = box(info, "ReadyIdle")
-	local far = fit(size, 50) + size.Z * 0.35
+	local lens = if site.commit then 75 else 50 -- between the trees there is less room
+	local far = fit(size, lens) + (if site.commit then 0 else size.Z * 0.35)
 	local heart = site.at + middle * Vector3.new(0.5, 1, 0.5)
 	local low = math.max(3, height * 0.10)
 	local seconds = if site.boss then 5 else 4
 	if not moves then
 	take(function(t)
-		local a = math.rad(12 + 50 * math.min(1, t / seconds))
-		return heart + Vector3.new(math.sin(a) * far, low - middle.Y + height * 0.12, math.cos(a) * far), heart, 50
+		local a = math.rad(if site.commit then 4 + 20 * math.min(1, t / seconds) else 12 + 50 * math.min(1, t / seconds))
+		return heart + Vector3.new(math.sin(a) * far, low - middle.Y + height * 0.12, math.cos(a) * far), heart, lens
 	end)
 	task.wait(seconds)
 	end
@@ -135,15 +145,15 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 		say(`{site.id} {mode} walk`)
 		take(function()
 			local at = one.puppet.root.Position
-			local a = math.rad(58)
-			return at + Vector3.new(math.sin(a) * far * 1.02, height * 0.28, math.cos(a) * far * 1.02), at + Vector3.new(0, middle.Y * 0.92, 0), 50
+			local a = math.rad(if site.commit then 16 else 58)
+			return at + Vector3.new(math.sin(a) * far * 1.02, height * 0.28, math.cos(a) * far * 1.02), at + Vector3.new(0, middle.Y * 0.92, 0), lens
 		end)
 		task.wait(if site.boss then 6 else 3.2)
 		ask("Demo", "Action")
 		say(`{site.id} {mode} action`)
 		take(function()
-			local a = math.rad(-34)
-			return heart + Vector3.new(math.sin(a) * far * 1.08, height * 0.02, math.cos(a) * far * 1.08), heart, 50
+			local a = math.rad(if site.commit then 12 else -34)
+			return heart + Vector3.new(math.sin(a) * far * 1.08, height * 0.02, math.cos(a) * far * 1.08), heart, lens
 		end)
 		local clips = info.clips
 		task.wait(clips.TelegraphPreview.seconds + clips.ActionPreview.seconds + clips.Recovery.seconds)

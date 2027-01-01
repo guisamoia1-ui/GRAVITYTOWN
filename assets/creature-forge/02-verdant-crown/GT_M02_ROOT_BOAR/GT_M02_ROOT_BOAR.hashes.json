@@ -1,0 +1,26 @@
+{
+ "GT_M02_ROOT_BOAR.anim.cfz": {
+  "bytes": 93247,
+  "sha256": "a5a680b7cbf6b2689e99dcc275958b75cf4a604863aca5250eb91b2d30ee9a76"
+ },
+ "GT_M02_ROOT_BOAR.blend": {
+  "bytes": 1975293,
+  "sha256": "a1d3e6da6582bf2f53c958c7fbbf6be6205a21bbe179b73930e22b1193c953ce"
+ },
+ "GT_M02_ROOT_BOAR.json": {
+  "bytes": 32978,
+  "sha256": "7202081e1584dd8fc5b434884f83f5be8ded82080630ddb7fdd7f2c53cf7afd8"
+ },
+ "GT_M02_ROOT_BOAR.lod0.cfz": {
+  "bytes": 442213,
+  "sha256": "e797542ac00ed3e04a2e6e3aeacc254b04d073eb23e8656a1422753f5ccaa62e"
+ },
+ "GT_M02_ROOT_BOAR.lod1.cfz": {
+  "bytes": 214878,
+  "sha256": "2f627032a4ce8c0f741638c1ffa5909a0d1f6c66093c56ae2e7d58d39cfa0262"
+ },
+ "GT_M02_ROOT_BOAR.lod2.cfz": {
+  "bytes": 81570,
+  "sha256": "57b106aada0d9ba7b9d1e64112caa99223b73cf8ab07a497d7999451d29aa7e1"
+ }
+}

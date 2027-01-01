@@ -1,0 +1,26 @@
+{
+ "GT_M02_HOLLOW_LYNX.anim.cfz": {
+  "bytes": 87675,
+  "sha256": "b7fe3161ea4930fcaaa71b54d3a474e442bebcfb80754eb23acb5100067d64fc"
+ },
+ "GT_M02_HOLLOW_LYNX.blend": {
+  "bytes": 2237399,
+  "sha256": "0402afb924b17d05a6dd0bd66ffdf33e1acad08b80e0393d6a5175a652272454"
+ },
+ "GT_M02_HOLLOW_LYNX.json": {
+  "bytes": 29420,
+  "sha256": "22d1aa2f6bff3fcc83e9437d2413eedcd5b82b62a1d4916bae268a952cc459b5"
+ },
+ "GT_M02_HOLLOW_LYNX.lod0.cfz": {
+  "bytes": 503883,
+  "sha256": "8a3dc38cc25fa7521d235eb45ac86d1d20f976d825204e551204684e9ce6ebff"
+ },
+ "GT_M02_HOLLOW_LYNX.lod1.cfz": {
+  "bytes": 232297,
+  "sha256": "84bcbb1bd9a01bbc732cfb3424386e99302e44c78ff554ff32a8fd4ca79efed9"
+ },
+ "GT_M02_HOLLOW_LYNX.lod2.cfz": {
+  "bytes": 85153,
+  "sha256": "838168d2c9e61f15df8754391c04be636f573178146bc49b9a061ba36973c1cf"
+ }
+}

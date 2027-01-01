@@ -57,6 +57,7 @@ def make(ident, lod, rays=20):
     t = time.time()
     c = forge.Creature(ident, lod, module.SEED, module.looks(), reach=module.REACH)
     module.build(c)
+    forge.trim(c)
     t1 = time.time()
     parts = forge.bake(c, rays=rays)
     print(f"  built in {t1 - t:.1f} s, baked in {time.time() - t1:.1f} s", flush=True)
@@ -86,7 +87,7 @@ def main():
     args = sys.argv[sys.argv.index("--") + 1:]
     if args[0] == "textures":
         from creature_forge import textures
-        textures.pack(os.path.join(os.path.dirname(os.path.dirname(ROOT)), "assets", "creature-forge", "textures"))
+        textures.pack(os.path.join(os.path.dirname(os.path.dirname(ROOT)), "assets", "creature-forge", "textures"), args[1:])
         return
     what, ident = args[0], find(args[1])
     if what == "build":
@@ -120,7 +121,7 @@ def main():
         stage.sheet(paths, min(2, len(paths)), os.path.join(out, f"{ident}_look.png"))
     elif what == "clip":
         clips = {x.name: x for x in module.clips(rig)}
-        actor = stage.Actor(parts, c.looks, rig)
+        actor = stage.Actor(live if "--bare" in args else parts, c.looks, rig)
         stage.avatar(at=getattr(module, "AVATAR", (lo[0] * 0.55, lo[1] - size * 0.5, 0)))
         baked = clips[args[2]].bake()
         for name in option(args, "--view", "hero").split(","):

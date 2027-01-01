@@ -157,12 +157,14 @@ def bark():
     u = x * n + wob * 0.20 + base * 0.10
     ridge = np.abs(((u % 1) * 2) - 1)  # 0 in the middle of a ridge, 1 in the furrow
     fib = spectral(43, 1.0, low=8, high=180, stretch=(0.45, 7))
-    _, _, b, cell = worley(44, 9, stretch=(1, 0.45), warp=0.02)
-    brk = lines(b, 0.05)
-    h = (1 - ridge ** 2.2) * 3.4 + fib * 0.35 - brk * 1.5 + base * 0.5
-    furrow = c01((ridge - 0.62) / 0.38)
-    tone = np.clip(-furrow * 0.75 - brk * 0.35 + c01(fib * 0.12 + 0.02) + (1 - ridge) * 0.10, -1, 1)
-    return slope(h, 0.75), c01(0.82 + fib * 0.03 + furrow * 0.1), tone
+    _, _, b, cell = worley(44, 7, stretch=(1, 0.45), warp=0.03)
+    deep = c01(spectral(45, 2.2, low=0, high=9) * 0.55 + 0.62)  # a furrow opens and closes along the trunk
+    soft = spectral(46, 2.4, low=0, high=7)
+    brk = lines(b, 0.045) * c01(1.2 - deep)
+    h = (1 - ridge ** 2.4) * 3.0 * (0.45 + 0.55 * deep) + fib * 0.34 - brk * 0.9 + base * 0.5
+    furrow = c01((ridge - 0.66) / 0.34) * deep
+    tone = np.clip(-furrow * 0.46 - brk * 0.16 + fib * 0.10 + (1 - ridge) * 0.10 + soft * 0.10, -1, 1)
+    return slope(h, 0.7), c01(0.84 + fib * 0.03 + furrow * 0.08), tone
 
 
 def moss():
@@ -298,7 +300,7 @@ TABLE = {
     "ivory": (ivory, "#4A4238", "#FFF9EA", 0.0, 0.0),
     "brass": (brass, "#3B3527", "#FFE9B8", 1.0, 1.2),
     "deepstone": (deepstone, "#10141B", "#8996A6", 0.0, 0.0),
-    "bark": (bark, "#1E1610", "#B59A74", 0.0, 0.0),
+    "bark": (bark, "#241C15", "#B8A382", 0.0, 0.0),
     "moss": (moss, "#16241A", "#B9D07F", 0.0, 0.0),
     "reef": (reef, "#3A3A44", "#FFF4E2", 0.0, 0.0),
     "hide": (hide, "#0B2436", "#C9F2E4", 0.0, 0.0),
@@ -342,7 +344,7 @@ def images(name, folder):
     pictures.save(os.path.join(folder, f"{name}_metal.png"), (255 * metal * np.clip(1 + np.minimum(tone, 0) * loss, 0, 1))[..., None])
 
 
-def pack(folder):
+def pack(folder, only=()):
     """The planes of every texture for the game (delta along each row, zstd) and the ordinary pictures beside them."""
     import json
     import zstandard

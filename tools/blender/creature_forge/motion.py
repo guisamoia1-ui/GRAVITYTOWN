@@ -493,3 +493,26 @@ def hold(clip, pose, glow=None):
     for channel, v in (glow or {}).items():
         clip.light(0, channel, v)
     return clip
+
+
+def aim(rig, pose, joint, point, goal, move="Pelvis"):
+    """The pose with `move` (a child of the root) shifted, so that `point`, given at rest and carried by `joint`, lies at `goal`."""
+    q, p = np.tile([1.0, 0, 0, 0], (len(rig.order), 1)), np.zeros((len(rig.order), 3))
+    for n, v in pose.items():
+        i = rig.index[n]
+        q[i] = q_euler(v[:3])
+        p[i] = v[3:6] if len(v) > 3 else (0, 0, 0)
+    R, T = rig.solve(q, p)
+    i = rig.index[joint]
+    at = T[i] + R[i] @ (np.array(point, float) - rig.pivot[i])
+    v = tuple(pose.get(move, (0, 0, 0)))
+    v = v + (0, 0, 0) if len(v) == 3 else v
+    return dict(pose, **{move: v[:3] + tuple(np.array(v[3:6]) + np.array(goal, float) - at)})
+
+
+def tilt(angle, degrees):
+    """Euler turn that lets something at `angle` (degrees around z) fall outwards."""
+    a, b = math.radians(angle), math.radians(degrees)
+    t = np.array([-math.sin(a), math.cos(a), 0.0])
+    k = np.array([[0, 0, t[1]], [0, 0, -t[0]], [-t[1], t[0], 0]])
+    return m_euler(np.eye(3) + math.sin(b) * k + (1 - math.cos(b)) * (k @ k))

@@ -4,12 +4,12 @@
   "sha256": "707ddcfca05a00f9d38290f28b2f26082ad28bed1d81d2df2859791c4d8c77b1"
  },
  "GT_M01_ANCHOR_GARGOYLE.blend": {
-  "bytes": 1168624,
-  "sha256": "1dfbb3a18a0974bdb7aa762f350c150aa31ed91d1dff4172c73c9a803fb46284"
+  "bytes": 1158161,
+  "sha256": "b5a6f3792e9fd1e294aefe0e80ad456efb1b223b5fb7fbac00caaa7b7c73f099"
  },
  "GT_M01_ANCHOR_GARGOYLE.json": {
-  "bytes": 34316,
-  "sha256": "9c0e97e915435ed75d5df2464a94cb998b3c76923bd3c33a42931a5d2163208b"
+  "bytes": 34475,
+  "sha256": "990c9d694cab4204ab0d18913dc9f1566ff33d47aff7a2d8dbacdbb79d2c2389"
  },
  "GT_M01_ANCHOR_GARGOYLE.lod0.cfz": {
   "bytes": 200988,
@@ -20,7 +20,7 @@
   "sha256": "f1464e73b6a77aebd067545902ec81f695e6aff0357217648014a1609d3f24f5"
  },
  "GT_M01_ANCHOR_GARGOYLE.lod2.cfz": {
-  "bytes": 51550,
-  "sha256": "15bcc225d626e0c8ea1c50af5d6abeecead47a7c3c0fad92dbb16ba129dfa17b"
+  "bytes": 49658,
+  "sha256": "5bb9e93fbd7efc42c5baf44d002542897df5c0b0887451e04f8fb61147e61f84"
  }
 }
