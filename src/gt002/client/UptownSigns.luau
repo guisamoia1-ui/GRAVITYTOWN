@@ -51,6 +51,8 @@ local function decorate(sign: Instance)
 		if style == "floor" then -- words one walks over
 			gui.Face = Enum.NormalId.Top
 			gui.MaxDistance = 110
+		elseif style == "way" then -- the arm of a signpost: there are many, and each is for who stands in that square
+			gui.MaxDistance = 75
 		end
 		engrave(gui, UptownStrings.get(key), style)
 		gui.Parent = sign

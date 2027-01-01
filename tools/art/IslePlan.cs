@@ -33,6 +33,7 @@ public partial class WardPlan
         if (ArtFolder == null) throw new InvalidOperationException("WardPlan.ArtFolder is not set"); Land = Isle.Of(ArtFolder);
         foreach (IsleNode n in Land.Nodes.Values) if (n.Ward == Id) PlaceOf(n); foreach (IsleStreet s in Land.Streets) if (s.Ward == Id) StreetPieces(s);
         foreach (IsleLot l in Land.Lots) if (l.Ward == Id) LotPieces(l); foreach (Dictionary<string, object> h in Land.Halls) if (Str(h, "ward", "") == Id) HallPieces(h);
+        Wayside();
         foreach (IsleStreet s in Land.Streets) { GateOf(s, s.From, false); GateOf(s, s.To, true); }
         foreach (IsleNode n in Land.Nodes.Values) if (n.Ward == Id) FurnishPlace(n); foreach (IsleStreet s in Land.Streets) if (s.Ward == Id) FurnishStreet(s);
         Wild(); Rims(); Falls(); BoundsOfIsle(); Here(0, 0, 0, 0);
@@ -254,10 +255,66 @@ public partial class WardPlan
         string center = Str(n.O, "center", ""); double turn = Num(n.O, "turn", 0); Here(n.X, n.Y, n.Z, turn); if (center != "" && center != "Compass") Module(center, 0, 0, 0, 0, null); double inner = n.R - 10, open = inner - 3.5; bool big = n.R > 40; string[] cast; if (!Casts.TryGetValue(n.Id, out cast)) cast = new string[] { "OrbitLamp Ring Bench PlanterRound" };
         Around(n, cast[0], big ? n.R > 60 ? 24 : 18 : 12, 0.5, delegate(double g) { return Covered(n, g) ? open : n.R - 3; }); bool axis = cast.Length > 2 && cast[2] != ""; if (cast.Length > 1) Around(n, cast[1], 8, axis ? 0 : 0.25, delegate(double g) { return open * 0.62; }); if (axis) Around(n, cast[2], 8, 0.5, delegate(double g) { return open * 0.8; });
         object[][] spots; if (Spots.TryGetValue(n.Id, out spots)) foreach (object[] o in spots) { double g = (double)o[1] * Math.PI / 180, look = (double)o[3] * Math.PI / 180, r = (double)o[2]; Set((string)o[0], n.X + Math.Cos(g) * r, n.Y, n.Z + Math.Sin(g) * r, TurnTo(Math.Cos(look), Math.Sin(look)), Room((string)o[0])); }
-        if (n.Id == "ARENA") Terrace(n);
+        if (n.Id == "ARENA") Terrace(n); Signpost(n);
         // green that hangs over the rim where the ground falls away
         int m = Math.Max(6, (int)(n.R * 2 * Math.PI / 19)); for (int i = 0; i < m; i++) { double g = (i + 0.35) * 2 * Math.PI / m, x = Math.Cos(g), z = Math.Sin(g); if (Mouth(n, g, n.R, 7) == null) Drape(n.X + x * (n.R + 0.5), n.Y - 0.5, n.Z + z * (n.R + 0.5), x, z, i + n.Id.Length); }
     }
+    // The stones that project an orbit and what takes one there (board GT-P03-POI-01). Where they stand is also in ExplorationRules.Stones.
+    void Wayside()
+    {
+        // The hook takes straight edges: four bars across a round floor give it eight of them, close under the rim.
+        Action<double, double, double, double, double> rim = delegate(double x, double y, double z, double top, double r) { for (int i = 0; i < 4; i++) { Here(x, y, z, i * 45); Box("BOX", "HookTop", -r * 0.94, r * 0.94, top - 1.4, top, -r * 0.34, r * 0.34, null); } };
+        if (Id == "ARCHIVE_HILL")
+        {
+            Here(-184, 171.2, -378, 0); Module("StoneRound", 0, 0, 0, 0, null); Module("OrbitStone", 0, 0.3, 0, 0, null);
+            Here(-180.6, 171.5, -381.6, TurnTo(0.72, -0.69)); Module("SkyScope", 0, 0, 0, 0, null); // it looks at the Heart
+            foreach (double[] p in new double[][] { new double[] { -195, -369.5 }, new double[] { -190.5, -387.5 } }) OnGround("OrbitLamp", p[0], p[1], 0);
+            OnGround("Bench", -194.5, -377.5, TurnTo(1, -0.1)); foreach (double[] p in new double[][] { new double[] { -198.5, -382 }, new double[] { -199, -373 }, new double[] { -187, -366.5 }, new double[] { -196, -387.5 } }) OnGround("Hydrangea", p[0], p[1], p[0] * 7);
+        }
+        else if (Id == "TRAMSHED") { Here(300, 181.6, -92, 0); Module("StonePerch", 0, 0, 0, 0, null); Module("OrbitStone", 0, 0, 0, 0, null); rim(300, 181.6, -92, 0, 5.8); }
+        else if (Id == "RIGGERS_REST") { Here(404, 166, -163, 0); Module("RiggerMast", 0, 0, 0, 0, null); Module("OrbitStone", 0, 32, 0, 0, null); rim(404, 166, -163, 32, 5.8); rim(404, 166, -163, 17, 7.2); }
+        else if (Id == "KITE_GREEN")
+        {
+            Here(-741.5, 216.2, -497, 90); Module("RockIsletB", 0, 0, 0, 0, null); Module("StoneRound", 1.5, 0.1, 1, 0, null); Module("OrbitStone", 1.5, 0.4, 1, 0, null); Box("BOX", "HookTop", -5.5, 5.5, -1.6, 0, 10.5, 13.9, null);
+            Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(-728, 226, -497, 0, false), X = 36, Y = 34, Z = 34 });
+            foreach (double z in new double[] { -488.5, -506 }) { Here(-706.5, z < -500 ? 219.6 : 216.4, z, 0); Module("RoofMark", 0, 0, 0, 0, null); } // from between the two one leaps
+        }
+        else if (Id == "LONG_PIER")
+        {
+            Here(286, 261.6, -1140, 0); Module("OrbitStone", 0, 0, 0, 0, null);
+            Here(300, 261.6, -1160.4, 0); Module("ShipGate", 0, 0, 0, 0, null); Run(new object[] { "sign", "sign.closed", 0.0, 2.35, 0.14, 180.0, 4.2, 1.7, Said("style", "board") });
+            foreach (double x in new double[] { 316.5, 274 }) { double dx = x - 300, dz = -24, l = Math.Sqrt(dx * dx + dz * dz); Here(300 + dx / l * 31, 261.6, -1126 + dz / l * 31, TurnTo(dx, dz)); Module("SkyScope", 0, 0, 0, 0, null); }
+        }
+        else if (Id == "WHITE_STAIRS") { Here(-8, 145, -393, 0); Module("OrbitStoneUnder", 0, 0, 0, 0, null); Run(new object[] { "bring", "OrbitEcho" }); Run(new object[] { "bring", "OrbitHoop" }); }
+    }
+
+    // A thing on the meadow: as deep as the ground is there.
+    void OnGround(string what, double x, double z, double turn) { Here(x, Land.HeightAt(x, z), z, turn); Module(what, 0, 0, 0, 0, null); }
+
+    // One signpost for every square, where no street is in its way: an arm for each street, with the name of the square it leads to, and
+    // one for what lies beside it. It stands so that one sees it on coming in, and never on the axis of a street.
+    static readonly Dictionary<string, object[][]> WaysTo = new Dictionary<string, object[][]> {
+        { "ARCH", new object[][] { new object[] { "way.LOOKOUT", -184.0, -378.0 } } }, { "TRAM", new object[][] { new object[] { "way.ROOF", 290.0, -92.0 } } }, { "RIGGERS", new object[][] { new object[] { "way.MAST", 404.0, -163.0 } } },
+        { "KITE", new object[][] { new object[] { "way.RIM", -706.0, -497.0 } } }, { "PIER", new object[][] { new object[] { "way.SKYPORT", 300.0, -1092.0 } } }, { "ORBIT", new object[][] { new object[] { "way.SKYLINE", 82.0, -368.0 } } },
+        { "BOND", new object[][] { new object[] { "way.SKYLINE", 235.5, -346.9 } } }, { "INST", new object[][] { new object[] { "way.INSTITUTE", 440.0, -430.0 }, new object[] { "way.SKYLINE", 379.0, -420.0 } } } };
+    void Signpost(IsleNode n)
+    {
+        List<object[]> arms = new List<object[]>(); foreach (IsleArm a in n.Arms) { IsleNode to = a.End ? a.Street.From : a.Street.To; arms.Add(new object[] { "ex." + to.Id, n.X + Math.Cos(a.Angle) * (n.R + 6), n.Z + Math.Sin(a.Angle) * (n.R + 6) }); }
+        object[][] more; if (WaysTo.TryGetValue(n.Id, out more)) arms.AddRange(more); if (arms.Count == 0) return;
+        double best = -1e9, bx = 0, bz = 0; foreach (double share in new double[] { 0.55, 0.68, 0.8 }) for (int i = 0; i < 36; i++)
+        {
+            double g = i * Math.PI / 18, r = (n.R - 10) * share, x = n.X + Math.Cos(g) * r, z = n.Z + Math.Sin(g) * r, side = 99; if (!Free(x, n.Y, z, 2.2) || NearReturn(n, x, z)) continue;
+            foreach (object[] a in arms) { double ax = (double)a[1] - n.X, az = (double)a[2] - n.Z, l = Math.Sqrt(ax * ax + az * az), along = ((x - n.X) * ax + (z - n.Z) * az) / l; if (along > 0) side = Math.Min(side, Math.Abs((x - n.X) * az - (z - n.Z) * ax) / l); }
+            double worth = Math.Min(side, 11) - share * 3; if (worth > best) { best = worth; bx = x; bz = z; }
+        }
+        if (best < -1e8) return; Here(bx, n.Y, bz, 0); Module("WayPost", 0, 0, 0, 0, null);
+        for (int i = 0; i < arms.Count; i++)
+        {
+            Here(bx, n.Y + 9.6 - i * 1.3, bz, TurnTo((double)arms[i][1] - bx, (double)arms[i][2] - bz) - 90); Module("WayArm", 0, 0, 0, 0, null);
+            foreach (double s in new double[] { -1, 1 }) Run(new object[] { "sign", arms[i][0], 2.75, 0.0, s * 0.235, s > 0 ? 180.0 : 0.0, 4.4, 0.8, Said("style", "way") });
+        }
+    }
+
     // The terrace of the training guardian (board GT-P03-BOSS-01): who waits there, the line its leap never crosses (CreatureRules: 23 that
     // it goes from the middle, and not quite 5 that it hits), and two towers to catch one's breath on.
     void Terrace(IsleNode n)

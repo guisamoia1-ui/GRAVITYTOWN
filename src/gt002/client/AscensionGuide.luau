@@ -84,6 +84,10 @@ end
 local function promptAt(position: Vector3, isFree: boolean, learns: boolean, step: number): FieldGuide.Request?
 	if (position - ExplorationRules.StarMap.at).Magnitude < ExplorationRules.StarMap.reach then
 		return { action = "READ_MAP", id = "STARMAP" }
+	end
+	local stone = ExplorationRules.stoneAt(position)
+	if stone and step > 2 then -- also in the middle of something else: it asks for a moment only
+		return { action = "READ_STONE", id = stone.id }
 	elseif not isFree then
 		return nil
 	elseif PulseRules.isInside(position) then
@@ -285,12 +289,16 @@ local function mastery(flags: { [string]: number }): FieldGuide.Lead?
 		return lead(`trial/{wanted}`, EncounterRules.List[wanted].gate, `mastery.{wanted}`, nil, false, false)
 	elseif wanted then
 		for _, entry in ExplorationRules.Entries do
-			if entry.id == wanted and entry.group ~= "TRIAL" and entry.at then
-				if ExplorationRules.has(flags, entry) and entry.group == "PLACE" then
+			local at = ExplorationRules.leadOf(flags, entry)
+			if entry.id == wanted and entry.group ~= "TRIAL" and at then
+				if ExplorationRules.has(flags, entry) and (entry.group == "PLACE" or entry.group == "STONE") then
 					AscensionGuide.wants = nil -- arrived
 					break
 				end
-				local result = lead(`place/{wanted}`, entry.at, "explore.lead", { name = UptownStrings.get(`ex.{wanted}`) }, false, false)
+				local result = lead(`place/{wanted}`, at, "explore.lead", { name = UptownStrings.get(`ex.{wanted}`) }, false, false)
+				if entry.group == "STONE" then
+					result.hintKey = `ex.{wanted}.hint` -- what it takes to get there
+				end
 				result.pointKey = `ex.{wanted}`
 				return result
 			end

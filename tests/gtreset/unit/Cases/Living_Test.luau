@@ -112,6 +112,52 @@ return function(t: any)
 		expect.equal(Preparation.of({ flags = flags, upgrades = {}, deliveries = 0 }).index, Preparation.of({ flags = {}, upgrades = {}, deliveries = 0 }).index)
 	end)
 
+	test("a stone is read from its own floor, and the one on the ceiling only by who stands on the ceiling", function()
+		expect.equal(#ExplorationRules.Stones, 6)
+		local flags: { [string]: number } = {}
+		for _, stone in ExplorationRules.Stones do
+			local off = Vector3.new(0, if stone.up then -3 else 3, 0)
+			local here = ExplorationRules.stoneAt(stone.at + off + Vector3.new(2.5, 0, 0))
+			expect.equal(if here then here.id else nil, stone.id)
+			expect.equal(ExplorationRules.stoneAt(stone.at - off), nil)
+			expect.equal(ExplorationRules.stoneAt(stone.at + off * 4), nil)
+			expect.equal(ExplorationRules.stoneAt(stone.at + off + Vector3.new(0, 0, 9)), nil)
+			expect.equal(ExplorationRules.note(flags, stone.id), true)
+			expect.equal(ExplorationRules.note(flags, stone.id), false)
+			for _, key in { "", ".hint", ".title", ".line" } do
+				expect.truthy(UptownStrings.get(`ex.{stone.id}{key}`) ~= `ex.{stone.id}{key}`)
+			end
+		end
+		expect.equal((ExplorationRules.count(flags, "STONE")), 6)
+		expect.equal(ExplorationRules.title(flags), "title.ORBITS")
+		expect.equal(Preparation.of({ flags = flags, upgrades = {}, deliveries = 0 }).index, Preparation.of({ flags = {}, upgrades = {}, deliveries = 0 }).index)
+	end)
+
+	test("the page leads to a stone only once the old map was read, and to a square always", function()
+		for _, entry in ExplorationRules.Entries do
+			if entry.group == "STONE" then
+				expect.equal(ExplorationRules.leadOf({}, entry), nil)
+				expect.equal(ExplorationRules.leadOf({ [ExplorationRules.key("STARMAP")] = 1 }, entry), entry.at)
+			elseif entry.group == "PLACE" then
+				expect.equal(ExplorationRules.leadOf({}, entry), entry.at)
+			end
+		end
+	end)
+
+	test("whoever had found everything before there were stones keeps the title", function()
+		local flags: { [string]: number } = { ["fight.driftling"] = 1, ["fight.guardian.solo"] = 1, ["fight.guardian.team"] = 1, [ExplorationRules.PULSE] = 1 }
+		for _, trial in TrainingRules.Modes do
+			TrainingRules.note(flags, trial, 20, "GOLD")
+		end
+		for _, entry in ExplorationRules.Entries do
+			if entry.group == "PLACE" or entry.group == "FIND" then
+				ExplorationRules.note(flags, entry.id)
+			end
+		end
+		expect.equal((ExplorationRules.count(flags, "STONE")), 0)
+		expect.equal(ExplorationRules.title(flags), "title.ISLAND")
+	end)
+
 	test("everything on the page has a name", function()
 		for _, entry in ExplorationRules.Entries do
 			expect.truthy(UptownStrings.get(`ex.{entry.id}`) ~= `ex.{entry.id}`)

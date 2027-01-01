@@ -14,6 +14,7 @@ local LocalField = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForC
 local Strings = require(ReplicatedStorage.GravityLab:WaitForChild("Strings"))
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local CreatureRules = require(GravityTown:WaitForChild("CreatureRules"))
+local ExplorationRules = require(GravityTown:WaitForChild("ExplorationRules"))
 local PulseRules = require(GravityTown:WaitForChild("PulseRules"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
@@ -221,7 +222,8 @@ local function hear(say: Say, word: (string, Color3) -> (), flash: () -> ())
 			say(string.upper(UptownStrings.get(`ex.{data.id}`)), UptownStrings.get(`explore.found.{data.group}`, words), true, Toasts.SECONDS.good)
 		elseif kind == "LOOKED" then
 			Audio.play("PAGE")
-			say(UptownStrings.get("starmap.title"), UptownStrings.get("starmap.line"), true, Toasts.SECONDS.long)
+			local key = if data.id == "STARMAP" then "starmap" else `ex.{data.id}`
+			say(UptownStrings.get(`{key}.title`), UptownStrings.get(`{key}.line`), true, Toasts.SECONDS.long)
 		elseif kind == "ROOF" then
 			if data.event == "MARK" then
 				TrialMarks.take()
@@ -373,7 +375,12 @@ function AdventureHud.create(gui: ScreenGui, say: Say, newAction: NewAction): (t
 		if FieldGauge.title then
 			local snapshot = Courier.getSnapshot() :: any
 			local ofPulse = snapshot ~= nil and snapshot.field ~= nil and snapshot.field.pulse ~= nil
-			FieldGauge.title.Text = if ofPulse then UptownStrings.get("pulse.near") else Strings.get("field.title")
+			local character = Players.LocalPlayer.Character
+			local root = if character then character:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+			FieldGauge.title.Text = if ofPulse
+				then UptownStrings.get("pulse.near")
+				elseif root and ExplorationRules.isUnder(root.Position) then UptownStrings.get("under.title")
+				else Strings.get("field.title")
 		end
 		local hurt = math.clamp(1 - (os.clock() - hurtAt) / EDGE_SECONDS, 0, 1)
 		for _, edge in edges do

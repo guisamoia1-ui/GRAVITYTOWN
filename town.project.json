@@ -112,6 +112,7 @@
       "ReturnTestServer": { "$path": "tests/gtreset/integration/ReturnServer.server.luau" },
       "LivingTestServer": { "$path": "tests/gtreset/integration/LivingServer.server.luau" },
       "LinesTestServer": { "$path": "tests/gtreset/integration/LinesServer.server.luau" },
+      "StonesTestServer": { "$path": "tests/gtreset/integration/StonesServer.server.luau" },
       "WorldTestServer": { "$path": "tests/gtw/integration/WorldServer.server.luau" },
         "WorldTestHands": { "$path": "tests/gtw/integration/WorldHands.luau" }
     },
@@ -158,6 +159,7 @@
         "PartyTestClient": { "$path": "tests/gtreset/integration/PartyClient.client.luau" },
         "LivingTestClient": { "$path": "tests/gtreset/integration/LivingClient.client.luau" },
         "LinesTestClient": { "$path": "tests/gtreset/integration/LinesClient.client.luau" },
+        "StonesTestClient": { "$path": "tests/gtreset/integration/StonesClient.client.luau" },
         "WorldTestClient": { "$path": "tests/gtw/integration/WorldClient.client.luau" },
         "WorldTestKit": { "$path": "tests/gtw/integration/WorldKit.luau" },
         "WorldTestScenes": { "$path": "tests/gtw/integration/Scenes", "FLOW": { "$path": "tests/gtb/integration/Scenes/FLOW.luau" }, "HOOK": { "$path": "tests/gtb/integration/Scenes/HOOK.luau" }, "HARNESS": { "$path": "tests/gtb/integration/Scenes/HARNESS.luau" }, "CONVERGENCE": { "$path": "tests/gtb/integration/Scenes/CONVERGENCE.luau" } },

@@ -1,7 +1,8 @@
 --!strict
 -- Discovery: writes down what somebody has found on Gravity Town (ExplorationRules), and runs the way over the roofs of the
 -- west. It looks twice a second where every avatar is that the server simulates; a client can only ask to look at the old
--- map in the gallery, and is asked back how near it stands. Nothing here pays credits or makes anybody stronger.
+-- map in the gallery or to read a stone, and the server looks where it stands. Nothing here pays credits or makes anybody
+-- stronger.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -120,6 +121,21 @@ function Discovery.start()
 		end
 		CourierService.tell(player, "LOOKED", { id = id })
 		found(player, account, id, "FIND")
+		return nil
+	end)
+	-- A stone is read by whoever stands at it: on its floor, or on its ceiling when they fall UP. Reading it again only says
+	-- its words again.
+	CourierService.register("READ_STONE", function(player, avatar, id, account)
+		local at = ExplorationRules.stoneAt(avatar.root.Position)
+		if at == nil or at.id ~= id then
+			return "WRONG_PLACE"
+		elseif avatar.root:GetAttribute("GT_State") ~= "GROUNDED" then
+			return "NOT_READY"
+		elseif not mayExplore(account) then
+			return "NOT_READY"
+		end
+		CourierService.tell(player, "LOOKED", { id = id })
+		found(player, account, id, "STONE")
 		return nil
 	end)
 	CourierService.register("ROOF", function(player, _, id)

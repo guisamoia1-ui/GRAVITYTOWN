@@ -1,5 +1,5 @@
 --!strict
--- ExplorationRules: what there is to find on Gravity Town, and what of it somebody has found (GT-RESET-03). Pure.
+-- ExplorationRules: what there is to find on Gravity Town, and what of it somebody has found (GT-RESET-03, GT-M03-S04). Pure.
 --
 -- It is a list of places and deeds, not a strength: nothing of it goes into the Gravity Index, pays credits or opens a door.
 -- The server writes a place down when it sees the avatar there (server/Adventure/Discovery); trials and encounters are read
@@ -11,11 +11,13 @@ local TrainingRules = require(script.Parent.TrainingRules)
 
 export type Flags = { [string]: number }
 export type Place = { id: string, at: Vector3, radius: number }
-export type Entry = { id: string, group: "PLACE" | "FIND" | "TRIAL" | "MEETING", at: Vector3? }
+export type Entry = { id: string, group: "PLACE" | "FIND" | "TRIAL" | "MEETING" | "STONE", at: Vector3? }
+-- A stone that projects an orbit. `at`: where its foot stands; `up`: it hangs from a ceiling, and is read by who falls UP.
+export type Stone = { id: string, at: Vector3, up: boolean, asks: "LOOK" | "HOOK" | "LEAP" | "TURN" }
 
 local ExplorationRules = {}
 
-ExplorationRules.VERSION = "EX-1"
+ExplorationRules.VERSION = "EX-2"
 
 -- The squares of the plan (art/isle.json, `nodes`).
 local function place(id: string, x: number, y: number, z: number, radius: number): Place
@@ -49,6 +51,31 @@ ExplorationRules.Places = {
 -- What nobody shows on the way: an old map of the sky under the great square, and the run over the roofs of the west.
 ExplorationRules.StarMap = { at = Vector3.new(0, 133.6, -402), reach = 9 }
 
+-- Six stones of the same kind, each where another skill takes one (board GT-P03-POI-01, "secret observatory"). The old map
+-- shows their orbits empty, and every stone that was read fills one. Where they are is told only to who has seen the map.
+local function stone(id: string, x: number, y: number, z: number, asks: any, up: boolean?): Stone
+	return { id = id, at = Vector3.new(x, y, z), up = up == true, asks = asks }
+end
+
+ExplorationRules.Stones = {
+	stone("STONE_ARCH", -184, 171.5, -378, "LOOK"), -- a lookout over the Heart
+	stone("STONE_TRAM", 300, 181.6, -92, "HOOK"), -- on the roof of the station hall
+	stone("STONE_MAST", 404, 198, -163, "HOOK"), -- on the mast of the riggers
+	stone("STONE_KITE", -740.5, 216.6, -498.5, "LEAP"), -- on an islet, a leap and a dash from the western rim
+	stone("STONE_PIER", 286, 261.6, -1140, "LOOK"), -- where no ship sails yet
+	stone("STONE_DEEP", -8, 145, -393, "TURN", true), -- on the ceiling under the great square, over the floor of the old map
+} :: { Stone }
+ExplorationRules.STONE_REACH = 7 -- studs around its middle
+
+-- The gallery under the great square, with the gaps between its three pieces: where a ceiling is a floor while the town
+-- pulls UP (Undercroft). Over the gaps the ceiling goes on, so the way across them is up there.
+ExplorationRules.Under = { from = Vector3.new(-47, 128, -417), to = Vector3.new(47, 146, -384) }
+
+function ExplorationRules.isUnder(position: Vector3): boolean
+	local from, to = ExplorationRules.Under.from, ExplorationRules.Under.to
+	return position.X > from.X and position.X < to.X and position.Y > from.Y and position.Y < to.Y and position.Z > from.Z and position.Z < to.Z
+end
+
 ExplorationRules.Roof = {
 	id = "ROOF",
 	seconds = 90, -- from the first mark to the last
@@ -77,6 +104,9 @@ local function build(): { Entry }
 	end
 	table.insert(list, { id = "STARMAP", group = "FIND", at = nil }) -- one has to look for these two
 	table.insert(list, { id = "ROOF", group = "FIND", at = nil })
+	for _, entry in ExplorationRules.Stones do
+		table.insert(list, { id = entry.id, group = "STONE", at = entry.at })
+	end
 	for _, trial in TrainingRules.Modes do
 		table.insert(list, { id = trial, group = "TRIAL", at = TrainingRules.startOf(trial) })
 	end
@@ -113,6 +143,27 @@ function ExplorationRules.count(flags: Flags, group: string?): (number, number)
 	return found, all
 end
 
+-- Where the page leads to for an entry: nowhere for what one has to look for; to a stone only with the old map in mind.
+function ExplorationRules.leadOf(flags: Flags, entry: Entry): Vector3?
+	if entry.group == "STONE" and (flags[key("STARMAP")] or 0) <= 0 then
+		return nil
+	end
+	return entry.at
+end
+
+-- The stone somebody can read from here. Position: of the root, three studs off the floor they stand on, or off the ceiling.
+-- That they stand, and do not fall past it, is for the server to see.
+function ExplorationRules.stoneAt(position: Vector3): Stone?
+	for _, entry in ExplorationRules.Stones do
+		local offset = position - entry.at
+		local off = if entry.up then -offset.Y else offset.Y
+		if off > 1 and off < 5.5 and Vector3.new(offset.X, 0, offset.Z).Magnitude <= ExplorationRules.STONE_REACH then
+			return entry
+		end
+	end
+	return nil
+end
+
 -- The square somebody stands on.
 function ExplorationRules.placeAt(position: Vector3): Place?
 	for _, entry in ExplorationRules.Places do
@@ -133,12 +184,16 @@ function ExplorationRules.note(flags: Flags, id: string): boolean
 	return true
 end
 
--- The best title somebody has earned; nil for whoever has just begun. Only text.
+-- The best title somebody has earned; nil for whoever has just begun. Only text. The stones came later (EX-2) and have a title
+-- of their own: nobody who was one with the island loses that word because there is more to find now.
 function ExplorationRules.title(flags: Flags): string?
 	local places, allPlaces = ExplorationRules.count(flags, "PLACE")
+	local stones, allStones = ExplorationRules.count(flags, "STONE")
 	local found, all = ExplorationRules.count(flags)
-	if found == all then
+	if found - stones == all - allStones then
 		return "title.ISLAND"
+	elseif stones == allStones then
+		return "title.ORBITS"
 	elseif places == allPlaces then
 		return "title.PLACES"
 	elseif (flags[key("ROOF")] or 0) > 0 and (flags[key("STARMAP")] or 0) > 0 then

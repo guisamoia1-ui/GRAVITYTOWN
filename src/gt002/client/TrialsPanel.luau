@@ -251,13 +251,14 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 	local rank = UiKit.text(explore, "Rank", 15, true, C.gold)
 	local pulseLine = UiKit.text(explore, "Pulse", 13, false, C.muted)
 	local entries: { TextButton } = {}
+	local leads: { [string]: boolean } = {} -- where a click leads to, as the page was last drawn
 	for order, entry in ExplorationRules.Entries do
 		local row = UiKit.button(explore, entry.id, 13)
 		row.BackgroundTransparency = 1
 		row.TextXAlignment = Enum.TextXAlignment.Left
 		row.TextTruncate = Enum.TextTruncate.AtEnd
 		row.Activated:Connect(function()
-			if entry.at then
+			if leads[entry.id] then
 				AscensionGuide.wants = entry.id
 				Courier.setLead(nil)
 				TrialsPanel.close()
@@ -326,8 +327,9 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 		explore.Size = if tall then UDim2.fromOffset(TALL.X - 28, TALL.Y - 224) else UDim2.fromOffset(4 * (CARD + GAP) - GAP, HEIGHT - 24 - TOP)
 		rank.Position, rank.Size = UDim2.fromOffset(4, 0), UDim2.new(1, -8, 0, 20)
 		pulseLine.Position, pulseLine.Size = UDim2.new(0, 4, 1, -20), UDim2.new(1, -8, 0, 18)
-		local columns, high = if tall then 2 else 3, if tall then 24 else 28
+		local columns = if tall then 2 else 3
 		local rows = math.ceil(#entries / columns)
+		local high = math.min(28, math.floor((explore.Size.Y.Offset - 48) / rows))
 		for order, row in entries do
 			row.Position = UDim2.new(((order - 1) // rows) / columns, 0, 0, 24 + ((order - 1) % rows) * high)
 			row.Size = UDim2.new(1 / columns, -6, 0, high - 4)
@@ -411,8 +413,10 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 			rank.Text = UptownStrings.get("explore.count", { count = tostring(found), all = tostring(all) }) .. (if title then "  ·  " .. UptownStrings.get(title) else "")
 			for order, entry in ExplorationRules.Entries do
 				local has, row = ExplorationRules.has(flags, entry), entries[order]
-				row.Text = (if has then "  ●  " else "  ○  ") .. UptownStrings.get(if has or entry.group ~= "FIND" then `ex.{entry.id}` else `ex.{entry.id}.hint`)
-				row.TextColor3 = if has then C.gold elseif entry.at then C.cream else C.muted
+				local hidden = not has and (entry.group == "FIND" or entry.group == "STONE")
+				row.Text = (if has then "  ●  " else "  ○  ") .. UptownStrings.get(if hidden then `ex.{entry.id}.hint` else `ex.{entry.id}`)
+				leads[entry.id] = ExplorationRules.leadOf(flags, entry) ~= nil
+				row.TextColor3 = if has then C.gold elseif leads[entry.id] then C.cream else C.muted
 			end
 			local board = PulseRules.read(GravityTown)
 			if board then

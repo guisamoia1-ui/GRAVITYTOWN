@@ -712,7 +712,7 @@ def hall(m, wide, deep, high, spring, bays, kind="round", back=False, fans=(True
         slab(m, TRIM, *sorted((s * (x0 - 0.9), s * (x0 - 0.55))), -y0 - 0.8, y0 + 0.8, spring - 0.6, spring + 0.6, skip="fbd")
         solid(m, (s * x0, 0, spring / 2), (2.4, deep, spring))
         solid(m, (s * (half * 0.86), 0, spring + rise * 0.3), (half * 0.2, deep, rise * 0.55))
-        solid(m, (s * (half * 0.55), 0, spring + rise * 0.72), (half * 0.5, deep, rise * 0.25))
+        solid(m, (s * (half * 0.54), 0, spring + rise * 0.72), (half * 0.48, deep, rise * 0.25))  # leaves room on the step below for whoever lands there by the hook
     solid(m, (0, 0, spring + rise * 0.96), (half * 0.9, deep, rise * 0.14))
     # the ends: a deeper arch with a keystone that bears the sign of the city, tracery in its head
     for k, (y, yaw) in enumerate(((-y0, 0), (y0, 180))):
