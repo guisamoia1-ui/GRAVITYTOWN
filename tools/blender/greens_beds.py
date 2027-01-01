@@ -21,7 +21,7 @@ def spray(cards, rnd, p, d, s, colours, lit, cell=0, tilt=0.45):
 def tuft(cards, rnd, p, s, lit=0.6, tall=1.0, turn_=None):
     a = rnd.uniform(0, 3.14) if turn_ is None else turn_
     lean_ = Vector((rnd.uniform(-0.25, 0.25), rnd.uniform(-0.25, 0.25), 1)).normalized()
-    cards.append((2, Vector(p) + lean_ * s * tall * 0.86, (math.cos(a), math.sin(a), 0), lean_, s, s * tall, (math.sin(a) * 0.8, -math.cos(a) * 0.8, 0.6), hx(ramp("fresh", lit + 0.12)), 0.72, 1.06))
+    cards.append((2, Vector(p) + lean_ * s * tall * 0.94, (math.cos(a), math.sin(a), 0), lean_, s, s * tall, (math.sin(a) * 0.8, -math.cos(a) * 0.8, 0.6), hx(ramp("fresh", lit + 0.12)), 0.72, 1.06))
 
 
 def bush(m, cards, at, radii, count, size, colours="fresh", seed=1, flowers=None, share=0.0, flower_size=None, core=True):
@@ -243,23 +243,53 @@ def garden_bed(name, seed, cypresses, bushes, flowers, tree=None):
     m.save(ao=0.6, reach=7, rays=30)
 
 
-def wild_flowers():
-    """A patch of the meadow: tall grass with heads of blossom between it; it lies on uneven ground."""
-    m, cards, rnd = Model("WildFlowers"), [], random.Random(150)
-    for i in range(108):
-        a, k = i * 2.39996 + rnd.uniform(-0.2, 0.2), math.sqrt((i + 0.4) / 108) * 4.4
-        x, y = math.cos(a) * k, math.sin(a) * k
-        fade = 1 - 0.35 * k / 4.4
-        if i % 5 in (0, 2):
-            tuft(cards, rnd, (x, y, -0.15), rnd.uniform(0.75, 1.15) * fade, rnd.uniform(0.45, 0.85), 1.05)
-        elif i % 5 == 1:
-            spray(cards, rnd, Vector((x, y, 0.3)), (math.cos(a) * 0.4, math.sin(a) * 0.4, 1), 0.7 * fade, "fresh", rnd.uniform(0.4, 0.7))
+MEADOW = ("#8fb64c", "#7fa845", "#a5c65c", "#6f9a40", "#b4c968")  # of the ground around it
+
+
+def stand(cards, rnd, cell, at, s, tone_, tall=1.0, low=0.62, high=1.08, lean=0.2, turn_=None):
+    """Something that grows upright from a point of the ground: a card on its foot."""
+    a = rnd.uniform(0, math.pi) if turn_ is None else turn_
+    up = (SKY + Vector((rnd.uniform(-lean, lean), rnd.uniform(-lean, lean), 0))).normalized()
+    cards.append((cell, Vector(at) + up * s * tall * 0.96, (math.cos(a), math.sin(a), 0), up, s, s * tall, SKY, tone_, low, high))
+
+
+def meadow(name, seed, count, across, flowers, ferns=0.1, size=1.0):
+    """A patch of wild ground (board S061-V06 GRASS): long blades that arch, short thick turf between them, and where flowers stand
+    they stand together, one kind beside the other. It lies on uneven ground and has no rim: it thins out."""
+    m, rnd, groups = Model(name), random.Random(seed), ([], [])
+    spots = [(cell, tone_, rnd.uniform(0, 6.28), rnd.uniform(0.25, 0.7) * across) for cell, tone_ in flowers]
+    for i in range(count):
+        a, k = i * 2.39996 + rnd.uniform(-0.25, 0.25), math.sqrt((i + 0.4) / count) * across
+        x, y = math.cos(a) * k, math.sin(a) * k * 0.86
+        fade = (1 - 0.4 * (k / across) ** 2) * size
+        group = groups[i % 2]
+        near = sorted((math.hypot(x - math.cos(g) * d, y - math.sin(g) * d), n) for n, (_, _, g, d) in enumerate(spots))
+        if near and near[0][0] < across * 0.36 and i % 4:
+            cell, tone_, _, _ = spots[near[0][1]]
+            stand(group, rnd, cell, (x, y, -0.2), rnd.uniform(0.95, 1.3) * fade, tone_[rnd.randrange(len(tone_))], 1.05)
+        elif rnd.random() < ferns:
+            stand(group, rnd, FERN, (x, y, -0.25), rnd.uniform(1.1, 1.5) * fade, MEADOW[rnd.randrange(4)], 1.0, 0.55)
+        elif i % 3 == 0:
+            stand(group, rnd, TURF, (x, y, -0.3), rnd.uniform(1.1, 1.5) * fade, MEADOW[rnd.randrange(5)], 0.9)
         else:
-            q = noise.noise(Vector((x * 0.35, y * 0.35, 3.3)))
-            tone_ = PINK if q > 0.12 else VIOLET_ if q > -0.12 else WHITE_ if i % 2 else SUNNY_
-            spray(cards, rnd, Vector((x, y, rnd.uniform(0.7, 1.25) * fade)), (math.cos(a) * 0.5, math.sin(a) * 0.5 - 0.2, 0.9), rnd.uniform(0.34, 0.56), tone_, rnd.uniform(0.7, 1), 3)
-    m.cards(cards)
+            stand(group, rnd, BLADES, (x, y, -0.25), rnd.uniform(1.1, 1.75) * fade, MEADOW[rnd.randrange(5)], rnd.uniform(0.95, 1.25))
+    put_leaves(m, groups)
     m.save(ao=0, ground=None)
+    f = Model(name)  # from afar: the same colours on a fifth of the cards
+    few = []
+    for i in range(max(5, count // 6)):
+        a, k = i * 2.39996, math.sqrt((i + 0.4) / max(5, count // 6)) * across * 0.8
+        few.append((MASS, (math.cos(a) * k, math.sin(a) * k * 0.86, 0.35), (1, 0, 0.1), (0, 1, 0.3), 1.9, 1.7, SKY, (spots[i % len(spots)][1][0] if spots and i % 3 == 0 else MEADOW[i % 5]), 0.9, 1.0))
+    f.cards(few, "FarBoughs", 4)
+    f.save(ao=0, ground=None, far=True)
+
+
+def wild_flowers():
+    meadow("WildFlowers", 150, 46, 4.9, [(DAISY, ("#fffdf2", "#f6f0ff")), (SPIKE, ("#b48fe4", "#a07be0")), (DAISY, ("#f7bcd9", "#f09cc9")), (SPIKE, ("#8fa6f2", "#a3b8fb"))])
+
+
+def wild_grass():
+    meadow("WildGrass", 163, 34, 4.6, [], 0.12, 1.1)
 
 
 THINGS = {
@@ -274,6 +304,7 @@ THINGS = {
     "GardenBedA": lambda: garden_bed("GardenBedA", 3, [(-2.6, 0.9, 12.5, 1.55, 120)], [(1.6, 1.3, 1.9, 1.7, "fresh", None, 0), (3.6, -0.3, 1.3, 1.1, "deep", PINK, 0.4), (-0.3, -0.2, 1.2, 1.0, "deep", WHITE_, 0.45)], [(-2.6, -2.1, 1.7, 22, PINK), (1.4, -2.3, 1.7, 22, VIOLET_), (-4.6, 0.2, 1.0, 10, WHITE_)]),
     "GardenBedB": lambda: garden_bed("GardenBedB", 8, [(2.9, 0.9, 13.5, 1.5, 110), (4.4, -0.3, 9.5, 1.3, 70)], [(-2.6, 0.8, 1.9, 1.9, "rose", "rose", 0.8), (0.2, 1.2, 1.4, 1.2, "fresh", None, 0), (-4.3, -0.6, 1.1, 0.9, "clip", None, 0)], [(-1.4, -2.0, 1.8, 24, BLUE_), (2.0, -1.9, 1.5, 18, WHITE_)]),
     "WildFlowers": wild_flowers,
+    "WildGrass": wild_grass,
 }
 
 
@@ -297,7 +328,7 @@ if __name__ == "__main__":
         assemble("HangScene", [("PvWall", 0, 0, 0, 0), ("HangGreenA", -15, -0.6, 1.4, 0), ("HangGreenB", 0, -0.6, 1.4, 0), ("HangGreenC", 15, -0.6, 1.4, 0)], [((-8, -44, -4), (0, 0, -9), 34)], people=[(-7, -3, -23)], floor=False, size=(1280, 720), samples=48)
         gtlib.OUT = saved
     if wanted("BedScene"):
-        assemble("BedScene", [("FlowerBed", -13, 0, 0, 0), ("Hydrangea", -5, 0, 0, 0), ("Bush", 0.5, 0, 0, 0), ("PalmPot", 4.5, 0, 0, 0), ("HedgeLong", 13, 0, 0, 0), ("GardenBedA", -10, 14, 0, 0), ("GardenBedB", 8, 14, 0, 0), ("WildFlowers", -1, -9, 0, 0)], [((0, -26, 13), (0, 3, 1.8), 27)], people=[(-1.6, 4, 0)], size=(1280, 720), samples=48)
+        assemble("BedScene", [("FlowerBed", -13, 0, 0, 0), ("Hydrangea", -5, 0, 0, 0), ("Bush", 0.5, 0, 0, 0), ("PalmPot", 4.5, 0, 0, 0), ("HedgeLong", 13, 0, 0, 0), ("GardenBedA", -10, 14, 0, 0), ("GardenBedB", 8, 14, 0, 0), ("WildFlowers", -5, -9, 0, 0), ("WildGrass", 6, -9, 0, 0)], [((0, -26, 13), (0, 3, 1.8), 27), ((2, -24, 4), (-1, -6, 1.5), 32)], people=[(-1.6, 4, 0)], size=(1280, 720), samples=48)
     if wanted("GardenScene"):
         rows = [("TreeRing", 0, 34, 0, 0), ("TreeRose", -22, 20, 0, 40), ("Tree", 22, 22, 0, 10), ("TreeWisteria", -36, 32, 0, 70), ("TreeGold", 38, 34, 0, 0), ("TreeDeep", -26, 46, 0, 120), ("TreeOlive", 24, 48, 0, 0),
                 ("TreeClipped", -11, 10, 0, 0), ("TreeClipped", 11, 10, 0, 90), ("GardenBedA", -30, 4, 0, 0), ("GardenBedB", 30, 5, 0, 0), ("HedgeLong", -11, 52, 0, 0), ("HedgeLong", 0, 53, 0, 0), ("HedgeLong", 11, 52, 0, 0),

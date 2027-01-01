@@ -40,6 +40,8 @@ export type Creature = {
 	missed: boolean,
 	locked: boolean, -- while it gathers itself: where the leap ends stands fast
 	only: { [Player]: boolean }?, -- the ones it fights; nil: whoever comes near
+	again: boolean?, -- this is the second leap of two (Kind.twice)
+	drive: ((now: number) -> boolean)?, -- looks at it before it does anything by itself; true: it has been moved already (OrbitalRay)
 }
 
 local Creatures = {}
@@ -76,7 +78,7 @@ local function write(creature: Creature)
 end
 
 function Creatures.placeOf(creature: Creature, now: number): Vector3
-	return CreatureRules.place(creature.state, creature.from, creature.to, creature.since, creature.till, now)
+	return CreatureRules.place(creature.state, creature.from, creature.to, creature.since, creature.till, now, creature.kind.up)
 end
 
 local function set(creature: Creature, state: CreatureRules.State, now: number, seconds: number, to: Vector3?)
@@ -88,9 +90,25 @@ local function set(creature: Creature, state: CreatureRules.State, now: number, 
 end
 Creatures.set = set
 
+-- Like `set`, but from a point of its own: what flies a figure does not begin it where it is (CreatureRules.place, CRUISE).
+function Creatures.fly(creature: Creature, state: CreatureRules.State, now: number, seconds: number, from: Vector3, to: Vector3)
+	creature.state, creature.from, creature.to, creature.since, creature.till = state, from, to, now, now + seconds
+	creature.locked, creature.target, creature.again = false, nil, nil
+	creature.part.CFrame = CFrame.new(Creatures.placeOf(creature, now))
+	write(creature)
+end
+
+-- How much there is of it, now that more of them fight it: what was lost stays lost in the same share.
+function Creatures.grow(creature: Creature, most: number)
+	creature.health = math.ceil(creature.health / creature.most * most)
+	creature.most = most
+	creature.part:SetAttribute("MaxHealth", most)
+	creature.part:SetAttribute("Health", creature.health)
+end
+
 function Creatures.new(name: string, floor: Vector3, now: number, health: number?, only: { [Player]: boolean }?): Creature
 	local kind = CreatureRules.Kinds[name]
-	local at = floor + Vector3.new(0, kind.hover, 0)
+	local at = floor + Vector3.new(0, if kind.up then -kind.hover else kind.hover, 0)
 	local part = Instance.new("Part")
 	part.Name = name
 	part.Anchored = true
@@ -247,6 +265,9 @@ local function lock(creature: Creature, now: number)
 end
 
 local function step(creature: Creature, now: number)
+	if creature.drive and creature.drive(now) then
+		return
+	end
 	local kind, here = creature.kind, Creatures.placeOf(creature, now)
 	local state = creature.state
 	if state == "LEAP" then
@@ -292,6 +313,13 @@ local function step(creature: Creature, now: number)
 		set(creature, "OPEN", now, kind.open + 1)
 		return
 	elseif state == "LEAP" then
+		local target = if kind.twice and creature.missed and not creature.again and creature.health <= creature.most / 2 and creature.target then minds(creature, creature.target, now) else nil
+		if target then
+			creature.again = true
+			set(creature, "GATHER", now, kind.gather, Vector3.new(target.Position.X, creature.home.Y, target.Position.Z))
+			return
+		end
+		creature.again = nil
 		set(creature, if creature.missed then "OPEN" else "REST", now, if creature.missed then kind.open else kind.rest)
 		return
 	end
@@ -333,9 +361,12 @@ end
 -- One strike of one player: everything it reaches.
 
 local function strike(player: Player, root: BasePart, now: number)
+	forgiven[player] = nil -- whoever strikes is back in the fight
 	local airborne = root:GetAttribute("GT_State") ~= "GROUNDED"
 	for _, creature in creatures do
-		if creature.state == "FALLEN" or (creature.only and not creature.only[player]) or not CreatureRules.isInFight(creature.kind, creature.home, root.Position) then
+		if creature.state == "FALLEN" or creature.state == "CRUISE" or creature.state == "DIVE" then
+			continue -- out of reach, or on its way
+		elseif (creature.only and not creature.only[player]) or not CreatureRules.isInFight(creature.kind, creature.home, root.Position) then
 			continue
 		end
 		local here = Creatures.placeOf(creature, now)

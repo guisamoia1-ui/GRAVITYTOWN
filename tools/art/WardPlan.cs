@@ -642,7 +642,7 @@ public partial class WardPlan
     static bool Hookable(WardPiece p)
     {
         if (Math.Abs(p.F.U[1]) < 0.9995 || Math.Min(p.X, p.Z) < 1.25 || p.Look == "riser" || p.More.ContainsKey("shape")) return false; // half sizes
-        return p.Kind == "HOUSE" || p.Kind == "ROOF" || p.Kind == "FLOOR" || p.Kind == "WALL" || p.Kind == "BOX" && (p.Y >= 2 || p.Name == "HookTop") && Math.Min(p.X, p.Z) >= 2;
+        return p.Kind == "HOUSE" || p.Kind == "ROOF" || p.Kind == "FLOOR" || p.Kind == "WALL" || p.Kind == "BOX" && (p.Name == "HookTop" || p.Y >= 2 && Math.Min(p.X, p.Z) >= 2);
     }
 
     // What a step sounds like here (Footsteps): wood, metal or grass; stone needs no word.

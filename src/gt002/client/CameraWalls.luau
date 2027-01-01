@@ -34,6 +34,7 @@ local PILLAR_NEAR = 6.5 -- a pillar closer to the avatar than this stays in the 
 local OUTLINE_AFTER, OUTLINE_SPEED = 0.35, 5 -- seconds behind a pillar, and how fast the outline comes and goes
 local GONE_STUDS, WHOLE_STUDS = 2.2, 6 -- from the camera to the avatar's head: not drawn below the first, solid above the second
 
+local CEILING_STUDS = 14 -- a ceiling higher over the head than this is in nobody's way
 local GRAZE = 0.35 -- studs from the side of a pillar: a line that only brushes it still shows most of the avatar
 
 -- `core`: of a thin pillar the part that hides somebody, without the spare room around it
@@ -119,6 +120,17 @@ function CameraWalls.distance(focus: Vector3, offset: Vector3, boxes: { Box }): 
 		end
 	end
 	return held
+end
+
+-- How far over this point the next ceiling is, or nil where there is none within `most` studs.
+function CameraWalls.gap(focus: Vector3, boxes: { Box }, most: number): number?
+	local nearest: number? = nil
+	for _, box in boxes do
+		if not box.thin then
+			nearest = enter(box, focus, Vector3.yAxis, nearest or most) or nearest
+		end
+	end
+	return nearest
 end
 
 -- How far from `focus` the nearest pillar stands that hides it from the camera, or nil where none does.
@@ -235,6 +247,12 @@ function CameraWalls.start()
 		local known = city or CameraWalls.city(CameraWalls.boxes())
 		city = known
 		local near = CameraWalls.around(known, focus, wanted)
+		local head, root = focus, LocalAvatar.getRoot()
+		local lower = FightView.lower(if root and root.CFrame.UpVector.Y < -0.5 then CameraWalls.gap(focus, near, CEILING_STUDS) else nil, offset.Y, deltaTime)
+		if lower > 0 then
+			camera.CFrame -= Vector3.yAxis * lower
+			focus -= Vector3.yAxis * lower
+		end
 		local past = CameraWalls.past(focus, offset, near)
 		hidden = if past then hidden + deltaTime else 0
 		drawn = CameraWalls.slide(drawn, hidden, if past then wanted - past else 0, deltaTime)
@@ -243,10 +261,10 @@ function CameraWalls.start()
 		held = math.min(CameraWalls.distance(focus, offset, near), held + RETURN_SPEED * deltaTime, math.max(CLOSEST, wanted - drawn))
 		if held < wanted - 1e-3 then
 			camera.CFrame -= offset.Unit * (wanted - held)
-			fadeAvatar(CameraWalls.fade(held))
+			fadeAvatar(CameraWalls.fade(math.min(held, (camera.CFrame.Position - head).Magnitude)))
 		else
 			held = math.huge
-			fadeAvatar(0)
+			fadeAvatar(if lower > 0 then CameraWalls.fade((camera.CFrame.Position - head).Magnitude) else 0)
 		end
 	end)
 end

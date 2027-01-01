@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
+local AdriftRules = require(GravityTown:WaitForChild("AdriftRules"))
 local AscensionRules = require(GravityTown:WaitForChild("AscensionRules"))
 local EncounterRules = require(GravityTown:WaitForChild("EncounterRules"))
 local ExplorationRules = require(GravityTown:WaitForChild("ExplorationRules"))
@@ -81,13 +82,17 @@ end
 
 -- What the action button does here, whatever else is going on. `learns`: the hook is still being proven in the chamber; `step`
 -- is how far the First Ascension is.
-local function promptAt(position: Vector3, isFree: boolean, learns: boolean, step: number): FieldGuide.Request?
+local function promptAt(position: Vector3, isFree: boolean, learns: boolean, step: number, adrift: any): FieldGuide.Request?
 	if (position - ExplorationRules.StarMap.at).Magnitude < ExplorationRules.StarMap.reach then
 		return { action = "READ_MAP", id = "STARMAP" }
 	end
 	local stone = ExplorationRules.stoneAt(position)
 	if stone and step > 2 then -- also in the middle of something else: it asks for a moment only
 		return { action = "READ_STONE", id = stone.id }
+	end
+	local page = ExplorationRules.findAt(position)
+	if page and step > 2 then
+		return { action = "READ_FIND", id = page.id }
 	elseif not isFree then
 		return nil
 	elseif PulseRules.isInside(position) then
@@ -109,6 +114,10 @@ local function promptAt(position: Vector3, isFree: boolean, learns: boolean, ste
 		return { action = "TRAIN", id = "VECTORS" }
 	elseif not learns and TrainingRules.startAt(position) == "HOOK" and Players.LocalPlayer:GetAttribute("CanHook") then
 		return { action = "TRAIN", id = "HOOK" }
+	end
+	local crate = if step > 2 then AdriftRules.crateAt(position, if adrift then adrift.done else nil) else nil
+	if crate then
+		return { action = "ADRIFT", id = tostring(crate) }
 	end
 	local id, at = nearestLost(position)
 	if id and at and RescueRules.isAt(position, at, RescueRules.HAND_STUDS) then
@@ -189,6 +198,32 @@ local function ofPulse(position: Vector3): FieldGuide.Advice?
 		panel = { title = UptownStrings.get("pulse.title", { marks = steady }), line = UptownStrings.get(`{key}.hint`), till = board.till, yes = nil, no = { key = "pulse.leave", action = "PULSE", id = "LEAVE" } },
 		tools = nil,
 	}
+end
+
+-- The floating cargo: with a crate on the back to the ring of the dock; before and after that, near by, how many are still out
+-- there, and the way to the next one.
+local function ofAdrift(adrift: any, position: Vector3): FieldGuide.Advice?
+	local count, all = AdriftRules.count(adrift.done), #AdriftRules.Crates
+	local marks = { marks = pips(count, all) }
+	if adrift.carrying then
+		return {
+			lead = lead("adrift/dock", AdriftRules.Dock, "adrift.home", marks, true),
+			prompt = nil,
+			weak = false,
+			panel = { title = UptownStrings.get("adrift.home", marks), line = UptownStrings.get("adrift.home.hint"), till = nil, yes = nil, no = { key = "adrift.leave", action = "ADRIFT", id = "LEAVE" } },
+			tools = nil,
+		}
+	elseif count == all or (position - AdriftRules.Dock).Magnitude > AdriftRules.NEAR then
+		return nil
+	end
+	for index, crate in AdriftRules.Crates do
+		if not adrift.done[index] then
+			local first = lead(`adrift/{index}`, crate.at, "adrift.next", marks, true)
+			first.hintKey = if crate.up then "adrift.next.up" else "adrift.next.hint"
+			return { lead = first, prompt = nil, weak = true, panel = nil, tools = nil }
+		end
+	end
+	return nil
 end
 
 -- The run over the roofs of the west, once the first of them has been reached.
@@ -291,12 +326,12 @@ local function mastery(flags: { [string]: number }): FieldGuide.Lead?
 		for _, entry in ExplorationRules.Entries do
 			local at = ExplorationRules.leadOf(flags, entry)
 			if entry.id == wanted and entry.group ~= "TRIAL" and at then
-				if ExplorationRules.has(flags, entry) and (entry.group == "PLACE" or entry.group == "STONE") then
+				if ExplorationRules.has(flags, entry) and entry.group ~= "MEETING" then
 					AscensionGuide.wants = nil -- arrived
 					break
 				end
 				local result = lead(`place/{wanted}`, at, "explore.lead", { name = UptownStrings.get(`ex.{wanted}`) }, false, false)
-				if entry.group == "STONE" then
+				if entry.group == "STONE" or entry.later then
 					result.hintKey = `ex.{wanted}.hint` -- what it takes to get there
 				end
 				result.pointKey = `ex.{wanted}`
@@ -324,6 +359,8 @@ function AscensionGuide.read(snapshot: any, position: Vector3): FieldGuide.Advic
 		return ofTraining(run)
 	elseif field.pulse then
 		return ofPulse(position)
+	elseif field.adrift and field.adrift.carrying then
+		return ofAdrift(field.adrift, position)
 	elseif rescue and rescue.carrying then
 		return {
 			lead = lead("rescue/shelter", RescueRules.Shelter, "rescue.home", nil, (position - RescueRules.Shelter).Magnitude < 60),
@@ -338,13 +375,14 @@ function AscensionGuide.read(snapshot: any, position: Vector3): FieldGuide.Advic
 	if state.lesson and state.lesson.replay then
 		return { lead = nil, prompt = nil, weak = false, panel = ofLesson(state.lesson), tools = nil }
 	end
-	local advice: FieldGuide.Advice = { lead = nil, prompt = promptAt(position, snapshot.contract == nil, state.id == "HOOK", state.step), weak = true, panel = nil, tools = nil }
+	local advice: FieldGuide.Advice = { lead = nil, prompt = promptAt(position, snapshot.contract == nil, state.id == "HOOK", state.step, field.adrift), weak = true, panel = nil, tools = nil }
 	if field.session and state.id ~= "HOOK" then
 		return ofSession(field.session, snapshot.flags or {}, position, advice.prompt)
 	elseif field.roof then
 		return ofRoof(field.roof)
 	elseif state.id == "DONE" then
-		advice.lead = mastery(snapshot.flags or {})
+		local adrift = if field.adrift then ofAdrift(field.adrift, position) else nil
+		advice.lead = if adrift then adrift.lead else mastery(snapshot.flags or {})
 		return advice
 	end
 	local step = AscensionRules.Steps[state.step]
@@ -420,6 +458,8 @@ function AscensionGuide.marks(snapshot: any, position: Vector3): { Shown }
 		return { { id = `VECTORS/{run.mark + 1}`, kind = "DISC", need = "LAND", at = CFrame.fromMatrix(pad.at, pad.right, -pad.pull), radius = 5.4, next = true } }
 	elseif rescue and rescue.carrying then
 		return { { id = "HOME", kind = "DISC", need = "HOME", at = CFrame.new(RescueRules.Shelter), radius = RescueRules.SHELTER_STUDS, next = true } }
+	elseif field.adrift and field.adrift.carrying then
+		return { { id = "DOCK", kind = "DISC", need = "HOME", at = CFrame.new(AdriftRules.Dock), radius = AdriftRules.DOCK_STUDS, next = true } }
 	elseif field.pulse then
 		local board = PulseRules.read(GravityTown)
 		for index, anchor in PulseRules.Anchors do

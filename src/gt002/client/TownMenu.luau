@@ -203,6 +203,7 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	local shift = UiKit.button(panel, "Shift", 14)
 	local errand = UiKit.button(panel, "Errand", 13)
 	local stabilizer = UiKit.button(panel, "Stabilizer", 13)
+	local fast = UiKit.button(panel, "FastMode", 13)
 	local display = Instance.new("Frame") -- what is shown and what is heard
 	display.Name = "Display"
 	display.BackgroundTransparency = 1
@@ -224,7 +225,7 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	index.Size = UDim2.new(0.5, -2, 1, 0)
 	local language = UiKit.button(self, "Language", 12)
 	language.Position, language.Size = UDim2.new(0.5, 2, 0, 0), UDim2.new(0.5, -2, 1, 0)
-	for order, row in { places, self, errand, shift, stabilizer, display } :: { GuiObject } do
+	for order, row in { places, self, errand, shift, stabilizer, fast, display } :: { GuiObject } do
 		row.LayoutOrder = 10 + order
 		row.Size = UDim2.new(1, 0, 0, ROW)
 	end
@@ -258,6 +259,7 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		Courier.request("STABILIZER", if stabilizerMode() == "OFF" then "ON" else "OFF")
 	end)
 	visuals.Activated:Connect(Quality.nextChoice)
+	fast.Activated:Connect(Quality.toggleFast)
 	assist.Activated:Connect(Assist.toggle)
 	sound.Activated:Connect(function()
 		TownMenu.close()
@@ -302,6 +304,7 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		language.Text = UptownStrings.get("menu.language")
 		index.Text = UptownStrings.get(if UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then "menu.index" else "menu.index.touch")
 		visuals.Text = UptownStrings.get("menu.visuals", { level = UptownStrings.get(`quality.{Quality.getChoice()}`) })
+		fast.Text = UptownStrings.get(if Quality.isFast() then "menu.fast.on" else "menu.fast.off")
 		assist.Text = UptownStrings.get(if Assist.isOn() then "menu.assist.on" else "menu.assist.off")
 		sound.Text = UptownStrings.get("menu.sound", {
 			level = if Audio.isMuted() then UptownStrings.get("menu.sound.off") else `{math.floor(Audio.getVolume("MASTER") * 10 + 0.5) * 10}%`,

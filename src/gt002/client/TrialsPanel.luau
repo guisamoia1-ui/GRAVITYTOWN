@@ -14,6 +14,7 @@ local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local EncounterRules = require(GravityTown:WaitForChild("EncounterRules"))
 local ExplorationRules = require(GravityTown:WaitForChild("ExplorationRules"))
 local Preparation = require(GravityTown:WaitForChild("Preparation"))
+local RayRules = require(GravityTown:WaitForChild("RayRules"))
 local PulseRules = require(GravityTown:WaitForChild("PulseRules"))
 local SessionPlan = require(GravityTown:WaitForChild("SessionPlan"))
 local TrainingRules = require(GravityTown:WaitForChild("TrainingRules"))
@@ -411,10 +412,11 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 			list.CanvasSize = UDim2.fromOffset(0, y + 20)
 		else
 			local y = putGroup("PLACE", 0, 0, 290, 2, 26)
-			putGroup("STONE", 302, putGroup("FIND", 302, 0, 200, 1, 28) + 8, 200, 1, 30)
+			y = putGroup("STONE", 0, y + 8, 290, 2, 30)
+			local deep = putGroup("FIND", 302, 0, 200, 1, 32)
 			local last = putGroup("MEETING", 514, putGroup("TRIAL", 514, 0, 148, 1, 32) + 8, 148, 1, 26)
 			home.Position, home.Size = UDim2.fromOffset(514, last), UDim2.fromOffset(148, 26)
-			list.CanvasSize = UDim2.fromOffset(0, y)
+			list.CanvasSize = UDim2.fromOffset(0, math.max(y, deep, last + 26))
 		end
 		for index, trial in TRIALS do
 			local card = cards[trial]
@@ -460,6 +462,8 @@ function TrialsPanel.create(gui: ScreenGui): (fit: ScreenFit.Fit, view: Courier.
 				text ..= if record then "\n       " .. UptownStrings.get("explore.best", { seconds = string.format("%.1f", record) }) else ""
 			elseif entry.id == "PULSE" and has then
 				text ..= `  ×{flags[ExplorationRules.PULSE]}`
+			elseif entry.id == "RAY" and has then
+				text ..= `  ×{flags[RayRules.FLAG]}`
 			end
 			row.Text = text
 			leads[entry.id] = ExplorationRules.leadOf(flags, entry) ~= nil

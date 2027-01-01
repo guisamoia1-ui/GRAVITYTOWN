@@ -27,7 +27,7 @@ $invariant = [System.Globalization.CultureInfo]::InvariantCulture
 $propertyTypes = @{
     Anchored = 'bool'; CanCollide = 'bool'; CanQuery = 'bool'; CanTouch = 'bool'; CastShadow = 'bool'
     Neutral = 'bool'; Enabled = 'bool'; CharacterAutoLoads = 'bool'; StreamingEnabled = 'bool'; GlobalShadows = 'bool'
-    Duration = 'int'
+    Duration = 'int'; Decoration = 'bool'; GrassLength = 'float'; GlobalWind = 'vector3'
     Range = 'float'; Shadows = 'bool'
     PrioritizeLightingQuality = 'bool'; GeographicLatitude = 'float'; ShadowSoftness = 'float'; Intensity = 'float'; Threshold = 'float'; Saturation = 'float'; Contrast = 'float'; TintColor = 'color3'; Spread = 'float'
     Technology = 'enum'; LightingStyle = 'enum'; TonemapperPreset = 'enum'
@@ -90,6 +90,7 @@ function Add-Property([string]$className, [string]$name, $value) {
         'string' { Add-Line "<string name=`"$name`">$([System.Security.SecurityElement]::Escape([string]$value))</string>" }
         'int' { Add-Line "<int name=`"$name`">$([int]$value)</int>" }
         'float' { Add-Line "<float name=`"$name`">$(Format-Number $value)</float>" }
+        'vector3' { Add-Line "<Vector3 name=`"$name`"><X>$(Format-Number $value[0])</X><Y>$(Format-Number $value[1])</Y><Z>$(Format-Number $value[2])</Z></Vector3>" }
         'time' {
             $time = [TimeSpan]::FromHours([double]$value)
             Add-Line "<string name=`"TimeOfDay`">$($time.ToString('hh\:mm\:ss'))</string>"

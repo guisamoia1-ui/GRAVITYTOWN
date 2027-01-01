@@ -37,7 +37,7 @@ public static partial class OldUptown
         {
             if (m.Live) continue; k.F = KitFrame.Facing(m.P[0], m.P[1], m.P[2], m.Yaw, false); if (m.Roll != 0) k.F = Rolled(k.F, m.Roll); double w = m.S[0], h = m.S[1];
             if (Blend.Has(m.Name)) { if (Blend.HasFar(m.Name) && !Villa.Kinds.ContainsKey(m.Name)) Shape(k, m.Name + ".far", k.F, m.S, Coarse.Beyond(m.Name)); else if (m.Name.StartsWith("Fall")) Shape(k, m.Name, k.F, m.S); Weigh(k, "far module " + m.Name); continue; }
-            if (m.Name.StartsWith("Wild")) { if (m.Name.StartsWith("WildRock") || m.Name == "WildFlowers") continue; FarTree(k, "Tree" + m.Name.Substring(4), w * 1.1, h); Weigh(k, "far module Wild"); continue; }
+            if (m.Name.StartsWith("Wild")) { if (m.Name.StartsWith("WildRock") || m.Name == "WildFlowers" || m.Name == "WildGrass") continue; FarTree(k, "Tree" + m.Name.Substring(4), w * 1.1, h); Weigh(k, "far module Wild"); continue; }
             if (m.Name.StartsWith("Tree")) { FarTree(k, m.Name, w, h); Weigh(k, "far module " + m.Name); continue; }
             if (m.Name == "PalmPot" || m.Name == "LanternTree") { k.Box(CityKit.Wood, -0.4 * w, 0, -0.4 * w, 0.4 * w, 6 * h, 0.4 * w, "td"); k.Ball(CityKit.Leaf, 0, 9 * h, 0, 4.6 * w, 3.2 * h, 4.6 * w, 6, 4); }
             else if (Skyline.Contains(m.Name)) { CityKit from = Module(m.Name); foreach (KeyValuePair<string, GltfMesh> e in from.Meshes) Take(k, e.Key, e.Value, k.F, m.S); if (m.Name == "WindmillSmall") foreach (KeyValuePair<string, GltfMesh> e in Module("MillSails").Meshes) Take(k, e.Key, e.Value, Side(k.F, 0, 11.4 * h, 4.2 * w, 0), new double[] { 1, 1, 1 }); }
@@ -102,7 +102,7 @@ public static partial class OldUptown
         CityKit k = new CityKit(); KitFrame none = KitFrame.Facing(0, 0, 0, 0, false); double[] one = { 1, 1, 1 };
         foreach (KeyValuePair<string, GltfMesh> e in from.Meshes)
         {
-            string name = e.Key; if (name == "Mist" || name == "GlassBelow" || name == "Leaves" || name == "Shade") continue; if (name == "Glow" || name == "LampLit" || name.StartsWith("WindowLit")) { Take(k, name, e.Value, none, one); continue; }
+            string name = e.Key; if (name == "Mist" || name == "GlassBelow" || name == "Boughs" || name == "BoughsB" || name == "Shade") continue; if (name == "FarBoughs" || name.StartsWith("FarRock") || name == "Glow" || name == "LampLit" || name.StartsWith("WindowLit")) { Take(k, name, e.Value, none, one); continue; }
             byte[] c; if (name == "Glass") c = new byte[] { 132, 176, 178, 255 }; else if (name == "Recess") c = new byte[] { 118, 106, 90, 255 }; else if (!CityKit.Colours.TryGetValue(name, out c)) c = new byte[] { 190, 180, 165, 255 };
             // up close the grain of a material takes some of its light away; without that a far ward is a white cut-out
             double dim = name == "WhiteStone" || name == "WhiteAshlar" ? 0.8 : name == "Stone" || name == "Ashlar" ? 0.88 : 0.93; c = name == "Fall" ? new byte[] { 226, 242, 247, 255 } : new byte[] { (byte)(c[0] * dim), (byte)(c[1] * dim), (byte)(c[2] * Math.Min(1, dim + 0.02)), 255 };

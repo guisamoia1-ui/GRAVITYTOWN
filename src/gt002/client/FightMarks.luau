@@ -18,6 +18,7 @@ local CLIMBERS, RING = 8, 12 -- the arrows of a turning field, and studs from it
 export type Marks = {
 	parent: Instance,
 	wild: boolean, -- it lives on a meadow, not on a floor: the lane follows the ground
+	turned: boolean, -- the floor is a ceiling: the lane lies under it
 	parts: { Part },
 	isShown: boolean,
 	ring: ArtRig.Rig?,
@@ -26,8 +27,8 @@ export type Marks = {
 
 local FightMarks = {}
 
-function FightMarks.new(parent: Instance, wild: boolean): Marks
-	return { parent = parent, wild = wild, parts = {}, isShown = false, ring = nil, arrows = {} }
+function FightMarks.new(parent: Instance, wild: boolean, turned: boolean?): Marks
+	return { parent = parent, wild = wild, turned = turned == true, parts = {}, isShown = false, ring = nil, arrows = {} }
 end
 
 local function part(marks: Marks, index: number): Part
@@ -72,9 +73,10 @@ function FightMarks.lane(marks: Marks, from: Vector3, to: Vector3, half: number,
 	end
 	marks.isShown = true
 	local head = to + way.Unit * half
-	local a, b = ground(marks, from) + Vector3.new(0, LIFT, 0), ground(marks, head) + Vector3.new(0, LIFT, 0)
+	local lift = Vector3.new(0, if marks.turned then -LIFT else LIFT, 0)
+	local a, b = ground(marks, from) + lift, ground(marks, head) + lift
 	local long = (b - a).Magnitude
-	local frame = CFrame.lookAt(a, b)
+	local frame = CFrame.lookAt(a, b, if marks.turned then -Vector3.yAxis else Vector3.yAxis)
 	local color = if isSet then SET else AMBER
 	local veil = 1 - see
 

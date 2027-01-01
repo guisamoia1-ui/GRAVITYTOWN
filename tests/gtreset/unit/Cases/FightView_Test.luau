@@ -27,6 +27,22 @@ return function(t: any)
 		expect.equal(last, Vector3.zero)
 	end)
 
+	test("under a ceiling the lens goes down by what it lacks, slowly, and comes back", function()
+		for _ = 1, 30 do
+			expect.equal(FightView.lower(nil, 6, 0.1), 0)
+		end
+		expect.truthy(FightView.lower(4.5, 6, 0.05) <= 1.001)
+		for _ = 1, 30 do
+			FightView.lower(4.5, 6, 0.1)
+		end
+		expect.near(FightView.lower(4.5, 6, 0.1), 6 - (4.5 - 2.3), 1e-3)
+		expect.near(FightView.lower(4.5, 6, 0), 3.8, 1e-3)
+		for _ = 1, 30 do
+			FightView.lower(4.5, 1, 0.1) -- it looks up from below: there is room
+		end
+		expect.equal(FightView.lower(nil, 1, 0.1), 0)
+	end)
+
 	test("with the lens at the head it stays there", function()
 		expect.equal(FightView.share(2), 0)
 		expect.near(FightView.share(6), 0.5, 1e-6)

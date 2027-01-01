@@ -15,6 +15,7 @@ local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local Atlas = require(GravityTown:WaitForChild("Atlas"))
 local CityMap = require(GravityTown:WaitForChild("CityMap"))
 local Regions = require(GravityTown:WaitForChild("Regions"))
+local Breeze = require(script.Parent.Breeze)
 local LookControl = require(script.Parent.LookControl)
 local PlainTown = require(script.Parent.PlainTown)
 local Quality = require(script.Parent.Quality)
@@ -46,15 +47,15 @@ local WALLS, ROOFS = { Plasters = true }, { HouseRoofs = true, RoofPaint = true 
 local TILES = 1.42
 local PLAIN_TINT: Tint = { wall = Color3.new(1, 1, 1), roof = Color3.fromRGB(58, 128, 132) } -- FarArt.OwnRoof
 local GRAND_STUDS = 24 -- a thing this large belongs to the view of the city: drawn as long as its ward is, like the houses
-local NO_SHADOW = { Lights = true, DomeGlass = true, Metals = true, Bronzes = true, Glazing = true, Foliage = true, DetailStreet = true, Leaves = true, Shade = true }
-local TREES = { "^Tree", "^Wild[^RF]", "^WildRose" } -- small, but a street without the shade of its trees looks like a table with models on it
+local NO_SHADOW = { Lights = true, DomeGlass = true, Metals = true, Bronzes = true, Glazing = true, Foliage = true, DetailStreet = true, Boughs = true, BoughsB = true, FarBoughs = true, Shade = true }
+local TREES = { "^Tree", "^Wild[^RFG]", "^WildRose" } -- small, but a street without the shade of its trees looks like a table with models on it
 local SIMPLE = "Far" -- after the name of a tree: the shape it has beyond the reach of small things; of a house: at the far end of a ward
 local MID = "Mid" -- after the name of a house or a landmark
-local TREE_SHADOW = { Paint = true, Woods = true } -- the dark heart of its crown, and the trunk
+local TREE_SHADOW = { Paint = true, Woods = true, Boughs = true, BoughsB = true } -- its leaves and its wood: the sun falls through between the masses
 
 type Pack = { ward: string, modules: { string }, place: { { number } }, tints: { { { number } } }? }
 type Tint = { wall: Color3, roof: Color3 }
-type Small = { parts: { BasePart }, simple: { BasePart }?, groups: { [string]: any }, position: Vector3, shown: boolean }
+type Small = { parts: { BasePart }, simple: { BasePart }?, groups: { [string]: any }, position: Vector3, shown: boolean, sway: Breeze.Sway? }
 type Large = { levels: { { BasePart } }, limits: { { [string]: number } }, frame: CFrame, half: Vector3, level: number }
 type State = {
 	id: string,
@@ -337,7 +338,7 @@ local function place(state: State)
 			if small then
 				local other = name .. SIMPLE
 				local simple = if table.find(state.pack.modules, other) then put(other, frame, size, nil, true) else nil
-				table.insert(state.small, { parts = parts, simple = simple, groups = (UptownArt.info(name) :: any).groups, position = frame.Position, shown = true })
+				table.insert(state.small, { parts = parts, simple = simple, groups = (UptownArt.info(name) :: any).groups, position = frame.Position, shown = true, sway = Breeze.of(name, parts, frame, size) })
 			else
 				addShapes(state, name, frame, size, parts, tint)
 			end
@@ -464,6 +465,24 @@ function WardArt.census(): { number }
 		end
 	end
 	return count
+end
+
+-- What the wind moves now: the plants within `reach` studs that are drawn in full.
+local function swaying(eye: Vector3, reach: number): { Breeze.Sway }
+	local found = {}
+	for _, state in states do
+		for _, entry in if state.stage == "SHOWN" then state.small else {} do
+			local sway = entry.sway
+			if sway and entry.shown then
+				local far = (entry.position - eye).Magnitude
+				if far < reach then
+					sway.far = far
+					table.insert(found, sway)
+				end
+			end
+		end
+	end
+	return found
 end
 
 local function update(eye: Vector3, avatar: Vector3)
@@ -635,6 +654,7 @@ local function leave(old: { State })
 end
 
 function WardArt.start()
+	Breeze.start(swaying)
 	local dress = Instance.new("Folder")
 	dress.Name = "WardDress"
 	dress.Parent = workspace

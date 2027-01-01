@@ -48,10 +48,12 @@ local function found(player: Player, account: any, id: string, group: string, mo
 	CourierService.tell(player, "FOUND", data)
 	CourierService.refresh(player)
 end
+Discovery.found = found
 
 local function mayExplore(account: any): boolean
 	return AscensionRules.count(account.flags) >= LESSONS or AscensionRules.isVeteran(account.flags, account.deliveries)
 end
+Discovery.mayExplore = mayExplore
 
 local function look(player: Player)
 	local account, avatar = CourierService.accountOf(player), CourierService.avatarOf(player)
@@ -136,6 +138,18 @@ function Discovery.start()
 		end
 		CourierService.tell(player, "LOOKED", { id = id })
 		found(player, account, id, "STONE")
+		return nil
+	end)
+	-- A page on its stand, in a place of its own.
+	CourierService.register("READ_FIND", function(player, avatar, id, account)
+		local at = ExplorationRules.findAt(avatar.root.Position)
+		if at == nil or at.id ~= id then
+			return "WRONG_PLACE"
+		elseif avatar.root:GetAttribute("GT_State") ~= "GROUNDED" or not mayExplore(account) then
+			return "NOT_READY"
+		end
+		CourierService.tell(player, "LOOKED", { id = id })
+		found(player, account, id, "FIND")
 		return nil
 	end)
 	CourierService.register("ROOF", function(player, _, id)

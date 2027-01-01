@@ -206,10 +206,13 @@ public partial class WardPlan
             if (name == "LowerGallery") foreach (double[] l in new double[][] { new double[] { 0, 9.4, -12, 30, 1.0 }, new double[] { 45, 9.4, -11, 30, 0.9 }, new double[] { -45, 9.4, -11, 30, 0.9 } }) Run(new object[] { "light", l[0], l[1], l[2], l[3], l[4] }); // what its lanterns throw on the stone
             else if (name == "LowerHall") foreach (double w in new double[] { -84, -44, 0, 44, 84 }) Run(new object[] { "light", w, 9.4, w == 0 ? -14.0 : -12.0, 28.0, 0.9 });
             else if (name == "LowerArch") Run(new object[] { "light", 0.0, 10.0, 0.0, 26.0, 0.8 });
+            else if (name == "OrbitCrown") { foreach (string part in new string[] { "RayBody", "RayWingP", "RayWingN", "RayTipP", "RayTipN", "RayTail", "RayPlate" }) Run(new object[] { "bring", part }); foreach (double s in new double[] { -1, 1 }) Run(new object[] { "light", s * 13, 36.0, 0.0, 34.0, 0.4 }); }
+            else if (name == "CargoFloat") { Run(new object[] { "bring", "FloatCrate" }); for (int i = 0; i < 4; i++) { Here(at[0], at[1], at[2], i * 45); Box("BOX", "HookTop", -5.4, 5.4, -1.4, 0, -2.1, 2.1, null); } Here(at[0], at[1], at[2], turn); }
             else if (name.StartsWith("WellTower")) for (double v = 9; v < (name.EndsWith("West") ? 80 : 60); v += 16) Run(new object[] { "light", 0.0, v, 0.0, 26.0, 0.8 });
             if (h.TryGetValue("bounds", out air)) { double[] b = Row(air); Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(at[0], at[1] + b[1] / 2 - 6, at[2], turn, false), X = b[0], Y = b[1] / 2 + 6, Z = b[2] }); } return;
         }
         Here(at[0], at[1], at[2], turn); Dictionary<string, object> o = Said("rock", "True", "look", "way", "skirt", 4.0); double x = foot[0] / 2 + 2, z = foot[1] / 2 + 2; Floor("Hall", -x, x, 0, -z, z, o); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale));
+        if (name == "CargoYard") { Run(new object[] { "sign", "sign.adrift", 0.0, 3.3, 12.84, 180.0, 6.4, 2.6, Said("style", "board") }); Run(new object[] { "light", 0.0, 15.0, 0.0, 28.0, 0.8 }); }
         if (name == "BellTower") Run(new object[] { "live", "TownBell", 0.0, 71.0 * scale, 0.0, 0.0, Said("scale", scale) });
         if (name == "WaterMill") Run(new object[] { "live", "MillWheel", -9.4, 4.0, -1.5, 90.0, Said("scale", 1.0) });
         if (name == "WindMast") Run(new object[] { "live", "WindStreamer", 0.0, 36.6 * scale, 0.0, 0.0, Said("scale", scale) });
@@ -322,7 +325,10 @@ public partial class WardPlan
             Here(300, 289.6, -1160.4, 0); Module("ShipGate", 0, 0, 0, 0, null); Run(new object[] { "sign", "sign.closed", 0.0, 2.35, 0.14, 180.0, 4.2, 1.7, Said("style", "board") });
             foreach (double x in new double[] { 316.5, 274 }) { double dx = x - 300, dz = -24, l = Math.Sqrt(dx * dx + dz * dz); Here(300 + dx / l * 31, 289.6, -1126 + dz / l * 31, TurnTo(dx, dz)); Module("SkyScope", 0, 0, 0, 0, null); }
         }
-        else if (Id == "WHITE_STAIRS") { Here(-8, 145, -393, 0); Module("OrbitStoneUnder", 0, 0, 0, 0, null); Run(new object[] { "bring", "OrbitEcho" }); Run(new object[] { "bring", "OrbitHoop" }); }
+        // the six pages (ExplorationRules.Finds has the same places): who reads one stands before its front
+        object[][] pages = { new object[] { "APOTHECARY_WALK", -317.2, 213.1, -480.0, -90.0 }, new object[] { "MILLRACE", -236.2, 147.1, -69.4, 135.0 }, new object[] { "KITE_GREEN", -684.7, 263.5, -523.2, 50.0 }, new object[] { "CHIMNEY_ROW", -623.2, 301.1, -721.0, 35.0 }, new object[] { "WATERSTAIR", -240.5, 396.0, -910.0, -158.0 }, new object[] { "ARCHIVE_HILL", -133.8, 128.2, -398.8, 0.0 } };
+        foreach (object[] p in pages) if ((string)p[0] == Id) { Here((double)p[1], (double)p[2], (double)p[3], (double)p[4]); Module(Id == "ARCHIVE_HILL" ? "FindStandUnder" : "FindStand", 0, 0, 0, 0, null); }
+        if (Id == "WHITE_STAIRS") { Here(-8, 145, -393, 0); Module("OrbitStoneUnder", 0, 0, 0, 0, null); Run(new object[] { "bring", "OrbitEcho" }); Run(new object[] { "bring", "OrbitHoop" }); }
     }
 
     // A thing on the meadow: as deep as the ground is there.
@@ -333,7 +339,7 @@ public partial class WardPlan
     static readonly Dictionary<string, object[][]> WaysTo = new Dictionary<string, object[][]> {
         { "ARCH", new object[][] { new object[] { "way.LOOKOUT", -213.0, -372.0 } } }, { "TRAM", new object[][] { new object[] { "way.ROOF", 290.0, -92.0 } } }, { "RIGGERS", new object[][] { new object[] { "way.MAST", 404.0, -163.0 } } },
         { "KITE", new object[][] { new object[] { "way.RIM", -706.0, -497.0 } } }, { "PIER", new object[][] { new object[] { "way.SKYPORT", 300.0, -1092.0 } } }, { "ORBIT", new object[][] { new object[] { "way.SKYLINE", 38.6, -347.1 } } },
-        { "BOND", new object[][] { new object[] { "way.SKYLINE", 235.5, -346.9 } } }, { "INST", new object[][] { new object[] { "way.INSTITUTE", 440.0, -430.0 }, new object[] { "way.SKYLINE", 379.0, -420.0 } } } };
+        { "BOND", new object[][] { new object[] { "way.SKYLINE", 235.5, -346.9 }, new object[] { "way.CARGO", 222.0, -412.0 } } }, { "INST", new object[][] { new object[] { "way.INSTITUTE", 440.0, -430.0 }, new object[] { "way.SKYLINE", 379.0, -420.0 } } } };
     void Signpost(IsleNode n)
     {
         List<object[]> arms = new List<object[]>(); foreach (IsleArm a in n.Arms) { IsleNode to = a.End ? a.Street.From : a.Street.To; arms.Add(new object[] { "ex." + to.Id, n.X + Math.Cos(a.Angle) * (n.R + 6), n.Z + Math.Sin(a.Angle) * (n.R + 6) }); }
@@ -396,7 +402,7 @@ public partial class WardPlan
             {
                 double h1 = Isle.Hash(x * 0.13, z * 0.17), h2 = Isle.Hash(x * 0.31 + 5, z * 0.07), h3 = Isle.Hash(x * 0.05, z * 0.29 + 9), px = x + (h1 - 0.5) * step, pz = z + (h2 - 0.5) * step; int c = o.CellAt(px, pz); if (c < 0 || !o.Land[c] || o.WardOf[c] != Id || o.Wet[c] != 0 || o.Inner[c] < 9 || o.Away[c] < 6 || InHall(px, pz) || Land.Hollowed(px, pz) || InGlade(px, pz) || Land.Walled(px, pz, 1.6)) continue;
                 double y = o.HeightAt(px, pz), slope = Math.Max(Math.Abs(o.HeightAt(px + 4, pz) - y), Math.Abs(o.HeightAt(px, pz + 4) - y)) / 4, wood = 0.5 + 0.5 * Isle.Noise(px / 62, pz / 62, 31) + 0.22 * Isle.Noise(px / 21, pz / 21, 32); if (slope > 1.1) continue;
-                bool verge = o.Away[c] < 22, high = y > 225; double bed = Isle.Noise(px / 44, pz / 44, 53); if (h3 > (high ? 0.2 + wood * 0.62 : 0.26 + wood * 0.66)) { if (verge && slope < 0.6 && h3 < 0.8) { Grown(h2 < 0.45 ? "Hydrangea" : h2 < 0.75 ? "Bush" : "WildFlowers", px, y - 0.15, pz, h1 * 360, 0.8 + h2 * 0.5); continue; } if (h3 > 0.93 && slope < 0.9) Grown(h1 < 0.5 ? "WildRock" : "WildRock2", px, y - 0.3, pz, h2 * 360, 0.7 + h1 * 1.1); else if (slope < 0.8 && bed > 0.08) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 1.25 + h1 * 0.7); else if (slope < 0.8 && bed < -0.3 && h2 < 0.45) Grown(h1 < 0.5 ? "Bush" : "Hydrangea", px, y - 0.2, pz, h2 * 800, 1.1 + h1 * 0.7); else if (h3 > 0.76) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 0.9 + h1 * 0.6); continue; }
+                bool verge = o.Away[c] < 22, high = y > 225; double bed = Isle.Noise(px / 44, pz / 44, 53); if (h3 > (high ? 0.2 + wood * 0.62 : 0.26 + wood * 0.66)) { if (verge && slope < 0.6 && h3 < 0.8) { Grown(h2 < 0.45 ? "Hydrangea" : h2 < 0.75 ? "Bush" : "WildFlowers", px, y - 0.15, pz, h1 * 360, 0.8 + h2 * 0.5); continue; } if (h3 > 0.93 && slope < 0.9) Grown(h1 < 0.5 ? "WildRock" : "WildRock2", px, y - 0.3, pz, h2 * 360, 0.7 + h1 * 1.1); else if (slope < 0.8 && bed > 0.08) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 1.25 + h1 * 0.7); else if (slope < 0.8 && bed < -0.3 && h2 < 0.45) Grown(h1 < 0.5 ? "Bush" : "Hydrangea", px, y - 0.2, pz, h2 * 800, 1.1 + h1 * 0.7); else if (h3 > 0.8) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 0.9 + h1 * 0.6); else if (h2 < 0.55) Grown("WildGrass", px, y - 0.1, pz, h1 * 360, 1 + h2 * 0.9); continue; }
                 double tone = Isle.Noise(px / 90, pz / 90, 41); string kind = slope > 0.62 ? "WildCypress" : high ? (tone > 0.18 ? (h1 < 0.5 ? "WildRose" : h1 < 0.68 ? "WildOlive" : "WildCypress") : tone < -0.25 ? (h1 < 0.42 ? "WildDeep" : "WildCypress") : h1 < 0.26 ? "WildLeaf" : h1 < 0.44 ? "WildOlive" : h1 < 0.56 ? "WildDeep" : "WildCypress") : tone > 0.32 ? (h1 < 0.65 ? "WildRose" : "WildOlive") : tone < -0.3 ? (h1 < 0.6 ? "WildDeep" : "WildCypress") : h1 < 0.4 ? "WildDeep" : h1 < 0.72 ? "WildLeaf" : h1 < 0.88 ? "WildOlive" : "WildCypress"; Grown(kind, px, y - 0.5, pz, h2 * 360, (high ? 0.8 : 1.05) + 0.55 * h2);
             }
     }
@@ -441,6 +447,7 @@ public partial class WardPlan
             IsleLine l = Land.Rivers[r]; double a = l.Length; while (a > 0 && !Land.LandAt(l.At(a)[0], l.At(a)[2])) a -= 1; double[] p = l.At(a); int c = Land.CellAt(p[0], p[2]); if (c < 0 || Land.WardOf[c] != Id || Land.Inner[c] > 40) continue; IsleCrag by = null; double best = 1e9; foreach (IsleCrag g in Land.Crags) { double dx = g.B[0] - g.A[0], dz = g.B[2] - g.A[2], t = Math.Max(0, Math.Min(1, ((p[0] - g.A[0]) * dx + (p[2] - g.A[2]) * dz) / (dx * dx + dz * dz))), d = Math.Pow(g.A[0] + dx * t - p[0], 2) + Math.Pow(g.A[2] + dz * t - p[2], 2); if (d < best) { best = d; by = g; } }
             double wide = Land.Broad(r, a); string what = wide > 26 ? "FallGreat" : wide > 19 ? "FallTwin" : wide > 14 ? "FallStep" : "FallTall"; double own = what == "FallGreat" ? 35 : what == "FallTwin" ? 26 : what == "FallStep" ? 26 : 17, size = Math.Round(Math.Max(0.8, Math.Min(1.25, wide / own)), 2), turn = by == null ? TurnTo(p[3], p[4]) : by.Yaw; Here(p[0], p[1] + 0.35, p[2], turn); Module(what, 0, 0, 3, 0, Said("scale", new object[] { size, 1.0, 1.0 }));
         }
+        foreach (double[] f in Land.Cascades) { int c = Land.CellAt(f[0], f[2]); if (c >= 0 && Land.WardOf[c] == Id) { Here(f[0], f[1], f[2], f[3]); Module("FallLow", 0, 0, 0, 0, Said("scale", new object[] { f[4], f[5], 1.0 })); } } // where a river drops into a lake
         foreach (double[] f in Land.Springs) if (Land.WardOf[Land.CellAt(f[0], f[2])] == Id) { Here(f[0], f[1], f[2], f[3]); Module("Fall" + (f[4] == 0 ? "Tall" : f[4] == 1 ? "Twin" : "Step"), 0, 0, 0, 0, null); }
     }
 

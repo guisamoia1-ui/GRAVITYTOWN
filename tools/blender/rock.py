@@ -11,7 +11,8 @@ from kit import *
 
 ROCK = "CliffLight"  # the lightest of the family; the vertices bring it down to every other tone
 BASE = np.array(rgb("#bfae92"))
-WARM, MIDDLE, VIOLET, FOOT = (np.array(rgb(c)) for c in ("#b09b83", "#8c7b75", "#7b7086", "#5c5470"))
+FAR_ROCK = "FarRock"  # the same without relief: what stands out by less than a stud only flickers from afar
+WARM, MIDDLE, VIOLET, FOOT = (np.array(rgb(c)) for c in ("#b3a592", "#978c82", "#837b85", "#686174"))
 SUNNY, DEEP_BLUE = np.array(rgb("#cdbda2")), np.array(rgb("#48456a"))
 
 
@@ -311,7 +312,7 @@ def paint(m, o, material, colour, smooth=16.0, **kw):
     me = o.data
     me.update()
     ca = me.color_attributes.get("gt") or me.color_attributes.new("gt", "BYTE_COLOR", "CORNER")
-    base = BASE if material == ROCK else np.ones(3)
+    base = BASE if material in (ROCK, FAR_ROCK) else np.ones(3)
     flat = np.ones((len(me.loops), 4), np.float32)
     for f in me.polygons:
         k = noise.cell(Vector((f.center.x * 0.4, f.center.y * 0.4, f.center.z * 0.2)))
@@ -323,120 +324,216 @@ def paint(m, o, material, colour, smooth=16.0, **kw):
     return m.add(material, o, smooth=smooth, **kw)
 
 
+# --- beds ---------------------------------------------------------------------------------------------------------------------
+
+class Slab:
+    """A block of a bed of rock (board S061-V06 ROCK): a box with broken corners, tilted as its bed is."""
+
+    def __init__(self, rnd, at, half, tilt=(0.0, 0.0, 0.0), rough=0.16, narrow=0.0, cap=-1.0):
+        """narrow: how much smaller it is at its foot (1: it ends in an edge)."""
+        self.at, self.half, self.top = Vector(at), half, at[2] + half[2]
+        points = []
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                for sz in (-1, 1):
+                    k = 1 - narrow if sz < 0 else 1
+                    c = Vector((sx * half[0] * k, sy * half[1] * k, sz * half[2]))
+                    if rnd.random() < 0.3:
+                        points.append(Vector([v * (1 - rnd.uniform(0, rough * 0.7)) for v in c]))
+                        continue
+                    cut = min(half) * rnd.uniform(0.15, 0.7)
+                    for axis in range(3):  # a corner broken off: three points instead of one
+                        q = c.copy()
+                        q[axis] -= (1, 1, 1)[axis] * (sx, sy, sz)[axis] * cut * rnd.uniform(0.5, 1.5)
+                        points.append(Vector([v * (1 - rnd.uniform(0, rough * 0.4)) for v in q]))
+        turn_ = Matrix.Rotation(math.radians(tilt[1]), 3, "Y") @ Matrix.Rotation(math.radians(tilt[0]), 3, "X") @ Matrix.Rotation(math.radians(tilt[2]), 3, "Z")
+        self.points = [self.at + turn_ @ p for p in points]
+        for p in self.points:
+            p.z = min(p.z, cap - 0.02 * p.x)  # nothing comes up through the lawn
+
+    def mesh(self):
+        bm = bmesh.new()
+        for p in self.points:
+            bm.verts.new(p)
+        out = bmesh.ops.convex_hull(bm, input=bm.verts)
+        bmesh.ops.delete(bm, geom=list({v for v in out["geom_interior"] + out["geom_unused"] if isinstance(v, bmesh.types.BMVert)}), context="VERTS")
+        bm.verts.index_update()
+        verts, faces = [tuple(v.co) for v in bm.verts], [tuple(v.index for v in f.verts) for f in bm.faces]
+        bm.free()
+        return verts, faces
+
+
+MOSS, MOSS2 = np.array(rgb("#8b9c4c")), np.array(rgb("#66803c"))
+
+
+def mossy(c, p, n, seed, much):
+    """Moss lies on what looks up and creeps along the joints."""
+    from mathutils import noise
+    q = noise.noise(Vector((p.x * 0.09 + seed, p.y * 0.09, p.z * 0.09))) + 0.5 * noise.noise(Vector((p.x * 0.33, p.y * 0.33 + seed, p.z * 0.33)))
+    t = clamp(soft(0.3, 0.75, n.z + 0.35 * q) * much)
+    return lerp(c, lerp(MOSS2, MOSS, clamp(0.5 + q)), t * 0.86)
+
+
 # --- curtains -----------------------------------------------------------------------------------------------------------------
 
 HALF, STEP = 42.0, 70.0
-#        depth, peaks (x, share of the depth, half width), bulge, seed
+#        depth, peaks (x, share of the depth, half width), the fall of the beds (degrees), share of it that is bedded, seed
 CLIFFS = {
-    "CliffA": (150, [(-22, 0.82, 26), (9, 1.0, 26), (31, 0.66, 20)], 5.6, 11),
-    "CliffB": (190, [(-27, 0.6, 22), (-6, 1.0, 27), (24, 0.8, 24)], 6.6, 23),
-    "CliffC": (230, [(-24, 0.72, 24), (5, 0.66, 20), (20, 1.0, 26)], 7.4, 37),
-    "CliffD": (120, [(-26, 0.86, 24), (-2, 0.74, 20), (21, 1.0, 26)], 5.0, 41),
-    "CliffE": (260, [(-20, 0.7, 22), (2, 1.0, 28), (28, 0.6, 22)], 8.0, 59),
-    "CliffF": (170, [(-25, 1.0, 25), (3, 0.62, 20), (24, 0.86, 24)], 6.2, 67),
+    "CliffA": (150, [(-20, 0.74, 30), (14, 1.0, 27), (35, 0.5, 18)], 15.0, 0.6, 11),
+    "CliffB": (96, [(-27, 0.7, 24), (4, 1.0, 34), (33, 0.62, 20)], -12.0, 0.74, 23),
+    "CliffC": (225, [(-30, 0.36, 20), (-6, 1.0, 27), (25, 0.62, 23)], 18.0, 0.5, 37),
 }
 
 
+def root(rnd, x, y, top, tip, rx, ry, tilt):
+    """What hangs under the beds: blocks again, each smaller than the one it hangs from and a little aside, the last one a point."""
+    out, high = [], top - tip
+    z, n = top, max(3, min(6, round(high / 15)))
+    cx, cy = x, y
+    for i in range(n):
+        t = i / n
+        long = high / n * (1.25 if i == n - 1 else 1) * rnd.uniform(0.9, 1.1)
+        k = (1 - t) ** 0.75
+        last = i == n - 1
+        half = (max(1.4, rx * k) * rnd.uniform(0.86, 1.12), max(1.4, ry * k) * rnd.uniform(0.86, 1.12), (z - tip if last else long * 1.3) / 2)
+        out.append(Slab(rnd, (cx, cy, z - half[2] + 0.2 * long), half, (rnd.uniform(-5, 5), tilt * 0.4 + rnd.uniform(-5, 5), rnd.uniform(-35, 35)), 0.2, 0.93 if last else rnd.uniform(0.12, 0.34)))
+        cx, cy, z = cx + rnd.uniform(-0.2, 0.2) * rx * k, cy + rnd.uniform(-0.1, 0.2) * ry * k, z - long
+    return out
+
+
 def curtain(name):
-    depth, peaks, bulge, seed = CLIFFS[name]
+    """The flank of the island: beds of great blocks, each bed a step behind the one above it, and under them roots that hang, no
+    two of a length. Ledges carry moss, grass and ivy."""
+    depth, peaks, fall, bedded, seed = CLIFFS[name]
     rnd = random.Random(seed)
 
     def ends(x):
         return max(0.0, abs(x) - 24) / 18
 
     def deep(x):  # how far down the rock goes here
-        d = max(max(0.0, share * (1 - (abs(x - at) / wide) ** 1.15 * 0.72)) for at, share, wide in peaks)
-        return depth * max(0.3, d) * (1 - 0.34 * clamp(ends(x)) ** 2)
+        d = max(max(0.0, share * (1 - (abs(x - at) / wide) ** 1.3 * 0.62)) for at, share, wide in peaks)
+        return depth * max(0.3, d) * (1 - 0.3 * clamp(ends(x)) ** 2)
+
+    def front(x, z):  # the line of the face: upright above, then it goes in under the land
+        s = clamp(-z / depth)
+        return float(np.interp(s, [0, 0.1, 0.24, 0.42, 0.62, 1.0], [0.6, -0.8, -1.0, 2.2, 6.6, 12.5])) + 9.5 * clamp(ends(x), 0, 1.15) ** 1.5
+
+    all_, ledges, levels = [], [], []
+    dip, z, row = math.tan(math.radians(fall)), -0.6, 0
+    last = None
+    while z > -depth * 0.9:
+        high = rnd.choice((6.5, 9.5, 13, 16)) * rnd.uniform(0.88, 1.12) * (1 + 0.07 * row) if row else 8.0
+        step = rnd.uniform(-1.6, 1.6) + (2.4 if row % 3 == 2 else -0.8 if row % 3 == 0 else 0.4)  # every third bed stands back: a ledge above it
+        x = -HALF - 2 + rnd.uniform(-5, 0)
+        levels.append(z)
+        while x < HALF + 1:
+            wide = high * rnd.choice((0.9, 1.3, 1.7, 2.3, 3.0)) * rnd.uniform(0.88, 1.12)
+            if x + wide > HALF - 4:
+                wide = HALF + 2 - x
+            cx = x + wide / 2
+            cz = z - high / 2 - dip * cx * (0.35 if row == 0 else 1)
+            x += wide
+            if -cz > deep(cx) * (bedded + rnd.uniform(-0.09, 0.09)) and row > 1:
+                continue
+            tall = high * (1.95 if rnd.random() < 0.16 and row and wide < high * 2 else rnd.uniform(1.16, 1.36))
+            f = front(cx, cz) + step + rnd.uniform(-1.7, 1.7)
+            back = 17 + 9 * clamp(ends(cx), 0, 1.1) ** 1.5
+            cz = min(cz, -0.4 - tall / 2)
+            way = (rnd.uniform(-8, 1), fall * (0.35 if row == 0 else 1) + rnd.uniform(-3, 3), rnd.uniform(-9, 9))
+            s = Slab(rnd, (cx, (f + back) / 2, cz), (wide / 2 * 1.06 + 0.9, (back - f) / 2, tall / 2 + 0.3), way, narrow=rnd.uniform(0, 0.08))
+            if tall > 8 and rnd.random() < 0.6:  # a thinner leaf of the same bed stands out of its face
+                q = rnd.uniform(0.2, 0.36)
+                h = rnd.uniform(-0.3, 0.45)
+                all_.append(Slab(rnd, (cx + rnd.uniform(-0.18, 0.18) * wide, (f + back) / 2 - rnd.uniform(0.7, 1.9), cz + h * tall), (wide / 2 * rnd.uniform(0.6, 0.95), (back - f) / 2, tall * q / 2), way, 0.2))
+            s.front, s.wide, s.lean = f, wide, fall
+            all_.append(s)
+            if row and abs(cx) < 37 and rnd.random() < 0.62:
+                ledges.append(s)
+        z -= high
+        row += 1
 
     def lean(x0, y0, slope, shift):
         def axis(z):
-            s = clamp(-z / depth)
-            e = np.interp(s, [0, 0.07, 0.2, 0.36, 0.6, 1.0], [0.1, -0.35, -1.0, -0.72, 0.25, 1.15]) * bulge
-            return x0 + slope * z + shift * math.sin(z * 0.05 + x0), y0 + float(e) + 9.5 * clamp(ends(x0), 0, 1.15) ** 1.5
+            return x0 + slope * z + shift * math.sin(z * 0.05 + x0), y0 + 3.0 * clamp(-z / depth) + 7 * clamp(ends(x0), 0, 1.1) ** 1.5
         return axis
-
-    levels = [-(9 + 0.0 * i) - i * (depth * 0.085 + 5) + rnd.uniform(-3, 3) for i in range(9)]
-    levels = [z for z in levels if z > -depth * 0.86]
-    all_, ledges = [], []
-    grow = 1 + max(0, depth - 130) * 0.0034
-
-    def add(x, y, top, tip, rx, ry, sides=6, steps=0.5, slant=0.0, blunt=0.0, slope=None, hang=0.0):
-        rx = min(rx, HALF + 1.5 - abs(x)) if abs(x) > 30 else rx
-        s = Shard(rnd, lean(x, y, rnd.uniform(-0.03, 0.03) if slope is None else slope, rnd.uniform(0, 0.7)), top, tip, max(2.2, rx), ry, -90 + x * 0.5, sides, levels, steps, slant, blunt, hang=hang)
-        all_.append(s)
-        return s
-
-    # the big stalactites
+    # the roots: a few great ones under the peaks, slim ones between them, some broken off short
     for at, share, wide in peaks:
-        add(at, 8.5, -1.6, -deep(at), wide * 0.5, 11.5, 8, 0.4)
-    # the back row closes the wall
+        all_ += root(rnd, at + rnd.uniform(-2, 2), 12.5, -deep(at) * (bedded - 0.2), -deep(at), min(wide * rnd.uniform(0.42, 0.52), HALF + 2 - abs(at)), 9.5, fall)
+    x = -36.0
+    while x < 37:
+        d, q = deep(x), rnd.choice((0.66, 0.74, 0.82, 0.92))
+        all_ += root(rnd, x, rnd.uniform(9.5, 14), -d * (bedded - 0.22), -d * q, min(rnd.uniform(5.5, 9.5), HALF + 2.5 - abs(x)), rnd.uniform(5.5, 8), fall)
+        x += rnd.uniform(8, 14)
+    # a wall behind it all, so that no joint shows the sky
     x = -38.0
     while x < 38.5:
-        add(x + rnd.uniform(-1.5, 1.5), 9.5 + rnd.uniform(-1.5, 1.5), -1.6, -deep(x) * rnd.uniform(0.66, 0.97), rnd.uniform(6.5, 9.0), rnd.uniform(8, 10), 6, 0.3)
-        x += rnd.uniform(6.0, 8.0)
-    # the feathers: points at every height, the lower ones farther back, each covered above by those before it
-    rows = max(5, round(depth / (20 * grow)))
-    for r in range(rows):
-        share = (r + 0.7) / rows
-        x = -37.5 + (r % 2) * 4 + rnd.uniform(-1, 1)
-        while x < 38:
-            d = deep(x)
-            q = clamp(share + rnd.uniform(-0.07, 0.07), 0.08, 0.96)
-            tip = -d * q
-            long = rnd.uniform(26, 44) * grow + 0.14 * d + (12 if rnd.random() < 0.25 else 0)
-            top = tip + long
-            y = lerp(-0.6, 9.6, q ** 0.8) + rnd.uniform(-2.0, 1.6)
-            wide = rnd.uniform(4.2, 8.4) * grow
-            ledge = top < -10 and q < 0.62 and rnd.random() < 0.36
-            if ledge:
-                y -= 2.0
-            s = add(x + rnd.uniform(-1.6, 1.6), y, min(-1.9, top), tip, wide, rnd.uniform(4.4, 6.6), 7 if rnd.random() < 0.3 else 6, 0.3, slant=rnd.uniform(0.5, 2.2) if ledge else 0, hang=0.72)
-            if ledge:
-                ledges.append(s)
-            x += rnd.uniform(6.4, 10.5) * grow
+        all_.append(Shard(rnd, lean(x, 15, 0, 0), -1.6, -deep(x) * rnd.uniform(0.6, 0.8), rnd.uniform(6.5, 9.0), 7, -90, 6, levels, 0.0))
+        x += 7.0
 
     o = union(all_)
-    chisel(o, seed, 0.85)
+    chisel(o, seed, 0.8, (0.13, 0.13, 0.15), 5.5)
 
     def hidden(c, n):
-        if c.z > -3.6 and n.z > 0.6:
+        if c.z > -3.0 and n.z > 0.6 and c.y > front(c.x, -3) + 3.5:
             return True
-        return n.y > 0.12 and (c.y > 4 + 9 * ends(c.x) ** 2) and c.z > -0.5 * deep(c.x) or c.y > 14 + 9 * ends(c.x) ** 2 and n.y > 0.5 and c.z > -0.7 * deep(c.x)
+        return n.y > 0.12 and (c.y > 12 + 9 * ends(c.x) ** 2) and c.z > -0.5 * deep(c.x) or c.y > 17 + 9 * ends(c.x) ** 2 and n.y > 0.5 and c.z > -0.7 * deep(c.x)
 
-    now, n = carve(o, hidden, 5200 if depth < 200 else 5700, 13.0 if depth < 200 else 15.0)
-    print("[rock] %s shards %d, skin %d -> %d" % (name, len(all_), now, n))
+    now, n = carve(o, hidden, 3600 if depth < 200 else 4200, 16.0)
+    print("[rock] %s blocks %d, skin %d -> %d" % (name, len(all_), now, n))
     tree = BVHTree.FromPolygons([tuple(v.co) for v in o.data.vertices], [tuple(f.vertices) for f in o.data.polygons])
 
     def face(x, z, miss=None):
         hit = tree.ray_cast(Vector((x, -80, z)), Vector((0, 1, 0)))[0]
         return miss if hit is None else hit.y
 
-    # how far each point lies behind the blades around it: flutes are deep and blue
+    # how far each point lies behind the blocks around it: joints are deep and blue
     gx, gz = np.arange(-46, 46.1, 2.0), np.arange(-depth - 4, 0.1, 3.0)
     map_ = np.array([[face(x, z, 40.0) for x in gx] for z in gz])
-    pad = np.pad(map_, ((3, 3), (3, 3)), mode="edge")
-    near = np.min([pad[a:a + map_.shape[0], b:b + map_.shape[1]] for a in range(7) for b in range(7)], 0)
+    pad = np.pad(map_, ((2, 2), (2, 2)), mode="edge")
+    near = np.min([pad[a:a + map_.shape[0], b:b + map_.shape[1]] for a in range(5) for b in range(5)], 0)
 
     def shade(p, n_):
         i, j = int(clamp(round((p.z + depth + 4) / 3.0), 0, len(gz) - 1)), int(clamp(round((p.x + 46) / 2.0), 0, len(gx) - 1))
-        return tone(p, n_, clamp(-p.z / (0.35 * depth + 0.65 * deep(p.x)) * 0.92), levels, seed, (p.y - near[i, j] - 2.5) / 9)
+        foot = clamp(-p.z / (0.35 * depth + 0.65 * deep(p.x)) * 0.92)
+        return mossy(tone(p, n_, foot, (), seed, (p.y - near[i, j] - 2.5) / 9), p, n_, seed, 1.15 - 1.1 * foot)
 
     m = Model(name)
     paint(m, o, ROCK, shade)
     lip(m, rnd, face, seed)
     for s in ledges:
-        tufts(m, rnd, s)
-    m.save(ao=0.66, reach=34, rays=36, ground=None)
+        ledge(m, rnd, tree, s)
+    m.save(ao=0.7, reach=26, rays=36, ground=None)
 
     far_skin = bpy.data.objects.new("far", o.data.copy())
     bpy.context.scene.collection.objects.link(far_skin)
     carve(far_skin, lambda c, n_: False, 330, 400.0)
     pin(far_skin, o)
     f = Model(name)
-    paint(f, far_skin, "Paint", lambda p, n_: shade(p, n_) * 0.95, smooth=5)
+    paint(f, far_skin, FAR_ROCK, lambda p, n_: shade(p, n_) * 0.95, smooth=5)
     lip(f, random.Random(seed), face, seed, far=True)
     f.save(ao=0.62, reach=34, rays=24, ground=None, far=True)
     look(name, depth)
+
+
+def ledge(m, rnd, tree, s):
+    """What grows where a block stands out from under the next: grass and fern on it, ivy down its face."""
+    from greens import BLADES, FERN, HANG, IVY, TURF
+    cards = []
+    for i in range(3):
+        x = s.at.x + rnd.uniform(-0.42, 0.42) * s.wide
+        up = tree.ray_cast(Vector((x, s.front + 1.1, s.top + 2.4)), Vector((0, 0, -1)), 6)
+        if up[0] is None or up[1].z < 0.45:
+            continue
+        p = up[0]
+        q = rnd.uniform(1.0, 1.7)
+        cards.append((rnd.choice((BLADES, TURF, FERN)), p + Vector((0, 0, q * 0.75)), (1, rnd.uniform(-0.6, 0.6), 0), (0, -0.3, 1), q, q, (0, -0.5, 1), LAWN[rnd.randrange(4)], 0.62, 1.05))
+        if rnd.random() < 0.55:
+            l = rnd.uniform(3.5, 8)
+            hit = tree.ray_cast(Vector((x, -60, p.z - l * 0.5)), Vector((0, 1, 0)))[0]
+            if hit is not None and abs(hit.y - s.front) < 4:
+                cards.append((rnd.choice((IVY, HANG)), (x, hit.y - 0.5, p.z - l * 0.46), (1, rnd.uniform(-0.15, 0.15), 0), (0, -0.05, 1), rnd.uniform(1.6, 2.4), l / 2, (0, -1, 0.6), (DEEP + FRESH)[rnd.randrange(8)], 0.66, 1.0))
+    if cards:
+        m.boughs(cards)
 
 
 def look(name, depth):
@@ -511,6 +608,18 @@ def lip(m, rnd, face, seed, far=False):
             cards.append((2, (x, y0 + rnd.uniform(-0.9, 0.8), s * 0.6), (1, rnd.uniform(-0.6, 0.6), 0), (0, -0.2, 1), s * 1.1, s, (0, -0.5, 1), LAWN[rnd.randrange(4)], 0.7, 1.0))
         x += rnd.uniform(1.5, 2.7)
     m.cards(cards)
+    # long blades all along the edge, where the lawn of the model meets the grass of the terrain
+    from greens import BLADES, TURF
+    blades = []
+    for y, far_ in ((0.4, 1.9), (3.4, 2.3), (6.9, 2.0)):
+        x = -HALF + rnd.uniform(0, 2)
+        while x < HALF:
+            if noise.noise(Vector((x * 0.11, seed * 2.1, y))) > -0.28:
+                i = min(n - 1, int((x + HALF) / step))
+                s = rnd.uniform(1.0, 1.55) * (1.15 if y < 1 else 1)
+                blades.append((BLADES if rnd.random() < 0.8 else TURF, (x, line[i] + y + rnd.uniform(-0.6, 0.6), -0.25 + s * 0.8), (1, rnd.uniform(-0.8, 0.8), 0), (rnd.uniform(-0.2, 0.2), -0.25, 1), s * 1.15, s, (0, -0.4, 1), ("#93aa4b", "#86a046", "#a3b457", "#7c9742")[rnd.randrange(4)], 0.6, 1.06))
+            x += rnd.uniform(0.75, 1.25) * far_
+    m.boughs(blades)
 
 
 def tufts(m, rnd, s):
@@ -530,77 +639,63 @@ def tufts(m, rnd, s):
 
 #          length, half across x and y, points (x, y, share), seed
 SPIKES = {
-    "SpikeA": (110, 27, 21, [(0, 0, 1.0), (-15, 4, 0.66), (13, -5, 0.74), (3, 11, 0.5)], 5),
-    "SpikeB": (84, 33, 22, [(-10, -2, 1.0), (15, 3, 0.82), (2, 8, 0.6), (-24, 5, 0.5)], 9),
-    "SpikeC": (62, 20, 20, [(2, 0, 1.0), (-10, -5, 0.62), (8, 9, 0.55)], 14),
+    "SpikeA": (118, 27, 21, [(-3, 0, 1.0), (13, -5, 0.62), (-15, 5, 0.5)], 5),
+    "SpikeB": (78, 36, 24, [(-12, -2, 1.0), (17, 4, 0.7)], 9),
+    "SpikeC": (64, 19, 18, [(2, 0, 1.0), (-8, -4, 0.66)], 14),
 }
 
 
-def cluster(rnd, length, half_x, half_y, points, top=0.0, rows=3, broad=6.0, first=None, levels=()):
-    """Blades around several points: a body that hangs free. first(x, y): how high its upper end is there."""
-    all_ = []
-
-    def deep(x, y):
-        best = 0.0
-        for px, py, share in points:
-            d = math.hypot((x - px) / half_x, (y - py) / half_y)
-            best = max(best, share * (1 - min(1, d) ** 0.85 * 0.8))
-        edge = math.hypot(x / half_x, y / half_y)
-        return length * max(0.2, best) * (1 - 0.25 * clamp(edge - 0.6))
-
-    def still(x, y, inward=0.0):
-        return lambda z: (x * (1 - inward * clamp((top - z) / length)), y * (1 - inward * clamp((top - z) / length)))
-
-    for px, py, share in points:
-        all_.append(Shard(rnd, still(px, py), top, top - length * share, half_x * 0.42, half_y * 0.46, rnd.uniform(0, 360), 8, levels, 0.4, full=True))
-        for i in range(5):  # blades that lie on it, at different heights
-            a = i / 5 * 2 * math.pi + rnd.uniform(-0.4, 0.4)
-            k = rnd.uniform(0.16, 0.26)
-            x, y = px + math.cos(a) * half_x * k, py + math.sin(a) * half_y * k
-            w = broad * rnd.uniform(0.55, 0.85)
-            low = top - length * share * rnd.uniform(0.5, 0.9)
-            all_.append(Shard(rnd, still(x, y, 0.2), min(top, low + length * 0.42), low, w, w * 0.8, math.degrees(a), 6, levels, 0.2, hang=0.4))
+def beds(rnd, half_x, half_y, depth, points, share=0.42, rows=3, fall=9.0, slim=(1.0, 0.95, 0.8, 0.62), stout=1.0):
+    """A body that hangs free: beds of blocks around an oval, each a step inside the one above, and roots of their own lengths."""
+    out, z = [], -0.6
+    lean_ = rnd.uniform(0, 360)
     for r in range(rows):
-        q = 1 - (r + 0.5) / rows  # from the rim inwards
-        n = max(4, round(2 * math.pi * (0.32 + 0.55 * q) * (half_x + half_y) / 2 / (broad * 1.55)))
+        high = depth * share / rows * rnd.uniform(0.75, 1.3)
+        k = slim[r] * rnd.uniform(0.94, 1.04)
+        n = max(5, round(2 * math.pi * k * (half_x + half_y) / 2 / (high * 1.9 + half_x * 0.16)))
+        turn_ = rnd.uniform(0, 360)
         for i in range(n):
-            a = (i + 0.5 * (r % 2)) / n * 2 * math.pi + rnd.uniform(-0.16, 0.16)
-            k = 0.3 + 0.55 * q + rnd.uniform(-0.05, 0.05)
-            x, y = math.cos(a) * half_x * k, math.sin(a) * half_y * k
-            d = deep(x, y)
-            w = broad * rnd.uniform(0.75, 1.3)
-            all_.append(Shard(rnd, still(x, y, 0.12), top, top - d * rnd.uniform(0.42, 1.0), w, w * rnd.uniform(0.75, 1.0), math.degrees(a), 6, levels, 0.4, hang=0.65))
-            if r == 0 or rnd.random() < 0.4:  # a short one before it
-                b = a + rnd.uniform(-0.2, 0.2)
-                x, y = math.cos(b) * half_x * (k + 0.07), math.sin(b) * half_y * (k + 0.07)
-                w *= rnd.uniform(0.6, 0.85)
-                all_.append(Shard(rnd, still(x, y, 0.1), top, top - d * rnd.uniform(0.25, 0.5), w, w * 0.8, math.degrees(b), 6, levels, 0.3, hang=0.8))
-    return all_, deep
+            a = turn_ + (i + rnd.uniform(-0.2, 0.2)) * 360 / n
+            g = math.radians(a)
+            q = k * rnd.uniform(0.86, 1.05)
+            long = math.pi * k * (half_x + half_y) / 2 / n * rnd.uniform(1.15, 1.6)
+            tall = high * rnd.choice((1.2, 1.2, 1.35, 1.8))
+            inner = 0.56
+            dip = fall * math.sin(g - math.radians(lean_))
+            out.append(Slab(rnd, (math.cos(g) * half_x * q * inner, math.sin(g) * half_y * q * inner, z - tall / 2 - dip * 0.1), (long, (half_x * abs(math.cos(g)) + half_y * abs(math.sin(g))) * q * (1 - inner), tall / 2),
+                            (rnd.uniform(-6, 6), rnd.uniform(-4, 4) + dip * 0.6, a + 90 + rnd.uniform(-8, 8)), 0.16, rnd.uniform(0.02, 0.14)))
+        z -= high
+    for px, py, part in points:
+        out += root(rnd, px, py, z + depth * 0.16, -depth * part, half_x * stout * rnd.uniform(0.34, 0.44) * (0.6 + 0.4 * part), half_y * stout * rnd.uniform(0.34, 0.46) * (0.6 + 0.4 * part), fall)
+    for i in range(5):  # small ones at the rim of the last bed
+        g, part = rnd.uniform(0, 6.28), rnd.uniform(0.45, 0.72)
+        g, part = (g, part) if stout == 1 else (i * 1.2566 + g * 0.1, rnd.uniform(0.42, 0.8))
+        out += root(rnd, math.cos(g) * half_x * 0.5, math.sin(g) * half_y * 0.5, z + depth * 0.12, -depth * part, half_x * rnd.uniform(0.13, 0.22), half_y * rnd.uniform(0.14, 0.24), fall)
+    return out
 
 
 def spike(name):
     length, hx, hy, points, seed = SPIKES[name]
     rnd = random.Random(seed)
-    levels = [-length * q + rnd.uniform(-3, 3) for q in (0.12, 0.27, 0.43, 0.6)]
-    shards, deep = cluster(rnd, length, hx, hy, points, levels=levels, rows=3, broad=5.4 + length * 0.018)
+    shards = beds(rnd, hx, hy, length, points, 0.36 if length > 100 else 0.42, slim=(1.0, 0.8, 0.58), stout=1.5)
     o = union(shards)
-    chisel(o, seed, 0.7)
-    now, n = carve(o, lambda c, n_: c.z > -1.2 and n_.z > 0.7, 1980, 16.0)
-    print("[rock] %s shards %d, skin %d -> %d" % (name, len(shards), now, n))
+    chisel(o, seed, 0.7, (0.14, 0.14, 0.16), 6.0)
+    now, n = carve(o, lambda c, n_: c.z > -2.2 and n_.z > 0.7, 1700, 18.0)
+    print("[rock] %s blocks %d, skin %d -> %d" % (name, len(shards), now, n))
 
     def shade(p, n_):
         k = clamp((math.hypot(p.x / hx, p.y / hy) - 0.3) / 0.6)
-        return tone(p, n_, clamp(0.3 + 0.62 * -p.z / length), levels, seed, 0.55 * (1 - k) * clamp(1 + p.z / length * 1.4))
+        return tone(p, n_, clamp(0.3 + 0.62 * -p.z / length), (), seed, 0.4 * (1 - k) * clamp(1 + p.z / length * 1.4))
 
     m = Model(name)
     paint(m, o, ROCK, shade)
-    m.save(ao=0.66, reach=26, rays=36, ground=None)
+    m.save(ao=0.66, reach=22, rays=36, ground=None)
     f = Model(name)
     far_skin = bpy.data.objects.new("far", o.data.copy())
     bpy.context.scene.collection.objects.link(far_skin)
     carve(far_skin, lambda c, n_: False, 158, 400.0)
     pin(far_skin, o, 11.0, 6)
-    paint(f, far_skin, "Paint", lambda p, n_: shade(p, n_) * 0.95, smooth=5)
+    paint(f, far_skin, FAR_ROCK, lambda p, n_: shade(p, n_) * 0.95, smooth=5)
     f.save(ao=0.6, reach=26, rays=24, ground=None, far=True)
     assemble(name, [(name, -40, 0, 0, 0), (name + ".far", 40, 0, 0, 0)], [((0, -190, -length * 0.75), (0, 0, -length * 0.45), 38)], people=[(0, -10, -3)], floor=False, size=(960, 600), samples=40)
 
@@ -610,15 +705,13 @@ def spike(name):
 def stone(m, rnd, at, size, seed, triangles, moss=0.0, dark=0.0):
     """A boulder: a few blunt crystals grown together, chipped, half in the ground."""
     x, y, h = size
-    shards = []
-    for i in range(6):
+    shards, dip = [], rnd.uniform(9, 16) * rnd.choice((-1, 1))
+    for i in range(6):  # leaves of one bed, leaning on each other
         a = i * 2.4 + rnd.uniform(-0.3, 0.3)
-        k = 0 if i == 0 else rnd.uniform(0.2, 0.32)
-        w = (0.62 if i == 0 else rnd.uniform(0.3, 0.46))
-        top = h * (1 if i == 0 else rnd.uniform(0.45, 0.85))
-        cx, cy = math.cos(a) * x * k, math.sin(a) * y * k
-        lx, ly = rnd.uniform(-0.12, 0.12), rnd.uniform(-0.12, 0.12)
-        shards.append(Shard(rnd, (lambda cx, cy, lx, ly: lambda z: (cx + lx * z, cy + ly * z))(cx, cy, lx, ly), top, -h * 1.5, x * w, y * w, rnd.uniform(0, 360), 6, (), 0, slant=rnd.uniform(-0.12, 0.12) * h, full=True))
+        k = 0 if i == 0 else rnd.uniform(0.2, 0.3)
+        w = (0.5 if i == 0 else rnd.uniform(0.24, 0.38))
+        top = h * (1 if i == 0 else rnd.uniform(0.35, 0.8))
+        shards.append(Slab(rnd, (math.cos(a) * x * k, math.sin(a) * y * k, top * 0.2), (x * w, y * w, top * 0.72), (rnd.uniform(-8, 8), dip + rnd.uniform(-5, 5), rnd.uniform(-24, 24)), 0.2, -0.12, cap=99))
     o = union(shards)
     chisel(o, seed, 0.05 * min(x, y), (1.6 / x, 1.6 / x, 1.2 / x), max(x, y) * 0.13)
     carve(o, lambda c, n: c.z < -0.12 * h, triangles, 40.0)
@@ -671,20 +764,20 @@ ISLETS = {"RockIsletA": (26, 22, 27, 301), "RockIsletB": (40, 33, 40, 318), "Roc
 def islet(name):
     """A crumb of the island: lawn, a tree or two, flowers, a body of blades that comes to a point below."""
     import greens, greens_beds
+    from greens import BLADES, DAISY, FERN, IVY, SPIKE, TURF
     ax, ay, depth, seed = ISLETS[name]
     rnd = random.Random(seed)
     hx, hy = ax / 2, ay / 2
     levels = [-depth * q for q in (0.2, 0.42, 0.62)]
-    points = [(-0.06 * ax, 0, 1.0), (0.2 * ax, 0.06 * ay, 0.72), (-0.26 * ax, -0.05 * ay, 0.62), (0.05 * ax, -0.2 * ay, 0.55)][:3 if ax < 30 else 4]
-    shards, deep = cluster(rnd, depth, hx * 1.04, hy * 1.04, points, top=-1.0, rows=3, broad=1.7 + ax * 0.05, levels=levels)
-    o = union(shards)
-    chisel(o, seed, 0.3 + ax * 0.006, (0.3, 0.3, 0.15), 2.0 + ax * 0.05)
+    points = [(-0.06 * ax, 0, 1.0), (0.2 * ax, 0.06 * ay, 0.72), (-0.26 * ax, -0.05 * ay, 0.58)][:2 if ax < 30 else 3]
+    o = union(beds(rnd, hx * 0.98, hy * 0.98, depth, points, 0.4))
+    chisel(o, seed, 0.2 + ax * 0.006, (0.3, 0.3, 0.3), 2.0 + ax * 0.05)
     tree = BVHTree.FromPolygons([tuple(v.co) for v in o.data.vertices], [tuple(f.vertices) for f in o.data.polygons])
-    now, n = carve(o, lambda c, n_: c.z > -1.8 and n_.z > 0.6, {26: 1900, 40: 1750, 60: 1520}[ax], 14.0)
+    now, n = carve(o, lambda c, n_: c.z > -1.8 and n_.z > 0.6 and math.hypot(c.x / hx, c.y / hy) < 0.72, {26: 1100, 40: 1300, 60: 1500}[ax], 14.0)
 
     def shade(p, n_):
         k = clamp((math.hypot(p.x / hx, p.y / hy) - 0.25) / 0.6)
-        return tone(p, n_, clamp(0.12 + 0.8 * -p.z / depth), levels, seed, 0.6 * (1 - k) * clamp(1 + p.z / depth * 1.4))
+        return mossy(tone(p, n_, clamp(0.06 + 0.8 * -p.z / depth), (), seed, 0.45 * (1 - k) * clamp(1 + p.z / depth * 1.4)), p, n_, seed, 1.2 + 1.4 * p.z / depth)
     m = Model(name)
     paint(m, o, ROCK, shade)
     # the lawn: follows the rim of the rock and rolls over it
@@ -738,39 +831,45 @@ def islet(name):
             for _ in range(2):
                 s = rnd.uniform(0.9, 1.4)
                 cards.append((0, d * (r_ + 0.1) + t * rnd.uniform(-1, 1) + Vector((0, 0, rnd.uniform(-2.3, -0.7))), t, (d * -0.5 + Vector((0, 0, 0.85))), s, s, d + Vector((0, 0, 0.8)), FRESH[rnd.randrange(4)], 0.8, 1.0))
-    P, V, W = greens.PINK, greens.VIOLET_, greens.WHITE_
+    wild, leaves = [], ([], [])
+    P, V, W = ("#f7bcd9", "#f09cc9"), ("#b48fe4", "#a07be0"), ("#fffdf2", "#f6f0ff")
 
     def drift(x, y, wide, n_, tones):
         for i in range(n_):
             a, k = i * 2.39996, math.sqrt((i + 0.5) / n_) * wide
             q = Vector((x + math.cos(a) * k, y + math.sin(a) * k * 0.8, 0))
-            q.z = ground(q.x, q.y) + (0.3 if i % 3 == 0 else rnd.uniform(0.5, 0.9))
-            greens_beds.spray(cards, rnd, q, (math.cos(a) * 0.5, math.sin(a) * 0.5, 1), rnd.uniform(0.5, 0.75), "fresh" if i % 3 == 0 else tones, rnd.uniform(0.6, 1), 0 if i % 3 == 0 else 3)
+            q.z = ground(q.x, q.y) - 0.2
+            if i % 3:
+                greens_beds.stand(wild, rnd, SPIKE if tones is V else DAISY, q, rnd.uniform(0.8, 1.15), tones[i % 2])
+            else:
+                greens_beds.stand(wild, rnd, BLADES, q, rnd.uniform(1.0, 1.5), LAWN[i % 4])
+    for i in range(round(ax * 0.7)):  # the lawn is not mown here
+        a, k = i * 2.39996 + 1, math.sqrt((i + 0.5) / (ax * 0.7)) * 0.9
+        x, y = math.cos(a) * hx * k, math.sin(a) * hy * k
+        if k * rim_[int(round(math.atan2(y, x) / (2 * math.pi) * count)) % count] / max(1, math.hypot(x, y)) > 0.9:
+            greens_beds.stand(wild, rnd, (BLADES, TURF, TURF, FERN)[i % 4], (x, y, ground(x, y) - 0.25), rnd.uniform(1.0, 1.6), LAWN[i % 4], 0.95)
+    far_pads = []
 
-    def small_tree(x, y, high, across, colours, seed_, bloom=None, share=0.0, cards_=95):
-        z = ground(x, y)
-        c = greens.Crown((x, y, z + high * 0.66), (across / 2, across / 2, high * 0.34), seed_)
-        c.lobe(c.c + Vector((0, 0, high * 0.05)), across * 0.31)
-        c.ring(4, -0.2, 0.56, across * 0.23)
-        greens.stem(m, (x, y, z), high * 0.62, high * 0.042, (0.3, 0.2), [(at + (c.c - at) * 0.3, 0.4) for at, _, _ in c.lobes[1:3]], 5, seed=seed_)
-        kept, c.lobes = c.lobes, c.lobes[:3]
-        c.cores(m, bloom or colours)
-        c.lobes = kept
-        c.leaves(m, colours, cards_, across * 0.17, bloom, share, across * 0.175)
+    def small_tree(x, y, high, across, colours, seed_, bloom=None, share=0.0):
+        w = greens.Wood(m, high, across, seed_, 0.36, high * 0.042, 4, (0.58, 0.76), (0.62, 0.78), 2, sides=7, foot=(x, y, ground(x, y)))
+        pads = [(at, across * 0.21 * (0.92 if kind == "inner" else 1), 0.78) for at, kind, _ in w.pads]
+        for i, (at, q, k) in enumerate(pads):
+            greens.mass(leaves[i % 2], w.rnd, at, q, k, colours, 12, across * 0.1, high, high * 0.4, (greens.BROAD, greens.MASS), (greens.HANG,), 5, 1, bloom, (greens.CHERRY, greens.CLOUD), share, lift=0.2)
+        far_pads.append((w, pads, bloom or colours, high))
     far_trees = []
     if name == "RockIsletA":
-        small_tree(-2.5, 1.5, 12, 10, "rose", 5, "rose", 0.75, 110)
+        small_tree(-2.5, 1.5, 12, 10, "rose", 5, "rose", 0.75)
         drift(5, -3, 2.6, 18, V)
         drift(-6.5, -4, 1.8, 12, W)
-        far_trees = [((-2.5, 1.5, 8), (4.4, 4.4, 3.8), "rose")]
+        far_trees = []
         m.solid(-2.5, 4, -1.5, 1.3, 8, 1.3)
     elif name == "RockIsletB":
-        small_tree(-8, 3, 14.5, 12, "fresh", 6, cards_=115)
+        small_tree(-8, 3, 14.5, 12, "fresh", 6)
         greens.flame(m, (9.5, 6, ground(9.5, 6)), 14, 1.7, 75, 7, 1.25, 6)
         greens.flame(m, (12.6, 2, ground(12.6, 2)), 10.5, 1.4, 55, 8, 1.15, 6)
         drift(2, -7, 3.2, 26, P)
         drift(-11, -4.5, 2.2, 14, V)
-        far_trees = [((-8, 3, 9.6), (5.4, 5.4, 4.8), "fresh"), ((9.5, 6, 7), (1.8, 1.8, 7), "cypress"), ((12.6, 2, 5.4), (1.5, 1.5, 5.4), "cypress")]
+        far_trees = [((9.5, 6, 7), (1.8, 1.8, 7), "cypress"), ((12.6, 2, 5.4), (1.5, 1.5, 5.4), "cypress")]
         m.solid(-8, 4, -3, 1.5, 8, 1.5)
     else:
         z = ground(6, 4)
@@ -788,16 +887,18 @@ def islet(name):
         m.box("WhiteAshlar", (4.4, -4.6, 0.6), (2.6, 1.6, 1.5), 32, bevel=0.15, skip="d")
         for w in m.objects[first:]:
             w.data.transform(Matrix.Translation((5, 5, z - 0.3)) @ Matrix.Rotation(math.radians(-14), 4, "Z"))
-        small_tree(-15, 2, 16, 14, "rose", 9, "rose", 0.75, 105)
+        small_tree(-15, 2, 16, 14, "rose", 9, "rose", 0.75)
         greens.flame(m, (-6, 11.5, ground(-6, 11.5)), 15, 1.8, 60, 11, 1.4, 6)
         drift(-3, -9, 3.4, 22, V)
         drift(15, -7, 3.0, 18, P)
-        far_trees = [((-15, 2, 10.6), (6.2, 6.2, 5.2), "rose"), ((-6, 11.5, 7.5), (1.9, 1.9, 7.5), "cypress")]
+        far_trees = [((-6, 11.5, 7.5), (1.9, 1.9, 7.5), "cypress")]
         q = math.radians(-14)
         for lx, wide, high in ((-4.55, 1.9, 12), (4.55, 1.9, 12), (9.6, 2.4, 8), (-9.0, 2.4, 4)):
             m.solid(5 + lx * math.cos(q), z + high / 2, -(5 + lx * math.sin(q)), wide, high, 2.2, -14)
         m.solid(-15, 4, -2, 1.7, 8, 1.7)
     m.cards(cards)
+    m.boughs(wild)
+    greens.put_leaves(m, leaves)
     for x, y, w, d in ((0, 0, 0.98, 1.12), (0, 0, 1.44, 0.62), (0, 0, 0.5, 1.5), (0, 0, 1.26, 0.9)):
         r_ = sum(rim_) / len(rim_) * 1.17
         m.solid(0, -1.5, 0, r_ * w * ax / math.sqrt(ax * ay), 3.0, r_ * d * ay / math.sqrt(ax * ay))
@@ -808,17 +909,17 @@ def islet(name):
     bpy.context.scene.collection.objects.link(far_skin)
     carve(far_skin, lambda c, n_: False, 118, 400.0)
     pin(far_skin, o, 0.24 * ax, 5)
-    paint(f, far_skin, "Paint", lambda p, n_: shade(p, n_) * 0.95, smooth=5)
+    paint(f, far_skin, FAR_ROCK, lambda p, n_: shade(p, n_) * 0.95, smooth=5)
     keep = rim_
     n_ = 14
     verts = [(0, 0, knoll * 0.6)] + [(math.cos(2 * math.pi * i / n_) * (keep[round(i * count / n_) % count] + 0.6), math.sin(2 * math.pi * i / n_) * (keep[round(i * count / n_) % count] + 0.6), z) for z in (-0.4, -2.6) for i in range(n_)]
     g = f.mesh("Paint", verts, [(0, 1 + i, 1 + (i + 1) % n_) for i in range(n_)] + [(1 + i, 1 + n_ + i, 1 + n_ + (i + 1) % n_, 1 + (i + 1) % n_) for i in range(n_)], smooth=50, ao=False)
     f.tint(g, lambda p: tuple(v * (1 if p.z > -1 else 0.72) for v in rgb("#708a43")))
     for at, radii, colours in far_trees:
-        if colours != "cypress":
-            w = f.cylinder("Paint", (at[0], at[1], 0), (at[0], at[1], at[2]), 0.7, 0.55, 3, False, ao=False)
-            f.tint(w, lambda p: rgb("#5b4433"))
         greens.ico(f, at, radii, (lambda at, radii, colours: lambda p: tuple(np.clip(greens.ramp(colours, 0.5 + 0.5 * (p.z - at[2]) / radii[2]) * 0.76, 0, 1)))(at, radii, colours), 1, 3, 0.05)
+    for w, pads, colours, high in far_pads:
+        greens.far_masses(f, pads, colours, high, high * 0.4, seed)
+        f.tint(f.cylinder("Paint", (w.fork.x, w.fork.y, 0), w.fork + Vector((0, 0, high * 0.2)), w.r * 1.2, w.r * 0.7, 4, False, ao=False), lambda p: rgb("#5b4433"))
     if name == "RockIsletC":
         q = Matrix.Translation((5, 5, z)) @ Matrix.Rotation(math.radians(-14), 4, "Z")
         for bx in ((-4.5, 0, 5.5, 2, 2, 11), (4.5, 0, 5.5, 2, 2, 11), (0, 0, 11.6, 11, 2.2, 2.6), (9.6, 0, 4, 2.4, 2, 8)):

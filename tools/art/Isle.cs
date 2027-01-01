@@ -102,6 +102,7 @@ public partial class Isle
         object said; if (Raw.TryGetValue("chamber", out said)) { Dictionary<string, object> o = (Dictionary<string, object>)said; double[] at = Row(o["at"]), hole = Row(o["hole"]), wall = Row(o["wall"]), high = Row(o["high"]); chamber = new double[] { at[0], at[2], hole[0], hole[1], wall[0], wall[1], Num(o, "low", 0), high[0], high[1] }; if (o.ContainsKey("capes")) foreach (object item in (object[])o["capes"]) { double[] c = Row(item); double far = 1.05 / Shaft(c[0], c[1], 0); capes.Add(new double[] { c[0], c[1], c[2], at[0] + (c[0] - at[0]) * far, at[2] + (c[1] - at[2]) * far }); } }
         foreach (object item in List(Raw, "reserved")) { double[] r = Row(item); Reserved.Add(r); Spots.Add(new IsleSpot { X = r[0], Z = r[1], HX = r[2], HZ = r[3], Yaw = r[4], What = "reserved", Air = true }); }
         // A short paved way with its own slope: from a landing down to a street, the ground laid under it as under a street.
+        foreach (object item in List(Raw, "cascades")) Cascades.Add(Row(item));
         foreach (object item in List(Raw, "paths")) { Dictionary<string, object> o = (Dictionary<string, object>)item; Paths.Add(o); double[] a = Row(o["from"]), b = Row(o["to"]); double dx = b[0] - a[0], dz = b[2] - a[2]; double[] r = { (a[0] + b[0]) / 2, (a[2] + b[2]) / 2, Num(o, "wide", 6) / 2, Math.Sqrt(dx * dx + dz * dz) / 2, Math.Atan2(dx, dz) * 180 / Math.PI }; Reserved.Add(r); Spots.Add(new IsleSpot { X = r[0], Z = r[1], HX = r[2] + 0.8, HZ = r[3], Yaw = r[4], What = "reserved", Air = true }); }
         foreach (object item in List(Raw, "rivers")) { Dictionary<string, object> o = (Dictionary<string, object>)item; Rivers.Add(LineOf(List(o, "path"), 3)); RiverWide.Add(Num(o, "wide", 16)); RiverMouth.Add(Num(o, "mouth", Num(o, "wide", 16))); }
         foreach (object item in List(Raw, "lakes")) { Dictionary<string, object> o = (Dictionary<string, object>)item; List<double[]> c = new List<double[]>(); foreach (object p in List(o, "shore")) c.Add(Row(p)); Lakes.Add(IsleLine.Curve(c, true, 5)); LakeY.Add(Num(o, "y", 0)); }
@@ -231,6 +232,16 @@ public partial class Isle
 
     // --- the hills ----------------------------------------------------------------------------------------------------------------
 
+    public double Edge(int c) { return fixedAt[c]; } // how far a cell lies outside of what is built there, below zero inside; 1e9 on free land
+    public List<double[]> Cascades = new List<double[]>(); // where a river drops into a lake: x, y, z, yaw, how wide, how high (module FallLow)
+    bool[] built; public bool Built(int c) // under a house or a hall
+    {
+        if (built == null)
+        {
+            built = new bool[NX * NZ]; foreach (IsleSpot s in Spots) { if (s.Air || !s.What.StartsWith("lot") && !s.What.StartsWith("hall")) continue; double r = Math.Sqrt(s.HX * s.HX + s.HZ * s.HZ) + 2; for (int k = Math.Max(0, (int)((s.Z - r - Z0) / Cell)); k <= Math.Min(NZ - 1, (int)((s.Z + r - Z0) / Cell)); k++) for (int i = Math.Max(0, (int)((s.X - r - X0) / Cell)); i <= Math.Min(NX - 1, (int)((s.X + r - X0) / Cell)); i++) if (FromRect(X0 + (i + 0.5) * Cell, Z0 + (k + 0.5) * Cell, s.X, s.Z, s.HX, s.HZ, s.Yaw) < 1) built[k * NX + i] = true; }
+        }
+        return built[c];
+    }
     double[] fixedAt, target; // how far inside the thing that decides, and the height it asks for
     void Ground0() // the grid, the land and its rim
     {

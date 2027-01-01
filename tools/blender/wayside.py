@@ -83,6 +83,49 @@ def hoop():
     m.save(ground=None, ao=0.0, reach=1, preview=[((2, -4, 2), (0, 0, 0), 32)])
 
 
+def page(m):
+    """An open book on a slender foot (GT-M03-S06.1, six of them): who has found one of them reads the page of that quarter."""
+    m.lathe(STONE, [(0.95, 0.0), (0.95, 0.22), (0.8, 0.3)], (0, 0, 0), 10, smooth=20)
+    m.lathe(TRIM, [(0.8, 0.3), (0.52, 0.42), (0.3, 0.7), (0.24, 1.5), (0.26, 2.2), (0.44, 2.5)], (0, 0, 0), 10, smooth=50)
+    for z, r in ((0.34, 0.66), (1.5, 0.3), (2.44, 0.46)):
+        m.lathe(BRASS, [(r - 0.06, z - 0.06), (r + 0.05, z), (r - 0.06, z + 0.06)], (0, 0, 0), 10, smooth=40, ao=False)
+    lie = Matrix.Translation((0, 0, 2.82)) @ Matrix.Rotation(math.radians(24), 4, "X")  # towards whoever stands at its front (-y)
+    cube(m, BRASS, lie, (2.5, 1.62, 0.1), "")
+    cube(m, "WoodDark", lie @ Matrix.Translation((0, 0, 0.09)), (2.36, 1.5, 0.1), "d")
+    for s in (-1, 1):  # two leaves that swell towards the fold
+        n, v, f = 6, [], []
+        for i in range(n + 1):
+            t = i / n
+            x, z = s * (0.03 + 1.08 * t), 0.15 + 0.17 * math.sin(math.pi * (0.16 + 0.84 * t)) * (1 - 0.35 * t)
+            v += [tuple(lie @ Vector((x, -0.68, z))), tuple(lie @ Vector((x, 0.68, z)))]
+        for i in range(n):
+            q = (i * 2, i * 2 + 2, i * 2 + 3, i * 2 + 1)
+            f.append(q if s > 0 else q[::-1])
+        m.mesh("Ivory", v, f, ao=False)
+        for k in range(5):  # its lines
+            y = 0.44 - k * 0.2
+            a, b = lie @ Vector((s * 0.2, y, 0.335)), lie @ Vector((s * (0.92 if k < 4 else 0.6), y, 0.285))
+            rod(m, tuple(a), tuple(b), 0.018, 3, "IronDark")
+    band(m, 0.36, [("GlowTeal", [(0.035, -0.035), (0.035, 0.035), (-0.035, 0.035), (-0.035, -0.035), (0.035, -0.035)])], circle(24), ao=False, matrix=lie @ Matrix.Translation((0, 1.14, 0.5)) @ Matrix.Rotation(math.radians(58), 4, "X"))
+    m.ball("GlowTeal", tuple(lie @ Vector((0, 1.14, 0.5))), 0.13, 8, 6, ao=False)
+    rod(m, tuple(lie @ Vector((0, 0.78, 0.0))), tuple(lie @ Vector((0, 1.1, 0.16))), 0.05, 5)
+
+
+def find_stand():
+    m = Model("FindStand")
+    page(m)
+    m.solid(0, 1.5, 0, 1.7, 3.0, 1.5)
+    m.save(ground=0.0, reach=4, preview=[((3.2, -6.5, 5), (0, 0, 2), 30)])
+
+
+def find_stand_under():
+    m = Model("FindStandUnder")
+    page(m)
+    over(Matrix.Rotation(math.pi, 4, "Y"), m, 0)
+    m.solid(0, -1.5, 0, 1.7, 3.0, 1.5)
+    m.save(ground=None, ao=0.3, reach=4, preview=[((3.2, -6.5, -5), (0, 0, -2), 30)])
+
+
 def paved(m, r, top):
     m.lathe("MarblePaving", [(r, top), (r * 0.72, top)], (0, 0, 0), 32)
     m.lathe("Paint", [(r * 0.72, top), (r * 0.6, top)], (0, 0, 0), 32, ao=False, colour=NAVY)
@@ -275,4 +318,4 @@ def arm():
 
 
 if __name__ == "__main__":
-    main({"OrbitStone": stone, "OrbitStoneUnder": stone_under, "OrbitEcho": echo, "OrbitHoop": hoop, "StoneRound": round_, "StonePerch": perch, "RiggerMast": mast, "SkyScope": spyglass, "ShipGate": gate, "WayPost": post, "WayArm": arm})
+    main({"OrbitStone": stone, "OrbitStoneUnder": stone_under, "OrbitEcho": echo, "OrbitHoop": hoop, "StoneRound": round_, "StonePerch": perch, "FindStand": find_stand, "FindStandUnder": find_stand_under, "RiggerMast": mast, "SkyScope": spyglass, "ShipGate": gate, "WayPost": post, "WayArm": arm})

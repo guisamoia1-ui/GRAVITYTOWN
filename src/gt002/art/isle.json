@@ -128,11 +128,11 @@
   {"ward": "WHITE_STAIRS", "module": "LowerGallery", "at": [0, 130, -378], "air": true, "bounds": [78, 40, 40], "foot": [0, 0], "yaw": 180},
   {"ward": "WHITE_STAIRS", "module": "StarMap", "at": [0, 133.6, -402], "air": true, "foot": [0, 0], "yaw": 0},
   {"ward": "OBSERVATORY_QUAY", "module": "PulseDais", "at": [214, 312, -852], "air": true, "bounds": [34, 60, 50], "foot": [0, 0], "yaw": -90},
-  {"ward": "ROOFLINE", "module": "RoofMark", "at": [-341, 355.6, -817.5], "air": true, "foot": [0, 0], "yaw": 30},
-  {"ward": "ROOFLINE", "module": "RoofMark", "at": [-316, 371, -787], "air": true, "foot": [0, 0], "yaw": 30},
-  {"ward": "ROOFLINE", "module": "RoofMark", "at": [-306, 379, -789.5], "air": true, "foot": [0, 0], "yaw": 30},
-  {"ward": "ROOFLINE", "module": "RoofMark", "at": [-325.5, 362.7, -831.5], "air": true, "foot": [0, 0], "yaw": 30},
-  {"ward": "ROOFLINE", "module": "RoofMark", "at": [-300.2, 376.9, -856.2], "air": true, "foot": [0, 0], "yaw": 30},
+  {"ward": "ROOFLINE", "module": "RoofMark", "at": [-352, 355.6, -829.5], "air": true, "foot": [0, 0], "yaw": 30},
+  {"ward": "ROOFLINE", "module": "RoofMark", "at": [-311, 371, -814], "air": true, "foot": [0, 0], "yaw": 30},
+  {"ward": "ROOFLINE", "module": "RoofMark", "at": [-302, 379, -814], "air": true, "foot": [0, 0], "yaw": 30},
+  {"ward": "ROOFLINE", "module": "RoofMark", "at": [-344, 355.6, -820], "air": true, "foot": [0, 0], "yaw": 30},
+  {"ward": "ROOFLINE", "module": "RoofMark", "at": [-355.5, 364.3, -778.5], "air": true, "foot": [0, 0], "yaw": 30},
   {"ward": "ARCHIVE_HILL", "module": "SkyTower", "at": [-206, 182, -340], "foot": [25, 25], "line": "ARCH", "yaw": 194},
   {"ward": "WATERSTAIR", "module": "SkyPylon", "at": [-258, 236, -548], "foot": [9, 9], "line": "SLOPE", "yaw": 105.7},
   {"ward": "ROOFLINE", "module": "SkyTower", "at": [-333, 343, -777], "foot": [25, 25], "line": "ROOF", "yaw": 12.7},
@@ -154,7 +154,11 @@
   {"ward": "CHIMNEY_ROW", "module": "WorksShed", "at": [-628, 301, -724], "foot": [23, 17], "yaw": 35},
   {"ward": "RIGGERS_REST", "module": "CableWorks", "at": [388, 176, -250], "foot": [23, 17], "yaw": 79},
   {"ward": "KITE_GREEN", "module": "WindMast", "at": [-688, 263, -526], "foot": [9, 9], "yaw": 0},
-  {"ward": "TANNERS_STEPS", "module": "DyeYard", "at": [-280, 175.5, -216], "foot": [26, 16], "yaw": 48}
+  {"ward": "TANNERS_STEPS", "module": "DyeYard", "at": [-280, 175.5, -216], "foot": [26, 16], "yaw": 48},
+  {"ward": "OBSERVATORY_QUAY", "module": "OrbitCrown", "at": [36, 320, -823], "air": true, "bounds": [64, 120, 64], "foot": [0, 0], "yaw": 90},
+  {"ward": "BONDED_STORES", "module": "CargoFloat", "at": [150, 170, -350], "air": true, "bounds": [16, 30, 16], "foot": [0, 0], "yaw": 0},
+  {"ward": "BONDED_STORES", "module": "CargoFloat", "at": [132, 188, -366], "air": true, "bounds": [16, 30, 16], "foot": [0, 0], "yaw": 0},
+  {"ward": "BONDED_STORES", "module": "CargoYard", "at": [222, 163.4, -412], "foot": [26, 26], "yaw": 0}
  ],
  "heights": [
   [-640, -300, 232, 14],
@@ -609,6 +613,7 @@
    ]
   }
  ],
+ "cascades": [[-310.2, 280.9, -668.0, 335, 1.15, 1.04]],
  "rivers": [
   {"path": [[-290, 309, -716], [-300, 293, -690], [-312, 277, -664], [-322, 264, -640]], "wide": 12},
   {"path": [[-284, 262, -630], [-262, 259, -622], [-238, 255, -612]], "wide": 20},

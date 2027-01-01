@@ -51,7 +51,7 @@ local LookControl = {}
 LookControl.ABROAD_STUDS = 100
 LookControl.AWAY = "Away" -- on a part that another shape of the same thing stands in for just now (WardArt)
 local OWN_STUDS = 140
-local FITTINGS = { Metals = true, Bronzes = true, Leaves = true, Shade = true, Foliage = true, Paint = true, Woods = true, Glazing = true, CanvasStripeTeal = true, CanvasStripeCopper = true, LowCloths = true }
+local FITTINGS = { Metals = true, Bronzes = true, Boughs = true, BoughsB = true, FarBoughs = true, Shade = true, Foliage = true, Paint = true, Woods = true, Glazing = true, CanvasStripeTeal = true, CanvasStripeCopper = true, LowCloths = true }
 local LANDMARKS = { ClockTower = true, Ironwork = true, SquareNet = true, Airship = true }
 local TRINKET_STUDS = 14 -- the longest side of a small thing
 

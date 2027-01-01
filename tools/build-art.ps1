@@ -77,7 +77,8 @@ function Add-Texture([string]$name, [byte[]]$file, [int]$size) {
     if (-not $textures.Contains($name)) { $textures[$name] = Write-Blob "t.$name" ([Bc1]::Encode($file, $size)) }
 }
 
-$textures['Leaves'] = Write-Blob 't.Leaves' ([LeafArt]::Encode()) # sprays, ivy, grass and blossom with cut-out edges (Greens.cs)
+
+$textures['Boughs'] = Write-Blob 't.Boughs' ([LeafArt]::Encode([IO.File]::ReadAllBytes((Join-Path $root 'assets/gravity-town/sheets/boughs.png')))) # real leaves, blades and petals (tools/blender/boughs.py)
 
 $sky = [ordered]@{} # the painted sky and its clouds, as tools/blender/sky.py left them (SkyCodec.luau)
 foreach ($file in @(Get-ChildItem -LiteralPath (Join-Path $root 'assets/gravity-town') -Directory -Filter 'sky' | Get-ChildItem -File -Filter '*.bin' | Sort-Object Name)) { $sky[$file.BaseName] = Write-Blob "s.$($file.BaseName)" ([IO.File]::ReadAllBytes($file.FullName)) }

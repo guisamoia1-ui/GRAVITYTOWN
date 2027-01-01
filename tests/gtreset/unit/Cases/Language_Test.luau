@@ -111,8 +111,13 @@ return function(t: any)
 				table.insert(bare, (place :: any).id)
 			end
 		end
+		for _, entry in ExplorationRules.Entries do
+			if entry.group == "FIND" and not Engravings.has(entry.id) then
+				table.insert(bare, entry.id)
+			end
+		end
 		expect.equal(table.concat(bare, " "), "")
-		expect.truthy(Engravings.has("STARMAP") and Engravings.has("ROOF") and Engravings.has("STONE"))
+		expect.truthy(Engravings.has("STONE"))
 	end)
 
 	test("the agent kneels where the player sees it, never behind their back and never in the wrong height", function()

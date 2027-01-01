@@ -206,6 +206,28 @@ FALLS = {
 }
 
 
+def low(m, rnd, wide, high):
+    """A river that drops into a lake: short strands that do not part, a white lip, and foam and mist all along its foot."""
+    way = [(5.0, 0.7), (2.0, 0.6), (0.0, 0.3), (-2.2, -0.7), (-4.8, -3.6), (-7.2, -8.0), (-9.3, -13.0), (-10.6, -high)]
+    end = measure(way)[-1]
+    ribbon(m, "Fall", way, lambda t: -wide / 2 * lerp(1, 1.12, t), lambda t: wide / 2 * lerp(1, 1.12, t), 0, end - 0.01, 6, lambda t, q: lerp(lerp(FOAM, PALE, clamp(t * 4)), BLUE, t * 0.55), point=False, both=True, cuts=(0, 0.1, 0.36, 0.68, 0.9, 1), seen=lambda t, q: 0.0 if q in (0, 1) else 1.0)
+    for i in range(9):
+        q, w = -0.92 + 1.84 * (i + rnd.uniform(0.2, 0.8)) / 9, rnd.uniform(0.5, 1.15)
+        ribbon(m, "Mist", way, lambda t, q=q, w=w: q * wide / 2 * lerp(1, 1.12, t) - w * (1 - 0.35 * t), lambda t, q=q, w=w: q * wide / 2 * lerp(1, 1.12, t) + w * (1 - 0.35 * t), rnd.uniform(0.5, 4.0), end * rnd.uniform(0.8, 1.0), 4, lambda t, q: lerp(FOAM, PALE, t), off=rnd.uniform(0.3, 0.9), cuts=(0, 0.5, 1), seen=lambda t, q: soft(t, q, 0.3, 0.1))
+    for r, y, z in ((1.7, -11.0, 0.9), (1.5, -12.3, 0.3)):
+        rush(m, rnd, 0, wide * 1.15, (y, -high + z), r)
+    # foam that spreads on the water before it
+    n = 14
+    pts = [(0, -12.0, -high + 0.25)] + [(math.cos(a) * wide * 0.72 * rnd.uniform(0.85, 1.1), -12.0 + math.sin(a) * 5.4 * rnd.uniform(0.85, 1.15), -high + 0.25) for a in (i / n * 2 * math.pi for i in range(n))]
+    o = m.mesh("Mist", pts, [(0, 1 + j, 1 + (j + 1) % n) for j in range(n)], uv="own", ao=False)
+    uv = o.data.uv_layers.new(name="UVMap")
+    for loop in o.data.loops:
+        p = o.data.vertices[loop.vertex_index].co
+        uv.uv[loop.index].vector = (p.x / UNIT, p.y / UNIT)
+    ca = o.data.color_attributes.new("gt", "BYTE_COLOR", "POINT")
+    ca.data.foreach_set("color_srgb", np.array([[*FOAM, 0.95 if j == 0 else 0.0] for j in range(n + 1)], np.float32).reshape(-1))
+
+
 def finish(m, cams, high):
     m.save(ao=0.0, ground=None)
     assemble(m.name, [(m.name, 0, 0, 0, 0), ("CliffC", 0, 6.5, 0, 0)], cams, people=[(m_x(m), 7, 0.1)], floor=False, size=(960, 600), samples=48)
@@ -230,6 +252,13 @@ if __name__ == "__main__":
         veil(m, rnd, WAY, -7.6, 10.8, 220, 4, 6, two_sided=True)
         veil(m, rnd, WAY, 8.4, 9.2, 196, 3, 5, two_sided=True)
         finish(m, [((-60, -260, -30), (0, 0, -92), 34)], 220)
+    if wanted("FallLow"):
+        reset()
+        rnd = random.Random(45)
+        m = Model("FallLow")
+        low(m, rnd, 13, 17.0)
+        m.save(ao=0.0, ground=None)
+        assemble(m.name, [(m.name, 0, 0, 0, 0)], [((-14, -34, 2), (0, 0, -9), 40)], floor=False, size=(960, 600), samples=32)
     if wanted("FallStep"):
         reset()
         rnd = random.Random(33)

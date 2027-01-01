@@ -31,13 +31,13 @@ public static class Blend
         if (Encoding.ASCII.GetString(raw, 0, 4) != "GTB1") throw new InvalidDataException(name + " is not a model of the kit"); int at = 8; KitFrame f = k.F; double[] r = f.R, u = f.U, w = f.W;
         for (int n = BitConverter.ToInt32(raw, 4); n > 0; n--)
         {
-            int length = raw[at]; string material = Encoding.ASCII.GetString(raw, at + 1, length); at += 1 + length; int points = BitConverter.ToInt32(raw, at), faces = BitConverter.ToInt32(raw, at + 4); at += 8;
+            int length = raw[at]; string material = Encoding.ASCII.GetString(raw, at + 1, length); bool moved = material == "Leaves"; if (moved) material = CityKit.Leaves; /* made for the first sheet of leaves */ at += 1 + length; int points = BitConverter.ToInt32(raw, at), faces = BitConverter.ToInt32(raw, at + 4); at += 8;
             GltfMesh to; if (!k.Meshes.TryGetValue(material, out to)) { to = new GltfMesh(); k.Meshes[material] = to; } if (!to.HasColor) { to.HasColor = true; while (to.Colors.Count < to.Positions.Count) to.Colors.Add(new byte[] { 255, 255, 255, 255 }); for (int i = 0; i < to.Colors.Count; i++) to.Colors[i] = new byte[] { 255, 255, 255, 255 }; } int first = to.Positions.Count;
             for (int i = 0; i < points; i++, at += 28)
             {
                 double[] p = f.Point(new double[] { BitConverter.ToSingle(raw, at), BitConverter.ToSingle(raw, at + 4), BitConverter.ToSingle(raw, at + 8) }); double a = (sbyte)raw[at + 12] / 127.0, b = (sbyte)raw[at + 13] / 127.0, c = (sbyte)raw[at + 14] / 127.0;
                 to.Positions.Add(new float[] { (float)p[0], (float)p[1], (float)p[2] }); to.Normals.Add(new float[] { (float)(r[0] * a + u[0] * b + w[0] * c), (float)(r[1] * a + u[1] * b + w[1] * c), (float)(r[2] * a + u[2] * b + w[2] * c) });
-                to.Uvs.Add(new float[] { BitConverter.ToSingle(raw, at + 16), BitConverter.ToSingle(raw, at + 20) }); byte[] tone = Shaded(Pale.Contains(material), raw[at + 24], raw[at + 25], raw[at + 26]); if (raw[at + 27] < 255) { tone[3] = raw[at + 27]; to.HasAlpha = true; } to.Colors.Add(tone);
+                to.Uvs.Add(moved ? CityKit.Moved(BitConverter.ToSingle(raw, at + 16), BitConverter.ToSingle(raw, at + 20), raw[at + 12] * 31 + raw[at + 13] * 17 + raw[at + 14] * 7) : new float[] { BitConverter.ToSingle(raw, at + 16), BitConverter.ToSingle(raw, at + 20) }); byte[] tone = Shaded(Pale.Contains(material), raw[at + 24], raw[at + 25], raw[at + 26]); if (raw[at + 27] < 255) { tone[3] = raw[at + 27]; to.HasAlpha = true; } to.Colors.Add(tone);
             }
             for (int i = 0; i < faces; i++, at += 12) to.Triangles.Add(new int[] { BitConverter.ToInt32(raw, at) + first, BitConverter.ToInt32(raw, at + 4) + first, BitConverter.ToInt32(raw, at + 8) + first });
         }

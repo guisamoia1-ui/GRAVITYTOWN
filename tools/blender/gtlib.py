@@ -23,7 +23,9 @@ AVATAR = 5.0  # studs: how tall a player is
 with open(os.path.join(ROOT, "src", "gt002", "art", "catalog.json"), encoding="utf-8") as f:
     CATALOG = json.load(f)["kit"]
 FAMILY = {m: (n, v) for n, v in CATALOG["families"].items() for m in v["of"]}
-SEE_THROUGH = {"Glass", "DomeGlass", "GlassBelow", "HallGlass", "Leaves", "Water", "Fall", "Mist", "Shade", "Halo", "Banner"}
+GREENS = {"Leaves", "Boughs", "BoughsB", "FarBoughs"}  # cards of leaves; the second of a tree sways apart, the third is for a distance
+OLD_CELLS = {0: (0, 12, 13), 1: (11, 11, 11), 2: (6, 7, 6), 3: (14, 4, 14)}  # the drawn sheet of four cells -> the sheet of real leaves
+SEE_THROUGH = GREENS | {"Glass", "DomeGlass", "GlassBelow", "HallGlass", "Water", "Fall", "Mist", "Shade", "Halo", "Banner"}
 FADED = {"Fall", "Mist"}
 NO_AO = {"Glass", "CoreGlass", "DomeGlass", "GlassBelow", "HallGlass", "LampLit", "HeartLit", "GlowTeal", "Glow", "GlowOwn", "SkyGlow", "CloudLit", "Water", "Fall", "Mist", "Halo"}
 
@@ -272,10 +274,18 @@ class Model:
         obj.data.transform(matrix)
         return obj
 
-    def cards(self, cards):
-        """Leaves: flat cards that show one cell of the drawn sheet with cut-out edges (tools/art/Greens.cs). Each is
-        (cell, at, right, up, half wide, half high, light direction, "#rrggbb", shade below, shade above[, t0, t1]).
-        Cells: 0 a spray of leaves, 1 hanging ivy, 2 a tuft of grass, 3 a head of blossom; t0..t1: part of it from the top."""
+    def boughs(self, cards):
+        """Cards of the sheet of real leaves (boughs.py), as Model.cards: sixteen cells, BROAD .. DAPPLE."""
+        return self.cards(cards, "Boughs", 4)
+
+    def cards(self, cards, material="Leaves", across=2):
+        """Leaves: flat cards that show one cell of the sheet of leaves with cut-out edges (boughs.py). Each is
+        (cell, at, right, up, half wide, half high, light direction, "#rrggbb", shade below, shade above[, t0, t1]); t0..t1: part
+        of it from the top. Four short names stand for groups of cells: 0 a spray of leaves, 1 hanging ivy, 2 a tuft of grass,
+        3 a head of blossom; Model.boughs names one of the sixteen."""
+        if material == "Leaves":
+            cards = [(OLD_CELLS[c[0]][i % 3], *c[1:]) for i, c in enumerate(cards)]
+            material, across = "Boughs", 4
         verts, faces, uvs, colours, normals = [], [], [], [], []
         for c in cards:
             cell, at, right, up, hu, hv, light, hex_, low, high = c[:10]
@@ -284,14 +294,14 @@ class Model:
             q, col = len(verts), rgb(hex_)
             for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
                 verts.append(at + right * a * hu + up * b * hv)
-                s = cell % 2 * 0.5 + 0.004 + (a + 1) / 2 * 0.492
-                t = cell // 2 * 0.5 + 0.004 + (t1 if b < 0 else t0) * 0.492
+                s = (cell % across + 0.008 + (a + 1) / 2 * 0.984) / across
+                t = (cell // across + 0.008 + (t1 if b < 0 else t0) * 0.984) / across
                 uvs.append((s, 1 - t))
                 k = low if b < 0 else high
                 colours.append((min(1, col[0] * k), min(1, col[1] * k), min(1, col[2] * k), 1))
                 normals.append(light)
             faces.append((q, q + 1, q + 2, q + 3))
-        o = self.mesh("Leaves", verts, faces, ao=False, uv="own")
+        o = self.mesh(material, verts, faces, ao=False, uv="own")
         me = o.data
         layer = me.uv_layers.new(name="UVMap")
         layer.uv.foreach_set("vector", np.array(uvs, np.float32).reshape(-1))  # every corner is a vertex of its own, in this order
@@ -531,8 +541,8 @@ def _look(material):
     t.links.new(vc.outputs["Color"], mul.inputs[6])
     grain = fam[1].get("grain") if fam else entry.get("texture")
     path = os.path.join(MATERIALS, grain, grain + "_Color.jpg") if grain else None
-    if material == "Leaves":
-        path = os.path.join(ROOT, "build", "art", "leaves.png")
+    if material in GREENS:
+        path = os.path.join(ROOT, "assets", "gravity-town", "sheets", "boughs.png")
     if path and os.path.exists(path):
         img = t.nodes.new("ShaderNodeTexImage")
         img.image = bpy.data.images.load(path, check_existing=True)
@@ -556,7 +566,7 @@ def _look(material):
         t.links.new(last, mul.inputs[7])
     else:
         mul.inputs[7].default_value = (*linear(colour), 1)
-    if material == "Leaves" and path and os.path.exists(path):
+    if material in GREENS and path and os.path.exists(path):
         cut = t.nodes.new("ShaderNodeMath")
         cut.operation = "GREATER_THAN"
         cut.inputs[1].default_value = 0.5

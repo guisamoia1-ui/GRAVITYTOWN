@@ -40,6 +40,7 @@ local FAST_P95 = 0.021
 local SLOW_WINDOWS, FAST_WINDOWS = 2, 4
 
 local choice: Choice = "AUTO"
+local slower: Choice = "AUTO" -- what Fast Mode goes back to
 local auto: AutoState = { level = "BALANCED", slow = 0, fast = 0, ceiling = "HIGH" }
 local handlers: { (Level) -> () } = {}
 local paused = true
@@ -99,6 +100,20 @@ end
 
 function Quality.nextChoice()
 	Quality.choose(CHOICES[(table.find(CHOICES, choice) :: number) % #CHOICES + 1])
+end
+
+-- Fast Mode is the level LOW with a button of its own: one touch there, one touch back to what was chosen before.
+function Quality.isFast(): boolean
+	return choice == "LOW"
+end
+
+function Quality.toggleFast()
+	if Quality.isFast() then
+		Quality.choose(slower)
+	else
+		slower = choice
+		Quality.choose("LOW")
+	end
 end
 
 function Quality.onChanged(handler: (Level) -> ())

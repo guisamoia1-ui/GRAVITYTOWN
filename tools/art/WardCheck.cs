@@ -170,7 +170,7 @@ public partial class WardCheck
                 bool away = first < doors && adrift.Remove(n) | adrift.Remove(first); if (away && first > 0) foreach (KeyValuePair<int, int> c in from) if (!reached.ContainsKey(c.Key)) reached.Add(c.Key, c.Value);
                 List<int> cells = new List<int>(); for (int c = end; c >= 0; c = from[c]) cells.Add(c); cells.Reverse();
                 WardRoute route = new WardRoute { To = targets[n].Key, Points = new List<double[]>() }; int at = 0; route.Points.Add(Floor(cells[0]));
-                while (at < cells.Count - 1) { int far = at + 1; for (int t = Math.Min(cells.Count - 1, at + 160); t > at + 1; t--) if (Straight(cells[at], cells[t], Squeezed(cells, at, t)) && Passes(Floor(cells[at]), Floor(cells[t]))) { far = t; break; } route.Points.Add(Floor(cells[far])); at = far; }
+                while (at < cells.Count - 1) { int far = at + 1; for (int t = Math.Min(cells.Count - 1, at + 160); t > at + 1; t--) if (Straight(cells[at], cells[t], 2 * Squeezed(cells, at, t)) && Passes(Floor(cells[at]), Floor(cells[t]))) { far = t; break; } route.Points.Add(Floor(cells[far])); at = far; }
                 for (int i = 1; i < route.Points.Count; i++) { double[] a = route.Points[i - 1], b = route.Points[i]; route.Length += Math.Sqrt(Math.Pow(a[0] - b[0], 2) + Math.Pow(a[1] - b[1], 2) + Math.Pow(a[2] - b[2], 2)); }
                 if ((first == 0 || away) && n < must) Routes.Add(route); int before = -1;
                 for (int i = 0; i < route.Points.Count; i++) { int node = Node(route.Points[i], before, i + 1 < route.Points.Count ? route.Points[i + 1] : null); if (before >= 0 && node != before) { long key = (long)Math.Min(before, node) * 100000 + Math.Max(before, node); if (!edges.Contains(key)) { edges.Add(key); } } before = node; }
@@ -225,7 +225,7 @@ public partial class WardCheck
         }
         nodes.Add(p); return nodes.Count - 1;
     }
-    bool Free(double[] a, double[] b) { return Straight(Foot(a), Foot(b), true) && Passes(a, b) || Math.Abs(a[0] - b[0]) + Math.Abs(a[2] - b[2]) < 0.01; }
+    bool Free(double[] a, double[] b) { return Straight(Foot(a), Foot(b), 1 << 20) && Passes(a, b) || Math.Abs(a[0] - b[0]) + Math.Abs(a[2] - b[2]) < 0.01; }
     // The same for the pieces themselves instead of cubes: a body of 1.05 studs to each side along the line.
     bool Passes(double[] a, double[] b)
     {
@@ -242,7 +242,7 @@ public partial class WardCheck
         return true;
     }
     List<WardPiece> bodies = new List<WardPiece>();
-    bool Squeezed(List<int> cells, int from, int to) { for (int i = from; i <= to; i++) if ((grid[cells[i]] & Tight) != 0) return true; return false; }
+    int Squeezed(List<int> cells, int from, int to) { int n = 0; for (int i = from; i <= to; i++) if ((grid[cells[i]] & Tight) != 0) n++; return n; }
     public string GraphLuau()
     {
         StringBuilder s = new StringBuilder("\t\tnodes = { "); foreach (double[] p in nodes) s.Append(string.Format(CultureInfo.InvariantCulture, "Vector3.new({0:0.#}, {1:0.#}, {2:0.#}), ", p[0], p[1], p[2]));
@@ -300,14 +300,15 @@ public partial class WardCheck
     }
 
     // Can one walk from a to b in a straight line?
-    bool Straight(int a, int b, bool squeeze)
+    // tight: in how many places (half a step each) it may brush past something; a shortcut must not brush past more than the way it replaces
+    bool Straight(int a, int b, int tight)
     {
         if (a < 0 || b < 0) return false;
         double[] p = Middle(a), q = Middle(b); double dx = q[0] - p[0], dz = q[2] - p[2], flat = Math.Sqrt(dx * dx + dz * dz); int steps = (int)Math.Ceiling(flat / (Step * 0.5)); if (steps == 0) return false; int layer = nx * nz, j = a / layer;
         for (int s = 1; s <= steps; s++)
         {
             int i = (int)((p[0] + dx * s / steps - low[0]) / Step), k = (int)((p[2] + dz * s / steps - low[2]) / Step); bool ok = false;
-            foreach (int up in new int[] { 0, 1, -1, 2, -2 }) if ((Math.Abs(up) < 2 || (grid[At(i, j, k)] & Slope) != 0) && j + up > 0 && j + up < ny && (grid[At(i, j + up, k)] & Stand) != 0 && (squeeze || (grid[At(i, j + up, k)] & Tight) == 0)) { j += up; ok = true; break; }
+            foreach (int up in new int[] { 0, 1, -1, 2, -2 }) if ((Math.Abs(up) < 2 || (grid[At(i, j, k)] & Slope) != 0) && j + up > 0 && j + up < ny && (grid[At(i, j + up, k)] & Stand) != 0 && ((grid[At(i, j + up, k)] & Tight) == 0 || --tight >= 0)) { j += up; ok = true; break; }
             if (!ok) return false;
         }
         double slope = (q[1] - p[1]) / flat;

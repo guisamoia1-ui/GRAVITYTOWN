@@ -2,12 +2,12 @@
 -- CreatureRules: the creatures that gravity has woken in the stone. A driftling is a few shards that turn around a small
 -- light; nothing about it is a surprise: it notices, it gathers itself with a glow, it leaps in one straight line, and when it
 -- has missed it hangs in the air, open. The guardian of the Institute is made by people, of ivory and brass, and fights by
--- the same grammar with more of it (Encounters).
+-- the same grammar with more of it (Encounters). The Orbital Ray hangs under a ceiling and fights whoever stands on it (RayRules).
 --
 -- Pure. The server moves a creature from one state to the next and writes each as { State, Since, Till, From, To }; where it
 -- is in between follows from the shared time on both sides, so nothing about its movement is sent.
 
-export type State = "PATROL" | "NOTICE" | "CHASE" | "GATHER" | "LEAP" | "REST" | "OPEN" | "PULSE" | "FALLEN"
+export type State = "PATROL" | "NOTICE" | "CHASE" | "GATHER" | "LEAP" | "REST" | "OPEN" | "PULSE" | "FALLEN" | "CRUISE" | "DIVE"
 export type Kind = {
 	asset: string,
 	health: number,
@@ -30,6 +30,8 @@ export type Kind = {
 	beyond: number, -- studs the leap goes past its mark
 	damage: number,
 	respawn: number,
+	up: boolean?, -- its floor is a ceiling: it hovers below it
+	twice: boolean?, -- with half its health gone a leap that missed is followed by a second one, before it hangs open
 }
 
 local CreatureRules = {}
@@ -46,6 +48,10 @@ CreatureRules.Kinds = {
 	GUARDIAN = {
 		asset = "Guardian", health = 260, hover = 4.6, body = 3.2, notice = 60, leash = 40, stay = 23, patrol = 5, pace = 4, chase = 15, near = 17,
 		alert = 1.2, gather = 1.05, lock = 0.28, leap = 0.42, rest = 0.6, open = 2.4, reach = 5.2, beyond = 5, damage = 24, respawn = 0,
+	},
+	RAY = {
+		asset = "RayBody", health = 420, hover = 5, body = 3.6, notice = 44, leash = 26, stay = 19, patrol = 7, pace = 6, chase = 15, near = 32,
+		alert = 1, gather = 1.35, lock = 0.55, leap = 0.62, rest = 0.7, open = 2.5, reach = 6.4, beyond = 7, damage = 18, respawn = 0, up = true, twice = true,
 	},
 } :: { [string]: Kind }
 
@@ -65,8 +71,10 @@ local function smooth(share: number): number
 	return share * share * (3 - 2 * share)
 end
 
--- Where the middle of a creature is in this moment of its state.
-function CreatureRules.place(state: State, from: Vector3, to: Vector3, since: number, till: number, now: number): Vector3
+-- Where the middle of a creature is in this moment of its state. CRUISE: a circle around `from`, and `to` is its radius, its
+-- pace (radians a second) and the angle it began at. DIVE: a bow between the sky and its ground, which passes outside and below
+-- whatever hangs over that ground.
+function CreatureRules.place(state: State, from: Vector3, to: Vector3, since: number, till: number, now: number, up: boolean?): Vector3
 	local share = if till > since then math.clamp((now - since) / (till - since), 0, 1) else 1
 	if state == "PATROL" then
 		return from:Lerp(to, smooth(share))
@@ -80,7 +88,15 @@ function CreatureRules.place(state: State, from: Vector3, to: Vector3, since: nu
 	elseif state == "PULSE" then -- it hums first, then it goes up with everybody
 		return from + Vector3.new(0, CreatureRules.RISES * smooth(math.clamp((share - 0.5) / 0.5, 0, 1)), 0)
 	elseif state == "OPEN" then
-		return from + Vector3.new(0, -0.8 * math.min(share * 5, 1), 0)
+		return from + Vector3.new(0, (if up then 0.8 else -0.8) * math.min(share * 5, 1), 0)
+	elseif state == "CRUISE" then
+		local angle = to.Z + to.Y * (now - since)
+		return from + Vector3.new(math.cos(angle) * to.X, math.sin(angle * 2) * 3, math.sin(angle) * to.X)
+	elseif state == "DIVE" then
+		local outer, inner = if from.Y > to.Y then from else to, if from.Y > to.Y then to else from
+		local bend = Vector3.new(outer.X, inner.Y - 12, outer.Z)
+		local along = smooth(share)
+		return from:Lerp(bend, along):Lerp(bend:Lerp(to, along), along)
 	end
 	return from
 end

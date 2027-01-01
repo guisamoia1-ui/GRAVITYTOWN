@@ -5,19 +5,24 @@
 -- The server writes a place down when it sees the avatar there (server/Adventure/Discovery); trials and encounters are read
 -- from what the profile keeps about them anyway. A title is a line of text for something that can be checked.
 
+local AdriftRules = require(script.Parent.AdriftRules)
 local AscensionRules = require(script.Parent.AscensionRules)
 local Preparation = require(script.Parent.Preparation)
+local RayRules = require(script.Parent.RayRules)
 local TrainingRules = require(script.Parent.TrainingRules)
 
 export type Flags = { [string]: number }
 export type Place = { id: string, at: Vector3, radius: number }
-export type Entry = { id: string, group: "PLACE" | "FIND" | "TRIAL" | "MEETING" | "STONE", at: Vector3? }
+-- `later`: it came to the page after the title of the whole island had been earned for the first time.
+export type Entry = { id: string, group: "PLACE" | "FIND" | "TRIAL" | "MEETING" | "STONE", at: Vector3?, later: boolean? }
+-- A page that lies open somewhere. `at`: where its stand stands; `up`: it hangs from a ceiling that is a floor in UP.
+export type Find = { id: string, at: Vector3, up: boolean }
 -- A stone that projects an orbit. `at`: where its foot stands; `up`: it hangs from a ceiling, and is read by who falls UP.
 export type Stone = { id: string, at: Vector3, up: boolean, asks: "LOOK" | "HOOK" | "LEAP" | "TURN" }
 
 local ExplorationRules = {}
 
-ExplorationRules.VERSION = "EX-2"
+ExplorationRules.VERSION = "EX-3"
 
 -- The squares of the plan (art/isle.json, `nodes`).
 local function place(id: string, x: number, y: number, z: number, radius: number): Place
@@ -67,9 +72,26 @@ ExplorationRules.Stones = {
 } :: { Stone }
 ExplorationRules.STONE_REACH = 7 -- studs around its middle
 
+-- Six pages that lie open where a quarter does its work (GT-M03-S06.1): in the glass garden, beside the millstones, under the
+-- mast of the wind, in the smithy, on the edge of the palace terrace, and on the ceiling of a bridge over a rift.
+local function find(id: string, x: number, y: number, z: number, up: boolean?): Find
+	return { id = id, at = Vector3.new(x, y, z), up = up == true }
+end
+
+ExplorationRules.Finds = {
+	find("HERBAL", -317.2, 213.1, -480),
+	find("MILLSTONE", -236.2, 147.1, -69.4),
+	find("WINDLOG", -684.7, 263.5, -523.2),
+	find("FORGE", -623.2, 301.1, -721),
+	find("CREST", -240.5, 396, -910),
+	find("BELOW", -133.8, 128.2, -398.8, true),
+} :: { Find }
+ExplorationRules.FIND_REACH = 5.5
+
 -- Where a ceiling is a floor while the town pulls UP (Undercroft): the gallery under the great square with the gaps between its
 -- three pieces, over which only the ceiling goes on; the walk below it from one rift to the other; the two towers of stairs,
--- whose shaft carries one up; and the two roofs of the refuge in the north (art/isle.json, halls that hang).
+-- whose shaft carries one up; the two roofs of the refuge in the north, and high over it the round ceiling under which the
+-- Orbital Ray is met; and the dock of the floating cargo (art/isle.json, halls that hang, and CargoYard).
 local function room(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number)
 	return { from = Vector3.new(x0, y0, z0), to = Vector3.new(x1, y1, z1) }
 end
@@ -84,6 +106,8 @@ ExplorationRules.Under = {
 	room(-185, -159, 110, 196, -407.5, -381.5), -- the towers of stairs
 	room(155, 181, 110, 176, -407.5, -381.5),
 	room(9, 63, 318, 334, -850, -796), -- the refuge
+	room(10, 62, 333, 374, -849, -797), -- the way up from it, and the ceiling
+	room(212, 232, 163, 184.5, -422, -402), -- the dock
 }
 
 function ExplorationRules.isUnder(position: Vector3): boolean
@@ -103,9 +127,9 @@ ExplorationRules.Roof = {
 	marks = {
 		{ at = Vector3.new(-353, 355.6, -831), kind = "DISC", need = "HOOK", radius = 7 }, -- the walk around the square
 		{ at = Vector3.new(-308, 371, -814), kind = "DISC", need = "HOOK", radius = 5 }, -- the glass hall
-		{ at = Vector3.new(-296, 379, -814), kind = "DISC", need = "HOOK", radius = 8 }, -- its lantern
+		{ at = Vector3.new(-299.5, 379, -814), kind = "DISC", need = "HOOK", radius = 8 }, -- its lantern
 		{ at = Vector3.new(-343, 355.6, -819), kind = "DISC", need = "LAND", radius = 6 }, -- a leap with a dash, back over the lane
-		{ at = Vector3.new(-358.5, 364.3, -777.5), kind = "DISC", need = "HOOK", radius = 5 }, -- the roof walk over the Heart
+		{ at = Vector3.new(-356, 364.3, -778), kind = "DISC", need = "HOOK", radius = 6 }, -- the roof walk over the Heart
 	} :: { AscensionRules.Mark },
 }
 
@@ -124,6 +148,10 @@ local function build(): { Entry }
 	end
 	table.insert(list, { id = "STARMAP", group = "FIND", at = nil }) -- one has to look for these two
 	table.insert(list, { id = "ROOF", group = "FIND", at = nil })
+	for _, entry in ExplorationRules.Finds do
+		table.insert(list, { id = entry.id, group = "FIND", at = nil, later = true })
+	end
+	table.insert(list, { id = AdriftRules.ID, group = "FIND", at = AdriftRules.Dock, later = true }) -- a dock with a board: no secret where
 	for _, entry in ExplorationRules.Stones do
 		table.insert(list, { id = entry.id, group = "STONE", at = entry.at })
 	end
@@ -133,6 +161,7 @@ local function build(): { Entry }
 	table.insert(list, { id = "DRIFTLING", group = "MEETING", at = Vector3.new(594, 188, -333) })
 	table.insert(list, { id = "GUARDIAN", group = "MEETING", at = Vector3.new(441.8, 224.2, -769.7) })
 	table.insert(list, { id = "PULSE", group = "MEETING", at = Vector3.new(256, 314, -852) })
+	table.insert(list, { id = "RAY", group = "MEETING", at = RayRules.REFUGE, later = true })
 	return list
 end
 ExplorationRules.Entries = build()
@@ -147,6 +176,8 @@ function ExplorationRules.has(flags: Flags, entry: Entry): boolean
 		return (flags[Preparation.Flags.GuardianSolo] or 0) + (flags[Preparation.Flags.GuardianTeam] or 0) > 0
 	elseif id == "PULSE" then
 		return (flags[ExplorationRules.PULSE] or 0) > 0
+	elseif id == "RAY" then
+		return (flags[RayRules.FLAG] or 0) > 0
 	end
 	return (flags[key(id)] or 0) > 0
 end
@@ -184,6 +215,18 @@ function ExplorationRules.stoneAt(position: Vector3): Stone?
 	return nil
 end
 
+-- The page somebody can read from here; seen like a stone.
+function ExplorationRules.findAt(position: Vector3): Find?
+	for _, entry in ExplorationRules.Finds do
+		local offset = position - entry.at
+		local off = if entry.up then -offset.Y else offset.Y
+		if off > 1 and off < 5.5 and Vector3.new(offset.X, 0, offset.Z).Magnitude <= ExplorationRules.FIND_REACH then
+			return entry
+		end
+	end
+	return nil
+end
+
 -- The square somebody stands on.
 function ExplorationRules.placeAt(position: Vector3): Place?
 	for _, entry in ExplorationRules.Places do
@@ -205,12 +248,19 @@ function ExplorationRules.note(flags: Flags, id: string): boolean
 end
 
 -- The best title somebody has earned; nil for whoever has just begun. Only text. The stones came later (EX-2) and have a title
--- of their own: nobody who was one with the island loses that word because there is more to find now.
+-- of their own, and what came with the living capital (EX-3) has none: nobody who was one with the island loses that word because
+-- there is more to find now.
 function ExplorationRules.title(flags: Flags): string?
 	local places, allPlaces = ExplorationRules.count(flags, "PLACE")
 	local stones, allStones = ExplorationRules.count(flags, "STONE")
-	local found, all = ExplorationRules.count(flags)
-	if found - stones == all - allStones then
+	local isOne = true
+	for _, entry in ExplorationRules.Entries do
+		if not entry.later and entry.group ~= "STONE" and not ExplorationRules.has(flags, entry) then
+			isOne = false
+			break
+		end
+	end
+	if isOne then
 		return "title.ISLAND"
 	elseif stones == allStones then
 		return "title.ORBITS"

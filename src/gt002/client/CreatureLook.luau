@@ -88,6 +88,9 @@ type Look = {
 
 local CreatureLook = {}
 
+-- What somebody else draws, and can be struck all the same (RayLook): each says where it is for whoever stands here.
+CreatureLook.also = {} :: { (position: Vector3) -> (Vector3?, number, string) }
+
 local looks: { [BasePart]: Look } = {}
 local shelf: Folder
 
@@ -145,6 +148,7 @@ local function newBar(parent: Instance, adornee: BasePart, wide: number): (Billb
 	gui.Parent = parent
 	return gui, fill, word
 end
+CreatureLook.newBar = newBar
 
 local function show(look: Look)
 	local folder = Instance.new("Folder")
@@ -392,11 +396,17 @@ function CreatureLook.nearest(position: Vector3): (Vector3?, number, string)
 			end
 		end
 	end
+	for _, ask in CreatureLook.also do
+		local at, distance, its = ask(position)
+		if at and distance < far then
+			best, far, state = at, distance, its
+		end
+	end
 	return best, far, state
 end
 
 local function add(part: Instance)
-	if part:IsA("BasePart") and part:IsDescendantOf(workspace) and looks[part] == nil then
+	if part:IsA("BasePart") and part:IsDescendantOf(workspace) and looks[part] == nil and part:GetAttribute("Kind") ~= "RAY" then
 		looks[part] = {
 			part = part, name = tostring(part:GetAttribute("Kind")), folder = nil, core = nil, shards = {}, chips = {}, rings = {}, plates = {},
 			at = part.Position, facing = Vector3.new(0, 0, -1), out = 1, turn = 1, lift = 0, spear = 0, angle = 0, color = CALM, state = "", since = 0,

@@ -31,7 +31,7 @@ local GLOW_STUDS, GLOW_SIZE = 430, 256 -- how wide the light around the heart is
 local GLOW_CLEAR = 0.24 -- how much one sees through it at rest, in the middle
 local RAYS = { { 9, 0.4, 0.34 }, { 14, 2.1, 0.22 }, { 5, 1.3, 0.3 } } -- fine rays, uneven like those of a star: how many pairs, from where, how strong
 local GLOW_BEFORE = 68 -- studs in front of the middle: it lies over the cut stone and the petals of its shell like the glare of a lamp
-local GLOW_WARM, GLOW_COOL = Color3.fromRGB(255, 240, 205), Color3.fromRGB(176, 224, 255)
+local GLOW_WARM, GLOW_COOL = Color3.fromRGB(255, 222, 158), Color3.fromRGB(176, 224, 255)
 
 -- The globe of the Institute (tools/art/Institute.cs): the lamp at its foot shines through the glass.
 local GLOBE, GLOBE_STUDS, GLOBE_BEFORE = Vector3.new(440, 303, -568), 74, 9
@@ -47,10 +47,10 @@ function HeartMotion.pose(hoop: Hoop, way: number): CFrame
 end
 
 -- The light at `far` from the middle (1: the edge of the picture), towards `angle`: its colour, and how much there is of it.
--- A white middle, a wide warm shine, and rays. Pure.
+-- A wide warm shine, through which the cut stone is seen, and rays. Pure.
 function HeartMotion.glow(far: number, angle: number?): (Color3, number)
 	local left = math.clamp(1 - far, 0, 1)
-	local much = math.exp(-((far / 0.17) ^ 2)) * 0.6 + left ^ 2.6 * 0.72
+	local much = math.exp(-((far / 0.12) ^ 2)) * 0.16 + left ^ 2.6 * 0.56
 	if angle then
 		for _, ray in RAYS do
 			much += math.abs(math.cos(angle * ray[1] + ray[2])) ^ 34 * left ^ 1.7 * ray[3]
@@ -87,7 +87,7 @@ local function glowAt(origin: BasePart): ImageLabel?
 	gui.Size = UDim2.fromScale(GLOW_STUDS, GLOW_STUDS)
 	gui.StudsOffset = Vector3.new(0, 0, GLOW_BEFORE)
 	gui.LightInfluence = 0
-	gui.Brightness = 1.6
+	gui.Brightness = 1.25
 	gui.MaxDistance = math.huge
 	gui.Adornee = origin
 	local label = Instance.new("ImageLabel")

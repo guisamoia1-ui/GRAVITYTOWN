@@ -14,8 +14,15 @@ using System.Runtime.InteropServices;
 
 public partial class CityKit
 {
-    public const string Leaves = "Leaves";
-    public const int Spray = 0, Strand = 1, Tuft = 2, Bloom = 3; // cells of the sheet
+    public const string Leaves = "Boughs"; // the sheet of real leaves: assets/gravity-town/sheets/boughs.png (tools/blender/boughs.py), four cells in a row
+    public const int Spray = 0, Strand = 1, Tuft = 2, Bloom = 3; // names for groups of its cells
+    static readonly int[][] Cells = { new int[] { 0, 12, 13 }, new int[] { 11, 11, 11 }, new int[] { 6, 7, 6 }, new int[] { 14, 4, 14 } };
+    // The corner (s, t) of a card of the first sheet, two cells in a row, on the sheet of today; `n` chooses among the cells that look alike.
+    public static float[] Moved(float s, float t, int n)
+    {
+        int x = s > 0.5f ? 1 : 0, y = t > 0.5f ? 1 : 0, cell = Cells[y * 2 + x][(n & 0x7fffffff) % 3]; double a = Math.Max(0, Math.Min(1, (s - x * 0.5 - 0.004) / 0.492)), b = Math.Max(0, Math.Min(1, (t - y * 0.5 - 0.004) / 0.492));
+        return new float[] { (float)((cell % 4 + 0.008 + a * 0.984) / 4), (float)((cell / 4 + 0.008 + b * 0.984) / 4) };
+    }
     public static readonly string[] Fresh = { "#8dbb5c", "#7cae52", "#9cc56a", "#6fa04b" }, Deep = { "#6d9c54", "#5f8f4d", "#7aa65d", "#558146" }, Olive = { "#96ab70", "#889f66", "#a5b680", "#7b925d" },
         Rose = { "#f3b3bd", "#eda1b0", "#f7c6c9", "#e58fa2" }, Gold = { "#efc863", "#e4b650", "#f5d780", "#d6a344" }, Cypress = { "#6c9161", "#5f8557", "#789b6a", "#55784e" };
 
@@ -32,11 +39,11 @@ public partial class CityKit
     // lower to its upper edge; t0..t1 the part of the cell from top to bottom.
     public void Card(int cell, double[] at, double[] right, double[] up, double hu, double hv, double[] light, string hex, double low, double high, double t0, double t1)
     {
-        GltfMesh mesh = Cards(); int first = mesh.Positions.Count; byte[] bottom = Rgb(hex, low), top = Rgb(hex, high); double[] n = Unit(light); const double inset = 0.004;
+        GltfMesh mesh = Cards(); int first = mesh.Positions.Count; byte[] bottom = Rgb(hex, low), top = Rgb(hex, high); double[] n = Unit(light); cell = Cells[cell][first / 4 % 3];
         for (int i = 0; i < 4; i++)
         {
             double a = i == 0 || i == 3 ? -1 : 1, b = i < 2 ? -1 : 1; tint = b < 0 ? bottom : top;
-            double s = cell % 2 * 0.5 + inset + (a + 1) / 2 * (0.5 - inset * 2), t = cell / 2 * 0.5 + inset + (b < 0 ? t1 : t0) * (0.5 - inset * 2);
+            double s = (cell % 4 + 0.008 + (a + 1) / 2 * 0.984) / 4, t = (cell / 4 + 0.008 + (b < 0 ? t1 : t0) * 0.984) / 4;
             Add(mesh, V(at[0] + right[0] * a * hu + up[0] * b * hv, at[1] + right[1] * a * hu + up[1] * b * hv, at[2] + right[2] * a * hu + up[2] * b * hv), n, s, t);
         }
         mesh.Triangles.Add(new int[] { first, first + 1, first + 2 }); mesh.Triangles.Add(new int[] { first, first + 2, first + 3 });
@@ -195,9 +202,10 @@ public static class LeafArt
 
     // The sheet for the client (ArtDecoder.texture): tag GTT2, width, height, then one byte for a pixel with 5 bits of grey over 3 bits
     // of cover; after a pixel without cover follows how many of the same come in a row, up to 255.
-    public static byte[] Encode()
+    public static byte[] Encode() { return Encode(Sheet()); }
+    public static byte[] Encode(byte[] png)
     {
-        using (MemoryStream file = new MemoryStream(Sheet())) using (Bitmap image = new Bitmap(file))
+        using (MemoryStream file = new MemoryStream(png)) using (Bitmap image = new Bitmap(file))
         {
             int w = image.Width, h = image.Height; BitmapData bits = image.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb); byte[] px = new byte[w * h * 4]; Marshal.Copy(bits.Scan0, px, 0, px.Length); image.UnlockBits(bits);
             MemoryStream stream = new MemoryStream(); BinaryWriter o = new BinaryWriter(stream); o.Write(System.Text.Encoding.ASCII.GetBytes("GTT2")); o.Write((ushort)w); o.Write((ushort)h); Func<int, byte> code = delegate(int i) { return (byte)((int)Math.Round(px[i * 4] / 255.0 * 31) << 3 | (int)Math.Round(px[i * 4 + 3] / 255.0 * 7)); };

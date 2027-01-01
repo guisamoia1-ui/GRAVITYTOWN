@@ -18,7 +18,9 @@ function Adventure.start()
 	require(script.Party).start()
 	require(script.Encounters).start()
 	require(script.OrbitalPulse).start()
+	require(script.OrbitalRay).start()
 	require(script.Discovery).start()
+	require(script.Adrift).start()
 	require(script.Undercroft).start()
 end
 

@@ -150,7 +150,7 @@ return function(t: any)
 			TrainingRules.note(flags, trial, 20, "GOLD")
 		end
 		for _, entry in ExplorationRules.Entries do
-			if entry.group == "PLACE" or entry.group == "FIND" then
+			if not entry.later and (entry.group == "PLACE" or entry.group == "FIND") then
 				ExplorationRules.note(flags, entry.id)
 			end
 		end

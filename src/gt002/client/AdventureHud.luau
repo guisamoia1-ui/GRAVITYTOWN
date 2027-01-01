@@ -16,6 +16,7 @@ local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local CreatureRules = require(GravityTown:WaitForChild("CreatureRules"))
 local ExplorationRules = require(GravityTown:WaitForChild("ExplorationRules"))
 local PulseRules = require(GravityTown:WaitForChild("PulseRules"))
+local RayRules = require(GravityTown:WaitForChild("RayRules"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local BrassKit = require(lab:WaitForChild("BrassKit"))
@@ -29,6 +30,7 @@ local Courier = require(script.Parent.Courier)
 local CreatureLook = require(script.Parent.CreatureLook)
 local FightView = require(script.Parent.FightView)
 local Nudge = require(script.Parent.Nudge)
+local RayLook = require(script.Parent.RayLook)
 local Reveal = require(script.Parent.Reveal)
 local Stride = require(script.Parent.Stride)
 local Toasts = require(script.Parent.Toasts)
@@ -42,6 +44,7 @@ local PULSE_SECONDS = 0.42
 local PULSE_RINGS = 4 -- a wide one before the palm, and three that run to the core and get smaller (board GT-P03-BOSS-01, panel 04)
 local PALM = 2.5 -- studs before the body
 local PULSE_STUDS = 760 -- from the deck of the Orbital Pulse: further away it is only seen in the sky
+local RAY_AGAIN = 240 -- seconds until the same words about the ray may be said again
 local WORD_SECONDS = 0.7
 local EDGE_SECONDS = 0.55
 local TEAL = Color3.fromRGB(95, 230, 212)
@@ -263,6 +266,29 @@ local function hear(say: Say, found: Found, word: (string, Color3) -> (), flash:
 			else
 				say("", UptownStrings.get(`pulse.{data.event}`), false)
 			end
+		elseif kind == "RAY" then
+			if data.event == "WON" then
+				Audio.play("MASTERY")
+				local words = { times = tostring(data.times), count = tostring(data.count), all = tostring(data.all) }
+				say(UptownStrings.get("ray.WON"), UptownStrings.get(if data.first then "ray.WON.first" elseif data.together > 1 then "ray.WON.team" else "ray.WON.solo", words), true, Toasts.SECONDS.long)
+			else
+				say("", UptownStrings.get(`ray.{data.event}`), data.event == "WATCHED")
+			end
+		elseif kind == "ADRIFT" then
+			if data.event == "TAKEN" then
+				Audio.play("CARGO_TAKE")
+				Stride.give(0.5)
+			elseif data.event == "BACK" then
+				TrialMarks.take()
+				Audio.play("STEP_DONE")
+				word(UptownStrings.get("adrift.BACK", { marks = AscensionGuide.pips(data.count, data.all) }), TEAL)
+			elseif data.event == "DONE" then
+				TrialMarks.take()
+				Audio.play("MASTERY")
+				say(UptownStrings.get("adrift.DONE"), UptownStrings.get("adrift.DONE.about"), true, Toasts.SECONDS.long)
+			else
+				say("", UptownStrings.get(`adrift.{data.event}`), false)
+			end
 		elseif kind == "RESCUE" then
 			if data.event == "TAKEN" then
 				Audio.play("CARGO_TAKE")
@@ -427,9 +453,27 @@ function AdventureHud.create(gui: ScreenGui, say: Say, found: Found, newAction: 
 		end
 	end
 
+	-- Whoever comes to the refuge under the ray is told once how to meet it; and again when they come back much later.
+	local saidAt, askedAt = -math.huge, 0
+	local function announceRay(root: BasePart?)
+		if os.clock() - askedAt < 1 then
+			return
+		end
+		askedAt = os.clock()
+		if root == nil or askedAt - saidAt < RAY_AGAIN or (root.Position - RayRules.REFUGE).Magnitude > RayRules.NEAR then
+			return
+		end
+		local at, _, isCalm = RayLook.read()
+		if at and root:GetAttribute("GT_State") == "GROUNDED" then
+			saidAt = askedAt
+			say(UptownStrings.get("ray.near"), UptownStrings.get(if isCalm then "ray.near.calm" else "ray.near.line"), true, Toasts.SECONDS.long)
+		end
+	end
+
 	return function(thumbs, clear)
 		local root = LocalAvatar.getRoot()
 		announcePulse(root)
+		announceRay(root)
 		local humanoid = if root and root.Parent then root.Parent:FindFirstChildOfClass("Humanoid") else nil
 		local share = if humanoid then math.clamp(humanoid.Health / math.max(humanoid.MaxHealth, 1), 0, 1) else 1
 		health.Visible = clear and share < 0.995
