@@ -56,7 +56,7 @@ ask.OnClientInvoke = function(what: string, action: any, id: any): any
 	if what == "SEND" then
 		local since = #refusals
 		request:FireServer(action, id)
-		local deadline = os.clock() + 0.7
+		local deadline = os.clock() + 1.6 -- a request from a place the server has not seen yet waits there first
 		while #refusals == since and os.clock() < deadline do
 			task.wait()
 		end

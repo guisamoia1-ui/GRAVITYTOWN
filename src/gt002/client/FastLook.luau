@@ -13,6 +13,7 @@ local WardAtlas = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForC
 local Quality = require(script.Parent.Quality)
 
 local LAWN, SMOOTH = Enum.Material.Grass, Enum.Material.Mud -- the island has no mud: whatever is mud was lawn
+local SAME = Vector3.new(0.72, 0.6, 0.5) -- its grain is lighter and greener: with this it looks like the lawn
 local SLAB_STUDS = 128 -- the island is done slab by slab, a few thousandths of a second each
 -- A part of the island that comes later brings its blades along: what lies round the camera is done once more, the first
 -- time that it is there.
@@ -147,7 +148,8 @@ function FastLook.start()
 	folder.Name = "FastLook"
 	folder.Parent = workspace
 	local slabs = FastLook.slabs(WardAtlas)
-	workspace.Terrain:SetMaterialColor(SMOOTH, workspace.Terrain:GetMaterialColor(LAWN))
+	local lawn = workspace.Terrain:GetMaterialColor(LAWN)
+	workspace.Terrain:SetMaterialColor(SMOOTH, Color3.new(lawn.R * SAME.X, lawn.G * SAME.Y, lawn.B * SAME.Z))
 	local wasFast = false
 	local function follow()
 		local isFast = Quality.getLevel() == "LOW"

@@ -249,11 +249,11 @@
       "Lawn": { "from": "LawnGrass", "size": 256 },
       "Cliffs": { "from": "CliffRock", "size": 512 },
       "Slabs": { "from": "IvorySlabs", "size": 512 },
-      "Flags": { "from": "WarmFlags", "size": 512 },
+      "Flags": { "from": "WarmFlags", "size": 512, "depth": 0.7 },
       "Ashlar": { "from": "AshlarStone", "size": 512 },
       "HallSlab": { "from": "TerminalSlab", "size": 512 },
       "Plasters": { "from": "IvoryPlaster", "size": 256 },
-      "HouseRoofs": { "from": "GlazedTiles", "size": 256 },
+      "HouseRoofs": { "from": "GlazedTiles", "size": 256, "depth": 0.45, "rough": 0.66 },
       "TrimStones": { "from": "IvoryPlaster", "size": 256 },
       "Metals": { "from": "PaintedIron", "size": 256, "metal": 0.12 },
       "Bronzes": { "from": "BrushedGold", "size": 256, "metal": 0.86 },
@@ -357,5 +357,6 @@
       "Mist": { "material": "SmoothPlastic", "transparency": 0.36 }
     }
   },
+  "calm": { "WarmFlags": 0.55, "IvorySlabs": 0.5 },
   "tileSize": { "default": 256, "IvoryCourses": 512, "IvorySlabs": 512, "WarmFlags": 512, "GlazedTiles": 512, "StreetSlabs": 512, "BrickOldRed": 512, "BrickOldCream": 512, "RoofSlates": 512, "DeckPlanks": 512, "MarbleSlabs": 512, "LawnGrass": 512, "BrickRed": 512, "BrickCream": 512, "StonePaving": 512, "AshlarStone": 512, "TerminalSlab": 512, "CheckerPlate": 512, "Blackboard": 128 }
 }

@@ -330,8 +330,8 @@ local function step(creature: Creature, now: number)
 		creature.target, target = player, root
 	end
 	if target == nil then
-		if creature.only == nil then
-			creature.health = math.min(creature.most, creature.health + creature.most * 0.34) -- left alone it mends
+		if creature.only == nil and creature.drive == nil then
+			creature.health = math.min(creature.most, creature.health + creature.most * 0.34) -- left alone it mends; a visitor keeps its wounds until it has gone
 		end
 		wander(creature, now, here)
 		return

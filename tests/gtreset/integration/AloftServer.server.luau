@@ -37,7 +37,7 @@ local ExplorationRules = require(GravityTown:WaitForChild("ExplorationRules"))
 local RayRules = require(GravityTown:WaitForChild("RayRules"))
 
 local HIP = Vector3.new(0, 3.2, 0)
-local config = GravityConfig.SkyLine
+local config = GravityConfig.Line
 
 local checks: { { id: string, name: string, pass: boolean, detail: string } } = {}
 local problems: { string } = {}
@@ -231,9 +231,11 @@ local function run()
 	end
 	check("A01", "the ray is in the sky", ray ~= nil)
 	check("A02", "every line of the town is open", #WorldRegistry.getLines().lines >= 7 and not WorldRegistry.isLineClosed("RISE") and not WorldRegistry.isLineClosed("NORTH") and not WorldRegistry.isLineClosed("OBS") and not WorldRegistry.isLineClosed("HARBOUR"), #WorldRegistry.getLines().lines)
+	account(b).flags["asc.step"] = 0 -- a suite starts with the first lessons behind it
 	place(b, crate(1))
-	stands(b, crate(1))
-	check("A03", "the cargo waits for the first lessons", send(b, "ADRIFT", "1") == "NOT_READY" and carried(b) == nil)
+	local there = stands(b, crate(1))
+	local answer = send(b, "ADRIFT", "1")
+	check("A03", "the cargo waits for the first lessons", answer == "NOT_READY" and carried(b) == nil, `{answer} {there} {state(b)} {root(b).Position}`)
 	for _, player in { a, b } do
 		local of = account(player)
 		of.flags["asc.step"], of.flags["asc.dash"], of.flags["asc.hook"] = 7, 1, 1
