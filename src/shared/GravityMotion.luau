@@ -11,6 +11,7 @@ export type Pull = "DOWN" | "UP"
 local GravityMotion = {}
 
 GravityMotion.MAX_AIR_CONTROL = 1.5
+GravityMotion.MIN_AIR_CONTROL = 0.8 -- what is lower than this is no equipment of ours and counts as none
 GravityMotion.MIN_CARGO_CONTROL = 0.5
 
 -- 0 at the flip, 1 once the new pull is at full strength.
@@ -46,9 +47,9 @@ end
 
 -- Air acceleration with an equipment bonus and a cargo. `control` and `cargo` are multipliers the server put on the
 -- avatar; anything else, or anything out of range, counts as none or as the largest allowed one. The cargo comes after the
--- clamp of the bonus: otherwise a strong controller would swallow it.
+-- clamp of the bonus: otherwise a strong controller would swallow it. Below 1 is only who switched the stabilizer off.
 function GravityMotion.airAcceleration(base: number, control: any, cargo: any): number
-	local bonus = if type(control) == "number" and control == control then math.clamp(control, 1, GravityMotion.MAX_AIR_CONTROL) else 1
+	local bonus = if type(control) == "number" and control >= GravityMotion.MIN_AIR_CONTROL then math.min(control, GravityMotion.MAX_AIR_CONTROL) else 1
 	local load = if type(cargo) == "number" and cargo == cargo then math.clamp(cargo, GravityMotion.MIN_CARGO_CONTROL, 1) else 1
 	return base * bonus * load
 end

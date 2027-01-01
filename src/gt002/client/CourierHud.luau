@@ -527,7 +527,8 @@ function CourierHud.start()
 			title = UptownStrings.get(view.titleKey, words),
 			hint = UptownStrings.get(view.hintKey, words),
 			parcel = job ~= nil,
-			hintShown = shift ~= nil or waits or not explains or Assist.isOn() or now - hintSince < HINT_SECONDS,
+			hintShown = not (snapshot and snapshot.field and snapshot.field.ascension and snapshot.field.ascension.lesson) -- its panel says it
+				and (shift ~= nil or waits or not explains or Assist.isOn() or now - hintSince < HINT_SECONDS),
 			wallet = wallet,
 			walletShown = now < purseUntil,
 			shift = shift,

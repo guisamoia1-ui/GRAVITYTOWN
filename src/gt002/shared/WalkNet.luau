@@ -157,4 +157,28 @@ function WalkNet.stroll(net: Net, from: number, studs: number, dry: boolean, rea
 	return way
 end
 
+-- Round a place that is left free: where the walk from `from` to `goal` ends (at its edge, if the goal lies inside) and
+-- which point to head for now. Only flat distances count.
+function WalkNet.skirt(from: Vector3, goal: Vector3, centre: Vector3, radius: number): (Vector3, Vector3)
+	local flat = Vector3.new(1, 0, 1)
+	local here, there = (from - centre) * flat, (goal - centre) * flat
+	local out = if here.Magnitude > 0.05 then here.Unit else Vector3.xAxis
+	if there.Magnitude < radius then
+		there = (if there.Magnitude > 0.05 then there.Unit else out) * radius
+		goal = Vector3.new(centre.X + there.X, goal.Y, centre.Z + there.Z)
+	end
+	if here.Magnitude < radius - 0.5 then -- inside: out of it first
+		return goal, centre + out * (radius + 2)
+	end
+	local way = there - here
+	local nearest = if way.Magnitude > 0.05 then here + way * math.clamp(-here:Dot(way) / way:Dot(way), 0, 1) else here
+	if nearest.Magnitude >= radius - 0.25 then
+		return goal, goal
+	end
+	local turn = math.atan2(out.X * there.Z - out.Z * there.X, out:Dot(there)) -- to the goal, the shorter way round
+	local angle = (if turn < 0 then -1 else 1) * math.min(math.abs(turn), math.acos(math.min(radius / here.Magnitude, 1)) + 0.3)
+	local side = Vector3.new(out.X * math.cos(angle) - out.Z * math.sin(angle), 0, out.X * math.sin(angle) + out.Z * math.cos(angle))
+	return goal, centre + side * (radius + 0.6)
+end
+
 return WalkNet

@@ -101,7 +101,20 @@ function Audio.isMuted(): boolean
 	return muted
 end
 
+-- The town as it is when nothing turns, at once.
+local function straighten()
+	warps += 1
+	if warper then
+		local shifter, sweep, whirl = warper.shifter, warper.sweep, warper.whirl
+		shifter.Bypass, sweep.Bypass, whirl.Bypass = true, true, true
+		shifter.Pitch, sweep.Frequency, whirl.Mix = 1, 16000, 0
+	end
+end
+
 function Audio.setMuted(value: boolean)
+	if value and not muted then
+		straighten() -- whoever turns the sound on again in the middle of a turn hears the town as it is
+	end
 	muted = value
 	refresh(true)
 	for _, handler in handlers do
@@ -148,7 +161,7 @@ function Audio.warp(isUp: boolean, strength: number)
 	end)
 	task.delay(WARP_SECONDS, function()
 		if mine == warps then -- out of the way again: a shifter that does nothing still costs a little time
-			shifter.Bypass, sweep.Bypass, whirl.Bypass = true, true, true
+			straighten()
 		end
 	end)
 end
@@ -156,6 +169,11 @@ end
 -- What a longer sound plugs into: the fader of its group, or nil where nothing is heard.
 function Audio.input(group: string): Instance?
 	return faders[group]
+end
+
+-- Is the town bent at this moment? For the tests.
+function Audio.isBent(): boolean
+	return warper ~= nil and not (warper.shifter.Bypass and warper.sweep.Bypass and warper.whirl.Bypass)
 end
 
 -- How loud everything together is right now, 0 to 1 (root mean square), for the tests.

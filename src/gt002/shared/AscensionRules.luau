@@ -39,7 +39,7 @@ local function disc(x: number, y: number, z: number, need: "LAND" | "HOOK", from
 end
 
 AscensionRules.Steps = {
-	-- The first lift: a personal turn of gravity over the plaza, announced like the city's own.
+	-- The first lift: two personal turns of gravity over the plaza, without the stabilizer and with it (StabilizerRules).
 	-- Right before whoever arrives; then the rings lead past the fountain to the foot of the Grand Ascent, towards the Heart.
 	{ id = "LIFT", marks = { disc(36, 120, 21, "LAND") } },
 	{ id = "DASH", marks = { ring(30, 127.8, -12, "DASH"), ring(20, 128.6, -38, "DASH"), ring(-2, 128.6, -54, "DASH") } },
@@ -71,7 +71,7 @@ AscensionRules.Lectern = CFrame.lookAt(HALL + Vector3.new(-23, 0, 89), HALL + Ve
 
 -- The square on which the city's pull waits for a newcomer who has not been lifted yet.
 AscensionRules.Plaza = { centre = Vector3.new(0, 120, 0), radius = 78 }
-AscensionRules.Lift = { Warn = 3.2, Up = 4.3, Settle = 0.7 } -- seconds
+
 
 function AscensionRules.count(flags: Flags): number
 	return math.clamp(flags[AscensionRules.KEY] or 0, 0, #AscensionRules.Steps)

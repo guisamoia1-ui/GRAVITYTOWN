@@ -15,7 +15,7 @@ local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
 local WIDTH = 240
-local UNDER_MAP = 14 -- px
+local UNDER_MAP = 52 -- px: the name of the quarter stands between the two
 
 local FieldHud = {}
 
@@ -117,7 +117,7 @@ function FieldHud.create(gui: ScreenGui, newAction: NewAction): (view: Courier.V
 		end
 		local now = workspace:GetServerTimeNow()
 		title.Text = if panel then panel.title else UptownStrings.get("yard.title")
-		line.Visible = panel ~= nil
+		line.Visible = panel ~= nil and panel.line ~= ""
 		clock.Visible = panel ~= nil and panel.till ~= nil
 		answers.Visible = panel ~= nil and (panel.yes ~= nil or panel.no ~= nil)
 		if panel then

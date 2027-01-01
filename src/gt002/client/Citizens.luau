@@ -36,6 +36,7 @@ local OUTSIDE_SHARE = 0.65 -- while gravity points down, so many of those who ap
 local RING_STUDS = 34
 local SHADE_STUDS = { LOW = 0, BALANCED = 45, HIGH = 65 } -- only those near the eye cast a shadow: each is six moving meshes
 local CLEAR, SOLID = 4.5, 7.5 -- studs from the eye: closer than the first nobody is drawn, beyond the second in full
+local KEPT_TALL = 8 -- above and below a place that is left free
 local ARM, SHOULDER = 1.86, 3.8
 local SWING_SECONDS = 1.3
 local KINDS = 8 -- roles; every role has two sets of colours
@@ -108,6 +109,7 @@ local spare: { [number]: { Figure } } = {}
 local taken: { [Vector3]: Citizen } = {} -- the rings that somebody holds
 local manned: { [Vector3]: Citizen } = {} -- the spots that are somebody's
 local spots: { Spot } = {}
+local kept: { centre: Vector3, radius: number }? = nil -- a round place that is left free for now
 local folder: Folder
 local random = Random.new()
 local warned = false
@@ -180,6 +182,20 @@ end
 function Citizens.veiled(eye: Vector3, feet: Vector3, tall: number): number
 	local nearest = Vector3.new(feet.X, math.clamp(eye.Y, feet.Y, feet.Y + tall), feet.Z)
 	return 1 - math.clamp(((eye - nearest).Magnitude - CLEAR) / (SOLID - CLEAR), 0, 1)
+end
+
+-- Leaves a round place free, or no place any more: who walks goes round it, and who stood in it is not drawn.
+function Citizens.keep(centre: Vector3?, radius: number)
+	kept = if centre then { centre = centre, radius = radius } else nil
+end
+
+local function inTheWay(feet: Vector3): number
+	local place = kept
+	if place == nil or math.abs(feet.Y - place.centre.Y) > KEPT_TALL then
+		return 0
+	end
+	local flat = Vector3.new(feet.X - place.centre.X, 0, feet.Z - place.centre.Z).Magnitude
+	return 1 - math.clamp((flat - place.radius + 3) / 2, 0, 1)
 end
 
 local function draw(person: Citizen, veil: number)
@@ -414,9 +430,13 @@ local function walk(person: Citizen, speed: number, delta: number, avatar: Vecto
 	if after then -- round the corner, not through it
 		goal = goal:Lerp(net.at[after] + right * side, 0.12)
 	end
-	local offset = Vector3.new(goal.X - person.position.X, 0, goal.Z - person.position.Z)
-	local far = offset.Magnitude
-	local direction = if far > 0.05 then offset / far else along
+	local head, place = goal, kept
+	if place and math.abs(person.position.Y - place.centre.Y) < KEPT_TALL then
+		goal, head = WalkNet.skirt(person.position, goal, place.centre, place.radius)
+	end
+	local far = Vector3.new(goal.X - person.position.X, 0, goal.Z - person.position.Z).Magnitude
+	local offset = Vector3.new(head.X - person.position.X, 0, head.Z - person.position.Z)
+	local direction = if offset.Magnitude > 0.05 then offset.Unit else along
 	if avatar then -- past a courier, not through one
 		local apart = Vector3.new(person.position.X - avatar.X, 0, person.position.Z - avatar.Z)
 		if apart.Magnitude < 4 and apart.Magnitude > 0.05 and math.abs(person.position.Y + 3 - avatar.Y) < 4 then
@@ -836,7 +856,7 @@ function Citizens.start()
 							end
 						end
 						pose(person, figure, now, avatar, parts, frames)
-						draw(person, Citizens.veiled(eye, person.position, if person.ring then 9 else 5.5))
+						draw(person, math.max(inTheWay(person.position), Citizens.veiled(eye, person.position, if person.ring then 9 else 5.5)))
 					end
 				end
 			end

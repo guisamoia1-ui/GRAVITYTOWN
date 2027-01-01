@@ -11,7 +11,7 @@ using System.Collections.Generic;
 
 public static partial class OldUptown
 {
-    public static readonly string[] Equipment = { "GearMk2", "GearMk3", "GearLinekeeper", "GearCradle", "GearFreight", "GearFreightPack", "GearWindrunner", "GearWindrunnerRings", "CrateFragile", "CrateGlass", "CrateHeavy", "ParcelFragile", "ParcelGlass", "GearScrapDial", "GearRivetline", "GearDualCoil", "GearShockCrate", "GearRailHarness", "GearRailPack", "GearTether", "GearTetherRings", "GearHook", "GearHookClaw", "GearHookHolster", "GearHarness", "GearHarnessClip", "TrialRing", "TrialDisc", "DriftlingCore", "DriftlingShard", "DriftlingChip", "GuardianCore", "GuardianRing", "GuardianPlate", "TrialsLectern" };
+    public static readonly string[] Equipment = { "GearMk2", "GearMk3", "GearLinekeeper", "GearCradle", "GearFreight", "GearFreightPack", "GearWindrunner", "GearWindrunnerRings", "CrateFragile", "CrateGlass", "CrateHeavy", "ParcelFragile", "ParcelGlass", "GearScrapDial", "GearRivetline", "GearDualCoil", "GearShockCrate", "GearRailHarness", "GearRailPack", "GearTether", "GearTetherRings", "GearHook", "GearHookClaw", "GearHookHolster", "GearHarness", "GearHarnessClip", "GearStabilizer", "TrialRing", "TrialDisc", "DriftlingCore", "DriftlingShard", "DriftlingChip", "GuardianCore", "GuardianRing", "GuardianPlate", "TrialsLectern" };
 
     const string P = CityKit.Paint;
     static string Teal = "#38717a", TealWorn = "#84b2ae", TealDark = "#234d52", Gold = "#c39544", GoldLight = "#ecca80", GoldDark = "#83602a";

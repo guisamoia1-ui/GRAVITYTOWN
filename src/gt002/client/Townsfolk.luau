@@ -114,6 +114,15 @@ function Townsfolk.gesture(name: string)
 	end
 end
 
+-- Somebody speaks with their hands full: only a nod.
+function Townsfolk.nod(name: string)
+	for origin, person in people do
+		if origin.Parent and origin.Parent.Name == name then
+			person.noddedAt = os.clock()
+		end
+	end
+end
+
 -- Somebody holds out a hand for what is handed over, and nods.
 function Townsfolk.receive(name: string)
 	for origin, person in people do

@@ -11,6 +11,7 @@ export type Motion = {
 	run: number, -- 0 to 1, how much it is in a run
 	sprint: number, -- 0 to 1
 	flying: number, -- 0 to 1, how much it is in free flight
+	rising: number?, -- 0 to 1, how much the sky carries it: its pose is StrideRules.rise
 	leaping: number, -- 0 to 1, a jump or a fall with gravity DOWN
 	vaulting: number, -- 0 to 1
 	dip: number, -- studs the body is lower after a landing
@@ -34,6 +35,12 @@ export type Pose = {
 }
 -- What differs between left and right in the air: the leg that leads and the one that follows.
 export type Leap = { lead: number, leadKnee: number, follow: number, followKnee: number, armPitch: number, armSpread: number, elbow: number }
+-- Carried up by gravity: upright, one foot a little behind, and leaning only to where it really goes.
+export type Rise = {
+	pitch: number, roll: number, chest: number,
+	lead: number, leadKnee: number, follow: number, followKnee: number, ankle: number,
+	armPitch: number, armSpread: number, elbow: number,
+}
 -- On a cable: the body turns to it, leans along it, and one arm points where it goes.
 export type Hang = { yaw: number, pitch: number, aim: Vector3 }
 
@@ -52,7 +59,7 @@ local SOFT, HARD = 12, 55 -- studs/s of a landing that is not felt, and of one t
 local FLAT = Vector3.new(1, 0, 1)
 
 function StrideRules.pose(motion: Motion): Pose
-	local ground = 1 - math.max(motion.flying, motion.vaulting, motion.leaping * 0.6)
+	local ground = 1 - math.max(motion.flying, motion.vaulting, motion.leaping * 0.6, motion.rising or 0)
 	local ahead, aside = -motion.velocity.Z, motion.velocity.X
 	local lean = motion.run * RUN_LEAN + motion.sprint * SPRINT_LEAN + math.clamp(-motion.pull.Z * LEAN_OF_PULL, -PULL_LEAN, PULL_LEAN)
 	local pitch = -math.clamp(lean, -StrideRules.MAX_LEAN * 0.6, StrideRules.MAX_LEAN) * ground
@@ -93,6 +100,42 @@ function StrideRules.leap(rise: number, ahead: number): Leap
 		armPitch = math.rad(18 * climb - 12 * fall),
 		armSpread = math.rad(24 + 34 * fall),
 		elbow = math.rad(38 - 14 * fall),
+	}
+end
+
+StrideRules.STEER_LEAN, StrideRules.LOOSE_LEAN = math.rad(18), math.rad(27)
+StrideRules.RELEASE_SECONDS = 0.45 -- the feet have just left the floor
+
+local function smooth(share: number): number
+	local x = math.clamp(share, 0, 1)
+	return x * x * (3 - 2 * x)
+end
+
+-- `velocity`: seen from the avatar, without what goes along the pull. `since`: seconds since the floor let go. `loose`: 0
+-- with the stabilizer, 1 without it or with it switched off. `time`: for the slow breath of a body in the air; 0 stands still.
+-- `sink`: studs/s it goes down instead: the same body, the arms a little wider and the knees ready for the floor.
+function StrideRules.rise(velocity: Vector3, since: number, loose: number, time: number, sink: number?): Rise
+	local down = math.clamp((sink or 0) / 45, 0, 1)
+	down = if down > 0 then 0.35 + 0.65 * down else 0
+	local flat = velocity * FLAT
+	local speed = math.clamp(flat.Magnitude / 20, 0, 1)
+	local way = if flat.Magnitude > 0.5 then flat.Unit else Vector3.zero
+	local lean = speed * (StrideRules.STEER_LEAN + (StrideRules.LOOSE_LEAN - StrideRules.STEER_LEAN) * loose)
+	local release = 1 - smooth(since / StrideRules.RELEASE_SECONDS) -- the knees are still soft
+	local breath, drift = math.sin(time * 1.7) * math.rad(1.4), loose * math.sin(time * 2.3) * math.rad(8)
+	local ahead = math.max(-way.Z, 0) * speed
+	return {
+		pitch = way.Z * lean + breath * 0.5 + loose * math.rad(-5) + loose * math.sin(time * 1.55) * math.rad(5),
+		roll = -way.X * lean * 0.85 + drift,
+		chest = -release * math.rad(7) + way.Z * lean * 0.15,
+		lead = math.rad(3) + release * math.rad(20) + loose * math.rad(26) - ahead * math.rad(6) + down * math.rad(20) * (1 - loose),
+		leadKnee = -(math.rad(6) + release * math.rad(34) + loose * math.rad(40) + down * math.rad(26) * (1 - loose)),
+		follow = -math.rad(11) + release * math.rad(12) - ahead * math.rad(9) - loose * math.rad(4),
+		followKnee = -(math.rad(24) + release * math.rad(14) + loose * math.rad(22)),
+		ankle = -math.rad(24) * (1 - release),
+		armPitch = -math.rad(5) - ahead * math.rad(20) + loose * math.rad(18) + breath,
+		armSpread = math.rad(12) + release * math.rad(12) + loose * math.rad(30) + speed * math.rad(4) + down * math.rad(30) * (1 - loose * 0.5),
+		elbow = math.rad(13) + release * math.rad(12) + loose * math.rad(7),
 	}
 end
 

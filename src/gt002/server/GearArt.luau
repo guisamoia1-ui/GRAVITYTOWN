@@ -221,9 +221,11 @@ end
 -- The Gravity Lock Harness of everybody: the belt with its reel, and the clip that HarnessLook sends to a ring. Whoever has
 -- bought a better belt wears that one instead and keeps the clip. It is no item of a slot and costs nothing.
 local CLIPPED = CFrame.new(0.58, -0.25, 0.71)
+local BUCKLED = CFrame.new(0, 0, -0.685) -- the stabilizer S0, over the buckle
 
-function GearArt.belt(character: Model, bought: boolean)
-	local wanted = if bought then "CLIP" else "BELT"
+-- `steady`: the stabilizer S0 sits on it, whichever belt it is (StabilizerRules).
+function GearArt.belt(character: Model, bought: boolean, steady: boolean)
+	local wanted = (if bought then "CLIP" else "BELT") .. (if steady then "+S0" else "")
 	local worn = character:FindFirstChild("GravityHarness")
 	if worn and worn:GetAttribute("Look") == wanted then
 		return
@@ -243,8 +245,8 @@ function GearArt.belt(character: Model, bought: boolean)
 	origin:SetAttribute("Fit", fit)
 	origin.Parent = rig
 	rig.PrimaryPart = origin
-	for _, mark in { { "Belt", "GearHarness", CFrame.identity }, { "Clip", "GearHarnessClip", CLIPPED } } :: { { any } } do
-		if mark[1] == "Belt" and bought then
+	for _, mark in { { "Belt", "GearHarness", CFrame.identity }, { "Clip", "GearHarnessClip", CLIPPED }, { "Module", "GearStabilizer", BUCKLED } } :: { { any } } do
+		if (mark[1] == "Belt" and bought) or (mark[1] == "Module" and not steady) then
 			continue
 		end
 		local place = newPart(mark[1], Vector3.one * 0.2)

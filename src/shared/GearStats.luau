@@ -8,6 +8,7 @@
 -- one. The gravity cycle, Workspace.Gravity, the fall cap and the rules of an anchor are not in this list on purpose.
 
 local GravityConfig = require(script.Parent.GravityConfig)
+local GravityMotion = require(script.Parent.GravityMotion)
 
 export type Stats = {
 	AirControl: number, -- multiplier of Motion.AirAcceleration
@@ -23,7 +24,7 @@ type Limit = { attribute: string, base: number, min: number, max: number }
 local GearStats = {}
 
 GearStats.Limits = {
-	AirControl = { attribute = "GT_AirControl", base = 1, min = 1, max = 1.5 },
+	AirControl = { attribute = "GT_AirControl", base = 1, min = GravityMotion.MIN_AIR_CONTROL, max = GravityMotion.MAX_AIR_CONTROL }, -- below 1: with the stabilizer S0 switched off
 	CargoControl = { attribute = "GT_CargoControl", base = 1, min = 0.5, max = 1 },
 	AnchorRange = { attribute = "GT_AnchorRange", base = GravityConfig.Anchor.Range, min = GravityConfig.Anchor.Range, max = 15 },
 	AnchorCooldown = { attribute = "GT_AnchorCooldown", base = GravityConfig.Anchor.CooldownSeconds, min = GravityConfig.Anchor.CooldownSeconds, max = 1 },

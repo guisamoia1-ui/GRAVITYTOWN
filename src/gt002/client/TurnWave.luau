@@ -11,6 +11,7 @@ local RunService = game:GetService("RunService")
 
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local DisplayClock = require(lab:WaitForChild("DisplayClock"))
+local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityState = require(GravityLab:WaitForChild("GravityState"))
 local LocalField = require(GravityLab:WaitForChild("LocalField"))
@@ -190,7 +191,9 @@ function TurnWave.start()
 		if clock then
 			if lastPhase and clock.phaseId ~= lastPhase and clock.elapsed < 2 then
 				TurnWave.send(clock.phase == "UP")
-				if field == nil then
+				-- Only whoever it really carries: where gravity never turns one sees the ring and feels nothing.
+				local root = LocalAvatar.getRoot()
+				if field == nil and not (root and WorldRegistry.isStable(root.Position)) then
 					TurnWave.turn(clock.phase == "UP", true)
 				end
 			end

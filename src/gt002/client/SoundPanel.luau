@@ -21,7 +21,7 @@ local C = UiKit.Colors
 local WIDTH, ROW, GAP, TOP = 380, 44, 6, 48
 local LOW_WIDTH, LOW_ROW, LOW_GAP, LOW_TOP = 652, 40, 6, 44
 local LOW_SCREEN = 400 -- pixels from top to bottom
-local TRY = { MASTER = "STAMP", EFFECTS = "GLH_LOCK", UI_ALERT = "CLOCK_WARN" } :: { [string]: string } -- what is heard when it is moved
+local TRY = { MASTER = "STAMP", EFFECTS = "GLH_LOCK", UI_ALERT = "CLOCK_THREE" } :: { [string]: string } -- what is heard when it is moved
 
 local SoundPanel = {}
 

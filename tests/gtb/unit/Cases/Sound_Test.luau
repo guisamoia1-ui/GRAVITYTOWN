@@ -64,31 +64,63 @@ return function(t: any)
 		expect.equal(SoundBook.nextTake(1, 1, 0.7), 1)
 	end)
 
-	test("the clock warns once, beats five times and turns once for every phase", function()
+	-- What is heard from `from` seconds into a phase of 60 seconds on, for `seconds`, at 30 frames a second.
+	local function listen(from: number, seconds: number, beats: boolean?): ({ [string]: number }, { [string]: number })
 		local said: any = { phaseId = -1, warned = false, beat = 6 }
-		local heard: { [string]: number } = {}
-		local now = 0
-		while now < 180 do -- two turns of 90 seconds, at 30 frames a second
-			local phaseId = 7 + now // 90
+		local heard: { [string]: number }, left: { [string]: number } = {}, {}
+		for frame = 0, seconds * 30 do
+			local now = from + frame / 30
+			local phaseId = 7 + now // 60
 			local cue
-			said, cue = SoundBook.clockSays(said, phaseId, 90 - now % 90, phaseId % 2 == 0)
+			said, cue = SoundBook.clockSays(said, phaseId, 60 - now % 60, phaseId % 2 == 0, beats)
 			if cue then
-				heard[cue] = (heard[cue] or 0) + 1
+				heard[cue], left[cue] = (heard[cue] or 0) + 1, 60 - now % 60
 			end
-			now += 1 / 30
 		end
-		expect.equal(heard.CLOCK_WARN, 2)
-		expect.equal(heard.CLOCK_BEAT, 8)
-		expect.equal(heard.CLOCK_THREE, 2) -- the bell once more, instead of the third beat
-		expect.equal(heard.FLIP_UP, 1) -- the first phase was already running when this player came
-		expect.equal(heard.FLIP_DOWN, nil)
+		return heard, left
+	end
+
+	test("the bell tolls at ten, strikes again at three, and every turn is told once, for ten phases on end", function()
+		local heard, left = listen(0, 599)
+		expect.equal(heard.CLOCK_WARN, 10)
+		expect.equal(heard.CLOCK_THREE, 10)
+		expect.equal(heard.CLOCK_BEAT, nil)
+		expect.near(left.CLOCK_WARN, 10, 0.05)
+		expect.near(left.CLOCK_THREE, 3, 0.05)
+		expect.equal((heard.FLIP_UP or 0) + (heard.FLIP_DOWN or 0), 9) -- the first phase was already running when this player came
+		expect.equal(listen(0, 599, true).CLOCK_BEAT, 40) -- as it was: four more between the bells
 	end)
 
-	test("a player who comes in late or loses some seconds hears no turn that is over", function()
-		local _, first = SoundBook.clockSays({ phaseId = -1, warned = false, beat = 6 }, 12, 80, true)
-		expect.equal(first, nil)
+	test("a player who comes in late or loses some seconds hears no bell and no turn that is over", function()
+		expect.equal(next((listen(53, 3.5))), nil) -- six seconds before the turn until three and a half
+		expect.equal(listen(58, 1).CLOCK_THREE, nil)
+		expect.equal(listen(45, 14).CLOCK_WARN, 1)
 		local _, jump = SoundBook.clockSays({ phaseId = 12, warned = true, beat = 3 }, 15, 40, false)
 		expect.equal(jump, nil)
+		local said, late = SoundBook.clockSays({ phaseId = 12, warned = false, beat = 6 }, 12, 6.5, true) -- from another window
+		expect.equal(late, nil)
+		expect.truthy(said.warned)
+	end)
+
+	test("the bell reaches everybody, the sweep only whom it turns", function()
+		for _, who in { "OPEN", "STILL", "FIELD" } :: { any } do
+			for _, cue in { "CLOCK_WARN", "CLOCK_THREE", "CLOCK_BEAT", "FLIP_UP", "FLIP_DOWN" } do
+				local word = SoundBook.clockPlays(cue, who)
+				expect.truthy(SoundBook.Cues[word.ear], word.ear)
+				expect.truthy(word.tower == nil or SoundBook.Cues[word.tower], cue)
+				expect.truthy(word.loud > 0 and word.loud <= 1, cue)
+			end
+			expect.equal(SoundBook.clockPlays("CLOCK_WARN", who).tower, "BELL_TOLL")
+			for _, cue in { "CLOCK_WARN", "CLOCK_THREE" } do -- tower and ear together leave voices free for a refusal or a prize
+				local word = SoundBook.clockPlays(cue, who)
+				expect.truthy(#SoundBook.Cues[word.ear].takes[1] + #SoundBook.Cues[word.tower :: string].takes[1] <= SoundBook.Caps.UI_ALERT - 4, cue)
+			end
+			expect.equal(SoundBook.clockPlays("FLIP_UP", who).ear, if who == "OPEN" then "FLIP_UP" else "TURN_AFAR")
+		end
+		expect.truthy(SoundBook.clockPlays("FLIP_UP", "OPEN").yields and not SoundBook.clockPlays("FLIP_UP", "STILL").yields)
+		for _, name in { "BELL_TOLL", "BELL_CONFIRM", "TURN_AFAR", "ASCEND", "TUMBLE", "STABILIZER_ON", "STABILIZER_OFF", "FIELD_UP", "FIELD_DOWN" } do
+			expect.truthy(SoundBook.Cues[name], name)
+		end
 	end)
 
 	test("the music follows a mood only when it lasts", function()

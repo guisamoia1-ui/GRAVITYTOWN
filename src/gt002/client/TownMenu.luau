@@ -112,6 +112,13 @@ local function licenseLines(): (string, string)
 	return title, if ward then UptownStrings.get(`license.{held}.{if CityMap.isOpen(ward) then "open" else "soon"}`) else ""
 end
 
+-- Whether the stabilizer S0 on the belt is on, or nil where the city knows none.
+local function stabilizerMode(): string?
+	local snapshot = Courier.getSnapshot() :: any
+	local ascension = if snapshot and snapshot.field then snapshot.field.ascension else nil
+	return if ascension then ascension.stabilizer else nil
+end
+
 local function saveLine(): string
 	local save = Courier.getSave()
 	if save.status ~= "READY" then
@@ -193,6 +200,7 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	end
 	local shift = UiKit.button(panel, "Shift", 14)
 	local errand = UiKit.button(panel, "Errand", 13)
+	local stabilizer = UiKit.button(panel, "Stabilizer", 13)
 	local display = Instance.new("Frame") -- what is shown and what is heard
 	display.Name = "Display"
 	display.BackgroundTransparency = 1
@@ -205,7 +213,7 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		choice.Size = UDim2.new(1 / 3, -4, 1, 0)
 		choice.TextWrapped = true
 	end
-	for order, row in { places, errand, shift, display } :: { GuiObject } do
+	for order, row in { places, errand, shift, stabilizer, display } :: { GuiObject } do
 		row.LayoutOrder = 10 + order
 		row.Size = UDim2.new(1, 0, 0, ROW)
 	end
@@ -229,6 +237,9 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 	errand.Activated:Connect(function()
 		local _, paused = Courier.getErrand()
 		Courier.pauseErrand(not paused)
+	end)
+	stabilizer.Activated:Connect(function()
+		Courier.request("STABILIZER", if stabilizerMode() == "OFF" then "ON" else "OFF")
 	end)
 	visuals.Activated:Connect(Quality.nextChoice)
 	assist.Activated:Connect(Assist.toggle)
@@ -267,6 +278,11 @@ function TownMenu.create(gui: ScreenGui): (TextButton, (left: number, top: numbe
 		local offered = Realm.FirstShift and status ~= "DONE"
 		shift.Visible = offered
 		shift.Active, shift.AutoButtonColor = offered, offered
+		local mode = stabilizerMode()
+		stabilizer.Visible = mode == "ON" or mode == "OFF"
+		if stabilizer.Visible then
+			stabilizer.Text = UptownStrings.get(`menu.stabilizer.{mode}`)
+		end
 		visuals.Text = UptownStrings.get("menu.visuals", { level = UptownStrings.get(`quality.{Quality.getChoice()}`) })
 		assist.Text = UptownStrings.get(if Assist.isOn() then "menu.assist.on" else "menu.assist.off")
 		sound.Text = UptownStrings.get("menu.sound", {

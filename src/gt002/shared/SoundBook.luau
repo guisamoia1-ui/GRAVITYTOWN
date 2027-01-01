@@ -45,7 +45,7 @@ SoundBook.Sliders = {
 	{ id = "UI_ALERT", groups = { "UI_ALERT" } },
 } :: { { id: string, groups: { string } } }
 -- Voices that may sound at the same time in one group.
-SoundBook.Caps = { FOLEY = 10, ACTION = 14, UI_ALERT = 10, CINEMATIC = 8, AMBIENCE = 4, NPC_VOICE = 2, MUSIC = 0 } :: { [string]: number }
+SoundBook.Caps = { FOLEY = 10, ACTION = 14, UI_ALERT = 16, CINEMATIC = 8, AMBIENCE = 4, NPC_VOICE = 2, MUSIC = 0 } :: { [string]: number }
 
 local STEPS = "action_footsteps_plastic.mp3" -- four steps, each a heel and a sole
 local KNOCK, SPRING, RUSTLE = "action_jump_land.mp3", "action_jump.mp3", "action_get_up.mp3"
@@ -57,6 +57,30 @@ SoundBook.BELL_HZ = 390.2 -- the pitch of the bell when it is played as it is
 SoundBook.BELL, SoundBook.WIND, SoundBook.WATER = BELL, WIND, WATER
 
 local FEET = { { 0.045, 0.17 }, { 0.638, 0.795 }, { 1.236, 1.38 }, { 1.836, 1.975 } }
+
+-- The great bell of the belfry on Archive Hill, once: the clapper, the hum, the minor third that makes a bell a bell, the
+-- fifth and the octave. It is heard twice at the same instant, from the tower and softly at the ear (clockPlays), and is
+-- one bell because both are made of the same. The file is over in a second; what rings on for three is an echo at a quarter
+-- of its pitch, which keeps the bronze humming (measured: 2.9 s until it is gone, and nothing of it left at the turn).
+local TOLL: { Layer } = {
+	{ file = STEPS, cut = FEET[2], speed = 0.9, volume = 0.3, low = 2400, ring = { 492, 0.82 }, fade = 0.5 },
+	{ file = BELL, speed = 0.42, volume = 0.36 },
+	{ file = BELL, speed = 0.502, volume = 0.2 },
+	{ file = BELL, speed = 0.84, volume = 0.2 },
+	{ file = BELL, speed = 0.42, volume = 0.085, low = 1200, ring = { 41, 0.97 }, fade = 3.2 },
+	{ file = BELL, speed = 0.84, volume = 0.05, low = 2400, ring = { 82, 0.97 }, fade = 2.4 }, -- this one a telephone can play too
+}
+local TOLL_NEAR: { Layer } = { TOLL[1], TOLL[4], TOLL[5], TOLL[6] }
+-- And its second word, three seconds before the turn: the same bell, struck shorter and higher on the rim.
+local CONFIRM: { Layer } = {
+	{ file = STEPS, cut = FEET[1], speed = 1.3, volume = 0.34, low = 3200, ring = { 738, 0.78 }, fade = 0.35 },
+	{ file = BELL, speed = 0.63, volume = 0.3 },
+	{ file = BELL, speed = 0.753, volume = 0.13 },
+	{ file = BELL, speed = 1.26, volume = 0.18 },
+	{ file = BELL, speed = 0.63, volume = 0.05, low = 1800, ring = { 61.5, 0.955 }, fade = 1.6 },
+	{ file = BELL, speed = 1.26, volume = 0.035, low = 3200, ring = { 123, 0.96 }, fade = 1.2 },
+}
+local CONFIRM_NEAR: { Layer } = { CONFIRM[1], CONFIRM[4], CONFIRM[5], CONFIRM[6] }
 
 -- One take for each of the four recorded steps.
 local function steps(make: (cut: { number }, index: number) -> { Layer }): { { Layer } }
@@ -223,21 +247,20 @@ SoundBook.Cues = {
 	PAGE = { group = "UI_ALERT", pause = 0.05, loose = 0.05, takes = { { { file = STEPS, cut = FEET[3], speed = 2.4, volume = 0.156, high = 900 } } } },
 
 	-- the clock of the town; once for every turn, whoever asks
-	CLOCK_WARN = {
-		group = "UI_ALERT", pause = 4,
-		takes = { { { file = BELL, speed = 0.671, volume = 0.3 }, { file = BELL, speed = 1.005, volume = 0.16, after = 0.01 }, { file = BELL, speed = 0.671, volume = 0.18, after = 0.72 } } },
-	},
+	CLOCK_WARN = { group = "UI_ALERT", pause = 4, takes = { TOLL_NEAR } },
+	BELL_TOLL = { group = "UI_ALERT", near = 90, far = 1300, pause = 4, takes = { TOLL } },
+	BELL_CONFIRM = { group = "UI_ALERT", near = 90, far = 1300, pause = 4, takes = { CONFIRM } },
 	CLOCK_BEAT = { group = "UI_ALERT", pause = 0.7, takes = { { { file = STEPS, cut = FEET[1], speed = 1.5, volume = 0.44, low = 3200, ring = { 330, 0.6 }, fade = 0.2 }, { file = BELL, speed = 0.503, volume = 0.11, fade = 0.4 } } } },
 	FLIP_UP = {
 		group = "CINEMATIC", pause = 5,
 		takes = {
 			{
-				{ file = WIND, cut = { 0, 4 }, speed = 0.7, volume = 1, low = 2400, fade = 1.7, glide = 1.9 },
-				{ file = RUMBLE, cut = { 0.1, 1.6 }, speed = 0.7, volume = 0.154, low = 130, fade = 1.3 },
-				{ file = BELL, speed = 0.503, volume = 0.352 },
-				{ file = BELL, speed = 0.754, volume = 0.308, after = 0.16 },
-				{ file = BELL, speed = 1.129, volume = 0.264, after = 0.32 },
-				{ file = RUSTLE, speed = 0.9, volume = 0.44, after = 0.1 },
+				-- the air is drawn in, then it opens upwards
+				{ file = RUMBLE, cut = { 0.1, 1.2 }, speed = 0.7, volume = 0.16, low = 130, fade = 0.7 },
+				{ file = WIND, cut = { 0, 4 }, speed = 0.6, volume = 1, low = 2600, fade = 1.45, glide = 2.3 },
+				{ file = BELL, speed = 0.754, volume = 0.3, fade = 1.15, glide = 1.129 },
+				{ file = BELL, speed = 1.129, volume = 0.2, after = 0.14, fade = 1.2, glide = 1.69 },
+				{ file = RUSTLE, speed = 0.9, volume = 0.4, after = 0.1 },
 			},
 		},
 	},
@@ -245,18 +268,55 @@ SoundBook.Cues = {
 		group = "CINEMATIC", pause = 5,
 		takes = {
 			{
-				{ file = WIND, cut = { 4, 8 }, speed = 1.7, volume = 1, low = 2000, fade = 1.4, glide = 0.6 },
-				{ file = RUMBLE, cut = { 0.1, 1.6 }, speed = 0.62, volume = 0.198, low = 120, fade = 1.2 },
-				{ file = BELL, speed = 1.129, volume = 0.264 },
-				{ file = BELL, speed = 0.754, volume = 0.308, after = 0.16 },
-				{ file = BELL, speed = 0.503, volume = 0.396, after = 0.32 },
+				-- the same way back, and it settles on something
+				{ file = WIND, cut = { 4, 8 }, speed = 1.9, volume = 1, low = 2200, fade = 1.35, glide = 0.5 },
+				{ file = BELL, speed = 1.129, volume = 0.24, fade = 1, glide = 0.754 },
+				{ file = BELL, speed = 0.754, volume = 0.32, after = 0.14, fade = 1.2, glide = 0.503 },
+				{ file = KNOCK, speed = 0.55, volume = 0.3, after = 0.9, low = 420 },
+				{ file = RUMBLE, cut = { 0.1, 1 }, speed = 0.62, volume = 0.16, after = 0.86, low = 120, fade = 0.5 },
 			},
 		},
 	},
 
-	CLOCK_THREE = {
-		group = "UI_ALERT", pause = 0.7,
-		takes = { { { file = STEPS, cut = FEET[1], speed = 1.5, volume = 0.44, low = 3200, ring = { 330, 0.6 }, fade = 0.2 }, { file = BELL, speed = 0.671, volume = 0.34 }, { file = BELL, speed = 1.005, volume = 0.14, after = 0.02 } } },
+	CLOCK_THREE = { group = "UI_ALERT", pause = 0.7, takes = { CONFIRM_NEAR } },
+	-- The same turn for somebody it does not carry off: whoever stands where gravity never turns, or is held by a field.
+	TURN_AFAR = {
+		group = "CINEMATIC", pause = 5,
+		takes = { { { file = WIND, cut = { 1, 3 }, speed = 0.9, volume = 0.5, low = 700, fade = 1.1, glide = 1.2 }, { file = BELL, speed = 0.503, volume = 0.1, fade = 1.2 } } },
+	},
+
+	-- the body itself: what lifts it, and the module on the belt
+	ASCEND = {
+		group = "ACTION", near = 6, far = 40, pause = 0.6, loose = 0.04,
+		takes = {
+			{ { file = RUSTLE, speed = 1.1, volume = 0.34 }, { file = WIND, cut = { 1, 2.4 }, speed = 1.3, volume = 0.6, high = 350, fade = 0.75, glide = 2.1 }, { file = KNOCK, cut = { 0, 0.14 }, speed = 0.7, volume = 0.16, low = 300 } },
+			{ { file = RUSTLE, speed = 1.2, volume = 0.32 }, { file = WIND, cut = { 5, 6.4 }, speed = 1.25, volume = 0.6, high = 350, fade = 0.8, glide = 2 }, { file = KNOCK, cut = { 0, 0.14 }, speed = 0.74, volume = 0.16, low = 300 } },
+		},
+	},
+	TUMBLE = { -- over the head: cloth and air, nothing that breaks
+		group = "ACTION", near = 6, far = 40, pause = 1,
+		takes = { { { file = WIND, cut = { 2, 4 }, speed = 1, volume = 0.7, low = 1800, fade = 1.1, glide = 2.2 }, { file = RUSTLE, speed = 0.8, volume = 0.3, after = 0.1 }, { file = RUSTLE, speed = 0.95, volume = 0.24, after = 0.55 } } },
+	},
+	STABILIZER_ON = {
+		group = "ACTION", near = 6, far = 34, pause = 0.3,
+		takes = {
+			{
+				{ file = STEPS, cut = FEET[3], speed = 2.2, volume = 0.8, high = 800, ring = { 1000, 0.7 } },
+				{ file = KNOCK, cut = { 0, 0.1 }, speed = 2.6, volume = 0.34, after = 0.014 },
+				{ file = BELL, speed = 2.52, volume = 0.1, after = 0.07, fade = 0.6, glide = 3.36 }, -- the gyroscope comes up to speed
+				{ file = WIND, cut = { 3, 4 }, speed = 2.4, volume = 0.26, after = 0.1, high = 1200, fade = 0.55, glide = 3.4 },
+			},
+		},
+	},
+	STABILIZER_OFF = {
+		group = "ACTION", near = 6, far = 34, pause = 0.3,
+		takes = {
+			{
+				{ file = STEPS, cut = FEET[1], speed = 2, volume = 0.6, high = 700, ring = { 880, 0.66 } },
+				{ file = BELL, speed = 2.52, volume = 0.1, after = 0.04, fade = 0.6, glide = 1.26 }, -- and runs down
+				{ file = WIND, cut = { 3, 4 }, speed = 2.6, volume = 0.2, after = 0.05, high = 900, fade = 0.5, glide = 1.1 },
+			},
+		},
 	},
 
 	-- the dash, the fist and what they meet
@@ -332,6 +392,15 @@ SoundBook.Cues = {
 		},
 	},
 	FIELD_WARN = { group = "UI_ALERT", pause = 1, takes = { { { file = BELL, speed = 1.005, volume = 0.24 }, { file = BELL, speed = 1.507, volume = 0.12, after = 0.01 } } } },
+	-- a field of one's own turns: smaller and brighter than the city's, so the two are never taken for each other
+	FIELD_UP = {
+		group = "CINEMATIC", pause = 0.8,
+		takes = { { { file = WIND, cut = { 1, 2.6 }, speed = 1.5, volume = 0.6, high = 250, fade = 0.75, glide = 2.7 }, { file = BELL, speed = 1.341, volume = 0.16, fade = 0.7, glide = 1.69 }, { file = BELL, speed = 2.009, volume = 0.1, after = 0.1, fade = 0.6 } } },
+	},
+	FIELD_DOWN = {
+		group = "CINEMATIC", pause = 0.8,
+		takes = { { { file = WIND, cut = { 4, 5.6 }, speed = 2.5, volume = 0.6, high = 250, fade = 0.75, glide = 1.1 }, { file = BELL, speed = 1.69, volume = 0.16, fade = 0.7, glide = 1.341 }, { file = BELL, speed = 1.005, volume = 0.1, after = 0.1, fade = 0.6 } } },
+	},
 	FIELD_TURN = {
 		group = "CINEMATIC", pause = 0.8,
 		takes = { { { file = WIND, cut = { 1, 2.6 }, speed = 1.5, volume = 0.8, low = 2600, fade = 0.8, glide = 0.7 }, { file = RUMBLE, cut = { 0.1, 0.8 }, speed = 0.8, volume = 0.13, low = 140, fade = 0.6 }, { file = BELL, speed = 0.754, volume = 0.24 }, { file = BELL, speed = 1.129, volume = 0.2, after = 0.12 } } },
@@ -404,25 +473,43 @@ function SoundBook.nextTake(count: number, last: number, dice: number): number
 end
 
 -- What the clock says at this moment, once each: `said` is what it has said about the phase with this id.
--- 10 to 6 seconds before the turn it warns, in the last five it beats, three before it the bell strikes once more, and at
--- the turn it tells which way.
+-- Ten seconds before the turn the bell tolls, three before it strikes once more, and at the turn it tells which way. With
+-- `beats` it also ticks in the last five, as it did until GT-M03 S00: the two bells say it, and the screen counts.
+-- A bell that is more than a moment late is left out: nobody who joins, or comes back from another window, hears it then.
+SoundBook.BEATS = false
+local WARN_AT, LATE = 10, 1.5
 export type Said = { phaseId: number, warned: boolean, beat: number }
-function SoundBook.clockSays(said: Said, phaseId: number, remaining: number, isUp: boolean): (Said, string?)
+function SoundBook.clockSays(said: Said, phaseId: number, remaining: number, isUp: boolean, beats: boolean?): (Said, string?)
 	if phaseId ~= said.phaseId then
 		local first = said.phaseId < 0 -- somebody who has just come in did not see it turn
 		local follows = phaseId == said.phaseId + 1
-		local fresh = { phaseId = phaseId, warned = false, beat = 6 }
+		local fresh = { phaseId = phaseId, warned = remaining < WARN_AT - LATE, beat = if remaining <= 5 then math.ceil(remaining) else 6 }
 		return fresh, if first or not follows then nil elseif isUp then "FLIP_UP" else "FLIP_DOWN"
 	end
 	if remaining <= 5 and remaining > 0 then
 		local beat = math.ceil(remaining)
 		if beat < said.beat then
-			return { phaseId = phaseId, warned = true, beat = beat }, if beat == 3 then "CLOCK_THREE" else "CLOCK_BEAT"
+			return { phaseId = phaseId, warned = true, beat = beat }, if beat == 3 then "CLOCK_THREE" elseif beats then "CLOCK_BEAT" else nil
 		end
-	elseif remaining <= 10 and not said.warned then
-		return { phaseId = phaseId, warned = true, beat = said.beat }, "CLOCK_WARN"
+	elseif remaining <= WARN_AT and not said.warned then
+		return { phaseId = phaseId, warned = true, beat = said.beat }, if remaining >= WARN_AT - LATE then "CLOCK_WARN" else nil
 	end
 	return said, nil
+end
+
+-- How a word of the clock reaches a player. OPEN: the city's pull is theirs. STILL: gravity never turns where they stand.
+-- FIELD: a field of their own holds them, with a bell of its own. `tower` is what the belfry sounds, `ear` the same bell
+-- close by, for whoever is far away from it or plays on a small speaker; `yields`: music and air step back for it.
+export type Ear = "OPEN" | "STILL" | "FIELD"
+export type Word = { ear: string, loud: number, tower: string?, yields: boolean }
+function SoundBook.clockPlays(cue: string, who: Ear): Word
+	local tower = if cue == "CLOCK_WARN" then "BELL_TOLL" elseif cue == "CLOCK_THREE" then "BELL_CONFIRM" else nil
+	if tower then
+		return { ear = cue, loud = if who == "OPEN" then 0.75 elseif who == "STILL" then 0.5 else 0.3, tower = tower, yields = who ~= "FIELD" }
+	elseif cue == "CLOCK_BEAT" then
+		return { ear = cue, loud = if who == "OPEN" then 1 else 0.4, tower = nil, yields = false }
+	end
+	return { ear = if who == "OPEN" then cue else "TURN_AFAR", loud = 1, tower = nil, yields = who == "OPEN" }
 end
 
 -- Which piece of music fits: only after the wish has lasted, so that a hop over a rail changes nothing.

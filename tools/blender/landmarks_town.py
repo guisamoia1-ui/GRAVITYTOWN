@@ -411,11 +411,9 @@ def bell_tower():
     slab(m, "Paint", -4, 4, -4, 4, 72.6, 73.4, skip="tlrfb", colour="#bfb29a", ao=False)
     crownline(m, sq(5.0, 73.4), 1.5)
     slab(m, TRIM, -5.2, 5.2, -5.2, 5.2, 74.8, 74.9, skip="dlrfb")
-    # bell and yoke
-    m.box(BRASS, (0, 0, 71.0), (7.6, 0.7, 0.8), ao=False)
-    m.lathe(BRASS, [(2.2, 63.6), (2.35, 64.0), (1.85, 65.0), (1.5, 67.2), (1.25, 68.8), (0.7, 69.5), (0.45, 70.6)], (0, 0, 0), 16, smooth=60, ao=False)
-    m.lathe("Paint", [(1.2, 68), (1.5, 66), (2.15, 63.6)], (0, 0, 0), 12, smooth=60, colour="#5d451d", ao=False)
-    m.ball(BRASS, (0, 0, 63.6), 0.55, 6, 4, ao=False)
+    # the two seats of the yoke; the bell itself hangs in them and swings (TownBell, IslePlan.cs, client/LiveProps)
+    for s in (-1, 1):
+        m.box(BRASS, (s * 3.55, 0, BELL_HANGS - 0.35), (0.7, 1.5, 0.9), ao=False)
     # an octagon turns into the spire of teal
     m.lathe(STONE, [(4.7, 74.9), (4.7, 77.4)], (0, 0, 0), 8, smooth=20)
     m.lathe(TRIM, [(4.7, 77.0), (5.3, 77.5), (5.3, 78.0), (4.4, 78.3)], (0, 0, 0), 8, smooth=20)
@@ -565,6 +563,44 @@ def windmill():
     far("WindmillSmall", lambda f: (f.lathe(IVORY, [(4.8, 0), (4.0, 4.4), (3.3, 12.2), (4.0, 12.8)], (0, 0, 0), 8, smooth=40), f.lathe("RoofTeal", [(4.0, 12.8), (3.0, 14.6), (0.4, 16), (0, 17.4)], (0, 0, 0), 8, smooth=60), f.box("LampLit", (0, -4.4, 2.4), (2.2, 0.2, 3.6), skip="btd")), reach=5)
 
 
+BELL_HANGS = 71.0  # over the foot of its tower
+
+
+def town_bell():
+    """The great bell of Archive Hill, hung from its yoke at the origin: it swings in the plane y-z (in the game: about x)."""
+    m = Model("TownBell")
+    m.box(BRASS, (0, 0, 0), (7.0, 0.8, 0.8), ao=False)
+    for s in (-1, 1):
+        m.box("Paint", (s * 1.2, 0, 0.1), (0.34, 1.0, 1.06), ao=False, colour="#4a3a2a")
+    m.lathe(BRASS, [(2.28, -7.4), (2.42, -7.0), (1.95, -6.0), (1.62, -4.2), (1.5, -2.9), (1.32, -2.2), (0.8, -1.5), (0.5, -0.4)], (0, 0, 0), 20, smooth=60, ao=False)
+    for z, r in ((-6.55, 2.2), (-6.2, 2.05), (-2.75, 1.48)):  # the bands of the founder
+        m.lathe(BRASS, [(r, z - 0.12), (r + 0.12, z), (r, z + 0.12)], (0, 0, 0), 20, smooth=30, ao=False)
+    m.lathe("Paint", [(1.2, -2.6), (1.55, -4.6), (2.24, -7.4)], (0, 0, 0), 16, smooth=60, colour="#5d451d", ao=False)
+    m.cylinder("Paint", (0, 0, -2.4), (0, 0, -6.9), 0.14, sides=6, colour="#4a3a2a")
+    m.ball(BRASS, (0, 0, -7.15), 0.6, 8, 6, ao=False)
+    m.save(ao=0.3, reach=3, ground=None, preview=[((-9, -20, 2), (0, 0, -3.5), 32)])
+
+
+def mooring_post():
+    """A post on an open square to which somebody who works there is made fast: when gravity turns, they stay. The front, along
+    -y, is where the person stands with their back to it; the line ends at a belt 2.4 high and 1.5 away."""
+    m = Model("MooringPost")
+    m.lathe(TRIM, [(0.95, 0), (0.95, 0.14), (0.8, 0.24), (0.5, 0.26)], (0, 0, 0), 12, smooth=30)
+    m.lathe(BRASS, [(0.9, 0.13), (0.97, 0.19), (0.88, 0.25)], (0, 0, 0), 12, smooth=30, ao=False)
+    m.lathe(IVORY, [(0.42, 0.24), (0.34, 0.5), (0.26, 1.0), (0.24, 2.9), (0.32, 3.1)], (0, 0, 0), 10, smooth=40)
+    for z in (0.95, 2.95):
+        m.lathe(BRASS, [(0.27, z - 0.08), (0.36, z), (0.27, z + 0.08)], (0, 0, 0), 10, smooth=30, ao=False)
+    m.lathe(BRASS, [(0.34, 3.08), (0.38, 3.18), (0.2, 3.3), (0.0, 3.34)], (0, 0, 0), 10, smooth=40, ao=False)
+    orbit(m, (0, 0, 3.78), 0.42, 0.07, 0.11, 24, 30, 16, stone=IVORY)
+    m.ring(BRASS, (0, -0.42, 2.72), 0.15, [(-0.035, -0.035), (0.035, -0.035), (0.035, 0.035), (-0.035, 0.035)], (1, 0, 0), 12)
+    line = [(0, -0.44, 2.58), (0, -0.66, 2.34), (0, -0.95, 2.3), (0, -1.22, 2.37)]
+    for a, b in zip(line, line[1:]):
+        m.cylinder("Paint", a, b, 0.055, sides=6, colour="#5a3b27")
+    m.ball(BRASS, (0, -1.24, 2.38), 0.11, 7, 5, ao=False)
+    solid(m, (0, 0, 1.7), (0.8, 0.8, 3.4))
+    m.save(ao=0.4, reach=2, preview=[((-4, -8, 4), (0, 0, 2), 32)])
+
+
 def sails():
     """Turns in the plane x-z around its origin; the front looks along -y."""
     m = Model("MillSails")
@@ -645,5 +681,5 @@ def town_sheet():
 
 
 if __name__ == "__main__":
-    main({"GreatGlasshouse": glasshouse, "Observatory": observatory, "GlassDome": glass_dome, "Rotunda": rotunda, "BellTower": bell_tower, "Lighthouse": lighthouse, "WindmillSmall": windmill, "MillSails": sails, "Statue": statue},
+    main({"GreatGlasshouse": glasshouse, "Observatory": observatory, "GlassDome": glass_dome, "Rotunda": rotunda, "BellTower": bell_tower, "TownBell": town_bell, "MooringPost": mooring_post, "Lighthouse": lighthouse, "WindmillSmall": windmill, "MillSails": sails, "Statue": statue},
          {"TownSheet": town_sheet})

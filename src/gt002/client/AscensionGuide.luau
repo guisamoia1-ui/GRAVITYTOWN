@@ -17,6 +17,7 @@ local RescueRules = require(GravityTown:WaitForChild("RescueRules"))
 local TrainingRules = require(GravityTown:WaitForChild("TrainingRules"))
 local UptownStrings = require(GravityTown:WaitForChild("UptownStrings"))
 local FieldGuide = require(script.Parent.FieldGuide)
+local Townsfolk = require(script.Parent.Townsfolk)
 
 export type Shown = {
 	id: string, -- the same as long as it is the same mark
@@ -29,6 +30,7 @@ export type Shown = {
 
 
 local LECTERN_STUDS = 9
+local LESSON_STUDS, AGENT_STUDS = 30, 9 -- from here one may skip the lesson; so close to the agent one may ask for it again
 local NEAR = 170 -- studs: closer than this one is led straight to a mark, not along the streets
 local STAND_STUDS = 6 -- this close to the place a mark is taken from, one is told to look up and fire
 
@@ -64,8 +66,22 @@ local function lead(target: string, point: Vector3, key: string, words: { [strin
 	return { target = target, point = point, pointKey = `{key}.place`, titleKey = key, hintKey = `{key}.hint`, words = words, direct = direct, soft = soft }
 end
 
--- What the action button does here, whatever else is going on. `learns`: the hook is still being proven in the chamber.
-local function promptAt(position: Vector3, isFree: boolean, learns: boolean): FieldGuide.Request?
+-- The lesson of the stabilizer: which part it is, how long until it turns, and the way out of it. The arrow says which way one
+-- is carried, also to whoever wants little motion.
+local function ofLesson(lesson: any): any
+	local stage = lesson.stage
+	return {
+		title = UptownStrings.get(`lesson.{stage}`),
+		line = UptownStrings.get(`lesson.{stage}.line`),
+		till = if stage == "RAW_WARN" or stage == "STABLE_WARN" then lesson.till else nil,
+		yes = nil,
+		no = if stage == "LEAVE" then nil elseif lesson.replay then { key = "lesson.stop", action = "LESSON", id = "STOP" } else { key = "lesson.skip", action = "LESSON", id = "SKIP" },
+	}
+end
+
+-- What the action button does here, whatever else is going on. `learns`: the hook is still being proven in the chamber; `step`
+-- is how far the First Ascension is.
+local function promptAt(position: Vector3, isFree: boolean, learns: boolean, step: number): FieldGuide.Request?
 	if (position - ExplorationRules.StarMap.at).Magnitude < ExplorationRules.StarMap.reach then
 		return { action = "READ_MAP", id = "STARMAP" }
 	elseif not isFree then
@@ -83,6 +99,8 @@ local function promptAt(position: Vector3, isFree: boolean, learns: boolean): Fi
 		return { action = "GUARDIAN_GATE", id = "" } -- opens a page; nothing is asked of the server (CourierHud)
 	elseif TrainingRules.startAt(position) == "FLIGHT" then
 		return { action = "TRAIN", id = "FLIGHT" }
+	elseif step > 2 and Townsfolk.nearest(position, AGENT_STUDS) == "Mentor" then
+		return { action = "LESSON", id = "REPLAY" } -- once the rings over the square are behind them
 	elseif TrainingRules.isOnPad(TrainingRules.Vectors.pads[1], position) then
 		return { action = "TRAIN", id = "VECTORS" }
 	elseif not learns and TrainingRules.startAt(position) == "HOOK" and Players.LocalPlayer:GetAttribute("CanHook") then
@@ -309,7 +327,10 @@ function AscensionGuide.read(snapshot: any, position: Vector3): FieldGuide.Advic
 	elseif state == nil then
 		return nil
 	end
-	local advice: FieldGuide.Advice = { lead = nil, prompt = promptAt(position, snapshot.contract == nil, state.id == "HOOK"), weak = true, panel = nil, tools = nil }
+	if state.lesson and state.lesson.replay then
+		return { lead = nil, prompt = nil, weak = false, panel = ofLesson(state.lesson), tools = nil }
+	end
+	local advice: FieldGuide.Advice = { lead = nil, prompt = promptAt(position, snapshot.contract == nil, state.id == "HOOK", state.step), weak = true, panel = nil, tools = nil }
 	if field.session and state.id ~= "HOOK" then
 		return ofSession(field.session, snapshot.flags or {}, position, advice.prompt)
 	elseif field.roof then
@@ -329,12 +350,16 @@ function AscensionGuide.read(snapshot: any, position: Vector3): FieldGuide.Advic
 		local early = from ~= nil and position.Y < mark.at.Y and (position - from - Vector3.new(0, 3, 0)).Magnitude > STAND_STUDS
 		local to = if early and from then from else mark.at
 		local first = lead(`asc/{step.id}/{state.mark}{if early then "/from" else ""}`, to, key, words, (position - to).Magnitude < NEAR)
-		if state.lifting then
-			first.hintKey = "asc.LIFT.up"
+		if state.lesson then
+			first.hintKey = `asc.LIFT.{if state.lesson.stage == "RETURN" then "back" else "up"}`
+			advice.panel = ofLesson(state.lesson)
 		elseif early then
 			first.hintKey = "asc.stand"
 		elseif step.id == "ROUTE" then
 			first.hintKey = `asc.ROUTE.{state.mark}`
+		end
+		if step.id == "LIFT" and state.lesson == nil and (position - to).Magnitude < LESSON_STUDS then
+			advice.panel = { title = UptownStrings.get("lesson.READY"), line = UptownStrings.get("lesson.READY.line"), till = nil, yes = nil, no = { key = "lesson.skip", action = "LESSON", id = "SKIP" } }
 		end
 		advice.lead = first
 	elseif step.id == "RESCUE" then
@@ -410,7 +435,10 @@ function AscensionGuide.marks(snapshot: any, position: Vector3): { Shown }
 		return { { id = "VECTORS/START", kind = "DISC", need = "LAND", at = CFrame.new(TrainingRules.Vectors.pads[1].at), radius = 5.4, next = true } }
 	elseif TrainingRules.startAt(position) == "HOOK" and (state == nil or state.id ~= "HOOK") then
 		return { { id = "HOOK/START", kind = "DISC", need = "LAND", at = CFrame.new(TrainingRules.Hook.start), radius = 4, next = true } }
-	elseif state == nil or state.id == "DONE" or state.lifting then
+	elseif state and state.lesson then -- the ring stays on the floor below them all the while
+		local mark = AscensionRules.Steps[1].marks[1]
+		return { { id = "LIFT/1", kind = "DISC", need = "LAND", at = CFrame.new(mark.at), radius = mark.radius, next = true } }
+	elseif state == nil or state.id == "DONE" then
 		-- The way over the roofs shows its beginning to whoever comes near and has the hook for it.
 		local roof = ExplorationRules.Roof
 		if state and state.id == "DONE" and (roof.marks[1].at - position).Magnitude < roof.seen and not ((snapshot.flags or {})[ExplorationRules.key(roof.id)]) then

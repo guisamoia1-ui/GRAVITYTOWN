@@ -114,7 +114,7 @@ local function ringField(field: LocalField.Field?)
 		return
 	end
 	if lastPull and lastPull ~= field.pull then
-		Audio.play(if field.kind == "VECTOR" then "FIELD_TURN" elseif field.pull.Y > 0 then "FLIP_UP" else "FLIP_DOWN")
+		Audio.play(if field.kind == "VECTOR" then "FIELD_TURN" elseif field.pull.Y > 0 then "FIELD_UP" else "FIELD_DOWN")
 		Audio.duck("MUSIC", 0.45, 1.6)
 		TurnWave.turn(field.pull.Y > 0, false)
 		beats = 0
@@ -184,6 +184,9 @@ local function hear(say: Say, word: (string, Color3) -> (), flash: () -> ())
 			elseif data.event == "MARK" then
 				TrialMarks.take()
 			end
+		elseif kind == "STABILIZER" then -- what is heard and seen of it, GearLook does
+			local key = if data.on then "stabilizer.ON" else "stabilizer.OFF"
+			say(UptownStrings.get(key), UptownStrings.get(`{key}.line`), true, Toasts.SECONDS.good)
 		elseif kind == "REVEAL" then
 			Reveal.play(data.id)
 			if data.id == "ORBIT" then

@@ -316,6 +316,76 @@ def instructor():
     p.save()
 
 
+def mentor():
+    """Who gives the first lesson (board GT-R03-FEEL-02): white hair swept back, round glasses, an ivory vest-coat over navy
+    sleeves, and the left hand held out with the palm up: the game lays the stabilizer on it (client/FirstLesson)."""
+    p = Person("AgentMentor")
+    skin, ivory, navy = "#eeb98e", "#e9dcc2", "#232d4f"
+    head(p, skin, brow="#b9b6b4", smile=0.21)
+    hair, shade = "#dcdbdd", "#b4b3b9"
+    p.b("Head", shade, -0.68, -0.3, 4.6, 0.68, 0.72, 5.32, 0.2)
+    p.b("Head", hair, -0.64, -0.5, 5.08, 0.64, 0.64, 5.5, 0.2)
+    for x, y, z, tx, ty, tz, w in ((0.36, -0.44, 5.34, -0.5, -0.8, 5.5, 0.46), (0.5, -0.4, 5.3, 0.1, -0.86, 5.56, 0.42), (0.45, -0.42, 5.3, 0.74, -0.7, 5.02, 0.34), (-0.5, -0.36, 5.36, -0.84, -0.52, 4.92, 0.4),
+                                   (-0.3, -0.1, 5.5, -0.6, 0.6, 5.62, 0.5), (0.1, -0.1, 5.52, 0.0, 0.8, 5.58, 0.52), (0.42, 0.0, 5.48, 0.6, 0.72, 5.4, 0.5),
+                                   (-0.62, 0.2, 5.3, -0.86, 0.3, 4.5, 0.44), (0.62, 0.2, 5.3, 0.86, 0.3, 4.5, 0.44), (-0.3, 0.6, 5.3, -0.46, 0.9, 4.4, 0.5), (0.3, 0.6, 5.3, 0.46, 0.9, 4.4, 0.5), (0.0, 0.62, 5.2, 0.0, 0.94, 4.34, 0.46)):
+        p.lock(hair, (x, y, z), (tx, ty, tz), w, 0.22, (0.1, -0.2, 1))
+    for s in (-1, 1):  # the glasses
+        m, n = p.limbs["Head"], 14
+        at = lambda a, r: (s * 0.245 + math.cos(a) * r, -0.66, 4.67 + math.sin(a) * r)
+        rim = [at(TAU * i / n, r) for r in (0.245, 0.2) for i in range(n)]
+        m.mesh("Paint", rim, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], colour="#25211f", ao=False)
+        back = [(x, y + 0.03, z) for x, y, z in rim[:n]]
+        m.mesh("Paint", rim[:n] + back, [((i + 1) % n, i, n + i, n + (i + 1) % n) for i in range(n)], colour="#25211f", ao=False)
+        p.b("Head", "#25211f", min(s * 0.48, s * 0.65), -0.66, 4.68, max(s * 0.48, s * 0.65), -0.6, 4.72, 0.0)
+        p.b("Head", "#25211f", min(s * 0.62, s * 0.66), -0.62, 4.68, max(s * 0.62, s * 0.66), 0.1, 4.72, 0.0)
+    p.b("Head", "#25211f", -0.06, -0.67, 4.7, 0.06, -0.63, 4.74, 0.0)
+    # a navy shirt with a zip, and the vest-coat open over it
+    p.b("Body", navy, -0.98, -0.47, 1.98, 0.98, 0.47, 4.0, 0.07)
+    p.b("Body", navy, -0.5, -0.56, 3.9, 0.5, 0.56, 4.2, 0.05)
+    p.b("Body", GOLD, -0.5, -0.575, 4.15, -0.04, 0.575, 4.21, 0.0)
+    p.b("Body", GOLD, 0.04, -0.575, 4.15, 0.5, 0.575, 4.21, 0.0)
+    p.b("Body", GOLD, -0.025, -0.5, 2.5, 0.025, -0.475, 4.1, 0.0)
+    for s in (-1, 1):
+        p.b("Body", ivory, min(s * 0.3, s * 1.04), -0.55, 1.0, max(s * 0.3, s * 1.04), 0.55, 3.36, 0.05)
+        p.b("Body", ivory, min(s * 0.5, s * 1.04), -0.55, 3.3, max(s * 0.5, s * 1.04), 0.55, 4.04, 0.06)
+        flap = [(s * 0.3, 2.5), (s * 0.3, 3.1), (s * 0.52, 3.98), (s * 0.66, 3.98), (s * 0.66, 2.5)]
+        p.poly("Body", ivory, flap[::-1] if s > 0 else flap, -0.53, 0.05)
+        edge = [(s * 0.3, 1.02), (s * 0.3, 3.1), (s * 0.52, 3.98)]
+        p.line("Body", GOLD, edge, -0.575, 0.08)
+        p.line("Body", GOLD, [(s * 1.04, 1.05), (s * 0.3, 1.05)][::s], -0.55, 0.09)
+        p.line("Body", "#cdb88f", [(s * 0.72, 1.1), (s * 0.66, 2.2)], -0.55, 0.045)
+        p.line("Body", "#cdb88f", [(s * 0.5, 1.1), (s * 0.44, 3.9)], 0.57, 0.05, -0.03)
+        p.b("Body", GOLD, min(s * 0.98, s * 1.055), -0.5, 3.98, max(s * 0.98, s * 1.055), 0.5, 4.06, 0.0)
+    p.b("Body", ivory, -0.5, 0.3, 1.0, 0.5, 0.56, 4.02, 0.04)
+    p.line("Body", GOLD, [(1.04, 1.05), (-1.04, 1.05)], 0.55, 0.09, -0.04)
+    p.badge("Body", 0.0, 3.36, 0.56, 0.3, False)
+    m = p.limbs["Body"]
+    m.lathe("Paint", [(0.19, 0.0), (0.19, 0.04), (0.14, 0.055)], (0, 0, 0), 14, colour=GOLD)
+    m.objects[-1].data.transform(Matrix.Translation((0.74, -0.55, 3.42)) @ Matrix.Rotation(math.pi / 2, 4, "X"))
+    m.lathe("Paint", [(0.14, 0.05), (0, 0.05)], (0, 0, 0), 14, colour=TEAL_)
+    m.objects[-1].data.transform(Matrix.Translation((0.74, -0.55, 3.42)) @ Matrix.Rotation(math.pi / 2, 4, "X"))
+    p.badge("Body", 0.74, 3.42, -0.6, 0.11)
+    belt(p, "#5a3b27", pouch=False, charm=False, z=2.26)
+    for s, limb in ((-1, "ArmR"), (1, "ArmL")):
+        x0, x1 = (-1.98, -1.04) if s < 0 else (1.04, 1.98)
+        p.b(limb, navy, x0, -0.46, 2.96, x1, 0.46, 4.0, 0.12)
+        if s < 0:
+            p.b(limb, navy, x0 + 0.02, -0.44, 2.4, x1 - 0.02, 0.44, 3.02, 0.05)
+            for z in (2.44, 2.62):
+                p.b(limb, GOLD, x0 - 0.02, -0.48, z, x1 + 0.02, 0.48, z + 0.09, 0.0)
+            p.b(limb, skin, x0 + 0.07, -0.4, 1.96, x1 - 0.07, 0.4, 2.44, 0.1)
+        else:  # bent at the elbow, the forearm towards whoever stands in front, the palm up
+            p.b(limb, navy, x0 + 0.02, -0.98, 2.6, x1 - 0.02, 0.44, 3.4, 0.1)
+            for y in (-0.94, -0.77):
+                p.b(limb, GOLD, x0 - 0.02, y, 2.56, x1 + 0.02, y + 0.09, 3.44, 0.0)
+            p.b(limb, skin, x0 + 0.08, -1.66, 2.72, x1 - 0.08, -0.94, 3.1, 0.1)
+            p.b(limb, skin, x0 - 0.06, -1.42, 2.9, x0 + 0.16, -1.08, 3.3, 0.06)  # the thumb
+    legs(p, "#262d47", "#4a3123", trim=None, stripe=False, sole="#2a1b13", high=0.66)
+    for s in (-1, 1):
+        p.b("LegL" if s > 0 else "LegR", "#33211a", s * 0.5 - 0.54, -0.545, 0.46, s * 0.5 + 0.54, 0.545, 0.6, 0.0)
+    p.save()
+
+
 def cadet(name, skin, hair, c, dark, lashes=False):
     """Who still learns: an ivory jacket without a skirt, teal shoulders and collar, one stripe, no epaulettes."""
     p = Person(name)
@@ -425,6 +495,7 @@ PEOPLE = {
     "AgentB": lambda: agent("AgentB", "#8f5b3b", hair_tail, "#1f1613", "#17100e", True),
     "AgentC": lambda: agent("AgentC", "#e6b48c", hair_bob, "#a5532a", "#84401f", True),
     "AgentInstructor": instructor,
+    "AgentMentor": mentor,
     "CadetA": lambda: cadet("CadetA", "#f3c9a4", hair_bun, "#d9b15c", "#b98f43", True),
     "CadetB": lambda: cadet("CadetB", "#74492f", hair_short, "#1b1412", "#14100e"),
     "NavigatorA": lambda: navigator("NavigatorA", "#8a5a3a"),
@@ -447,5 +518,13 @@ def sheet():
     show("AgentSheet", q, [((0, -34, 15), (0, 4, 6.4), 44)])
 
 
+def mentor_sheet():
+    q = []
+    for i, turn in enumerate((-32, 40, 190)):
+        at = Matrix.Translation((i * 5 - 5, 0, 0)) @ Matrix.Rotation(math.pi + math.radians(turn), 4, "Z")
+        q += [("AgentMentor.%s" % l, at) for l in LIMBS]
+    show("MentorSheet", q, [((0, -22, 6), (0, 0, 2.9), 42)])
+
+
 if __name__ == "__main__":
-    main(PEOPLE, {"AgentSheet": sheet})
+    main(PEOPLE, {"AgentSheet": sheet, "MentorSheet": mentor_sheet})

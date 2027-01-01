@@ -83,7 +83,8 @@ end
 
 -- What this loadout does to the avatar's motion. `heavyControl` is what a heavy cargo leaves of the control while one is
 -- carried (CargoRules), nil otherwise.
-function Gear.stats(loadout: Loadout, heavyControl: number?): GearStats.Stats
+-- `assist`: what is left of the steering in the air while the stabilizer S0 is off (StabilizerRules.LOOSE_CONTROL).
+function Gear.stats(loadout: Loadout, heavyControl: number?, assist: number?): GearStats.Stats
 	local values: { [string]: any } = {}
 	for _, slot in Gear.Slots do
 		local item = worn(loadout, slot)
@@ -94,6 +95,9 @@ function Gear.stats(loadout: Loadout, heavyControl: number?): GearStats.Stats
 	if heavyControl then
 		local frame = worn(loadout, "CARGO")
 		values.CargoControl = if frame and frame.heavyControl then frame.heavyControl else heavyControl
+	end
+	if assist then
+		values.AirControl = (values.AirControl or 1) * assist
 	end
 	return GearStats.of(values)
 end

@@ -37,6 +37,7 @@ local Licenses = require(GravityTown.Licenses)
 local Objective = require(GravityTown.Objective)
 local Quests = require(GravityTown.Quests)
 local Regions = require(GravityTown.Regions)
+local StabilizerRules = require(GravityTown.StabilizerRules)
 local Terminals = require(GravityTown.Terminals)
 local UptownStrings = require(GravityTown.UptownStrings)
 local Arrival = require(script.Parent.Arrival)
@@ -206,19 +207,19 @@ local function applyMotion(player: Player, session: Session)
 	if avatar == nil or account == nil then
 		return
 	end
-	local heavy, plain = contract ~= nil and contract.template.kind == "HEAVY" and ContractRules.hasCargo(contract), false
+	local heavy, plain, loose = contract ~= nil and contract.template.kind == "HEAVY" and ContractRules.hasCargo(contract), false, false
 	for _, ask in hooks.motion do
 		local motion = ask(player)
-		heavy, plain = heavy or motion == "HEAVY", plain or motion == "PLAIN"
+		heavy, plain, loose = heavy or motion == "HEAVY", plain or motion == "PLAIN", loose or motion == "LOOSE"
 	end
-	GearStats.write(avatar.root, Gear.stats(if plain then {} else account.loadout, if heavy then CargoRules.HEAVY_CONTROL else nil))
+	GearStats.write(avatar.root, Gear.stats(if plain then {} else account.loadout, if heavy then CargoRules.HEAVY_CONTROL else nil, if loose then StabilizerRules.LOOSE_CONTROL else nil))
 end
 
 local function wearGear(player: Player, session: Session)
 	applyMotion(player, session)
 	local avatar, account, contract = avatarOf(player), session.account, session.contract
 	if avatar then -- the belt is everybody's, from the first step into the city
-		GearArt.belt(avatar.character, account ~= nil and account.loadout.ANCHOR ~= nil)
+		GearArt.belt(avatar.character, account ~= nil and account.loadout.ANCHOR ~= nil, account ~= nil and StabilizerRules.owns(account.flags, account.deliveries))
 	end
 	if avatar and account then
 		local carried = if contract and ContractRules.hasCargo(contract) then contract.template.kind else nil
@@ -810,6 +811,7 @@ function CourierService.addState(name: string, ask: (player: Player) -> any)
 end
 
 CourierService.avatarOf = avatarOf
+CourierService.busyWith = busyWith
 CourierService.tell = notify
 CourierService.refresh = sendState
 

@@ -9,7 +9,7 @@ public static partial class OldUptown
 {
     static bool DrawHarness(CityKit k, string name)
     {
-        if (name == "GearHarness") Harness(k); else if (name == "GearHarnessClip") HarnessClip(k); else return false;
+        if (name == "GearHarness") Harness(k); else if (name == "GearHarnessClip") HarnessClip(k); else if (name == "GearStabilizer") Stabilizer(k); else return false;
         return true;
     }
 
@@ -62,6 +62,24 @@ public static partial class OldUptown
         // The tether, from the reel to the clip: a woven strap that hangs through, two loops of the belt hold it.
         k.F = KitFrame.Facing(0, 0, 0, 0, false); k.Colour(Canvas); k.Sweep(P, new double[][] { V(-0.52, -0.2, 0.74), V(-0.36, -0.31, 0.74), V(-0.14, -0.37, 0.71), V(0.14, -0.38, 0.7), V(0.38, -0.33, 0.7), V(0.56, -0.24, 0.7) }, V(0, 1, 0), 0.03, 0.022, 6, false);
         foreach (double u in new double[] { -0.3, 0.3 }) { k.Colour(LeatherDark); k.Bar(P, V(u, -0.2, 0.62), V(u, -0.4, 0.72), 0.045); k.Colour(Gold); k.Ball(P, u, -0.37, 0.73, 0.05, 0.05, 0.05, 7, 5); }
+    }
+
+    // The stabilizer S0 (board GT-R03-FEEL-02, 4): a round case of brass, a dial of teal with two wings of gold, and between them
+    // a broken ring of light, which turns while it holds its wearer upright (GearLook). Flat at z = 0, its face towards -z.
+    static void Stabilizer(CityKit k)
+    {
+        double[] o = V(0, 0, 0), z = V(0, 0, 1); k.F = KitFrame.Facing(0, 0, 0, 180, false); k.OwnLight = true; // the ring is a mesh of its own, "GlowOwn"
+        k.Colour(LeatherDark); k.Lathe(P, o, z, 24, V(0.3, 0, 0), V(0.3, 0.05, 0));
+        k.Colour(GoldDark); k.Lathe(P, o, z, 24, V(0.33, 0.04, 0), V(0.37, 0.07, 0), V(0.37, 0.12, 0));
+        k.Colour(Gold); k.Lathe(P, o, z, 24, V(0.37, 0.12, 0), V(0.35, 0.17, 0), V(0.31, 0.185, 0)); k.Colour(GoldLight); k.Lathe(P, o, z, 24, V(0.31, 0.185, 0), V(0.285, 0.185, 0), V(0.28, 0.15, 0));
+        k.Colour(Ink); k.Lathe(P, o, z, 24, V(0.28, 0.14, 0), V(0.2, 0.14, 0));
+        for (int i = 0; i < 3; i++) k.Ring("GlowTeal", 0, 0, 0.222, 0.266, 0.14, 0.172, i * 120 + 12, i * 120 + 104, 8, 1);
+        k.Colour(Gold); k.Lathe(P, o, z, 20, V(0.208, 0.14, 0), V(0.208, 0.19, 0), V(0.18, 0.2, 0)); k.Colour(Teal); k.Lathe(P, o, z, 20, V(0.18, 0.196, 0), V(0.1, 0.21, 0), V(0, 0.214, 0));
+        foreach (double e in new double[] { -1, 1 }) for (int i = 0; i < 2; i++) { k.Colour(i == 0 ? GoldLight : Gold); double v = 0.02 - i * 0.05, l = 0.13 - i * 0.035; Toward(k, z, V(e * 0.014, v - 0.03, 0.224), V(e * l, v + 0.055, 0.218), V(e * l * 0.86, v + 0.078, 0.218), V(e * 0.014, v + 0.012, 0.224)); }
+        k.Colour(GoldLight); k.Ball(P, 0, 0.0, 0.214, 0.026, 0.026, 0.02, 8, 5);
+        for (int i = 0; i < 4; i++) { double a = (45 + i * 90) * Math.PI / 180; k.Colour(GoldDark); k.Ball(P, Math.Cos(a) * 0.335, Math.Sin(a) * 0.335, 0.172, 0.022, 0.022, 0.014, 6, 4); }
+        // the clip that bites on the belt
+        k.Colour(GoldDark); foreach (double e in new double[] { -1, 1 }) k.Box(P, e * 0.2 - 0.05, -0.3, -0.03, e * 0.2 + 0.05, 0.3, 0.05);
     }
 
     // A pear of brass with a teal gate, the eye that swivels above it.

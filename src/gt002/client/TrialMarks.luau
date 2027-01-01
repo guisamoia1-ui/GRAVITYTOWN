@@ -66,8 +66,8 @@ local function newMark(shown: AscensionGuide.Shown): Mark
 	holder.Size = Vector3.one
 	holder.CFrame = shown.at
 	local light = Instance.new("PointLight")
-	light.Color = COLORS[shown.need] or TEAL
-	light.Range, light.Brightness, light.Shadows, light.Enabled = 16, 1.1, false, false
+	light.Color = (COLORS[shown.need] or TEAL):Lerp(Color3.new(1, 1, 1), 0.45) -- it must not dye whoever stands beside it
+	light.Range, light.Brightness, light.Shadows, light.Enabled = 13, 0.45, false, false
 	light.Parent = holder
 	local sparks = Instance.new("ParticleEmitter")
 	sparks.Texture = "rbxasset://textures/particles/sparkles_main.dds"

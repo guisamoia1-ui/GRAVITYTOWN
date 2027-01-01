@@ -395,7 +395,11 @@ function ShiftGuide.start()
 	memory.skipped = GravityTown:GetAttribute("FirstShift") == false or not Realm.FirstShift
 	Courier.setGuide({ guide = guide, action = action })
 	Dialogue.onSpoken(function(speaker)
-		Townsfolk.gesture(speaker)
+		if speaker == "Mentor" then -- has the stabilizer in one hand and points with the other (FirstLesson)
+			Townsfolk.nod(speaker)
+		else
+			Townsfolk.gesture(speaker)
+		end
 	end)
 
 	Courier.onNotice(function(kind, data)

@@ -6,13 +6,19 @@
 --   belt            LOCKED and lit while the line holds a ring, OPEN otherwise; the line itself is drawn by HarnessLook
 --   cradle          the lamp is on while something fragile is under the glass
 --   chest           the rings turn faster and leave two threads of wind behind while the core lifts
+--   stabilizer      the ring of light on the belt turns while the S0 is on, quicker in the air, and is out while it is off; a
+--                   ring of light leaves it when it starts
 
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
+local StabilizerRules = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("StabilizerRules"))
 local Gear = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("Gear"))
 
+local ArtRig = require(script.Parent.ArtRig)
+local Audio = require(script.Parent.Audio)
 local UptownArt = require(script.Parent.UptownArt)
 local UptownStrings = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("UptownStrings"))
 
@@ -32,9 +38,18 @@ local IDLE_TURN, LIFT_TURN = 0.5, 15 -- radians a second
 local LIFT_SPEED = 6 -- studs/s upwards
 
 
+local SPIN, SPIN_IN_AIR = 1.4, 5.5 -- radians a second of the ring on the belt
+local RUNS, RESTS = Color3.fromRGB(104, 232, 236), Color3.fromRGB(52, 74, 78)
+local PULSE_SECONDS, PULSE_STUDS = 0.85, 3.1 -- of the light that leaves it, and how far it goes around the waist
+local RING_RADIUS = 4.8 -- of TrialRing, as it was made
+
+-- One stabilizer that is worn, whoever wears it.
+type Steady = { mode: any, angle: number, spin: number, pulseAt: number, pulse: ArtRig.Rig?, dressed: Instance? }
+
 local GearLook = {}
 
 local rigs: { [Instance]: Rig } = {}
+local steadies: { [Player]: Steady } = {}
 
 
 local function newWind(model: Model): { Trail }
@@ -133,7 +148,79 @@ local function add(model: Instance)
 	}
 end
 
+-- The stabilizer on the belt of one player: what it does is what the server wrote on them.
+local function steady(player: Player, deltaTime: number, from: Vector3)
+	local mode = player:GetAttribute(StabilizerRules.MODE)
+	local character = player.Character
+	local harness = character and character:FindFirstChild("GravityHarness")
+	local place = harness and harness:FindFirstChild("Module")
+	local state = steadies[player]
+	if state == nil then
+		state = { mode = mode, angle = 0, spin = 0, pulseAt = -math.huge, pulse = nil, dressed = nil }
+		steadies[player] = state
+	end
+	local worn = state :: Steady
+	if worn.mode == nil then
+		worn.mode = mode -- what they came with
+	end
+	if place == nil or not place:IsA("BasePart") or (place.Position - from).Magnitude > SEEN_FROM then
+		if place then
+			worn.mode, worn.dressed = mode, nil -- it changed where nobody saw it
+		end
+		if worn.pulse then
+			ArtRig.drop(worn.pulse)
+			worn.pulse = nil
+		end
+		return
+	end
+	local runs = mode == "ON" or mode == nil
+	if mode ~= worn.mode then
+		-- Heard and seen when it changes under one's eyes: never for somebody who has just come in with it.
+		if worn.mode ~= nil and mode ~= nil and (runs or mode == "OFF") then
+			Audio.at(if runs then "STABILIZER_ON" else "STABILIZER_OFF", place.Position, player == Players.LocalPlayer)
+			worn.pulseAt = if runs then os.clock() else -math.huge
+		end
+		worn.mode, worn.dressed = mode, nil
+	end
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local inAir = root ~= nil and root:GetAttribute("GT_State") == "FREE"
+	worn.spin += ((if not runs then 0 elseif inAir then SPIN_IN_AIR else SPIN) - worn.spin) * (1 - math.exp(-5 * deltaTime))
+	worn.angle = (worn.angle + worn.spin * deltaTime) % (2 * math.pi)
+	for _, part in UptownArt.partsOf(place) do
+		if part.Name == "GlowOwn" then
+			local weld = part:FindFirstChild("ArtWeld")
+			if weld and weld:IsA("Weld") then
+				weld.C0 = CFrame.Angles(0, 0, worn.angle) * CFrame.new(weld.C0.Position)
+			end
+			if worn.dressed ~= part then
+				worn.dressed = part
+				part.Color = if runs then RUNS else RESTS
+				part.Material = if runs then Enum.Material.Neon else Enum.Material.SmoothPlastic
+			end
+		end
+	end
+	local age = (os.clock() - worn.pulseAt) / PULSE_SECONDS
+	if age < 1 then
+		local pulse = worn.pulse or ArtRig.new("TrialRing", workspace)
+		worn.pulse = pulse
+		ArtRig.glow(pulse, RUNS)
+		ArtRig.fade(pulse, age ^ 1.5)
+		-- level with the belt, from the body outwards: it is seen from behind too, which is where one looks from
+		ArtRig.place(pulse, place.CFrame * CFrame.new(0, 0, 0.685) * CFrame.Angles(math.pi / 2, 0, 0), (1.2 + (PULSE_STUDS - 1.2) * (1 - (1 - age) ^ 2)) / RING_RADIUS)
+	elseif worn.pulse then
+		ArtRig.drop(worn.pulse)
+		worn.pulse = nil
+	end
+end
+
 function GearLook.start()
+	Players.PlayerRemoving:Connect(function(player)
+		local worn = steadies[player]
+		if worn and worn.pulse then
+			ArtRig.drop(worn.pulse)
+		end
+		steadies[player] = nil
+	end)
 	CollectionService:GetInstanceAddedSignal(GEAR_TAG):Connect(add)
 	CollectionService:GetInstanceRemovedSignal(GEAR_TAG):Connect(function(model)
 		rigs[model] = nil -- its line and trails are inside it and go with it
@@ -145,6 +232,9 @@ function GearLook.start()
 		local camera = workspace.CurrentCamera
 		for _, rig in if camera then rigs else {} do
 			show(rig, deltaTime, camera.CFrame.Position)
+		end
+		for _, player in if camera then Players:GetPlayers() else {} do
+			steady(player, deltaTime, camera.CFrame.Position)
 		end
 	end)
 end

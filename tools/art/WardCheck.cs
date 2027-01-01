@@ -48,13 +48,14 @@ public partial class WardCheck
 
     static string Text(double[] p) { return string.Format(CultureInfo.InvariantCulture, "({0:0.0}, {1:0.0}, {2:0.0})", p[0], p[1], p[2]); }
 
-    // People stand where gravity never lifts them: under a roof that is a stable zone.
+    // People stand where gravity never lifts them: under a roof that is a stable zone, or made fast to a post at their back.
     public void Residents()
     {
         foreach (WardPoint p in plan.Points) if (p.Kind == "PERSON")
             {
                 bool safe = false;
                 foreach (WardPiece z in plan.Pieces) if (z.Kind == "ZONE") { double[] q = z.Local(new double[] { p.P[0], p.P[1] + 3, p.P[2] }); safe = safe || (Math.Abs(q[0]) <= z.X && Math.Abs(q[1]) <= z.Y && Math.Abs(q[2]) <= z.Z); }
+                foreach (WardModule m in plan.Modules) if (m.Name == "MooringPost" && Math.Abs(m.P[1] - p.P[1]) < 1 && Math.Pow(m.P[0] - p.P[0], 2) + Math.Pow(m.P[2] - p.P[2], 2) < 4) safe = true;
                 if (!safe) Problems.Add("PERSON " + p.Id + " stands in the open " + Text(p.P));
             }
     }

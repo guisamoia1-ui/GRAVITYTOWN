@@ -14,20 +14,22 @@ local LocalField = require(GravityLab.LocalField)
 local WorldRegistry = require(GravityLab.WorldRegistry)
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local AscensionRules = require(GravityTown.AscensionRules)
+local StabilizerRules = require(GravityTown.StabilizerRules)
 local CourierService = require(script.Parent.Parent.CourierService)
 local ProfileService = require(script.Parent.Parent.Profile.ProfileService)
 local Props = require(script.Parent.Parent.Field.Props)
 local Carry = require(script.Parent.Carry)
 local Creatures = require(script.Parent.Creatures)
 local Fields = require(script.Parent.Fields)
+local Lesson = require(script.Parent.Lesson)
+local Training = require(script.Parent.Training)
 
 local OWNER = "ASCENSION"
 local HOOK_MEMORY = 1.1 -- seconds after the ledge in which a landing still counts as one off the hook
 local CALM_SECONDS = 8 -- the city's pull comes back only this long before a turn
 local STAND_STUDS = 11 -- from the lectern of the trials
 
-type Lift = { state: "WARN" | "UP" | "FALL", at: number, stood: number }
-type Run = { root: BasePart?, mark: number, ledgeAt: number, lift: Lift?, startedAt: number }
+type Run = { root: BasePart?, mark: number, ledgeAt: number, lesson: Lesson.Run?, startedAt: number }
 
 local Ascension = {}
 
@@ -42,7 +44,7 @@ end
 local function runOf(player: Player): Run
 	local run = runs[player]
 	if run == nil then
-		run = { root = nil, mark = 1, ledgeAt = -math.huge, lift = nil, startedAt = os.time() }
+		run = { root = nil, mark = 1, ledgeAt = -math.huge, lesson = nil, startedAt = os.time() }
 		runs[player] = run
 	end
 	return run :: Run
@@ -60,6 +62,29 @@ local function unlock(player: Player, account: any, loan: boolean)
 	end
 end
 
+-- What the stabilizer of this player does now, for everybody who looks at them.
+local function modeOf(account: any, run: Run): StabilizerRules.Mode
+	local mode = StabilizerRules.mode(account.flags, account.deliveries)
+	if run.lesson and StabilizerRules.isRaw(run.lesson.stage) then
+		return "RAW"
+	end
+	return if isOff() and mode == "NONE" then "ON" else mode
+end
+
+local function showMode(player: Player, account: any, run: Run)
+	local mode = modeOf(account, run)
+	if player:GetAttribute(StabilizerRules.MODE) ~= mode then
+		player:SetAttribute(StabilizerRules.MODE, mode)
+	end
+end
+
+local function give(player: Player, account: any)
+	if StabilizerRules.give(account.flags) then
+		ProfileService.changed(player, true)
+		CourierService.dress(player)
+	end
+end
+
 -- Closes the step this player is on. Everything is in the account before anybody hears of it.
 local function finish(player: Player, account: any, run: Run)
 	local step, index = AscensionRules.current(account.flags)
@@ -72,7 +97,7 @@ local function finish(player: Player, account: any, run: Run)
 	elseif step.id == "HOOK" then
 		account.flags[AscensionRules.HOOK] = 1
 	end
-	run.mark, run.lift = 1, nil
+	run.mark, run.lesson = 1, nil
 	ProfileService.changed(player, true)
 	unlock(player, account, false)
 	CourierService.tell(player, "ASCENSION", { event = "STEP", id = step.id, step = index, total = #AscensionRules.Steps })
@@ -85,24 +110,37 @@ local function finish(player: Player, account: any, run: Run)
 	CourierService.refresh(player)
 end
 
--- The personal turn over the plaza: announced, up, and down again.
-local function lift(player: Player, account: any, run: Run, doing: AscensionRules.Doing, now: number)
-	local rule, going = AscensionRules.Lift, run.lift
-	if going == nil then
-		if AscensionRules.takes(AscensionRules.Steps[1].marks[1], doing) and Fields.turn(player, OWNER, "VERTICAL", LocalField.DOWN, LocalField.UP, now, now + rule.Warn) then
-			run.lift = { state = "WARN", at = now + rule.Warn, stood = 0 }
-			CourierService.tell(player, "ASCENSION", { event = "LIFT", id = "LIFT", step = 1, total = #AscensionRules.Steps })
+-- Tells the one player which part of the lesson has begun: said once, so nobody hears it again who joins late.
+local function tellStage(player: Player, lesson: Lesson.Run)
+	CourierService.tell(player, "LESSON", { stage = lesson.stage, replay = lesson.replay })
+	CourierService.refresh(player)
+end
+
+-- The lesson over the plaza, for a newcomer on the first step and for whoever asks for it again.
+local function teach(player: Player, account: any, run: Run, doing: AscensionRules.Doing, isFirst: boolean, now: number)
+	local mark, lesson = AscensionRules.Steps[1].marks[1], run.lesson
+	if lesson == nil then
+		if isFirst and AscensionRules.takes(mark, doing) then
+			run.lesson = Lesson.begin(player, OWNER, now, (account.flags[StabilizerRules.OWN] or 0) > 0, false)
+			if run.lesson then
+				tellStage(player, run.lesson)
+			end
 		end
-	elseif going.state == "WARN" and now >= going.at then
-		Fields.turn(player, OWNER, "VERTICAL", LocalField.UP, LocalField.DOWN, going.at, going.at + rule.Up)
-		run.lift = { state = "UP", at = going.at + rule.Up, stood = 0 }
-	elseif going.state == "UP" and now >= going.at then
-		Fields.steady(player, OWNER, "VERTICAL", LocalField.DOWN, going.at)
-		run.lift = { state = "FALL", at = going.at, stood = 0 }
-	elseif going.state == "FALL" then
-		going.stood = if doing.standing then (if going.stood == 0 then now else going.stood) else 0
-		if going.stood > 0 and now - going.stood >= rule.Settle then
+		return
+	end
+	local event = Lesson.step(player, OWNER, lesson, doing.standing, (doing.position - mark.at).Magnitude <= StabilizerRules.Lesson.Near, now)
+	if event == "GIVE" then
+		give(player, account)
+		tellStage(player, lesson)
+	elseif event == "STAGE" then
+		tellStage(player, lesson)
+	elseif event == "DONE" then
+		run.lesson = nil
+		if isFirst then
+			give(player, account) -- also whoever did not want the lesson has the module
 			finish(player, account, run)
+		else
+			tellStage(player, lesson)
 		end
 	end
 end
@@ -131,17 +169,20 @@ local function step(player: Player, now: number)
 	end
 	local run, root = runOf(player), avatar.root
 	if run.root ~= root then
-		run.root, run.mark, run.lift, run.ledgeAt = root, 1, nil, -math.huge
+		run.root, run.mark, run.lesson, run.ledgeAt = root, 1, nil, -math.huge
+		player:SetAttribute(StabilizerRules.RAW_AT, nil)
 		Fields.drop(player, OWNER)
+		CourierService.refresh(player)
 	end
+	showMode(player, account, run)
 	local current = if isOff() then nil else (AscensionRules.current(account.flags))
 	local id = if current then current.id else nil
 	local position = root.Position
 	unlock(player, account, id == "HOOK" and AscensionRules.isInAtrium(position))
-	if run.lift == nil then
+	if run.lesson == nil then
 		shelter(player, id, position, now)
 	end
-	if current == nil then
+	if current == nil and run.lesson == nil then
 		return
 	end
 	local state = root:GetAttribute("GT_State")
@@ -155,8 +196,10 @@ local function step(player: Player, now: number)
 		standing = state == "GROUNDED",
 		hooked = now - run.ledgeAt <= HOOK_MEMORY,
 	}
-	if id == "LIFT" then
-		lift(player, account, run, doing, now)
+	if id == "LIFT" or run.lesson then
+		teach(player, account, run, doing, id == "LIFT", now)
+		return
+	elseif current == nil then
 		return
 	end
 	local mark = current.marks[run.mark]
@@ -180,7 +223,75 @@ local function closes(player: Player, id: string)
 	end
 end
 
+-- What a player may ask about the lesson: to skip it, to go through it once more beside the agent, or to end that.
+local function askLesson(player: Player, avatar: CourierService.Avatar, id: string, account: any): string?
+	local run, now = runOf(player), time()
+	local current = AscensionRules.current(account.flags)
+	local isFirst = current ~= nil and current.id == "LIFT"
+	if isOff() then
+		return "WRONG_PLACE"
+	elseif id == "SKIP" or id == "STOP" then
+		local lesson = run.lesson
+		if (id == "SKIP") ~= isFirst or (lesson == nil and not isFirst) then
+			return "NOT_READY"
+		elseif lesson and lesson.stage == "LEAVE" then
+			return nil
+		end
+		run.lesson = Lesson.leave(player, OWNER, lesson, now)
+		tellStage(player, run.lesson)
+		return nil
+	elseif id ~= "REPLAY" then
+		return "UNKNOWN"
+	elseif isFirst or run.lesson or not CourierService.isFree(player) then
+		return "NOT_READY"
+	elseif (avatar.root.Position - AscensionRules.Steps[1].marks[1].at).Magnitude > StabilizerRules.Lesson.Near then
+		return "WRONG_PLACE"
+	elseif StabilizerRules.refusal(avatar.root:GetAttribute("GT_State"), false) then
+		return "S0_AIR"
+	end
+	run.lesson = Lesson.begin(player, OWNER, now, true, true)
+	if run.lesson == nil then
+		return "NOT_READY"
+	end
+	tellStage(player, run.lesson)
+	return nil
+end
+
+-- The switch on the belt. It is written into the account, so it is the same tomorrow.
+local function askSwitch(player: Player, avatar: CourierService.Avatar, id: string, account: any): string?
+	local root, run = avatar.root, runOf(player)
+	local dashUntil = root:GetAttribute("GT_DashUntil")
+	if id ~= "ON" and id ~= "OFF" then
+		return "UNKNOWN"
+	elseif not StabilizerRules.owns(account.flags, account.deliveries) then
+		return "S0_NONE"
+	elseif run.lesson or CourierService.busyWith(player) then
+		return "S0_BUSY"
+	end
+	local refusal = StabilizerRules.refusal(root:GetAttribute("GT_State"), type(dashUntil) == "number" and dashUntil > time())
+	if refusal then
+		return refusal
+	elseif StabilizerRules.switch(account.flags, account.deliveries, id == "ON") then
+		ProfileService.changed(player)
+		showMode(player, account, run)
+		Training.equip(player)
+		CourierService.dress(player)
+		CourierService.tell(player, "STABILIZER", { on = id == "ON" })
+	end
+	return nil
+end
+
 function Ascension.start()
+	CourierService.register("LESSON", askLesson)
+	CourierService.register("STABILIZER", askSwitch)
+	CourierService.hook("busy", function(player: Player): string?
+		local run = runs[player]
+		return if run and run.lesson then "IN_LESSON" else nil
+	end)
+	CourierService.hook("motion", function(player: Player): string?
+		local account = CourierService.accountOf(player)
+		return if account and StabilizerRules.mode(account.flags, account.deliveries) == "OFF" then "LOOSE" else nil
+	end)
 	Creatures.onFallen(function(_, kind: string, players: { Player })
 		for _, player in players do
 			if kind == "DRIFTLING" then
@@ -209,7 +320,12 @@ function Ascension.start()
 		end
 		local current, index = AscensionRules.current(account.flags)
 		local run = runOf(player)
-		return if current then { id = current.id, step = index, mark = run.mark, lifting = run.lift ~= nil } else { id = "DONE", step = index, mark = 1, lifting = false }
+		local lesson = run.lesson
+		local state: { [string]: any } = if current then { id = current.id, step = index, mark = run.mark } else { id = "DONE", step = index, mark = 1 }
+		state.lifting = lesson ~= nil
+		state.lesson = if lesson then { stage = lesson.stage, replay = lesson.replay, till = if lesson.at > 0 then lesson.at - time() + workspace:GetServerTimeNow() else nil } else nil
+		state.stabilizer = StabilizerRules.mode(account.flags, account.deliveries)
+		return state
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		runs[player] = nil

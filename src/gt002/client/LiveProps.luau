@@ -1,6 +1,6 @@
 --!strict
 -- LiveProps: single models of a ward that move: the sails of the mills on Windmill Rise, the hoops around the core of the
--- Institute. The plan says where one stands (`live`), its ward brings its drawing with the others (WardArt), and this module
+-- Institute, the great bell of Archive Hill. The plan says where one stands (`live`), its ward brings its drawing with the others (WardArt), and this module
 -- puts one copy of it there and turns it every frame. All of it is a picture on this client; nothing stands on a live prop
 -- and nothing asks where it is.
 
@@ -16,6 +16,10 @@ local WardArt = require(script.Parent.WardArt)
 
 local TAG = "LiveProp"
 local SHOW_STUDS = 260
+local SEEN_FROM = { TownBell = 1100 } :: { [string]: number } -- studs: what is large and high is seen from farther
+local BELL_SWING, BELL_SECONDS = math.rad(26), 2.1 -- the widest it goes, and there and back again
+local BELL_REST = 7.5 -- seconds until nobody sees it move any more
+local BELL_PULL, BELL_AGAIN = 0.9, 0.6 -- seconds in which it is drawn up for its strokes
 local SAIL_SPEED = 0.42 -- radians a second in a steady wind
 
 type Prop = { origin: BasePart, parts: { [BasePart]: CFrame }, folder: Folder, angle: number, speed: number }
@@ -56,6 +60,34 @@ local movers: { [string]: Mover } = {
 		return CFrame.Angles(0.22 * prop.speed + tremble, prop.angle, 0.14 * prop.speed)
 	end,
 }
+
+local function smooth(share: number): number
+	local x = math.clamp(share, 0, 1)
+	return x * x * (3 - 2 * x)
+end
+
+-- One stroke, `since` seconds after the clapper met the rim: it goes back and forth and dies away.
+local function stroke(since: number): number
+	return math.cos(since * 2 * math.pi / BELL_SECONDS) * math.max(0, 1 - since / BELL_REST) ^ 1.5
+end
+
+-- How far the bell leans `left` seconds before the turn and `since` seconds after the last one. It is drawn up and meets its
+-- clapper at ten and, a little less far, at three: the two moments at which it is heard (SoundBook.clockSays). 1 is the widest.
+function LiveProps.bellLean(left: number, since: number, warned: boolean): number
+	if left <= 3 then
+		return 0.8 * stroke(3 - left)
+	elseif left <= 10 then
+		local again = smooth((3 + BELL_AGAIN - left) / BELL_AGAIN)
+		return stroke(10 - left) * (1 - again) + 0.8 * again
+	elseif left < 10 + BELL_PULL then
+		return smooth((10 + BELL_PULL - left) / BELL_PULL)
+	end
+	return if warned then 0.8 * stroke(since + 3) else 0
+end
+movers.TownBell = function(_, clock)
+	local lean = if clock then LiveProps.bellLean(clock.remaining, clock.elapsed, clock.phaseId > 1) else 0
+	return CFrame.Angles(lean * BELL_SWING, 0, 0)
+end
 
 local function remove(origin: BasePart)
 	local prop = props[origin]
@@ -104,8 +136,9 @@ function LiveProps.start()
 		local camera = workspace.CurrentCamera
 		local clock = GravityState.resolve(DisplayClock.now())
 		for origin, prop in props do
-			if camera and (camera.CFrame.Position - origin.Position).Magnitude < SHOW_STUDS then
-				local frame = origin.CFrame * movers[origin:GetAttribute("Model") :: string](prop, clock, deltaTime)
+			local model = origin:GetAttribute("Model") :: string
+			if camera and (camera.CFrame.Position - origin.Position).Magnitude < (SEEN_FROM[model] or SHOW_STUDS) then
+				local frame = origin.CFrame * movers[model](prop, clock, deltaTime)
 				for part, at in prop.parts do
 					part.CFrame = frame * at
 				end

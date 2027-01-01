@@ -191,8 +191,19 @@ return function(t: any)
 		expect.equal(count, 6) -- four round the square, two over it on the Lamplighters' Walk (GT-B01 / T1.5)
 	end)
 
-	test("the people stand where gravity never lifts them", function()
-		local count = 0
+	-- Somebody who works on an open square is made fast to a post at their back (MooringPost, tools/blender/landmarks_town.py,
+	-- GT-M03 S01), and the post has to be there: a solid of its size, not further away than the line is long.
+	local function isMoored(chest: Vector3): boolean
+		for _, part in workspace:GetPartBoundsInRadius(chest, 2.6) do
+			if part.Name == "BOX" and part.Anchored and (part.Size - Vector3.new(0.8, 3.4, 0.8)).Magnitude < 0.01 then
+				return true
+			end
+		end
+		return false
+	end
+
+	test("the people stand where gravity never lifts them, or are made fast", function()
+		local count, moored = 0, 0
 		for _, origin in CollectionService:GetTagged("UptownFolk") do
 			if origin:IsDescendantOf(workspace) then
 				count += 1
@@ -202,11 +213,15 @@ return function(t: any)
 					safe = safe or ZoneRules.containsAny(everyZone, chest + step)
 				end
 				if not safe then
-					error(`{origin.Parent and origin.Parent.Name} is in the open`)
+					if not isMoored(chest) then
+						error(`{origin.Parent and origin.Parent.Name} is in the open`)
+					end
+					moored += 1
 				end
 			end
 		end
 		expect.truthy(count >= 10)
+		expect.truthy(moored <= 1) -- the agent of Station Square, and nobody else
 	end)
 
 	onBlock("the camera stays under the roof of the lookout", function()

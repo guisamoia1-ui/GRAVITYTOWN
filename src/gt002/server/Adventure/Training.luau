@@ -14,6 +14,7 @@ local RunService = game:GetService("RunService")
 local LocalField = require(ReplicatedStorage:WaitForChild("GravityLab").LocalField)
 local GravityTown = ReplicatedStorage:WaitForChild("GravityTown")
 local AscensionRules = require(GravityTown.AscensionRules)
+local StabilizerRules = require(GravityTown.StabilizerRules)
 local TrainingRules = require(GravityTown.TrainingRules)
 local CourierService = require(script.Parent.Parent.CourierService)
 local ProfileService = require(script.Parent.Parent.Profile.ProfileService)
@@ -72,10 +73,12 @@ local function calm(player: Player, now: number)
 	Fields.steady(player, OWNER, "VERTICAL", LocalField.DOWN, now)
 end
 
--- The orbit stabilizer of whoever has mastered the tower: read by the movement on both sides.
+-- The orbit stabilizer of whoever has mastered the tower: read by the movement on both sides. It rests while the S0 it is
+-- built on is switched off; that it was won stays in the account whatever the switch says.
 function Training.equip(player: Player)
 	local account = CourierService.accountOf(player)
-	local wanted = if account and (account.flags["orbit.mk1"] or 0) > 0 then STABILIZER_SECONDS else nil
+	local wins = account ~= nil and (account.flags["orbit.mk1"] or 0) > 0 and StabilizerRules.mode(account.flags, account.deliveries) ~= "OFF"
+	local wanted = if wins then STABILIZER_SECONDS else nil
 	if player:GetAttribute("Stabilizer") ~= wanted then
 		player:SetAttribute("Stabilizer", wanted)
 	end

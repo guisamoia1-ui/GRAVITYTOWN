@@ -153,14 +153,18 @@ local function run()
 	count(a, "", "")
 	place(a, (AscensionRules.Steps[1].marks[1] :: any).at)
 	local highest = 0
-	local lifted = waitUntil(25, function()
+	local raw, given = 0, false
+	local lifted = waitUntil(45, function()
+		local at = a:GetAttribute("GT_RawAt")
+		raw = if type(at) == "number" then at else raw
+		given = given or (a:GetAttribute("GT_S0") == "ON" and (accountOf(a).flags[AscensionRules.KEY] or 0) == 0)
 		highest = math.max(highest, root(a).Position.Y - 123)
 		return (accountOf(a).flags[AscensionRules.KEY] or 0) >= 1
 	end)
-	check("R04", "the personal turn lifts them and sets them down again", lifted and highest > 8, string.format("%.1f studs up", highest))
+	check("R04", "two personal turns lift them, without the stabilizer and with it, and set them down again", lifted and highest > 8 and raw > 0 and given and a:GetAttribute("GT_RawAt") == nil and accountOf(a).flags["s0.own"] == 1, string.format("%.1f studs up", highest))
 	task.wait(0.4)
 	check("R05", "the dash is theirs after it, told once, and not the hook", a:GetAttribute("CanDash") == true and not a:GetAttribute("CanHook") and count(a, "ASCENSION", "STEP") == 1)
-	check("R06", "the other one was not touched by any of it", (accountOf(b).flags[AscensionRules.KEY] or 0) == 0 and not b:GetAttribute("CanDash") and root(b).Position.Y < 130, root(b).Position)
+	check("R06", "the other one was not touched by any of it", b:GetAttribute("GT_S0") == "NONE" and b:GetAttribute("GT_RawAt") == nil and (accountOf(b).flags[AscensionRules.KEY] or 0) == 0 and not b:GetAttribute("CanDash") and root(b).Position.Y < 130, root(b).Position)
 	check("R07", "it is stored", waitUntil(4, function()
 		return (stored("NEWCOMER").data.flags or {})[AscensionRules.KEY] == 1
 	end))
@@ -180,6 +184,31 @@ local function run()
 		accountOf(player).flags[AscensionRules.DASH], accountOf(player).flags[AscensionRules.HOOK] = 1, 1
 		ProfileService.changed(player, true)
 	end
+	-- Two belts side by side: one switches the stabilizer off, the other one keeps it
+	accountOf(a).flags["orbit.mk1"], accountOf(b).flags["orbit.mk1"] = 1, 1
+	local function belt(player: Player): string
+		return `{player:GetAttribute("GT_S0")} {(player.Character :: Model):GetAttribute("GT_AirControl")} {player:GetAttribute("Stabilizer")}`
+	end
+	local stand = AscensionRules.Steps[1].marks[1].at
+	place(a, stand + Vector3.new(-14, 0, 6))
+	place(b, stand + Vector3.new(-20, 0, 6))
+	task.wait(1)
+	send(b, "STABILIZER", "OFF")
+	send(b, "STABILIZER", "ON")
+	local offs = send(a, "STABILIZER", "OFF")
+	waitUntil(2, function()
+		return a:GetAttribute("GT_S0") == "OFF"
+	end)
+	local belts = { belt(a), belt(b) }
+	check("R22", "the stabilizer is switched off for one and stays on for the other, and the bonus of the flight trial rests with it", offs == "" and belts[1] == "OFF 0.85 nil" and belts[2] == "ON 1 1.15", table.concat(belts, " | "))
+	place(a, stand + Vector3.new(-14, 30, 6))
+	task.wait(0.35)
+	local fallen = send(a, "STABILIZER", "ON")
+	check("R23", "nobody switches it in the air", fallen == "S0_AIR" and a:GetAttribute("GT_S0") == "OFF", fallen)
+	waitUntil(6, function()
+		return root(a):GetAttribute("GT_State") == "GROUNDED"
+	end)
+
 	local west, north = RescueRules.Places[1], RescueRules.Places[2]
 	place(a, west.at + Vector3.new(3, 0, 0))
 	place(b, west.at + Vector3.new(-3, 0, 0))
@@ -207,6 +236,16 @@ local function run()
 	task.wait(1.5)
 	check("R14", "with its step and both tools, and nobody on the back", view(c).ascension.id == "RESCUE" and c:GetAttribute("CanDash") == true and c:GetAttribute("CanHook") == true and not backOf(c) and accountOf(c).credits == 0, view(c).ascension.id)
 
+	local came = belt(c)
+	waitUntil(75, function() -- it is switched with both feet on the ground
+		return root(c):GetAttribute("GT_State") == "GROUNDED"
+	end)
+	local ons = send(c, "STABILIZER", "ON")
+	waitUntil(2, function()
+		return c:GetAttribute("GT_S0") == "ON"
+	end)
+	check("R24", "the switch is as they left it, and switched on again it gives back what it had, no more", came == "OFF 0.85 nil" and ons == "" and belt(c) == "ON 1 1.15" and accountOf(c).flags["s0.own"] == 1 and accountOf(c).flags["orbit.mk1"] == 1 and accountOf(c).credits == 0, `{came} then {belt(c)}`)
+
 	-- A death on the way --------------------------------------------------------------------------------------------------------
 	local way = RescueRules.Shelter + Vector3.new(-16, 0, -14)
 	place(b, west.at + Vector3.new(4, 0, 6))
@@ -221,6 +260,12 @@ local function run()
 	check("R15", "whoever dies finds them where both last stood", rescue and rescue.waiting == west.id and (rescue.at - west.at).Magnitude < 12, rescue and rescue.at)
 
 	-- Home, once ---------------------------------------------------------------------------------------------------------------
+	-- Only who stands on the ground brings somebody home, and the courtyard of the shelter is open to the sky: with the city's
+	-- pull upwards they would be lifted out of it. So this waits for a phase that is long enough, like the last check does.
+	waitUntil(75, function()
+		local clock = GravityState.resolve(time())
+		return clock ~= nil and clock.phase == "DOWN" and clock.remaining > 20
+	end)
 	place(c, north.at + Vector3.new(3, 0, 0))
 	task.wait(1.2)
 	count(c, "", "")

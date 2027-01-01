@@ -5,13 +5,17 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local GravityLab = ReplicatedStorage:WaitForChild("GravityLab")
 local GravityState = require(GravityLab:WaitForChild("GravityState"))
+local LocalField = require(GravityLab:WaitForChild("LocalField"))
 local WorldRegistry = require(GravityLab:WaitForChild("WorldRegistry"))
 local SoundBook = require(ReplicatedStorage:WaitForChild("GravityTown"):WaitForChild("SoundBook"))
-local DisplayClock = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("DisplayClock"))
+local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
+local DisplayClock = require(lab:WaitForChild("DisplayClock"))
+local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
 local Audio = require(script.Parent.Audio)
 local Citizens = require(script.Parent.Citizens)
 local Quality = require(script.Parent.Quality)
@@ -19,6 +23,7 @@ local Quality = require(script.Parent.Quality)
 type Spring = { part: BasePart, level: any, place: Vector3?, gain: number }
 
 local TAG = "SoundSpot" -- parts of the wards: Kind is WATER or MILL
+local BELFRY = Vector3.new(-282, 241, -250) -- until its model is here
 local LOOK_EVERY = 0.5
 local WATER_NEAR, WATER_FAR, MILL_FAR, HAMMER_FAR = 9, 52, 70, 44
 local MILL_EVERY = 1.9 -- seconds, one arm after the other
@@ -126,8 +131,28 @@ end
 
 function Ambience.sayClock(phaseId: number, remaining: number, isUp: boolean): string?
 	local cue
-	said, cue = SoundBook.clockSays(said, phaseId, remaining, isUp)
+	said, cue = SoundBook.clockSays(said, phaseId, remaining, isUp, SoundBook.BEATS)
 	return cue
+end
+
+-- Where the great bell hangs: the live prop that swings (LiveProps).
+local function belfry(): Vector3
+	for _, origin in CollectionService:GetTagged("LiveProp") do
+		if origin:IsA("BasePart") and origin:GetAttribute("Model") == "TownBell" then
+			return origin.Position
+		end
+	end
+	return BELFRY
+end
+
+-- Whether the turn of the city carries this player, for what they hear of it.
+function Ambience.ear(time: number): SoundBook.Ear
+	local player = Players.LocalPlayer
+	if LocalField.of(player, time) then
+		return "FIELD"
+	end
+	local root = LocalAvatar.getRoot()
+	return if root and WorldRegistry.isStable(root.Position) then "STILL" else "OPEN"
 end
 
 function Ambience.start()
@@ -147,8 +172,12 @@ function Ambience.start()
 		if clock then
 			local cue = Ambience.sayClock(clock.phaseId, clock.remaining, isUp)
 			if cue then
-				Audio.play(cue)
-				if cue ~= "CLOCK_BEAT" then
+				local word = SoundBook.clockPlays(cue, Ambience.ear(DisplayClock.now()))
+				Audio.play(word.ear, word.loud)
+				if word.tower then
+					Audio.at(word.tower, belfry(), false)
+				end
+				if word.yields then
 					Audio.duck("MUSIC", 0.45, 2.4)
 					Audio.duck("AMBIENCE", 0.7, 1.6)
 				end

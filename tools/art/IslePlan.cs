@@ -63,6 +63,8 @@ public partial class WardPlan
         // checkpoints and people under the ring
         object v; if (n.O.TryGetValue("checks", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; double g = D(a[1]) * Math.PI / 180, q = a.Length > 3 ? D(a[3]) : r - 5; Here(n.X + Math.Cos(g) * q, n.Y, n.Z + Math.Sin(g) * q, a.Length > 2 && a[2] != null ? D(a[2]) : TurnTo(-Math.Cos(g), -Math.Sin(g))); if ((string)a[0] == "CP_GROUND") { Run(new object[] { "spawn", a[0], 0.0, 0.1, 0.0, 180.0 }); Lay("ZONE", n.Id, At(0, LaneHigh / 2 - 0.5, -(r - q) / 2 + 4, 0), 9, LaneHigh / 2 + 0.5, (r - q) / 2 + 5, 0, null); } else { Run(new object[] { "checkpoint", a[0], 0.0, 0.1, 0.0, 6.0, 6.0, a.Length > 4 ? Plain("reach", D(a[4])) : null }); } }
         if (n.O.TryGetValue("people", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; string trade = a[1] as string; if (trade != null) Stand(n, (string)a[0], trade, D(a[2]), new Dictionary<string, object>()); else Stand(n, (string)a[0], "TownsfolkSimple", D(a[2]), Said("groups", new object[] { "Person" + Convert.ToString(a[1]) })); }
+        // somebody who stands at one open spot of the place, made fast to a post, and looks one way: [id, look, x, z from its middle, yaw]
+        if (n.O.TryGetValue("posts", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; double turn = D(a[4]); Here(n.X + D(a[2]), n.Y, n.Z + D(a[3]), turn); Run(new object[] { "person", a[0], a[1], 0.0, 0.07, 0.0, 0.0, new Dictionary<string, object>() }); double[] post = At(0, 0, 1.86, 0).O; Here(post[0], post[1], post[2], turn + 180); Module("MooringPost", 0, 0, 0, 0, null); foreach (double[] b in Blend.Solids("MooringPost")) Stone(b); }
         if (n.O.TryGetValue("tellers", out v)) foreach (object item in (object[])v) { object[] a = (object[])item; Stand(n, (string)a[0], (string)a[1], D(a[2]), a.Length > 3 ? Said("groups", new object[] { "Person" + Convert.ToString(a[3]) }) : new Dictionary<string, object>()); }
     }
     // The covered walk around a place. Where the mouths of two streets meet, the column between them stands beside the way that
@@ -182,6 +184,7 @@ public partial class WardPlan
             if (h.TryGetValue("bounds", out air)) { double[] b = Row(air); Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(at[0], at[1] + b[1] / 2 - 6, at[2], turn, false), X = b[0], Y = b[1] / 2 + 6, Z = b[2] }); } return;
         }
         Here(at[0], at[1], at[2], turn); Dictionary<string, object> o = Said("rock", "True", "look", "way", "skirt", 4.0); double x = foot[0] / 2 + 2, z = foot[1] / 2 + 2; Floor("Hall", -x, x, 0, -z, z, o); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale));
+        if (name == "BellTower") Run(new object[] { "live", "TownBell", 0.0, 71.0 * scale, 0.0, 0.0, Said("scale", scale) });
         if (name == "WindmillSmall") Run(new object[] { "live", "MillSails", 0.0, 11.4 * scale, 4.2 * scale, 0.0, Said("scale", scale) });
     }
 
