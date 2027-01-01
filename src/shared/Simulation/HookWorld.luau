@@ -11,6 +11,7 @@ local Players = game:GetService("Players")
 
 local GravityConfig = require(script.Parent.Parent.GravityConfig)
 local HookRules = require(script.Parent.Parent.HookRules)
+local SkyLine = require(script.Parent.Parent.SkyLine)
 local WorldRegistry = require(script.Parent.Parent.WorldRegistry)
 
 type Config = GravityConfig.HookConfig
@@ -22,6 +23,7 @@ local WIDE = 1.4 -- of the strip behind the edge in which a rail is looked for
 local PLATE = 0.2
 local HEAD = 2.2 -- studs above the middle of an avatar that must be free: a sweep does not see what it begins in
 local LEVEL = 0.9 -- least Normal.Y of a floor
+local RING_FIRST = 3 -- degrees: a ring in the line of sight is meant rather than the roof behind it
 
 local HookWorld = {}
 
@@ -81,10 +83,30 @@ local function measure(grip: HookRules.Grip, position: Vector3, side: string?, p
 	return { edge = Vector3.new(grip.edge.X, height, grip.edge.Z), out = grip.out, lip = lip, landing = landing }
 end
 
+-- The ring of a SkyLine that a look means, and how well: as the edges of HookRules.candidates. `way` is where it will go.
+local function ringFor(rings: { SkyLine.Ring }, position: Vector3, eye: Vector3, aim: Vector3, side: string?, config: Config): (HookRules.Target?, number)
+	local best: HookRules.Target?, least = nil, math.huge
+	for _, ring in rings do
+		local distance, sight = (ring.hold - position).Magnitude, ring.eye - eye
+		if distance > config.Range or distance < config.MinDistance or sight.Magnitude < 0.1 or WorldRegistry.isLineClosed(ring.line.id) then
+			continue
+		end
+		local angle = math.deg(math.acos(math.clamp(sight.Unit:Dot(aim), -1, 1)))
+		local score = angle + distance * config.DistanceDegrees - RING_FIRST
+		if angle <= config.AssistDegrees and score < least and not WorldRegistry.isOutside(ring.hold, side) then
+			local _, way = SkyLine.sample(ring.line, ring.s)
+			local flat = Vector3.new(way.X, 0, way.Z).Unit * (if way:Dot(aim) < 0 then -1 else 1)
+			best, least = { edge = ring.eye, out = -flat, lip = ring.hold, landing = ring.hold, line = ring.line.id }, score
+		end
+	end
+	return best, least
+end
+
 -- Where a hook fired now would take this avatar, or why nowhere.
 function HookWorld.find(position: Vector3, camera: any, pulledUp: boolean, side: string?, config: Config): (HookRules.Target?, HookRules.Refusal?)
 	local beams = WorldRegistry.getHooksNear(position)
-	if #beams == 0 then
+	local rings = if GravityConfig.line() then WorldRegistry.getRingsNear(position) else {}
+	if #beams == 0 and #rings == 0 then
 		return nil, "HOOK_AREA"
 	end
 	local eye, aim = HookRules.aim(camera)
@@ -92,10 +114,14 @@ function HookWorld.find(position: Vector3, camera: any, pulledUp: boolean, side:
 		return nil, "HOOK_NONE"
 	end
 	local grips, far = HookRules.candidates(beams, position, FEET, eye, aim, pulledUp, config)
-	if #grips == 0 then
-		return nil, if far then "HOOK_FAR" else "HOOK_NONE"
-	end
+	local ring, score = ringFor(rings, position, eye, aim, side, config)
 	local params = HookWorld.withoutAvatars()
+	if ring and (#grips == 0 or score <= grips[1].score) and free(position + Vector3.new(0, 0.3, 0), ring.lip, params) then
+		return ring, nil
+	end
+	if #grips == 0 then
+		return nil, if ring then "HOOK_WALL" elseif far then "HOOK_FAR" else "HOOK_NONE"
+	end
 	if workspace:Blockcast(CFrame.new(position), Vector3.new(BODY.X, 0.5, BODY.Z), Vector3.new(0, HEAD, 0), params) then
 		return nil, "HOOK_WALL"
 	end

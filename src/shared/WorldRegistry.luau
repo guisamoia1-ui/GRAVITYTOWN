@@ -12,6 +12,7 @@ local AnchorRules = require(script.Parent.AnchorRules)
 local GearStats = require(script.Parent.GearStats)
 local GravityConfig = require(script.Parent.GravityConfig)
 local HookRules = require(script.Parent.HookRules)
+local SkyLine = require(script.Parent.SkyLine)
 local SpatialGrid = require(script.Parent.SpatialGrid)
 local VaultRules = require(script.Parent.VaultRules)
 local ZoneRules = require(script.Parent.ZoneRules)
@@ -44,6 +45,8 @@ export type Limit = { cframe: CFrame, size: Vector3, side: string? }
 local limits: { Limit }? = nil
 local limitGrid: SpatialGrid.Grid<Limit> = {}
 local homes: { [string]: string } = {} -- side -> the checkpoint where it starts
+local net: SkyLine.Net? = nil -- the cables between the terraces
+local ringGrid: SpatialGrid.Grid<SkyLine.Ring> = {}
 
 local ANCHOR_REACH = Vector3.one * GearStats.Limits.AnchorRange.max -- the longest line there is; each avatar has its own range
 local VAULT_REACH = Vector3.one * 6 -- studs around a rail in which a run may already begin to go over it
@@ -278,6 +281,29 @@ function WorldRegistry.getHooksNear(point: Vector3): { HookRules.Beam }
 		refresh(GravityConfig.Tags.Hook)
 	end
 	return SpatialGrid.at(hookGrid, point)
+end
+
+-- The SkyLines of this city (SkyLines.luau of the build). Both sides must be given the same ones before anybody plays.
+function WorldRegistry.setLines(data: any)
+	net = if data then SkyLine.new(data, GravityConfig.Line) else nil
+	ringGrid = SpatialGrid.build(if net then net.rings else {}, function(ring)
+		return ring.hold, HOOK_REACH
+	end)
+end
+
+function WorldRegistry.getLines(): SkyLine.Net?
+	return net
+end
+
+-- The marked rings that a hook might reach from here.
+function WorldRegistry.getRingsNear(point: Vector3): { SkyLine.Ring }
+	return SpatialGrid.at(ringGrid, point)
+end
+
+-- Only the server writes what is closed (LineWatch): ids between commas on ReplicatedStorage.GravityLab.
+function WorldRegistry.isLineClosed(id: string): boolean
+	local closed = script.Parent:GetAttribute("ClosedLines")
+	return type(closed) == "string" and closed ~= "" and string.find(`,{closed},`, `,{id},`, 1, true) ~= nil
 end
 
 function WorldRegistry.getBodies(): { BasePart }

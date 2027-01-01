@@ -178,6 +178,7 @@ public partial class WardPlan
     void HallPieces(Dictionary<string, object> h)
     {
         double[] at = Row(h["at"]), foot = Row(h["foot"]); string name = Str(h, "module", ""); double turn = Num(h, "yaw", 0), scale = Num(h, "scale", 1); if (name == "Institute") { Academy(at, turn); return; }
+        if (h.ContainsKey("line")) { SkyPiece(h, name, at, turn); return; }
         if (Yes(h, "air"))
         {
             Here(at[0], at[1], at[2], turn); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale)); object air; // it hangs: nothing under it but its own model
@@ -186,6 +187,16 @@ public partial class WardPlan
         Here(at[0], at[1], at[2], turn); Dictionary<string, object> o = Said("rock", "True", "look", "way", "skirt", 4.0); double x = foot[0] / 2 + 2, z = foot[1] / 2 + 2; Floor("Hall", -x, x, 0, -z, z, o); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale));
         if (name == "BellTower") Run(new object[] { "live", "TownBell", 0.0, 71.0 * scale, 0.0, 0.0, Said("scale", scale) });
         if (name == "WindmillSmall") Run(new object[] { "live", "MillSails", 0.0, 11.4 * scale, 4.2 * scale, 0.0, Said("scale", scale) });
+    }
+
+    // A tower, a fork or a post of the SkyLines: its front is where the cable leaves. On a platform the pull is always DOWN.
+    void SkyPiece(Dictionary<string, object> h, string name, double[] at, double turn)
+    {
+        Here(at[0], at[1], at[2], turn); Dictionary<string, object> paved = Said("rock", "True", "look", "way", "skirt", 4.0); string id = Str(h, "line", "");
+        if (name != "SkyDock") { Floor("Hall", -4.2, 4.2, 0, -4.2, 4.2, paved); Module(name, 0, 0, 0, 0, null); if (name == "SkyFork") { Run(new object[] { "bring", "SkyTrolley" }); Run(new object[] { "bring", "SkyRing" }); } return; }
+        Floor("Hall", -8.6, 8.6, 0, -20.6, 8.6, paved); Module(name, 0, 0, 0, 0, null); double y = SkyPlan.Deck;
+        Lay("ZONE", "Sky" + id, At(0, y + 6.4, 0, 0), 7.2, 6.6, 7.2, 0, null); Run(new object[] { "light", 0.0, y + 11.0, 0.0, 24.0, 0.8 });
+        foreach (double s in new double[] { -1, 1 }) Run(new object[] { "sign", "sign.sky." + id.ToLowerInvariant(), 0.0, 20.6, s * 6.62, s > 0 ? 0.0 : 180.0, 9.0, 1.3 });
     }
 
     // --- gates between wards ----------------------------------------------------------------------------------------------------------------
@@ -251,6 +262,8 @@ public partial class WardPlan
         double px = x + dx * 4, pz = z + dz * 4, drop = Land.LandAt(px, pz) ? Land.Drop(px, pz, y) : 40; if (drop < 7 || Built(px, pz, 5) || OnPlace(px, pz, 2, null) || OnStreet(px, pz, 2, null) || InHall(px, pz)) return; double h = Isle.Hash(x * 0.37, z * 0.23); if (h < 0.22) return;
         string what = drop > 26 && h > 0.6 ? "HangGreenC" : drop > 15 ? "HangGreenB" : "HangGreenA"; double own = what == "HangGreenC" ? 22 : what == "HangGreenB" ? 14 : 8, size = Math.Round(Math.Min(1.35, Math.Max(0.7, 0.9 + 0.5 * h)), 2); Here(x, y, z, TurnTo(dx, dz)); Module(what, 0, 0, 0, 0, Said("scale", new object[] { size, Math.Round(Math.Min(size, drop / own), 2), 1.0 }));
     }
+    // No crown beside the tower of a SkyLine either: whoever arrives has the camera behind them.
+    bool NearDock(double x, double z) { foreach (Dictionary<string, object> h in Land.Halls) if (Str(h, "module", "") == "SkyDock") { double[] at = Row(h["at"]); if (Math.Pow(at[0] - x, 2) + Math.Pow(at[2] - z, 2) < 19 * 19) return true; } return false; }
     void FurnishStreet(IsleStreet s)
     {
         double all = s.Line.Length; bool wild = Str(s.O, "style", "") == "pergola"; string[] cast = Ways[s.Id == "EAST_AVENUE" || s.Id == "TRAM_STREET" || s.Id == "RIGGER_ROAD" || s.Id == "INSTITUTE_WAY" || s.Id == "RIGGERS_RISE" ? 0 : wild ? 2 : 1]; int n = (int)((all - 8) / 9.5), start = s.Id.Length % cast.Length; List<double[]> lanes = LanesOf(s); double e = lanes.Count == 0 ? 1 : -lanes[0][1];
@@ -258,7 +271,7 @@ public partial class WardPlan
         {
             double a = 5 + (all - 10) * (i + 0.5) / n; string what = cast[(i + start) % cast.Length]; bool steep = Math.Abs(s.Line.At(Math.Min(all, a + 3))[1] - s.Line.At(Math.Max(0, a - 3))[1]) > 1.3; if (steep && Room(what) > 2.5) what = "PlanterRound"; if (OnBridge(s, a - 3, a + 3) && what.StartsWith("Tree")) what = "BannerMast";
             if (lanes.Count == 2) { foreach (double d in new double[] { -1, 1 }) { if (what == "Bench") continue; double[] q = s.Line.Off(a, d * (s.Wide / 2 - s.CoverWide - 1.6)); Set(Room(what) > 2 ? "PlanterRound" : what, q[0], q[1], q[2], TurnTo(q[4] * d, -q[3] * d), 1.4); } continue; }
-            double[] p = s.Line.Off(a, e * (s.Wide / 2 - (what.StartsWith("MarketStall") ? 3.4 : what == "GardenArch" ? 5 : 2.3))); Set(what, p[0], p[1], p[2], what == "GardenArch" ? TurnTo(p[3], p[4]) : TurnTo(p[4] * e, -p[3] * e), what == "GardenArch" ? 1.4 : Math.Min(3.4, Room(what)));
+            double[] p = s.Line.Off(a, e * (s.Wide / 2 - (what.StartsWith("MarketStall") ? 3.4 : what == "GardenArch" ? 5 : 2.3))); if (what.StartsWith("Tree") && NearDock(p[0], p[2])) what = "PlanterRound"; Set(what, p[0], p[1], p[2], what == "GardenArch" ? TurnTo(p[3], p[4]) : TurnTo(p[4] * e, -p[3] * e), what == "GardenArch" ? 1.4 : Math.Min(3.4, Room(what)));
         }
         foreach (double d in new double[] { -1, 1 }) for (double a = 9; a < all - 8; a += 17) { if (OnBridge(s, a - 6, a + 6)) continue; double[] p = s.Line.Off(a, d * (s.Wide / 2 + 0.5)); Drape(p[0], p[1] - 0.5, p[2], -p[4] * d, p[3] * d, (int)a); }
     }

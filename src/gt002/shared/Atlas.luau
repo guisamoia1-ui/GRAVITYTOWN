@@ -86,6 +86,8 @@ function Atlas.applyLimits()
 		homes[side] = region.checkpoint
 	end
 	WorldRegistry.setLimits(volumes, homes)
+	local lines = script.Parent:FindFirstChild("SkyLines") -- of the build (isle.json); a place without an island has none
+	WorldRegistry.setLines(if lines and lines:IsA("ModuleScript") then (require :: any)(lines) else nil)
 end
 
 return Atlas

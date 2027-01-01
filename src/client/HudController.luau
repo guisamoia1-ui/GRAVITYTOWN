@@ -17,6 +17,7 @@ local GravityConfig = require(GravityLab.GravityConfig)
 local GravityState = require(GravityLab.GravityState)
 local LocalField = require(GravityLab.LocalField)
 local PlayerInput = require(GravityLab.Simulation.PlayerInput)
+local PlayerTraversal = require(GravityLab.Simulation.PlayerTraversal)
 local Strings = require(GravityLab.Strings)
 local WorldRegistry = require(GravityLab.WorldRegistry)
 local AnchorHighlight = require(script.Parent.AnchorHighlight)
@@ -503,11 +504,13 @@ function HudController.start()
 		local anchored = state.State == "ANCHORED"
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		-- Touch players keep the button on screen (dimmed), so it can be pressed early and never jumps around.
-		local ready = anchored or AnchorHighlight.getTargetId() ~= nil
+		local root, glides = LocalAvatar.getRoot(), state.State == "GLIDING"
+		local dock = not anchored and not glides and root ~= nil and (PlayerTraversal.findDock(root.Position)) ~= nil -- of a SkyLine
+		local ready = anchored or glides or dock or AnchorHighlight.getTargetId() ~= nil
 		anchorButton.Visible = ready or touch
 		local pressed = anchorButton.GuiState == Enum.GuiState.Press
 		gripRound.shade.BackgroundTransparency = if pressed then 0.75 elseif ready then 1 else 0.45
-		gripRound.text.Text = Strings.get(if anchored then "action.unlatch" else "action.hold")
+		gripRound.text.Text = Strings.get(if anchored then "action.unlatch" elseif glides then "action.release" elseif dock then "action.ride" else "action.hold")
 
 		local hanging = state.State == "HOOKED" or state.State == "LEDGE"
 		local another = state.State == "LEDGE" and HookSight.getTarget() ~= nil -- in UP the next edge may be taken from this one

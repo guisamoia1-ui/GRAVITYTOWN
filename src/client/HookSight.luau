@@ -52,7 +52,7 @@ local function look()
 	if field and field.kind == "VECTOR" then
 		return -- a chamber of many pulls is flown, not climbed
 	end
-	near = #WorldRegistry.getHooksNear(root.Position) > 0
+	near = #WorldRegistry.getHooksNear(root.Position) > 0 or #WorldRegistry.getRingsNear(root.Position) > 0
 	if not near or state.State == "RIDING" or state.State == "RECOVERING" or state.State == "HOOKED" or state.State == "ANCHORED" then
 		return
 	end

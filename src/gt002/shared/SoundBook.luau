@@ -207,6 +207,33 @@ SoundBook.Cues = {
 			},
 		},
 	},
+	-- SkyLines. The trolley closes over the cable, its wheels run over the lay of the rope, and it lets go again.
+	LINE_CLIP = {
+		group = "ACTION", pause = 0.2, loose = 0.03,
+		takes = {
+			{
+				{ file = STEPS, cut = FEET[1], speed = 1.5, volume = 0.5, high = 400, ring = { 620, 0.8 }, fade = 0.3 },
+				{ file = KNOCK, speed = 1.7, volume = 0.42, cut = { 0, 0.14 }, after = 0.05 },
+				{ file = STEPS, cut = FEET[2], speed = 2.2, volume = 0.3, after = 0.11, high = 900, ring = { 960, 0.72 }, fade = 0.25 },
+			},
+		},
+	},
+	LINE_ROLL = {
+		group = "ACTION", pause = 0.08, loose = 0.05, near = 14, far = 90,
+		takes = {
+			{ { file = WIND, cut = { 1.2, 2 }, speed = 1.9, volume = 0.2, high = 700, fade = 0.42 }, { file = STEPS, cut = FEET[3], speed = 2.4, volume = 0.1, high = 1400, ring = { 940, 0.6 }, fade = 0.12 } },
+			{ { file = WIND, cut = { 2.2, 3 }, speed = 2, volume = 0.2, high = 700, fade = 0.42 }, { file = STEPS, cut = FEET[4], speed = 2.5, volume = 0.1, high = 1400, ring = { 980, 0.6 }, fade = 0.12 } },
+		},
+	},
+	LINE_FREE = {
+		group = "ACTION", pause = 0.2, loose = 0.04,
+		takes = {
+			{
+				{ file = STEPS, cut = FEET[4], speed = 1.9, volume = 0.42, high = 700, ring = { 880, 0.74 }, fade = 0.25 },
+				{ file = SPRING, speed = 1.6, volume = 0.3, high = 300, after = 0.03 },
+			},
+		},
+	},
 	HOOK_ATTACH = {
 		group = "ACTION", pause = 0.1, loose = 0.04,
 		takes = {

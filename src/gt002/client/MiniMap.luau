@@ -19,6 +19,7 @@ local Wayfinder = require(GravityTown:WaitForChild("Wayfinder"))
 local lab = script.Parent.Parent:WaitForChild("GravityLabClient")
 local BrassKit = require(lab:WaitForChild("BrassKit"))
 local LocalAvatar = require(lab:WaitForChild("LocalAvatar"))
+local WorldRegistry = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("WorldRegistry"))
 local Courier = require(script.Parent.Courier)
 local PlanView = require(script.Parent.PlanView)
 local Quality = require(script.Parent.Quality)
@@ -83,7 +84,7 @@ function MiniMap.read(view: Courier.View, reach: number): Reading
 	return reading
 end
 
--- The counters and the gates round a place. A gate is closed while its licence is missing.
+-- The counters, the gates and the docks of the SkyLines round a place. A gate is closed while its licence is missing.
 function MiniMap.signs(view: Courier.View, reach: number): { PlanView.Sign }
 	local found: { PlanView.Sign } = {}
 	local feet = view.position - FEET
@@ -93,6 +94,12 @@ function MiniMap.signs(view: Courier.View, reach: number): { PlanView.Sign }
 	for id, part in Terminals.all() do
 		if DeliveryConfig.Terminals[id] and near(part.Position) then
 			table.insert(found, { at = part.Position, kind = "COUNTER" })
+		end
+	end
+	local lines = WorldRegistry.getLines()
+	for _, dock in if lines then lines.docks else {} do
+		if near(dock.stand) then
+			table.insert(found, { at = dock.stand, kind = "DOCK" })
 		end
 	end
 	local held = view.snapshot.licenses

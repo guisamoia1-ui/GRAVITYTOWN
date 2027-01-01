@@ -38,6 +38,7 @@ local HarnessLook = require(script.Parent.HarnessLook)
 local HookLook = require(script.Parent.HookLook)
 local Nudge = require(script.Parent.Nudge)
 local Quality = require(script.Parent.Quality)
+local SkyLook = require(script.Parent.SkyLook)
 local TurnWave = require(script.Parent.TurnWave)
 local Vista = require(script.Parent.Vista)
 
@@ -59,6 +60,9 @@ type Runner = {
 	leaping: number,
 	hanging: number,
 	hang: StrideRules.Hang,
+	gliding: number, -- under the trolley of a SkyLine
+	glide: StrideRules.Glide,
+	glideWay: Vector3, -- of the world, flat: where the body looks there
 	latching: number, -- the hand is at the ring
 	latchAim: Vector3,
 	drifting: number, -- held by the belt while gravity pulls up
@@ -118,6 +122,7 @@ local MAX_LEAD = math.rad(42)
 local DASH_PITCH, DASH_FIELD = math.rad(-66), 11
 local STRIKE_SECONDS = CreatureRules.Strike.Seconds
 local PELVIS = Vector3.new(0, -1, 0) -- from the middle of the root, where the body turns
+local TROLLEY_BAR = 1.9 -- studs under the cable (tools/blender/skyline.py)
 local WAIST = Vector3.new(0, -0.45, 0) -- and where it goes over
 local FIELD_STEP = "StrideField"
 local FLAT = Vector3.new(1, 0, 1)
@@ -233,6 +238,7 @@ local VAULT_LIFT = 0.42 -- studs the hips come up over a rail
 local HANG_ARM = { pitch = math.rad(-30), spread = math.rad(38), elbow = math.rad(42) }
 local LATCH_ELBOW = math.rad(20)
 local DRIFT_LEAN = math.rad(9) -- backwards: the belt holds, the rest of the body wants to go on
+local GLIDE_LEAD, GLIDE_FOLLOW = { thigh = math.rad(64), knee = math.rad(-72) }, { thigh = math.rad(38), knee = math.rad(-58) }
 local HANG_LEAD, HANG_FOLLOW = { thigh = math.rad(58), knee = math.rad(-86) }, { thigh = math.rad(-10), knee = math.rad(-34) }
 
 -- `run`, `leap` and `hang` are how much of each picture is seen; they take the place of the animation under them.
@@ -242,14 +248,15 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 	run *= 1 - dive
 	local air, hang = runner.leaping * (1 - dive), runner.hanging
 	local latch, drift = runner.latching * (1 - hang), runner.drifting
-	local up, rise = runner.rising * (1 - dive) * (1 - hang) * (1 - drift), runner.rise
-	local own = math.clamp(run + air + hang + drift + dive + up, 0, 1)
+	local glide, ride = runner.gliding * (1 - dive), runner.glide
+	local up, rise = runner.rising * (1 - dive) * (1 - hang) * (1 - drift) * (1 - glide), runner.rise
+	local own = math.clamp(run + air + hang + drift + dive + up + glide, 0, 1)
 	local tumble = runner.tumble
 	local tuck, reach = if tumble then tumble.tuck * up else 0, if tumble then tumble.reach * up else 0
 	runner.posed = true
 	local chest, hips, shoulders = pose.chest * runner.room, run * runner.room * (cycle.hips + runner.lead), run * runner.room * (cycle.chest - runner.lead * 0.75)
 	local pitch, roll = pose.pitch * runner.room + hang * runner.hang.pitch + drift * DRIFT_LEAN, pose.roll * runner.room
-	pitch, roll, chest = pitch + up * rise.pitch, roll + up * rise.roll, chest + up * rise.chest - tuck * math.rad(24)
+	pitch, roll, chest = pitch + up * rise.pitch + glide * ride.pitch, roll + up * rise.roll + glide * ride.roll, chest + up * rise.chest - tuck * math.rad(24)
 	-- A dash: flat through the air, low over the floor.
 	pitch += dive * (if runner.state == "GROUNDED" then DASH_PITCH * 0.55 else DASH_PITCH) * runner.room
 	-- The torso is solid and its pose is real: tilted over a rail it would touch what the avatar itself clears.
@@ -264,7 +271,7 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 		local arm = PELVIS - WAIST
 		tilt *= CFrame.new(over * arm - arm) * over
 	end
-	bend(joints.root, tilt * CFrame.new(0, -sink, 0) * turn(0, hang * runner.hang.yaw + dive * runner.dashYaw, 0) * turn(pitch, 0, roll) * turn(0, hips, 0), own)
+	bend(joints.root, tilt * CFrame.new(0, -sink, 0) * turn(0, hang * runner.hang.yaw + dive * runner.dashYaw + glide * ride.yaw, 0) * turn(pitch, 0, roll) * turn(0, hips, 0), own)
 	bend(joints.waist, turn(chest - strike * math.rad(9), shoulders + strike * runner.hand * math.rad(34), 0), math.max(own, strike))
 	local bent = if joints.waist then pitch + chest else pitch
 	bend(joints.neck, turn(-bent * 0.7 + hang * math.rad(18) - tuck * math.rad(30), -(hips + shoulders) * 0.8, -roll * 0.5), own)
@@ -298,6 +305,8 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 			turned *= turn(hang * HANG_ARM.pitch - drift * math.rad(16), 0, -(hang * HANG_ARM.spread + drift * math.rad(34)))
 			fold += hang * HANG_ARM.elbow + drift * math.rad(30)
 		end
+		turned = turned:Lerp(StrideRules.pointAt(if side == 1 then ride.right else ride.left), glide)
+		fold *= 1 - glide
 		local quiet = math.max(if side == 1 then math.max(still, latch, runner.patting) else still, dive, strike)
 		bend(shoulder, turned, quiet)
 		bend(elbow, turn(fold, 0, 0), quiet)
@@ -312,6 +321,9 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 		local shin = run * step.knee + air * (if leads then leap.leadKnee else leap.followKnee) + hang * (if side == 1 then HANG_FOLLOW.knee else HANG_LEAD.knee)
 		thigh += drift * (if side == 1 then math.rad(30) else math.rad(6)) + dive * (if leads then math.rad(5) else math.rad(-12))
 		shin -= drift * (if side == 1 then math.rad(62) else math.rad(26)) + dive * (if leads then math.rad(14) else math.rad(8))
+		local drawn = if side == -1 then GLIDE_LEAD else GLIDE_FOLLOW
+		thigh += glide * ride.tuck * drawn.thigh
+		shin += glide * ride.tuck * drawn.knee
 		thigh += up * (if side == -1 then rise.lead else rise.follow) + tuck * math.rad(88)
 		shin += up * (if side == -1 then rise.leadKnee else rise.followKnee) - tuck * math.rad(84)
 		if knee == nil then -- a leg of one piece points to where its foot would be
@@ -319,7 +331,7 @@ local function apply(runner: Runner, pose: StrideRules.Pose, cycle: RunCycle.Cyc
 		end
 		bend(hip, turn(usual * (if side == 1 then 1 - 0.35 * runner.vaulting else 1) + thigh, 0, pose.stanceRoll), own)
 		bend(knee, turn(folded + shin, 0, 0), own)
-		bend(ankle, turn(pose.knees + run * step.ankle - (air + hang) * math.rad(18) + up * rise.ankle, 0, 0), own)
+		bend(ankle, turn(pose.knees + run * step.ankle - (air + hang + glide) * math.rad(18) + up * rise.ankle, 0, 0), own)
 	end
 	leg(-1, joints.leftLeg, joints.leftKnee, joints.leftAnkle, cycle.left)
 	leg(1, joints.rightLeg, joints.rightKnee, joints.rightAnkle, cycle.right)
@@ -363,6 +375,7 @@ local function runnerOf(player: Player): Runner?
 		runner = {
 			character = character, root = root, humanoid = humanoid, joints = {}, lookAgainAt = 0, last = root.AssemblyLinearVelocity * FLAT, pull = Vector3.zero,
 			size = 1, run = 0, phase = 0, lead = 0, first = 1, leaping = 0, hanging = 0, hang = StrideRules.hang(Vector3.zero),
+			gliding = 0, glide = StrideRules.glide(-Vector3.zAxis, Vector3.zero, 2.5, 0), glideWay = root.CFrame.LookVector * FLAT,
 			latching = 0, latchAim = Vector3.new(0, 1, 0), drifting = 0, patting = 0,
 			sprint = 0, rising = 0, rose = false, floats = false, sink = 0, rise = StrideRules.rise(Vector3.zero, 9, 0, 0), loose = 0, tumble = nil, tumbledAt = 0, flying = 0, vaulting = 0, room = 1, giving = 0, loaded = 0, air = 0, fall = 0, landedAt = 0, landed = 0, puffAt = 0, sway = CargoSway.new(),
 			wind = newWind(root), state = "", posed = false, body = nil,
@@ -555,6 +568,17 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 		runner.hang = StrideRules.hang(seat * (edge - root.Position))
 	end
 	runner.hanging = towards(runner.hanging, if edge then 1 else 0, if edge then 24 else 11, deltaTime)
+	-- Under a trolley: the body looks along the line, whichever way the root is turned.
+	local lineWay, lineSpeed = SkyLook.rideOf(player, root)
+	if lineWay then
+		if runner.gliding < 0.05 then
+			runner.glideWay = lineWay
+		end
+		local turning = runner.glideWay:Lerp(lineWay, 1 - math.exp(-11 * deltaTime)) + lineWay:Cross(Vector3.yAxis) * 0.002 -- it has to turn round on one side
+		runner.glideWay = turning.Unit
+		runner.glide = StrideRules.glide(seat * runner.glideWay, if still then Vector3.zero else seat * runner.pull, GravityConfig.Line.Hang - TROLLEY_BAR, math.clamp(lineSpeed / GravityConfig.Line.Fast, 0, 1))
+	end
+	runner.gliding = towards(runner.gliding, if lineWay then 1 else 0, if lineWay then 13 else 9, deltaTime)
 
 	-- The harness: the hand brings the clip to the ring. With gravity DOWN it lets go of it again, with gravity UP it stays.
 	local latch = HarnessLook.holdOf(player)
@@ -596,7 +620,7 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 			end
 		end
 	end
-	local windy = (runner.dashing > 0.3 or runner.flying > 0.5 and velocity.Magnitude > WIND_SPEED) and not still and (isSelf or Quality.getLook().extras)
+	local windy = (runner.dashing > 0.3 or (runner.flying > 0.5 or runner.gliding > 0.5) and velocity.Magnitude > WIND_SPEED) and not still and (isSelf or Quality.getLook().extras)
 	for _, trail in runner.wind do
 		trail.Enabled = windy
 	end
@@ -607,7 +631,7 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 		dip = math.max(dip, BRACE_DIP * (1 - left / BRACE_SECONDS))
 	end
 	local share = if still then 0.35 else 1
-	local held = edge ~= nil or state == "ANCHORED" or state == "RIDING" or state == "RECOVERING"
+	local held = edge ~= nil or state == "ANCHORED" or state == "RIDING" or state == "RECOVERING" or state == "GLIDING"
 	CargoSway.step(runner.sway, cargo, seat * runner.pull * share, dip, deltaTime)
 	local motion: StrideRules.Motion = {
 		velocity = seat * velocity,
@@ -622,15 +646,15 @@ local function step(runner: Runner, player: Player, deltaTime: number, still: bo
 		giving = runner.giving,
 		loaded = if held then 0 else runner.loaded,
 	}
-	local any = runner.rising + runner.latching + runner.drifting + runner.patting + runner.run + runner.leaping + runner.hanging + runner.sprint + runner.flying + runner.vaulting + runner.giving + motion.loaded + dip + runner.dashing + strike
+	local any = runner.rising + runner.latching + runner.drifting + runner.patting + runner.run + runner.leaping + runner.hanging + runner.gliding + runner.sprint + runner.flying + runner.vaulting + runner.giving + motion.loaded + dip + runner.dashing + strike
 	if any > 0.01 or motion.pull.Magnitude > 4 or runner.body then
 		local cycle = RunCycle.pose(runner.phase, speed, runner.sprint, motion.loaded, if still then 1 else 0)
-		apply(runner, StrideRules.pose(motion), cycle, StrideRules.leap(velocity:Dot(floorUp), flat.Magnitude), runner.run * (1 - math.max(runner.vaulting, runner.hanging)), strike)
+		apply(runner, StrideRules.pose(motion), cycle, StrideRules.leap(velocity:Dot(floorUp), flat.Magnitude), runner.run * (1 - math.max(runner.vaulting, runner.hanging, runner.gliding)), strike)
 	else
 		rest(runner)
 	end
 	if isSelf then
-		local wanted = if still then 0 else StrideRules.field(velocity.Magnitude, runner.sprint, math.max(runner.flying, runner.hanging)) + (if dashes then DASH_FIELD else 0)
+		local wanted = if still then 0 else StrideRules.field(velocity.Magnitude, runner.sprint, math.max(runner.flying, runner.hanging, runner.gliding)) + (if dashes then DASH_FIELD else 0)
 		wide = towards(wide, wanted, if dashes then 13 else 4, deltaTime)
 	end
 end

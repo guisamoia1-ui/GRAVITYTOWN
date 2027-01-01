@@ -373,6 +373,81 @@
  ],
  "halls" : [
   {
+   "at" : [
+    82,
+    152.6,
+    -368
+   ],
+   "foot" : [
+    19,
+    40
+   ],
+   "line" : "HIGH",
+   "module" : "SkyDock",
+   "ward" : "BONDED_STORES",
+   "yaw" : 111.1
+  },
+  {
+   "at" : [
+    196,
+    163.5,
+    -420
+   ],
+   "foot" : [
+    9,
+    9
+   ],
+   "line" : "GROVE",
+   "module" : "SkyFork",
+   "ward" : "BONDED_STORES",
+   "yaw" : 0
+  },
+  {
+   "at" : [
+    294,
+    182.5,
+    -420
+   ],
+   "foot" : [
+    9,
+    9
+   ],
+   "line" : "POST",
+   "module" : "SkyPylon",
+   "ward" : "OBSERVATORY_QUAY",
+   "yaw" : 180
+  },
+  {
+   "at" : [
+    380,
+    192.8,
+    -420
+   ],
+   "foot" : [
+    19,
+    40
+   ],
+   "line" : "INSTITUTE",
+   "module" : "SkyDock",
+   "ward" : "OBSERVATORY_QUAY",
+   "yaw" : 264.7
+  },
+  {
+   "at" : [
+    236,
+    169,
+    -346
+   ],
+   "foot" : [
+    19,
+    40
+   ],
+   "line" : "BOND",
+   "module" : "SkyDock",
+   "ward" : "BONDED_STORES",
+   "yaw" : 211.2
+  },
+  {
    "air" : true,
    "at" : [
     440,
@@ -2776,6 +2851,27 @@
  ],
  "reserved" : [
   [
+   112.8,
+   -379.9,
+   5,
+   14,
+   111.1
+  ],
+  [
+   214.2,
+   -381.9,
+   5,
+   22,
+   211.2
+  ],
+  [
+   344.2,
+   -423.4,
+   5,
+   16,
+   264.7
+  ],
+  [
    440,
    -424,
    50,
@@ -3242,6 +3338,60 @@
    "wide" : 14
   }
  ],
+ "skyline" : {
+  "lines" : [
+   {
+    "from" : "HIGH",
+    "id" : "CHASM",
+    "sag" : [
+     5
+    ],
+    "to" : "GROVE"
+   },
+   {
+    "by" : [
+     "POST"
+    ],
+    "from" : "GROVE",
+    "id" : "STAR",
+    "sag" : [
+     4,
+     2.5
+    ],
+    "to" : "INSTITUTE"
+   },
+   {
+    "from" : "GROVE",
+    "id" : "STORES",
+    "sag" : [
+     3
+    ],
+    "to" : "BOND"
+   }
+  ],
+  "rings" : [
+   [
+    "CHASM",
+    38
+   ],
+   [
+    "CHASM",
+    100
+   ],
+   [
+    "STAR",
+    42
+   ],
+   [
+    "STAR",
+    124
+   ],
+   [
+    "STORES",
+    40
+   ]
+  ]
+ },
  "streets" : [
   {
    "by" : [],

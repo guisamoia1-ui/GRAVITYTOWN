@@ -30,7 +30,7 @@ local FADED = 0.55 -- of a sign on another level
 -- What lies over what.
 local ORDER = { grid = 1, shore = 2, land = 3, lowLine = 4, low = 5, line = 6, street = 7, stair = 8, track = 9, cover = 10, houseLine = 11, house = 12, dot = 13 }
 
-export type Sign = { at: Vector3, kind: "COUNTER" | "GATE" | "LOCKED" }
+export type Sign = { at: Vector3, kind: "COUNTER" | "GATE" | "LOCKED" | "DOCK" }
 export type PlanView = {
 	root: CanvasGroup,
 	resize: (self: PlanView, size: Vector2, scale: number, round: boolean) -> (),
@@ -127,7 +127,8 @@ function PlanView.new(parent: Instance): PlanView
 	local marked: Vector3? = nil
 	local places: { Sign } = {}
 
-	-- A counter is a brass disc with a parcel, a gate a small archway, a closed gate a padlock.
+	-- A counter is a brass disc with a parcel, a gate a small archway, a closed gate a padlock, the dock of a SkyLine a wheel
+	-- on a cable.
 	type Badge = { frame: CanvasGroup, kind: string }
 	local badges: { Badge } = {}
 	local function drawBadge(frame: CanvasGroup, kind: string)
@@ -143,6 +144,11 @@ function PlanView.new(parent: Instance): PlanView
 			BrassKit.round(BrassKit.box(frame, 4, 3.5, 7, 7, theme.teal, 3), 3)
 			BrassKit.box(frame, 4, 7, 7, 4, theme.teal, 3)
 			BrassKit.box(frame, 6, 6, 3, 5, theme.cream, 4)
+		elseif kind == "DOCK" then
+			BrassKit.disc(frame, half, half, half - 1, theme.teal, 2)
+			BrassKit.bar(frame, half, 5, 10, 1.6, 16, theme.gold, 3)
+			BrassKit.box(frame, half - 0.7, 5, 1.4, 4, theme.cream, 3)
+			BrassKit.disc(frame, half, 9.6, 2.1, theme.cream, 4)
 		else
 			BrassKit.disc(frame, half, half, half - 1, theme.wine, 2)
 			local shackle = BrassKit.box(frame, 5.5, 3.5, 4, 5, theme.wine, 3)

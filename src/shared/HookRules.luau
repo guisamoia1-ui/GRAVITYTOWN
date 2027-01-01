@@ -15,7 +15,7 @@ type Config = GravityConfig.HookConfig
 export type Side = { out: Vector3, along: Vector3, middle: Vector3, half: number } -- `middle` lies on the top edge
 export type Beam = { part: BasePart?, centre: Vector3, half: Vector3, top: number, bottom: number, sides: { Side } }
 export type Grip = { beam: Beam, out: Vector3, edge: Vector3, lip: Vector3, score: number }
-export type Target = { edge: Vector3, out: Vector3, lip: Vector3, landing: Vector3 }
+export type Target = { edge: Vector3, out: Vector3, lip: Vector3, landing: Vector3, line: string? } -- `line`: the edge is a ring under that SkyLine
 export type Refusal = "HOOK_AREA" | "HOOK_NONE" | "HOOK_FAR" | "HOOK_WALL"
 
 local UPRIGHT = 0.999

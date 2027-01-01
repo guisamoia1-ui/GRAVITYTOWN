@@ -2,14 +2,14 @@
 -- TraversalState: one avatar's movement state, stored in attributes on its HumanoidRootPart so that it
 -- replicates and rolls back. A new character starts with none, so death and respawn leave nothing behind.
 
-export type MovementState = "GROUNDED" | "FREE" | "ANCHORED" | "HOOKED" | "LEDGE" | "RIDING" | "RECOVERING"
+export type MovementState = "GROUNDED" | "FREE" | "ANCHORED" | "HOOKED" | "LEDGE" | "GLIDING" | "RIDING" | "RECOVERING"
 
 export type State = {
 	State: string,
-	AnchorId: string, -- "" when not anchored
-	HoldPoint: Vector3, -- where ANCHORED holds; in FREE the point behind the rail that is being vaulted, then VaultRules.wayDown; HOOKED: the lip; LEDGE: the landing (HookRules); else zero
+	AnchorId: string, -- "" when not anchored; GLIDING: the line; HOOKED: the line whose ring the hook has taken
+	HoldPoint: Vector3, -- where ANCHORED holds; in FREE the point behind the rail that is being vaulted, then VaultRules.wayDown; HOOKED: the lip; LEDGE: the landing (HookRules); GLIDING: how far along, how fast, the fork (SkyLine.Ride); else zero
 	AnchorReadyAt: number,
-	SeekUntil: number, -- 0 when no press is waiting for an anchor; HOOKED and LEDGE: when the hook gives up
+	SeekUntil: number, -- 0 when no press is waiting for an anchor; HOOKED and LEDGE: when the hook gives up; GLIDING: SkyLine.Ride.wait
 	Held: number, -- the buttons that were down on the previous step (PlayerInput.BITS)
 	RecoverUntil: number,
 	RecoverReadyAt: number,

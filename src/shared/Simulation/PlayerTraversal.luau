@@ -7,6 +7,7 @@
 --   ANCHORED    held at an anchor until the player lets go
 --   HOOKED      on the cable of the Gravity Hook, on the way to an edge (HookRules)
 --   LEDGE       brought over that edge; in UP held there until the player lets go
+--   GLIDING     under the trolley of a SkyLine, until it arrives or lets go (SkyLine)
 --   RIDING      held at a seat of a carriage until it has arrived (Carriage)
 --   RECOVERING  just returned to a checkpoint: held still for a moment, then control comes back
 
@@ -23,6 +24,7 @@ local GroundRun = require(script.Parent.Parent.GroundRun)
 local HookRules = require(script.Parent.Parent.HookRules)
 local LocalField = require(script.Parent.Parent.LocalField)
 local SideGravity = require(script.Parent.Parent.SideGravity)
+local SkyLine = require(script.Parent.Parent.SkyLine)
 local VaultRules = require(script.Parent.Parent.VaultRules)
 local WorldRegistry = require(script.Parent.Parent.WorldRegistry)
 local ZoneRules = require(script.Parent.Parent.ZoneRules)
@@ -255,11 +257,92 @@ local function fire(state: State, player: Player, root: BasePart, now: number, p
 		return reason
 	end
 	state.State = "HOOKED"
-	state.AnchorId = ""
+	state.AnchorId = target.line or ""
 	state.HoldPoint = target.lip
 	state.AirVelocity = target.out * -config.LedgeSpeed
 	state.SeekUntil = HookRules.deadline(now, config)
 	return nil
+end
+
+-- --- SkyLines ---------------------------------------------------------------------------------------------------------------
+
+local function keepRide(state: State, ride: SkyLine.Ride)
+	state.State, state.AnchorId = "GLIDING", ride.line.id
+	state.HoldPoint = Vector3.new(ride.s, ride.v, ride.code)
+	state.SeekUntil = ride.wait
+end
+
+-- The ride that an avatar is on, read back from its state; nil when there is no such line.
+function PlayerTraversal.rideOf(state: State): SkyLine.Ride?
+	local net = WorldRegistry.getLines()
+	local line = if net and state.State == "GLIDING" then net.byId[state.AnchorId] else nil
+	return if line then { line = line, s = state.HoldPoint.X, v = state.HoldPoint.Y, code = state.HoldPoint.Z, wait = state.SeekUntil } else nil
+end
+
+-- The dock where a press of the key that latches on begins a ride now, or nil and whether that is because its line is closed.
+function PlayerTraversal.findDock(position: Vector3): (SkyLine.Node?, boolean)
+	local config, net = GravityConfig.line(), WorldRegistry.getLines()
+	local dock = if config and net then SkyLine.dockAt(net, position, config) else nil
+	if dock == nil or #dock.lines == 0 then
+		return nil, false
+	end
+	local closed = WorldRegistry.isLineClosed(dock.lines[1].id)
+	return if closed then nil else dock, closed
+end
+
+-- Off the line, with what the momentum may keep.
+local function dropOff(state: State, root: BasePart, now: number, cooldown: number, config: GravityConfig.LineConfig)
+	local kept = SkyLine.keep(root.AssemblyLinearVelocity, config)
+	release(state, now, cooldown)
+	state.AirVelocity = kept * FLAT
+	root.AssemblyLinearVelocity = kept
+end
+
+-- One step under a trolley. False when it is over; then the step goes on as for any loose avatar. The body follows its place
+-- on the cable by velocity alone: what stands in the way stops it, and then it lets go.
+local function glide(state: State, humanoid: Humanoid, root: BasePart, now: number, deltaTime: number, stats: GearStats.Stats, config: GravityConfig.LineConfig): boolean
+	local ride = PlayerTraversal.rideOf(state)
+	if ride == nil then
+		dropOff(state, root, now, config.CooldownSeconds, config)
+		return false
+	end
+	local hang = Vector3.new(0, config.Hang, 0)
+	local position = root.Position
+	local behind = (SkyLine.place(ride.line, ride.s, ride.code, config) - hang - position).Magnitude
+	local clipping = math.abs(ride.v) < 1 and now < ride.wait
+	if behind > config.BreakStuds and not clipping then
+		dropOff(state, root, now, config.CooldownSeconds, config)
+		state.RejectReason, state.RejectAt = "LINE_BLOCKED", now
+		return false
+	elseif clipping and behind < config.ClipStuds then
+		ride.wait = now -- it hangs
+	end
+	local arrived: SkyLine.Node? = nil
+	if behind < (if clipping then config.ClipSlack else config.BreakStuds) then
+		local load = 1 - (1 - math.clamp(stats.CargoControl, 0, 1)) * config.LoadShare
+		arrived = SkyLine.advance(ride, humanoid.MoveDirection * FLAT, load, WorldRegistry.isLineClosed, now, deltaTime, config)
+	end
+	humanoid.WalkSpeed, humanoid.JumpPower = 0, 0
+	local point = SkyLine.place(ride.line, ride.s, ride.code, config) - hang
+	local wanted = (point - position) / deltaTime
+	local most = math.abs(ride.v) + config.ClipSpeed
+	if wanted.Magnitude > most then
+		wanted = wanted.Unit * most
+	end
+	if arrived then -- down on the platform, and the run goes on
+		release(state, now, config.CooldownSeconds)
+		local _, way = SkyLine.sample(ride.line, ride.s)
+		root.AssemblyLinearVelocity = (way * FLAT).Unit * (if ride.v < 0 then -config.EndSpeed else config.EndSpeed)
+		state.AirVelocity = root.AssemblyLinearVelocity
+		return false
+	end
+	if wanted.Y > 0.5 and humanoid.FloorMaterial ~= Enum.Material.Air then
+		wanted = Vector3.new(wanted.X, math.max(wanted.Y, LET_GO), wanted.Z) -- off the platform
+	end
+	keepRide(state, ride)
+	state.AirVelocity = wanted * FLAT
+	root.AssemblyLinearVelocity = wanted + Vector3.new(0, workspace.Gravity * deltaTime * 0.5, 0)
+	return true
 end
 
 -- One step on the hook. False when it is over; then the step goes on as for any loose avatar.
@@ -287,6 +370,17 @@ local function onCable(state: State, humanoid: Humanoid, root: BasePart, now: nu
 			end
 			root.AssemblyLinearVelocity = wanted + balance
 			return true
+		end
+		if state.AnchorId ~= "" then -- it was the ring of a SkyLine: the trolley takes over
+			local net, lines = WorldRegistry.getLines(), GravityConfig.line()
+			local line = if net then net.byId[state.AnchorId] else nil
+			if line == nil or lines == nil then
+				letGo(state, root, now, config.CooldownSeconds)
+				return false
+			end
+			local s = SkyLine.nearest(line, state.HoldPoint + Vector3.new(0, lines.Hang, 0))
+			keepRide(state, SkyLine.catch(line, s, velocity, state.AirVelocity, now, lines))
+			return glide(state, humanoid, root, now, deltaTime, stats, lines)
 		end
 		local landing = HookWorld.landing(state.HoldPoint, state.AirVelocity.Unit, config)
 		if landing == nil then -- the edge is gone
@@ -446,6 +540,7 @@ function PlayerTraversal.step(
 	local recoverPressed = pressed(PlayerInput.RECOVER_ACTION)
 	local hookPressed = pressed(PlayerInput.HOOK_ACTION)
 	local dashPressed = pressed(PlayerInput.DASH_ACTION)
+	local jumpPressed = bit32.btest(held, PlayerInput.JUMP_BIT) and not bit32.btest(state.Held, PlayerInput.JUMP_BIT)
 	state.Held = held
 	if hookPressed and not PlayerInput.isAllowed(player, PlayerInput.HOOK_ACTION) then
 		hookPressed = false
@@ -501,21 +596,25 @@ function PlayerTraversal.step(
 	-- The dash. It takes an avatar off a cable, a ledge or an anchor as well.
 	local dashConfig = GravityConfig.dash()
 	local floored = humanoid.FloorMaterial ~= Enum.Material.Air
-	if (floored and not pulledUp and now >= state.DashUntil) or state.State == "ANCHORED" or state.State == "LEDGE" then
+	if (floored and not pulledUp and now >= state.DashUntil) or state.State == "ANCHORED" or state.State == "LEDGE" or state.State == "GLIDING" then
 		state.DashSpent = 0
 	elseif pulledUp and dashConfig and now >= state.DashReadyAt + dashConfig.RechargeUp then
 		state.DashSpent = 0
 	end
 	if dashPressed and dashConfig then
-		local holds = state.State == "ANCHORED" or state.State == "LEDGE" or (floored and not pulledUp)
+		local holds = state.State == "ANCHORED" or state.State == "LEDGE" or state.State == "GLIDING" or (floored and not pulledUp)
 		local refusal = DashRules.refusal(now, state.DashReadyAt, state.DashSpent == 1, holds)
 		if refusal then
 			state.RejectReason, state.RejectAt = refusal, now
 		else
+			local ahead = root.CFrame.LookVector
+			if state.State == "GLIDING" and state.AirVelocity.Magnitude > 1 then
+				ahead = state.AirVelocity -- along the line
+			end
 			if state.State ~= "GROUNDED" and state.State ~= "FREE" then
 				release(state, now, stats.AnchorCooldown)
 			end
-			startDash(state, DashRules.way(humanoid.MoveDirection, root.CFrame.LookVector), now, dashConfig, floored and not pulledUp)
+			startDash(state, DashRules.way(humanoid.MoveDirection, ahead), now, dashConfig, floored and not pulledUp)
 		end
 	end
 	if dashConfig and state.DashUntil > now then
@@ -545,6 +644,32 @@ function PlayerTraversal.step(
 	if hook and (state.State == "HOOKED" or state.State == "LEDGE") and onCable(state, humanoid, root, now, deltaTime, pulledUp, stats, hook) then
 		TraversalState.write(root, state)
 		return
+	end
+
+	-- A SkyLine. The key of the anchors begins a ride on the platform of a dock and ends one anywhere, as the jump does.
+	local lines = GravityConfig.line()
+	if state.State == "GLIDING" then
+		if lines == nil then
+			release(state, now, stats.AnchorCooldown)
+		elseif anchorPressed or jumpPressed then
+			dropOff(state, root, now, lines.CooldownSeconds, lines)
+			anchorPressed = false
+		elseif glide(state, humanoid, root, now, deltaTime, stats, lines) then
+			TraversalState.write(root, state)
+			return
+		end
+	elseif lines and anchorPressed and state.State ~= "ANCHORED" then
+		local dock, closed = PlayerTraversal.findDock(root.Position)
+		if closed then
+			state.RejectReason, state.RejectAt, anchorPressed = "LINE_CLOSED", now, false
+		elseif dock and field then
+			state.RejectReason, state.RejectAt, anchorPressed = "LINE_FIELD", now, false
+		elseif dock and now >= state.AnchorReadyAt then
+			keepRide(state, SkyLine.board(dock, now, lines))
+			glide(state, humanoid, root, now, deltaTime, stats, lines)
+			TraversalState.write(root, state)
+			return
+		end
 	end
 
 	-- 4. Anchoring.

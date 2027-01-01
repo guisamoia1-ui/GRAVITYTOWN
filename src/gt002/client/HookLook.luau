@@ -200,7 +200,8 @@ local function show(rig: Rig, isSelf: boolean, deltaTime: number)
 		if state == "HOOKED" then
 			local lip, inwards = root:GetAttribute("GT_HoldPoint"), root:GetAttribute("GT_AirVelocity")
 			if typeof(lip) == "Vector3" and typeof(inwards) == "Vector3" then
-				rig.edge = HookRules.edgeOf(lip, inwards, FEET, config)
+				local onRing = root:GetAttribute("GT_AnchorId") ~= "" -- of a SkyLine (HookWorld)
+				rig.edge = if onRing then lip + Vector3.new(0, GravityConfig.Line.Hang - GravityConfig.Line.RingDrop - 0.9, 0) else HookRules.edgeOf(lip, inwards, FEET, config)
 			end
 			rig.bitten = false
 			if isSelf then

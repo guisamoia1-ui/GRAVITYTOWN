@@ -17,6 +17,10 @@ PlayerInput.LOCKS = { [PlayerInput.HOOK_ACTION] = "CanHook", [PlayerInput.DASH_A
 -- One bit for each action, so that one number remembers what was down on the previous step.
 PlayerInput.BITS = { [PlayerInput.ANCHOR_ACTION] = 1, [PlayerInput.RECOVER_ACTION] = 2, [PlayerInput.HOOK_ACTION] = 4, [PlayerInput.DASH_ACTION] = 8 }
 
+-- The jump of the engine's own controls (Space, button A, the button on a phone): on a line it lets go. Only read here.
+PlayerInput.JUMP_ACTION = "JumpAction"
+PlayerInput.JUMP_BIT = 16
+
 local ACTIONS = {
 	{ name = PlayerInput.ANCHOR_ACTION, keys = { Enum.KeyCode.E, Enum.KeyCode.ButtonX } },
 	{ name = PlayerInput.RECOVER_ACTION, keys = { Enum.KeyCode.R, Enum.KeyCode.DPadDown } },
@@ -82,9 +86,16 @@ function PlayerInput.isHeld(player: Player, name: string): boolean
 	return isDown(player, name) or isDown(player, PlayerInput.latchName(name))
 end
 
+local function jumps(player: Player): boolean
+	local contexts = player:FindFirstChild("InputContexts")
+	local context = contexts and contexts:FindFirstChild("CharacterContext")
+	local action = context and context:FindFirstChild(PlayerInput.JUMP_ACTION)
+	return action ~= nil and action:IsA("InputAction") and action:GetState() == true
+end
+
 -- Every action that is held now, as BITS.
 function PlayerInput.heldBits(player: Player): number
-	local held = 0
+	local held = if jumps(player) then PlayerInput.JUMP_BIT else 0
 	for name, bit in PlayerInput.BITS do
 		if PlayerInput.isHeld(player, name) then
 			held += bit

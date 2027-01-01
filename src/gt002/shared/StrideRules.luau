@@ -43,6 +43,8 @@ export type Rise = {
 }
 -- On a cable: the body turns to it, leans along it, and one arm points where it goes.
 export type Hang = { yaw: number, pitch: number, aim: Vector3 }
+-- Under the trolley of a SkyLine: both hands on its bar, the legs drawn up in front, the body swinging with the speed.
+export type Glide = { yaw: number, pitch: number, roll: number, left: Vector3, right: Vector3, tuck: number }
 
 local StrideRules = {}
 
@@ -57,6 +59,9 @@ local RUN_LEAN, SPRINT_LEAN = math.rad(11), math.rad(6)
 local THIGH = 0.95 -- studs, about as long as the shin
 local SOFT, HARD = 12, 55 -- studs/s of a landing that is not felt, and of one that bends the knees all the way
 local FLAT = Vector3.new(1, 0, 1)
+local SEAT = Vector3.new(0, -1, 0) -- where the body turns, from the middle of the avatar
+local SHOULDER = Vector2.new(1.1, 1.85) -- from there
+local GRIP_WIDE = 0.68
 
 function StrideRules.pose(motion: Motion): Pose
 	local ground = 1 - math.max(motion.flying, motion.vaulting, motion.leaping * 0.6, motion.rising or 0)
@@ -150,6 +155,23 @@ function StrideRules.hang(cable: Vector3): Hang
 	local pitch = -math.min(math.atan2(flat.Magnitude, math.max(way.Y, 0)) * 0.55, math.rad(38))
 	local body = CFrame.Angles(0, yaw, 0) * CFrame.Angles(pitch, 0, 0)
 	return { yaw = yaw, pitch = pitch, aim = body:VectorToObjectSpace(way) }
+end
+
+-- `way`: where the trolley goes, flat and unit, and `pull`: how its speed changes, studs/s^2, both seen from the avatar; `bar`:
+-- how high above the middle of the avatar the hands hold on; `speed`: 0 to 1.
+function StrideRules.glide(way: Vector3, pull: Vector3, bar: number, speed: number): Glide
+	local yaw = math.atan2(-way.X, -way.Z)
+	local along, aside = pull:Dot(way), pull:Dot(way:Cross(Vector3.yAxis))
+	-- A weight on a hook: it stays behind what picks up speed and swings ahead of what brakes.
+	local pitch = math.clamp(-along * LEAN_OF_PULL * 1.6 - speed * math.rad(7), -math.rad(24), math.rad(26))
+	local roll = -math.clamp(aside * ROLL_OF_PULL * 1.2, -StrideRules.MAX_ROLL, StrideRules.MAX_ROLL)
+	local body = CFrame.Angles(0, yaw, 0) * CFrame.Angles(pitch, 0, roll)
+	local turned = CFrame.Angles(0, yaw, 0)
+	local function arm(side: number): Vector3
+		local shoulder = SEAT + body * Vector3.new(side * SHOULDER.X, SHOULDER.Y, 0)
+		return body:VectorToObjectSpace((turned * Vector3.new(side * GRIP_WIDE, bar, 0) - shoulder).Unit)
+	end
+	return { yaw = yaw, pitch = pitch, roll = roll, left = arm(-1), right = arm(1), tuck = 0.75 + 0.25 * speed }
 end
 
 -- The turn that brings an arm which hangs down to this direction.

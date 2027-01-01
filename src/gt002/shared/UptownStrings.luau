@@ -14,6 +14,13 @@ local en: { [string]: string } = {
 	["board.syncing"] = "GRAVITY CLOCK",
 
 	["sign.safe"] = "SAFE ZONE  ·  GRAVITY STAYS DOWN",
+	["sign.sky.high"] = "SKYLINE  ·  HIGH SQUARE",
+	["sign.sky.institute"] = "SKYLINE  ·  INSTITUTE",
+	["sign.sky.bond"] = "SKYLINE  ·  BONDED STORES",
+	["sky.HIGH"] = "High Square",
+	["sky.INSTITUTE"] = "Gravity Institute",
+	["sky.BOND"] = "Bonded Stores",
+	["sky.GROVE"] = "Star Grove",
 	["sign.launch"] = "LAUNCH  ·  HOLD THE RAIL UNTIL UP",
 	["sign.gate"] = "LOWER PLATFORM",
 	["sign.bakery"] = "BAKERY",

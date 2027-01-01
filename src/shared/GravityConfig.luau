@@ -113,6 +113,39 @@ export type DashConfig = {
 	BlockedSpeed: number, -- slower than this after a moment: something solid is in the way, and it is over
 }
 
+-- The SkyLines, the cables between terraces (GT-M03-S02): see SkyLine.
+export type LineConfig = {
+	Enabled: boolean,
+	Hang: number, -- studs from the cable down to the middle of the avatar
+	Cruise: number, -- studs/s with nothing pressed ...
+	Fast: number, -- ... and with the stick pushed forwards
+	Gain: number, -- studs/s² up to either
+	Ease: number, -- and back down to the cruise
+	Brake: number, -- with the stick held back
+	HardBrake: number, -- the most that the end of a line or a sharp fork may ask for
+	PauseSeconds: number, -- it stands this long before it turns round
+	EndSpeed: number, -- at a dock
+	EndBrake: number, -- studs/s² with which it slows down for one
+	DoneStuds: number,
+	TurnSpeed: number, -- round the sharpest fork
+	CurveStuds: number, -- from a fork: where its curve begins
+	ForkStuds: number, -- from a fork: where a side may be chosen
+	CatchSpeed: number, -- least speed after the hook took a ring
+	ClipSpeed: number, -- studs/s with which an avatar is brought under its trolley
+	ClipSeconds: number, -- it has this long to get there
+	ClipStuds: number, -- nearer than this it hangs, and the ride begins
+	BreakStuds: number, -- further away than this something holds it back, and it lets go
+	ClipSlack: number, -- while it is still clipping in, the trolley only leaves with somebody who is this near
+	DockStuds: number, -- around the middle of a platform
+	DockHigh: number,
+	RingDrop: number, -- of a ring under the cable
+	KeepSpeed: number, -- of the momentum that stays after letting go
+	KeepRise: number,
+	KeepFall: number,
+	CooldownSeconds: number, -- until the next line or ring
+	LoadShare: number, -- how much of what a heavy cargo takes from the steering it also takes from these speeds
+}
+
 export type BoundsConfig = {
 	MinY: number,
 	MaxY: number,
@@ -273,6 +306,47 @@ GravityConfig.Dash = {
 	RechargeUp = 1.4,
 	BlockedSpeed = 8,
 } :: DashConfig
+
+GravityConfig.Line = {
+	Enabled = true,
+	Hang = 4.4,
+	Cruise = 40,
+	Fast = 54,
+	Gain = 22,
+	Ease = 10,
+	Brake = 42,
+	HardBrake = 90,
+	PauseSeconds = 0.35,
+	EndSpeed = 9,
+	EndBrake = 30,
+	DoneStuds = 0.6,
+	TurnSpeed = 20,
+	CurveStuds = 11,
+	ForkStuds = 75,
+	CatchSpeed = 12,
+	ClipSpeed = 24,
+	ClipSeconds = 1.1,
+	ClipStuds = 1.2,
+	BreakStuds = 4.5,
+	ClipSlack = 3.6,
+	DockStuds = 8.5,
+	DockHigh = 9,
+	RingDrop = 1.5,
+	KeepSpeed = 31,
+	KeepRise = 12,
+	KeepFall = 20,
+	CooldownSeconds = 0.6,
+	LoadShare = 0.4,
+} :: LineConfig
+
+-- nil closes every line; in Studio LineEnabled = false on ReplicatedStorage.GravityLab does it for a session.
+function GravityConfig.line(): LineConfig?
+	local on: any = GravityConfig.Line.Enabled
+	if RunService:IsStudio() and script.Parent:GetAttribute("LineEnabled") == false then
+		on = false
+	end
+	return if on then GravityConfig.Line else nil
+end
 
 -- The orbit stabilizer MK I: after a dash in the air whoever wears it falls, or rises, no faster than this for a breath.
 GravityConfig.Stabilizer = { FallSpeed = 9, RiseSpeed = 8 }
