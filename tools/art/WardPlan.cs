@@ -36,7 +36,7 @@ public class WardPiece
 }
 
 public class WardPoint { public string Kind, Id, Look; public double[] P; public double Yaw; public double[] S; public Dictionary<string, object> More = new Dictionary<string, object>(); }
-public class WardModule { public string Name; public double[] P; public double Yaw, Roll; /* around the axis it looks along: cliffs lean with the rim */ public double[] S = { 1, 1, 1 }; public string Swap = ""; public bool Live; /* drawn from the library, moved by the game: LiveProps.luau */ }
+public class WardModule { public string Name; public double[] P; public double Yaw, Roll; /* around the axis it looks along: cliffs lean with the rim */ public double[] S = { 1, 1, 1 }; public string Swap = "", Tint = ""; /* "#wall|#roof": what this one house is painted in */ public bool Live; /* drawn from the library, moved by the game: LiveProps.luau */ }
 public class WardGate { public bool Leap; /* only gravity carries through it: a shaft */ public string Id, From, To, License; public double[] A, B; public WardPiece Box; }
 public class WardPortal { public string Name; public double[] P; public double Yaw, Wide, High; } // yaw: looking out of the deck
 
@@ -738,16 +738,17 @@ public partial class WardPlan
     // What the client puts together by itself: which piece of the library stands where.
     public string PackJson(Func<string, string> swap)
     {
-        List<string> names = new List<string>(), swaps = new List<string>(); StringBuilder s = new StringBuilder(); double[] low = { 1e9, 1e9, 1e9 }, high = { -1e9, -1e9, -1e9 };
+        List<string> names = new List<string>(), swaps = new List<string>(), tints = new List<string>(); StringBuilder s = new StringBuilder(); double[] low = { 1e9, 1e9, 1e9 }, high = { -1e9, -1e9, -1e9 };
         foreach (WardModule m in Modules)
         {
             int n = names.IndexOf(m.Name); if (n < 0) { n = names.Count; names.Add(m.Name); } if (m.Live) continue; int w = 0; if (m.Swap != "") { w = swaps.IndexOf(m.Swap); if (w < 0) { w = swaps.Count; swaps.Add(m.Swap); } w++; }
-            if (s.Length > 0) s.Append(","); s.Append("[").Append(n + 1).Append(",").Append(N(m.P[0])).Append(",").Append(N(m.P[1])).Append(",").Append(N(m.P[2])).Append(",").Append(N(m.Yaw)); bool scaled = m.S[0] != 1 || m.S[1] != 1 || m.S[2] != 1 || m.Roll != 0;
-            if (scaled || w > 0) s.Append(",").Append(w); if (scaled) s.Append(",").Append(N(m.S[0])).Append(",").Append(N(m.S[1])).Append(",").Append(N(m.S[2])); if (m.Roll != 0) s.Append(",").Append(N(m.Roll)); s.Append("]");
+            if (s.Length > 0) s.Append(","); s.Append("[").Append(n + 1).Append(",").Append(N(m.P[0])).Append(",").Append(N(m.P[1])).Append(",").Append(N(m.P[2])).Append(",").Append(N(m.Yaw)); int tint = 0; if (m.Tint != "") { tint = tints.IndexOf(m.Tint); if (tint < 0) { tint = tints.Count; tints.Add(m.Tint); } tint++; } bool scaled = m.S[0] != 1 || m.S[1] != 1 || m.S[2] != 1 || m.Roll != 0 || tint > 0;
+            if (scaled || w > 0) s.Append(",").Append(w); if (scaled) s.Append(",").Append(N(m.S[0])).Append(",").Append(N(m.S[1])).Append(",").Append(N(m.S[2])); if (m.Roll != 0 || tint > 0) s.Append(",").Append(N(m.Roll)); if (tint > 0) s.Append(",").Append(tint); s.Append("]");
         }
         foreach (WardPiece p in Pieces) { if (!p.Solid) continue; double[] r = p.Reach(0); for (int a = 0; a < 3; a++) { low[a] = Math.Min(low[a], p.F.O[a] - r[a]); high[a] = Math.Max(high[a], p.F.O[a] + r[a]); } }
         foreach (string name in names.ToArray()) names.AddRange(ShapesOf(name));
-        List<string> q = new List<string>(); foreach (string name in names) q.Add(Q(name)); List<string> t = new List<string>(); foreach (string name in swaps) t.Add(swap(name));
-        return "{\"ward\":" + Q(Id) + ",\"low\":" + List(low) + ",\"high\":" + List(high) + ",\"modules\":[" + string.Join(",", q.ToArray()) + "],\"swaps\":[" + string.Join(",", t.ToArray()) + "],\"place\":[" + s + "]}";
+        List<string> q = new List<string>(); foreach (string name in names) q.Add(Q(name)); List<string> t = new List<string>(); foreach (string name in swaps) t.Add(swap(name)); List<string> c = new List<string>(); foreach (string name in tints) { List<string> both = new List<string>(); foreach (string hex in name.Split('|')) { double[] rgb = Rgb(hex); both.Add("[" + N(rgb[0]) + "," + N(rgb[1]) + "," + N(rgb[2]) + "]"); } c.Add("[" + string.Join(",", both.ToArray()) + "]"); }
+        return "{\"ward\":" + Q(Id) + ",\"low\":" + List(low) + ",\"high\":" + List(high) + ",\"modules\":[" + string.Join(",", q.ToArray()) + "],\"swaps\":[" + string.Join(",", t.ToArray()) + "],\"tints\":[" + string.Join(",", c.ToArray()) + "],\"place\":[" + s + "]}";
     }
+    public static double[] Rgb(string hex) { return new double[] { Convert.ToInt32(hex.Substring(1, 2), 16), Convert.ToInt32(hex.Substring(3, 2), 16), Convert.ToInt32(hex.Substring(5, 2), 16) }; }
 }

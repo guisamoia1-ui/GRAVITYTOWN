@@ -76,65 +76,49 @@ def orbit_fountain():
         o = band(m, 17.75, [("Paint", [(0.5, 2.62), (-0.8, 2.62)])], arc, ao=False)[0]
         m.tint(o, lambda p: "#4a3a2c")
         flowers_ring(m, 17.6, 2.85, a - 15, a + 15, 6, HYDRANGEA if i % 2 else (BLUES + WHITES[:1]), seed=i * 7, wide=1.05, leaves=7, heads=5, head=0.78)
-    # two drums, each with its bowl; the water falls from one to the next
-    tier(m, 10.4, 1.0, 4.9, 34)
-    disc(m, "Water", 6.4, 9.9, 4.62, 36)
-    tier(m, 6.0, 4.4, 8.6, 26)
-    disc(m, "Water", 1.4, 5.5, 8.3, 28)
-    curtain(m, 10.95, 4.9, 1.5, [(a + 4, a + 38) for a in range(0, 360, 45)])
-    curtain(m, 6.55, 8.6, 4.62, [(a + 5, a + 53) for a in range(0, 360, 60)])
-    for i in range(8):  # ribs of brass on the lower drum show between the sheets
-        cube(m, BRASS, around(i * 45 - 1, 10.45, 2.85), (0.9, 0.35, 2.5), skip="btd", ao=False)
-    # foam where the water lands
-    for r, z in ((11.55, 1.56), (7.15, 4.68)):
-        o = disc(m, "Fall", r - 0.35, r + 0.55, z, 28)
+    # a low drum with its bowl. All of it stays under the eyes of who arrives: the palace, the Heart and the tower of the globe
+    # are seen over it (board GT-S061-V02, ARRIVAL; camera C01)
+    tier(m, 8.6, 1.0, 3.6, 34)
+    disc(m, "Water", 1.4, 8.1, 3.35, 32)
+    curtain(m, 9.15, 3.6, 1.5, [(a + 4, a + 38) for a in range(0, 360, 45)])
+    for i in range(8):  # ribs of brass on the drum show between the sheets
+        cube(m, BRASS, around(i * 45 - 1, 8.65, 2.25), (0.9, 0.35, 1.6), skip="btd", ao=False)
+    o = disc(m, "Fall", 9.4, 10.4, 1.56, 28)  # foam where the water lands
     # the pedestal: a chalice of ivory and brass with four claws
-    m.lathe(TRIM, [(2.7, 8.2), (2.7, 8.7), (2.1, 9.0), (1.45, 9.5), (1.2, 10.4)], (0, 0, 0), 20, smooth=50)
-    m.lathe(BRASS, [(1.2, 10.4), (1.6, 10.55), (1.6, 10.9), (1.2, 11.05)], (0, 0, 0), 20, smooth=50, ao=False)
-    m.lathe(TRIM, [(1.2, 11.05), (1.3, 12.2), (2.1, 13.2), (3.0, 13.7), (3.2, 14.05)], (0, 0, 0), 20, smooth=60)
-    m.lathe(BRASS, [(3.2, 14.05), (3.35, 14.2), (3.2, 14.45), (2.7, 14.45), (0, 14.0)], (0, 0, 0), 20, smooth=50, ao=False)
-    c = (0, 0, 18.6)
-    # the sphere: clear glass, a star of light inside, thin lines of light on its shell
-    m.ball("Glass", c, 4.5, 20, 12)
-    v, f = [], []
-    for i, (a, b) in enumerate(((0, 3.9), (45, 1.25), (90, 3.9), (135, 1.25), (180, 3.9), (225, 1.25), (270, 3.9), (315, 1.25))):
-        v.append((math.cos(math.radians(a)) * b, math.sin(math.radians(a)) * b))
+    m.lathe(TRIM, [(2.9, 3.2), (2.9, 3.6), (2.2, 3.8), (1.6, 4.1), (1.5, 4.4), (2.2, 4.9)], (0, 0, 0), 20, smooth=50)
+    m.lathe(BRASS, [(2.2, 4.9), (2.45, 5.0), (2.3, 5.25), (0, 5.0)], (0, 0, 0), 20, smooth=50, ao=False)
+    c = (0, 0, 6.9)
+    # the sphere: clear glass, a star of light inside
+    m.ball("Glass", c, 2.5, 18, 10)
+    v = [(math.cos(math.radians(a)) * b, math.sin(math.radians(a)) * b) for a, b in ((0, 2.2), (45, 0.75), (90, 2.2), (135, 0.75), (180, 2.2), (225, 0.75), (270, 2.2), (315, 0.75))]
     for turn_ in (0, 90):
-        pts = [Vector((x, 0, z)) for x, z in v] + [Vector((0, 0.8, 0)), Vector((0, -0.8, 0))]
+        pts = [Vector((x, 0, z)) for x, z in v] + [Vector((0, 0.5, 0)), Vector((0, -0.5, 0))]
         q = Matrix.Translation(c) @ Matrix.Rotation(math.radians(turn_), 4, "Z")
         m.mesh("GlowTeal", [q @ p for p in pts], [(i, (i + 1) % 8, 9) for i in range(8)] + [((i + 1) % 8, i, 8) for i in range(8)], ao=False)
-    m.ball("GlowTeal", c, 1.7, 12, 8, ao=False)
-    t = 0.09
-    for lean, towards in ((90, 0), (90, 90), (0, 0)):
-        band(m, 4.42, [("GlowTeal", [(t, -t), (t, t), (-t, 0), (t, -t)])], circle(28), matrix=tilt(c, lean, towards), ao=False)
+    m.ball("GlowTeal", c, 1.15, 12, 8, ao=False)
     for i in range(4):
         q = around(45 + i * 90)
-        pts = [q @ Vector((0, -r, z)) for r, z in ((2.7, 14.3), (3.6, 14.9), (4.0, 15.9), (4.35, 16.9))]
-        m.sweep(BRASS, pts, [(-0.28, -0.12), (0.28, -0.12), (0.28, 0.16), (-0.28, 0.16)], up=q.to_3x3() @ Vector((0, 1, 0.4)), ao=False)
-    # the three orbits, each with its small world
-    for r, w, h, lean, towards, moon in ((8.05, 1.35, 1.7, 21, 205, 70), (7.7, 1.15, 1.6, 57, 340, 200), (7.25, 1.05, 1.5, 68, 95, 320)):
+        m.sweep(BRASS, [q @ Vector((0, -r, z)) for r, z in ((1.9, 5.1), (2.35, 5.5), (2.55, 6.2), (2.6, 7.0))], [(-0.2, -0.1), (0.2, -0.1), (0.2, 0.12), (-0.2, 0.12)], up=q.to_3x3() @ Vector((0, 1, 0.4)), ao=False)
+    # one broad orbit with its two small worlds, and a slender one
+    for r, w, h, lean, towards, moons in ((7.0, 1.15, 1.25, 11, 100, (40, 205)), (5.1, 0.5, 0.6, 15, 290, (330,))):
         orbit(m, c, r, w, h, lean, towards, 40, stone=IVORY)
-        q = tilt(c, lean, towards) @ Matrix.Translation(polar(r, moon))
-        m.ball(BRASS, tuple(q.to_translation()), 1.05, 10, 7, ao=False)
+        for moon in moons:
+            m.ball(BRASS, tilt(c, lean, towards) @ polar(r, moon), 0.9 if r > 6 else 0.5, 10, 7, ao=False)
     solid_wall(m, 17.75, 2.6, 0, 2.05, n=16)
-    solid_drum(m, 11.0, 0, 4.7)
-    solid_drum(m, 6.6, 4.7, 8.5)
-    solid(m, (0, 0, 11.2), (4.4, 4.4, 5.6), 45)
-    solid(m, c, (7.6, 7.6, 7.8))
+    solid_drum(m, 9.2, 0, 3.5)
+    solid(m, (0, 0, 5.6), (5.0, 5.0, 6.4))
     for i in range(8):
         solid(m, polar(17.7, i * 45, 1.6), (3.4, 3.0, 3.2), i * 45)
     m.save(reach=9, ao=0.6, preview=[((-16, -44, 13), (0, 0, 10), 32), ((10, -27, 7), (0, -4, 9), 28)])
 
     def simple(f):
         f.lathe(STONE, [(19, 0), (19, 2.05), (16.6, 2.05), (16.6, 1.5)], (0, 0, 0), 24, smooth=30)
-        f.lathe("Water", [(16.6, 1.5), (10.6, 1.5)], (0, 0, 0), 24)
-        f.lathe("Fall", [(11.4, 1.5), (11.1, 4.9)], (0, 0, 0), 16, smooth=60)
-        f.lathe("Water", [(11.1, 4.9), (6.8, 4.7)], (0, 0, 0), 16)
-        f.lathe("Fall", [(6.9, 4.7), (6.7, 8.6)], (0, 0, 0), 12, smooth=60)
-        f.lathe(STONE, [(6.7, 8.6), (2, 8.6), (1.3, 10.5), (3.2, 13.5), (0, 13.5)], (0, 0, 0), 12, smooth=40)
-        f.tint(f.ball("Paint", c, 4.4, 12, 8), lambda p: "#9fdfe6")
-        for r, lean, towards in ((8.05, 21, 205), (7.7, 57, 340), (7.25, 68, 95)):
-            band(f, r, [(BRASS, [(0.6, -0.75), (0.6, 0.75)]), (STONE, [(0.6, 0.75), (-0.6, 0.75), (-0.6, -0.75), (0.6, -0.75)])], circle(20), matrix=tilt(c, lean, towards))
+        f.lathe("Water", [(16.6, 1.5), (9, 1.5)], (0, 0, 0), 24)
+        f.lathe("Fall", [(9.7, 1.5), (9.3, 3.6)], (0, 0, 0), 16, smooth=60)
+        f.lathe("Water", [(9.3, 3.6), (2, 3.4)], (0, 0, 0), 16)
+        f.lathe(STONE, [(2.9, 3.4), (1.5, 4.2), (2.4, 5.1), (0, 5.1)], (0, 0, 0), 10, smooth=40)
+        f.tint(f.ball("Paint", c, 2.4, 10, 7), lambda p: "#9fdfe6")
+        band(f, 7.0, [(BRASS, [(0.55, -0.6), (0.55, 0.6)]), (STONE, [(0.55, 0.6), (-0.55, 0.6), (-0.55, -0.6), (0.55, -0.6)])], circle(20), matrix=tilt(c, 11, 100))
     far("OrbitFountain", simple, preview=[((-16, -60, 18), (0, 0, 10), 32)])
 
 

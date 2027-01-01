@@ -321,6 +321,17 @@ function UptownArt.reliefs(): ({ string }, { [string]: Surface })
 	return list, index.reliefs
 end
 
+-- Paints one clone of a mesh: its shape and the shadows in its vertices stay shared with all the others. A picture would
+-- hide the colour, so the part gives its own up; the relief of its family still gives it joints and tiles.
+function UptownArt.paint(part: MeshPart, color: Color3)
+	local family = part:GetAttribute("Relief")
+	local surface = if type(family) == "string" then index.reliefs[family] else nil
+	local shade = surface and surface.shade or 1
+	part.TextureContent = Content.none
+	part.Color = Color3.new(color.R * shade, color.G * shade, color.B * shade)
+	part:SetAttribute("Painted", true)
+end
+
 -- The pixels of a texture of the place. Yields.
 function UptownArt.pixels(name: string): (buffer, Vector2)
 	return ArtDecoder.texture(readBlob(`t.{name}`, index.textures[name]), breathe)

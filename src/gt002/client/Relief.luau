@@ -13,6 +13,7 @@ local Quality = require(script.Parent.Quality)
 local UptownArt = require(script.Parent.UptownArt)
 
 local ATTRIBUTE = "Relief" -- on a part: its family (UptownArt.buildPart)
+local PAINTED = "Painted" -- on a part: it has a colour of its own (UptownArt.paint), with maps and without
 local NAME = "ReliefMaps"
 local START_SECONDS = 1.5 -- after the town is ready
 local METAL_POINTS = 4 -- how metallic a family is, the same everywhere: the smallest picture will do
@@ -40,14 +41,15 @@ function Relief.refresh(part: Instance)
 	end
 	local look = if wanted() then looks[family] else nil
 	local now = part:FindFirstChild(NAME)
+	local shaded = shades[family] and not part:GetAttribute(PAINTED)
 	if look and now == nil then
-		if shades[family] then
+		if shaded then
 			(part :: BasePart).Color = shades[family]
 		end
 		look:Clone().Parent = part
 	elseif look == nil and now then
 		now:Destroy()
-		if shades[family] then
+		if shaded then
 			(part :: BasePart).Color = Color3.new(1, 1, 1)
 		end
 	elseif look == nil and wanted() then

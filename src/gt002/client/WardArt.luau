@@ -39,7 +39,12 @@ local END_STUDS = { LOW = 110, BALANCED = 155, HIGH = 200 }
 local SWAP_SECONDS = 0.05 -- the old shape stays until the new one is on the screen
 local SMALL_BUDGET = 0.0015 -- seconds of a frame for street furniture that comes or goes
 local FITTED = { "^House", "^Shell" } -- what loses its shutters and rails with the distance; a lighthouse keeps its stripes
-local HOUSES = { "^House", "^V[ABCDT]%d$" } -- drawn as long as their ward is
+local HOUSES = { "^House", "^V[ABCDET]%d$" } -- drawn as long as their ward is
+-- What of a house is painted in the colours of its own (the palettes of isle.json): one shape, many houses.
+local VILLA = { "^V[ABCDET]%d" }
+local WALLS, ROOFS = { Plasters = true }, { HouseRoofs = true, RoofPaint = true }
+local TILES = 1.42
+local PLAIN_TINT: Tint = { wall = Color3.new(1, 1, 1), roof = Color3.fromRGB(58, 128, 132) } -- FarArt.OwnRoof
 local GRAND_STUDS = 24 -- a thing this large belongs to the view of the city: drawn as long as its ward is, like the houses
 local NO_SHADOW = { Lights = true, DomeGlass = true, Metals = true, Bronzes = true, Glazing = true, Foliage = true, DetailStreet = true, Leaves = true, Shade = true }
 local TREES = { "^Tree", "^Wild[^RF]", "^WildRose" } -- small, but a street without the shade of its trees looks like a table with models on it
@@ -47,7 +52,8 @@ local SIMPLE = "Far" -- after the name of a tree: the shape it has beyond the re
 local MID = "Mid" -- after the name of a house or a landmark
 local TREE_SHADOW = { Paint = true, Woods = true } -- the dark heart of its crown, and the trunk
 
-type Pack = { ward: string, modules: { string }, place: { { number } } }
+type Pack = { ward: string, modules: { string }, place: { { number } }, tints: { { { number } } }? }
+type Tint = { wall: Color3, roof: Color3 }
 type Small = { parts: { BasePart }, simple: { BasePart }?, groups: { [string]: any }, position: Vector3, shown: boolean }
 type Large = { levels: { { BasePart } }, limits: { { [string]: number } }, frame: CFrame, half: Vector3, level: number }
 type State = {
@@ -198,14 +204,28 @@ local function isSmall(name: string): boolean
 	return true
 end
 
+-- The tiles of a roof take light away: up close its colour is painted brighter, so that it looks as it does from afar.
+local function brighter(color: Color3): Color3
+	return Color3.new(math.min(1, color.R * TILES), math.min(1, color.G * TILES), math.min(1, color.B * TILES))
+end
+
 -- Puts clones of a model at `frame`, stretched by `size`. Returns them. Small things cast no shadow, and of a house only
 -- its big surfaces do: the rest would cost a draw call each for a shadow nobody can tell apart.
-local function put(name: string, frame: CFrame, size: Vector3, parent: Instance?, small: boolean): { BasePart }
+local function put(name: string, frame: CFrame, size: Vector3, parent: Instance?, small: boolean, tint: Tint?): { BasePart }
 	local parts, tree = {}, isOne(name, TREES) and string.sub(name, -#SIMPLE) ~= SIMPLE
 	local whole = small or not isOne(name, FITTED)
 	local groups = (UptownArt.info(name) :: any).groups
+	local own, distant = if isOne(name, VILLA) then tint or PLAIN_TINT else nil, string.sub(name, -#SIMPLE) == SIMPLE
 	for _, mesh in UptownArt.getMeshes(name) do
 		local part = mesh:Clone()
+		if own then
+			local group = string.gsub(part.Name, "%d+$", "")
+			if ROOFS[group] then
+				UptownArt.paint(part, if distant then own.roof else brighter(own.roof))
+			elseif WALLS[group] or (distant and group == "Paint") then
+				UptownArt.paint(part, own.wall)
+			end
+		end
 		part.Size *= size
 		part.CFrame = frame * CFrame.new(mesh.Position * size)
 		if (small and not (tree and TREE_SHADOW[part.Name])) or NO_SHADOW[part.Name] then
@@ -262,11 +282,11 @@ local function remove(state: State)
 end
 
 -- The other shapes of a house or a landmark that already stands, out of the world until somebody is far enough away.
-local function addShapes(state: State, name: string, frame: CFrame, size: Vector3, parts: { BasePart })
+local function addShapes(state: State, name: string, frame: CFrame, size: Vector3, parts: { BasePart }, tint: Tint?)
 	local levels, limits = { parts }, {}
 	for _, other in { { MID, MID_STUDS }, { SIMPLE, END_STUDS } } :: { { any } } do
 		if table.find(state.pack.modules, name .. other[1]) then
-			local shape = put(name .. other[1], frame, size, nil, false)
+			local shape = put(name .. other[1], frame, size, nil, false, tint)
 			for _, part in shape do
 				part:SetAttribute(LookControl.AWAY, true)
 			end
@@ -301,19 +321,25 @@ local function place(state: State)
 	folder.Parent = workspace:WaitForChild("WardDress")
 	state.folder = folder
 	local ok, message = pcall(function()
+		local tints: { Tint } = {}
+		for _, both in state.pack.tints or {} do
+			local w, r = both[1], both[2]
+			table.insert(tints, { wall = Color3.fromRGB(w[1], w[2], w[3]), roof = Color3.fromRGB(r[1], r[2], r[3]) })
+		end
 		put(shellOf(state), CFrame.identity, Vector3.one, folder, false)
 		for _, entry in state.pack.place do
 			local name = state.pack.modules[entry[1]]
 			local frame = CFrame.new(entry[2], entry[3], entry[4]) * CFrame.Angles(0, math.rad(entry[5]), math.rad(entry[10] or 0))
 			local size = if entry[7] then Vector3.new(entry[7], entry[8], entry[9]) else Vector3.one
 			local small = isSmall(name)
-			local parts = put(name, frame, size, folder, small)
+			local tint = tints[entry[11] or 0]
+			local parts = put(name, frame, size, folder, small, tint)
 			if small then
 				local other = name .. SIMPLE
 				local simple = if table.find(state.pack.modules, other) then put(other, frame, size, nil, true) else nil
 				table.insert(state.small, { parts = parts, simple = simple, groups = (UptownArt.info(name) :: any).groups, position = frame.Position, shown = true })
 			else
-				addShapes(state, name, frame, size, parts)
+				addShapes(state, name, frame, size, parts, tint)
 			end
 			UptownArt.breathe()
 		end

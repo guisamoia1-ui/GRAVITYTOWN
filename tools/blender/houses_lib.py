@@ -3,7 +3,7 @@ with real openings, mouldings and green, and the far one (`Paint` only) with the
 
 Frame: x right, y back, z up; the front face is y = 0 and looks along -y; walls go down to z = -9 as a plain stone foundation.
 A wall is seen from outside, from a (left) to b (right). An opening has u (studs to the right of the middle of the wall) and z (its
-foot above the foot of the wall). Families used: Plasters, TrimStones, PaleStones, Roofs, Bronzes, Lights, Paint, Leaves."""
+foot above the foot of the wall). Families used: Plasters, TrimStones, PaleStones, HouseRoofs, Bronzes, Lights, Paint, Leaves."""
 import math
 import os
 import random
@@ -13,13 +13,18 @@ from kit import *
 from mathutils.geometry import delaunay_2d_cdt
 
 HEX = {"Ivory": "#ecdfc6", "IvorySand": "#e3cfa9", "IvoryBlush": "#e4c6b0", "IvoryStone": "#e2d6bd", "WhiteStone": "#eae1cf", "WhiteAshlar": "#d3c8b2",
-       "RoofTeal": "#2f7577", "RoofBlue": "#46708a", "BrassMetal": "#b78d4a", "CopperMetal": "#a0673c", "EnamelTeal": "#2c5750"}
-ROOF, BLUE = "RoofTeal", "RoofBlue"
+       "RoofTeal": "#2f7577", "RoofBlue": "#46708a", "RoofTint": "#dadad6", "BrassMetal": "#b78d4a", "CopperMetal": "#a0673c", "EnamelTeal": "#2c5750"}
+ROOF = BLUE = "RoofTint"  # pale: every house wears the roof colour of its ward (UptownArt.paint, FarArt.Painted)
 PINK, WHITE, VIOLET, YELLOW = ("#ee8fb0", "#f5b3c8", "#e56f9c"), ("#fbf7ec", "#f3ecd8", "#ffffff"), ("#b98dd6", "#cfa9e6", "#a274c9"), ("#f6cf5a", "#f3dd8a", "#eebb3c")
 GLASS = (("#8fcfd2", "#235d69"), ("#7cc0c8", "#1c5361"), ("#a6dadb", "#2f6d78"))
 WOOD, WOOD_DARK, SOIL = "#94683f", "#6b4a30", "#4a3a2c"
 BASE = -9.0
 WARM = (1.0, 0.93, 0.82)
+
+
+def paint(colour):
+    """Which of the two painted materials of a far model: its roofs are apart from all the rest."""
+    return "RoofPaint" if colour == ROOF else "Paint"
 
 
 # --- openings: plain records that House.wall cuts and dresses ---------------------------------------------------------------------
@@ -164,7 +169,7 @@ class House:
         return self.count
 
     def far(self, verts, faces, colour, ao=True):
-        return self.f.mesh("Paint", verts, faces, colour=HEX.get(colour, colour), ao=ao)
+        return self.f.mesh(paint(colour), verts, faces, colour=HEX.get(colour, colour), ao=ao)
 
     def far_box(self, x0, x1, y0, y1, z0, z1, colour, skip="d"):
         self.f.box("Paint", ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), (x1 - x0, y1 - y0, z1 - z0), skip=skip, colour=HEX.get(colour, colour))
@@ -714,7 +719,7 @@ class House:
             v = [(x, -over + (long + 2 * over) * j / k, h) for x, h in p for j in range(k + 1)]
             f = [(i * (k + 1) + j, i * (k + 1) + j + 1, (i + 1) * (k + 1) + j + 1, (i + 1) * (k + 1) + j) for i in range(len(p) - 1) for j in range(k)]
             f = [q[::-1] for q in f]
-            o = model.mesh("Paint" if far else mat, v, f, smooth=60, **(dict(colour=HEX[mat]) if far else {}))
+            o = model.mesh(paint(mat) if far else mat, v, f, smooth=60, **(dict(colour=HEX[mat]) if far else {}))
             o.data.transform(frame)
         for y in (-over, long):
             v = [(x * 0.99, y + d, h - 0.05) for x, h in line for d in (0, over)]
@@ -768,7 +773,7 @@ class House:
             k = 8 if r > 2.7 else 6
             if drum:
                 self.f.lathe("Paint", [(r, 0), (r, drum)], at, k, arc, smooth=50, colour=HEX.get(stone or "IvoryStone"))
-            self.f.lathe("Paint", [(r + 0.2, drum), (r * 0.8, base + rise * 0.62), (0, base + rise)], at, k, arc, smooth=70, colour=HEX[mat])
+            self.f.lathe(paint(mat), [(r + 0.2, drum), (r * 0.8, base + rise * 0.62), (0, base + rise)], at, k, arc, smooth=70, colour=HEX[mat])
         if solid and half is None:
             q = r * 0.84
             self.solid(x - q, x + q, y - q, y + q, z, z + base + rise * 0.42)
@@ -788,7 +793,7 @@ class House:
         if finial:
             self.finial((x, y, z + rise - 0.1), max(0.26, r * 0.1))
         if far:
-            self.f.lathe("Paint", ([(0, 0)] if r > 3 else []) + [(r, 0)] + ([(r * 0.62, rise * 0.32)] if flare else []) + [(0, rise)], (x, y, z), min(sides, 8), (off, off + 360), smooth=30, colour=HEX[mat])
+            self.f.lathe(paint(mat), ([(0, 0)] if r > 3 else []) + [(r, 0)] + ([(r * 0.62, rise * 0.32)] if flare else []) + [(0, rise)], (x, y, z), min(sides, 8), (off, off + 360), smooth=30, colour=HEX[mat])
         if solid:
             q = r * 0.66
             self.solid(x - q, x + q, y - q, y + q, z, z + rise * 0.3)

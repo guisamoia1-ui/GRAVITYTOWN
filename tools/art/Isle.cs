@@ -214,10 +214,17 @@ public partial class Isle
     void RowsOf(IsleNode n) { foreach (object item in List(n.O, "lots")) { Dictionary<string, object> o = (Dictionary<string, object>)item; IsleLine rim = RimOf(n, n.R); Func<double, double> at = delegate(double g) { return ((-g / 360 % 1) + 1) % 1 * rim.Length; }; double a = at(Num(o, "to", 0)), b = at(Num(o, "from", 360) + 1e-6); if (b <= a) b += rim.Length; IsleLine twice = rim; if (b > rim.Length) { twice = new IsleLine(); for (int t = 0; t < 2; t++) foreach (double[] p in rim.P) twice.Add(p[0], p[1], p[2]); } Row(twice, 1, Num(o, "set", 0.5), a, b, o, n.Ward, n, n.Id); } }
     void Row(IsleLine line, double side, double half, double from, double to, Dictionary<string, object> o, string ward, object mine, string name)
     {
-        object[] pool = List(o, "pool"); double gap = Num(o, "gap", 1.2), at = from; int n = 0, seed = name.Length * 13 + (int)(from * 7) + (int)Num(o, "seed", 0), last = -1;
+        object[] pool = List(o, "pool"); double gap = Num(o, "gap", 1.2), at = from; int n = 0, seed = name.Length * 13 + (int)(from * 7) + (int)Num(o, "seed", 0);
         while (at < to)
         {
-            int pick = (int)(Hash(seed + n * 3.7, side) * pool.Length); if (pick == last) pick = (pick + 1) % pool.Length; IsleLot l = null; for (int q = 0; q < pool.Length && l == null; q++) { string type = (string)pool[(pick + q) % pool.Length]; double[] size = Villa.Size(type); if (at + size[0] > to + 1) continue; l = Put(line, at + size[0] / 2, side, half, size[0], size[1], ward, type, mine, Math.Min(0.4, gap)); if (l != null) { double lift = Num(o, "lift", 0); l.Y += lift; Spots[Spots.Count - 1].Y += lift; last = (pick + q) % pool.Length; at += size[0] + gap * (0.6 + 0.8 * Hash(n, seed)); n++; } } if (l == null) at += 2.5;
+            // the house least like the ones around it: no neighbour of the same make, nor two alike roofs side by side
+            double[] here = line.At(at + 8); string[] kinds = new string[pool.Length]; double[] alike = new double[pool.Length]; for (int q = 0; q < pool.Length; q++)
+            {
+                kinds[q] = (string)pool[q]; alike[q] = 0.9 * Hash(seed + n * 3.7 + q * 1.3, side + q); string roof = Villa.Kinds[kinds[q]].Roof;
+                foreach (IsleLot near in Lots) { double away = Math.Sqrt(Math.Pow(near.X - here[0], 2) + Math.Pow(near.Z - here[2], 2)); if (near.Type == kinds[q] && away < 90) alike[q] += 4 * (1 - away / 90); else if (away < 34 && Villa.Kinds.ContainsKey(near.Type) && Villa.Kinds[near.Type].Roof == roof) alike[q] += 0.7; }
+            }
+            Array.Sort(alike, kinds); IsleLot l = null;
+            for (int q = 0; q < kinds.Length && l == null; q++) { double[] size = Villa.Size(kinds[q]); if (at + size[0] > to + 1) continue; l = Put(line, at + size[0] / 2, side, half, size[0], size[1], ward, kinds[q], mine, Math.Min(0.4, gap)); if (l != null) { double lift = Num(o, "lift", 0); l.Y += lift; Spots[Spots.Count - 1].Y += lift; at += size[0] + gap * (0.6 + 0.8 * Hash(n, seed)); n++; } } if (l == null) at += 2.5;
         }
         Report.Add("  " + name + ": " + n + " houses");
     }
@@ -268,15 +275,15 @@ public partial class Isle
         double[] h0 = new double[cols]; int[] near = new int[cols]; Nearest(near, delegate(int c) { return fixedAt[c] < 8; }); for (int c = 0; c < cols; c++) h0[c] = target[near[c]];
         for (int round = 0; round < 900; round++) for (int color = 0; color < 2; color++) for (int k = 1; k + 1 < NZ; k++) for (int i = 1 + (k + color) % 2; i + 1 < NX; i += 2) { int c = k * NX + i; if (fixedAt[c] < 8) continue; h0[c] += 1.82 * ((h0[c - 1] + h0[c + 1] + h0[c - NX] + h0[c + NX]) / 4 - h0[c]); }
         Away = Distance(delegate(int c) { return fixedAt[c] < 8; }); object[] peaks = List(Raw, "peaks");
-        double step = 0; HashSet<string> stepped = new HashSet<string>(); object said; if (Raw.TryGetValue("terraces", out said)) { step = Num((Dictionary<string, object>)said, "step", 0); foreach (object w in List((Dictionary<string, object>)said, "wards")) stepped.Add((string)w); }
         for (int k = 0; k < NZ; k++) for (int i = 0; i < NX; i++)
             {
                 int c = k * NX + i; double x = X0 + (i + 0.5) * Cell, z = Z0 + (k + 0.5) * Cell, free = Ease((Away[c] - 5) / 42), h = h0[c]; if (fixedAt[c] < 8) { Height[c] = h; continue; }
                 foreach (object item in peaks) { double[] p = Row(item); double dx = x - p[0], dz = z - p[1], g = Math.Atan2(dz, dx), d = Math.Sqrt(dx * dx + dz * dz) / (p[2] * (1 + 0.24 * Noise(Math.Cos(g) * 1.6 + p[0], Math.Sin(g) * 1.6, 11) + 0.12 * Noise(Math.Cos(g) * 4, Math.Sin(g) * 4 + p[1], 12))); if (d >= 1) continue; double ridge = 1 - Math.Abs(Noise(x / 46 + p[0], z / 46, 13)), ridge2 = 1 - Math.Abs(Noise(x / 19, z / 19 + p[1], 14)), rise = Math.Pow(1 - d, 1.25) * (0.7 + 0.36 * ridge + 0.12 * ridge2); h += p[3] * rise * Ease((Away[c] - 3) / 30); }
-                h += free * (3.2 * Noise(x / 47, z / 47, 15) + 1.3 * Noise(x / 17, z / 17, 16)); double rim = Inner[c]; if (step > 0 && stepped.Contains(WardOf[c])) { double q = h / step, low = Math.Floor(q), up = Ease((q - low - 0.66) / 0.34); h += (step * (low + up) - h) * Ease((Away[c] - 4) / 9); } // terraces: level gardens with a face of rock between them
+                h += free * (3.2 * Noise(x / 47, z / 47, 15) + 1.3 * Noise(x / 17, z / 17, 16)); double rim = Inner[c];
                 h -= 5 * Math.Exp(-rim / 4.5) * Math.Min(1, Away[c] / 8); Height[c] = h;
             }
         for (int round = 0; round < 2; round++) { double[] n = (double[])Height.Clone(); for (int k = 1; k + 1 < NZ; k++) for (int i = 1; i + 1 < NX; i++) { int c = k * NX + i; if (fixedAt[c] < 8) continue; n[c] = (Height[c] * 4 + Height[c - 1] + Height[c + 1] + Height[c - NX] + Height[c + NX]) / 8; } Height = n; }
+        Terraces();
     }
     public static double Ease(double t) { t = Math.Max(0, Math.Min(1, t)); return t * t * (3 - 2 * t); }
     public void Nearest(int[] who, Func<int, bool> from)

@@ -72,7 +72,7 @@ def VA2():
     side = [win(0, 1.3, 0.85, 3.6, bars=1), win(0, 8.1, 0.85, 3.4, bars=1, hood=None)]
     h.bay(p, 10.9, 24.4, {0: side, 1: big, 2: side}, 1.5, "Ivory")
     h.course([(q[0], q[1], 17.2) for q in p], 0.7, 0.35, False)
-    h.cap([(q[0], q[1], 24.5) for q in p], (0, 0.6, 28.0), "RoofBlue")
+    h.cap([(q[0], q[1], 24.5) for q in p], (0, 0.6, 28.0), BLUE)
     h.finial((0, 0.5, 27.8), 0.3)
     h.flowerbox(place((0, -2.6, 18.8)), 4.0, VIOLET)
     h.balcony(0, 13, 16.9, 4.4, 1.6, 180, "brass", VIOLET, far=False)

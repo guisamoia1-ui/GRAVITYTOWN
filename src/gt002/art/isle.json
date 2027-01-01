@@ -145,7 +145,10 @@
   {"ward": "ARCHIVE_HILL", "module": "LowerArch", "at": [-135.75, 112, -394.5], "air": true, "bounds": [34, 44, 20], "foot": [0, 0], "yaw": 180},
   {"ward": "BONDED_STORES", "module": "LowerArch", "at": [133.75, 112, -394.5], "air": true, "bounds": [34, 44, 20], "foot": [0, 0], "yaw": 180},
   {"ward": "ARCHIVE_HILL", "module": "WellTowerWest", "at": [-172, 112, -394.5], "air": true, "bounds": [26, 108, 24], "foot": [0, 0], "yaw": 180},
-  {"ward": "BONDED_STORES", "module": "WellTowerEast", "at": [168, 112, -394.5], "air": true, "bounds": [26, 86, 24], "foot": [0, 0], "yaw": 0}
+  {"ward": "BONDED_STORES", "module": "WellTowerEast", "at": [168, 112, -394.5], "air": true, "bounds": [26, 86, 24], "foot": [0, 0], "yaw": 0},
+  {"ward": "OBSERVATORY_QUAY", "module": "GlobeTower", "at": [415, 305, -960], "foot": [40, 36], "yaw": 0},
+  {"ward": "BONDED_STORES", "module": "GravityCrane", "at": [199, 163, -350], "foot": [18, 20], "yaw": 262},
+  {"ward": "GRAVITY_INSTITUTE", "module": "InstitutePortal", "at": [440, 204, -446.2], "air": true, "bounds": [46, 80, 5], "foot": [0, 0], "yaw": 0}
  ],
  "heights": [
   [-640, -300, 232, 14],
@@ -507,6 +510,24 @@
   {"id": "RUIN", "ward": "GRAVITY_INSTITUTE", "at": [592, 188, -330], "center": "RuinRing", "checks": [["CP_CLIFF", 140]], "cover": [100, 260], "kind": "circle", "parapet": true, "r": 34, "style": "pergola", "turn": 35},
   {"id": "ARENA", "ward": "GRAVITY_INSTITUTE", "at": [446, 224, -742], "center": "DuelRing", "checks": [["CP_ARENA", 318]], "cover": [212, 328], "kind": "circle", "r": 30}
  ],
+ "palettes": {
+  "APOTHECARY_WALK": {"roofs": ["#7c8f6a", "#2f7577", "#5a9a8c"], "walls": ["#eaf0e0", "#ffffff", "#f6e3dc"]},
+  "ARCHIVE_HILL": {"roofs": ["#2f7577", "#7c8f6a", "#46708a"], "walls": ["#ffffff", "#f6ead2", "#e9eee0"]},
+  "BONDED_STORES": {"roofs": ["#6c7d88", "#b0714a", "#2f7577"], "walls": ["#f4e6cf", "#ffffff", "#ecd8b8"]},
+  "CHIMNEY_ROW": {"roofs": ["#b0714a", "#6c7d88", "#2f7577"], "walls": ["#f0dcb8", "#f6ead2", "#e8d9c4"]},
+  "GLASSHOUSE_TERRACES": {"roofs": ["#5a9a8c", "#2f7577", "#7c8f6a"], "walls": ["#ffffff", "#e9eee0", "#fbf3e4"]},
+  "GRAVITY_INSTITUTE": {"roofs": ["#2f7577", "#265f66"], "walls": ["#ffffff", "#fbf3e4"]},
+  "KITE_GREEN": {"roofs": ["#46708a", "#b8705a", "#2f7577"], "walls": ["#ffffff", "#f6e3dc", "#eaf1f4"]},
+  "LONG_PIER": {"roofs": ["#46708a", "#b8705a", "#2f7577"], "walls": ["#eaf1f4", "#ffffff", "#f6e3dc"]},
+  "MILLRACE": {"roofs": ["#46708a", "#2f7577", "#6c7d88"], "walls": ["#eaf1f4", "#ffffff", "#f4e6cf"]},
+  "OBSERVATORY_QUAY": {"roofs": ["#265f66", "#2f7577", "#46708a"], "walls": ["#ffffff", "#eaf1f4"]},
+  "RIGGERS_REST": {"roofs": ["#46708a", "#c08a4e", "#2f7577"], "walls": ["#eaf1f4", "#fbf0dc", "#f3dcb0"]},
+  "ROOFLINE": {"roofs": ["#2f7577", "#b0714a", "#265f66"], "walls": ["#fbf0dc", "#f3dcb0", "#ffffff"]},
+  "TANNERS_STEPS": {"roofs": ["#b0714a", "#2f7577", "#c08a4e", "#b8705a"], "walls": ["#f3d9ae", "#f6e3dc", "#fbf0dc", "#eacb9c"]},
+  "TRAMSHED": {"roofs": ["#6c7d88", "#2f7577"], "walls": ["#f6ead2", "#ffffff"]},
+  "WATERSTAIR": {"roofs": ["#2f7577", "#265f66", "#5a9a8c"], "walls": ["#ffffff", "#f7f3ea"]},
+  "WHITE_STAIRS": {"roofs": ["#2f7577", "#2f7577", "#265f66"], "walls": ["#ffffff", "#fbf3e4"]}
+ },
  "paths": [
   {"ward": "OBSERVATORY_QUAY", "from": [397.6, 192.8, -410], "to": [397.6, 190.55, -396.4], "rail": 1, "wide": 6.4},
   {"ward": "WHITE_STAIRS", "from": [38.6, 150.05, -347.1], "to": [62.8, 152.6, -361.8], "sign": "way.SKYLINE", "wide": 7},
@@ -652,14 +673,13 @@
    "from": "ARRIVAL",
    "to": "ORBIT",
    "by": [],
+   "cast": ["BeaconPillar", "PlanterCypress", "TreeOlive", "PlanterLong", "BeaconPillar", "TreeRose", "PlanterCypress", "Bench"],
    "cover": "l",
    "coverWide": 10,
    "kind": "grand",
    "lots": [
-    {"gap": 2, "pool": ["VC2", "VA3", "VA1", "VA6"], "set": 1, "side": "r"},
-    {"gap": 1, "pool": ["VA5", "VC4", "VA8", "VA3"], "set": 0.3, "side": "l"},
-    {"gap": 4, "lift": -4, "pool": ["VA7", "VB1", "VA4"], "set": 24, "side": "r"},
-    {"gap": 4, "lift": -4, "pool": ["VB1", "VA2", "VB2"], "set": 20, "side": "l"}
+    {"gap": 16, "pool": ["VE3", "VB1", "VE6"], "set": 30, "side": "r"},
+    {"gap": 16, "pool": ["VE6", "VB2", "VE2"], "set": 28, "side": "l"}
    ],
    "wide": 46
   },
@@ -674,9 +694,9 @@
    "cover": "l",
    "landings": [62, 11],
    "lots": [
-    {"gap": 1, "pool": ["VA1", "VA5", "VA2", "VA8", "VA3"], "set": 0.3, "side": "l"},
-    {"gap": 2.5, "pool": ["VA2", "VA4", "VA7", "VC4"], "set": 0.6, "side": "r"},
-    {"gap": 4, "lift": -6, "pool": ["VB1", "VA7", "VB3"], "set": 21, "side": "l"}
+    {"gap": 1, "pool": ["VE1", "VA5", "VE7", "VA8", "VE3", "VA2"], "set": 0.3, "side": "l"},
+    {"gap": 2.5, "pool": ["VA4", "VE8", "VA7", "VC4", "VE6"], "set": 0.6, "side": "r"},
+    {"gap": 4, "lift": -6, "pool": ["VB1", "VE2", "VB3", "VE6"], "set": 21, "side": "l"}
    ],
    "rooms": [
     {"id": "INDEX_ROOM", "at": 0.17, "goods": ["BookShelf", "SortShelf", "BookShelf"], "person": ["Thaddeus", "ResearcherB"], "side": "l", "sides": ["Desk", "BookShelf"], "sign": "sign.indexroom", "top": "VT3"},
@@ -694,9 +714,9 @@
    "coverWide": 10,
    "kind": "grand2",
    "lots": [
-    {"gap": 4, "pool": ["VA4", "VC2", "VA3"], "set": 0.3, "side": "r"},
-    {"gap": 5, "pool": ["VC4", "VA6", "VA4"], "set": 1, "side": "l"},
-    {"gap": 5, "lift": 7, "pool": ["VB2", "VA4"], "set": 23, "side": "l"}
+    {"gap": 4, "pool": ["VA4", "VC2", "VE8"], "set": 0.3, "side": "r"},
+    {"gap": 5, "pool": ["VC4", "VE4", "VA6"], "set": 1, "side": "l"},
+    {"gap": 5, "lift": 7, "pool": ["VB2", "VE6", "VA4"], "set": 23, "side": "l"}
    ],
    "wide": 32
   },
@@ -709,9 +729,9 @@
    "cover": "l",
    "landings": [62, 11],
    "lots": [
-    {"gap": 2, "pool": ["VD1", "VD2", "VD3", "VD4", "VB1", "VA7"], "set": 0.3, "side": "l"},
-    {"gap": 4, "pool": ["VB2", "VD3", "VA4", "VD1"], "set": 1, "side": "r"},
-    {"gap": 5, "lift": 9, "pool": ["VD1", "VD3", "VB2", "VD2"], "set": 21, "side": "r"}
+    {"gap": 2, "pool": ["VD1", "VE2", "VD2", "VE8", "VD4", "VB1"], "set": 0.3, "side": "l"},
+    {"gap": 4, "pool": ["VB2", "VE3", "VD3", "VE6"], "set": 1, "side": "r"},
+    {"gap": 5, "lift": 9, "pool": ["VD1", "VE6", "VB2", "VE1"], "set": 21, "side": "r"}
    ],
    "style": "pergola",
    "wide": 22
@@ -724,9 +744,9 @@
    "by": [[-498, 228, -400]],
    "cover": "r",
    "lots": [
-    {"gap": 4, "pool": ["VD1", "VD2", "VD3", "VD4", "VB1"], "set": 0.3, "side": "r"},
-    {"gap": 5, "pool": ["VB2", "VD1", "VB3"], "set": 0.6, "side": "l"},
-    {"gap": 5, "lift": 8, "pool": ["VB1", "VD4", "VB4", "VD1"], "set": 20, "side": "r"}
+    {"gap": 4, "pool": ["VD1", "VE2", "VD4", "VE6", "VB1"], "set": 0.3, "side": "r"},
+    {"gap": 5, "pool": ["VB2", "VE3", "VB3"], "set": 0.6, "side": "l"},
+    {"gap": 5, "lift": 8, "pool": ["VB1", "VE6", "VB4", "VE8"], "set": 20, "side": "r"}
    ],
    "style": "pergola",
    "wide": 20
@@ -739,7 +759,7 @@
    "by": [[520, 190, -330]],
    "cover": "r",
    "lots": [
-    {"gap": 8, "pool": ["VB2", "VA4"], "set": 0.3, "side": "r"}
+    {"gap": 8, "pool": ["VB2", "VE8", "VA4"], "set": 0.3, "side": "r"}
    ],
    "style": "pergola",
    "wide": 20
@@ -752,9 +772,9 @@
    "by": [[-104, 149, -226], [-170, 147, -168]],
    "cover": "l",
    "lots": [
-    {"gap": 1.5, "pool": ["VB1", "VA2", "VB2"], "set": 0.3, "side": "l"},
-    {"gap": 3, "pool": ["VA7", "VD4", "VB3"], "set": 0.8, "side": "r"},
-    {"gap": 4, "lift": -5, "pool": ["VB2", "VD4"], "set": 19, "side": "l"}
+    {"gap": 1.5, "pool": ["VB1", "VE1", "VB2", "VE7"], "set": 0.3, "side": "l"},
+    {"gap": 3, "pool": ["VA7", "VE2", "VB3", "VD4"], "set": 0.8, "side": "r"},
+    {"gap": 4, "lift": -5, "pool": ["VB2", "VE6"], "set": 19, "side": "l"}
    ],
    "wide": 20
   },
@@ -768,9 +788,9 @@
    "flights": "yes",
    "kind": "stair",
    "lots": [
-    {"gap": 1, "pool": ["VB1", "VD2", "VB4", "VD1"], "set": 0.3, "side": "l"},
-    {"gap": 1.5, "pool": ["VD4", "VB1", "VD3"], "set": 0.6, "side": "r"},
-    {"gap": 4, "lift": 8, "pool": ["VB1", "VD4", "VB4", "VD1"], "set": 20, "side": "l"}
+    {"gap": 1, "pool": ["VE7", "VB1", "VE1", "VD2", "VB4"], "set": 0.3, "side": "l"},
+    {"gap": 1.5, "pool": ["VD4", "VE5", "VB1", "VE7"], "set": 0.6, "side": "r"},
+    {"gap": 4, "lift": 8, "pool": ["VB1", "VE1", "VD4", "VE2"], "set": 20, "side": "l"}
    ],
    "wide": 19
   },
@@ -784,8 +804,8 @@
    "kind": "stair",
    "landings": [62, 11],
    "lots": [
-    {"gap": 1, "pool": ["VB4", "VB1", "VD4", "VB3"], "set": 0.3, "side": "r"},
-    {"gap": 3, "pool": ["VD2", "VB2"], "set": 0.8, "side": "l"}
+    {"gap": 1, "pool": ["VB4", "VE7", "VD4", "VE1"], "set": 0.3, "side": "r"},
+    {"gap": 3, "pool": ["VD2", "VE5", "VB2"], "set": 0.8, "side": "l"}
    ],
    "wide": 19
   },
@@ -798,9 +818,9 @@
    "cover": "l",
    "landings": [62, 11],
    "lots": [
-    {"gap": 3, "pool": ["VB2", "VD1", "VB3"], "set": 0.3, "side": "l"},
-    {"gap": 2, "pool": ["VD1", "VD2", "VD3", "VD4"], "set": 0.6, "side": "r"},
-    {"gap": 5, "lift": 8, "pool": ["VD1", "VD3", "VB2", "VD2"], "set": 20, "side": "l"}
+    {"gap": 3, "pool": ["VB2", "VE6", "VB3", "VE3"], "set": 0.3, "side": "l"},
+    {"gap": 2, "pool": ["VD1", "VE2", "VD2", "VE8"], "set": 0.6, "side": "r"},
+    {"gap": 5, "lift": 8, "pool": ["VD1", "VE6", "VB2", "VE1"], "set": 20, "side": "l"}
    ],
    "style": "pergola",
    "wide": 19
@@ -814,8 +834,8 @@
    "cover": "r",
    "landings": [62, 11],
    "lots": [
-    {"gap": 2, "pool": ["VD1", "VD2", "VD3", "VD4", "VA4"], "set": 0.6, "side": "l"},
-    {"gap": 4, "lift": 8, "pool": ["VD1", "VD3", "VB2", "VD2"], "set": 20, "side": "l"}
+    {"gap": 2, "pool": ["VE8", "VD1", "VE4", "VD3", "VE3"], "set": 0.6, "side": "l"},
+    {"gap": 4, "lift": 8, "pool": ["VD1", "VE6", "VB2", "VE1"], "set": 20, "side": "l"}
    ],
    "style": "pergola",
    "wide": 22
@@ -829,8 +849,8 @@
    "cover": "l",
    "landings": [62, 11],
    "lots": [
-    {"gap": 4, "pool": ["VD1", "VD2", "VD3", "VD4", "VB1"], "set": 0.6, "side": "r"},
-    {"gap": 5, "lift": 8, "pool": ["VD1", "VD3", "VB2", "VD2"], "set": 21, "side": "r"}
+    {"gap": 4, "pool": ["VD1", "VE3", "VD2", "VE1", "VB1"], "set": 0.6, "side": "r"},
+    {"gap": 5, "lift": 8, "pool": ["VE6", "VB2", "VE8", "VD2"], "set": 21, "side": "r"}
    ],
    "style": "pergola",
    "wide": 20
@@ -844,8 +864,8 @@
    "cover": "l",
    "landings": [62, 11],
    "lots": [
-    {"gap": 3, "pool": ["VD1", "VB2", "VD3", "VB4"], "set": 0.6, "side": "r"},
-    {"gap": 5, "lift": 8, "pool": ["VB1", "VD4", "VB4", "VD1"], "set": 21, "side": "r"}
+    {"gap": 3, "pool": ["VE1", "VB2", "VE2", "VB4"], "set": 0.6, "side": "r"},
+    {"gap": 5, "lift": 8, "pool": ["VB1", "VE6", "VB4", "VE3"], "set": 21, "side": "r"}
    ],
    "style": "pergola",
    "wide": 20
@@ -860,8 +880,8 @@
    "flights": "yes",
    "kind": "stair",
    "lots": [
-    {"gap": 2, "pool": ["VD1", "VB1", "VD4"], "set": 0.3, "side": "l"},
-    {"gap": 3, "pool": ["VD2", "VB2"], "set": 0.6, "side": "r"}
+    {"gap": 2, "pool": ["VE3", "VB1", "VE6"], "set": 0.3, "side": "l"},
+    {"gap": 3, "pool": ["VE8", "VB2", "VD2"], "set": 0.6, "side": "r"}
    ],
    "wide": 24
   },
@@ -875,9 +895,9 @@
    "flights": "yes",
    "kind": "stair",
    "lots": [
-    {"gap": 1.5, "pool": ["VD2", "VB1", "VB4", "VD4"], "set": 0.3, "side": "l"},
-    {"gap": 2, "pool": ["VD1", "VD3", "VB2"], "set": 0.8, "side": "r"},
-    {"gap": 5, "lift": 8, "pool": ["VD1", "VD3", "VB2", "VD2"], "set": 21, "side": "l"}
+    {"gap": 1.5, "pool": ["VE5", "VB1", "VB4", "VE7"], "set": 0.3, "side": "l"},
+    {"gap": 2, "pool": ["VE2", "VD3", "VE5", "VB2"], "set": 0.8, "side": "r"},
+    {"gap": 5, "lift": 8, "pool": ["VD1", "VE5", "VB2", "VE1"], "set": 21, "side": "l"}
    ],
    "wide": 21
   },
@@ -890,9 +910,9 @@
    "cover": "l",
    "landings": [62, 11],
    "lots": [
-    {"gap": 1, "pool": ["VB4", "VA2", "VD1", "VB1"], "set": 0.3, "side": "r"},
-    {"gap": 1.5, "pool": ["VA1", "VD3", "VA7"], "set": 0.6, "side": "l"},
-    {"gap": 5, "lift": 8, "pool": ["VB1", "VD4", "VB4", "VD1"], "set": 20, "side": "r"}
+    {"gap": 1, "pool": ["VB4", "VE5", "VD1", "VE7"], "set": 0.3, "side": "r"},
+    {"gap": 1.5, "pool": ["VA1", "VE2", "VA7", "VE5"], "set": 0.6, "side": "l"},
+    {"gap": 5, "lift": 8, "pool": ["VB1", "VE1", "VB4", "VE6"], "set": 20, "side": "r"}
    ],
    "wide": 21
   },
@@ -906,9 +926,9 @@
    "flights": "yes",
    "kind": "stair",
    "lots": [
-    {"gap": 0.8, "pool": ["VA5", "VD1", "VA2", "VD3"], "set": 0.3, "side": "l"},
-    {"gap": 1.5, "pool": ["VA2", "VD2", "VA7", "VD4"], "set": 0.6, "side": "r"},
-    {"gap": 4, "lift": -6, "pool": ["VD1", "VD3", "VB2", "VD2"], "set": 20, "side": "r"}
+    {"gap": 0.8, "pool": ["VA5", "VE7", "VA2", "VD3"], "set": 0.3, "side": "l"},
+    {"gap": 1.5, "pool": ["VE1", "VD2", "VE7", "VD4"], "set": 0.6, "side": "r"},
+    {"gap": 4, "lift": -6, "pool": ["VD1", "VE4", "VB2", "VE6"], "set": 20, "side": "r"}
    ],
    "rooms": [
     {"id": "ROOFLIGHT", "at": 0.72, "goods": ["SortShelf", "MailShelf", "SortShelf"], "person": ["Wren", "ResearcherB"], "side": "l", "sides": ["CrateStack", "Spools"], "sign": "sign.station", "top": "VT3"},
@@ -940,9 +960,9 @@
    "flights": "yes",
    "kind": "stair",
    "lots": [
-    {"gap": 4, "pool": ["VC3", "VA4", "VD1"], "set": 0.6, "side": "r"},
-    {"gap": 6, "pool": ["VA6", "VC4"], "set": 0.3, "side": "l"},
-    {"gap": 5, "lift": -7, "pool": ["VD1", "VD3", "VB2", "VD2"], "set": 22, "side": "l"}
+    {"gap": 4, "pool": ["VC3", "VE4", "VD1"], "set": 0.6, "side": "r"},
+    {"gap": 6, "pool": ["VE8", "VC4", "VE3"], "set": 0.3, "side": "l"},
+    {"gap": 5, "lift": -7, "pool": ["VD1", "VE3", "VB2", "VE8"], "set": 22, "side": "l"}
    ],
    "wide": 24
   },
@@ -955,9 +975,9 @@
    "cover": "l",
    "landings": [62, 11],
    "lots": [
-    {"gap": 2, "pool": ["VD1", "VD2", "VD3", "VD4", "VB2"], "set": 0.3, "side": "l"},
-    {"gap": 2, "pool": ["VD3", "VA7", "VB1", "VD1"], "set": 0.6, "side": "r"},
-    {"gap": 5, "lift": -8, "pool": ["VB1", "VD4", "VB4", "VD1"], "set": 20, "side": "l"}
+    {"gap": 2, "pool": ["VD1", "VE7", "VD3", "VE1", "VB2"], "set": 0.3, "side": "l"},
+    {"gap": 2, "pool": ["VE4", "VA7", "VD3", "VE8"], "set": 0.6, "side": "r"},
+    {"gap": 5, "lift": -8, "pool": ["VB1", "VE6", "VB4", "VE2"], "set": 20, "side": "l"}
    ],
    "rooms": [],
    "style": "pergola",
@@ -971,9 +991,9 @@
    "by": [[124, 157, -310]],
    "cover": "l",
    "lots": [
-    {"gap": 1, "pool": ["VA3", "VA1", "VA5", "VA2", "VA8"], "set": 0.3, "side": "r"},
-    {"gap": 2.5, "pool": ["VA1", "VA4", "VC4", "VA7"], "set": 0.6, "side": "l"},
-    {"gap": 4, "lift": -6, "pool": ["VA7", "VB2", "VB1"], "set": 21, "side": "r"}
+    {"gap": 1, "pool": ["VA3", "VE5", "VA5", "VE7", "VA8"], "set": 0.3, "side": "r"},
+    {"gap": 2.5, "pool": ["VE1", "VA4", "VC4", "VE2"], "set": 0.6, "side": "l"},
+    {"gap": 4, "lift": -6, "pool": ["VA7", "VE6", "VB1"], "set": 21, "side": "r"}
    ],
    "rooms": [
     {"id": "WAREHOUSE_NINE", "at": 0.17, "goods": ["GoodsShelf", "CrateStack", "GoodsShelf"], "person": ["Ingram", "MerchantC"], "side": "l", "sides": ["CrateStack", "Sacks"], "sign": "sign.warehouse9", "top": "VT3"},
@@ -1002,8 +1022,8 @@
    "by": [],
    "cover": "l",
    "lots": [
-    {"gap": 1, "pool": ["VA5", "VA1", "VA2"], "set": 0.3, "side": "r"},
-    {"gap": 2, "pool": ["VA2", "VA1", "VA7"], "set": 0.6, "side": "l"}
+    {"gap": 1, "pool": ["VA5", "VE2", "VA2"], "set": 0.3, "side": "r"},
+    {"gap": 2, "pool": ["VE5", "VA1", "VE1"], "set": 0.6, "side": "l"}
    ],
    "rooms": [
     {"id": "WORKSHOP", "at": 0.6, "goods": ["GoodsShelf", "Winch", "GoodsShelf"], "person": ["Ada", "GardenerA"], "side": "l", "sides": ["Anvil", "Spools"], "sign": "sign.workshop", "top": "VT4"}
@@ -1019,9 +1039,9 @@
    "cover": "l",
    "landings": [62, 11],
    "lots": [
-    {"gap": 2, "pool": ["VB1", "VB3", "VB4"], "set": 0.3, "side": "r"},
-    {"gap": 4, "pool": ["VB2", "VB1"], "set": 0.8, "side": "l"},
-    {"gap": 4, "lift": -5, "pool": ["VB1", "VB2"], "set": 20, "side": "r"}
+    {"gap": 2, "pool": ["VB1", "VE5", "VB4"], "set": 0.3, "side": "r"},
+    {"gap": 4, "pool": ["VE7", "VB1"], "set": 0.8, "side": "l"},
+    {"gap": 4, "lift": -5, "pool": ["VE1", "VB2"], "set": 20, "side": "r"}
    ],
    "wide": 21
   },
@@ -1034,9 +1054,9 @@
    "cover": "r",
    "kind": "stair",
    "lots": [
-    {"gap": 3, "pool": ["VB2", "VA4"], "set": 0.3, "side": "r"},
-    {"gap": 3, "pool": ["VB1", "VB3"], "set": 0.6, "side": "l"},
-    {"gap": 5, "lift": 5, "pool": ["VB1", "VB4"], "set": 20, "side": "r"}
+    {"gap": 3, "pool": ["VB2", "VE5", "VA4"], "set": 0.3, "side": "r"},
+    {"gap": 3, "pool": ["VE7", "VB3"], "set": 0.6, "side": "l"},
+    {"gap": 5, "lift": 5, "pool": ["VB1", "VE6"], "set": 20, "side": "r"}
    ],
    "wide": 22
   },
@@ -1050,7 +1070,7 @@
    "cover": "l",
    "landings": [62, 11],
    "lots": [
-    {"from": 390, "gap": 6, "pool": ["VC4", "VA6", "VC3"], "set": 0.6, "side": "l"}
+    {"from": 390, "gap": 6, "pool": ["VC4", "VE4", "VC3"], "set": 0.6, "side": "l"}
    ],
    "viaduct": true,
    "wide": 32
@@ -1065,8 +1085,8 @@
    "flights": "yes",
    "kind": "stair",
    "lots": [
-    {"gap": 4, "pool": ["VC3", "VA4", "VC4"], "set": 0.6, "side": "r"},
-    {"gap": 6, "pool": ["VB2", "VA6"], "set": 0.6, "side": "l"}
+    {"gap": 4, "pool": ["VC3", "VE8", "VC4"], "set": 0.6, "side": "r"},
+    {"gap": 6, "pool": ["VE3", "VA6"], "set": 0.6, "side": "l"}
    ],
    "wide": 20
   },
@@ -1078,7 +1098,7 @@
    "by": [[340, 297, -938]],
    "cover": "l",
    "lots": [
-    {"gap": 2, "pool": ["VB3", "VA1", "VB1"], "set": 0.3, "side": "l"}
+    {"gap": 2, "pool": ["VE1", "VA1", "VE5"], "set": 0.3, "side": "l"}
    ],
    "rooms": [
     {"id": "OBSERVATORY", "at": 0.5, "goods": ["BookShelf", "Orrery", "BookShelf"], "person": ["Elspeth", "ResearcherA"], "side": "l", "sides": ["Telescope", "Desk"], "sign": "sign.observatory", "top": "VT2"}
@@ -1087,5 +1107,7 @@
   },
   {"id": "CROSSING_WALK", "ward": "OBSERVATORY_QUAY", "from": "PIER", "to": "CROSSING", "by": [[192, 305, -1020]], "cover": "l", "landings": [62, 11], "lots": [], "wide": 24}
  ],
- "terraces": {"step": 9, "wards": ["TANNERS_STEPS", "GLASSHOUSE_TERRACES", "APOTHECARY_WALK", "WATERSTAIR", "CHIMNEY_ROW", "ROOFLINE", "KITE_GREEN", "ARCHIVE_HILL", "MILLRACE"]}
+ "terraces": {
+  "wards": ["TANNERS_STEPS", "GLASSHOUSE_TERRACES", "APOTHECARY_WALK", "WATERSTAIR", "CHIMNEY_ROW", "ROOFLINE", "KITE_GREEN", "ARCHIVE_HILL", "MILLRACE", "OBSERVATORY_QUAY", "RIGGERS_REST", "LONG_PIER", "BONDED_STORES", "TRAMSHED"]
+ }
 }

@@ -7,7 +7,7 @@ using System.Collections.Generic;
 public static partial class OldUptown
 {
     // The great things that make the skyline are drawn in full; of the others only what is large.
-    static readonly HashSet<string> Skyline = new HashSet<string>(new string[] { "GreatClock", "SortingHall", "AscentGate", "GlassDome", "GreatGlasshouse", "WhitePalace", "Observatory", "Hangar", "HarborCrane", "Airship", "SkyLift", "WindmillSmall", "WaterTower", "Lighthouse", "GrandStation", "StabiliserRing", "BellTower", "WhiteTower", "GreatFall", "Colonnade", "TriumphArch", "HeadHouse", "RailStation", "GreatChimney", "Rotunda", "Institute", "CrossingRing", "OrbitFountain", "SkyShip" });
+    static readonly HashSet<string> Skyline = new HashSet<string>(new string[] { "GreatClock", "SortingHall", "AscentGate", "GlobeTower", "GravityCrane", "InstitutePortal", "GlassDome", "GreatGlasshouse", "WhitePalace", "Observatory", "Hangar", "HarborCrane", "Airship", "SkyLift", "WindmillSmall", "WaterTower", "Lighthouse", "GrandStation", "StabiliserRing", "BellTower", "WhiteTower", "GreatFall", "Colonnade", "TriumphArch", "HeadHouse", "RailStation", "GreatChimney", "Rotunda", "Institute", "CrossingRing", "OrbitFountain", "SkyShip" });
 
     static CityKit FarOpen(WardPlan plan) { distant = true; try { return FarOpenOf(plan); } finally { distant = false; } }
     static CityKit FarOpenOf(WardPlan plan)
@@ -17,7 +17,7 @@ public static partial class OldUptown
         {
             if (WardPlan.Str(p.More, "isle", "") == "True")
             {
-                Villa v; if (p.Kind == "DRAW") IsleArt(k, plan, p, s); else if (p.Kind == "HOUSE" && p.More.ContainsKey("home")) { if (Blend.HasFar(p.Look)) Shape(k, p.Look + ".far", (KitFrame)p.More["home"], (double[])p.More["by"]); } else if (p.Kind == "HOUSE" && Villa.Kinds.TryGetValue(p.Look ?? "", out v)) { double foot = p.Y * 2 - v.Top; k.F = Side(p.F, 0, foot - p.Y, 0, 0); FarVilla(k, v, p.X, p.Z, foot); } Weigh(k, "far " + p.Kind + " " + p.Look); continue;
+                Villa v; if (p.Kind == "DRAW") IsleArt(k, plan, p, s); else if (p.Kind == "HOUSE" && p.More.ContainsKey("home")) { if (Blend.HasFar(p.Look)) Painted(k, p.Look + ".far", (KitFrame)p.More["home"], (double[])p.More["by"], (string)p.More["tint"]); } else if (p.Kind == "HOUSE" && Villa.Kinds.TryGetValue(p.Look ?? "", out v)) { double foot = p.Y * 2 - v.Top; k.F = Side(p.F, 0, foot - p.Y, 0, 0); FarVilla(k, v, p.X, p.Z, foot); } Weigh(k, "far " + p.Kind + " " + p.Look); continue;
             }
             k.F = p.F; double x = p.X, y = p.Y, z = p.Z, size = Math.Max(x, z) * 2; string look = p.Look ?? "", mat = p.Material == null || p.Material == "" ? null : p.Material;
             switch (p.Kind)
@@ -78,6 +78,16 @@ public static partial class OldUptown
     {
         CityKit from = ShapeOf(name); if (cube > 0) { string key = name + "~"; if (!shapes.ContainsKey(key)) shapes[key] = Coarse.Of(from, cube); from = shapes[key]; }
         foreach (KeyValuePair<string, GltfMesh> e in from.Meshes) Take(k, e.Key, e.Value, f, s);
+    }
+    // A house in the colours of its ward: its walls and its roofs (RoofPaint) are painted apart, as WardArt.luau does close by.
+    public const string OwnRoof = "#3a8084"; // of a house that no palette says anything about
+    static void Painted(CityKit k, string name, KitFrame f, double[] s, string tint)
+    {
+        string[] both = tint == "" ? new string[] { "#ffffff", OwnRoof } : tint.Split('|'); foreach (KeyValuePair<string, GltfMesh> e in ShapeOf(name).Meshes)
+        {
+            GltfMesh m = e.Value; bool roof = e.Key == "RoofPaint"; if (roof || e.Key == CityKit.Paint) { double[] c = WardPlan.Rgb(both[roof ? 1 : 0]); m = new GltfMesh { HasColor = true, HasAlpha = m.HasAlpha }; m.Positions.AddRange(e.Value.Positions); m.Normals.AddRange(e.Value.Normals); m.Uvs.AddRange(e.Value.Uvs); m.Triangles.AddRange(e.Value.Triangles); foreach (byte[] q in e.Value.Colors) m.Colors.Add(new byte[] { (byte)(q[0] * c[0] / 255), (byte)(q[1] * c[1] / 255), (byte)(q[2] * c[2] / 255), q[3] }); }
+            Take(k, roof ? CityKit.Paint : e.Key, m, f, s);
+        }
     }
     static void Take(CityKit k, string material, GltfMesh from, KitFrame f, double[] s)
     {

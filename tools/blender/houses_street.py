@@ -5,7 +5,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from houses_lib import *
 
 WIDE = {"VA1": 15, "VA2": 13, "VA3": 20, "VA4": 17, "VA5": 16, "VA6": 21, "VA7": 13, "VA8": 17, "VB1": 13, "VB2": 16, "VB3": 17, "VB4": 11, "VC1": 28, "VC2": 24, "VC3": 26, "VC4": 22,
-        "VT1": 24, "VT2": 24, "VT3": 24, "VT4": 24, "VD1": 18, "VD2": 15, "VD3": 22, "VD4": 14}
+        "VT1": 24, "VT2": 24, "VT3": 24, "VT4": 24, "VD1": 18, "VD2": 15, "VD3": 22, "VD4": 14,
+        "VE1": 14, "VE2": 20, "VE3": 18, "VE4": 20, "VE5": 23, "VE6": 22, "VE7": 20, "VE8": 16}
 
 
 def row(names, y, yaw, x=0.0, far="", gap=1.5):

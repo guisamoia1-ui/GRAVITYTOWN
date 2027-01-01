@@ -595,6 +595,29 @@ def needle(m, at, r, z1, tip, sides=8, bands=(), stone=IVORY, foot_=2.0, slits=(
             band(m, rad * (1 if to < 100 else 0.74), [(BRASS, [(0.18, -0.2), (0.18, 0.2), (-0.18, 0.2), (-0.18, -0.2), (0.18, -0.2)])], circle(16), matrix=tilt((x, y, z), lean, to), ao=False)
 
 
+def fins(m, at, r, z0, z1, count=4, turn=45.0, spread=2.5, thick=0.8, edge=True, n=7):
+    """Tall blades that lean on a spire and end in one point (boards GT-S061-V01 HERO and V03 CREST: the castle of white fins).
+    r: of the spire; spread: how far out the blades start, in radii; z0, z1: their foot and their tip above the ground."""
+    h = z1 - z0
+    out = [(spread * (1 - t) ** 0.8 * min(1, 0.25 + t / 0.2) ** 0.7 * r + 0.12, z0 + h * t) for t in (i / n for i in range(n + 1))]
+    for i in range(count):
+        q = Matrix.Translation(at) @ Matrix.Rotation(math.radians(turn + i * 360 / count), 4, "Z")
+        v, f = [], []
+        for k, (u, z) in enumerate(out):
+            w = thick / 2 * (1 - 0.75 * k / n)
+            v += [(0, w, z), (0, -w, z), (u, -w * 0.55, z), (u, w * 0.55, z)]
+            if k:
+                a = k * 4
+                f += [(a - 3, a - 2, a + 2, a + 1), (a - 2, a - 1, a + 3, a + 2), (a - 1, a - 4, a, a + 3)]
+        f.append((3, 2, 1, 0))
+        o = m.mesh(IVORY, v, f, smooth=25, ao=edge)
+        o.data.transform(q)
+        if edge:  # a line of brass along the blade
+            v = [(u + d, s * 0.12, z) for u, z in out for d, s in ((0.02, -1), (0.16, 0), (0.02, 1))]
+            o = m.mesh(BRASS, v, [t for k in range(n) for t in ((k * 3, k * 3 + 1, k * 3 + 4, k * 3 + 3), (k * 3 + 1, k * 3 + 2, k * 3 + 5, k * 3 + 4))], ao=False)
+            o.data.transform(q)
+
+
 def skin(m, rows, look, closed=False, smooth=40, ao=True, flip=False):
     """A surface through rows of points. look(i, j) gives the material of the field between row i, i + 1 and point j, j + 1:
     a name, or '#rrggbb' for Paint, or None for a hole."""

@@ -10,6 +10,15 @@ CY = 5.0  # the dome stands over the middle of the hall
 SPIRES = ((27.5, 13.5, 3.6, 62, 95), (36.9, -9.6, 3.2, 44, 72), (52.0, -4.5, 2.8, 30, 51))  # x, y, r, gallery, tip
 
 
+RIBBON = ((0, CY, 60.0), 40.6, 21.0, 102.0)  # middle, radius, lean and where it leans to: one sees into it from the city below
+
+
+def ribbon_at(x, y):
+    """The point of the ribbon over this place of the plan."""
+    q = tilt(RIBBON[0], RIBBON[2], RIBBON[3])
+    return min((q @ polar(RIBBON[1], a) for a in range(0, 360, 2)), key=lambda p: (p.x - x) ** 2 + (p.y - y) ** 2)
+
+
 def palace():
     m = Model("WhitePalace")
     # the podium and its steps
@@ -149,7 +158,46 @@ def palace():
             bloom(m, (s * x, -14.6, FLOOR + 1.1), (1.9, 1.3, 1.5), 9, 7, 1.0, 0.85, HYDRANGEA, seed=9)
         for x, y, r, up, tip in SPIRES:
             z0 = ROOF + 1.1 if x < 30 else FLOOR
-            needle(m, (s * x, y, z0), r, up, tip, 8 if x < 40 else 6, bands=(z0 + 6,) if x < 30 else (WING + 1.8,), slits=((up - 11, 0.62),) if x < 40 else (), orbit_=(up + 15.5, 3.6) if x < 30 else None)
+            needle(m, (s * x, y, z0), r, up, tip, 8 if x < 40 else 6, bands=(z0 + 6,) if x < 30 else (WING + 1.8,), slits=((up - 11, 0.62),) if x < 40 else ())
+            fins(m, (s * x, y, 0), r, max(WING if x > 30 else ROOF, up - 24) + 2, tip + 1.5, 4, 45 if x > 50 else 0, 1.95, n=10)
+    # the ribbon: a ring of ivory and light that hangs around the dome, threaded on the two spires of the front
+    orbit(m, RIBBON[0], RIBBON[1], 2.2, 3.4, RIBBON[2], RIBBON[3], 56, stone=IVORY)
+    band(m, RIBBON[1] - 1.12, [("GlowTeal", [(-0.02, 0.22), (-0.02, -0.22)])], circle(56), matrix=tilt(*(RIBBON[0], RIBBON[2], RIBBON[3])), ao=False)
+    for s in (-1, 1):  # the collars that hold it
+        p = ribbon_at(s * 36.9, -9.6)
+        m.lathe(BRASS, [(1.5, -1.4), (2.5, -1.0), (2.5, 1.0), (1.5, 1.4)], p, 10, smooth=40, ao=False)
+        solid(m, p, (4.6, 4.6, 3.4))
+    for a in (62, 205, 300):  # three small moons ride on it
+        q = tilt(RIBBON[0], RIBBON[2], RIBBON[3]) @ polar(RIBBON[1], a)
+        m.ball(BRASS, q, 2.1, 12, 8, ao=False)
+        m.lathe("GlowTeal", [(2.35, -0.3), (2.35, 0.3)], tuple(q), 14, smooth=40, ao=False)
+    # the star window: a pointed gable before the drum, with a round window of turquoise light
+    for s in (-1, 1):
+        slab(m, IVORY, *sorted((s * 6.6, s * 9.4)), -13.9, -9.9, PORCH + 0.15, 42, skip="db")
+        slab(m, TRIM, *sorted((s * 6.2, s * 9.9)), -14.4, -9.9, 41.6, 43.0, skip="b")
+        needle(m, (s * 8.0, -12.0, 43.0), 1.25, 47.5, 58 if s else 0, 6, gallery=False)
+    gable = [(-8.2, 0), (8.2, 0), (8.2, 10.5), (6.4, 16.2), (3.3, 21.5), (0, 27.5), (-3.3, 21.5), (-6.4, 16.2), (-8.2, 10.5)]
+    hole = [(math.cos(math.radians(a)) * 5.6, 9.6 + math.sin(math.radians(a)) * 5.6) for a in range(-90, 270, 15)]
+    face = lambda y: [(x, y, 30.6 + z) for x, z in gable]
+    ring = lambda y, k=1.0: [(x * k, y, 30.6 + 9.6 + (z - 9.6) * k) for x, z in hole]
+    near_ = lambda i: min(range(len(gable)), key=lambda j: (gable[j][0] - hole[i][0] * 1.9) ** 2 + (gable[j][1] - 9.6 - (hole[i][1] - 9.6) * 1.9) ** 2)
+    v, f, g, h = face(-13.2) + ring(-13.2), [], len(gable), len(hole)
+    for i in range(h):
+        a, b = near_(i), near_((i + 1) % h)
+        f.append((g + (i + 1) % h, g + i, a) if True else ())
+        k = a
+        while k != b:
+            f.append((g + (i + 1) % h, k, (k + 1) % g))
+            k = (k + 1) % g
+    m.mesh(IVORY, v, [t[::-1] for t in f])
+    m.mesh(STONE, ring(-13.2) + ring(-11.6), [(i, (i + 1) % h, h + (i + 1) % h, h + i) for i in range(h)], smooth=40)
+    m.mesh("GlowTeal", ring(-11.6), [tuple(range(h))[::-1]], ao=False)
+    edge = [(x, -13.2, 30.6 + z) for x, z in gable[2:]]
+    m.mesh(TRIM, [(x * k, y, 30.6 + 10.5 + (z - 41.1) * k) for (x, _, z) in edge for k, y in ((1.0, -13.9), (1.13, -13.9), (1.13, -9.9), (1.0, -9.9))], [t for i in range(len(edge) - 1) for t in ((i * 4, i * 4 + 4, i * 4 + 5, i * 4 + 1), (i * 4 + 1, i * 4 + 5, i * 4 + 6, i * 4 + 2))][::1], smooth=20)
+    m.lathe(BRASS, [(5.5, 0.55), (5.9, 0.75), (6.3, 0.6), (6.4, 0.1)], (0, -13.2, 40.2), 28, axis=(0, -1, 0), smooth=40, ao=False)
+    star = [(math.cos(math.radians(90 + i * 22.5)) * (5.5 if i % 4 == 0 else 3.6 if i % 2 == 0 else 1.25), math.sin(math.radians(90 + i * 22.5)) * (5.5 if i % 4 == 0 else 3.6 if i % 2 == 0 else 1.25)) for i in range(16)]
+    m.mesh(BRASS, [(x, -12.5, 40.2 + z) for x, z in star] + [(0, -13.4, 40.2)], [(i, (i + 1) % 16, 16) for i in range(16)], ao=False)
+    solid(m, (0, -11.9, 42.0), (17.6, 4.0, 23.6))
     # what holds a player, a hook and the camera
     solid(m, (0, 1.3, FLOOR / 2), (110.8, 37.4, FLOOR))
     for s in (-1, 1):
@@ -195,6 +243,10 @@ def palace():
                 z0 = ROOF if x < 30 else FLOOR
                 f.lathe(IVORY, [(r, 0), (r * 0.9, up - z0 - 2), (r * 1.2, up - z0), (r * 0.75, up - z0 + 0.8), (r * 0.7, up - z0 + (tip - up) * 0.16), (r * 0.12, up - z0 + (tip - up) * 0.82)], (s * x, y, z0), 6, smooth=20)
                 f.lathe(BRASS, [(r * 0.16, 0), (0, (tip - up) * 0.19)], (s * x, y, up + (tip - up) * 0.81), 4, smooth=40)
+                fins(f, (s * x, y, 0), r, max(WING if x > 30 else ROOF, up - 24) + 2, tip + 1.5, 4, 45 if x > 50 else 0, 1.95, 1.1, False, 5)
+        band(f, RIBBON[1], [(BRASS, [(1.1, -1.7), (1.1, 1.7)]), (IVORY, [(1.1, 1.7), (-1.1, 1.7), (-1.1, -1.7), (1.1, -1.7)])], circle(24), matrix=tilt(RIBBON[0], RIBBON[2], RIBBON[3]))
+        f.mesh(IVORY, [(x, y, z) for y in (-13.4, -9.9) for x, z in ((-9.2, 24), (9.2, 24), (9.2, 41.5), (0, 59), (-9.2, 41.5))], [(0, 1, 2, 3, 4), (1, 6, 7, 2), (2, 7, 8, 3), (3, 8, 9, 4), (4, 9, 5, 0)])
+        f.lathe("GlowTeal", [(5.4, 0.1), (0, 0.1)], (0, -13.4, 40.2), 10, axis=(0, -1, 0), ao=False)
         for y, flip in ((-10, 0), (20, 1)):
             q = [(-7, 20.1), (7, 20.1), (7, ROOF), (-7, ROOF)]
             f.mesh(IVORY, [(x, y, z_) for x, z_ in q], [(0, 1, 2, 3)[::-1 if flip else 1]])

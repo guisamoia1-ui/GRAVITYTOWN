@@ -40,7 +40,7 @@ public partial class WardPlan
         Wayside(); object rest; if (Land.Raw.TryGetValue("rests", out rest)) foreach (object item in (object[])rest) { object[] a = (object[])item; if ((string)a[1] != Id) continue; Here(D(a[2]), D(a[3]), D(a[4]), D(a[5])); Run(new object[] { "checkpoint", a[0], 0.0, 0.1, 0.0, 6.0, 6.0, Said("afar", "True") }); } // where one is brought back to off the streets
         foreach (IsleStreet s in Land.Streets) { GateOf(s, s.From, false); GateOf(s, s.To, true); }
         foreach (IsleNode n in Land.Nodes.Values) if (n.Ward == Id) FurnishPlace(n); foreach (IsleStreet s in Land.Streets) if (s.Ward == Id) FurnishStreet(s);
-        foreach (double[] g in Glades(Land)) if (Land.WardOf[Land.CellAt(g[0], g[2])] == Id) Glade(g); Wild(); Rims(); Falls(); BoundsOfIsle(); Here(0, 0, 0, 0);
+        foreach (double[] g in Glades(Land)) if (Land.WardOf[Land.CellAt(g[0], g[2])] == Id) Glade(g); HillWalls(); Wild(); Rims(); Falls(); BoundsOfIsle(); Here(0, 0, 0, 0);
     }
 
     // --- what is near a point -------------------------------------------------------------------------------------------------------
@@ -166,15 +166,30 @@ public partial class WardPlan
         if (l.Type == "ROOM")
         {
             Dictionary<string, object> q = new Dictionary<string, object>(); foreach (string key in new string[] { "person", "goods", "sides", "sign", "signWide", "floor", "counter" }) if (l.O.ContainsKey(key)) q[key] = l.O[key]; q["terminal"] = Str(l.O, "terminal", l.Room); q["dir"] = "-z"; q["bare"] = "1"; q["high"] = 12.0; q["mat"] = Str(l.O, "wall", "Ivory");
-            Here(l.X, l.Y, l.Z, l.Yaw + 180); Lodge(l.Room, new double[] { -l.W / 2, l.W / 2, 0, l.D }, 0, q); string top = Str(l.O, "top", "VT4"); Villa over = Villa.Kinds[top]; double sx = l.W / over.Wide, sz = l.D / over.Deep; Here(l.X, l.Y + 13, l.Z, l.Yaw); Modules.Add(new WardModule { Name = top, P = new double[] { l.X, l.Y + 13, l.Z }, Yaw = l.Yaw, S = new double[] { sx, 1, sz } }); Body(over, l.W, l.D); return;
+            Here(l.X, l.Y, l.Z, l.Yaw + 180); Lodge(l.Room, new double[] { -l.W / 2, l.W / 2, 0, l.D }, 0, q); string top = Str(l.O, "top", "VT4"); Villa over = Villa.Kinds[top]; double sx = l.W / over.Wide, sz = l.D / over.Deep; Here(l.X, l.Y + 13, l.Z, l.Yaw); Modules.Add(new WardModule { Name = top, P = new double[] { l.X, l.Y + 13, l.Z }, Yaw = l.Yaw, S = new double[] { sx, 1, sz }, Tint = TintOf(l) }); Body(over, l.W, l.D, TintOf(l)); return;
         }
-        Villa v = Villa.Kinds[l.Type]; Here(l.X, l.Y, l.Z, l.Yaw); Modules.Add(new WardModule { Name = l.Type, P = new double[] { l.X, l.Y, l.Z }, Yaw = l.Yaw }); Body(v, l.W, l.D);
+        Villa v = Villa.Kinds[l.Type]; Here(l.X, l.Y, l.Z, l.Yaw); Modules.Add(new WardModule { Name = l.Type, P = new double[] { l.X, l.Y, l.Z }, Yaw = l.Yaw, Tint = TintOf(l) }); Body(v, l.W, l.D, TintOf(l));
     }
-    void Body(Villa v, double wide, double deep)
+    // Every ward has its own colours of plaster and of roofs ("palettes" of isle.json), and no house wears those of the one beside it.
+    Dictionary<IsleLot, string> tints;
+    string TintOf(IsleLot l)
+    {
+        if (tints == null)
+        {
+            tints = new Dictionary<IsleLot, string>(); object all; Dictionary<string, object> mine = null; if (Land.Raw.TryGetValue("palettes", out all)) { object own; if (((Dictionary<string, object>)all).TryGetValue(Id, out own)) mine = (Dictionary<string, object>)own; } string wall = "", roof = "", before = "";
+            foreach (IsleLot o in Land.Lots)
+            {
+                if (o.Ward != Id) continue; if (mine == null) { tints[o] = ""; continue; } object[] walls = (object[])mine["walls"], roofs = (object[])mine["roofs"]; double h = Isle.Hash(o.X * 0.37 + 2, o.Z * 0.21), k = Isle.Hash(o.Z * 0.43, o.X * 0.19 + 7); int a = (int)(h * walls.Length), b = (int)(k * roofs.Length);
+                for (int i = 0; i < walls.Length && (string)walls[a] == wall; i++) a = (a + 1) % walls.Length; for (int i = 0; i < roofs.Length && ((string)roofs[b] == roof || (string)roofs[b] == before); i++) b = (b + 1) % roofs.Length; wall = (string)walls[a]; before = roof; roof = (string)roofs[b]; tints[o] = wall + "|" + roof;
+            }
+        }
+        return tints[l];
+    }
+    void Body(Villa v, double wide, double deep, string tint)
     {
         bool first = true; List<double[]> own = Blend.Has(v.Name) ? Blend.Solids(v.Name) : new List<double[]>(); if (own.Count > 0)
         {
-            KitFrame home = At(0, 0, 0, 0); double[] by = { wide / v.Wide, 1, deep / v.Deep }; foreach (double[] b in own) { for (int i = 0; i < 6; i++) b[i] *= by[i % 3]; WardPiece p = Lay(first ? "HOUSE" : "BOX", v.Name, Leaning(home, yaw, b), b[3] / 2, b[4] / 2, b[5] / 2, 0, Said("isle", "True")); if (first) { p.Look = v.Name; p.Tall = v.Top; p.More["home"] = home; p.More["by"] = by; } first = false; } return;
+            KitFrame home = At(0, 0, 0, 0); double[] by = { wide / v.Wide, 1, deep / v.Deep }; foreach (double[] b in own) { for (int i = 0; i < 6; i++) b[i] *= by[i % 3]; WardPiece p = Lay(first ? "HOUSE" : "BOX", v.Name, Leaning(home, yaw, b), b[3] / 2, b[4] / 2, b[5] / 2, 0, Said("isle", "True")); if (first) { p.Look = v.Name; p.Tall = v.Top; p.More["home"] = home; p.More["by"] = by; p.More["tint"] = tint; } first = false; } return;
         }
         foreach (double[] s in v.Solids(wide, deep))
         {
@@ -261,7 +276,7 @@ public partial class WardPlan
     // What stands at one spot of a place: the model, degrees from the east over the south, studs from the middle, the way it looks.
     static readonly Dictionary<string, object[][]> Spots = new Dictionary<string, object[][]> {
         { "ARRIVAL", new object[][] { new object[] { "StreetTable", 14.0, 44.0, 180.0 }, new object[] { "GardenArch", 85.0, 50.0, 270.0 }, new object[] { "Hydrangea", 75.0, 47.5, 270.0 }, new object[] { "Hydrangea", 95.0, 47.5, 270.0 } } } }; // board 02 VIEWS, arrival: one walks out under blossom
-    static double Room(string what) { return what.StartsWith("Tree") ? 2.4 : what.StartsWith("MarketStall") ? 3.6 : what == "PlanterLong" || what == "FlowerBed" || what == "GardenArch" ? 3 : what == "StreetTable" || what == "PlanterCypress" ? 2.4 : what.StartsWith("GardenBed") ? 7 : 1.6; }
+    static double Room(string what) { return what.StartsWith("Tree") || what == "BeaconPillar" ? 2.4 : what.StartsWith("MarketStall") ? 3.6 : what == "PlanterLong" || what == "FlowerBed" || what == "GardenArch" ? 3 : what == "StreetTable" || what == "PlanterCypress" ? 2.4 : what.StartsWith("GardenBed") ? 7 : 1.6; }
     void Around(IsleNode n, string cast, int count, double shift, Func<double, double> radius) { string[] of = cast.Split(' '); if (cast != "") for (int i = 0; i < count; i++) { string what = of[i % of.Length]; double g = (i + shift) * 2 * Math.PI / count, r = radius(g); if (what == "-" || Mouth(n, g, r, 1.5) != null || AtPath(n.X + Math.Cos(g) * r, n.Z + Math.Sin(g) * r)) continue; if ((what.StartsWith("Tree") || what == "PlanterCypress") && NearReturn(n, n.X + Math.Cos(g) * r, n.Z + Math.Sin(g) * r)) what = "PlanterRound"; Set(what, n.X + Math.Cos(g) * r, n.Y, n.Z + Math.Sin(g) * r, TurnTo(-Math.Cos(g), -Math.Sin(g)), Room(what)); } }
     // Where a player comes back after a fall no crown may hang between the camera and them.
     static bool NearReturn(IsleNode n, double x, double z)
@@ -360,7 +375,7 @@ public partial class WardPlan
     bool NearDock(double x, double z) { foreach (Dictionary<string, object> h in Land.Halls) if (SkyPlan.Lands(Str(h, "module", ""))) { double[] at = Row(h["at"]); if (Math.Pow(at[0] - x, 2) + Math.Pow(at[2] - z, 2) < 19 * 19) return true; } return false; }
     void FurnishStreet(IsleStreet s)
     {
-        double all = s.Line.Length; bool wild = Str(s.O, "style", "") == "pergola"; string[] cast = Ways[s.Id == "EAST_AVENUE" || s.Id == "TRAM_STREET" || s.Id == "RIGGER_ROAD" || s.Id == "INSTITUTE_WAY" || s.Id == "RIGGERS_RISE" ? 0 : wild ? 2 : 1]; int n = (int)((all - 8) / 9.5), start = s.Id.Length % cast.Length; List<double[]> lanes = LanesOf(s); double e = lanes.Count == 0 ? 1 : -lanes[0][1];
+        double all = s.Line.Length; bool wild = Str(s.O, "style", "") == "pergola"; string[] cast = Ways[s.Id == "EAST_AVENUE" || s.Id == "TRAM_STREET" || s.Id == "RIGGER_ROAD" || s.Id == "INSTITUTE_WAY" || s.Id == "RIGGERS_RISE" ? 0 : wild ? 2 : 1]; if (s.O.ContainsKey("cast")) cast = Array.ConvertAll((object[])s.O["cast"], delegate(object o) { return (string)o; }); int n = (int)((all - 8) / 9.5), start = s.Id.Length % cast.Length; List<double[]> lanes = LanesOf(s); double e = lanes.Count == 0 ? 1 : -lanes[0][1];
         for (int i = 0; i < n; i++)
         {
             double a = 5 + (all - 10) * (i + 0.5) / n; string what = cast[(i + start) % cast.Length]; bool steep = Math.Abs(s.Line.At(Math.Min(all, a + 3))[1] - s.Line.At(Math.Max(0, a - 3))[1]) > 1.3; if (steep && Room(what) > 2.5) what = "PlanterRound"; if (OnBridge(s, a - 3, a + 3) && what.StartsWith("Tree")) what = "BannerMast";
@@ -377,7 +392,7 @@ public partial class WardPlan
     {
         const double step = 12; Isle o = Land; for (double z = o.Z0; z < o.Z0 + o.NZ * Isle.Cell; z += step) for (double x = o.X0; x < o.X0 + o.NX * Isle.Cell; x += step)
             {
-                double h1 = Isle.Hash(x * 0.13, z * 0.17), h2 = Isle.Hash(x * 0.31 + 5, z * 0.07), h3 = Isle.Hash(x * 0.05, z * 0.29 + 9), px = x + (h1 - 0.5) * step, pz = z + (h2 - 0.5) * step; int c = o.CellAt(px, pz); if (c < 0 || !o.Land[c] || o.WardOf[c] != Id || o.Wet[c] != 0 || o.Inner[c] < 9 || o.Away[c] < 6 || InHall(px, pz) || Land.Hollowed(px, pz) || InGlade(px, pz)) continue;
+                double h1 = Isle.Hash(x * 0.13, z * 0.17), h2 = Isle.Hash(x * 0.31 + 5, z * 0.07), h3 = Isle.Hash(x * 0.05, z * 0.29 + 9), px = x + (h1 - 0.5) * step, pz = z + (h2 - 0.5) * step; int c = o.CellAt(px, pz); if (c < 0 || !o.Land[c] || o.WardOf[c] != Id || o.Wet[c] != 0 || o.Inner[c] < 9 || o.Away[c] < 6 || InHall(px, pz) || Land.Hollowed(px, pz) || InGlade(px, pz) || Land.Walled(px, pz, 1.6)) continue;
                 double y = o.HeightAt(px, pz), slope = Math.Max(Math.Abs(o.HeightAt(px + 4, pz) - y), Math.Abs(o.HeightAt(px, pz + 4) - y)) / 4, wood = 0.5 + 0.5 * Isle.Noise(px / 62, pz / 62, 31) + 0.22 * Isle.Noise(px / 21, pz / 21, 32); if (slope > 1.1) continue;
                 bool verge = o.Away[c] < 22, high = y > 225; double bed = Isle.Noise(px / 44, pz / 44, 53); if (h3 > (high ? 0.2 + wood * 0.62 : 0.26 + wood * 0.66)) { if (verge && slope < 0.6 && h3 < 0.8) { Grown(h2 < 0.45 ? "Hydrangea" : h2 < 0.75 ? "Bush" : "WildFlowers", px, y - 0.15, pz, h1 * 360, 0.8 + h2 * 0.5); continue; } if (h3 > 0.93 && slope < 0.9) Grown(h1 < 0.5 ? "WildRock" : "WildRock2", px, y - 0.3, pz, h2 * 360, 0.7 + h1 * 1.1); else if (slope < 0.8 && bed > 0.08) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 1.25 + h1 * 0.7); else if (slope < 0.8 && bed < -0.3 && h2 < 0.45) Grown(h1 < 0.5 ? "Bush" : "Hydrangea", px, y - 0.2, pz, h2 * 800, 1.1 + h1 * 0.7); else if (h3 > 0.76) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 0.9 + h1 * 0.6); continue; }
                 double tone = Isle.Noise(px / 90, pz / 90, 41); string kind = slope > 0.62 ? "WildCypress" : high ? (tone > 0.18 ? (h1 < 0.5 ? "WildRose" : h1 < 0.68 ? "WildOlive" : "WildCypress") : tone < -0.25 ? (h1 < 0.42 ? "WildDeep" : "WildCypress") : h1 < 0.26 ? "WildLeaf" : h1 < 0.44 ? "WildOlive" : h1 < 0.56 ? "WildDeep" : "WildCypress") : tone > 0.32 ? (h1 < 0.65 ? "WildRose" : "WildOlive") : tone < -0.3 ? (h1 < 0.6 ? "WildDeep" : "WildCypress") : h1 < 0.4 ? "WildDeep" : h1 < 0.72 ? "WildLeaf" : h1 < 0.88 ? "WildOlive" : "WildCypress"; Grown(kind, px, y - 0.5, pz, h2 * 360, (high ? 0.8 : 1.05) + 0.55 * h2);

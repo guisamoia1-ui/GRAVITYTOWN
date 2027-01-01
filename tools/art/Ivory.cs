@@ -40,6 +40,15 @@ public class Villa
         Add("VD2", 15, 16, 2, "door", "terrace", "IvorySand", delegate(Villa v) { v.Balcony = true; v.Flower = "#c9a4d8"; });
         Add("VD3", 22, 15, 1, "arcade", "terrace", "Ivory", delegate(Villa v) { v.Balcony = true; v.Flower = "#f3ead6"; });
         Add("VD4", 14, 12, 2, "door", "terrace", "IvoryBlush", delegate(Villa v) { v.Balcony = true; v.Flower = "#f0c35a"; });
+        // each a shape of its own (GT-M03-S06.1, tools/blender/houses_ve.py): tower, barrel hall, rotunda, two towers and a bridge, workshop, court, galleries, scholar
+        Add("VE1", 14, 12, 3, "door", "steep", "Ivory", null);
+        Add("VE2", 20, 17, 1, "door", "hip", "IvorySand", null);
+        Add("VE3", 18, 17, 1, "door", "dome", "Ivory", null);
+        Add("VE4", 20, 14, 3, "arcade", "steep", "IvoryStone", null);
+        Add("VE5", 23, 17, 1, "shop", "hip", "IvorySand", null);
+        Add("VE6", 22, 18, 1, "door", "hip", "Ivory", null);
+        Add("VE7", 20, 14, 2, "shop", "terrace", "IvoryBlush", null);
+        Add("VE8", 16, 16, 2, "door", "dome", "Ivory", null);
         Add("VT1", 24, 18, 2, "none", "hip", "Ivory", delegate(Villa v) { v.Balcony = true; v.Dormers = 2; v.Quoins = true; });
         Add("VT2", 24, 18, 1, "none", "terrace", "Ivory", delegate(Villa v) { v.Balcony = true; v.Flower = "#f0c35a"; });
         Add("VT3", 24, 18, 2, "none", "dome", "IvoryStone", delegate(Villa v) { v.Balcony = true; v.Quoins = true; });
