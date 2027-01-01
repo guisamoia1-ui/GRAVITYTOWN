@@ -8,17 +8,19 @@ export type Site = {
 	id: string, creature: string, region: number, boss: boolean, title: string, home: string, hint: string,
 	at: Vector3, range: number, start: number, commit: { at: Vector3, size: Vector3 }?, walk: number, field: string, mood: string,
 	gaze: Vector3?, -- where the first thing to see appears, from the middle of the site
+	turn: number, -- degrees about the vertical: which side of the creature the visitor meets
+	side: number, -- studs: how far the creature stands to the right of the line that the visitor walks
 }
 
 Sites.REGIONS = { "Gravity Town", "Verdant Crown", "Azure Sanctum", "Sunfall", "Tempest Veil", "Frostveil" }
 Sites.SPACING = 900
 
 local list: { Site } = {}
-local function add(region: number, boss: boolean, creature: string, id: string, title: string, hint: string, x: number, z: number, range: number, start: number, walk: number, field: string?, commit: any?, gaze: Vector3?)
+local function add(region: number, boss: boolean, creature: string, id: string, title: string, hint: string, x: number, z: number, range: number, start: number, walk: number, field: string?, commit: any?, gaze: Vector3?, turn: number?, side: number?)
 	table.insert(list, {
 		id = id, creature = creature, region = region, boss = boss, title = title, home = Sites.REGIONS[region], hint = hint,
 		at = Vector3.new((region - 1) * Sites.SPACING + x, 0, z), range = range, start = start, commit = commit, walk = walk,
-		field = field or "UP", mood = Sites.REGIONS[region], gaze = gaze,
+		field = field or "UP", mood = Sites.REGIONS[region], gaze = gaze, turn = turn or 0, side = side or 0,
 	})
 end
 
@@ -31,7 +33,7 @@ add(2, false, "GT_M02_HOLLOW_LYNX", "GT_CF_M02_HOLLOW_TRUNK", "Hollow Lynx", "It
 add(3, true, "GT_B03_REEF_LEVIATHAN", "GT_CF_B03_BREATHING_REEF", "Reef Leviathan", "All flows meet where it floats.", 0, -20, 130, 185, 90)
 add(3, false, "GT_M03_REEF_MANTA", "GT_CF_M03_CORAL_LEAF", "Reef Manta", "It rides the converging flow.", -230, 120, 30, 46, 16)
 add(3, false, "GT_M03_SHELL_CRAB", "GT_CF_M03_TURNING_SHELL", "Shell Crab", "Sideways is its forward.", 230, 120, 26, 42, 10)
-add(4, true, "GT_B04_DUNE_BASTION", "GT_CF_B04_UNFOLDING_CANYON", "Dune Bastion", "Two walls, two downs: its shields choose one.", 0, 0, 110, 165, 80)
+add(4, true, "GT_B04_DUNE_BASTION", "GT_CF_B04_UNFOLDING_CANYON", "Dune Bastion", "Two walls, two downs: its shields choose one.", 0, 0, 110, 165, 80, nil, nil, Vector3.new(112, 62, -66), -90, 125)
 add(4, false, "GT_M04_DUNE_SCARAB", "GT_CF_M04_SAND_CIRCLE", "Dune Scarab", "The sand falls toward its shell.", -230, 120, 26, 42, 11)
 add(4, false, "GT_M04_SOLAR_LIZARD", "GT_CF_M04_GLASS_VEIN", "Solar Glass Lizard", "It warms its glass, then runs.", 230, 120, 28, 44, 14)
 add(5, true, "GT_B05_STORM_RAKER", "GT_CF_B05_FOUR_FINS_PERCH", "Storm Raker", "The wind turns around it: lean with the flow.", 0, -30, 150, 210, 120)
@@ -47,7 +49,7 @@ Sites.FIELDS = { "UP", "LATERAL", "RADIAL", "FLOW" }
 -- The frame of a creature on its ground: root at the contact, +Y along the local normal, +Z where it looks. The preview
 -- of a local field only turns this frame; Workspace.Gravity is never touched.
 function Sites.root(site: Site, field: string, size: number): CFrame
-	local home = CFrame.new(site.at)
+	local home = CFrame.new(site.at + Vector3.new(site.side, 0, 0)) * CFrame.Angles(0, math.rad(site.turn), 0)
 	if field == "LATERAL" then
 		return home * CFrame.new(-size * 0.7, size * 0.75, 0) * CFrame.Angles(0, 0, math.rad(-90))
 	elseif field == "RADIAL" then

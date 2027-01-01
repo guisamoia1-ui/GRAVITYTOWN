@@ -213,7 +213,7 @@ def sandstone():
     pocket = c01(1 - d1 / 0.34) * c01(spectral(85, 2.4, high=8) - 0.25)
     grain = spectral(86, 0.5, high=220)
     h = lay * 0.55 + np.sign(hard) * 0.0 + hard * 0.9 + grain * 0.14 - pocket * 2.8
-    tone = np.clip(lay * 0.09 + hard * 0.11 - pocket * 0.5 + grain * 0.045, -1, 1)
+    tone = np.clip(lay * 0.055 + hard * 0.06 - pocket * 0.5 + grain * 0.045, -1, 1)
     return slope(h, 0.6), c01(0.88 + grain * 0.03), tone
 
 
@@ -311,6 +311,9 @@ TABLE = {
     "ice": (ice, "#173A58", "#FFFFFF", 0.0, 0.0),
     "snow": (snow, "#7E9BB8", "#FFFFFF", 0.0, 0.0),
     "crystal": (crystal, "#0A2C33", "#FFFFFF", 0.0, 0.0),
+    "sunglass": (crystal, "#7A2F08", "#FFD78A", 0.0, 0.0),
+    "smokestone": (deepstone, "#1A110E", "#A68B78", 0.0, 0.0),
+    "redstone": (sandstone, "#45190C", "#D98D62", 0.0, 0.0),
 }
 
 
@@ -349,8 +352,14 @@ def pack(folder, only=()):
     import json
     import zstandard
     os.makedirs(folder, exist_ok=True)
+    index = os.path.join(folder, "index.json")
     looks = {}
+    if only and os.path.exists(index):  # the others keep what they have
+        with open(index) as f:
+            looks = json.load(f)["looks"]
     for name, (_, dark, light, metal, loss) in TABLE.items():
+        if only and name not in only:
+            continue
         p = planes(name)
         d = p.copy()
         d[:, :, 1:] = p[:, :, 1:] - p[:, :, :-1]
@@ -360,5 +369,5 @@ def pack(folder, only=()):
         images(name, folder)
         looks[name] = dict(dark=dark, light=light, metal=metal, loss=loss, bytes=len(data))
         print(f"  {name}: {len(data) // 1024} KB", flush=True)
-    with open(os.path.join(folder, "index.json"), "w", newline="\n") as f:
+    with open(index, "w", newline="\n") as f:
         json.dump(dict(size=SIZE, planes="nx, ny, rough, tone; each row is a running difference", looks=looks), f, indent=1)

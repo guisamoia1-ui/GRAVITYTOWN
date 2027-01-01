@@ -1,0 +1,26 @@
+{
+ "GT_M04_DUNE_SCARAB.anim.cfz": {
+  "bytes": 87842,
+  "sha256": "bdbb59e924c90e1f2f4d4c03a2e30fc28b3484109bc9da4632f733d85732e82e"
+ },
+ "GT_M04_DUNE_SCARAB.blend": {
+  "bytes": 1295090,
+  "sha256": "c5ca07ff8355be046cf0c81974981356563dc24b133f1d12770525032e6ffb6a"
+ },
+ "GT_M04_DUNE_SCARAB.json": {
+  "bytes": 47481,
+  "sha256": "144509c9f993d5b33d5a12683f95eff9a8ca48734fa70586984c1e83a55cfafd"
+ },
+ "GT_M04_DUNE_SCARAB.lod0.cfz": {
+  "bytes": 219705,
+  "sha256": "46a6d9d5b4ea129a9dd439582880e7782ac1ddf5415588433d25e9ee7a7cdcb5"
+ },
+ "GT_M04_DUNE_SCARAB.lod1.cfz": {
+  "bytes": 95465,
+  "sha256": "fe7bd7eb241cf1406a20a2a708bde4804a022cce7adef0b41a9626225aeddbfe"
+ },
+ "GT_M04_DUNE_SCARAB.lod2.cfz": {
+  "bytes": 53747,
+  "sha256": "03e59a9c2fe7f68a8f0ef9a42af85d3881ea6d4074ff069f4c36e73ba2627a91"
+ }
+}

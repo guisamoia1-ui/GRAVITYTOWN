@@ -238,7 +238,8 @@ class Clip:
         return self
 
     def pin(self, joint, fn):
-        """A joint (and what hangs on it) follows a place of the world. fn(t) gives (3x3 turn, place, share 0..1)."""
+        """A joint (and what hangs on it) follows a place of the world. fn(t) gives (3x3 turn, place, share 0..1).
+        Without a place (None) it stays on its own hinge and only keeps its heading."""
         self.pins[joint] = fn
         return self
 
@@ -293,12 +294,14 @@ class Clip:
             self._swing(q, p)
         R, T = np.zeros((n, m, 3, 3)), np.zeros((n, m, 3))
         for f, t in enumerate(times):
-            if self.pins:
-                self._pin(q[f], p[f], t)
             targets = {}
             for leg, k in self.feet.items():
                 w = self._value(k["w"], t, np.array([1.0]))[0]
                 targets[leg] = (rig.rest(leg) + self._value(k["p"], t, zero), q_mat(q_euler(self._value(k["r"], t, zero))), float(w))
+            if self.pins:
+                bent = q[f].copy()  # a pinned part may hang from a leg: first see how the leg bends
+                rig.solve(bent, p[f], targets)
+                self._pin(q[f], p[f], t, bent)
             R[f], T[f] = rig.solve(q[f], p[f], targets)
         for f in range(1, n):
             flip = np.sum(q[f] * q[f - 1], axis=1) < 0
@@ -306,7 +309,7 @@ class Clip:
         glow = {c: np.array([self._value(k, t, np.array([0.0]))[0] for t in times]) for c, k in self.glow.items()}
         return dict(name=self.name, seconds=self.seconds, loop=self.loop, times=times, q=q, p=p, R=R, T=T, marks=sorted(self.marks), glow=glow, hide=self.hide)
 
-    def _pin(self, q, p, t):
+    def _pin(self, q, p, t, bent):
         rig = self.rig
         R, T = np.zeros((len(rig.order), 3, 3)), np.zeros((len(rig.order), 3))
         for i, name in enumerate(rig.order):
@@ -315,10 +318,11 @@ class Clip:
             if name in self.pins:
                 turn, at, share = self.pins[name](t)
                 if share > 0:
-                    shift = Ra.T @ (np.array(at, float) - Ta) - (rig.pivot[i] - pa)
+                    shift = p[i] if at is None else Ra.T @ (np.array(at, float) - Ta) - (rig.pivot[i] - pa)
                     q[i] = slerp(q[i], mat_q(Ra.T @ turn), min(1.0, share))
+                    bent[i] = q[i]
                     p[i] = p[i] * (1 - share) + shift * share
-            R[i] = Ra @ q_mat(q[i])
+            R[i] = Ra @ q_mat(bent[i])
             T[i] = Ta + Ra @ (rig.pivot[i] - pa + p[i])
 
     def _swing(self, q, p):
@@ -526,3 +530,26 @@ def stand(rig, pose):
             q[rig.index[n]] = q_euler(v[:3])
             p[rig.index[n]] = v[3:6] if len(v) > 3 else (0, 0, 0)
     return rig.solve(q, p)
+
+
+def track(keys):
+    """A smooth way through places of the world for `Clip.pin`. Keys are (t, place, 3x3 turn); it rests at both ends."""
+    ts = np.array([k[0] for k in keys], float)
+    qs = [mat_q(np.array(k[2], float)) for k in keys]
+    for i in range(1, len(qs)):
+        if np.dot(qs[i], qs[i - 1]) < 0:
+            qs[i] = -qs[i]
+    x = np.array([np.concatenate([np.array(k[1], float), q]) for k, q in zip(keys, qs)])
+    d = np.zeros_like(x)
+    for i in range(1, len(x) - 1):
+        d[i] = (x[i + 1] - x[i - 1]) / (ts[i + 1] - ts[i - 1])
+
+    def fn(t):
+        t = min(max(t, ts[0]), ts[-1])
+        i = min(len(ts) - 2, int(np.searchsorted(ts, t, "right")) - 1)
+        h = ts[i + 1] - ts[i]
+        u = (t - ts[i]) / h
+        v = (2 * u ** 3 - 3 * u ** 2 + 1) * x[i] + (u ** 3 - 2 * u ** 2 + u) * h * d[i] + (-2 * u ** 3 + 3 * u ** 2) * x[i + 1] + (u ** 3 - u ** 2) * h * d[i + 1]
+        return q_mat(v[3:] / np.linalg.norm(v[3:])), v[:3]
+
+    return fn

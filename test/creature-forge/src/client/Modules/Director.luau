@@ -6,7 +6,10 @@
 -- The character really walks into range, so the film shows the trigger by proximity and not a button.
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+
+local Sites = require(ReplicatedStorage:WaitForChild("CreatureForge"):WaitForChild("Sites"))
 
 local Director = {}
 
@@ -105,9 +108,21 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 		say(`{site.id} {mode} walking`)
 		limit = os.clock() + 24
 		local committed = false
+		local turned = false
 		repeat
 			task.wait(0.05)
 			local state = board:GetAttribute("State")
+			if site.side ~= 0 and not turned and (state == "OMEN" or state == "EMERGE") then
+				turned = true -- it comes out sideways: in the second half the eye follows its head
+				local whole = info.clips.Reveal.seconds * (if fast then 1 / 1.6 else 1)
+				local eye = site.at + (site.gaze or goal)
+				take(function(t)
+					local k = math.clamp((t - whole * 0.42) / (whole * 0.4), 0, 1)
+					k = k * k * (3 - 2 * k)
+					local head = one.puppet:socket("Head")
+					return root.Position + side, if head then eye:Lerp(head.Position, k * 0.75) else eye, 70
+				end)
+			end
 			if state == "WATCHING" and not committed then
 				committed = true
 				say(`{site.id} {mode} watching`)
@@ -133,12 +148,13 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 	if moves and not site.commit then
 		far *= 0.72 -- one clip at a time needs less air than the whole discovery
 	end
-	local heart = site.at + middle * Vector3.new(0.5, 1, 0.5)
+	local heart = Sites.root(site, "UP", 0) * (middle * Vector3.new(0.5, 1, 0.5))
+	local hand = if site.turn < 0 then -1 else 1 -- the camera goes round towards the head
 	local low = math.max(3, height * 0.10)
 	local seconds = if site.boss then 5 else 4
 	if not moves then
 	take(function(t)
-		local a = math.rad(if site.commit then 4 + 20 * math.min(1, t / seconds) else 12 + 50 * math.min(1, t / seconds))
+		local a = hand * math.rad(if site.commit then 4 + 20 * math.min(1, t / seconds) else 12 + 50 * math.min(1, t / seconds))
 		return heart + Vector3.new(math.sin(a) * far, low - middle.Y + height * 0.12, math.cos(a) * far), heart, lens
 	end)
 	task.wait(seconds)
@@ -148,14 +164,14 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 		say(`{site.id} {mode} walk`)
 		take(function()
 			local at = one.puppet.root.Position
-			local a = math.rad(if site.commit then 16 else 58)
+			local a = hand * math.rad(if site.commit then 16 else 58)
 			return at + Vector3.new(math.sin(a) * far * 1.02, height * 0.28, math.cos(a) * far * 1.02), at + Vector3.new(0, middle.Y * 0.92, 0), lens
 		end)
 		task.wait(if site.boss then 6 else 3.2)
 		ask("Demo", "Action")
 		say(`{site.id} {mode} action`)
 		take(function()
-			local a = math.rad(if site.commit then 12 else -34)
+			local a = if site.turn < 0 then math.rad(-64) else math.rad(if site.commit then 12 else -34)
 			return heart + Vector3.new(math.sin(a) * far * 1.08, height * 0.02, math.cos(a) * far * 1.08), heart, lens
 		end)
 		local clips = info.clips

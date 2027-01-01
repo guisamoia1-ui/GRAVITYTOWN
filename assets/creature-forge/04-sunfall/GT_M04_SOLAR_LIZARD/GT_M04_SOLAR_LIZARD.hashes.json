@@ -1,0 +1,26 @@
+{
+ "GT_M04_SOLAR_LIZARD.anim.cfz": {
+  "bytes": 86220,
+  "sha256": "91923dae84966e56b6f8da1bb2e735a7bfcadad45ddefe978cab63b7e9f44d3e"
+ },
+ "GT_M04_SOLAR_LIZARD.blend": {
+  "bytes": 1679559,
+  "sha256": "ea77643c5086766e26518a17d21ea74be32c7de84bb9cdbd73fd1e5dad9c6596"
+ },
+ "GT_M04_SOLAR_LIZARD.json": {
+  "bytes": 51567,
+  "sha256": "f925aefc92958d48d2ea3df0c6a188015a71b4e201a8b6ac3ad19f3cba00b26f"
+ },
+ "GT_M04_SOLAR_LIZARD.lod0.cfz": {
+  "bytes": 327721,
+  "sha256": "b1faed7ca1bb378e1d21a515a43fb083f1ffa81c48ec1d493165b798cadb9f3a"
+ },
+ "GT_M04_SOLAR_LIZARD.lod1.cfz": {
+  "bytes": 130576,
+  "sha256": "a8369007e724dc9e6e56914a95e2e29f013c7add209d164ae8120bca560b1d92"
+ },
+ "GT_M04_SOLAR_LIZARD.lod2.cfz": {
+  "bytes": 58243,
+  "sha256": "e507f4625161168f0df4bf4394676d3efc72698b7850064ee1e92d8004c7d19f"
+ }
+}

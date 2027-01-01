@@ -1,0 +1,26 @@
+{
+ "GT_B04_DUNE_BASTION.anim.cfz": {
+  "bytes": 185996,
+  "sha256": "71714a4ed5f7fa7161b4d78981efb24614d3076e116b3cb98cd716840f6402e8"
+ },
+ "GT_B04_DUNE_BASTION.blend": {
+  "bytes": 3704983,
+  "sha256": "502fd99fef87d957f35362f6dda7f2cce4e67df907b15f8090629ea965d26ea4"
+ },
+ "GT_B04_DUNE_BASTION.json": {
+  "bytes": 73603,
+  "sha256": "950c524ea1724af70d47f6613274ddeec1d94a21cd8ce988786c35ffbe31c6fe"
+ },
+ "GT_B04_DUNE_BASTION.lod0.cfz": {
+  "bytes": 780617,
+  "sha256": "b3ce75544775548ca1c466074c2ac0a818a834db4d82183b1b0bd48130ef0bda"
+ },
+ "GT_B04_DUNE_BASTION.lod1.cfz": {
+  "bytes": 342513,
+  "sha256": "ed410d6bd414d035df53b197125fba1cdf9d26fac4ee371a0ba5b82e4369d7e3"
+ },
+ "GT_B04_DUNE_BASTION.lod2.cfz": {
+  "bytes": 124160,
+  "sha256": "ac397fd70f664ad6e0034d089cb90bdd649e50a4f3feaecae1ac25d4bc86c145"
+ }
+}

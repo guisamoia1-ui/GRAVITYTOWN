@@ -131,10 +131,11 @@ local function observers(one: Live, params: RaycastParams): { Encounter.Observer
 	local result = {}
 	local root = Sites.root(one.site, one.field, one.size)
 	local target = root * one.eye
+	local middle = Sites.root(one.site, "UP", one.size):PointToObjectSpace(one.site.at) -- the range is drawn around the site, and the creature may stand beside it
 	for _, player in Players:GetPlayers() do
 		local part = head(player)
 		if part then
-			local flat = root:PointToObjectSpace(part.Position) * Vector3.new(1, 0, 1)
+			local flat = (root:PointToObjectSpace(part.Position) - middle) * Vector3.new(1, 0, 1)
 			local distance = flat.Magnitude
 			local sight = false
 			if distance <= one.spec.range * 1.1 then

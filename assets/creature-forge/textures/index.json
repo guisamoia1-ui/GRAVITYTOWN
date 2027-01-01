@@ -56,7 +56,7 @@
    "light": "#FFF0CF",
    "metal": 0.0,
    "loss": 0.0,
-   "bytes": 447572
+   "bytes": 447202
   },
   "chitin": {
    "dark": "#1F1512",
@@ -99,6 +99,27 @@
    "metal": 0.0,
    "loss": 0.0,
    "bytes": 127981
+  },
+  "sunglass": {
+   "dark": "#7A2F08",
+   "light": "#FFD78A",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 127981
+  },
+  "smokestone": {
+   "dark": "#1A110E",
+   "light": "#A68B78",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 456650
+  },
+  "redstone": {
+   "dark": "#45190C",
+   "light": "#D98D62",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 447202
   }
  }
 }
