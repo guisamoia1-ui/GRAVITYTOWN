@@ -1,0 +1,396 @@
+{
+  "schema_version": 2,
+  "design_date": "2027-01-01",
+  "unit": "H = measured test-avatar height in studs, target dimensions height × max span × depth",
+  "status": "DESIGN_ONLY",
+  "target_production_regions": 6,
+  "target_major": 6,
+  "target_mini_families": 12,
+  "capital_boss": "OPTIONAL_POST_TUTORIAL",
+  "combats": "FIRST_VALID_VOLUNTARY_ATTACK_AFTER_READY",
+  "integration": "NONE; isolated test harness only",
+  "regions": [
+    {
+      "region_id": "01-GRAVITY-TOWN",
+      "name": "Gravity Town — Berço",
+      "status": "CORE",
+      "law": "Ciclo vertical UP/DOWN real e campos locais; estabilizador, gancho e SkyLines. Sem mexer em Workspace.Gravity.",
+      "dossier": "regions/01-GRAVITY-TOWN.md",
+      "major": {
+        "id": "GT_B01_ORBITAL_COLOSSUS",
+        "name": "Colosso Orbital",
+        "type": "titã mineral arquitetônico",
+        "dimensions_H": {
+          "height": 24,
+          "max_span": 17,
+          "depth": 12
+        },
+        "board": "boards/GT-CF-B01-ORBITAL-COLOSSUS.jpg",
+        "awakening_board": "boards/GT-CF-A01-THE-TWO-TOWERS.jpg",
+        "fixed_spawn_design_id": "GT_CF_B01_RUIN_TWIN_TOWERS",
+        "spawn_coordinates": null,
+        "signature": "As Duas Torres",
+        "lab_range_proposal": "72–100 studs (ajustar a escala e linha de visão real)",
+        "reveal_duration_proposal": "10–14 s",
+        "activation": "FIRST_VALID_VOLUNTARY_ATTACK_AFTER_READY",
+        "production_status": "PENDING"
+      },
+      "minis": [
+        {
+          "id": "GT_M01_ORBITAL_RAY",
+          "name": "Arraia Orbital",
+          "dimensions_H": {
+            "height": 2,
+            "max_span": 7,
+            "depth": 4
+          },
+          "board": "boards/GT-CF-M01-CAPITAL-FAUNA.jpg",
+          "microdiscovery": "O jogador vê cinco peças e um arco suspensos; no pulso UP os segmentos giram e abrem a manta, que flutua passivamente; compatível com A01 já em S06.1.",
+          "sites": "future map; not placed",
+          "production_status": "AUDIT_ADOPT_OR_STAGE_EXISTING"
+        },
+        {
+          "id": "GT_M01_ANCHOR_GARGOYLE",
+          "name": "Fera de Âncora",
+          "dimensions_H": {
+            "height": 1.8,
+            "max_span": 1.6,
+            "depth": 3
+          },
+          "board": "boards/GT-CF-M01-CAPITAL-FAUNA.jpg",
+          "microdiscovery": "A suposta escultura baixa em um pedestal vira a cabeça e desce primeiro com a pata dianteira. Cauda se desenrola, olho acende e espera.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        }
+      ]
+    },
+    {
+      "region_id": "02-VERDANT-CROWN",
+      "name": "Verdant Crown — Coroa Viva",
+      "status": "CORE",
+      "law": "Atração radicular em setores rumo à raiz/tronco; foco varia com pulso. Cipós vivos, não assumir gravidade global vertical.",
+      "dossier": "regions/02-VERDANT-CROWN.md",
+      "major": {
+        "id": "GT_B02_ROOT_TITAN",
+        "name": "Titã das Raízes",
+        "type": "golem arbóreo colossal",
+        "dimensions_H": {
+          "height": 34,
+          "max_span": 22,
+          "depth": 18
+        },
+        "board": "boards/GT-CF-B02-ROOT-TITAN.jpg",
+        "awakening_board": "boards/GT-CF-A02-THROUGH-THE-TREES.jpg",
+        "fixed_spawn_design_id": "GT_CF_B02_WATCHING_GROVE",
+        "spawn_coordinates": null,
+        "signature": "Alguém Está Observando",
+        "lab_range_proposal": "45–70 studs até o primeiro ponto de observação; segundo trigger na passagem segura",
+        "reveal_duration_proposal": "12–16 s",
+        "activation": "FIRST_VALID_VOLUNTARY_ATTACK_AFTER_READY",
+        "production_status": "PENDING"
+      },
+      "minis": [
+        {
+          "id": "GT_M02_ROOT_BOAR",
+          "name": "Javali de Raiz",
+          "dimensions_H": {
+            "height": 2.2,
+            "max_span": 1.7,
+            "depth": 3.5
+          },
+          "board": "boards/GT-CF-M02-VERDANT-FAUNA.jpg",
+          "microdiscovery": "O montículo de raízes treme como um animal respirando; focinho de madeira aparece, placas cosméticas cedem e ele sai para farejar o chão.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        },
+        {
+          "id": "GT_M02_HOLLOW_LYNX",
+          "name": "Lince do Tronco",
+          "dimensions_H": {
+            "height": 1.5,
+            "max_span": 1,
+            "depth": 3.2
+          },
+          "board": "boards/GT-CF-M02-VERDANT-FAUNA.jpg",
+          "microdiscovery": "Dois olhos no oco de uma árvore, cauda de cipó pendendo; o felino se desprende do recorte de casca e pousa na raiz, observando.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        }
+      ]
+    },
+    {
+      "region_id": "03-AZURE-SANCTUM",
+      "name": "Azure Sanctum — Mar Suspenso",
+      "status": "CORE",
+      "law": "Convergência para esfera/empuxo em campos delimitados, transição água/ar e doca seca; corrente local.",
+      "dossier": "regions/03-AZURE-SANCTUM.md",
+      "major": {
+        "id": "GT_B03_REEF_LEVIATHAN",
+        "name": "Leviatã do Recife",
+        "type": "monstro marinho coralino semi-anfíbio",
+        "dimensions_H": {
+          "height": 23,
+          "max_span": 25,
+          "depth": 46
+        },
+        "board": "boards/GT-CF-B03-REEF-LEVIATHAN.jpg",
+        "awakening_board": "boards/GT-CF-A03-THE-LIVING-REEF.jpg",
+        "fixed_spawn_design_id": "GT_CF_B03_BREATHING_REEF",
+        "spawn_coordinates": null,
+        "signature": "O Recife Está Respirando",
+        "lab_range_proposal": "90–130 studs, com visão do recife",
+        "reveal_duration_proposal": "9–13 s",
+        "activation": "FIRST_VALID_VOLUNTARY_ATTACK_AFTER_READY",
+        "production_status": "PENDING"
+      },
+      "minis": [
+        {
+          "id": "GT_M03_REEF_MANTA",
+          "name": "Raia do Recife",
+          "dimensions_H": {
+            "height": 1.4,
+            "max_span": 5,
+            "depth": 3.5
+          },
+          "board": "boards/GT-CF-M03-AZURE-FAUNA.jpg",
+          "microdiscovery": "Uma folha de coral submersa parece decoração; dobra as pontas, desprende da concha e plana na convergência.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        },
+        {
+          "id": "GT_M03_SHELL_CRAB",
+          "name": "Caranguejo-Concha",
+          "dimensions_H": {
+            "height": 1.6,
+            "max_span": 2.8,
+            "depth": 2.4
+          },
+          "board": "boards/GT-CF-M03-AZURE-FAUNA.jpg",
+          "microdiscovery": "Uma concha com coral gira sozinha, aparecem pequenas patas em sequência e duas garras se abrem, sem empurrar o jogador.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        }
+      ]
+    },
+    {
+      "region_id": "04-SUNFALL",
+      "name": "Sunfall — Relógio de Areia",
+      "status": "CORE",
+      "law": "Atração lateral alterna parede oeste/leste; estabilizar eixo local, suporte de travessia solar.",
+      "dossier": "regions/04-SUNFALL.md",
+      "major": {
+        "id": "GT_B04_DUNE_BASTION",
+        "name": "Bastião das Dunas",
+        "type": "colosso monstruoso de arenito e escudos solares",
+        "dimensions_H": {
+          "height": 24,
+          "max_span": 25,
+          "depth": 38
+        },
+        "board": "boards/GT-CF-B04-DUNE-BASTION.jpg",
+        "awakening_board": "boards/GT-CF-A04-THE-CANYON-MOVES.jpg",
+        "fixed_spawn_design_id": "GT_CF_B04_UNFOLDING_CANYON",
+        "spawn_coordinates": null,
+        "signature": "A Parede Tem Uma Sombra",
+        "lab_range_proposal": "70–110 studs, com linha de visão lateral",
+        "reveal_duration_proposal": "9–13 s",
+        "activation": "FIRST_VALID_VOLUNTARY_ATTACK_AFTER_READY",
+        "production_status": "PENDING"
+      },
+      "minis": [
+        {
+          "id": "GT_M04_DUNE_SCARAB",
+          "name": "Escaravelho da Duna",
+          "dimensions_H": {
+            "height": 1.6,
+            "max_span": 2,
+            "depth": 3
+          },
+          "board": "boards/GT-CF-M04-SUNFALL-FAUNA.jpg",
+          "microdiscovery": "Areia sobe em círculo e cascos de escaravelho se erguem como lajes; ele se desenrola em seis patas.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        },
+        {
+          "id": "GT_M04_SOLAR_LIZARD",
+          "name": "Lagarto de Vidro Solar",
+          "dimensions_H": {
+            "height": 1.3,
+            "max_span": 1,
+            "depth": 4
+          },
+          "board": "boards/GT-CF-M04-SUNFALL-FAUNA.jpg",
+          "microdiscovery": "Um reflexo de cristal no chão parece veio mineral; olhos e placas quebram a silhueta, cauda se desprende, ele corre até uma pedra e para.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        }
+      ]
+    },
+    {
+      "region_id": "05-TEMPEST-VEIL",
+      "name": "Tempest Veil — Vórtice",
+      "status": "CORE",
+      "law": "Corredores tangenciais/direcionais alternados, aceleração limitada; rios de vento e terra segura, sem voo ilimitado.",
+      "dossier": "regions/05-TEMPEST-VEIL.md",
+      "major": {
+        "id": "GT_B05_STORM_RAKER",
+        "name": "Rasgador da Tempestade",
+        "type": "leviatã alado de basalto e corrente",
+        "dimensions_H": {
+          "height": 22,
+          "max_span": 50,
+          "depth": 34
+        },
+        "board": "boards/GT-CF-B05-STORM-RAKER.jpg",
+        "awakening_board": "boards/GT-CF-A05-THE-SKY-UNFOLDS.jpg",
+        "fixed_spawn_design_id": "GT_CF_B05_FOUR_FINS_PERCH",
+        "spawn_coordinates": null,
+        "signature": "O Céu se Abre",
+        "lab_range_proposal": "110–160 studs, com limite de zona e visão",
+        "reveal_duration_proposal": "10–14 s",
+        "activation": "FIRST_VALID_VOLUNTARY_ATTACK_AFTER_READY",
+        "production_status": "PENDING"
+      },
+      "minis": [
+        {
+          "id": "GT_M05_RIFT_HAWK",
+          "name": "Gavião da Fenda",
+          "dimensions_H": {
+            "height": 1.5,
+            "max_span": 5,
+            "depth": 3
+          },
+          "board": "boards/GT-CF-M05-TEMPEST-FAUNA.jpg",
+          "microdiscovery": "Pedra aparentemente com asas no topo do rochedo; uma asa abre, vento passa e a outra abre; ele plana e volta a pousar.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        },
+        {
+          "id": "GT_M05_CRAG_CRAWLER",
+          "name": "Rastejante de Basalto",
+          "dimensions_H": {
+            "height": 1.6,
+            "max_span": 1.7,
+            "depth": 3
+          },
+          "board": "boards/GT-CF-M05-TEMPEST-FAUNA.jpg",
+          "microdiscovery": "A crista de rochas lilases se move uma peça por vez; cabeça e patas surgem do vão, corpo rasteja sem causar desmoronamento.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        }
+      ]
+    },
+    {
+      "region_id": "06-FROSTVEIL",
+      "name": "Frostveil — Mundo Espelhado",
+      "status": "CORE",
+      "law": "UP sustenta face inferior glacial; DOWN sustenta borda externa/recuperação. Trilhas cristalinas e câmera relativas à face.",
+      "dossier": "regions/06-FROSTVEIL.md",
+      "major": {
+        "id": "GT_B06_GLACIAL_BEHEMOTH",
+        "name": "Beemote Glacial",
+        "type": "gigante quadrúpede adaptado a geleira",
+        "dimensions_H": {
+          "height": 29,
+          "max_span": 19,
+          "depth": 40
+        },
+        "board": "boards/GT-CF-B06-GLACIAL-BEHEMOTH.jpg",
+        "awakening_board": "boards/GT-CF-A06-BENEATH-THE-SNOW.jpg",
+        "fixed_spawn_design_id": "GT_CF_B06_SLEEPING_GLACIER",
+        "spawn_coordinates": null,
+        "signature": "O Glaciar Desperta",
+        "lab_range_proposal": "70–100 studs e volume de revelação seguro",
+        "reveal_duration_proposal": "10–14 s",
+        "activation": "FIRST_VALID_VOLUNTARY_ATTACK_AFTER_READY",
+        "production_status": "PENDING"
+      },
+      "minis": [
+        {
+          "id": "GT_M06_PRISM_WOLF",
+          "name": "Lobo Prismático",
+          "dimensions_H": {
+            "height": 1.7,
+            "max_span": 1,
+            "depth": 3.5
+          },
+          "board": "boards/GT-CF-M06-FROSTVEIL-FAUNA.jpg",
+          "microdiscovery": "Rastro aparente de cristais de gelo; camada se sacode, focinho aparece e lobo se levanta da neve com orelhas e cauda.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        },
+        {
+          "id": "GT_M06_FROST_BORER",
+          "name": "Escavador da Geada",
+          "dimensions_H": {
+            "height": 1.6,
+            "max_span": 1.8,
+            "depth": 2.8
+          },
+          "board": "boards/GT-CF-M06-FROSTVEIL-FAUNA.jpg",
+          "microdiscovery": "Bolha glacial move-se debaixo da neve; garra abre a crosta falsa, corpo blindado emerge, bate a neve do casco e espera.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        }
+      ]
+    },
+    {
+      "region_id": "08-DOWNTOWN",
+      "name": "Downtown — Horizonte de Baixo",
+      "status": "OPTIONAL_CONCEPT",
+      "law": "Cavidade de duas faces com campos estratificados/opostos; portos neutros e autorização separada. Não é sétima ilha principal.",
+      "dossier": "regions/08-DOWNTOWN.md",
+      "major": {
+        "id": "GT_B08_ABYSSAL_SHELL",
+        "name": "Concha Abissal",
+        "type": "colosso mineral de concha subterrânea",
+        "dimensions_H": {
+          "height": 26,
+          "max_span": 24,
+          "depth": 28
+        },
+        "board": "boards/GT-CF-B08-ABYSSAL-SHELL.jpg",
+        "awakening_board": null,
+        "fixed_spawn_design_id": "GT_CF_B08_ABYSSAL_FISSURE",
+        "spawn_coordinates": null,
+        "signature": "A Fenda Respira (conceito opcional)",
+        "lab_range_proposal": "A definir",
+        "reveal_duration_proposal": "A definir",
+        "activation": "FIRST_VALID_VOLUNTARY_ATTACK_AFTER_READY",
+        "production_status": "PENDING"
+      },
+      "minis": [
+        {
+          "id": "GT_M08_RIFT_SHELL",
+          "name": "Casco da Fratura",
+          "dimensions_H": {
+            "height": 1.7,
+            "max_span": 1.8,
+            "depth": 2.9
+          },
+          "board": "boards/GT-CF-M08-DOWNTOWN-FAUNA.jpg",
+          "microdiscovery": "Placas na fissura soltam-se formando o pequeno casco.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        },
+        {
+          "id": "GT_M08_LUMEN_CENTIPEDE",
+          "name": "Lacraia Luminal",
+          "dimensions_H": {
+            "height": 1,
+            "max_span": 1.2,
+            "depth": 4
+          },
+          "board": "boards/GT-CF-M08-DOWNTOWN-FAUNA.jpg",
+          "microdiscovery": "Pontos de luz se movem em cadeia; criatura emerge de rachadura decorativa.",
+          "sites": "future map; not placed",
+          "production_status": "PENDING"
+        }
+      ]
+    }
+  ],
+  "meridian": {
+    "status": "NOT_DEFINED",
+    "produce": false
+  }
+}

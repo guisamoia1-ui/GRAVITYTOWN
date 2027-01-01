@@ -1,0 +1,167 @@
+{
+  "generated_concept_art": true,
+  "source": "original generated concepts, full resolution JPG conversion",
+  "notes": "B/M boards inform art, A boards inform discovery framing; not measured model geometry or in-game rendering. Dossiers control exact limb counts, scale, pose and materials.",
+  "boards": [
+    {
+      "path": "boards/GT-CF-A01-THE-TWO-TOWERS.jpg",
+      "width": 1774,
+      "height": 887,
+      "bytes": 519432,
+      "sha256": "445f8fdabe63fac4c13188a54dc9fc726e6f8b4124c58718f92b32876aafe5bc",
+      "git_blob": "65e33393e07cf860df03aa639211122f2a6c572f"
+    },
+    {
+      "path": "boards/GT-CF-A02-THROUGH-THE-TREES.jpg",
+      "width": 1774,
+      "height": 887,
+      "bytes": 540804,
+      "sha256": "b30745a7ec5902c50ac61e8b6c23871c741dd54edc45e5a464c3a30857bd76f0",
+      "git_blob": "88481c88d7500f872bf31b3415866d8352e0ed9c"
+    },
+    {
+      "path": "boards/GT-CF-A03-THE-LIVING-REEF.jpg",
+      "width": 1774,
+      "height": 887,
+      "bytes": 615715,
+      "sha256": "c4b80395f0dd1a50cf6e3ac397cdbca77390252f175bf888a7af231ea1548680",
+      "git_blob": "dc43f3f2ec4d976865934e48ec0de7f7ee736300"
+    },
+    {
+      "path": "boards/GT-CF-A04-THE-CANYON-MOVES.jpg",
+      "width": 1774,
+      "height": 887,
+      "bytes": 505496,
+      "sha256": "d9e8fb6b077c22c4d41e32a90e6b9a66c45bbd362517559a9f40a8d240fa0160",
+      "git_blob": "5e45e63694d70321af45e9695c820dbee5da202a"
+    },
+    {
+      "path": "boards/GT-CF-A05-THE-SKY-UNFOLDS.jpg",
+      "width": 1774,
+      "height": 887,
+      "bytes": 415430,
+      "sha256": "361d2dc50565375eb6c9c6e41cc3e3fbb712e5741ebb4996fe8c3d97af988a24",
+      "git_blob": "374a4637c1ebc90dba87aaaba312c0e8327bdeeb"
+    },
+    {
+      "path": "boards/GT-CF-A06-BENEATH-THE-SNOW.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 544518,
+      "sha256": "91bdb9be0c73cbffa240e83c63840fa32ee079b038469de03099a6fd9aa45939",
+      "git_blob": "35dbbe468fe385d87e489aa0037060a64cf51b29"
+    },
+    {
+      "path": "boards/GT-CF-B01-ORBITAL-COLOSSUS.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 523317,
+      "sha256": "aa757f7a00199b0b0585a723cf4cc9eeb84cc0dc5b49a9f31c993806754e174a",
+      "git_blob": "453cc9e158ac9c8588611e866e8494f894338a78"
+    },
+    {
+      "path": "boards/GT-CF-B02-ROOT-TITAN.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 607437,
+      "sha256": "01d7addb8495f4ed949a7d215515b390ae82fae37b3c08480205cffc495ec554",
+      "git_blob": "d67336a9461276d6773879cdcf8bb31c2fc5fa7f"
+    },
+    {
+      "path": "boards/GT-CF-B03-REEF-LEVIATHAN.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 551584,
+      "sha256": "b9609bc89f41360f81aadf5f1e86de506c4fbb8eeb8e2bc0701603bb102a6bfd",
+      "git_blob": "e5c96d520e213bedaec689a0dddbbc4fe9928aa1"
+    },
+    {
+      "path": "boards/GT-CF-B04-DUNE-BASTION.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 558715,
+      "sha256": "94230b130c56c6894e38a929ea4617dfe96953b29cdcedf1a70b6845c4a46e03",
+      "git_blob": "d5ad70fdf06973f038a3745041aad0db83a142e1"
+    },
+    {
+      "path": "boards/GT-CF-B05-STORM-RAKER.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 418422,
+      "sha256": "8a89929b76d34ab5a7f77b846ad0cf5ac8a59de18cb3745289f94d1cd7ec9dc8",
+      "git_blob": "be8d497b55f91703c3bbc753c36fe33100d85153"
+    },
+    {
+      "path": "boards/GT-CF-B06-GLACIAL-BEHEMOTH.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 432975,
+      "sha256": "2287e34b5bc6ea2873fff3d65ba5d614a63fb7deee71f7cb8714491becf24111",
+      "git_blob": "098e0e388c1e12ab5a48b5420f5fefe65a8a1bd5"
+    },
+    {
+      "path": "boards/GT-CF-B08-ABYSSAL-SHELL.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 531751,
+      "sha256": "49912d3805415a7510c5bfdd3fa0d36ae271161585232b7e30f3e34db9f7aa13",
+      "git_blob": "1b91153ea4f700e964822238136c2ea663e5be62"
+    },
+    {
+      "path": "boards/GT-CF-M01-CAPITAL-FAUNA.jpg",
+      "width": 1774,
+      "height": 887,
+      "bytes": 400720,
+      "sha256": "e583c2635bd94a0c8116fad4bcf97a4079286bb0c40be9dc652892770dd88942",
+      "git_blob": "af697864d50ae5384f9c7eed0942f4c6a17bffb5"
+    },
+    {
+      "path": "boards/GT-CF-M02-VERDANT-FAUNA.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 506528,
+      "sha256": "57ec52de1bd0fe710a9201e6347ff5ad01af91e3f86b74617713ac4ae440a732",
+      "git_blob": "3361fac141bff26a1b9c993fa9d525904721ffad"
+    },
+    {
+      "path": "boards/GT-CF-M03-AZURE-FAUNA.jpg",
+      "width": 1752,
+      "height": 897,
+      "bytes": 482036,
+      "sha256": "adcc4b68f8dd8f08c0b08d6ee118f221199e2cd3498d1b66dbcf5c79f84d2116",
+      "git_blob": "305eaafb56861c2c7c76d14ba387cc2ea1390334"
+    },
+    {
+      "path": "boards/GT-CF-M04-SUNFALL-FAUNA.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 408477,
+      "sha256": "866548c2fcc249260f277e34cc340775c778774e862eb8a1324e39dfa486e787",
+      "git_blob": "e1a0639c39d18f67fa8e7bfe303eefa6f9bb343a"
+    },
+    {
+      "path": "boards/GT-CF-M05-TEMPEST-FAUNA.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 364637,
+      "sha256": "d8d730bfdbb92f1de9abe0829a58b6f60a9c02a9cd4c89e20d0eb07ac385e386",
+      "git_blob": "8411a5c6755d44784316823487794cb5b364915f"
+    },
+    {
+      "path": "boards/GT-CF-M06-FROSTVEIL-FAUNA.jpg",
+      "width": 1672,
+      "height": 941,
+      "bytes": 449599,
+      "sha256": "b45431d95881ac984da154795e31c437a01ce6b3a154ec8b028b0c85da5743a2",
+      "git_blob": "cd1d02ce55632fd3c69ae498843ceb51598371ec"
+    },
+    {
+      "path": "boards/GT-CF-M08-DOWNTOWN-FAUNA.jpg",
+      "width": 1752,
+      "height": 897,
+      "bytes": 422632,
+      "sha256": "21b0ef827219741a4e4a654c2f5a6a6c20a43f8c4f6ac9b5cc73393b8ae2fc2f",
+      "git_blob": "f840d037b1c15e4ec561f1868a90262f986ead81"
+    }
+  ]
+}
