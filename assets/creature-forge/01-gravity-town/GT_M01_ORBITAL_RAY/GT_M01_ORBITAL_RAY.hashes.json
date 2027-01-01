@@ -1,0 +1,26 @@
+{
+ "GT_M01_ORBITAL_RAY.anim.cfz": {
+  "bytes": 60135,
+  "sha256": "eda219bc315630447389ab572e7627fcc9c46cc14a147ef714e78fdbfde87c49"
+ },
+ "GT_M01_ORBITAL_RAY.blend": {
+  "bytes": 661551,
+  "sha256": "9f7163e2e9f33d2afdf0c0faf1fda715c56a2c175aac24f099ecf505527bc352"
+ },
+ "GT_M01_ORBITAL_RAY.json": {
+  "bytes": 23643,
+  "sha256": "384a3e526de9068bbe78dda2b87986ad9155c56c3b6bb2af27cb9a6e1c94d9b3"
+ },
+ "GT_M01_ORBITAL_RAY.lod0.cfz": {
+  "bytes": 84650,
+  "sha256": "6e4958d5da82f4858d7c4b68f37740d2dcefde8a76aa9aedc588cb98ef73bd8b"
+ },
+ "GT_M01_ORBITAL_RAY.lod1.cfz": {
+  "bytes": 39494,
+  "sha256": "086fe440e33d66c089c99fbff9ccb8914e42b795917b834d1b2fdd4807410a3f"
+ },
+ "GT_M01_ORBITAL_RAY.lod2.cfz": {
+  "bytes": 19956,
+  "sha256": "6d42b30590cbad736362565320f68772a6e80464ae0b9dea4741f4732ada5e2a"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "GT_B01_ORBITAL_COLOSSUS.anim.cfz": {
+  "bytes": 203089,
+  "sha256": "c9a0ce10c34e372d7b43dbb698fa233f2e61b8c7b4ecc71b2c5c938dbcd7d775"
+ },
+ "GT_B01_ORBITAL_COLOSSUS.blend": {
+  "bytes": 4890141,
+  "sha256": "8a6c06999db6db3d25f628a7192ef8a0c0063cb11531c28f338fb8a263d793c0"
+ },
+ "GT_B01_ORBITAL_COLOSSUS.json": {
+  "bytes": 81931,
+  "sha256": "eae289b128664395b06d35b5d248aab8114403df8c15290cf107600c2e6a0678"
+ },
+ "GT_B01_ORBITAL_COLOSSUS.lod0.cfz": {
+  "bytes": 1069147,
+  "sha256": "6bf06a0121201484ecfb939cfd15dbe2526f3d0ba50083405fe86e1533b6954b"
+ },
+ "GT_B01_ORBITAL_COLOSSUS.lod1.cfz": {
+  "bytes": 465514,
+  "sha256": "337fbec4a036ef4e773de4ab6cc6e890cd89663ac4cd662c2d61ba90c8599e69"
+ },
+ "GT_B01_ORBITAL_COLOSSUS.lod2.cfz": {
+  "bytes": 203577,
+  "sha256": "c9d9851968e0f935ce20269511a07f6b8ea2d9ee0931380e0900e86fd8b1a89b"
+ }
+}

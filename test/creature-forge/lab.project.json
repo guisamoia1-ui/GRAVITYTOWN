@@ -1,0 +1,33 @@
+{
+  "name": "CreatureForgeLab",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": { "StreamingEnabled": false, "Gravity": 196.2, "FallenPartsDestroyHeight": -500, "SignalBehavior": "Deferred" }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Technology": "Unified", "LightingStyle": "Realistic", "PrioritizeLightingQuality": true, "GlobalShadows": true,
+        "Ambient": [0.53, 0.48, 0.465], "OutdoorAmbient": [0.575, 0.525, 0.525], "Brightness": 2.2, "ColorShift_Top": [0.13, 0.1, 0.02], "ClockTime": 14.15, "GeographicLatitude": 62,
+        "EnvironmentDiffuseScale": 0.22, "EnvironmentSpecularScale": 0.45, "ShadowSoftness": 0.3
+      },
+      "Atmosphere": { "$className": "Atmosphere", "$properties": { "Color": [0.667, 0.784, 0.933], "Decay": [0.471, 0.627, 0.843], "Density": 0.16, "Haze": 0, "Glare": 0.1, "Offset": 0 } },
+      "Bloom": { "$className": "BloomEffect", "$properties": { "Intensity": 0.25, "Size": 24, "Threshold": 1.6 } },
+      "Tone": { "$className": "ColorGradingEffect", "$properties": { "TonemapperPreset": "Default" } },
+      "Grade": { "$className": "ColorCorrectionEffect", "$properties": { "Saturation": 0.1, "Contrast": 0.15, "TintColor": [1, 0.99, 0.955] } }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "CreatureForge": { "$path": "test/creature-forge/src/shared" },
+      "CreatureForgeData": { "$path": "test/creature-forge/build/data" }
+    },
+    "ServerScriptService": { "$className": "ServerScriptService", "CreatureForgeLab": { "$path": "test/creature-forge/src/server" } },
+    "ServerStorage": { "$className": "ServerStorage", "CreatureForgeTests": { "$path": "test/creature-forge/src/tests" } },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": { "$className": "StarterPlayerScripts", "CreatureForgeLab": { "$path": "test/creature-forge/src/client" } }
+    }
+  }
+}

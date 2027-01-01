@@ -1,0 +1,104 @@
+{
+ "size": 512,
+ "planes": "nx, ny, rough, tone; each row is a running difference",
+ "looks": {
+  "ivory": {
+   "dark": "#4A4238",
+   "light": "#FFF9EA",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 333835
+  },
+  "brass": {
+   "dark": "#3B3527",
+   "light": "#FFE9B8",
+   "metal": 1.0,
+   "loss": 1.2,
+   "bytes": 383897
+  },
+  "deepstone": {
+   "dark": "#10141B",
+   "light": "#8996A6",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 456650
+  },
+  "bark": {
+   "dark": "#1E1610",
+   "light": "#B59A74",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 467038
+  },
+  "moss": {
+   "dark": "#16241A",
+   "light": "#B9D07F",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 542210
+  },
+  "reef": {
+   "dark": "#3A3A44",
+   "light": "#FFF4E2",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 412204
+  },
+  "hide": {
+   "dark": "#0B2436",
+   "light": "#C9F2E4",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 267883
+  },
+  "sandstone": {
+   "dark": "#6B3F26",
+   "light": "#FFF0CF",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 447572
+  },
+  "chitin": {
+   "dark": "#1F1512",
+   "light": "#FFE3B0",
+   "metal": 0.25,
+   "loss": 0.0,
+   "bytes": 153920
+  },
+  "basalt": {
+   "dark": "#0D0F15",
+   "light": "#9AA7BD",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 426033
+  },
+  "membrane": {
+   "dark": "#0F1E33",
+   "light": "#D9F6FF",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 359586
+  },
+  "ice": {
+   "dark": "#173A58",
+   "light": "#FFFFFF",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 230396
+  },
+  "snow": {
+   "dark": "#7E9BB8",
+   "light": "#FFFFFF",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 370401
+  },
+  "crystal": {
+   "dark": "#0A2C33",
+   "light": "#FFFFFF",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 127981
+  }
+ }
+}
