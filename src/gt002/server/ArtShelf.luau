@@ -48,7 +48,7 @@ local ArtShelf = {}
 
 ArtShelf.BOX = "ArtShelf" -- the container in PlayerGui
 ArtShelf.NEAR_STUDS = 560 -- the client asks from 420 studs of its camera; the server sees the avatar a moment later
-ArtShelf.BUDGET_BYTES = 55e6 -- the whole shelf of the larger side once, so that nobody who crosses the city in seconds waits for the budget
+ArtShelf.BUDGET_BYTES = 76e6 -- the whole shelf of the larger side once, so that nobody who crosses the city in seconds waits for the budget
 ArtShelf.BYTES_PER_SECOND = 1e6
 ArtShelf.UNREAD_BYTES = 8e6 -- copies that one client may leave unacknowledged
 ArtShelf.WINDOW_BYTES = 300e3 -- on their way to one player at once

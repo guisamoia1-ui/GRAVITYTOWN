@@ -251,7 +251,7 @@ return function(t: any)
 		local function walk(name: string, from: Vector3, target: Vector3, phase: string)
 			local way = Wayfinder.to(Atlas.map, target, phase) :: any
 			local at, waited = from + HIP, false
-			for _ = 1, 2400 do
+			for _ = 1, 3600 do -- the island is higher since S06.1: from the roofs of the west to the harbour it is 2,700 studs on foot
 				if ((at - target) * LEVEL).Magnitude < 2.4 and math.abs(at.Y - 3 - target.Y) < 3 then
 					return
 				end

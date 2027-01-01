@@ -210,7 +210,7 @@ local function ofAdrift(adrift: any, position: Vector3): FieldGuide.Advice?
 			lead = lead("adrift/dock", AdriftRules.Dock, "adrift.home", marks, true),
 			prompt = nil,
 			weak = false,
-			panel = { title = UptownStrings.get("adrift.home", marks), line = UptownStrings.get("adrift.home.hint"), till = nil, yes = nil, no = { key = "adrift.leave", action = "ADRIFT", id = "LEAVE" } },
+			panel = { title = UptownStrings.get("adrift.home", { marks = marks.marks }), line = UptownStrings.get("adrift.home.hint"), till = nil, yes = nil, no = { key = "adrift.leave", action = "ADRIFT", id = "LEAVE" } },
 			tools = nil,
 		}
 	elseif count == all or (position - AdriftRules.Dock).Magnitude > AdriftRules.NEAR then

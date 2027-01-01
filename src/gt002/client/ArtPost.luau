@@ -14,7 +14,7 @@ type Parcel = { text: { [string]: string }, bytes: number, usedAt: number }
 
 local ArtPost = {}
 
-ArtPost.CACHE_BYTES = 24e6
+ArtPost.CACHE_BYTES = 28e6
 local ASK_AGAIN_SECONDS = 1.5
 local PATIENCE_SECONDS = 60 -- without anything arriving: on a slow network a whole block takes longer than that
 local SAY_AGAIN_SECONDS = 0.5

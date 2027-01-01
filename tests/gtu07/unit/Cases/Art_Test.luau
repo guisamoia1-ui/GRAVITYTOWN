@@ -134,7 +134,7 @@ return function(t: any)
 		expect.equal(ArtShelf.spend(somebody, ArtShelf.BUDGET_BYTES - 1000), true)
 		ArtShelf.forgetFull(os.clock()) -- what happens whenever somebody joins
 		expect.equal(ArtShelf.spend(somebody, 2e6), false)
-		ArtShelf.forgetFull(os.clock() + 60) -- a minute later it is full again, and forgotten
+		ArtShelf.forgetFull(os.clock() + ArtShelf.BUDGET_BYTES / ArtShelf.BYTES_PER_SECOND + 1) -- by then it is full again, and forgotten
 		expect.equal(ArtShelf.spend(somebody, 2e6), true)
 	end)
 
