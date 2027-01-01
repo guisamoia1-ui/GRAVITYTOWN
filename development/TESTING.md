@@ -77,6 +77,16 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
 
+## Matriz MASTER HANDOFF 03, S06
+Resultados: [relatório](qa/GT-M03-S06-QA.md). Suítes: as seis, no arquivo final, e o grupo unitário `GTRESET`.
+| ID | Cenário | Esperado |
+|---|---|---|
+| M43 | Lutar com o guardião, também com movimento reduzido e corpo R6 | o guardião aparece inteiro; a câmera não gira sozinha |
+| M44 | Soltar da SkyLine | nenhum cabo opaco perto da tela |
+| M45 | Cair no canto da grande escada do Instituto | há chão; dá para sair andando |
+| M46 | Mudo e volume, pelos botões | com mudo, o medidor vai a zero; o volume acompanha a barra |
+| M47 | Praça da chegada em alta e em baixa | as mesmas formas, o mesmo céu |
+
 ## Matriz MASTER HANDOFF 03, S05
 Resultados: [relatório](qa/GT-M03-S05-QA.md). Suítes: `LIVING`, `PARTY`, `RETURN`, e o grupo unitário `GTRESET`.
 | ID | Cenário | Esperado |

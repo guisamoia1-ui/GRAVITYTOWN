@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.30.0-master03-s06 — 2027-01-01 (GT-M03-S06, candidata local; gate da Ilha 1 à espera do criador)
+Revisão final da Ilha 1. Nenhum sistema, valor ou rota mudou.
+
+**Added**
+- Bosques misturados, canteiros e 16 recantos com luz nas encostas que eram só grama.
+- Trepadeiras, lilases, flores e lanternas na galeria inferior.
+- Anéis de luz no golpe contra o guardião.
+
+**Changed**
+- Na luta, a câmera fica um pouco ao lado, para o corpo não cobrir o guardião.
+
+**Fixed**
+- Buraco no canto da grande escada do Instituto: quem caía ficava preso embaixo do pátio.
+- Placa dentro do ringue do guardião.
+- Cabo da SkyLine cruzando a tela logo depois de soltar.
+
+**Tests:** [relatório](development/qa/GT-M03-S06-QA.md), com a mesma falha conhecida: entregas curtas pagam demais.
+
 ## v0.29.0-master03-s05 — 2027-01-01 (GT-M03-S05, candidata local; aguardando os criadores)
 O Instituto se explica sozinho, nas duas línguas. Nenhum valor de força, crédito ou recomendação mudou.
 

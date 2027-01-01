@@ -314,6 +314,13 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### MASTER HANDOFF 03, S06 (01/01/2027)
+Escolhas técnicas do executor; nenhuma muda valor, regra ou perfil salvo:
+- **D-M03-29, a câmera da luta desloca, não gira.** Só perto do guardião, 3,6 studs para o lado. O jogador continua dono da câmera; com movimento reduzido ela chega mais devagar.
+- **D-M03-30, as encostas ganham plantas, não construções.** A planta da ilha, as ruas e as rotas ficam como estavam.
+- **D-M03-31, a forma da ilha vista de longe não foi mexida.** Ela difere das pranchas FLANK e ARRIVAL. Mudar isso muda o mapa: é pergunta ao criador, não acabamento.
+- **D-M03-32, os sons seguem provisórios por exceção escrita.** Enviar os originais depende de escuta e autorização.
+
 ### MASTER HANDOFF 03, S05 (01/01/2027)
 Escolhas técnicas do executor; nenhuma muda valor, regra ou perfil salvo:
 - **D-M03-25, um índice só.** Provas, prontidão e exploração são a mesma página, com abas. Nenhum segundo painel de progresso.

@@ -342,4 +342,13 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2027-01-01_GT-M03-S05_b911b3a_v01_institute-index.mp4`, 15.4 MB, SHA-256 `39379fff92ad1b63ea07384e8030eaa4dcb040f6ac5cf3cb08bf7d103c543c40`.
 - **Original:** the full-quality take, its sound and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
 
+## 2027-01-01 — GT-M03-S06 v01 island-one-tour
+- **Capture:** one real Studio test on one PC, one server and one client. **One take of 3:08 with no cut**, 1280×720, 30 fps, no colour filter, nothing sped up or slowed down.
+- **Sound:** the real sound of the game, recorded with the take, raised by 28 dB, with short fades. **The sounds are provisional.**
+- **Controls:** a script plays with the real actions of the game and never sets the player down somewhere else. This is not a manual playtest. At 0:27 the test door of the recording copy gives dash and hook, which a new player has to earn.
+- **Timeline:** 0:00 the first lesson · 0:27 the boulevard · 0:44 the lower gallery · 0:59 the town turns up, a walk on the ceiling, the orbit stone that only stands there · 1:24 the fall upwards, the dash, the hook onto the SkyLine · 1:29 the fork to Bonded Stores · 1:41 the second line to the Institute · 1:59 the court, the great stair, the chamber, the upper walk, the winding stair · 2:22 the leap to the terrace · 2:34 the Training Guardian, alone, beaten in 30.2 s.
+- **Not shown:** the trials, the Orbital Pulse, touch, gamepad, a second player, a physical phone, a published experience.
+- **File:** `2027-01-01_GT-M03-S06_3115aca_v01_island-one-tour.mp4`, 39.1 MB, SHA-256 `d714105ee54a2f95ed1c8d7bcc39a8dd8ba7f273955843e6538e4a8180f436e4`.
+- **Original:** the full-quality take, its sound and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

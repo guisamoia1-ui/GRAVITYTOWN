@@ -2,6 +2,14 @@
 
 Coisas que apareceram na construção e que **são decisão dos criadores**. Nada daqui foi posto no jogo. Correções técnicas ficam no [backlog](BACKLOG.md).
 
+## Da S06 do MASTER HANDOFF 03 (01/01/2027)
+| # | Pergunta | Hoje | Opções |
+|---|---|---|---|
+| a | **Aprovar a Ilha 1?** | tudo pronto no Studio, à espera | aprovar; aprovar com ressalvas; pedir mudanças |
+| b | **Forma da ilha vista de longe** | um bloco comprido com pontas parecidas | manter; refazer em degraus e meias-luas, como nas pranchas FLANK e ARRIVAL. Muda o mapa e pede nova rodada de testes |
+| c | **Lado de baixo** | uma galeria, um corredor | manter; acrescentar pontes de arco, como na LOWER FACE |
+| d | **Sons** | provisórios | ouvir os oito candidatos e autorizar o envio; aprovar a ilha com a exceção |
+
 ## Da S05 do MASTER HANDOFF 03 (01/01/2027)
 | # | Pergunta | Hoje | Opções |
 |---|---|---|---|

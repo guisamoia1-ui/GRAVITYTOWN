@@ -20,10 +20,10 @@
 | [prompts/GT-001-PROTOTYPE.md](prompts/GT-001-PROTOTYPE.md) | Primeiro prompt de implementação |
 | [development/GT-001-RUNBOOK.md](development/GT-001-RUNBOOK.md) | Abrir, jogar e testar o protótipo Gravity Lab |
 | [development/MASTER-PROGRESSION.md](development/MASTER-PROGRESSION.md) | **Onde estamos no MASTER HANDOFF 03** e qual é a próxima etapa |
-| [development/qa/GT-M03-S05-QA.md](development/qa/GT-M03-S05-QA.md) | O que mudou, testes e números da build atual (S05) |
-| [development/qa/GT-M03-S04-QA.md](development/qa/GT-M03-S04-QA.md) | O mesmo, da etapa anterior (S04) |
+| [development/qa/GT-M03-S06-QA.md](development/qa/GT-M03-S06-QA.md) | Gate da Ilha 1: o que mudou, testes, números e o que falta (S06) |
+| [development/qa/GT-M03-S05-QA.md](development/qa/GT-M03-S05-QA.md) | O mesmo, da etapa anterior (S05) |
 | [development/qa/GT-M03-S00-QA.md](development/qa/GT-M03-S00-QA.md) | O mesmo, da etapa anterior (S00) |
-| [development/GT-RESET-03-PLAYTEST.md](development/GT-RESET-03-PLAYTEST.md) | **Jogar a build atual**, com o ZIP da S05, 15 a 25 min |
+| [development/GT-RESET-03-PLAYTEST.md](development/GT-RESET-03-PLAYTEST.md) | **Jogar a build atual**, com o ZIP da S06, 15 a 25 min |
 | [development/qa/GT-RESET-03-QA.md](development/qa/GT-RESET-03-QA.md) | O que foi pedido, o que ficou pronto, testes e desempenho |
 | [world/GT-RESET03-LIVING-ISLAND.md](world/GT-RESET03-LIVING-ISLAND.md) | O que se faz em cada uma das 21 praças, Instituto, evento e índice |
 | [development/GT-RESET-02-PLAYTEST.md](development/GT-RESET-02-PLAYTEST.md) | Playtest da GT-RESET-02, 10 a 15 min |
