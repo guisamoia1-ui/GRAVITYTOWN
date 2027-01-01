@@ -211,7 +211,19 @@ local function run()
 	local began, fell, helped, pulses = os.clock(), false, false, 0
 	local allNotes: { [Player]: any } = { [a] = {}, [b] = {} }
 	local farthest, leaptAt = 0, 0
+	local leaps, honest, lane, lanedAt = 0, 0, nil :: Vector3?, 0 -- where the lane on the floor ended, and since when it stood fast
+	local lastState = ""
 	local watching = RunService.PostSimulation:Connect(function()
+		local state = tostring(boss:GetAttribute("State"))
+		if state == "GATHER" and boss:GetAttribute("Locked") == true and lane == nil then
+			lane, lanedAt = boss:GetAttribute("To") :: Vector3, time()
+		elseif state == "LEAP" and lastState ~= "LEAP" then
+			leaps += 1
+			local to = boss:GetAttribute("To") :: Vector3
+			honest += if lane and (lane - to).Magnitude < 0.01 and time() - lanedAt > 0.18 then 1 else 0
+		end
+		lane = if state == "GATHER" then lane else nil
+		lastState = state
 		local offset = boss.Position - encounter.arena
 		farthest = math.max(farthest, Vector3.new(offset.X, 0, offset.Z).Magnitude)
 		leaptAt = if boss:GetAttribute("State") == "LEAP" then math.max(leaptAt, offset.Y) else leaptAt
@@ -250,6 +262,7 @@ local function run()
 	watching:Disconnect()
 	local kind = CreatureRules.Kinds.GUARDIAN
 	check("P31", "the guardian stays over its terrace and leaps at the height of people", farthest <= kind.stay + 2 and leaptAt <= kind.hover + 0.5, string.format("%.1f studs out, %.1f up", farthest, leaptAt))
+	check("P35", "every leap goes where the lane lay, which stood fast before it", leaps >= 3 and honest == leaps, `{honest} of {leaps}`)
 	measures.fightSeconds = math.round((os.clock() - began) * 10) / 10
 	task.wait(1.5)
 	for _, player in { a, b } do

@@ -20,7 +20,8 @@ public static partial class OldUptown
 
     public static CityKit DrawEquipment(string name)
     {
-        CityKit k = new CityKit(); k.Small = true;
+        CityKit k = new CityKit(); k.Small = true; if (Blend.Has(name)) { k.F = KitFrame.Facing(0, 0, 0, 0, false); Blend.Into(k, name); return k; }
+        k.OwnLight = name.StartsWith("Driftling"); // painted while the game runs, as the guardian is
         switch (name)
         {
             case "GearMk2": Controller(k, false); break;

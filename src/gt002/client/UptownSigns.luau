@@ -48,6 +48,10 @@ local function decorate(sign: Instance)
 	if type(style) == "string" then
 		gui.MaxDistance = 260
 		gui.PixelsPerStud = if style == "letters" then 34 else 60
+		if style == "floor" then -- words one walks over
+			gui.Face = Enum.NormalId.Top
+			gui.MaxDistance = 110
+		end
 		engrave(gui, UptownStrings.get(key), style)
 		gui.Parent = sign
 		return

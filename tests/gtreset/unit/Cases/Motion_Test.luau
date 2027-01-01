@@ -112,6 +112,16 @@ return function(t: any)
 		expect.equal(CreatureRules.isInFight(kind, home, home + Vector3.new(34, 0, 0)), false)
 	end)
 
+	test("the lane on the floor is exactly as wide as the leap hits whoever stands there, and it stands fast in time", function()
+		for _, each in CreatureRules.Kinds do
+			local half, above = CreatureRules.lane(each), each.hover - CreatureRules.BODY
+			expect.near(Vector3.new(half, above, 0).Magnitude, each.reach, 1e-4)
+			expect.equal(each.lock > 0.2 and each.lock < each.gather / 2, true)
+		end
+		local guardian = CreatureRules.Kinds.GUARDIAN
+		expect.equal(CreatureRules.lane(guardian) + guardian.stay < 28, true) -- where SAFE ENTRY lies on the terrace
+	end)
+
 	test("an open creature is worth twice, and nobody strikes behind themselves", function()
 		expect.equal(CreatureRules.damage("OPEN", false, 1), 2 * CreatureRules.damage("GATHER", false, 1))
 		local here, ahead = Vector3.zero, Vector3.new(0, 0, -1)

@@ -38,6 +38,7 @@ export type Creature = {
 	hits: { [Player]: number }, -- damage of everybody who fought it
 	struck: { [Player]: boolean }, -- by this leap
 	missed: boolean,
+	locked: boolean, -- while it gathers itself: where the leap ends stands fast
 	only: { [Player]: boolean }?, -- the ones it fights; nil: whoever comes near
 }
 
@@ -70,6 +71,7 @@ local function write(creature: Creature)
 	part:SetAttribute("Till", creature.till)
 	part:SetAttribute("Health", creature.health)
 	part:SetAttribute("Target", if creature.target then creature.target.UserId else 0) -- the line on the floor follows them
+	part:SetAttribute("Locked", creature.locked)
 	part:SetAttribute("State", creature.state)
 end
 
@@ -80,6 +82,7 @@ end
 local function set(creature: Creature, state: CreatureRules.State, now: number, seconds: number, to: Vector3?)
 	local here = Creatures.placeOf(creature, now)
 	creature.state, creature.from, creature.to, creature.since, creature.till = state, here, to or here, now, now + seconds
+	creature.locked = false
 	creature.part.CFrame = CFrame.new(here)
 	write(creature)
 end
@@ -101,7 +104,7 @@ function Creatures.new(name: string, floor: Vector3, now: number, health: number
 	part:SetAttribute("MaxHealth", most)
 	local creature: Creature = {
 		id = HttpService:GenerateGUID(false), name = name, kind = kind, part = part, home = at, state = "PATROL", from = at, to = at, since = now, till = now,
-		health = most, most = most, target = nil, hits = {}, struck = {}, missed = false, only = only,
+		health = most, most = most, target = nil, hits = {}, struck = {}, missed = false, locked = false, only = only,
 	}
 	part:SetAttribute("Id", creature.id)
 	write(creature)
@@ -143,6 +146,7 @@ function Creatures.rest(creature: Creature, now: number, health: number?, only: 
 	creature.most = health or creature.kind.health
 	creature.health, creature.hits, creature.struck, creature.target, creature.only = creature.most, {}, {}, nil, only
 	creature.part:SetAttribute("MaxHealth", creature.most)
+	creature.locked = false
 	creature.state, creature.from, creature.to, creature.since, creature.till = "PATROL", creature.home, creature.home, now, now
 	creature.part.CFrame = CFrame.new(creature.home)
 	write(creature)
@@ -233,6 +237,15 @@ local function bite(creature: Creature, player: Player, root: BasePart, now: num
 	CourierService.tell(player, "FIGHT", { event = "HURT", damage = damage })
 end
 
+-- The end of the leap it gathers itself for. From here on it is a place, not a player: whoever leaves the lane is safe.
+local function lock(creature: Creature, now: number)
+	local target = if creature.target then minds(creature, creature.target, now) else nil
+	creature.to = CreatureRules.aim(creature.kind, creature.from, if target then target.Position else creature.to, creature.home)
+	creature.locked = true
+	creature.part:SetAttribute("To", creature.to)
+	creature.part:SetAttribute("Locked", true)
+end
+
 local function step(creature: Creature, now: number)
 	local kind, here = creature.kind, Creatures.placeOf(creature, now)
 	local state = creature.state
@@ -253,6 +266,10 @@ local function step(creature: Creature, now: number)
 			return
 		end
 	end
+	if state == "GATHER" and not creature.locked and now >= creature.till - kind.lock then
+		lock(creature, now)
+		here = Creatures.placeOf(creature, now)
+	end
 	if now < creature.till then
 		return
 	end
@@ -269,8 +286,7 @@ local function step(creature: Creature, now: number)
 		return
 	elseif state == "GATHER" then
 		creature.struck, creature.missed = {}, true
-		local target = if creature.target then minds(creature, creature.target, now) else nil
-		set(creature, "LEAP", now, kind.leap, CreatureRules.aim(kind, here, if target then target.Position else creature.to, creature.home))
+		set(creature, "LEAP", now, kind.leap, creature.to)
 		return
 	elseif state == "PULSE" then
 		set(creature, "OPEN", now, kind.open + 1)

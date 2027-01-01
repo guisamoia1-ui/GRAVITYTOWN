@@ -211,6 +211,7 @@ public partial class WardPlan
 
     bool Free(double x, double y, double z, double room)
     {
+        IsleNode gate; if (Land.Nodes.TryGetValue("ARENA", out gate)) { double dx = gate.X - 9.5 - x, dz = gate.Z - 31 - z; if (dx * dx + dz * dz < (room + 9) * (room + 9)) return false; } // the gate of the guardian is seen from its street
         foreach (WardPoint p in Points) if ((p.Kind == "PERSON" || p.Kind == "CHECKPOINT" || p.Kind == "ANCHOR" || p.Kind == "TERMINAL") && Math.Pow(p.P[0] - x, 2) + Math.Pow(p.P[2] - z, 2) < (room + (p.Kind == "CHECKPOINT" ? 5 : 2)) * (room + (p.Kind == "CHECKPOINT" ? 5 : 2))) return false;
         foreach (WardGate g in Gates) { double[] l = g.Box.Local(new double[] { x, y + 3, z }); if (Math.Abs(l[0]) < g.Box.X + room && Math.Abs(l[2]) < g.Box.Z + room) return false; }
         foreach (IsleLot l in Land.Lots) if (l.Type == "ROOM" && Math.Pow(l.X - x, 2) + Math.Pow(l.Z - z, 2) < Math.Pow(6.5 + room, 2)) return false;
@@ -253,8 +254,19 @@ public partial class WardPlan
         string center = Str(n.O, "center", ""); double turn = Num(n.O, "turn", 0); Here(n.X, n.Y, n.Z, turn); if (center != "" && center != "Compass") Module(center, 0, 0, 0, 0, null); double inner = n.R - 10, open = inner - 3.5; bool big = n.R > 40; string[] cast; if (!Casts.TryGetValue(n.Id, out cast)) cast = new string[] { "OrbitLamp Ring Bench PlanterRound" };
         Around(n, cast[0], big ? n.R > 60 ? 24 : 18 : 12, 0.5, delegate(double g) { return Covered(n, g) ? open : n.R - 3; }); bool axis = cast.Length > 2 && cast[2] != ""; if (cast.Length > 1) Around(n, cast[1], 8, axis ? 0 : 0.25, delegate(double g) { return open * 0.62; }); if (axis) Around(n, cast[2], 8, 0.5, delegate(double g) { return open * 0.8; });
         object[][] spots; if (Spots.TryGetValue(n.Id, out spots)) foreach (object[] o in spots) { double g = (double)o[1] * Math.PI / 180, look = (double)o[3] * Math.PI / 180, r = (double)o[2]; Set((string)o[0], n.X + Math.Cos(g) * r, n.Y, n.Z + Math.Sin(g) * r, TurnTo(Math.Cos(look), Math.Sin(look)), Room((string)o[0])); }
+        if (n.Id == "ARENA") Terrace(n);
         // green that hangs over the rim where the ground falls away
         int m = Math.Max(6, (int)(n.R * 2 * Math.PI / 19)); for (int i = 0; i < m; i++) { double g = (i + 0.35) * 2 * Math.PI / m, x = Math.Cos(g), z = Math.Sin(g); if (Mouth(n, g, n.R, 7) == null) Drape(n.X + x * (n.R + 0.5), n.Y - 0.5, n.Z + z * (n.R + 0.5), x, z, i + n.Id.Length); }
+    }
+    // The terrace of the training guardian (board GT-P03-BOSS-01): who waits there, the line its leap never crosses (CreatureRules: 23 that
+    // it goes from the middle, and not quite 5 that it hits), and two towers to catch one's breath on.
+    void Terrace(IsleNode n)
+    {
+        Action<double, double, double> stand = delegate(double degrees, double far, double look) { double g = degrees * Math.PI / 180, l = look * Math.PI / 180; Here(n.X + Math.Cos(g) * far, n.Y, n.Z + Math.Sin(g) * far, TurnTo(Math.Cos(l), Math.Sin(l))); };
+        stand(248.9, 38, 280); Module("GuardianEasel", 0, 0, 0, 0, null); Run(new object[] { "sign", "sign.guardian", 0.0, 4.15, 0.42, 180.0, 4.0, 1.9, Said("style", "board") });
+        stand(252.8, 28.85, 252.8); Module("SafeStrip", 0, 0, 0, 0, null); Run(new object[] { "sign", "sign.entry", 0.0, 0.07, 0.0, -90.0, 5.2, 1.15, Said("style", "floor") });
+        foreach (double g in new double[] { 47, 133 }) { stand(g, 36.5, g + 180); Module("RestTower", 0, 0, 0, 0, null); Run(new object[] { "sign", "sign.rest", 0.0, 3.3, 2.42, 180.0, 3.2, 0.8 }); Box("BOX", "HookTop", -3.8, 3.8, 13.6, 15, -3.8, 3.8, null); Ring(0, 15, -3); } // the hook takes the square in the round platform; the ring stands behind the landing
+        Run(new object[] { "bring", "FieldRing" }); Run(new object[] { "bring", "FieldArrow" });
     }
     // A curtain of leaves and blossom over an edge that looks to (dx, dz), when there is room for it below.
     void Drape(double x, double y, double z, double dx, double dz, int number)

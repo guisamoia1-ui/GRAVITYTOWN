@@ -22,6 +22,7 @@ export type Kind = {
 	near: number, -- it gathers itself from this close
 	alert: number, -- seconds of each state
 	gather: number,
+	lock: number, -- the last seconds of it, in which the leap follows nobody any more
 	leap: number,
 	rest: number,
 	open: number,
@@ -34,15 +35,17 @@ export type Kind = {
 local CreatureRules = {}
 
 CreatureRules.TAG = "GravityCreature"
+CreatureRules.TUNING = "CR-0.2" -- CR-0.1 followed its target until it leapt, along a line narrower than what it hit
+CreatureRules.BODY = 3 -- studs of the middle of somebody who stands, above the floor
 
 CreatureRules.Kinds = {
 	DRIFTLING = {
 		asset = "Driftling", health = 70, hover = 3.1, body = 1.7, notice = 19, leash = 34, stay = 32, patrol = 8, pace = 5, chase = 13, near = 13,
-		alert = 0.7, gather = 0.95, leap = 0.36, rest = 0.7, open = 1.9, reach = 3.4, beyond = 4, damage = 18, respawn = 40,
+		alert = 0.7, gather = 0.95, lock = 0.25, leap = 0.36, rest = 0.7, open = 1.9, reach = 3.4, beyond = 4, damage = 18, respawn = 40,
 	},
 	GUARDIAN = {
 		asset = "Guardian", health = 260, hover = 4.6, body = 3.2, notice = 60, leash = 40, stay = 23, patrol = 5, pace = 4, chase = 15, near = 17,
-		alert = 1.2, gather = 1.05, leap = 0.42, rest = 0.6, open = 2.4, reach = 5.2, beyond = 5, damage = 24, respawn = 0,
+		alert = 1.2, gather = 1.05, lock = 0.28, leap = 0.42, rest = 0.6, open = 2.4, reach = 5.2, beyond = 5, damage = 24, respawn = 0,
 	},
 } :: { [string]: Kind }
 
@@ -93,6 +96,12 @@ function CreatureRules.aim(kind: Kind, from: Vector3, target: Vector3, home: Vec
 	local way = (target - from) * Vector3.new(1, 0, 1)
 	local reach = if way.Magnitude < 0.1 then Vector3.zero else way.Unit * (math.min(way.Magnitude, kind.near + 4) + kind.beyond)
 	return CreatureRules.within(kind, home, from + reach)
+end
+
+-- How far to each side of its line a leap hits somebody who stands on the floor: the lane that is drawn is this wide.
+function CreatureRules.lane(kind: Kind): number
+	local above = kind.hover - CreatureRules.BODY
+	return math.sqrt(math.max(kind.reach * kind.reach - above * above, 0))
 end
 
 -- Whoever strikes from where it never comes is not in this fight: neither of them can touch the other.

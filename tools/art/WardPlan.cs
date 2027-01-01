@@ -571,7 +571,7 @@ public partial class WardPlan
             case "terminal": Point("TERMINAL", (string)a[1], D(a[2]), D(a[3]), D(a[4]), 0, o); break;
             case "person": { WardPoint p = Point("PERSON", (string)a[1], D(a[3]), D(a[4]), D(a[5]), D(a[6]), o); p.Look = (string)a[2]; break; }
             case "asset": { WardPoint p = Point("ASSET", (string)a[1], D(a[3]), D(a[4]), D(a[5]), D(a[6]), o); p.Look = (string)a[2]; break; }
-            case "sign": { WardPoint p = Point("SIGN", (string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), o); p.S = new double[] { D(a[6]), D(a[7]), 0.14 }; break; }
+            case "sign": { WardPoint p = Point("SIGN", (string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), o); p.S = o != null && o.ContainsKey("style") && (string)o["style"] == "floor" ? new double[] { D(a[7]), 0.06, D(a[6]) } : new double[] { D(a[6]), D(a[7]), 0.14 }; break; }
             case "lamp": Module("LampPost", D(a[1]), D(a[2]), D(a[3]), a.Length > 4 && !(a[4] is Dictionary<string, object>) ? D(a[4]) : 0, null); Box("BOX", "Lamp", D(a[1]) - 0.3, D(a[1]) + 0.3, D(a[2]), D(a[2]) + 9, D(a[3]) - 0.3, D(a[3]) + 0.3, null); { WardPoint p = Point("LIGHT", "Light", D(a[1]), D(a[2]) + 8, D(a[3]), 0, null); p.S = new double[] { 26, 0.9 }; } break;
             case "lantern": Module("Lantern", D(a[1]), D(a[2]), D(a[3]), 0, null); { WardPoint p = Point("LIGHT", "Light", D(a[1]), D(a[2]) - 2, D(a[3]), 0, null); p.S = new double[] { 22, 0.9 }; } break;
             case "posts": Posts((string)a[1], D(a[2]), D(a[3]), D(a[4]), D(a[5]), D(a[6]), D(a[7]), D(a[8])); break;
@@ -642,7 +642,7 @@ public partial class WardPlan
     static bool Hookable(WardPiece p)
     {
         if (Math.Abs(p.F.U[1]) < 0.9995 || Math.Min(p.X, p.Z) < 1.25 || p.Look == "riser" || p.More.ContainsKey("shape")) return false; // half sizes
-        return p.Kind == "HOUSE" || p.Kind == "ROOF" || p.Kind == "FLOOR" || p.Kind == "WALL" || p.Kind == "BOX" && p.Y >= 2 && Math.Min(p.X, p.Z) >= 2;
+        return p.Kind == "HOUSE" || p.Kind == "ROOF" || p.Kind == "FLOOR" || p.Kind == "WALL" || p.Kind == "BOX" && (p.Y >= 2 || p.Name == "HookTop") && Math.Min(p.X, p.Z) >= 2;
     }
 
     // What a step sounds like here (Footsteps): wood, metal or grass; stone needs no word.

@@ -36,7 +36,8 @@ local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
 local FIGHT_STUDS = 46 -- a creature this near is worth a request, and a button for the thumb
-local PULSE_SECONDS = 0.26
+local PULSE_SECONDS = 0.34
+local PULSE_RINGS = 3 -- one behind the other, each wider than the one before (board GT-P03-BOSS-01, panel 04)
 local PULSE_STUDS = 760 -- from the deck of the Orbital Pulse: further away it is only seen in the sky
 local WORD_SECONDS = 0.7
 local EDGE_SECONDS = 0.55
@@ -54,7 +55,7 @@ end
 -- The strike ---------------------------------------------------------------------------------------------------------
 
 local struckAt = -math.huge
-local pulse: ArtRig.Rig? = nil
+local pulse: { ArtRig.Rig } = {}
 local pulseFrom: CFrame = CFrame.identity
 
 local function overButton(): boolean
@@ -94,13 +95,14 @@ end
 
 local function drawPulse()
 	local age = (os.clock() - struckAt) / PULSE_SECONDS
-	if age < 1 and pulse == nil then
-		pulse = ArtRig.new("TrialRing", workspace)
+	while age < 1 and #pulse < PULSE_RINGS do
+		table.insert(pulse, ArtRig.new("TrialRing", workspace))
 	end
-	if pulse then
-		local share = math.clamp(age, 0, 1)
-		ArtRig.fade(pulse, if share >= 1 then 1 else 0.25 + 0.7 * share)
-		ArtRig.place(pulse, if share >= 1 then CFrame.new(0, -4000, 0) else pulseFrom * CFrame.new(0, 0, -1.5 - 8 * share), 0.12 + 0.34 * share)
+	for index, ring in pulse do
+		local share = math.clamp(age * 1.3 - (index - 1) * 0.15, 0, 1)
+		local isSeen = share > 0 and share < 1
+		ArtRig.fade(ring, if isSeen then 0.2 + 0.1 * index + (0.7 - 0.1 * index) * share else 1)
+		ArtRig.place(ring, if isSeen then pulseFrom * CFrame.new(0, 0, -1.5 - (9 - index) * share) else CFrame.new(0, -4000, 0), 0.1 + (0.4 - 0.07 * index) * share)
 	end
 end
 
