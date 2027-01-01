@@ -1,6 +1,6 @@
 --!strict
--- LineWatch: closes a SkyLine while something stands in its way. Every few seconds the server sends a body's box along one
--- line; if the same line is blocked twice running it writes the line's name on GravityLab (ClosedLines), which the
+-- LineWatch: closes a SkyLine while something stands in its way. The server sends a body's box along every line once in a
+-- round; if the same line is blocked twice running it writes the line's name on GravityLab (ClosedLines), which the
 -- simulation, the prediction and the signs read (WorldRegistry.isLineClosed), and takes it off again when the way is free.
 -- Avatars do not count: they pass through one another, and nobody can close a line by standing in it.
 
@@ -12,7 +12,7 @@ local HookWorld = require(GravityLab.Simulation.HookWorld)
 local SkyLine = require(GravityLab.SkyLine)
 local WorldRegistry = require(GravityLab.WorldRegistry)
 
-local EVERY_SECONDS = 2 -- one line at a time
+local ROUND_SECONDS = 6 -- all the lines once, one at a time: more lines must not make a blocked one wait longer
 local STRIDE = 12 -- studs of a line in one cast
 local BODY = Vector3.new(2, 4.6, 2)
 local ENDS = 4 -- studs at a dock that are not asked for: its tower stands there
@@ -46,7 +46,7 @@ function LineWatch.start()
 	task.spawn(function()
 		while true do
 			for _, line in net.lines do
-				task.wait(EVERY_SECONDS)
+				task.wait(ROUND_SECONDS / #net.lines)
 				blocked[line.id] = if LineWatch.look(line) then (blocked[line.id] or 0) + 1 else 0
 				local closed = {}
 				for _, each in net.lines do

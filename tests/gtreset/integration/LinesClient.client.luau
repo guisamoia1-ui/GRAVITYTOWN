@@ -100,4 +100,10 @@ end)
 if not player.Character then
 	player.CharacterAdded:Wait()
 end
+-- Three Studios share one computer while they build the city: a press counts from when this window runs evenly again (that no
+-- press is lost to a player who walks in while it is being built is asked by the ENTRY suite).
+local even, until_ = 0, os.clock() + 60
+while even < 45 and os.clock() < until_ do
+	even = if RunService.PreSimulation:Wait() < 0.1 then even + 1 else 0
+end
 report:FireServer("ready")

@@ -119,7 +119,8 @@ local function run()
 	place(b, first.at + Vector3.new(3, 3.2, 0))
 	stands(b)
 	task.wait(0.4)
-	check("X01", "a stone waits for the first lessons", send(b, "READ_STONE", first.id) == "NOT_READY" and not has(b, first.id))
+	local early = send(b, "READ_STONE", first.id)
+	check("X01", "a stone waits for the first lessons", early == "NOT_READY" and not has(b, first.id), `{early}, {root(b):GetAttribute("GT_State")}, {root(b).Position - first.at}`)
 	for _, player in { a, b } do
 		local of = account(player)
 		of.flags["asc.step"], of.flags["asc.dash"], of.flags["asc.hook"] = 7, 1, 1
@@ -208,7 +209,7 @@ local function run()
 		return math.abs(root(a).Position.Y - below.Y) < 1.5 and root(a):GetAttribute("GT_State") == "GROUNDED"
 	end) and Fields.ownerOf(a) == nil and (a.Character :: any).Humanoid.Health == 100, `{root(a).Position}, {root(a):GetAttribute("GT_State")}`)
 	local theirs = light(b)
-	check("X13", "the other has read none of them, and sees their own in pale light", not has(b, first.id) and theirs.hoops == 0 and theirs.gold == 0 and ExplorationRules.count(account(b).flags, "STONE") == 0)
+	check("X13", "the other has read none of them, and sees their own in pale light", not has(b, first.id) and theirs.hoops == 0 and theirs.gold == 0 and ExplorationRules.count(account(b).flags, "STONE") == 0, `{ExplorationRules.count(account(b).flags, "STONE")} read, {theirs.hoops} hoops, {theirs.gold} gold`)
 	check("X14", "it pays nothing and makes nobody stronger", account(a).credits == credits and index(a) == before, `{credits} > {account(a).credits}, {before} > {index(a)}`)
 	check("X15", "whoever read all six has a word for it", ExplorationRules.title(account(a).flags) == "title.ORBITS")
 end

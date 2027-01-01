@@ -97,7 +97,7 @@ local function ground(at: Vector3): Vector3
 end
 
 task.spawn(function()
-	if not waitUntil(60, function()
+	if not waitUntil(90, function()
 		return #Players:GetPlayers() >= 2 and ready[Players:GetPlayers()[1]] and ready[Players:GetPlayers()[2]]
 	end) then
 		StudioTestService:EndTest({ checks = checks, problems = { "the two clients never came" }, measures = measures })
