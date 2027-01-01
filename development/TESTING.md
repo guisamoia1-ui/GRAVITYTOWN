@@ -77,6 +77,17 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
 
+## Matriz MASTER HANDOFF 03, S05
+Resultados: [relatório](qa/GT-M03-S05-QA.md). Suítes: `LIVING`, `PARTY`, `RETURN`, e o grupo unitário `GTRESET`.
+| ID | Cenário | Esperado |
+|---|---|---|
+| M37 | “Preparar” no índice, depois “Guardar” | a câmara monta só para quem pediu; depois desmonta |
+| M38 | Terminar uma prova e abrir o índice | medalha, melhor tempo e mostrador novos |
+| M39 | Abrir o guardião sem estar pronto | diz o que falta; CONTINUAR funciona |
+| M40 | Trocar a língua com uma página aberta | tudo muda na hora, inclusive as placas |
+| M41 | Primeira lição, corpo R15 e R6 | o agente vem, ajoelha, encaixa o módulo e volta |
+| M42 | Toda frase em inglês tem par em português | teste unitário, sem chave faltando |
+
 ## Matriz MASTER HANDOFF 03, S04
 Resultados: [relatório](qa/GT-M03-S04-QA.md). Suíte: `STONES`, 2 jogadores, e o grupo unitário `GTRESET`.
 | ID | Cenário | Esperado |

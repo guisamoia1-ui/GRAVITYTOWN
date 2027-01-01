@@ -1,6 +1,6 @@
 # Backlog primário
 
-> **MASTER HANDOFF 03 — estado em 01/01/2027.** S00 a S04 entregues como candidatas locais. A ordem das etapas está em [MASTER-PROGRESSION](MASTER-PROGRESSION.md). [QA da S04](qa/GT-M03-S04-QA.md) · [QA da S03](qa/GT-M03-S03-QA.md) · [QA da S02](qa/GT-M03-S02-QA.md) · [QA da S01](qa/GT-M03-S01-QA.md) · [QA da S00](qa/GT-M03-S00-QA.md).
+> **MASTER HANDOFF 03 — estado em 01/01/2027.** S00 a S05 entregues como candidatas locais. A ordem das etapas está em [MASTER-PROGRESSION](MASTER-PROGRESSION.md). [QA da S05](qa/GT-M03-S05-QA.md) · [QA da S04](qa/GT-M03-S04-QA.md) · [QA da S03](qa/GT-M03-S03-QA.md) · [QA da S02](qa/GT-M03-S02-QA.md) · [QA da S01](qa/GT-M03-S01-QA.md) · [QA da S00](qa/GT-M03-S00-QA.md).
 >
 > | ID | Prioridade | Estado | Tarefa |
 > |---|---|---|---|
@@ -9,16 +9,17 @@
 > | GT-M03-S02 | P0 de produto | IN_REVIEW, candidata local | piloto das SkyLines |
 > | GT-M03-S03 | P0 de produto | IN_REVIEW, candidata local | combate, Driftlings, Training Guardian |
 > | GT-M03-S04 | P0 de produto | IN_REVIEW, candidata local | mundo vivo, lugares e Pulso Orbital |
-> | GT-M03-S05 | P0 de produto | IN_PROGRESS, autorizada | Instituto, agentes, índice e progressão |
-> | GT-M03-PIER-GRASS | P2 | OPEN, S06 | no fim do Long Pier a grama invade o piso do mirante |
+> | GT-M03-S05 | P0 de produto | IN_REVIEW, candidata local | Instituto, agentes, índice e progressão |
+> | GT-M03-S06 | P0 de produto | IN_PROGRESS, autorizada | revisão final da Ilha 1; para e espera a aprovação |
+> | GT-M03-PIER-GRASS | P2 | DONE, S05 | no fim do Long Pier a grama invade o piso do mirante |
 > | GT-M03-HORIZON | P2 | OPEN, S06 | faixa clara de borda dura no horizonte, vista do pier |
 > | GT-M03-CAM-FIGHT | P3 | OPEN, S06 | na luta, o corpo do jogador às vezes cobre o guardião |
 > | GT-M03-CABLE | P3 | OPEN, S06 | ao soltar da linha, o cabo cruza a tela de perto por meio segundo |
 > | GT-M03-AUDIO | P1 de produto | BLOCKED, espera escuta e autorização | ouvir os oito sons candidatos; depois, enviar e trocar os provisórios |
-> | GT-M03-KNEEL | P3 | OPEN | o agente entrega o módulo de pé; na prancha ele se ajoelha |
+> | GT-M03-KNEEL | P3 | DONE, S05 | o agente entrega o módulo de pé; na prancha ele se ajoelha |
 > | GT-M03-PORTAL | P2 artístico | OPEN, espera decisão | portal alto do Instituto de frente para a chegada, como na prancha ARRIVAL |
 > | GT-M03-WEST | P2 artístico | OPEN, S04 | jardins suspensos no oeste e gramados lisos do leste |
-> | GT-M03-ROCK | P3 | OPEN, S05 | pontas de rocha em três arcos baixos do Instituto |
+> | GT-M03-ROCK | P3 | DONE, S05 | pontas de rocha em três arcos baixos do Instituto |
 
 > **GT-RESET-03, Ilha Viva — estado em 31/12/2026.** Candidata local à espera do [playtest dos criadores](GT-RESET-03-PLAYTEST.md). [QA](qa/GT-RESET-03-QA.md).
 >

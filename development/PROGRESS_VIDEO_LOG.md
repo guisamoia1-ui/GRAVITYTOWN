@@ -332,4 +332,14 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2027-01-01_GT-M03-S04_1f02c3f_v01_living-world.mp4`, 22.2 MB, SHA-256 `72664923a49f1c05c4b5c25b3da23f2ba55b60f9285fe97db1a60e213a5b81ed`.
 - **Original:** the full-quality takes, their sound and the scripts that repeat them are kept outside the repository, on the PC that recorded them.
 
+## 2027-01-01 — GT-M03-S05 v01 institute-index
+- **Capture:** one real Studio test on one PC, one server and one client. **Three scenes of 78 s in all, from one take, no cut inside a scene**, 1280×720, 30 fps, no colour filter, nothing sped up or slowed down.
+- **Sound:** the real sound of the game, recorded with the take, raised by 28 dB, with short fades. **The sounds are provisional.**
+- **Controls:** a script plays with the real actions of the game. This is not a manual playtest. The recording copy gave dash and hook after the lesson and set the player down where scenes two and three begin.
+- **Timeline:** 0:00 the first lesson: gravity turns, the fall, the agent comes, kneels and fits the module, the second turn · 0:30 the lectern, the Index, its two pages, the chamber gets ready, the Flight Trial in gold, the Index again · 1:04 the page of the guardian, and the whole game from Portuguese to English and back.
+- **Not quite the candidate:** filmed on the same code before one correction of words: the gauge of the training field now says PARA CIMA, and its number no longer touches them.
+- **Not shown:** the discovery card, the other two trials, the fight, touch, gamepad, a second player, a physical phone, a published experience.
+- **File:** `2027-01-01_GT-M03-S05_b911b3a_v01_institute-index.mp4`, 15.4 MB, SHA-256 `39379fff92ad1b63ea07384e8030eaa4dcb040f6ac5cf3cb08bf7d103c543c40`.
+- **Original:** the full-quality take, its sound and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

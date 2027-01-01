@@ -2,7 +2,14 @@
 
 > **D-RESET-01 — prioridade vigente: Gravity First / reconstrução integral (30/12/2026).** [Despacho noturno GT-RESET-01](prompts/GT-RESET-01-GRAVITY-FIRST-FULL-ISLAND.md) | [Party/Gravity Index](systems/GT-DPLAY11-PARTY-READINESS.md) | [Identidades regionais](world/GT-RESET01-ISLAND-IDENTITY.md). O criador + ChatGPT orientam decisões de produto; Claude executa, corrige e escolhe soluções técnicas dentro do contrato, não muda a visão sem aprovação. Nova identidade RPG de aventura gravitacional (D-PLAY-04–10), não delivery-first/facção obrigatória. Primeira ilha Gravity Town inteira reconstruída, não fatia; prioridade A macro integral → B tutorial/Instituto → C party/prontidão → D QA e candidata. Tarefas futuras ficam em design. A autorização local só se inicia com despacho do criador; sem microaprovações durante a fila, sem publicar/merge main/settings/gastos/dados reais. Preservar baseline e evidências; não apagar histórico. Esta decisão prevalece sobre filas, escopos e direção antigos conflitantes abaixo; critérios de segurança, direitos e QA proporcional D-FAST-02 seguem vigentes. 
 
-**Estado real (01/01/2027, manhã, S04):** MASTER HANDOFF 03, etapa **S04 concluída tecnicamente**, **candidata local**, v0.28.0, branch `feature/gt-m03-s04-living-world`, código `1f02c3f`. Seis pedras de órbita para procurar, placas nas 21 praças, um mastro que se sobe e o teto da galeria onde se anda com a gravidade para cima. **Testada só no Studio, por roteiro. Nada foi publicado.**
+**Estado real (01/01/2027, manhã, S05):** MASTER HANDOFF 03, etapa **S05 concluída tecnicamente**, **candidata local**, v0.29.0, branch `feature/gt-m03-s05-progression`, código `b911b3a`. O índice da prancha, o agente que ajoelha para ajudar, a página de prontidão do guardião e o jogo inteiro em português e inglês. **Testada só no Studio, por roteiro. Nada foi publicado.**
+- **Onde estamos e o que vem depois:** [MASTER-PROGRESSION](development/MASTER-PROGRESSION.md). A S06 está em andamento; **nela o trabalho para e espera a aprovação da Ilha 1**.
+- **O que mudou, testes e números:** [QA](development/qa/GT-M03-S05-QA.md)
+- **Para jogar:** `build/GravityTown-GTM03S05-preview.zip`
+- **Falta:** o playtest dos criadores; os sons originais; celular de verdade; Pulso e grupo de 3 e 4.
+- **Trancado:** Ilha 2 em diante.
+
+**Marco anterior:** MASTER HANDOFF 03, etapa **S04 concluída tecnicamente**, **candidata local**, v0.28.0, branch `feature/gt-m03-s04-living-world`, código `1f02c3f`. Seis pedras de órbita para procurar, placas nas 21 praças, um mastro que se sobe e o teto da galeria onde se anda com a gravidade para cima. **Testada só no Studio, por roteiro. Nada foi publicado.**
 - **Onde estamos e o que vem depois:** [MASTER-PROGRESSION](development/MASTER-PROGRESSION.md). A sequência S02 a S06 está autorizada; **na S06 o trabalho para e espera a aprovação da Ilha 1**.
 - **O que mudou, testes e números:** [QA](development/qa/GT-M03-S04-QA.md)
 - **Para jogar:** `build/GravityTown-GTM03S04-preview.zip`

@@ -4,13 +4,13 @@
 
 | | |
 |---|---|
-| **Próxima etapa elegível** | **S05 — Instituto, agentes, índice e progressão** |
+| **Próxima etapa elegível** | **S06 — gate da Ilha 1** |
 | Comando | `Execute a próxima etapa do MASTER HANDOFF 03` |
 | Gate humano da Ilha 1 | **PENDING** (é a S06; só o criador aprova) |
 | Autorizado até agora | S00 e S01, em 31/12/2026; **S02 a S06 em sequência, em 01/01/2027**, com parada obrigatória na S06 |
 | Plano | [PROMPT-MASTER-03](https://github.com/guisamoia1-ui/GRAVITYTOWN/blob/24af414e5a1c98d129cc9cd28ec1191787e2f1ee/references/visual-atlas/GT-MASTER-HANDOFF/PROMPT-MASTER-03.md), commit `24af414e5a1c98d129cc9cd28ec1191787e2f1ee`. A branch de direção não é base de código |
-| Branch do jogo | `feature/gt-m03-s04-living-world`, saída de `feature/gt-m03-s03-guardian` em `d29d6d1` |
-| Melhor candidata | `build/GravityTown-GTM03S04-preview.zip`, código `1f02c3f` |
+| Branch do jogo | `feature/gt-m03-s05-progression`, saída de `feature/gt-m03-s04-living-world` em `94a1d70` |
+| Melhor candidata | `build/GravityTown-GTM03S05-preview.zip`, código `b911b3a` |
 | Última alteração | 01/01/2027 |
 
 **Estados:** PENDING · RUNNING · PARTIAL · BLOCKED · FAIL · NOT RUN · PASS · ADOPTED/PASS · WAITING-HUMAN · SKIPPED-AUTHORIZED · LOCKED · CONCEPT.
@@ -24,8 +24,8 @@
 | **S02** piloto das SkyLines | **PASS técnico; som PARTIAL; arte e diversão WAITING-HUMAN** | `GTM03S02` · `ea1070e` · [QA](qa/GT-M03-S02-QA.md) | pessoa jogando, celular de verdade e 3 ou mais na linha NOT RUN |
 | **S03** combate, Driftlings, Training Guardian | **PASS técnico; som PARTIAL; arte e diversão WAITING-HUMAN** | `GTM03S03` · `293ea5b` · [QA](qa/GT-M03-S03-QA.md) | grupo de 3 e 4, celular e pessoa jogando NOT RUN |
 | **S04** mundo vivo, lugares, Pulso Orbital | **PASS técnico; som PARTIAL; arte e diversão WAITING-HUMAN** | `GTM03S04` · `1f02c3f` · [QA](qa/GT-M03-S04-QA.md) | Pulso com 3 e 4, celular e pessoa jogando NOT RUN |
-| **S05** Instituto, NPCs, índice, progressão | RUNNING, autorizada | — | S04 |
-| **S06** gate da Ilha 1 | PENDING | — | S05; **parar aqui**: aprovação humana obrigatória |
+| **S05** Instituto, NPCs, índice, progressão | **PASS técnico; som PARTIAL; arte e diversão WAITING-HUMAN** | `GTM03S05` · `b911b3a` · [QA](qa/GT-M03-S05-QA.md) | celular de verdade, grupo de 3 e 4 e pessoa jogando NOT RUN |
+| **S06** gate da Ilha 1 | RUNNING, autorizada | — | S05; **parar aqui**: aprovação humana obrigatória |
 | **S07** Verdant Crown, a–e | LOCKED | — | Ilha 1 aprovada e despacho explícito |
 | **S08** Azure Sanctum, a–e | LOCKED | — | Ilha 2 aprovada e despacho |
 | **S09** Sunfall, a–e | LOCKED | — | Ilha 3 aprovada e despacho |
@@ -46,14 +46,14 @@ O que já existe e não se refaz. Provas no [QA da GT-RESET-03](qa/GT-RESET-03-Q
 | A3 céu e luz | ADOPTED; refeitos em parte na S00 | fotos da S00 | gosto: criador |
 | B1 câmara que monta só o treino pedido | ADOPTED/PASS | `LIVING` 31/31 | Resistência, Precisão, Força e Domínio: PROPOSED |
 | B2 sessão por pessoa, servidor valida | ADOPTED/PASS com 2 jogadores | `LIVING` | 3 e 4 jogadores: NOT RUN |
-| B3 agentes e roupas por ofício | ADOPTED/PASS na função | fotos da GT-RESET-03 | acabamento: S05 |
+| B3 agentes e roupas por ofício | ADOPTED/PASS na função | fotos da GT-RESET-03 | acabamento feito na S05 |
 | C matriz das 21 praças | ADOPTED/PASS | [Ilha Viva](../world/GT-RESET03-LIVING-ISLAND.md) | atividades novas: S04 |
 | C1 rota secreta, telhados, guardião | ADOPTED/PASS | `LIVING`, `PARTY` 34/34, filme | diversão: humano |
 | C2 Pulso Orbital | ADOPTED/PASS com 1 e 2 jogadores | `LIVING`, filme | 3 e 4: NOT RUN |
-| C3 Exploration Index | ADOPTED/PASS | 29 registros, servidor anota | o que uma descoberta dá: criador |
+| C3 Exploration Index | ADOPTED/PASS | 35 registros, servidor anota | o que uma descoberta dá: criador |
 | D otimização e formas de longe | ADOPTED/PASS neste computador | tabelas dos dois QA | celular: NOT RUN |
 | D cena densa com evento, medida à parte | PASS na S04 | p95 de 18,2 ms com o Pulso ligado | celular: NOT RUN |
-| Testes de regressão | ADOPTED/PASS | 411 de 412 na S04 | `Wards_Test`: preço, decisão do criador |
+| Testes de regressão | ADOPTED/PASS | 418 de 419 na S05 | `Wards_Test`: preço, decisão do criador |
 | Playtest humano | NOT RUN | — | [roteiro](GT-RESET-03-PLAYTEST.md) |
 
 ## Pendências abertas
@@ -62,13 +62,26 @@ O que já existe e não se refaz. Provas no [QA da GT-RESET-03](qa/GT-RESET-03-Q
 | P0 | nenhuma conhecida | — |
 | P1 antes de publicar | medir em celular de verdade | criadores, com o arquivo; eu leio os números |
 | P1 antes de publicar | salvamento real e internet real | precisa de autorização |
-| P2 | portal do Instituto, encostas do oeste, gramados do leste, grama e horizonte no fim do pier | criador decide o primeiro; S06 o resto |
+| P2 | portal do Instituto, encostas do oeste, gramados do leste, horizonte no fim do pier | criador decide o primeiro; S06 o resto |
 | P2 | entregas curtas pagam demais (`Wards_Test`) | preço, criador |
 | P1 do som | sons provisórios; oito candidatos originais prontos | criador ouve e autoriza o envio |
-| P3 | nome da galeria; rocha em três arcos do Instituto; o agente entrega o módulo de pé | criador, S05, S05 |
+| P3 | nome da galeria | criador |
 | P3 | engasgo de 1,5 a 2 s na entrada: é do Studio, aparece num lugar vazio | medir no jogo publicado, quando houver |
 
-## Último handoff: S04, 01/01/2027
+## Último handoff: S05, 01/01/2027
+- **Pedido:** a mesma autorização da S02: seguir até a S06 sem novo comando.
+- **Commit anterior:** `94a1d70`, entrega da S04.
+- **Commit do código:** `b911b3a`. O commit seguinte da mesma branch traz a build, o filme, as fotos e estes documentos.
+- **Build:** `build/GravityTown-GTM03S05-preview.zip`, SHA-256 `1dbfa72f11c6a333bcb863559e912724c5f388bfff1aee98df1b457d31d196a8`; lugar `d0a5458901f507a4052026b7d69bcc2f73b9c2d15f88eafb9502d76f2def6a88`.
+- **O que mudou:** índice da prancha, página de prontidão, agente que ajoelha, cartão de descoberta, português e inglês, pier sem grama. Nenhum valor novo.
+- **Testes, no arquivo final:** unitários 418/419; `LIVING` 31/31, `PARTY` 35/35, `RETURN` 26/26, `STONES` 20/20, `ENTRY` 5/5, `LINES` 21/21, no Studio, com até 2 jogadores.
+- **NOT RUN:** pessoa jogando, celular, controle, outro computador, internet e salvamento reais, grupo de 3 e 4.
+- **Desempenho:** leste 18,7 ms e oeste 18,6 ms no p95. [Tabela](qa/GT-M03-S05-QA.md#desempenho).
+- **Problemas:** nenhum P0 ou P1 de jogo; som provisório.
+- **Gate humano:** PENDING.
+- **Próxima etapa:** S06, já autorizada.
+
+## Handoff anterior: S04, 01/01/2027
 - **Pedido:** a mesma autorização da S02: seguir até a S06 sem novo comando.
 - **Commit anterior:** `d29d6d1`, entrega da S03.
 - **Commits do código:** `6d8079e` e `1f02c3f`. O commit seguinte da mesma branch traz a build, o filme, as fotos e estes documentos.
@@ -146,3 +159,4 @@ O que já existe e não se refaz. Provas no [QA da GT-RESET-03](qa/GT-RESET-03-Q
 | 01/01/2027 | S02 | PASS técnico; som PARTIAL; à espera dos criadores | `ea1070e` |
 | 01/01/2027 | S03 | PASS técnico; som PARTIAL; à espera dos criadores | `293ea5b` |
 | 01/01/2027 | S04 | PASS técnico; som PARTIAL; à espera dos criadores | `1f02c3f` |
+| 01/01/2027 | S05 | PASS técnico; som PARTIAL; à espera dos criadores | `b911b3a` |

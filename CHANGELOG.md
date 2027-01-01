@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.29.0-master03-s05 — 2027-01-01 (GT-M03-S05, candidata local; aguardando os criadores)
+O Instituto se explica sozinho, nas duas línguas. Nenhum valor de força, crédito ou recomendação mudou.
+
+**Added**
+- **Gravity Index da prancha UI-01**, com as abas PROVAS e EXPLORAÇÃO; abre no atril, no menu e na tecla J.
+- **Português e inglês**, com troca na hora pelo menu, inclusive nas placas da cidade.
+- Cartão de descoberta com gravura do lugar.
+
+**Changed**
+- O agente da primeira lição vem andando, ajoelha e encaixa o módulo no cinto.
+- A página do guardião mostra o que falta e oferece CONTINUAR ou PREPARAR; nunca tranca.
+
+**Fixed**
+- Grama no piso do mirante do Long Pier; rocha em três arcos do Instituto.
+- Textos que ficavam na língua antiga depois da troca.
+
+**Tests:** [relatório](development/qa/GT-M03-S05-QA.md), com a mesma falha conhecida: entregas curtas pagam demais.
+
 ## v0.28.0-master03-s04 — 2027-01-01 (GT-M03-S04, candidata local; aguardando os criadores)
 Razões para ir mais longe, e placas que dizem para onde. Nada de crédito ou força novos; gravidade e relógio não mudaram.
 

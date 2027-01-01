@@ -2,6 +2,14 @@
 
 Coisas que apareceram na construção e que **são decisão dos criadores**. Nada daqui foi posto no jogo. Correções técnicas ficam no [backlog](BACKLOG.md).
 
+## Da S05 do MASTER HANDOFF 03 (01/01/2027)
+| # | Pergunta | Hoje | Opções |
+|---|---|---|---|
+| a | **Nomes das praças em português** | ficam em inglês nas duas línguas | manter, como nomes próprios; traduzir |
+| b | **Guardar a língua escolhida** | começa pela da conta Roblox e vale até sair | manter; guardar no perfil |
+| c | **Índice numa página larga** | junta os quadros 2 e 3 da prancha | manter; separar em duas telas |
+| d | **Revisão dos textos em português** | escritos pelo executor | vocês leem e corrigem |
+
 ## Da S04 do MASTER HANDOFF 03 (01/01/2027)
 | # | Pergunta | Hoje | Opções |
 |---|---|---|---|

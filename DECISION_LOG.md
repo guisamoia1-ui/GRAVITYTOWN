@@ -314,6 +314,13 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### MASTER HANDOFF 03, S05 (01/01/2027)
+Escolhas técnicas do executor; nenhuma muda valor, regra ou perfil salvo:
+- **D-M03-25, um índice só.** Provas, prontidão e exploração são a mesma página, com abas. Nenhum segundo painel de progresso.
+- **D-M03-26, a língua começa pela da conta Roblox** e troca no menu. A escolha vale até sair; guardá-la exigiria um campo novo no salvamento.
+- **D-M03-27, a prontidão aconselha e não tranca**, como antes.
+- **D-M03-28, o agente anda e ajoelha só na tela de quem está na lição.** Não empurra ninguém e não decide nada no servidor.
+
 ### MASTER HANDOFF 03, S04 (01/01/2027)
 Escolhas técnicas do executor; nenhuma cria economia, força ou relógio:
 - **D-M03-21, uma pedra só dá registro.** Conta uma vez e não paga. O título é texto no painel. O que uma descoberta dá é decisão de vocês.
