@@ -1,3 +1,5 @@
+> **ATUALIZAÇÃO — S06.1 DEFINITIVE (01/01/2027):** após S06 o criador solicitou uma reforma espacial e artística completa da Ilha 1, não aprovada ainda. A próxima e única ordem vigente é [S06.1 — Capital Viva / Big Prompt](S06.1-ISLAND-ONE-FINAL-STANDARD/PROMPT-DEFINITIVO-S061.md), com [índice de 11 novas pranchas](S06.1-ISLAND-ONE-FINAL-STANDARD/05-VISUAL-BOARD-INDEX.md) e [planta/coordenadas](S06.1-ISLAND-ONE-FINAL-STANDARD/04-SPATIAL-REFORM-AND-PLACEMENT.md). Não execute etapas antigas como reinício nem avance S07. Este texto abaixo é histórico do master anterior, 59 pranchas; 11 novas = 70 no pacote de direção.
+
 # 01 — Mapa de referências e precedência (todas na mesma branch)
 **Referências conceituais originais, não assets nem capturas reais.** Use esta página como índice único para o Claude; abrir ficheiros de imagens em resolução completa e documentos. 59 pranchas no visual atlas + complementos, 47 originais preservadas, 6 complementos anteriores e 6 novas. Não duplicar megabytes nas pastas; referências estáveis por caminho relativo na branch de direção. 
 ## Base global — 47 pranchas e 8 prompts individuais

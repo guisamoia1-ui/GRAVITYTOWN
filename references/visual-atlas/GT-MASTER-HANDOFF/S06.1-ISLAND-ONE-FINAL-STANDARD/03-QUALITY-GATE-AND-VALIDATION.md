@@ -1,3 +1,5 @@
+> **ATUALIZAÇÃO S06.1 DEFINITIVE — 01/01/2027:** este documento continua válido como especificação complementar de arte/experiência/QA. Se um trecho anterior sugerir preservar a geometria ou apenas ajustes locais, prevalece [PROMPT-DEFINITIVO-S061.md](PROMPT-DEFINITIVO-S061.md), [04 implantação](04-SPATIAL-REFORM-AND-PLACEMENT.md) e a decisão nova do criador. A reforma vertical/arquitetônica estrutural está autorizada e deve ser executada agora. Não avançar S07.
+
 # 03 — Padrão de qualidade, desempenho, QA e aprovação
 
 ## Base S06 (não é medição mobile)

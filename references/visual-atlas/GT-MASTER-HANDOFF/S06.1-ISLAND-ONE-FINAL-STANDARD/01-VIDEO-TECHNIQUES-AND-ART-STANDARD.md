@@ -1,3 +1,5 @@
+> **ATUALIZAÇÃO S06.1 DEFINITIVE — 01/01/2027:** este documento continua válido como especificação complementar de arte/experiência/QA. Se um trecho anterior sugerir preservar a geometria ou apenas ajustes locais, prevalece [PROMPT-DEFINITIVO-S061.md](PROMPT-DEFINITIVO-S061.md), [04 implantação](04-SPATIAL-REFORM-AND-PLACEMENT.md) e a decisão nova do criador. A reforma vertical/arquitetônica estrutural está autorizada e deve ser executada agora. Não avançar S07.
+
 # 01 — Direção artística: evidência dos vídeos e adaptação ao Roblox
 
 Análise de quadros dos três vídeos enviados em 29–30/12/2026. Tempos aproximados. Áudio não avaliado neste estudo. Não temos código dos vídeos, nem informação de desenvolvimento completo; os nomes das técnicas abaixo vêm de rótulos visíveis ou comparação visual. Este é um plano de adaptação, não alegação de que Roblox oferece diretamente os mesmos renderizadores.
@@ -31,7 +33,7 @@ O quadro de 0s mostra ilha básica com árvores geométricas, gramado liso e esc
 | 38–42s | 10: emissive + bloom | Lanternas/luzes de janela e sinalização gravitacional com brilho moderado, atmosfera final. |
  
 ## Auditoria de S06: não recomeçar
-- QA S06 mostra ilha contínua comprida e pouca diferença de silhueta no LOW. Há ruas/colunatas, Instituto com boa identidade, fontes, jardins, céu e silhuetas de outras ilhas: melhorar, não apagar. A forma em crescente da prancha é opção ilustrativa, não requisito novo.
+- QA S06 mostra ilha contínua comprida e pouca diferença de silhueta no LOW. Há ruas/colunatas, Instituto com boa identidade, fontes, jardins, céu e silhuetas de outras ilhas: melhorar, não apagar. A forma em crescente literal não é requisito, mas a nova decisão autoriza e exige uma reforma espacial significativa da silhueta, níveis e pontes conforme o contrato 04.
 - tools/blender/greens.py confirma Crown com lóbulos (bolas) num ovo, núcleos de icosfera e cartões de folhas; far_tree usa icosferas simplificadas. Portanto já há folhas e LOD, mas é preciso mudar a silhueta e percepção, cobertura/densidade no entorno e o modelo distante. Não alegar que não existe folhagem.
 - greens_beds.py já possui patches de grama alta e flor; IslePlan.cs Wild/Glade/Rims/FurnishStreet distribui vegetação e preserva ruas. Verificar distribuição e níveis em todos os setores, especialmente grandes superfícies verdes, e efeito de distância.
 - houses.py agrega famílias VA/VB/VC/VD/VT reais; não falta nenhum kit por definição. O problema é variedade percebida em conjunto: repetir composição, proporções e telhados, mesmo com alterações pequenas. Verificar mapa de incidência por lote e câmera.

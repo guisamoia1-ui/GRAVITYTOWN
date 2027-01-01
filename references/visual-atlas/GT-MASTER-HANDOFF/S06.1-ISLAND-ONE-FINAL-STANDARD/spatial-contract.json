@@ -1,0 +1,1671 @@
+{
+  "schema": "GT-S061-spatial-contract-v1",
+  "baseline": "2ee9d37e0608e0efd259fa68c7b0344efc2019c9",
+  "note": "Design target, not surveyed collision: x east, y up, z south. Existing IDs, near xz and north orientation retained. Elevation changes authorized by creator; resolve exact anchors, grade, fields and collisions in blockout. Use tolerance x/z 20 studs and y 8 except protected structures; larger change requires recorded justification and comparable view. No direct import as runtime source.",
+  "nodes": [
+    {
+      "id": "ARRIVAL",
+      "ward": "CLOCKGATE",
+      "original": [
+        0,
+        120,
+        0
+      ],
+      "target": [
+        0,
+        120,
+        0
+      ],
+      "radius": 74,
+      "sector": "central",
+      "protected": true
+    },
+    {
+      "id": "ORBIT",
+      "ward": "WHITE_STAIRS",
+      "original": [
+        0,
+        150,
+        -296
+      ],
+      "target": [
+        0,
+        150,
+        -296
+      ],
+      "radius": 64,
+      "sector": "central",
+      "protected": true
+    },
+    {
+      "id": "ARCH",
+      "ward": "ARCHIVE_HILL",
+      "original": [
+        -238,
+        170,
+        -304
+      ],
+      "target": [
+        -238,
+        182,
+        -304
+      ],
+      "radius": 34,
+      "sector": "west",
+      "protected": false
+    },
+    {
+      "id": "INST",
+      "ward": "GRAVITY_INSTITUTE",
+      "original": [
+        440,
+        190,
+        -357
+      ],
+      "target": [
+        440,
+        190,
+        -357
+      ],
+      "radius": 46,
+      "sector": "east",
+      "protected": true
+    },
+    {
+      "id": "GLASS",
+      "ward": "GLASSHOUSE_TERRACES",
+      "original": [
+        -540,
+        206,
+        -330
+      ],
+      "target": [
+        -540,
+        230,
+        -330
+      ],
+      "radius": 31,
+      "sector": "west",
+      "protected": false
+    },
+    {
+      "id": "MEADOW",
+      "ward": "APOTHECARY_WALK",
+      "original": [
+        -404,
+        198,
+        -452
+      ],
+      "target": [
+        -404,
+        222,
+        -452
+      ],
+      "radius": 26,
+      "sector": "west",
+      "protected": false
+    },
+    {
+      "id": "MILL",
+      "ward": "MILLRACE",
+      "original": [
+        -222,
+        142,
+        -128
+      ],
+      "target": [
+        -222,
+        145,
+        -128
+      ],
+      "radius": 26,
+      "sector": "west",
+      "protected": false
+    },
+    {
+      "id": "TANNER",
+      "ward": "TANNERS_STEPS",
+      "original": [
+        -392,
+        182,
+        -190
+      ],
+      "target": [
+        -392,
+        198,
+        -190
+      ],
+      "radius": 26,
+      "sector": "west",
+      "protected": false
+    },
+    {
+      "id": "LAKE",
+      "ward": "WATERSTAIR",
+      "original": [
+        -394,
+        226,
+        -610
+      ],
+      "target": [
+        -394,
+        260,
+        -610
+      ],
+      "radius": 25,
+      "sector": "west",
+      "protected": false
+    },
+    {
+      "id": "PALACE",
+      "ward": "WATERSTAIR",
+      "original": [
+        -252,
+        308,
+        -930
+      ],
+      "target": [
+        -252,
+        400,
+        -930
+      ],
+      "radius": 28,
+      "sector": "west",
+      "protected": false
+    },
+    {
+      "id": "CHIMNEY",
+      "ward": "CHIMNEY_ROW",
+      "original": [
+        -548,
+        262,
+        -716
+      ],
+      "target": [
+        -548,
+        312,
+        -716
+      ],
+      "radius": 26,
+      "sector": "west",
+      "protected": false
+    },
+    {
+      "id": "ROOFLINE",
+      "ward": "ROOFLINE",
+      "original": [
+        -372,
+        276,
+        -812
+      ],
+      "target": [
+        -372,
+        350,
+        -812
+      ],
+      "radius": 35,
+      "sector": "west",
+      "protected": false
+    },
+    {
+      "id": "BOND",
+      "ward": "BONDED_STORES",
+      "original": [
+        248,
+        166,
+        -292
+      ],
+      "target": [
+        248,
+        166,
+        -292
+      ],
+      "radius": 34,
+      "sector": "east",
+      "protected": true
+    },
+    {
+      "id": "OBS",
+      "ward": "OBSERVATORY_QUAY",
+      "original": [
+        396,
+        240,
+        -872
+      ],
+      "target": [
+        396,
+        304,
+        -872
+      ],
+      "radius": 31,
+      "sector": "east",
+      "protected": false
+    },
+    {
+      "id": "CROSSING",
+      "ward": "OBSERVATORY_QUAY",
+      "original": [
+        92,
+        284,
+        -1030
+      ],
+      "target": [
+        92,
+        318,
+        -1030
+      ],
+      "radius": 31,
+      "sector": "east",
+      "protected": false
+    },
+    {
+      "id": "TRAM",
+      "ward": "TRAMSHED",
+      "original": [
+        240,
+        146,
+        -122
+      ],
+      "target": [
+        240,
+        146,
+        -122
+      ],
+      "radius": 32,
+      "sector": "east",
+      "protected": true
+    },
+    {
+      "id": "PIER",
+      "ward": "LONG_PIER",
+      "original": [
+        286,
+        262,
+        -990
+      ],
+      "target": [
+        286,
+        290,
+        -990
+      ],
+      "radius": 34,
+      "sector": "east",
+      "protected": false
+    },
+    {
+      "id": "RIGGERS",
+      "ward": "RIGGERS_REST",
+      "original": [
+        404,
+        170,
+        -206
+      ],
+      "target": [
+        404,
+        174,
+        -206
+      ],
+      "radius": 26,
+      "sector": "east",
+      "protected": false
+    },
+    {
+      "id": "KITE",
+      "ward": "KITE_GREEN",
+      "original": [
+        -604,
+        228,
+        -510
+      ],
+      "target": [
+        -604,
+        268,
+        -510
+      ],
+      "radius": 27,
+      "sector": "west",
+      "protected": false
+    },
+    {
+      "id": "RUIN",
+      "ward": "GRAVITY_INSTITUTE",
+      "original": [
+        592,
+        188,
+        -330
+      ],
+      "target": [
+        592,
+        188,
+        -330
+      ],
+      "radius": 34,
+      "sector": "east",
+      "protected": true
+    },
+    {
+      "id": "ARENA",
+      "ward": "GRAVITY_INSTITUTE",
+      "original": [
+        446,
+        224,
+        -742
+      ],
+      "target": [
+        446,
+        224,
+        -742
+      ],
+      "radius": 30,
+      "sector": "east",
+      "protected": true
+    }
+  ],
+  "existingEdges": [
+    {
+      "id": "GRAND_ASCENT",
+      "from": "ARRIVAL",
+      "to": "ORBIT",
+      "via": [],
+      "kind": "grand"
+    },
+    {
+      "id": "BAY_WALK_WEST",
+      "from": "ARRIVAL",
+      "to": "MILL",
+      "via": [
+        [
+          -92,
+          121,
+          -52
+        ],
+        [
+          -150,
+          128,
+          -98
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "BAY_WALK_EAST",
+      "from": "ARRIVAL",
+      "to": "TRAM",
+      "via": [
+        [
+          92,
+          121,
+          -50
+        ],
+        [
+          150,
+          128,
+          -94
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "WEST_AVENUE",
+      "from": "ORBIT",
+      "to": "ARCH",
+      "via": [
+        [
+          -120,
+          157,
+          -312
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "INSTITUTE_WAY",
+      "from": "BOND",
+      "to": "INST",
+      "via": [
+        [
+          330,
+          174,
+          -318
+        ]
+      ],
+      "kind": "grand2"
+    },
+    {
+      "id": "GLASS_ROAD",
+      "from": "ARCH",
+      "to": "GLASS",
+      "via": [
+        [
+          -330,
+          183,
+          -282
+        ],
+        [
+          -440,
+          196,
+          -272
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "MEADOW_ROAD",
+      "from": "GLASS",
+      "to": "MEADOW",
+      "via": [
+        [
+          -498,
+          206,
+          -400
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "CLIFF_WALK",
+      "from": "INST",
+      "to": "RUIN",
+      "via": [
+        [
+          520,
+          190,
+          -330
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "MILL_LANE",
+      "from": "ORBIT",
+      "to": "MILL",
+      "via": [
+        [
+          -104,
+          149,
+          -226
+        ],
+        [
+          -170,
+          145,
+          -168
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "TANNERS_STAIR",
+      "from": "MILL",
+      "to": "TANNER",
+      "via": [
+        [
+          -306,
+          160,
+          -140
+        ]
+      ],
+      "kind": "stair"
+    },
+    {
+      "id": "LANTERN_STAIR",
+      "from": "TANNER",
+      "to": "ARCH",
+      "via": [
+        [
+          -320,
+          178,
+          -244
+        ]
+      ],
+      "kind": "stair"
+    },
+    {
+      "id": "HIGH_TERRACE",
+      "from": "TANNER",
+      "to": "GLASS",
+      "via": [
+        [
+          -476,
+          194,
+          -244
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "WEST_RIM",
+      "from": "ARCH",
+      "to": "MEADOW",
+      "via": [
+        [
+          -282,
+          178,
+          -392
+        ],
+        [
+          -336,
+          190,
+          -442
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "WIND_ROAD",
+      "from": "GLASS",
+      "to": "KITE",
+      "via": [
+        [
+          -600,
+          216,
+          -412
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "KITE_ROAD",
+      "from": "KITE",
+      "to": "CHIMNEY",
+      "via": [
+        [
+          -604,
+          246,
+          -622
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "LAKE_WALK",
+      "from": "MEADOW",
+      "to": "LAKE",
+      "via": [],
+      "kind": "street"
+    },
+    {
+      "id": "LAKE_STREET",
+      "from": "LAKE",
+      "to": "CHIMNEY",
+      "via": [
+        [
+          -462,
+          238,
+          -650
+        ]
+      ],
+      "kind": "stair"
+    },
+    {
+      "id": "RIDGE_STREET",
+      "from": "CHIMNEY",
+      "to": "ROOFLINE",
+      "via": [
+        [
+          -468,
+          270,
+          -782
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "ROOFLINE_STREET",
+      "from": "LAKE",
+      "to": "ROOFLINE",
+      "via": [
+        [
+          -352,
+          246,
+          -700
+        ]
+      ],
+      "kind": "stair"
+    },
+    {
+      "id": "PALACE_WALK",
+      "from": "ROOFLINE",
+      "to": "PALACE",
+      "via": [
+        [
+          -306,
+          291,
+          -880
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "HILL_STREET",
+      "from": "CHIMNEY",
+      "to": "PALACE",
+      "via": [
+        [
+          -520,
+          272,
+          -818
+        ],
+        [
+          -420,
+          288,
+          -906
+        ],
+        [
+          -330,
+          302,
+          -946
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "EAST_AVENUE",
+      "from": "ORBIT",
+      "to": "BOND",
+      "via": [
+        [
+          124,
+          157,
+          -310
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "TRAM_STREET",
+      "from": "BOND",
+      "to": "TRAM",
+      "via": [],
+      "kind": "street"
+    },
+    {
+      "id": "RIGGER_ROAD",
+      "from": "TRAM",
+      "to": "RIGGERS",
+      "via": [
+        [
+          322,
+          156,
+          -178
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "RIGGERS_RISE",
+      "from": "RIGGERS",
+      "to": "INST",
+      "via": [],
+      "kind": "stair"
+    },
+    {
+      "id": "STAR_ROAD",
+      "from": "INST",
+      "to": "OBS",
+      "via": [
+        [
+          352,
+          194,
+          -408
+        ],
+        [
+          288,
+          199,
+          -478
+        ],
+        [
+          264,
+          205,
+          -566
+        ],
+        [
+          268,
+          213,
+          -660
+        ],
+        [
+          300,
+          224,
+          -752
+        ],
+        [
+          346,
+          234,
+          -822
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "GUARDIAN_WALK",
+      "from": "ARENA",
+      "to": "OBS",
+      "via": [
+        [
+          436,
+          231,
+          -808
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "HARBOR_ROAD",
+      "from": "OBS",
+      "to": "PIER",
+      "via": [
+        [
+          340,
+          252,
+          -938
+        ]
+      ],
+      "kind": "street"
+    },
+    {
+      "id": "CROSSING_WALK",
+      "from": "PIER",
+      "to": "CROSSING",
+      "via": [
+        [
+          192,
+          274,
+          -1020
+        ]
+      ],
+      "kind": "street"
+    }
+  ],
+  "coast": [
+    [
+      -104,
+      -1034
+    ],
+    [
+      -150,
+      -972
+    ],
+    [
+      -190,
+      -896
+    ],
+    [
+      -226,
+      -800
+    ],
+    [
+      -244,
+      -710
+    ],
+    [
+      -250,
+      -620
+    ],
+    [
+      -240,
+      -530
+    ],
+    [
+      -212,
+      -450
+    ],
+    [
+      -160,
+      -398
+    ],
+    [
+      -85,
+      -376
+    ],
+    [
+      0,
+      -374
+    ],
+    [
+      85,
+      -376
+    ],
+    [
+      150,
+      -394
+    ],
+    [
+      190,
+      -430
+    ],
+    [
+      214,
+      -490
+    ],
+    [
+      222,
+      -570
+    ],
+    [
+      220,
+      -660
+    ],
+    [
+      226,
+      -740
+    ],
+    [
+      250,
+      -810
+    ],
+    [
+      262,
+      -868
+    ],
+    [
+      236,
+      -926
+    ],
+    [
+      170,
+      -962
+    ],
+    [
+      100,
+      -978
+    ],
+    [
+      52,
+      -1004
+    ],
+    [
+      34,
+      -1036
+    ],
+    [
+      58,
+      -1070
+    ],
+    [
+      120,
+      -1082
+    ],
+    [
+      200,
+      -1078
+    ],
+    [
+      300,
+      -1098
+    ],
+    [
+      392,
+      -1080
+    ],
+    [
+      448,
+      -1010
+    ],
+    [
+      500,
+      -950
+    ],
+    [
+      548,
+      -880
+    ],
+    [
+      560,
+      -800
+    ],
+    [
+      552,
+      -735
+    ],
+    [
+      572,
+      -680
+    ],
+    [
+      600,
+      -610
+    ],
+    [
+      604,
+      -540
+    ],
+    [
+      596,
+      -470
+    ],
+    [
+      612,
+      -410
+    ],
+    [
+      650,
+      -370
+    ],
+    [
+      652,
+      -310
+    ],
+    [
+      606,
+      -268
+    ],
+    [
+      536,
+      -236
+    ],
+    [
+      476,
+      -190
+    ],
+    [
+      436,
+      -128
+    ],
+    [
+      376,
+      -66
+    ],
+    [
+      300,
+      -36
+    ],
+    [
+      226,
+      -44
+    ],
+    [
+      184,
+      -76
+    ],
+    [
+      168,
+      -130
+    ],
+    [
+      150,
+      -178
+    ],
+    [
+      124,
+      -176
+    ],
+    [
+      112,
+      -120
+    ],
+    [
+      106,
+      -50
+    ],
+    [
+      96,
+      20
+    ],
+    [
+      64,
+      74
+    ],
+    [
+      0,
+      98
+    ],
+    [
+      -64,
+      74
+    ],
+    [
+      -96,
+      20
+    ],
+    [
+      -106,
+      -50
+    ],
+    [
+      -112,
+      -112
+    ],
+    [
+      -126,
+      -160
+    ],
+    [
+      -150,
+      -150
+    ],
+    [
+      -160,
+      -100
+    ],
+    [
+      -176,
+      -66
+    ],
+    [
+      -230,
+      -56
+    ],
+    [
+      -310,
+      -70
+    ],
+    [
+      -390,
+      -104
+    ],
+    [
+      -470,
+      -150
+    ],
+    [
+      -560,
+      -214
+    ],
+    [
+      -630,
+      -290
+    ],
+    [
+      -676,
+      -380
+    ],
+    [
+      -704,
+      -480
+    ],
+    [
+      -706,
+      -590
+    ],
+    [
+      -676,
+      -690
+    ],
+    [
+      -622,
+      -780
+    ],
+    [
+      -544,
+      -860
+    ],
+    [
+      -460,
+      -930
+    ],
+    [
+      -372,
+      -1000
+    ],
+    [
+      -300,
+      -1062
+    ],
+    [
+      -226,
+      -1084
+    ],
+    [
+      -150,
+      -1074
+    ]
+  ],
+  "rifts": [
+    {
+      "id": "WEST",
+      "shore": [
+        [
+          -104,
+          -96
+        ],
+        [
+          -114,
+          -140
+        ],
+        [
+          -110,
+          -190
+        ],
+        [
+          -117,
+          -245
+        ],
+        [
+          -113,
+          -300
+        ],
+        [
+          -121,
+          -350
+        ],
+        [
+          -124,
+          -420
+        ],
+        [
+          -196,
+          -440
+        ],
+        [
+          -178,
+          -400
+        ],
+        [
+          -166,
+          -352
+        ],
+        [
+          -161,
+          -300
+        ],
+        [
+          -165,
+          -245
+        ],
+        [
+          -157,
+          -190
+        ],
+        [
+          -160,
+          -140
+        ],
+        [
+          -168,
+          -96
+        ]
+      ]
+    },
+    {
+      "id": "EAST",
+      "shore": [
+        [
+          104,
+          -96
+        ],
+        [
+          113,
+          -140
+        ],
+        [
+          111,
+          -190
+        ],
+        [
+          116,
+          -245
+        ],
+        [
+          112,
+          -300
+        ],
+        [
+          119,
+          -350
+        ],
+        [
+          122,
+          -420
+        ],
+        [
+          198,
+          -440
+        ],
+        [
+          178,
+          -400
+        ],
+        [
+          166,
+          -352
+        ],
+        [
+          160,
+          -300
+        ],
+        [
+          164,
+          -245
+        ],
+        [
+          158,
+          -190
+        ],
+        [
+          160,
+          -140
+        ],
+        [
+          172,
+          -96
+        ]
+      ]
+    }
+  ],
+  "protected": {
+    "institute": {
+      "at": [
+        440,
+        204,
+        -560
+      ],
+      "foot": [
+        298,
+        246
+      ],
+      "chamber": {
+        "at": [
+          440,
+          204,
+          -560
+        ],
+        "capes": [
+          [
+            440,
+            -486,
+            20
+          ],
+          [
+            368,
+            -500,
+            17
+          ],
+          [
+            524,
+            -572,
+            20
+          ]
+        ],
+        "high": [
+          190,
+          203
+        ],
+        "hole": [
+          134,
+          108
+        ],
+        "low": 146,
+        "wall": [
+          148,
+          122
+        ]
+      }
+    },
+    "lowerGallery": [
+      0,
+      130,
+      -378
+    ],
+    "skylineExisting": {
+      "lines": [
+        {
+          "from": "HIGH",
+          "id": "CHASM",
+          "sag": [
+            5
+          ],
+          "to": "GROVE"
+        },
+        {
+          "by": [
+            "POST"
+          ],
+          "from": "GROVE",
+          "id": "STAR",
+          "sag": [
+            4,
+            2.5
+          ],
+          "to": "INSTITUTE"
+        },
+        {
+          "from": "GROVE",
+          "id": "STORES",
+          "sag": [
+            3
+          ],
+          "to": "BOND"
+        }
+      ],
+      "rings": [
+        [
+          "CHASM",
+          38
+        ],
+        [
+          "CHASM",
+          100
+        ],
+        [
+          "STAR",
+          42
+        ],
+        [
+          "STAR",
+          124
+        ],
+        [
+          "STORES",
+          40
+        ]
+      ]
+    },
+    "arrival": [
+      0,
+      120,
+      0
+    ],
+    "heart": "read current Heart actual transform and protect its position/core clearance; do not estimate from a concept image"
+  },
+  "newAnchors": [
+    {
+      "id": "V01_WEST_CREST",
+      "at": [
+        -252,
+        408,
+        -948
+      ],
+      "type": "view terrace",
+      "near": "PALACE"
+    },
+    {
+      "id": "V02_ROOF_DOCK",
+      "at": [
+        -320,
+        366,
+        -796
+      ],
+      "type": "upper west SkyLine station",
+      "near": "ROOFLINE"
+    },
+    {
+      "id": "V03_OBS_DOCK",
+      "at": [
+        415,
+        320,
+        -872
+      ],
+      "type": "upper east station",
+      "near": "OBS"
+    },
+    {
+      "id": "V04_PORT_DOCK",
+      "at": [
+        286,
+        306,
+        -1010
+      ],
+      "type": "harbor station",
+      "near": "PIER"
+    },
+    {
+      "id": "V05_ARCH_DOCK",
+      "at": [
+        -215,
+        194,
+        -330
+      ],
+      "type": "west climb connection / ground station",
+      "near": "ARCH"
+    },
+    {
+      "id": "V06_NORTH_REFUGE",
+      "at": [
+        36,
+        326,
+        -823
+      ],
+      "type": "small sky anchor and optional safe landing, not independent island",
+      "near": "north interior gap"
+    },
+    {
+      "id": "L01_WEST_LIP",
+      "at": [
+        -184,
+        110,
+        -375
+      ],
+      "type": "lower western landing"
+    },
+    {
+      "id": "L02_CENTER_W",
+      "at": [
+        -83,
+        110,
+        -375
+      ],
+      "type": "gallery-facing landing"
+    },
+    {
+      "id": "L03_CENTER_E",
+      "at": [
+        83,
+        108,
+        -382
+      ],
+      "type": "gallery-facing landing"
+    },
+    {
+      "id": "L04_EAST_LIP",
+      "at": [
+        186,
+        108,
+        -382
+      ],
+      "type": "lower eastern landing"
+    },
+    {
+      "id": "L05_GALLERY_LINK",
+      "at": [
+        0,
+        118,
+        -390
+      ],
+      "type": "connection below existing gallery, do not overlap protected gallery"
+    },
+    {
+      "id": "A01_ORBITAL_RAY",
+      "at": [
+        25,
+        375,
+        -766
+      ],
+      "type": "air encounter center proposal; bounds 150x90x120 after clearance, only if actual UP geometry law permits"
+    }
+  ],
+  "newEdges": [
+    {
+      "id": "SKY_WEST_RISE",
+      "from": "V05_ARCH_DOCK",
+      "to": "V02_ROOF_DOCK",
+      "type": "SkyLine",
+      "note": "route via a tested intermediate pylon around west slope, staged if necessary"
+    },
+    {
+      "id": "SKY_NORTH_CROSS",
+      "from": "V02_ROOF_DOCK",
+      "to": "V06_NORTH_REFUGE",
+      "type": "SkyLine",
+      "note": "keep clearance; use station/cable engagement existing"
+    },
+    {
+      "id": "SKY_OBS",
+      "from": "V06_NORTH_REFUGE",
+      "to": "V03_OBS_DOCK",
+      "type": "SkyLine"
+    },
+    {
+      "id": "SKY_PORT",
+      "from": "V03_OBS_DOCK",
+      "to": "V04_PORT_DOCK",
+      "type": "SkyLine"
+    },
+    {
+      "id": "LOWER_W_ARCH",
+      "from": "L01_WEST_LIP",
+      "to": "L02_CENTER_W",
+      "type": "lower arch bridge"
+    },
+    {
+      "id": "LOWER_CENTER_W",
+      "from": "L02_CENTER_W",
+      "to": "L05_GALLERY_LINK",
+      "type": "lower platform / gallery connection"
+    },
+    {
+      "id": "LOWER_CENTER_E",
+      "from": "L05_GALLERY_LINK",
+      "to": "L03_CENTER_E",
+      "type": "lower platform / gallery connection"
+    },
+    {
+      "id": "LOWER_E_ARCH",
+      "from": "L03_CENTER_E",
+      "to": "L04_EAST_LIP",
+      "type": "lower arch bridge"
+    }
+  ],
+  "waterfallTargets": [
+    {
+      "id": "F_WEST",
+      "near": [
+        -650,
+        260,
+        -610
+      ],
+      "note": "outward west edge, fed by water system if terrain slope permits"
+    },
+    {
+      "id": "F_NW",
+      "near": [
+        -385,
+        350,
+        -1010
+      ],
+      "note": "outward below crest, framed view, separate from walkable bridge"
+    },
+    {
+      "id": "F_EAST",
+      "near": [
+        560,
+        258,
+        -845
+      ],
+      "note": "east facade, below obs, keep clear of arena/port flight"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "C01",
+      "at": [
+        0,
+        128,
+        25
+      ],
+      "look": [
+        0,
+        205,
+        -320
+      ],
+      "purpose": "arrival reveal"
+    },
+    {
+      "id": "C02",
+      "at": [
+        0,
+        158,
+        -274
+      ],
+      "look": [
+        -380,
+        310,
+        -780
+      ],
+      "purpose": "ORBIT look west"
+    },
+    {
+      "id": "C03",
+      "at": [
+        0,
+        158,
+        -274
+      ],
+      "look": [
+        440,
+        230,
+        -560
+      ],
+      "purpose": "ORBIT look east"
+    },
+    {
+      "id": "C04",
+      "at": [
+        -252,
+        410,
+        -930
+      ],
+      "look": [
+        0,
+        160,
+        -280
+      ],
+      "purpose": "upper crest looking back"
+    },
+    {
+      "id": "C05",
+      "at": [
+        395,
+        312,
+        -872
+      ],
+      "look": [
+        -252,
+        400,
+        -930
+      ],
+      "purpose": "look west across north"
+    },
+    {
+      "id": "C06",
+      "at": [
+        -10,
+        96,
+        -360
+      ],
+      "look": [
+        -150,
+        110,
+        -375
+      ],
+      "purpose": "lower arch view, test UP camera"
+    },
+    {
+      "id": "C07",
+      "at": [
+        -1000,
+        290,
+        150
+      ],
+      "look": [
+        0,
+        225,
+        -520
+      ],
+      "purpose": "flank whole island"
+    },
+    {
+      "id": "C08",
+      "at": [
+        286,
+        306,
+        -1010
+      ],
+      "look": [
+        1400,
+        650,
+        -3500
+      ],
+      "purpose": "skyport distant island staircase"
+    }
+  ]
+}

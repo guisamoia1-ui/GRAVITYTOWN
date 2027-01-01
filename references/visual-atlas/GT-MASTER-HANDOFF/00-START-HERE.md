@@ -1,3 +1,5 @@
+> **ATUALIZAÇÃO — S06.1 DEFINITIVE (01/01/2027):** após S06 o criador solicitou uma reforma espacial e artística completa da Ilha 1, não aprovada ainda. A próxima e única ordem vigente é [S06.1 — Capital Viva / Big Prompt](S06.1-ISLAND-ONE-FINAL-STANDARD/PROMPT-DEFINITIVO-S061.md), com [índice de 11 novas pranchas](S06.1-ISLAND-ONE-FINAL-STANDARD/05-VISUAL-BOARD-INDEX.md) e [planta/coordenadas](S06.1-ISLAND-ONE-FINAL-STANDARD/04-SPATIAL-REFORM-AND-PLACEMENT.md). Não execute etapas antigas como reinício nem avance S07. Este texto abaixo é histórico do master anterior, 59 pranchas; 11 novas = 70 no pacote de direção.
+
 # GRAVITYTOWN · MASTER HANDOFF 03 — START HERE
 **MISTERS Studio — pacote de direção central, 31/12/2026.** Não é runtime nem entrega pronta do Claude. Preserva Prompt 2 e o atlas original. 47 pranchas iniciais + 6 complementos anteriores + 6 novas deste pacote = **59 referências visuais** reunidas por links na mesma branch. 8 prompts regionais existentes + playbooks de continuação + prompt mestre. Tudo necessário para consultar direção e iniciar cada etapa; arte, gameplay, áudio e performance ainda serão implementados/validados no Studio.
 
