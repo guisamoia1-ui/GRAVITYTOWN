@@ -240,9 +240,48 @@ end
 
 -- --- the ride ---------------------------------------------------------------------------------------------------------------
 
+-- Which line somebody takes from a dock: where two leave from it, the one that leaves most nearly the way they look.
+function SkyLine.lineOf(dock: Node, look: Vector3?): Line
+	local best, most = dock.lines[1], -math.huge
+	if look and #dock.lines > 1 then
+		for _, line in dock.lines do
+			local along = leaving(line, dock):Dot(look)
+			if along > most then
+				best, most = line, along
+			end
+		end
+	end
+	return best
+end
+
+-- The flat unit vector of a line as one leaves a dock along it.
+function SkyLine.outwards(line: Line, dock: Node): Vector3
+	return leaving(line, dock)
+end
+
+-- The docks that a line from `dock` leads to, over all the forks on the way.
+function SkyLine.reaches(line: Line, dock: Node): { Node }
+	local found: { Node }, seen = {}, { [line] = true }
+	local function follow(along: Line, from: Node)
+		local node = if along.from == from then along.to else along.from
+		if node.kind == "DOCK" then
+			table.insert(found, node)
+			return
+		end
+		for _, other in node.lines do
+			if not seen[other] then
+				seen[other] = true
+				follow(other, node)
+			end
+		end
+	end
+	follow(line, dock)
+	return found
+end
+
 -- From a dock outwards.
-function SkyLine.board(dock: Node, now: number, config: Config): Ride
-	local line = dock.lines[1]
+function SkyLine.board(dock: Node, now: number, config: Config, look: Vector3?): Ride
+	local line = SkyLine.lineOf(dock, look)
 	local away = line.from == dock
 	return { line = line, s = if away then 0 else line.length, v = if away then LEAST else -LEAST, code = 0, wait = now + config.ClipSeconds }
 end

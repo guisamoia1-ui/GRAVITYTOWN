@@ -23,7 +23,7 @@ local Quality = require(script.Parent.Quality)
 type Spring = { part: BasePart, level: any, place: Vector3?, gain: number }
 
 local TAG = "SoundSpot" -- parts of the wards: Kind is WATER or MILL
-local BELFRY = Vector3.new(-282, 241, -250) -- until its model is here
+local BELFRY = Vector3.new(-282, 253, -250) -- until its model is here
 local LOOK_EVERY = 0.5
 local WATER_NEAR, WATER_FAR, MILL_FAR, HAMMER_FAR = 9, 52, 70, 44
 local MILL_EVERY = 1.9 -- seconds, one arm after the other

@@ -7,14 +7,16 @@ using System.Text;
 // reads (SkyLines.luau). Where a model holds its cable is the same number as in tools/blender/skyline.py.
 public static class SkyPlan
 {
-    public const double Deck = 6, Cable = 14.6, Ahead = 1, ForkHigh = 36, PostHigh = 46, Reach = 8;
+    public const double Deck = 6, Cable = 14.6, Ahead = 1, ForkHigh = 36, PostHigh = 46, Reach = 8, Raised = 10, Clear = 1.6; // a tower is a dock on a gate of its own, so much higher; its cables come in steeply, so they need more room over the deck
+    public static bool Lands(string module) { return module == "SkyDock" || module == "SkyTower"; }
+    public static double Lift(string module) { return module == "SkyTower" ? Raised : 0; }
     static string N(double v) { return Math.Round(v, 3).ToString(CultureInfo.InvariantCulture); }
     static string V(double[] p) { return "{ " + N(p[0]) + ", " + N(p[1]) + ", " + N(p[2]) + " }"; }
 
     // Where the cable is at one of its towers or pillars.
     static double[] At(Dictionary<string, object> hall)
     {
-        double[] at = Isle.Row(hall["at"]); double yaw = Isle.Num(hall, "yaw", 0) * Math.PI / 180; string module = Isle.Str(hall, "module", ""); double ahead = module == "SkyDock" ? Ahead : Reach, high = module == "SkyDock" ? Cable : module == "SkyFork" ? ForkHigh : PostHigh;
+        double[] at = Isle.Row(hall["at"]); double yaw = Isle.Num(hall, "yaw", 0) * Math.PI / 180; string module = Isle.Str(hall, "module", ""); double ahead = Lands(module) ? Ahead : Reach, high = Lands(module) ? Cable + Lift(module) + (Lift(module) > 0 ? Clear : 0) : module == "SkyFork" ? ForkHigh : PostHigh;
         return new double[] { at[0] + Math.Sin(yaw) * ahead, at[1] + high, at[2] + Math.Cos(yaw) * ahead };
     }
 
@@ -24,7 +26,7 @@ public static class SkyPlan
         foreach (Dictionary<string, object> hall in isle.Halls)
         {
             string id = Isle.Str(hall, "line", ""); if (id == "") continue; posts[id] = hall; string module = Isle.Str(hall, "module", ""); if (module == "SkyPylon") continue;
-            double[] at = Isle.Row(hall["at"]); s.Append("\t\t{ id = \"" + id + "\", kind = \"" + (module == "SkyDock" ? "DOCK" : "FORK") + "\", at = " + V(At(hall)) + ", yaw = " + N(Isle.Num(hall, "yaw", 0)) + (module == "SkyDock" ? ", stand = " + V(new double[] { at[0], at[1] + Deck, at[2] }) : "") + " },\n");
+            double[] at = Isle.Row(hall["at"]); s.Append("\t\t{ id = \"" + id + "\", kind = \"" + (Lands(module) ? "DOCK" : "FORK") + "\", at = " + V(At(hall)) + ", yaw = " + N(Isle.Num(hall, "yaw", 0)) + (Lands(module) ? ", stand = " + V(new double[] { at[0], at[1] + Deck + Lift(module), at[2] }) : "") + " },\n");
         }
         s.Append("\t},\n\tlines = {\n"); object raw; Dictionary<string, object> sky = isle.Raw.TryGetValue("skyline", out raw) ? (Dictionary<string, object>)raw : new Dictionary<string, object>(); object list;
         if (sky.TryGetValue("lines", out list)) foreach (object item in (object[])list)

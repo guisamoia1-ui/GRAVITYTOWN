@@ -30,22 +30,22 @@ ExplorationRules.Places = {
 	place("INST", 440, 190, -357, 46),
 	place("RUIN", 592, 188, -330, 34),
 	place("ARENA", 446, 224, -742, 30),
-	place("ARCH", -238, 170, -304, 34),
-	place("GLASS", -540, 206, -330, 31),
-	place("MEADOW", -404, 198, -452, 26),
-	place("LAKE", -394, 226, -610, 25),
-	place("KITE", -604, 228, -510, 27),
-	place("CHIMNEY", -548, 262, -716, 26),
-	place("ROOFLINE", -372, 276, -812, 35),
-	place("PALACE", -252, 308, -930, 28),
-	place("CROSSING", 92, 284, -1030, 31),
-	place("PIER", 286, 262, -990, 34),
-	place("OBS", 396, 240, -872, 31),
+	place("ARCH", -238, 182, -304, 34),
+	place("GLASS", -540, 230, -330, 31),
+	place("MEADOW", -404, 222, -452, 26),
+	place("LAKE", -394, 265, -610, 25),
+	place("KITE", -604, 268, -510, 27),
+	place("CHIMNEY", -548, 312, -716, 26),
+	place("ROOFLINE", -372, 343, -812, 35),
+	place("PALACE", -252, 396, -930, 28),
+	place("CROSSING", 92, 318, -1030, 31),
+	place("PIER", 286, 290, -984, 40),
+	place("OBS", 384, 304, -872, 34),
 	place("BOND", 248, 166, -292, 34),
 	place("TRAM", 240, 146, -122, 32),
-	place("RIGGERS", 404, 170, -206, 26),
-	place("MILL", -222, 142, -128, 26),
-	place("TANNER", -392, 182, -190, 26),
+	place("RIGGERS", 404, 174, -206, 26),
+	place("MILL", -222, 145, -128, 26),
+	place("TANNER", -392, 198, -190, 26),
 }
 
 -- What nobody shows on the way: an old map of the sky under the great square, and the run over the roofs of the west.
@@ -58,22 +58,42 @@ local function stone(id: string, x: number, y: number, z: number, asks: any, up:
 end
 
 ExplorationRules.Stones = {
-	stone("STONE_ARCH", -184, 171.5, -378, "LOOK"), -- a lookout over the Heart
+	stone("STONE_ARCH", -213, 181.7, -372, "LOOK"), -- a lookout over the Heart
 	stone("STONE_TRAM", 300, 181.6, -92, "HOOK"), -- on the roof of the station hall
-	stone("STONE_MAST", 404, 198, -163, "HOOK"), -- on the mast of the riggers
-	stone("STONE_KITE", -740.5, 216.6, -498.5, "LEAP"), -- on an islet, a leap and a dash from the western rim
-	stone("STONE_PIER", 286, 261.6, -1140, "LOOK"), -- where no ship sails yet
+	stone("STONE_MAST", 404, 200, -163, "HOOK"), -- on the mast of the riggers
+	stone("STONE_KITE", -740.5, 250.6, -498.5, "LEAP"), -- on an islet, a leap and a dash from the western rim
+	stone("STONE_PIER", 286, 289.6, -1140, "LOOK"), -- where no ship sails yet
 	stone("STONE_DEEP", -8, 145, -393, "TURN", true), -- on the ceiling under the great square, over the floor of the old map
 } :: { Stone }
 ExplorationRules.STONE_REACH = 7 -- studs around its middle
 
--- The gallery under the great square, with the gaps between its three pieces: where a ceiling is a floor while the town
--- pulls UP (Undercroft). Over the gaps the ceiling goes on, so the way across them is up there.
-ExplorationRules.Under = { from = Vector3.new(-47, 128, -417), to = Vector3.new(47, 146, -384) }
+-- Where a ceiling is a floor while the town pulls UP (Undercroft): the gallery under the great square with the gaps between its
+-- three pieces, over which only the ceiling goes on; the walk below it from one rift to the other; the two towers of stairs,
+-- whose shaft carries one up; and the two roofs of the refuge in the north (art/isle.json, halls that hang).
+local function room(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number)
+	return { from = Vector3.new(x0, y0, z0), to = Vector3.new(x1, y1, z1) }
+end
+
+ExplorationRules.Under = {
+	room(-47, 47, 128, 146, -417, -384), -- the gallery
+	room(-112, 112, 110, 130.6, -417, -384), -- the walk below it
+	room(-97.5, -70, 128, 147, -403.5, -384), -- the pavilions over its two stairs
+	room(70, 97.5, 128, 147, -403.5, -384),
+	room(-161, -111, 110, 130.6, -403, -386), -- the bridges over the rifts
+	room(111, 159, 110, 130.6, -403, -386),
+	room(-185, -159, 110, 196, -407.5, -381.5), -- the towers of stairs
+	room(155, 181, 110, 176, -407.5, -381.5),
+	room(9, 63, 318, 334, -850, -796), -- the refuge
+}
 
 function ExplorationRules.isUnder(position: Vector3): boolean
-	local from, to = ExplorationRules.Under.from, ExplorationRules.Under.to
-	return position.X > from.X and position.X < to.X and position.Y > from.Y and position.Y < to.Y and position.Z > from.Z and position.Z < to.Z
+	for _, box in ExplorationRules.Under do
+		local from, to = box.from, box.to
+		if position.X > from.X and position.X < to.X and position.Y > from.Y and position.Y < to.Y and position.Z > from.Z and position.Z < to.Z then
+			return true
+		end
+	end
+	return false
 end
 
 ExplorationRules.Roof = {
@@ -81,11 +101,11 @@ ExplorationRules.Roof = {
 	seconds = 90, -- from the first mark to the last
 	seen = 90, -- studs from which the first mark shows itself
 	marks = {
-		{ at = Vector3.new(-343.5, 288.6, -811), kind = "DISC", need = "HOOK", radius = 7 }, -- the walk around the square
-		{ at = Vector3.new(-316.5, 304, -799), kind = "DISC", need = "HOOK", radius = 5 }, -- the hall
-		{ at = Vector3.new(-308, 312, -797), kind = "DISC", need = "HOOK", radius = 8 }, -- its lantern
-		{ at = Vector3.new(-321, 295.7, -832.5), kind = "DISC", need = "LAND", radius = 6 }, -- a leap with a dash, over the lane
-		{ at = Vector3.new(-302, 309.9, -853.5), kind = "DISC", need = "HOOK", radius = 5 }, -- the look-out
+		{ at = Vector3.new(-343.5, 355.6, -811), kind = "DISC", need = "HOOK", radius = 7 }, -- the walk around the square
+		{ at = Vector3.new(-316.5, 371, -799), kind = "DISC", need = "HOOK", radius = 5 }, -- the hall
+		{ at = Vector3.new(-308, 379, -797), kind = "DISC", need = "HOOK", radius = 8 }, -- its lantern
+		{ at = Vector3.new(-321, 362.7, -832.5), kind = "DISC", need = "LAND", radius = 6 }, -- a leap with a dash, over the lane
+		{ at = Vector3.new(-302, 376.9, -853.5), kind = "DISC", need = "HOOK", radius = 5 }, -- the look-out
 	} :: { AscensionRules.Mark },
 }
 
@@ -112,7 +132,7 @@ local function build(): { Entry }
 	end
 	table.insert(list, { id = "DRIFTLING", group = "MEETING", at = Vector3.new(594, 188, -333) })
 	table.insert(list, { id = "GUARDIAN", group = "MEETING", at = Vector3.new(441.8, 224.2, -769.7) })
-	table.insert(list, { id = "PULSE", group = "MEETING", at = Vector3.new(256, 250, -852) })
+	table.insert(list, { id = "PULSE", group = "MEETING", at = Vector3.new(256, 314, -852) })
 	return list
 end
 ExplorationRules.Entries = build()

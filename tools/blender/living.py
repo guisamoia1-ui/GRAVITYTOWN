@@ -145,26 +145,6 @@ def gallery():
     deck_edge(m, [(-R, -IN, F), (-R, -OUT, F)] + pts[1:-1] + [(R, -OUT, F), (R, -IN, F)])
     band(m, 0, [("Paint", [(9.6, 0.05), (9.1, 0.05)])], circle(32), at=(0, -OUT + 1, F), ao=False)[0]["gt_hex"] = "#c4964c"
     band(m, 0, [("GlowTeal", [(4.9, 0.05), (4.6, 0.05)])], circle(24), at=(0, -OUT + 1, F), ao=False)
-    # the cone that carries the bay, out of the rock
-    rows, k = 7, 16
-    v, f = [], []
-    for j in range(rows + 1):
-        t = j / rows
-        e = 1 - math.sqrt(max(0.0, 1 - (1 - t) ** 2)) * 0.86 - 0.14 * (1 - t)
-        r, d, z = 3.2 + (R + 0.1 - 3.2) * (t ** 0.62), IN + 2 + (OUT - IN - 2) * t, -30 + 28.2 * (t ** 1.35)
-        v += [(math.cos(math.radians(170 + 200 * i / k)) * r, -d + math.sin(math.radians(170 + 200 * i / k)) * r, z) for i in range(k + 1)]
-        if j:
-            f += [((j - 1) * (k + 1) + i, (j - 1) * (k + 1) + i + 1, j * (k + 1) + i + 1, j * (k + 1) + i) for i in range(k)]
-    m.mesh(STONE, v, f, smooth=60)
-    for i in range(0, k + 1, 2):  # its ribs, which end in one drop of brass
-        a = [Vector(v[j * (k + 1) + i]) for j in range(rows + 1)]
-        g = math.radians(170 + 200 * i / k)
-        o = Vector((math.cos(g), math.sin(g), -0.5)).normalized()
-        w = Vector((-math.sin(g), math.cos(g), 0)) * 0.42
-        q = [p + s * w + o * h for p in a for s, h in ((-1, -0.2), (-1, 0.75), (1, 0.75), (1, -0.2))]
-        m.mesh(TRIM, q, [(b * 4 + e, b * 4 + 4 + e, b * 4 + 5 + e, b * 4 + 1 + e) for b in range(rows) for e in range(3)], smooth=20)
-    m.lathe(BRASS, [(0, -36), (0.9, -34.6), (0.5, -33.4), (2.1, -32), (3.5, -30.4), (3.1, -29.4)], (0, -IN - 2, 0), 12, smooth=50, ao=False)
-    solid(m, (0, -20, -7), (15, 16, 10.4))
     # its columns, arches and low rail
     for a in (180, 216, 252, 288, 324, 360):
         x, y, _ = bay(m, R - 1.1, 0, a, a, 1)[0]
@@ -217,9 +197,12 @@ def gallery():
         solid(m, (s * 65.8, -OUT + 0.7, 1.7), (8.6, 0.9, 3.4))
         for x in (s * 60.6, s * 71.0):
             solid(m, (x, -OUT + 0.7, C / 2), (1.6, 1.4, C))
-        slab(m, ASHLAR, min(s * 70.6, s * 71.4), max(s * 70.6, s * 71.4), -OUT, -IN, F, C, skip="td")
-        solid(m, (s * 71, -(IN + OUT) / 2, C / 2), (0.8, OUT - IN, C))
-        opening(m, (s * 70.6, -16.5, 1.8), 3.2, 5.2, -90 * s, "pointed", n=5, tone=("#8fd0d6", "#2f7f86"))
+        # its end: two doors, one to the stair that goes on down to the walk below (lowerloop.py), one to the terrace over it
+        for y in (-12.2, -20.7):
+            arch(m, (s * 71, y, F), 8.5, C, 3.3, 6.0, 1.2, "round", 90, 10, mould=0.45)
+        for y, w in ((-8.4, 1.4), (-16.45, 1.9), (-24.6, 1.5)):
+            solid(m, (s * 71, y, C / 2), (1.4, w, C))
+        solid(m, (s * 71, -(IN + OUT) / 2, 12.3), (1.4, OUT - IN, 5.4))
         # the flight: 20 studs in 27
         n, x0, run = 20, 33.0, 27.0
         for i in range(n):
@@ -240,12 +223,21 @@ def gallery():
                 a_, b_ = i * 2, i * 2 + 2
                 f += [(a_, a_ + 1, b_ + 1, b_), (2 * k + a_, 2 * k + b_, 2 * k + b_ + 1, 2 * k + a_ + 1), (a_, b_, 2 * k + b_, 2 * k + a_), (a_ + 1, 2 * k + a_ + 1, 2 * k + b_ + 1, b_ + 1)]
             m.mesh(STONE, v, f if s < 0 else [t[::-1] for t in f], smooth=20)
+        # where nobody can stand upright under it, a wall: on the ceiling, as on the floor, one would be wedged there
+        g, low = 46.8, lambda x: TOP * (1 - (x - x0) / run) - 1.7
+        xs = [g, g + 4.2, g + 8.4, x0 + run - 1.7 / TOP * run]
+        for d, back in ((17.2, False), (24.6, True)):
+            v = [(s * x, -d, 0) for x in xs] + [(s * x, -d, max(low(x), 0)) for x in xs]
+            f = [(i, i + 1, i + 5, i + 4) for i in range(3)]
+            m.mesh(ASHLAR, v, f if (s > 0) == back else [t[::-1] for t in f])
+        m.mesh(ASHLAR, [(s * g, -17.2, 0), (s * g, -24.6, 0), (s * g, -24.6, low(g)), (s * g, -17.2, low(g))], [(0, 1, 2, 3) if s < 0 else (3, 2, 1, 0)])
+        opening(m, (s * g, -20.9, 0.2), 3.0, 4.6, -90 * s, "round", n=6, bars=1, cross=0, tone=("#2f7f86", "#0e2f3a"), sill=False)
+        for i in range(3):
+            high = (low(xs[i]) + max(low(xs[i + 1]), 0)) / 2
+            solid(m, (s * (xs[i] + xs[i + 1]) / 2, -20.9, high / 2), (xs[i + 1] - xs[i], 7.4, high))
         rail(m, [(s * 33.2, -24.9, TOP + 1.2), (s * 60.0, -24.9, 1.3)], every=9.2, high=3.0)
         m.solid_frame(Matrix.Translation((s * (x0 + run / 2), -24.9, TOP / 2 + 2.6)) @ turn_, (math.hypot(run, TOP), 0.9, 3.2))
         m.solid_frame(Matrix.Translation((s * (x0 + run / 2), -16.9, TOP / 2 + 0.6)) @ turn_, (math.hypot(run, TOP), 0.9, 2.2))
-        # what carries it all: consoles out of the cliff
-        for x, d in ((31.7, OUT), (42.3, 16.4), (51.2, 16.4), (61.4, OUT), (69.9, OUT)):
-            console(m, s * x, IN, d, F - 1.8, 13 + (d - 16) * 0.8)
         o = wisteria(m, (s * 34, -16.95, C + 1.7), (s * 59, -16.95, C + 1.7), 4.2, 2.1, 1.5, seed=9 + s, green=0.55)
         vines(m, (s * 61, -OUT, F), (s * 71, -OUT, F), 7, seed=4 + s)
         wisteria(m, (s * 15, -OUT - 0.7, TOP + 0.3), (s * 32, -OUT - 0.7, TOP + 0.3), 3.6, 2.2, 1.5, seed=3 + s, green=0.5)
@@ -286,7 +278,7 @@ def gallery():
         for a in (180, 216, 252, 288, 324, 360):
             x, y, _ = bay(f, R - 1.1, 0, a, a, 1)[0]
             f.lathe(STONE, [(0.9, 0), (0.9, C)], (x, y, 0), 4)
-        f.lathe(STONE, [(3.2, -30), (6.5, -18), (R, -1.8), (R + 0.6, 0), (0, 0)], (0, -OUT + 4, 0), 10)
+        f.lathe(STONE, [(R, -1.8), (R + 0.6, 0), (0, 0)], (0, -OUT + 4, 0), 10)
     far("LowerGallery", simple, ground=None)
 
 

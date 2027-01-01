@@ -41,41 +41,140 @@ def finial(m, z, r):
     m.lathe(BRASS, [(r * 0.12, z + r * 2.9), (0, z + r * 4.3)], (0, 0, 0), 6, ao=False)
 
 
-def dock():
-    m = Model("SkyDock")
-    w, d, top, px, py = 7.6, 7.6, 6.0, 5.3, 5.2
+def gate(m, w, top):
+    """Under a tower that stands higher: four great piers, an arch on every side to walk through, a vault of night blue with the orbit, and
+    the stair round two of its sides. The cables leave over the front (-y) and over +x; the way up begins in the front at -x."""
+    a, half, spring = w - 1.7, w - 3.4, 8.2
+    for x in (-a, a):
+        for y in (-a, a):
+            pier(m, x, y, 0, top - 1.6, 3.4, lamps=True, foot=2.4, cap=1.2)
+            solid(m, (x, y, top / 2), (3.6, 3.6, top))
+    for yaw in (0, 90, 180, 270):
+        t = math.radians(yaw)
+        at = (math.sin(t) * (w - 0.9), -math.cos(t) * (w - 0.9), 0)
+        arch_strip(m, STONE, at, half, spring, [(0, -0.7), (0, 0.9), (0.7, 1.05), (1.15, 0.9)], yaw, n=12, feet=False)
+        arch_strip(m, BRASS, at, half + 1.15, spring, [(0, 0.86), (0, 1.1), (0.2, 1.1), (0.2, 0.86)], yaw, n=12, feet=False, ao=False)
+        pts = [p for p in m.arch_points(half + 1.15, spring, "round", 12) if p[1] >= spring - 1e-4]
+        v, q = [], []
+        for x, z in pts:
+            v += [(x, -0.9, min(z, top - 1.5)), (x, -0.9, top - 1.4)]
+        for i in range(1, len(pts)):
+            q.append((i * 2 - 2, i * 2 - 1, i * 2 + 1, i * 2))
+        for o in (m.mesh(IVORY, v, q), m.mesh(IVORY, [(x, 0.7, z) for x, _, z in v], [c[::-1] for c in q])):
+            o.data.transform(place(at, yaw))
+        cube(m, TRIM, place(at, yaw) @ Matrix.Translation((0, -1.15, spring + half + 1.1)), (1.4, 0.7, 2.2), bevel=0.1)
+        solid(m, (math.sin(t) * (w - 1), -math.cos(t) * (w - 1), top - 1.3), (2 * w, 2.0, 2.6) if yaw % 180 == 0 else (2.0, 2 * w, 2.6))
+    m.box("Paint", (0, 0, top - 1.5), (2 * w - 2, 2 * w - 2, 0.2), skip="tlrfb", colour="#2c4f63", ao=False)
+    band(m, 3.4, [(BRASS, [(0.2, 0), (0.2, -0.3), (-0.2, -0.3), (-0.2, 0)])], circle(24), at=(0, 0, top - 1.6), ao=False)
+    band(m, 2.2, [("GlowTeal", [(0.12, 0), (0.12, -0.22), (-0.12, -0.22), (-0.12, 0)])], circle(20), at=(0, 0, top - 1.6), ao=False)
+    m.ball("LampLit", (0, 0, top - 2.6), 0.9, 10, 7, ao=False)
+    m.box("MarblePaving", (0, 0, top - 0.1), (2 * w - 0.2, 2 * w - 0.2, 0.2), skip="dlrfb")
+    square = [(-w, -w, top - 1.2), (w, -w, top - 1.2), (w, w, top - 1.2), (-w, w, top - 1.2)]
+    crownline(m, square, 1.2)
+    solid(m, (0, 0, top - 0.8), (2 * w, 2 * w, 1.6))
+    for yaw in (0, 90):
+        t = math.radians(yaw)
+        sign(m, (math.sin(t) * (w + 0.3), -math.cos(t) * (w + 0.3), top - 2.6), 1.15, yaw)
+    # the stair: along -x to half the height, a landing on the corner, along the back to the top
+    out, rest = w + 4.5, top / 2
+    n = 13
+    for i in range(n):
+        y, z = -w + 2 * w * (i + 0.5) / n, rest * (i + 1) / n
+        m.box(TRIM, (-w - 2.3, y, z - rest / n / 2 - 0.25), (4.4, 2 * w / n + 0.05, rest / n + 0.5), skip="b")
+    for i in range(n):
+        x, z = -w + (w + 4.6) * (i + 0.5) / n, rest + rest * (i + 1) / n
+        m.box(TRIM, (x, w + 2.3, z - rest / n / 2 - 0.25), ((w + 4.6) / n + 0.05, 4.4, rest / n + 0.5), skip="r")
+    m.box("MarblePaving", (-w - 2.3, w + 2.3, rest - 0.3), (4.6, 4.6, 0.6))
+    m.box("MarblePaving", ((4.6 + w) / 2, w + 2.3, top - 0.3), (w - 4.6, 4.6, 0.6))
+    solid(m, (-w - 2.3, w + 2.3, rest - 0.6), (4.6, 4.6, 1.2))
+    solid(m, ((4.6 + w) / 2, w + 2.3, top - 0.6), (w - 4.6, 4.6, 1.2))
+    lean = math.atan2(rest, 2 * w)
+    m.solid_frame(Matrix.Translation((-w - 2.3, 0, rest / 2 + 0.2)) @ Matrix.Rotation(lean, 4, "X") @ Matrix.Translation((0, 0, -0.6)), (4.6, math.hypot(rest, 2 * w), 1.2))
+    lean2 = math.atan2(rest, w + 4.6)
+    m.solid_frame(Matrix.Translation(((4.6 - w) / 2, w + 2.3, rest * 1.5 + 0.2)) @ Matrix.Rotation(-lean2, 4, "Y") @ Matrix.Translation((0, 0, -0.6)), (math.hypot(rest, w + 4.6), 4.6, 1.2))
+    # its outer string: a wall under the first flight, flying arches under the second
+    v = [(-out, -w - 0.2, 0), (-out, w + 4.6, 0), (-out, w + 4.6, rest - 0.6), (-out, w, rest - 0.6), (-out, -w - 0.2, 0.4)]
+    m.mesh(ASHLAR, v + [(-w, y, z) for _, y, z in v], [(4, 3, 2, 1, 0), (5, 6, 7, 8, 9), (0, 5, 9, 4)])
+    m.mesh(ASHLAR, [(-out, w + 4.6, 0), (-w, w + 4.6, 0), (-w, w + 4.6, rest - 0.6), (-out, w + 4.6, rest - 0.6)], [(3, 2, 1, 0)])
+    m.mesh(ASHLAR, [(-w, w, 0), (-w, w + 4.6, 0), (-w, w + 4.6, rest - 0.6), (-w, w, rest - 0.6)], [(0, 1, 2, 3)])
+    solid(m, (-w - 2.3, w + 1.0, rest / 2 - 0.7), (4.6, 7, rest - 1.4))
+    solid(m, (-w - 2.3, -0.5, rest / 4 - 0.8), (4.6, 7, rest / 2 - 1.6))
+    for y in (w + 0.2, w + 4.4):  # two flat bows
+        k, v, f = 9, [], []
+        for q in (-0.3, 0.3):
+            for i in range(k):
+                t = i / (k - 1)
+                x, z = -w + (w + 4.6) * t, rest + rest * t
+                v += [(x, y + q, z + 0.3), (x, y + q, z - 1.0 - 2.2 * (2 * t - 1) ** 2)]
+        for i in range(k - 1):
+            p, r = i * 2, i * 2 + 2
+            f += [(p, p + 1, r + 1, r), (2 * k + p, 2 * k + r, 2 * k + r + 1, 2 * k + p + 1), (p, r, 2 * k + r, 2 * k + p), (p + 1, 2 * k + p + 1, 2 * k + r + 1, r + 1)]
+        m.mesh(STONE, v, f, smooth=20)
+    for x in (4.9, w - 0.6):
+        m.box(STONE, (x, w + 2.3, top - 1.3), (0.9, 4.4, 1.6), skip="t")
+    rail(m, [(-out + 0.4, -w + 0.4, 1.0), (-out + 0.4, w, rest + 0.1)], every=8, high=3.0)
+    rail(m, [(-out + 0.4, w, rest), (-out + 0.4, w + 4.2, rest), (-w, w + 4.2, rest)], every=8, high=3.0, lamps=False)
+    rail(m, [(-w, w + 4.2, rest + 0.4), (4.6, w + 4.2, top + 0.1)], every=8, high=3.0)
+    rail(m, [(4.6, w + 4.2, top), (w - 0.2, w + 4.2, top), (w - 0.2, w, top)], every=8, high=3.0, lamps=False)
+    solid(m, (-out + 0.4, w + 2.2, rest + 1.6), (0.9, 5, 3.2))
+    solid(m, (-w - 2.2, w + 4.2, rest + 1.6), (5, 0.9, 3.2))
+    solid(m, ((4.6 + w) / 2, w + 4.2, top + 1.6), (w - 4.2, 0.9, 3.2))
+    solid(m, (w - 0.2, w + 2.2, top + 1.6), (0.9, 5, 3.2))
+    m.solid_frame(Matrix.Translation((-out + 0.4, 0, rest / 2 + 1.9)) @ Matrix.Rotation(lean, 4, "X"), (0.9, math.hypot(rest, 2 * w), 2.6))
+    m.solid_frame(Matrix.Translation(((4.6 - w) / 2, w + 4.2, rest * 1.5 + 1.9)) @ Matrix.Rotation(-lean2, 4, "Y"), (math.hypot(rest, w + 4.6), 0.9, 2.6))
+    # the deck: closed but for the two ways of the cables and the head of the stair
+    e = w - 0.6
+    for line in ([(-3.6, -e, top), (-e, -e, top), (-e, e, top), (4.0, e, top)], [(3.6, -e, top), (e, -e, top), (e, -3.6, top)], [(e, 3.6, top), (e, e, top)]):
+        rail(m, line, False, 3.2, 6.5, lamps=True, w=1.0)
+    solid(m, (-e, 0, top + 1.6), (1.0, 2 * w - 0.8, 3.2))
+    for s in (-1, 1):
+        solid(m, (s * 5.6, -e, top + 1.6), (4.4, 1.0, 3.2))
+        solid(m, (e, s * 5.6, top + 1.6), (1.0, 4.4, 3.2))
+    solid(m, (-1.7, e, top + 1.6), (11.4, 1.0, 3.2))
+
+
+def dock(name="SkyDock", up=0.0):
+    m = Model(name)
+    w, d, top, px, py = 7.6, 7.6, 6.0 + up, 5.3, 5.2
+    CABLE = 14.6 + up + (1.6 if up else 0.0)  # the same numbers as in SkyPlan.cs: on a tower the cables come in steeply over the deck
     # the terrace: a block of ashlar with a moulding, blind arches with lamps, and the flight behind it
-    for at, size, skip in (((0, -d + 0.5, top / 2), (2 * w, 1.0, top), "bd"), ((-w + 0.5, 0, top / 2), (1.0, 2 * d, top), "rd"), ((w - 0.5, 0, top / 2), (1.0, 2 * d, top), "ld"), ((0, d - 0.5, top / 2), (2 * w, 1.0, top), "fd")):
-        m.box(ASHLAR, at, size, skip=skip)
-    m.box("MarblePaving", (0, 0, top - 0.1), (2 * w - 0.2, 2 * d - 0.2, 0.2), skip="dlrfb")
-    edge = [(-w, -d, top - 1.0), (w, -d, top - 1.0), (w, d, top - 1.0), (-w, d, top - 1.0)]
-    crownline(m, edge, 1.0)
-    foot(m, [(x, y, 0) for x, y, _ in edge], 1.5, 0.5)
-    for s in (-1, 1):  # two blind arches on each side and on the front
-        for k in (-3.6, 3.6):
-            arch_strip(m, TRIM, (s * w, k, 0.4), 1.9, 1.9, [(0, 0.02), (0, 0.3), (0.5, 0.36), (0.66, 0)], 90 * s, n=6)
-        arch_strip(m, TRIM, (s * 4.6, -d, 0.4), 1.7, 1.7, [(0, 0.02), (0, 0.3), (0.5, 0.36), (0.66, 0)], 0, n=6)
-    sign(m, (0, -d - 0.06, 2.9), 1.5)
+    if up:
+        gate(m, w, top)
+    else:
+        for at, size, skip in (((0, -d + 0.5, top / 2), (2 * w, 1.0, top), "bd"), ((-w + 0.5, 0, top / 2), (1.0, 2 * d, top), "rd"), ((w - 0.5, 0, top / 2), (1.0, 2 * d, top), "ld"), ((0, d - 0.5, top / 2), (2 * w, 1.0, top), "fd")):
+            m.box(ASHLAR, at, size, skip=skip)
+        m.box("MarblePaving", (0, 0, top - 0.1), (2 * w - 0.2, 2 * d - 0.2, 0.2), skip="dlrfb")
+        edge = [(-w, -d, top - 1.0), (w, -d, top - 1.0), (w, d, top - 1.0), (-w, d, top - 1.0)]
+        crownline(m, edge, 1.0)
+        foot(m, [(x, y, 0) for x, y, _ in edge], 1.5, 0.5)
+        for s in (-1, 1):  # two blind arches on each side and on the front
+            for k in (-3.6, 3.6):
+                arch_strip(m, TRIM, (s * w, k, 0.4), 1.9, 1.9, [(0, 0.02), (0, 0.3), (0.5, 0.36), (0.66, 0)], 90 * s, n=6)
+            arch_strip(m, TRIM, (s * 4.6, -d, 0.4), 1.7, 1.7, [(0, 0.02), (0, 0.3), (0.5, 0.36), (0.66, 0)], 0, n=6)
+        sign(m, (0, -d - 0.06, 2.9), 1.5)
     # a compass of brass where one stands
     band(m, 2.5, [(BRASS, [(0.16, 0), (0.16, 0.05), (-0.16, 0.05), (-0.16, 0)])], circle(28), at=(0, 0, top), ao=False)
     band(m, 1.7, [("EnamelTeal", [(0.34, 0), (0.34, 0.035), (-0.34, 0.035), (-0.34, 0)])], circle(28), at=(0, 0, top), ao=False)
-    run, steps = 10.0, 9
-    flight(m, -4.2, 4.2, d + run, 0, top, run, steps, back=True)
-    for s in (-1, 1):
-        x = s * 5.0
-        v = [(x - 0.75, d, 0), (x + 0.75, d, 0), (x + 0.75, d + run + 0.6, 0), (x - 0.75, d + run + 0.6, 0), (x - 0.75, d, top + 1.5), (x + 0.75, d, top + 1.5), (x + 0.75, d + run + 0.6, 1.5), (x - 0.75, d + run + 0.6, 1.5)]
-        m.mesh("IvoryStone", v, [(4, 5, 6, 7), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
-        m.box(TRIM, (x, d + run + 0.9, 1.2), (2.3, 2.3, 2.4), bevel=0.12, skip="d")
-        m.ball(BRASS, (x, d + run + 0.9, 3.1), 0.8, 10, 7, ao=False)
-        solid(m, (x, d + run / 2, 2.6), (1.5, run, 5.2))
+    if not up:
+        run, steps = 10.0, 9
+        flight(m, -4.2, 4.2, d + run, 0, top, run, steps, back=True)
+        for s in (-1, 1):
+            x = s * 5.0
+            v = [(x - 0.75, d, 0), (x + 0.75, d, 0), (x + 0.75, d + run + 0.6, 0), (x - 0.75, d + run + 0.6, 0), (x - 0.75, d, top + 1.5), (x + 0.75, d, top + 1.5), (x + 0.75, d + run + 0.6, 1.5), (x - 0.75, d + run + 0.6, 1.5)]
+            m.mesh("IvoryStone", v, [(4, 5, 6, 7), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+            m.box(TRIM, (x, d + run + 0.9, 1.2), (2.3, 2.3, 2.4), bevel=0.12, skip="d")
+            m.ball(BRASS, (x, d + run + 0.9, 3.1), 0.8, 10, 7, ao=False)
+            solid(m, (x, d + run / 2, 2.6), (1.5, run, 5.2))
     # railings at the sides, open to the front and to the flight
-    for s in (-1, 1):
-        rail(m, [(s * 3.6, -d + 0.6, top), (s * (w - 0.6), -d + 0.6, top), (s * (w - 0.6), d - 0.6, top), (s * 5.0, d - 0.6, top)], False, 3.2, 6.5, lamps=True, w=1.0)
-        solid(m, (s * (w - 0.6), 0, top + 1.6), (1.0, 2 * d - 0.8, 3.2))
-        solid(m, (s * 5.6, -d + 0.6, top + 1.6), (4.4, 1.0, 3.2))
-        solid(m, (s * 6.0, d - 0.6, top + 1.6), (2.4, 1.0, 3.2))
+    if not up:
+        for s in (-1, 1):
+            rail(m, [(s * 3.6, -d + 0.6, top), (s * (w - 0.6), -d + 0.6, top), (s * (w - 0.6), d - 0.6, top), (s * 5.0, d - 0.6, top)], False, 3.2, 6.5, lamps=True, w=1.0)
+            solid(m, (s * (w - 0.6), 0, top + 1.6), (1.0, 2 * d - 0.8, 3.2))
+            solid(m, (s * 5.6, -d + 0.6, top + 1.6), (4.4, 1.0, 3.2))
+            solid(m, (s * 6.0, d - 0.6, top + 1.6), (2.4, 1.0, 3.2))
     # the tower: four piers, an arch on every side, and the cable through the one in front
-    head, spring, half = 19.6, 7.0, 3.9
+    extra = CABLE - 14.6 - up
+    head, spring, half = 19.6 + up + extra, 7.0 + extra, 3.9
     for x in (-px, px):
         for y in (-py, py):
             pier(m, x, y, top, head - 1.0, 1.9, bands=True, lamps=True, foot=1.6, cap=1.2)
@@ -126,18 +225,26 @@ def dock():
     finial(m, head + 12.9, 1.5)
     solid(m, (0, 0, head + 5), (8, 8, 9))
     for s in (-1, 1):
-        navy(m, (s * px, -py - 1.0, 15.9), 2.0, 6.2, off=0.3)
-        navy(m, (s * (px + 1.0), 0, 18.4), 2.4, 5.0, 90 * s, off=0.35)
+        navy(m, (s * px, -py - 1.0, 15.9 + up), 2.0, 6.2, off=0.3)
+        navy(m, (s * (px + 1.0), 0, 18.4 + up), 2.4, 5.0, 90 * s, off=0.35)
     # what one stands on, and the way up
-    solid(m, (0, 0, top / 2), (2 * w, 2 * d, top))
-    a = math.atan2(top, run)
-    long_ = math.hypot(top, run)
-    m.solid_frame(Matrix.Translation((0, d + run / 2, top / 2)) @ Matrix.Rotation(-a, 4, "X") @ Matrix.Translation((0, 0, -0.5)), (8.6, long_, 1.0))
+    if not up:
+        solid(m, (0, 0, top / 2), (2 * w, 2 * d, top))
+        a = math.atan2(top, run)
+        long_ = math.hypot(top, run)
+        m.solid_frame(Matrix.Translation((0, d + run / 2, top / 2)) @ Matrix.Rotation(-a, 4, "X") @ Matrix.Translation((0, 0, -0.5)), (8.6, long_, 1.0))
     m.fold({"CopperMetal": BRASS})
-    m.save(ao=0.5, reach=8, tess=4.5, preview=[((-24, -34, 15), (0, 0, 15), 30), ((-15, 30, 12), (0, 0, 11), 30), ((2, -14, 9), (0, 2, 13), 20)])
+    m.save(ao=0.5, reach=8, tess=4.5, preview=[((-34, -44, 20), (0, 0, 20), 30), ((30, 40, 22), (0, 0, 16), 30)] if up else [((-24, -34, 15), (0, 0, 15), 30), ((-15, 30, 12), (0, 0, 11), 30), ((2, -14, 9), (0, 2, 13), 20)])
 
     def simple(f):
-        f.box(ASHLAR, (0, 0, top / 2), (2 * w, 2 * d, top), skip="d")
+        if up:
+            f.box(STONE, (0, 0, top - 2), (2 * w, 2 * d, 4))
+            for x in (-w + 1.5, w - 1.5):
+                for y in (-d + 1.5, d - 1.5):
+                    f.box(STONE, (x, y, top / 2 - 2), (3, 3, top - 4), skip="td")
+            f.box(STONE, (-w - 2.2, 2, top * 0.36), (4.4, 2 * d + 4, 3))
+        else:
+            f.box(ASHLAR, (0, 0, top / 2), (2 * w, 2 * d, top), skip="d")
         for x in (-px, px):
             for y in (-py, py):
                 f.box(STONE, (x, y, (top + head) / 2), (1.9, 1.9, head - top), skip="td")
@@ -145,7 +252,94 @@ def dock():
         f.lathe(STONE, [(3.6, head), (3.6, head + 7.6), (5.4, head + 8.4)], (0, 0, 0), 8)
         f.lathe("RoofTeal", [(5.2, head + 8.4), (4.6, head + 10.6), (2.8, head + 12.4), (0, head + 13.2)], (0, 0, 0), 8)
         f.ball(BRASS, (0, 0, head + 16.6), 1.3, 6, 4)
-    far("SkyDock", simple)
+    far(name, simple)
+
+
+def refuge():
+    """The refuge of the north (anchor V06 of the contract): no island, a landing among the clouds that hangs from its own gyroscope. A round
+    terrace around the dock that stands on it, two roofs that are floors while gravity pulls UP, a garden, a bowl of ivory that ends in a
+    drop of brass, and two great orbits that lean away from the cables. The cables pass over it along y (the dock looks along -y)."""
+    m, r = Model("SkyRefuge"), 26.0
+    t = circle(48)
+    band(m, 0, [("MarblePaving", [(r, 0), (17, 0), (9, 0), (0, 0)])], t, ao=False)
+    for a, b in ((22.9, 22.5), (11.6, 11.2)):
+        band(m, 0, [("Paint", [(a, 0.05), (b, 0.05)])], t, ao=False)[0]["gt_hex"] = "#c4964c"
+    band(m, 0, [("GlowTeal", [(24.2, 0.06), (23.9, 0.06)])], t, ao=False)
+    band(m, r, [(TRIM, [(-0.6, -2.4), (0.1, -2.2), (0.3, -1.5)]), (BRASS, [(0.3, -1.5), (0.62, -1.42), (0.62, -1.0), (0.3, -0.92)]), (TRIM, [(0.3, -0.92), (0.9, -0.5), (0.9, 0.0), (0, 0)])], t)
+    solid_drum(m, r, -2.4, 0, boxes=6)
+    # the rail, open nowhere: one leaves by the cable, by the hook or upwards
+    rail(m, [polar(r - 0.7, 360 * i / 16, 0) for i in range(16)], True, 3.3, 12, lamps=True)
+    solid_wall(m, r - 0.7, 0.9, 0, 3.4, n=16)
+    # two roofs on slim columns: under them one walks dry, and on their underside one walks while the town falls UP
+    for a0, a1 in ((-62, 62), (118, 242)):
+        arc = [a0 + (a1 - a0) * i / 18 for i in range(19)]
+        band(m, 0, [(STONE, [(15.2, 12.0), (25.4, 12.0)]), (TRIM, [(25.4, 12.0), (26.2, 12.6), (26.2, 13.3)]), ("RoofTeal", [(26.2, 13.3), (20.6, 15.2), (14.6, 13.3)]), (TRIM, [(14.6, 13.3), (14.6, 12.6), (15.2, 12.0)])], arc)
+        band(m, 0, [(BRASS, [(20.5, 11.9), (20.1, 11.9)][::-1])], arc, ao=False)
+        for a in (a0, a1):
+            d, e = polar(1, a), polar(1, a + 90 * (1 if a == a1 else -1))
+            m.mesh(TRIM, [d * u + Vector((0, 0, v)) for u, v in ((15.2, 12.0), (25.4, 12.0), (26.2, 12.6), (26.2, 13.3), (20.6, 15.2), (14.6, 13.3), (14.6, 12.6))], [tuple(range(7))[::1 if a == a0 else -1]])
+        for i in range(6):
+            a = a0 + 4 + (a1 - a0 - 8) * i / 5
+            for q in (16.2, 24.4):
+                p = polar(q, a)
+                column_lite(m, p.x, p.y, 0, 12.0, 0.55, 8, bands=False)
+                solid(m, (p.x, p.y, 6), (1.2, 1.2, 12), a)
+        n = 8
+        for i in range(n):
+            a = a0 + (a1 - a0) * (i + 0.5) / n
+            p = polar(20.4, a)
+            solid(m, (p.x, p.y, 12.9), (11.6, 2 * 26.2 * math.tan(math.radians((a1 - a0) / n / 2)), 1.8), a)
+        for i in (1, 3):
+            p = polar(20.3, a0 + (a1 - a0) * i / 4)
+            m.lathe(BRASS, [(0.1, 12), (0.1, 9.6), (0.6, 9.4)], (p.x, p.y, 0), 6, ao=False)
+            m.lathe("LampLit", [(0.35, 7.9), (0.62, 9.3)], (p.x, p.y, 0), 6, smooth=20, ao=False)
+            m.lathe("RoofTeal", [(0.8, 9.3), (0.3, 9.9)], (p.x, p.y, 0), 6, smooth=20, ao=False)
+    for a in (-36, 0, 36, 144, 180, 216):  # a garden against the rail
+        bloom(m, polar(22.6, a, 0.9), (2.5, 2.5, 1.7), 14, 9, 1.0, 0.8, HYDRANGEA if a % 72 else WHITES, seed=a + 300)
+        m.lathe(TRIM, [(2.5, 0), (2.7, 1.1), (2.4, 1.2), (2.2, 0.8), (0, 0.8)], polar(22.6, a), 10, smooth=30)
+        solid(m, tuple(polar(22.6, a, 0.8)), (4.2, 4.2, 1.6), a)
+    # the bowl and its ribs
+    rows, k, v, f = 8, 24, [], []
+    for j in range(rows + 1):
+        q = j / rows
+        rr, z = 3 + (r - 0.8 - 3) * q ** 1.5, -40 + 37.7 * q ** 0.8
+        v += [(math.cos(TAU * i / k) * rr, math.sin(TAU * i / k) * rr, z) for i in range(k)]
+        if j:
+            f += [((j - 1) * k + i, (j - 1) * k + (i + 1) % k, j * k + (i + 1) % k, j * k + i) for i in range(k)]
+    m.mesh(STONE, v, f, smooth=60)
+    for i in range(0, k, 2):
+        g = TAU * i / k
+        o, w = Vector((math.cos(g), math.sin(g), -0.5)).normalized(), Vector((-math.sin(g), math.cos(g), 0)) * 0.5
+        q = [Vector(v[j * k + i]) + s * w + o * h for j in range(rows + 1) for s, h in ((-1, -0.2), (-1, 0.9), (1, 0.9), (1, -0.2))]
+        m.mesh(BRASS if i % 6 == 0 else TRIM, q, [(b * 4 + e, b * 4 + 4 + e, b * 4 + 5 + e, b * 4 + 1 + e) for b in range(rows) for e in range(3)], smooth=20)
+    m.lathe(BRASS, [(0, -62), (0.5, -58), (0.7, -50), (2.6, -47), (2.0, -44.6), (4.2, -42), (3.6, -39.6)], (0, 0, 0), 14, smooth=50, ao=False)
+    m.ball("GlowTeal", (0, 0, -51.5), 1.5, 10, 8, ao=False)
+    solid(m, (0, 0, -12), (30, 30, 19))
+    # the gyroscope: two orbits that meet on the line of the cables, each with its moon
+    for lean, moon in ((58, 40), (-58, 200)):
+        orbit(m, (0, 0, 0), 35.0, 2.2, 1.5, lean, 0, 64, gear=0)
+        g = math.radians(moon)
+        c = tilt((0, 0, 0), lean, 0) @ Vector((math.cos(g) * 35, math.sin(g) * 35, 0))
+        m.ball(BRASS, c, 2.6, 14, 10, ao=False)
+        m.ball("GlowTeal", c, 2.62, 6, 4, (1, 1, 0.2), ao=False)
+    for s in (-1, 1):  # where they meet, a clasp that holds the terrace
+        m.box(STONE, (0, s * 31.2, -1.0), (3.2, 9.0, 1.8), bevel=0.2)
+        m.ball(BRASS, (0, s * 35.2, -0.2), 2.0, 12, 9, ao=False)
+        solid(m, (0, s * 31.2, -1.0), (3.2, 9.0, 1.8))
+    vines(m, (-14, -22.0, -0.6), (14, -22.0, -0.6), 9, 2.5, 3.2, seed=71)
+    m.fold()
+    m.save(ao=0.5, reach=14, ground=None, preview=[((-90, -80, 34), (0, 0, -6), 44), ((20, -34, 22), (-4, 4, 4), 50)])
+
+    def simple(f):
+        f.lathe(STONE, [(3, -40), (9, -26), (19, -9), (r, -2.4), (r + 0.6, 0), (0, 0)], (0, 0, 0), 14, smooth=60)
+        for lean in (58, -58):
+            band(f, 35.0, [(STONE, [(1.1, -0.75), (1.1, 0.75), (-1.1, 0.75), (-1.1, -0.75), (1.1, -0.75)])], circle(28), matrix=tilt((0, 0, 0), lean, 0))
+        for a0, a1 in ((-62, 62), (118, 242)):
+            band(f, 0, [(STONE, [(15.2, 12.0), (26.2, 12.3)]), ("RoofTeal", [(26.2, 13.3), (20.6, 15.2), (14.6, 13.3)])], [a0 + (a1 - a0) * i / 8 for i in range(9)])
+            for i in range(0, 6, 2):
+                p = polar(24.4, a0 + 4 + (a1 - a0 - 8) * i / 5)
+                f.lathe(STONE, [(0.8, 0), (0.8, 12)], (p.x, p.y, 0), 4)
+    far("SkyRefuge", simple, ground=None)
 
 
 def post(name, high, fork):
@@ -256,4 +450,4 @@ def sheet():
 
 
 if __name__ == "__main__":
-    main({"SkyDock": dock, "SkyFork": lambda: post("SkyFork", FORK_HIGH, True), "SkyPylon": lambda: post("SkyPylon", POST_HIGH, False), "SkyTrolley": trolley, "SkyRing": ring}, {"SkySheet": sheet})
+    main({"SkyDock": dock, "SkyRefuge": refuge, "SkyTower": lambda: dock("SkyTower", 10.0), "SkyFork": lambda: post("SkyFork", FORK_HIGH, True), "SkyPylon": lambda: post("SkyPylon", POST_HIGH, False), "SkyTrolley": trolley, "SkyRing": ring}, {"SkySheet": sheet})

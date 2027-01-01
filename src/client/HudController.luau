@@ -505,7 +505,7 @@ function HudController.start()
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		-- Touch players keep the button on screen (dimmed), so it can be pressed early and never jumps around.
 		local root, glides = LocalAvatar.getRoot(), state.State == "GLIDING"
-		local dock = not anchored and not glides and root ~= nil and (PlayerTraversal.findDock(root.Position)) ~= nil -- of a SkyLine
+		local dock = not anchored and not glides and root ~= nil and (PlayerTraversal.findDock(root.Position, root.CFrame.LookVector)) ~= nil -- of a SkyLine
 		local ready = anchored or glides or dock or AnchorHighlight.getTargetId() ~= nil
 		anchorButton.Visible = ready or touch
 		local pressed = anchorButton.GuiState == Enum.GuiState.Press

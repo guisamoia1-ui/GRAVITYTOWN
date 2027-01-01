@@ -280,13 +280,13 @@ function PlayerTraversal.rideOf(state: State): SkyLine.Ride?
 end
 
 -- The dock where a press of the key that latches on begins a ride now, or nil and whether that is because its line is closed.
-function PlayerTraversal.findDock(position: Vector3): (SkyLine.Node?, boolean)
+function PlayerTraversal.findDock(position: Vector3, look: Vector3?): (SkyLine.Node?, boolean)
 	local config, net = GravityConfig.line(), WorldRegistry.getLines()
 	local dock = if config and net then SkyLine.dockAt(net, position, config) else nil
 	if dock == nil or #dock.lines == 0 then
 		return nil, false
 	end
-	local closed = WorldRegistry.isLineClosed(dock.lines[1].id)
+	local closed = WorldRegistry.isLineClosed(SkyLine.lineOf(dock, look).id)
 	return if closed then nil else dock, closed
 end
 
@@ -660,13 +660,14 @@ function PlayerTraversal.step(
 			return
 		end
 	elseif lines and anchorPressed and state.State ~= "ANCHORED" then
-		local dock, closed = PlayerTraversal.findDock(root.Position)
+		local look = root.CFrame.LookVector
+		local dock, closed = PlayerTraversal.findDock(root.Position, look)
 		if closed then
 			state.RejectReason, state.RejectAt, anchorPressed = "LINE_CLOSED", now, false
 		elseif dock and field then
 			state.RejectReason, state.RejectAt, anchorPressed = "LINE_FIELD", now, false
 		elseif dock and now >= state.AnchorReadyAt then
-			keepRide(state, SkyLine.board(dock, now, lines))
+			keepRide(state, SkyLine.board(dock, now, lines, look))
 			glide(state, humanoid, root, now, deltaTime, stats, lines)
 			TraversalState.write(root, state)
 			return

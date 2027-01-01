@@ -35,7 +35,7 @@ PulseRules.REACH = 6.5 -- studs around an anchor
 PulseRules.PART_SECONDS, PulseRules.PART_SHARE = 3, 0.08 -- what counts as having helped
 
 -- The deck (tools/blender/living.py, PulseDais; art/isle.json): its floor, turned with the walk towards the island.
-PulseRules.Deck = CFrame.new(214, 248, -852) * CFrame.Angles(0, math.rad(-90), 0)
+PulseRules.Deck = CFrame.new(214, 312, -852) * CFrame.Angles(0, math.rad(-90), 0)
 PulseRules.CENTRE = PulseRules.Deck.Position
 PulseRules.RING = 26 -- studs above the floor: the underside of the ring
 PulseRules.WIDE, PulseRules.LOW, PulseRules.HIGH = 31, -8, 54 -- the room in which the beat is felt

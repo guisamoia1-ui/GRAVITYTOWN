@@ -189,8 +189,9 @@ local function dress(net: SkyLine.Net)
 		end
 	end
 	for _, dock in net.docks do
-		local drawn, line = draw("SkyTrolley", folder), dock.lines[1]
-		if drawn and line then
+		local line = dock.lines[1]
+		local drawn = if line then draw("SkyTrolley", folder) else nil
+		if drawn then
 			local at, way = SkyLine.sample(line, if line.from == dock then 0 else line.length)
 			put(drawn, CFrame.lookAt(at, at + way))
 			table.insert(waiting, { drawn = drawn, at = at, hidden = false })

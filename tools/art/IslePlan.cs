@@ -18,6 +18,10 @@ public partial class WardPlan
     delegate void Slab4(KitFrame f, double halfLong, double climb, double a0, double a1);
     static void Along(IsleLine line, double from, double to, double step, double side, double half, double v, Slab4 give)
     {
+        List<double> cuts = line.Cuts.FindAll(delegate(double c) { return c > from + 0.8 && c < to - 0.8; }); if (cuts.Count > 0) { cuts.Insert(0, from); cuts.Add(to); for (int i = 0; i + 1 < cuts.Count; i++) Straight(line, cuts[i], cuts[i + 1], Math.Abs(line.At(cuts[i])[1] - line.At(cuts[i + 1])[1]) < 0.02 && cuts[i + 1] - cuts[i] > 4.5 ? 3.4 : step, side, half, v, give); } else Straight(line, from, to, step, side, half, v, give);
+    }
+    static void Straight(IsleLine line, double from, double to, double step, double side, double half, double v, Slab4 give)
+    {
         int n = Math.Max(1, (int)Math.Round((to - from) / step)); for (int i = 0; i < n; i++)
         {
             double a0 = from + (to - from) * i / n, a1 = from + (to - from) * (i + 1) / n; double[] p = line.Off(a0, side), q = line.Off(a1, side); double dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2], l = Math.Sqrt(dx * dx + dy * dy + dz * dz), flat = Math.Sqrt(dx * dx + dz * dz); if (flat < 0.05) continue;
@@ -33,7 +37,7 @@ public partial class WardPlan
         if (ArtFolder == null) throw new InvalidOperationException("WardPlan.ArtFolder is not set"); Land = Isle.Of(ArtFolder);
         foreach (IsleNode n in Land.Nodes.Values) if (n.Ward == Id) PlaceOf(n); foreach (IsleStreet s in Land.Streets) if (s.Ward == Id) StreetPieces(s);
         foreach (IsleLot l in Land.Lots) if (l.Ward == Id) LotPieces(l); foreach (Dictionary<string, object> h in Land.Halls) if (Str(h, "ward", "") == Id) HallPieces(h); foreach (Dictionary<string, object> o in Land.Paths) if (Str(o, "ward", "") == Id) PathPieces(o);
-        Wayside();
+        Wayside(); object rest; if (Land.Raw.TryGetValue("rests", out rest)) foreach (object item in (object[])rest) { object[] a = (object[])item; if ((string)a[1] != Id) continue; Here(D(a[2]), D(a[3]), D(a[4]), D(a[5])); Run(new object[] { "checkpoint", a[0], 0.0, 0.1, 0.0, 6.0, 6.0, Said("afar", "True") }); } // where one is brought back to off the streets
         foreach (IsleStreet s in Land.Streets) { GateOf(s, s.From, false); GateOf(s, s.To, true); }
         foreach (IsleNode n in Land.Nodes.Values) if (n.Ward == Id) FurnishPlace(n); foreach (IsleStreet s in Land.Streets) if (s.Ward == Id) FurnishStreet(s);
         foreach (double[] g in Glades(Land)) if (Land.WardOf[Land.CellAt(g[0], g[2])] == Id) Glade(g); Wild(); Rims(); Falls(); BoundsOfIsle(); Here(0, 0, 0, 0);
@@ -96,8 +100,9 @@ public partial class WardPlan
     // of the line, -1 left; `open`: what has to be one opening, as { from, to }: the mouth of a street, a door.
     void Lane(IsleLine line, double from, double to, double side, double half, int street, List<double[]> open, string style, string name, bool closed, double more, List<double> ways)
     {
-        Along(line, from, to, 8, side, half, LaneHigh / 2 - 0.5, delegate(KitFrame f, double h, double climb, double a0, double a1) { Lay("ZONE", name, f, half + more * 0.5, LaneHigh / 2 + 0.5, h + (a0 <= from || a1 >= to ? 1.6 : 0), climb, null); });
-        Along(line, from, to, 8, side + street * (half - 4.6), 5.3, LaneHigh + 0.8, delegate(KitFrame f, double h, double climb, double a0, double a1) { Lay("ROOF", name, f, 5.3, 0.8, h, climb, Said("look", "arcade", "isle", "True")); });
+        Action<KitFrame, double, double, Action<KitFrame, double>> over = delegate(KitFrame f, double h, double climb, Action<KitFrame, double> put) { double e = line.Cuts.Count == 0 || Math.Abs(climb) < 0.04 ? 0 : 13 * Math.Abs(f.W[1]) / Math.Sqrt(1 - f.W[1] * f.W[1]), s = Math.Sign(climb); if (e > 0) f = new KitFrame(f.O[0] + f.W[0] * s * e / 2, f.O[1] + f.W[1] * s * e / 2, f.O[2] + f.W[2] * s * e / 2, f.U, f.W); put(f, h + e / 2); }; // what leans with a flight reaches over the landing above it, or the cover stands open there
+        Along(line, from, to, 8, side, half, LaneHigh / 2 - 0.5, delegate(KitFrame f0, double h0, double climb, double a0, double a1) { over(f0, h0, climb, delegate(KitFrame f, double h) { Lay("ZONE", name, f, half + more * 0.5, LaneHigh / 2 + 0.5, h + (a0 <= from || a1 >= to ? 1.6 : 0), climb, null); }); });
+        Along(line, from, to, 8, side + street * (half - 4.6), 5.3, LaneHigh + 0.8, delegate(KitFrame f0, double h0, double climb, double a0, double a1) { over(f0, h0, climb, delegate(KitFrame f, double h) { Lay("ROOF", name, f, 5.3, 0.8, h, climb, Said("look", "arcade", "isle", "True")); }); });
         foreach (IsleLot l in Land.Lots) { double at; if (l.Type != "ROOM" || Math.Abs(l.Y - line.At(0)[1]) > 60 || line.Near(l.X, l.Z, out at) > half + Math.Abs(side) + 3 || at < from + 2 || at > to - 2) continue; double[] foot = line.Off(at, side); if (Math.Pow(foot[0] - l.X, 2) + Math.Pow(foot[2] - l.Z, 2) > Math.Pow(half + 3, 2)) continue; bool inside = false; foreach (double[] o in open) if (at > o[0] - 4 && at < o[1] + 4) inside = true; if (!inside) open.Add(new double[] { at - 5.7, at + 5.7 }); }
         List<double[]> bays = BaysOf(from, to, open, closed, ways); List<double> feet = new List<double>(); foreach (double[] b in bays) { feet.Add(b[0]); feet.Add(b[1]); } feet.Sort(); double last = double.NaN;
         foreach (double a in feet) { if (Math.Abs(a - last) < 0.5) continue; last = a; if (closed && a > from + line.Length - 0.5) continue; foreach (double[] c in new double[][] { new double[] { 0.8, 1.15 }, new double[] { 8.6, 0.95 } }) { double[] p = line.Off(closed ? (a - from + line.Length) % line.Length + from : a, side + street * (half - c[0])); Lay("BOX", "Column", KitFrame.Facing(p[0], p[1] + LaneHigh / 2, p[2], TurnTo(p[3], p[4]), false), c[1], LaneHigh / 2, c[1], 0, Said("isle", "True")); } }
@@ -184,6 +189,9 @@ public partial class WardPlan
         {
             Here(at[0], at[1], at[2], turn); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale)); object air; // it hangs: nothing under it but its own model
             if (name == "LowerGallery") foreach (double[] l in new double[][] { new double[] { 0, 9.4, -12, 30, 1.0 }, new double[] { 45, 9.4, -11, 30, 0.9 }, new double[] { -45, 9.4, -11, 30, 0.9 } }) Run(new object[] { "light", l[0], l[1], l[2], l[3], l[4] }); // what its lanterns throw on the stone
+            else if (name == "LowerHall") foreach (double w in new double[] { -84, -44, 0, 44, 84 }) Run(new object[] { "light", w, 9.4, w == 0 ? -14.0 : -12.0, 28.0, 0.9 });
+            else if (name == "LowerArch") Run(new object[] { "light", 0.0, 10.0, 0.0, 26.0, 0.8 });
+            else if (name.StartsWith("WellTower")) for (double v = 9; v < (name.EndsWith("West") ? 80 : 60); v += 16) Run(new object[] { "light", 0.0, v, 0.0, 26.0, 0.8 });
             if (h.TryGetValue("bounds", out air)) { double[] b = Row(air); Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(at[0], at[1] + b[1] / 2 - 6, at[2], turn, false), X = b[0], Y = b[1] / 2 + 6, Z = b[2] }); } return;
         }
         Here(at[0], at[1], at[2], turn); Dictionary<string, object> o = Said("rock", "True", "look", "way", "skirt", 4.0); double x = foot[0] / 2 + 2, z = foot[1] / 2 + 2; Floor("Hall", -x, x, 0, -z, z, o); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale));
@@ -195,10 +203,10 @@ public partial class WardPlan
     void SkyPiece(Dictionary<string, object> h, string name, double[] at, double turn)
     {
         Here(at[0], at[1], at[2], turn); Dictionary<string, object> paved = Said("rock", "True", "look", "way", "skirt", 4.0); string id = Str(h, "line", "");
-        if (name != "SkyDock") { Floor("Hall", -4.2, 4.2, 0, -4.2, 4.2, paved); Module(name, 0, 0, 0, 0, null); if (name == "SkyFork") { Run(new object[] { "bring", "SkyTrolley" }); Run(new object[] { "bring", "SkyRing" }); } return; }
-        Floor("Hall", -8.6, 8.6, 0, -20.6, 8.6, paved); Module(name, 0, 0, 0, 0, null); double y = SkyPlan.Deck;
+        if (!SkyPlan.Lands(name)) { if (!Yes(h, "air")) Floor("Hall", -4.2, 4.2, 0, -4.2, 4.2, paved); Module(name, 0, 0, 0, 0, null); if (name == "SkyFork") { Run(new object[] { "bring", "SkyTrolley" }); Run(new object[] { "bring", "SkyRing" }); } return; }
+        if (Yes(h, "air")) { } else if (name == "SkyTower") Floor("Hall", -13.4, 9, 0, -13.4, 9, paved); else Floor("Hall", -8.6, 8.6, 0, -20.6, 8.6, paved); Module(name, 0, 0, 0, 0, null); double y = SkyPlan.Deck + SkyPlan.Lift(name);
         Lay("ZONE", "Sky" + id, At(0, y + 6.4, 0, 0), 7.2, 6.6, 7.2, 0, null); Run(new object[] { "light", 0.0, y + 11.0, 0.0, 24.0, 0.8 });
-        foreach (double s in new double[] { -1, 1 }) Run(new object[] { "sign", "sign.sky." + id.ToLowerInvariant(), 0.0, 20.6, s * 6.62, s > 0 ? 0.0 : 180.0, 9.0, 1.3 });
+        foreach (double s in new double[] { -1, 1 }) Run(new object[] { "sign", "sign.sky." + id.ToLowerInvariant(), 0.0, 20.6 + SkyPlan.Lift(name) + (name == "SkyTower" ? SkyPlan.Clear : 0), s * 6.62, s > 0 ? 0.0 : 180.0, 9.0, 1.3 });
     }
 
     // A way of stone from a landing down to a street, with a rail on the side where the ground falls away (1: on the left hand).
@@ -278,24 +286,24 @@ public partial class WardPlan
         Action<double, double, double, double, double> rim = delegate(double x, double y, double z, double top, double r) { for (int i = 0; i < 4; i++) { Here(x, y, z, i * 45); Box("BOX", "HookTop", -r * 0.94, r * 0.94, top - 1.4, top, -r * 0.34, r * 0.34, null); } };
         if (Id == "ARCHIVE_HILL")
         {
-            Here(-184, 171.2, -378, 0); Module("StoneRound", 0, 0, 0, 0, null); Module("OrbitStone", 0, 0.3, 0, 0, null);
-            Here(-180.6, 171.5, -381.6, TurnTo(0.72, -0.69)); Module("SkyScope", 0, 0, 0, 0, null); // it looks at the Heart
-            foreach (double[] p in new double[][] { new double[] { -195, -369.5 }, new double[] { -190.5, -387.5 } }) OnGround("OrbitLamp", p[0], p[1], 0);
-            OnGround("Bench", -194.5, -377.5, TurnTo(1, -0.1)); foreach (double[] p in new double[][] { new double[] { -198.5, -382 }, new double[] { -199, -373 }, new double[] { -187, -366.5 }, new double[] { -196, -387.5 } }) OnGround("Hydrangea", p[0], p[1], p[0] * 7);
+            Here(-213, 181.4, -372, 0); Module("StoneRound", 0, 0, 0, 0, null); Module("OrbitStone", 0, 0.3, 0, 0, null);
+            Here(-208.4, 181.7, -373.6, TurnTo(0.72, -0.69)); Module("SkyScope", 0, 0, 0, 0, null); // it looks at the Heart
+            foreach (double[] p in new double[][] { new double[] { -222, -366 }, new double[] { -221, -380.5 } }) OnGround("OrbitLamp", p[0], p[1], 0);
+            OnGround("Bench", -223, -372.5, TurnTo(1, -0.1)); foreach (double[] p in new double[][] { new double[] { -225, -378 }, new double[] { -225.5, -367 }, new double[] { -215, -361.5 }, new double[] { -217, -383 } }) OnGround("Hydrangea", p[0], p[1], p[0] * 7);
         }
         else if (Id == "TRAMSHED") { Here(300, 181.6, -92, 0); Module("StonePerch", 0, 0, 0, 0, null); Module("OrbitStone", 0, 0, 0, 0, null); rim(300, 181.6, -92, 0, 5.8); }
-        else if (Id == "RIGGERS_REST") { Here(404, 166, -163, 0); Module("RiggerMast", 0, 0, 0, 0, null); Module("OrbitStone", 0, 32, 0, 0, null); rim(404, 166, -163, 32, 5.8); rim(404, 166, -163, 17, 7.2); }
+        else if (Id == "RIGGERS_REST") { Here(404, 168, -163, 0); Module("RiggerMast", 0, 0, 0, 0, null); Module("OrbitStone", 0, 32, 0, 0, null); rim(404, 168, -163, 32, 5.8); rim(404, 168, -163, 17, 7.2); }
         else if (Id == "KITE_GREEN")
         {
-            Here(-741.5, 216.2, -497, 90); Module("RockIsletB", 0, 0, 0, 0, null); Module("StoneRound", 1.5, 0.1, 1, 0, null); Module("OrbitStone", 1.5, 0.4, 1, 0, null); Box("BOX", "HookTop", -5.5, 5.5, -1.6, 0, 10.5, 13.9, null);
-            Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(-728, 226, -497, 0, false), X = 36, Y = 34, Z = 34 });
-            foreach (double z in new double[] { -488.5, -506 }) { Here(-706.5, z < -500 ? 219.6 : 216.4, z, 0); Module("RoofMark", 0, 0, 0, 0, null); } // from between the two one leaps
+            Here(-741.5, 250.2, -497, 90); Module("RockIsletB", 0, 0, 0, 0, null); Module("StoneRound", 1.5, 0.1, 1, 0, null); Module("OrbitStone", 1.5, 0.4, 1, 0, null); Box("BOX", "HookTop", -5.5, 5.5, -1.6, 0, 10.5, 13.9, null);
+            Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(-728, 260, -497, 0, false), X = 36, Y = 34, Z = 34 });
+            foreach (double z in new double[] { -488.5, -506 }) { Here(-706.5, z < -500 ? 253.6 : 250.2, z, 0); Module("RoofMark", 0, 0, 0, 0, null); } // from between the two one leaps
         }
         else if (Id == "LONG_PIER")
         {
-            Here(286, 261.6, -1140, 0); Module("OrbitStone", 0, 0, 0, 0, null);
-            Here(300, 261.6, -1160.4, 0); Module("ShipGate", 0, 0, 0, 0, null); Run(new object[] { "sign", "sign.closed", 0.0, 2.35, 0.14, 180.0, 4.2, 1.7, Said("style", "board") });
-            foreach (double x in new double[] { 316.5, 274 }) { double dx = x - 300, dz = -24, l = Math.Sqrt(dx * dx + dz * dz); Here(300 + dx / l * 31, 261.6, -1126 + dz / l * 31, TurnTo(dx, dz)); Module("SkyScope", 0, 0, 0, 0, null); }
+            Here(286, 289.6, -1140, 0); Module("OrbitStone", 0, 0, 0, 0, null);
+            Here(300, 289.6, -1160.4, 0); Module("ShipGate", 0, 0, 0, 0, null); Run(new object[] { "sign", "sign.closed", 0.0, 2.35, 0.14, 180.0, 4.2, 1.7, Said("style", "board") });
+            foreach (double x in new double[] { 316.5, 274 }) { double dx = x - 300, dz = -24, l = Math.Sqrt(dx * dx + dz * dz); Here(300 + dx / l * 31, 289.6, -1126 + dz / l * 31, TurnTo(dx, dz)); Module("SkyScope", 0, 0, 0, 0, null); }
         }
         else if (Id == "WHITE_STAIRS") { Here(-8, 145, -393, 0); Module("OrbitStoneUnder", 0, 0, 0, 0, null); Run(new object[] { "bring", "OrbitEcho" }); Run(new object[] { "bring", "OrbitHoop" }); }
     }
@@ -306,7 +314,7 @@ public partial class WardPlan
     // One signpost for every square, where no street is in its way: an arm for each street, with the name of the square it leads to, and
     // one for what lies beside it. It stands so that one sees it on coming in, and never on the axis of a street.
     static readonly Dictionary<string, object[][]> WaysTo = new Dictionary<string, object[][]> {
-        { "ARCH", new object[][] { new object[] { "way.LOOKOUT", -184.0, -378.0 } } }, { "TRAM", new object[][] { new object[] { "way.ROOF", 290.0, -92.0 } } }, { "RIGGERS", new object[][] { new object[] { "way.MAST", 404.0, -163.0 } } },
+        { "ARCH", new object[][] { new object[] { "way.LOOKOUT", -213.0, -372.0 } } }, { "TRAM", new object[][] { new object[] { "way.ROOF", 290.0, -92.0 } } }, { "RIGGERS", new object[][] { new object[] { "way.MAST", 404.0, -163.0 } } },
         { "KITE", new object[][] { new object[] { "way.RIM", -706.0, -497.0 } } }, { "PIER", new object[][] { new object[] { "way.SKYPORT", 300.0, -1092.0 } } }, { "ORBIT", new object[][] { new object[] { "way.SKYLINE", 38.6, -347.1 } } },
         { "BOND", new object[][] { new object[] { "way.SKYLINE", 235.5, -346.9 } } }, { "INST", new object[][] { new object[] { "way.INSTITUTE", 440.0, -430.0 }, new object[] { "way.SKYLINE", 379.0, -420.0 } } } };
     void Signpost(IsleNode n)
@@ -349,7 +357,7 @@ public partial class WardPlan
         string what = drop > 26 && h > 0.6 ? "HangGreenC" : drop > 15 ? "HangGreenB" : "HangGreenA"; double own = what == "HangGreenC" ? 22 : what == "HangGreenB" ? 14 : 8, size = Math.Round(Math.Min(1.35, Math.Max(0.7, 0.9 + 0.5 * h)), 2); Here(x, y, z, TurnTo(dx, dz)); Module(what, 0, 0, 0, 0, Said("scale", new object[] { size, Math.Round(Math.Min(size, drop / own), 2), 1.0 }));
     }
     // No crown beside the tower of a SkyLine either: whoever arrives has the camera behind them.
-    bool NearDock(double x, double z) { foreach (Dictionary<string, object> h in Land.Halls) if (Str(h, "module", "") == "SkyDock") { double[] at = Row(h["at"]); if (Math.Pow(at[0] - x, 2) + Math.Pow(at[2] - z, 2) < 19 * 19) return true; } return false; }
+    bool NearDock(double x, double z) { foreach (Dictionary<string, object> h in Land.Halls) if (SkyPlan.Lands(Str(h, "module", ""))) { double[] at = Row(h["at"]); if (Math.Pow(at[0] - x, 2) + Math.Pow(at[2] - z, 2) < 19 * 19) return true; } return false; }
     void FurnishStreet(IsleStreet s)
     {
         double all = s.Line.Length; bool wild = Str(s.O, "style", "") == "pergola"; string[] cast = Ways[s.Id == "EAST_AVENUE" || s.Id == "TRAM_STREET" || s.Id == "RIGGER_ROAD" || s.Id == "INSTITUTE_WAY" || s.Id == "RIGGERS_RISE" ? 0 : wild ? 2 : 1]; int n = (int)((all - 8) / 9.5), start = s.Id.Length % cast.Length; List<double[]> lanes = LanesOf(s); double e = lanes.Count == 0 ? 1 : -lanes[0][1];

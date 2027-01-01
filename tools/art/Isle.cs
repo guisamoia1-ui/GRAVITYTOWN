@@ -15,7 +15,7 @@ using System.Web.Script.Serialization;
 
 public class IsleLine
 {
-    public List<double[]> P = new List<double[]>(); public List<double> S = new List<double>();
+    public List<double[]> P = new List<double[]>(); public List<double> S = new List<double>(), Cuts = new List<double>(); // Cuts: where a flight meets a landing; no piece may reach over it
     public double Length { get { return S.Count == 0 ? 0 : S[S.Count - 1]; } }
     public void Add(double x, double y, double z) { if (P.Count > 0) { double[] q = P[P.Count - 1]; double d = Math.Sqrt((x - q[0]) * (x - q[0]) + (z - q[2]) * (z - q[2])); if (d < 1e-6) return; S.Add(S[S.Count - 1] + d); } else S.Add(0); P.Add(new double[] { x, y, z }); }
     int Find(double s) { int a = 0, b = S.Count - 1; while (b - a > 1) { int m = (a + b) / 2; if (S[m] <= s) a = m; else b = m; } return a; }
@@ -131,9 +131,9 @@ public partial class Isle
         IsleStreet s = new IsleStreet { Id = Str(o, "id", ""), Ward = Str(o, "ward", ""), Kind = Str(o, "kind", "street"), Cover = Str(o, "cover", "l"), Wide = Num(o, "wide", 22), CoverWide = Num(o, "coverWide", 9), O = o, From = Nodes[Str(o, "from", "")], To = Nodes[Str(o, "to", "")] };
         List<double[]> c = new List<double[]>(); c.Add(new double[] { s.From.X, s.From.Z, s.From.Y }); foreach (object p in List(o, "by")) { double[] q = Row(p); c.Add(new double[] { q[0], q[q.Length - 1], q.Length > 2 ? q[1] : double.NaN }); } c.Add(new double[] { s.To.X, s.To.Z, s.To.Y });
         // The street is level up to the round kerb of the place, or a step stands open there.
-        double r0 = Rim(s.From, s.Wide), r1 = Rim(s.To, s.Wide); IsleLine whole = Smooth(c, 1.5, s.From.R + 2.4, s.To.R + 2.4); IsleLine cut = new IsleLine();
+        double r0 = Rim(s.From, s.Wide), r1 = Rim(s.To, s.Wide); IsleLine whole = s.Kind == "stair" && o.ContainsKey("flights") ? Flights(c, 1.5, s.From.R + 2.4, s.To.R + 2.4, s.Wide / 2 + 2.5, 34, 6) : Smooth(c, 1.5, s.From.R + 2.4, s.To.R + 2.4); IsleLine cut = new IsleLine();
         int first = 0; while (Far(whole.P[first], s.From) < r0) first++; int last = whole.P.Count - 1; while (Far(whole.P[last], s.To) < r1) last--; if (last - first < 4) throw new InvalidDataException("the street " + s.Id + " has no length");
-        for (int i = first; i <= last; i++) cut.Add(whole.P[i][0], whole.P[i][1], whole.P[i][2]); s.Line = cut;
+        for (int i = first; i <= last; i++) cut.Add(whole.P[i][0], whole.P[i][1], whole.P[i][2]); if (o.ContainsKey("landings")) Landings(cut, Row(o["landings"]), 6); foreach (double at in whole.Cuts) { double e = at - whole.S[first]; if (e > 1 && e < cut.Length - 1) cut.Cuts.Add(e); } s.Line = cut;
         double steep = 0; for (int i = 6; i < cut.P.Count; i++) steep = Math.Max(steep, Math.Abs(cut.P[i][1] - cut.P[i - 6][1]) / (cut.S[i] - cut.S[i - 6])); Report.Add(string.Format(CultureInfo.InvariantCulture, "{0}: {1:0} studs, steepest {2:0.00}", s.Id, cut.Length, steep));
         foreach (bool end in new bool[] { false, true })
         {
@@ -145,6 +145,30 @@ public partial class Isle
         foreach (object b in List(o, "bridges")) s.Bridges.Add(Row(b));
         foreach (List<double[]> rift in Rifts) { double from = -1, to = -1; for (double a = 0; a <= cut.Length; a += 1) { bool over = false; foreach (double e in new double[] { -0.5, 0, 0.5 }) { double[] p = cut.Off(a, s.Wide * e); over |= InRift(rift, p[0], p[2]); } if (over) { if (from < 0) from = a; to = a; } } if (from < 0) continue; foreach (double[] b in s.Bridges) if (from < b[1] && to > b[0]) from = -1; if (from >= 0) s.Bridges.Add(new double[] { Math.Max(2, from - 3), Math.Min(cut.Length - 2, to + 3), 1 }); }
         return s;
+    }
+    // A great stair: straight flights from corner to corner, all equally steep, and a level landing wherever it turns (an arc of
+    // `round` studs) and half way up a long flight.
+    static IsleLine Flights(List<double[]> c, double step, double flat0, double flat1, double round, double most, double rest)
+    {
+        List<double[]> xz = new List<double[]>(), level = new List<double[]>(); List<double> bends = new List<double>(); double s = 0; Action<double, double> to = delegate(double x, double z) { if (xz.Count > 0) { double[] q = xz[xz.Count - 1]; double d = Math.Sqrt((x - q[0]) * (x - q[0]) + (z - q[1]) * (z - q[1])); if (d < 1e-4) return; s += d; } xz.Add(new double[] { x, z, s }); };
+        Action<double, double, double, double> run = delegate(double x0, double z0, double x1, double z1) { double d = Math.Sqrt((x1 - x0) * (x1 - x0) + (z1 - z0) * (z1 - z0)); int n = Math.Max(1, (int)Math.Round(d / step)); for (int i = 0; i <= n; i++) to(x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n); };
+        double px = c[0][0], pz = c[0][1]; level.Add(new double[] { 0, flat0 }); for (int i = 1; i + 1 < c.Count; i++)
+        {
+            double ax = c[i][0] - c[i - 1][0], az = c[i][1] - c[i - 1][1], bx = c[i + 1][0] - c[i][0], bz = c[i + 1][1] - c[i][1], la = Math.Sqrt(ax * ax + az * az), lb = Math.Sqrt(bx * bx + bz * bz); ax /= la; az /= la; bx /= lb; bz /= lb; double turn = Math.Atan2(ax * bz - az * bx, ax * bx + az * bz), cut = round * Math.Tan(Math.Abs(turn) / 2), x0 = c[i][0] - ax * cut, z0 = c[i][1] - az * cut; run(px, pz, x0, z0);
+            double from = s - 2, arc = s, e = Math.Sign(turn), mx = x0 - az * e * round, mz = z0 + ax * e * round; int n = Math.Max(2, (int)(round * Math.Abs(turn) / step)); for (int k = 1; k <= n; k++) { double g = turn * k / n, rx = x0 - mx, rz = z0 - mz; to(mx + rx * Math.Cos(g) - rz * Math.Sin(g), mz + rx * Math.Sin(g) + rz * Math.Cos(g)); } level.Add(new double[] { Math.Min(from, s + 2 - rest), s + 2 }); bends.Add(arc); bends.Add(s); px = xz[xz.Count - 1][0]; pz = xz[xz.Count - 1][1];
+        }
+        run(px, pz, c[c.Count - 1][0], c[c.Count - 1][1]); level.Add(new double[] { s - flat1, s }); List<double[]> all = new List<double[]>();
+        for (int i = 0; i + 1 < level.Count; i++) { all.Add(level[i]); double a = level[i][1], b = level[i + 1][0]; int n = (int)Math.Ceiling((b - a) / most) - 1; for (int k = 1; k <= n; k++) { double m = a + (b - a) * k / (n + 1); all.Add(new double[] { m - rest / 2, m + rest / 2 }); } } all.Add(level[level.Count - 1]);
+        double climb = 0; for (int i = 0; i + 1 < all.Count; i++) climb += Math.Max(0, all[i + 1][0] - all[i][1]); double y0 = c[0][2], y1 = c[c.Count - 1][2]; IsleLine l = new IsleLine(); SortedDictionary<double, double[]> at = new SortedDictionary<double, double[]>(); foreach (double[] p in xz) at[p[2]] = p;
+        for (int i = 0; i < all.Count; i++) for (int e = 0; e < 2; e++) { double q = all[i][e]; if (q <= 0 || q >= s) continue; l.Cuts.Add(q); int k = 0; while (k + 2 < xz.Count && xz[k + 1][2] < q) k++; double t = (q - xz[k][2]) / (xz[k + 1][2] - xz[k][2]); at[q] = new double[] { xz[k][0] + (xz[k + 1][0] - xz[k][0]) * t, xz[k][1] + (xz[k + 1][1] - xz[k][1]) * t, q }; }
+        l.Cuts.AddRange(bends); l.Cuts.Sort(); foreach (double[] p in at.Values) { double done = 0; for (int i = 0; i + 1 < all.Count; i++) done += Math.Max(0, Math.Min(p[2], all[i + 1][0]) - all[i][1]); l.Add(p[0], y0 + (y1 - y0) * done / climb, p[1]); } return l;
+    }
+    // A climb goes up in flights: about every `every[0]` studs it is level for `every[1]`. What the middle of a landing had for a height it keeps.
+    static void Landings(IsleLine l, double[] every, int soft)
+    {
+        int n = (int)Math.Round(l.Length / every[0]) - 1; if (n < 1) return; double part = l.Length / (n + 1), h = every[1] / 2; double[] y = new double[l.P.Count];
+        for (int i = 0; i < y.Length; i++) { int k = Math.Min(n, (int)(l.S[i] / part)); double a = k == 0 ? 0 : h, b = k == n ? 0 : h, t = (l.S[i] - k * part - a) / (part - a - b); y[i] = l.At((k + Math.Max(0, Math.Min(1, t))) * part)[1]; }
+        for (int round = 0; round < soft; round++) { double[] q = (double[])y.Clone(); for (int i = 1; i + 1 < y.Length; i++) q[i] = (y[i - 1] + y[i] * 2 + y[i + 1]) / 4; y = q; } for (int i = 0; i < y.Length; i++) l.P[i][1] = y[i];
     }
     static bool InRift(List<double[]> rift, double x, double z) { return Inside(rift, x + 3 * Noise(x / 38, z / 38, 3) + 2 * Noise(x / 13, z / 13, 4), z + 3 * Noise(x / 38, z / 38, 7) + 2 * Noise(x / 13, z / 13, 8)); }
     static double Rim(IsleNode n, double wide) { return Math.Sqrt(Math.Max(1, n.R * n.R - wide * wide / 4)) - 1.2; }

@@ -122,12 +122,26 @@ function ForkSign.start()
 					end
 				end
 			elseif state.State == "GROUNDED" then
-				local dock = PlayerTraversal.findDock(root.Position)
+				local look = root.CFrame.LookVector
+				local dock = PlayerTraversal.findDock(root.Position, look)
 				if dock then
-					for _, other in net.docks do
-						if other ~= dock and count < MOST then
+					local taken, ways = SkyLine.lineOf(dock, look), {}
+					local flat = (look * Vector3.new(1, 0, 1)).Unit
+					for _, line in dock.lines do
+						local angle = SkyLine.turn(flat, SkyLine.outwards(line, dock))
+						for _, other in SkyLine.reaches(line, dock) do
+							table.insert(ways, { to = other, angle = angle, taken = line == taken and #dock.lines > 1 })
+						end
+					end
+					if #dock.lines > 1 then -- from the left hand to the right, as they hang there
+						table.sort(ways, function(a, b)
+							return a.angle < b.angle
+						end)
+					end
+					for _, way in ways do
+						if count < MOST then
 							count += 1
-							tell(count, ForkSign.nameOf(other), "RIGHT", false)
+							tell(count, ForkSign.nameOf(way.to), if #dock.lines > 1 then ForkSign.arrowOf(way.angle) else "RIGHT", way.taken)
 						end
 					end
 				end

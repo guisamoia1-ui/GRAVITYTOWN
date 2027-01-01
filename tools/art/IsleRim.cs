@@ -62,8 +62,8 @@ public partial class Isle
             for (double t = 2; t < l; t += 4) for (double e = 5; e < 14; e += 4) { double x = g.A[0] + dx * t - nx * e, z = g.A[2] + dz * t - nz * e; if (!LandAt(x, z)) continue; int c = CellAt(x, z); double y = HeightAt(x, z), k = t / l - 0.5; if (Wet[c] != 0) y = WaterY[c] + 0.8; s0++; s1 += k; s2 += k * k; sy += y; sty += k * y; int q; wards.TryGetValue(WardOf[c], out q); wards[WardOf[c]] = q + 1; }
             for (double e = 10; e < 200; e += 10) { double x = (g.A[0] + g.B[0]) / 2 - nx * e, z = (g.A[2] + g.B[2]) / 2 - nz * e; if (!LandAt(x, z)) break; wide = e; }
             if (s0 == 0) { g.Model = null; continue; } double mean = sy / s0, bar = s1 / s0, lean = s2 - s1 * bar < 1e-6 ? 0 : (sty - bar * sy) / (s2 - s1 * bar); lean = Math.Max(-0.3 * l, Math.Min(0.3 * l, lean)); g.A[1] = mean + lean * (-0.5 - bar); g.B[1] = mean + lean * (0.5 - bar);
-            foreach (KeyValuePair<string, int> w in wards) if (g.Ward == null || w.Value > wards[g.Ward]) g.Ward = w.Key; double want = Math.Max(110, Math.Min(270, 95 + wide * 1.15 + 60 * (Hash(g.A[0] * 0.01, g.A[2] * 0.01) - 0.4))); int pick = 0; for (int i = 0; i < 6; i++) { double off = Math.Abs(Deep[i] - want) + (i == was ? 200 : i == before ? 60 : 0) + (i == 5 && g.Ward == "GRAVITY_INSTITUTE" ? 1000 : 0), o = /* the Institute carries the heaviest models of the town: five kinds of crag there, not six, keep it inside what one ward may weigh */ Math.Abs(Deep[pick] - want) + (pick == was ? 200 : pick == before ? 60 : 0); if (off < o) pick = i; } before = was; was = pick;
-            g.Model = "Cliff" + "ABCDEF"[pick]; g.Tall = Math.Max(0.85, Math.Min(1.2, want / Deep[pick])); g.Wide = (l + 14) / 84; g.Yaw = Math.Atan2(nx, nz) * 180 / Math.PI; g.Roll = Math.Atan2(g.A[1] - g.B[1], l) * 180 / Math.PI; g.P = new double[] { (g.A[0] + g.B[0]) / 2 - nx * 4, (g.A[1] + g.B[1]) / 2, (g.A[2] + g.B[2]) / 2 - nz * 4 };
+            foreach (KeyValuePair<string, int> w in wards) if (g.Ward == null || w.Value > wards[g.Ward]) g.Ward = w.Key; double deep = 0; for (double e = 14; e < 64; e += 12) deep = Math.Max(deep, Root((g.A[0] + g.B[0]) / 2 - nx * e, (g.A[2] + g.B[2]) / 2 - nz * e)); double want = Math.Max(72, Math.Min(270, 62 + Math.Min(40, wide * 0.5) + deep * 0.8 + 44 * (Hash(g.A[0] * 0.01, g.A[2] * 0.01) - 0.4))); int pick = 0; for (int i = 0; i < 6; i++) { double off = Math.Abs(Deep[i] - want) + (i == was ? 200 : i == before ? 60 : 0) + (i == 5 && g.Ward == "GRAVITY_INSTITUTE" ? 1000 : 0), o = /* the Institute carries the heaviest models of the town: five kinds of crag there, not six, keep it inside what one ward may weigh */ Math.Abs(Deep[pick] - want) + (pick == was ? 200 : pick == before ? 60 : 0); if (off < o) pick = i; } before = was; was = pick;
+            g.Model = "Cliff" + "ABCDEF"[pick]; g.Tall = Math.Max(0.6, Math.Min(1.25, want / Deep[pick])); g.Wide = (l + 14) / 84; g.Yaw = Math.Atan2(nx, nz) * 180 / Math.PI; g.Roll = Math.Atan2(g.A[1] - g.B[1], l) * 180 / Math.PI; g.P = new double[] { (g.A[0] + g.B[0]) / 2 - nx * 4, (g.A[1] + g.B[1]) / 2, (g.A[2] + g.B[2]) / 2 - nz * 4 };
         }
         Crags.RemoveAll(delegate(IsleCrag g) { return g.Model == null; });
         foreach (IsleCrag g in Crags) { bool under = false; for (double t = 0; t <= 1; t += 0.05) { double x = g.A[0] + (g.B[0] - g.A[0]) * t, z = g.A[2] + (g.B[2] - g.A[2]) * t; if (!Hollowed(x, z)) continue; under = true; } if (under) g.P[1] -= Sunk; } // its crown of grass stays under the floor that covers it
@@ -77,14 +77,22 @@ public partial class Isle
     }
 
     // How deep the rock goes under a place that is `inner` studs from the rim; Rock.cs shapes it, the stalactites hang from it.
-    public double Keel(double x, double z, double height, double inner, double most) { double t = Math.Min(1, inner / most), lumps = 0.8 + 0.34 * Noise(x / 74, z / 74, 1.5) + 0.2 * Noise(x / 31, z / 31, 4.5); return Math.Min(34, 10 + inner * 2.4) + 235 * (1 + 0.36 * Noise(x / 205, z / 205, 8)) * Math.Pow(t, 0.85) * Math.Max(0.35, lumps); }
+    // Between the roots (isle.json: [x, z, radius, depth]) the island is thin, so that the sky shows through under it and every mass
+    // ends in a point of its own.
+    public double Keel(double x, double z, double height, double inner, double most) { double t = Math.Min(1, inner / most), lumps = 0.84 + 0.3 * Noise(x / 74, z / 74, 1.5) + 0.2 * Noise(x / 31, z / 31, 4.5); return Math.Min(30, 10 + inner * 2.2) + (30 * Math.Pow(t, 0.6) + Root(x, z) * Math.Min(1, 0.25 + inner / 46)) * Math.Max(0.4, lumps); }
+    List<double[]> roots;
+    public double Root(double x, double z)
+    {
+        if (roots == null) { roots = new List<double[]>(); foreach (object item in List(Raw, "roots")) roots.Add(Row(item)); } double best = 0, bend = 14 * Noise(x / 47, z / 47, 3.3);
+        foreach (double[] r in roots) { double d = (Math.Sqrt((r[0] - x) * (r[0] - x) + (r[1] - z) * (r[1] - z)) + bend) / r[2]; if (d < 1) best = Math.Max(best, r[3] * Math.Pow(1 - Math.Max(0, d), 0.78)); } return best;
+    }
     public double Refer(double height) { return Math.Min(height, 128 + (height - 128) * 0.6); }
     public double Most() { double m = 1; foreach (double d in Inner) m = Math.Max(m, d); return m; }
     void Hang()
     {
         const double step = 58; double most = Most(); for (double z = Z0; z < Z0 + NZ * Cell; z += step) for (double x = X0; x < X0 + NX * Cell; x += step)
             {
-                double h1 = Hash(x * 0.11, z * 0.19), h2 = Hash(x * 0.23 + 3, z * 0.05), px = x + (h1 - 0.5) * step * 0.7, pz = z + (h2 - 0.5) * step * 0.7; int c = CellAt(px, pz); if (c < 0 || !Land[c] || Inner[c] < 20) continue; double y = Refer(Height[c]) - Keel(px, pz, Height[c], Inner[c], most); Spikes.Add(new double[] { px, y + 24, pz, h1 * 360, 0.85 + 0.6 * h2, (int)(h1 * 7) % 3 });
+                double h1 = Hash(x * 0.11, z * 0.19), h2 = Hash(x * 0.23 + 3, z * 0.05), px = x + (h1 - 0.5) * step * 0.7, pz = z + (h2 - 0.5) * step * 0.7; int c = CellAt(px, pz); if (c < 0 || !Land[c] || Inner[c] < 20) continue; double root = Root(px, pz); if (root < 30 && h1 > 0.3) continue; /* the necks stay clean */ double y = Refer(Height[c]) - Keel(px, pz, Height[c], Inner[c], most); Spikes.Add(new double[] { px, y + 24, pz, h1 * 360, Math.Min(1.9, 0.6 + 0.4 * h2 + root / 240), (int)(h1 * 7) % 3 });
             }
     }
 }

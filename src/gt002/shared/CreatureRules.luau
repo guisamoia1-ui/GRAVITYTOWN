@@ -52,8 +52,8 @@ CreatureRules.Kinds = {
 -- Where the wild ones live, on the floor.
 CreatureRules.Homes = {
 	{ id = "RUIN", kind = "DRIFTLING", at = Vector3.new(596, 188, -334) },
-	{ id = "KITE", kind = "DRIFTLING", at = Vector3.new(-604, 228, -510) },
-	{ id = "LAKESIDE", kind = "DRIFTLING", at = Vector3.new(-262, 225, -652) },
+	{ id = "KITE", kind = "DRIFTLING", at = Vector3.new(-604, 268, -510) },
+	{ id = "LAKESIDE", kind = "DRIFTLING", at = Vector3.new(-262, 265.2, -652) },
 }
 
 -- The short pulse of the harness, the first way to answer: no weapon, a push of gravity from both hands.

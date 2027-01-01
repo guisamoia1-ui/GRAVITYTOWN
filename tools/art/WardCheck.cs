@@ -148,7 +148,7 @@ public partial class WardCheck
         }
         List<KeyValuePair<string, double[]>> targets = new List<KeyValuePair<string, double[]>>();
         foreach (WardGate g in plan.Gates) if (!g.Leap) targets.Add(new KeyValuePair<string, double[]>(g.Id, g.From == plan.Id ? g.A : g.B));
-        foreach (WardPoint p in plan.Points) if (p.Kind == "TERMINAL" || p.Kind == "CHECKPOINT") targets.Add(new KeyValuePair<string, double[]>(p.Id, p.P));
+        foreach (WardPoint p in plan.Points) if (p.Kind == "TERMINAL" || p.Kind == "CHECKPOINT" && !p.More.ContainsKey("afar")) targets.Add(new KeyValuePair<string, double[]>(p.Id, p.P)); // afar: on a model that brings its own floor, off the streets
         int must = targets.Count; // the rest gets a street if there is one: where quick ways start and end
         foreach (WardGate g in plan.Gates) if (g.Leap) targets.Add(new KeyValuePair<string, double[]>(g.Id, g.From == plan.Id ? g.A : g.B));
         foreach (WardPoint q in plan.Points) if (q.Kind == "SHORTCUT") foreach (double[] end in new double[][] { q.P, q.S })
