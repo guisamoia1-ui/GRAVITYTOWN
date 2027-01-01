@@ -1,6 +1,6 @@
 # Backlog primário
 
-> **MASTER HANDOFF 03 — estado em 01/01/2027.** S00, S01, S02 e S03 entregues como candidatas locais. A ordem das etapas está em [MASTER-PROGRESSION](MASTER-PROGRESSION.md). [QA da S03](qa/GT-M03-S03-QA.md) · [QA da S02](qa/GT-M03-S02-QA.md) · [QA da S01](qa/GT-M03-S01-QA.md) · [QA da S00](qa/GT-M03-S00-QA.md).
+> **MASTER HANDOFF 03 — estado em 01/01/2027.** S00 a S04 entregues como candidatas locais. A ordem das etapas está em [MASTER-PROGRESSION](MASTER-PROGRESSION.md). [QA da S04](qa/GT-M03-S04-QA.md) · [QA da S03](qa/GT-M03-S03-QA.md) · [QA da S02](qa/GT-M03-S02-QA.md) · [QA da S01](qa/GT-M03-S01-QA.md) · [QA da S00](qa/GT-M03-S00-QA.md).
 >
 > | ID | Prioridade | Estado | Tarefa |
 > |---|---|---|---|
@@ -8,7 +8,10 @@
 > | GT-M03-S01 | P0 de produto | IN_REVIEW, candidata local; som PARTIAL | primeira inversão, estabilizador, áudio, poses |
 > | GT-M03-S02 | P0 de produto | IN_REVIEW, candidata local | piloto das SkyLines |
 > | GT-M03-S03 | P0 de produto | IN_REVIEW, candidata local | combate, Driftlings, Training Guardian |
-> | GT-M03-S04 | P0 de produto | IN_PROGRESS, autorizada | mundo vivo, lugares e Pulso Orbital |
+> | GT-M03-S04 | P0 de produto | IN_REVIEW, candidata local | mundo vivo, lugares e Pulso Orbital |
+> | GT-M03-S05 | P0 de produto | IN_PROGRESS, autorizada | Instituto, agentes, índice e progressão |
+> | GT-M03-PIER-GRASS | P2 | OPEN, S06 | no fim do Long Pier a grama invade o piso do mirante |
+> | GT-M03-HORIZON | P2 | OPEN, S06 | faixa clara de borda dura no horizonte, vista do pier |
 > | GT-M03-CAM-FIGHT | P3 | OPEN, S06 | na luta, o corpo do jogador às vezes cobre o guardião |
 > | GT-M03-CABLE | P3 | OPEN, S06 | ao soltar da linha, o cabo cruza a tela de perto por meio segundo |
 > | GT-M03-AUDIO | P1 de produto | BLOCKED, espera escuta e autorização | ouvir os oito sons candidatos; depois, enviar e trocar os provisórios |

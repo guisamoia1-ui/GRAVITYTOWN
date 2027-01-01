@@ -77,6 +77,17 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
 
+## Matriz MASTER HANDOFF 03, S04
+Resultados: [relatório](qa/GT-M03-S04-QA.md). Suíte: `STONES`, 2 jogadores, e o grupo unitário `GTRESET`.
+| ID | Cenário | Esperado |
+|---|---|---|
+| M31 | Ler uma pedra de longe, com nome inventado, ou antes das lições | recusado |
+| M32 | Ler a mesma pedra duas vezes | conta uma vez |
+| M33 | Estar na galeria quando a cidade vira para UP | fica de pé no teto, anda e lê a pedra de lá |
+| M34 | A gravidade volta a DOWN com a pessoa no teto | desce ao chão, sem dano |
+| M35 | Ler as seis | título em texto; créditos e Gravity Index iguais |
+| M36 | Da placa da praça central ao Instituto | a pé, sem salto, até a estação; sai na rua |
+
 ## Matriz MASTER HANDOFF 03, S03
 Resultados: [relatório](qa/GT-M03-S03-QA.md). Suíte: `PARTY`, 2 jogadores, e o grupo unitário `GTRESET`.
 | ID | Cenário | Esperado |

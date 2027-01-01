@@ -37,27 +37,27 @@ Quem cai volta sozinho ao último ponto seguro em cerca de 4 a 5 segundos.
 | Institute Court (INST) | S P | agentes, balcão das provas, câmara | a fachada e as bandeiras | a pé | medalhas, estabilizador de órbita | CP_INSTITUTE | sons próprios |
 | Cliff Ruin (RUIN) | C D | Driftlings | energia ciano entre as pedras | a pé | créditos do encontro, Force, registro | CP_CLIFF | um segredo próprio |
 | Guardian Terrace (ARENA) | C | Training Guardian, só ou em grupo | o disco de duelo | a pé, por trás do Instituto | créditos, vitória, registro | CP_ARENA | segundo guardião (só com aprovação) |
-| Archive Hill (ARCH) | R D | pátio de leitura, arquivo, contador de histórias | a esfera armilar | a pé | registro | CP_ARCHIVE | pequena investigação |
+| Archive Hill (ARCH) | R D | pátio de leitura, arquivo, contador de histórias, **pedra de órbita no mirante** | a esfera armilar | a pé | registro | CP_ARCHIVE | pequena investigação |
 | Glasshouse Terraces (GLASS) | R | estufa e casa das sementes | vidro e verde | a pé | registro | CP_GLASSHOUSE | prova de estabilização |
 | Apothecary Meadow (MEADOW) | S R | boticário, destilaria, fonte | flores roxas | a pé | registro | CP_APOTHECARY | nada para esta fase |
 | Lake Terrace (LAKE) | R C | guarda da comporta, Driftlings perto | a água | a pé | registro, créditos do encontro | CP_WATERSTAIR | nada para esta fase |
-| Kite Green (KITE) | R C | casa das pipas, moinho, Driftlings | as pipas | a pé | registro, créditos do encontro | CP_KITE_GREEN | circuito de vento |
+| Kite Green (KITE) | R C | casa das pipas, moinho, Driftlings, **pedra na ilhota a oeste** | as pipas | a pé | registro, créditos do encontro | CP_KITE_GREEN | circuito de vento |
 | Chimney Row (CHIMNEY) | S | padaria e ferraria | fumaça e chaminés | a pé | registro | CP_CHIMNEY_ROW | nada para esta fase |
 | Roofline (ROOFLINE) | P D | **corrida pelos telhados**, sótão das redes | disco dourado no passadiço do telhado | a pé; a corrida pede o gancho | registro da corrida e da praça | CP_RIDGE_STREET | recorde de tempo |
 | White Palace (PALACE) | D R | jardim e guardião da casa, vista | a cúpula mais alta do oeste | a pé, no fim da rampa | registro | CP_CREST | salão com história |
 | North Crossing (CROSSING) | T R | mirante | a ponte e as ilhas ao fundo | a pé | registro | CP_CROSSING | nada para esta fase |
-| Long Pier (PIER) | S T | capitania, refeitório, navio parado | o navio celeste | a pé | registro | CP_LONG_PIER | viagem (fechada de propósito) |
+| Long Pier (PIER) | S T | capitania, refeitório, navio parado, **mirante com lunetas, pedra e portão fechado** | o navio celeste | a pé | registro | CP_LONG_PIER | viagem (fechada de propósito) |
 | Observatory Quay (OBS) | S D | escritório, observatório com telescópio, **Pulso Orbital** ao lado | feixe no céu quando o evento chega | a pé | registro do evento | CP_STAR_LANDING | nada para esta fase |
 | Bonded Stores (BOND) | T | casa de contagem | galpões | a pé | registro | CP_BOND_STREET | atividade própria |
-| Tramshed (TRAM) | T | cabine de sinais, triagem | trilhos e sinais | a pé | registro | CP_TRAMSHED | atividade própria |
-| Riggers' Rest (RIGGERS) | R | sótão de cordas, mastro | o mastro | a pé | registro | CP_RIGGERS_REST | atividade própria |
+| Tramshed (TRAM) | T P | cabine de sinais, triagem, **pedra no telhado da estação** | trilhos e sinais | a pé | registro | CP_TRAMSHED | atividade própria |
+| Riggers' Rest (RIGGERS) | R P | sótão de cordas, **mastro que se sobe, com uma pedra no alto** | o mastro | a pé | registro | CP_RIGGERS_REST | atividade própria |
 | Millrace (MILL) | R T | moinho, carpinteiro de rodas | a roda d'água | a pé | registro | CP_MILL_QUAY | nada para esta fase |
 | Tanner's Steps (TANNER) | S T | curtume e sapateiro | as escadas | a pé | registro | CP_TANYARD | nada para esta fase |
 
-**Leitura honesta:** seis praças têm uma atividade de aventura própria (ORBIT, INST, RUIN, ARENA, ROOFLINE, OBS), duas têm um encontro perto (KITE, LAKE), as outras vivem de gente, balcão, vista e caminho. Bonded Stores, Tramshed e Riggers' Rest são as mais fracas.
+**Leitura honesta (S04):** onze praças têm uma atividade própria: as seis de antes (ORBIT, INST, RUIN, ARENA, ROOFLINE, OBS) e cinco que ganharam uma pedra de órbita (ARCH, TRAM, RIGGERS, KITE, PIER). Todas têm uma placa com os nomes das vizinhas. As outras vivem de gente, balcão, vista e caminho. **Bonded Stores é a mais fraca**: tem a SkyLine e um balcão.
 
 ## O que é novo e inteiro
-1. **Galeria inferior.** Das duas pontas da Orbit Square descem escadas para um passeio por baixo da praça, preso à rocha por arcos. O chão tem duas falhas, de uns 18 studs, que pedem salto e dash; quem cai volta ao alto da escada. No meio há um mapa antigo do céu. Volta pela outra escada.
+1. **Galeria inferior.** Das duas pontas da Orbit Square descem escadas para um passeio por baixo da praça, preso à rocha por arcos. O chão tem duas falhas, de uns 18 studs, que pedem salto e dash; quem cai volta ao alto da escada. No meio há um mapa antigo do céu. Volta pela outra escada. **Desde a S04, quem está lá quando a cidade vira fica de pé no teto**, anda e lê uma pedra; quando a gravidade desce, volta ao chão.
 2. **Corrida dos telhados.** Começa num disco dourado acima da Roofline. Cinco marcas em até 90 segundos: três ganchos, um salto com dash por cima da rua, um último gancho até o mirante. De lá se desce para a mesma praça.
 3. **Encontros que já existiam.** Driftling e Training Guardian. O painel diz READY, CHALLENGING ou TRAIN FIRST antes de ir. A fórmula é a mesma.
 4. **Pulso Orbital.** Evento público ao lado do Observatório.
@@ -97,14 +97,14 @@ As propostas não têm número, prêmio nem código.
 Já se entra em balcões com mobília própria. Três servem de destino: **arquivo** (estantes e mesas), **oficinas** (bigorna, cadinho e forno em Chimney Row) e **observatório** (planetário e telescópio). Os 41 balcões continuam. Nenhuma sala vazia foi aberta só para contar.
 
 ## Exploration Index
-É uma aba do mesmo painel do Gravity Index: 21 praças, 2 segredos, 3 provas, 3 encontros. Total: 29. O servidor anota quando vê o avatar no lugar.
+É uma aba do mesmo painel do Gravity Index: 21 praças, 2 segredos, 6 pedras, 3 provas, 3 encontros. Total: 35. O servidor anota quando vê o avatar no lugar.
 
 | Recompensa | Verdade hoje? |
 |---|---|
 | Créditos do Driftling e do Guardião | sim, os mesmos de antes, com recibo |
 | Medalhas das provas e estabilizador de órbita | sim, os mesmos de antes |
 | Linha no Exploration Index | sim |
-| Título em texto (Wayfarer, Pulse Keeper, Finder of Hidden Things, Cartographer of Gravity Town, One with the Island) | sim, só no painel |
+| Título em texto (Wayfarer, Pulse Keeper, Finder of Hidden Things, Reader of Orbits, Cartographer of Gravity Town, One with the Island) | sim, só no painel |
 | Força ou GI por andar | **não, de propósito** |
 | Créditos por descoberta ou pelo Pulso | não; espera decisão dos criadores |
 | Roupa, emote ou efeito | não; só ideia |

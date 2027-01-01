@@ -321,4 +321,15 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2027-01-01_GT-M03-S03_293ea5b_v01_guardian-together.mp4`, 25.9 MB, SHA-256 `dffca706100df6407e02b94d7d90a197bdfc7a617e0f3790ed8134bbce147be7`.
 - **Original:** the full-quality take, its sound and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
 
+## 2027-01-01 — GT-M03-S04 v01 living-world
+- **Capture:** real Studio tests on one PC, one server and one client. **Four scenes of 64 s in all, no cut inside a scene**, 1280×720, 30 fps, no colour filter, nothing sped up or slowed down.
+- **Sound:** the real sound of the game, recorded with each scene. The whole track was raised by the same 28 dB and has short fades. **The sounds are provisional.**
+- **Controls:** a script plays with the real actions of the game. This is not a manual playtest. The recording copy gave dash and hook and set the avatar down where scenes two, three and four begin.
+- **Timeline:** 0:00 the signpost of Orbit Square, the new way to the station, the SkyLine, the Institute and the way down to the street · 0:23 Riggers' Rest: hook to the deck of the mast, two hops, the stone on top · 0:36 the gallery under the square: gravity turns, the ceiling is the floor, the stone up there · 0:54 the islet west of Kite Green: leap and dash, the stone, and back.
+- **Not one build:** the first scene is code `1f02c3f`; the other three were filmed on the build before it, which differs by the way from Orbit Square to its station.
+- **Not shown:** the other three stones, the Orbital Pulse, touch, gamepad, a second player, a physical phone, a published experience.
+- **Three takes were thrown away:** two had a mistake in the script; in one the town was not drawn yet.
+- **File:** `2027-01-01_GT-M03-S04_1f02c3f_v01_living-world.mp4`, 22.2 MB, SHA-256 `72664923a49f1c05c4b5c25b3da23f2ba55b60f9285fe97db1a60e213a5b81ed`.
+- **Original:** the full-quality takes, their sound and the scripts that repeat them are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

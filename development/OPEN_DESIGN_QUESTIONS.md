@@ -2,6 +2,14 @@
 
 Coisas que apareceram na construção e que **são decisão dos criadores**. Nada daqui foi posto no jogo. Correções técnicas ficam no [backlog](BACKLOG.md).
 
+## Da S04 do MASTER HANDOFF 03 (01/01/2027)
+| # | Pergunta | Hoje | Opções |
+|---|---|---|---|
+| a | **Nomes e frases das seis pedras** | provisórios, escritos pelo executor | manter; vocês escrevem |
+| b | **O que as seis pedras dão juntas** | um título em texto | manter; item cosmético; créditos uma vez |
+| c | **Andar no teto da galeria** | acontece sempre que a cidade vira com a pessoa lá dentro | manter; só para quem tocar numa pedra |
+| d | **Bonded Stores** | tem a SkyLine e um balcão; é a praça mais fraca | deixar como passagem; dar uma atividade |
+
 ## Da S03 do MASTER HANDOFF 03 (01/01/2027)
 | # | Pergunta | Hoje | Opções |
 |---|---|---|---|

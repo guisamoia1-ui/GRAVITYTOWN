@@ -314,6 +314,13 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### MASTER HANDOFF 03, S04 (01/01/2027)
+Escolhas técnicas do executor; nenhuma cria economia, força ou relógio:
+- **D-M03-21, uma pedra só dá registro.** Conta uma vez e não paga. O título é texto no painel. O que uma descoberta dá é decisão de vocês.
+- **D-M03-22, o teto da galeria usa o que já existe.** É o campo VECTOR do Instituto, ligado pelo relógio da cidade. Nenhuma física nova.
+- **D-M03-23, a placa aponta para a entrada do caminho**, não para o lugar em linha reta atravessando casas.
+- **D-M03-24, o portão do porto está fechado e diz isso.** Nenhuma viagem simulada.
+
 ### MASTER HANDOFF 03, S03 (01/01/2027)
 Escolhas técnicas do executor; nenhuma muda vida, dano ou prêmio:
 - **D-M03-16, a pista desenhada é o golpe.** A largura sai da mesma regra que decide o acerto; não há aviso falso.

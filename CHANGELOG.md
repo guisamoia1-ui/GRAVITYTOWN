@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.28.0-master03-s04 — 2027-01-01 (GT-M03-S04, candidata local; aguardando os criadores)
+Razões para ir mais longe, e placas que dizem para onde. Nada de crédito ou força novos; gravidade e relógio não mudaram.
+
+**Added**
+- **Seis pedras de órbita**: a pé, por gancho, por salto com dash e com a gravidade virada. Dão uma linha no índice; as seis, um título em texto.
+- **O teto da galeria inferior**: quando a cidade vira, quem está lá embaixo fica de pé nele.
+- Uma placa em cada uma das 21 praças; mastro em Riggers' Rest; ilhota a oeste de Kite Green; mirante e portão fechado no fim do Long Pier.
+- Caminhos calçados até as estações de SkyLine da praça central e do Instituto.
+
+**Changed**
+- O Exploration Index tem 35 linhas; eram 29.
+- Uma casa da praça central mudou de lugar para abrir o caminho.
+
+**Fixed**
+- A estação da praça central só se alcançava por dentro de uma loja.
+- O gancho não chegava ao telhado da estação de trem.
+
+**Tests:** [relatório](development/qa/GT-M03-S04-QA.md), com a mesma falha conhecida: entregas curtas pagam demais.
+
 ## v0.27.0-master03-s03 — 2027-01-01 (GT-M03-S03, candidata local; aguardando os criadores)
 A luta que se lê. Vida, dano, recompensas, gravidade e relógio não mudaram.
 
