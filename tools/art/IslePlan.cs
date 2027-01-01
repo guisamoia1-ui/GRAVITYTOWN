@@ -211,6 +211,8 @@ public partial class WardPlan
         }
         Here(at[0], at[1], at[2], turn); Dictionary<string, object> o = Said("rock", "True", "look", "way", "skirt", 4.0); double x = foot[0] / 2 + 2, z = foot[1] / 2 + 2; Floor("Hall", -x, x, 0, -z, z, o); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale));
         if (name == "BellTower") Run(new object[] { "live", "TownBell", 0.0, 71.0 * scale, 0.0, 0.0, Said("scale", scale) });
+        if (name == "WaterMill") Run(new object[] { "live", "MillWheel", -9.4, 4.0, -1.5, 90.0, Said("scale", 1.0) });
+        if (name == "WindMast") Run(new object[] { "live", "WindStreamer", 0.0, 36.6 * scale, 0.0, 0.0, Said("scale", scale) });
         if (name == "WindmillSmall") Run(new object[] { "live", "MillSails", 0.0, 11.4 * scale, 4.2 * scale, 0.0, Said("scale", scale) });
     }
 
@@ -437,7 +439,7 @@ public partial class WardPlan
         for (int r = 0; r < Land.Rivers.Count; r++)
         {
             IsleLine l = Land.Rivers[r]; double a = l.Length; while (a > 0 && !Land.LandAt(l.At(a)[0], l.At(a)[2])) a -= 1; double[] p = l.At(a); int c = Land.CellAt(p[0], p[2]); if (c < 0 || Land.WardOf[c] != Id || Land.Inner[c] > 40) continue; IsleCrag by = null; double best = 1e9; foreach (IsleCrag g in Land.Crags) { double dx = g.B[0] - g.A[0], dz = g.B[2] - g.A[2], t = Math.Max(0, Math.Min(1, ((p[0] - g.A[0]) * dx + (p[2] - g.A[2]) * dz) / (dx * dx + dz * dz))), d = Math.Pow(g.A[0] + dx * t - p[0], 2) + Math.Pow(g.A[2] + dz * t - p[2], 2); if (d < best) { best = d; by = g; } }
-            double wide = Land.RiverWide[r]; string what = wide > 26 ? "FallGreat" : wide > 19 ? "FallTwin" : wide > 14 ? "FallStep" : "FallTall"; double own = what == "FallGreat" ? 35 : what == "FallTwin" ? 26 : what == "FallStep" ? 26 : 17, size = Math.Round(Math.Max(0.8, Math.Min(1.25, wide / own)), 2), turn = by == null ? TurnTo(p[3], p[4]) : by.Yaw; Here(p[0], p[1] + 0.35, p[2], turn); Module(what, 0, 0, 3, 0, Said("scale", new object[] { size, 1.0, 1.0 }));
+            double wide = Land.Broad(r, a); string what = wide > 26 ? "FallGreat" : wide > 19 ? "FallTwin" : wide > 14 ? "FallStep" : "FallTall"; double own = what == "FallGreat" ? 35 : what == "FallTwin" ? 26 : what == "FallStep" ? 26 : 17, size = Math.Round(Math.Max(0.8, Math.Min(1.25, wide / own)), 2), turn = by == null ? TurnTo(p[3], p[4]) : by.Yaw; Here(p[0], p[1] + 0.35, p[2], turn); Module(what, 0, 0, 3, 0, Said("scale", new object[] { size, 1.0, 1.0 }));
         }
         foreach (double[] f in Land.Springs) if (Land.WardOf[Land.CellAt(f[0], f[2])] == Id) { Here(f[0], f[1], f[2], f[3]); Module("Fall" + (f[4] == 0 ? "Tall" : f[4] == 1 ? "Twin" : "Step"), 0, 0, 0, 0, null); }
     }

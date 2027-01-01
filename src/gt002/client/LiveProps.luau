@@ -16,11 +16,12 @@ local WardArt = require(script.Parent.WardArt)
 
 local TAG = "LiveProp"
 local SHOW_STUDS = 260
-local SEEN_FROM = { TownBell = 1100 } :: { [string]: number } -- studs: what is large and high is seen from farther
+local SEEN_FROM = { TownBell = 1100, WindStreamer = 420 } :: { [string]: number } -- studs: what is large and high is seen from farther
 local BELL_SWING, BELL_SECONDS = math.rad(26), 2.1 -- the widest it goes, and there and back again
 local BELL_REST = 7.5 -- seconds until nobody sees it move any more
 local BELL_PULL, BELL_AGAIN = 0.9, 0.6 -- seconds in which it is drawn up for its strokes
 local SAIL_SPEED = 0.42 -- radians a second in a steady wind
+local WHEEL_SPEED = 0.5 -- and the wheel of the mill in its race
 
 type Prop = { origin: BasePart, parts: { [BasePart]: CFrame }, folder: Folder, angle: number, speed: number }
 type Mover = (prop: Prop, clock: any, deltaTime: number) -> CFrame -- from the origin
@@ -50,6 +51,21 @@ local movers: { [string]: Mover } = {
 		prop.speed += (wanted - prop.speed) * (1 - math.exp(-0.5 * deltaTime))
 		prop.angle += prop.speed * deltaTime
 		return CFrame.Angles(0, 0, prop.angle)
+	end,
+	-- The wheel of the mill: the water under it turns it, and holds it back a little where a blade enters.
+	MillWheel = function(prop, _, deltaTime)
+		prop.angle += deltaTime * (WHEEL_SPEED + 0.05 * math.sin(prop.angle * 16))
+		return CFrame.Angles(0, 0, prop.angle)
+	end,
+	-- The tails on the mast point where the wind goes, in gusts; they hang down from it, and up when things fall up.
+	WindStreamer = function(prop, clock, deltaTime)
+		local place, now = prop.origin.Position.X, os.clock()
+		local gust = 0.5 + 0.5 * math.sin(now * 0.31 + place) * math.cos(now * 0.13 + place * 3)
+		local hang = (0.34 - 0.3 * gust) * (if clock and clock.phase == "UP" then 1 else -1)
+		prop.speed += ((hang - prop.angle) * 7 - prop.speed * 2.4) * math.min(deltaTime, 1 / 30)
+		prop.angle += prop.speed * math.min(deltaTime, 1 / 30)
+		local turn = 0.5 + 0.35 * math.sin(now * 0.17 + place) + 0.07 * math.sin(now * 1.9)
+		return CFrame.Angles(0, turn, 0) * CFrame.Angles(0.06 * math.sin(now * 2.3), 0, prop.angle + 0.03 * math.sin(now * 2.9))
 	end,
 	-- The hoops of the core lean to the side that pulls, tremble before it changes and swing over with it.
 	InstituteHoops = function(prop, clock, deltaTime)

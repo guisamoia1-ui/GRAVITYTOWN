@@ -10,7 +10,7 @@ STONE = "IvoryStone"
 TAU = 2 * math.pi
 # what each material looks like from afar
 FAR = {"IvoryStone": "#e2d6bd", "WhiteStone": "#eae1cf", "WhiteAshlar": "#d3c8b2", "Ivory": "#ecdfc6", "IvorySand": "#e3cfa9", "BrassMetal": "#c0934a", "CopperMetal": "#a0673c",
-       "EnamelTeal": "#2c5750", "RoofTeal": "#2f7577", "RoofBlue": "#46708a", "Glass": "#8fc4c4", "GlassBelow": "#7fb0a8", "GlassDark": "#33464a", "LampLit": "#ffd98f", "GlowTeal": "#5fe6d4",
+       "EnamelTeal": "#2c5750", "RoofTeal": "#2f7577", "RoofBlue": "#46708a", "RoofMetal": "#44636f", "Glass": "#8fc4c4", "GlassBelow": "#7fb0a8", "GlassDark": "#33464a", "LampLit": "#ffd98f", "GlowTeal": "#5fe6d4",
        "Water": "#3d8088", "Fall": "#cfe4e2", "MarblePaving": "#ddd2c0", "StonePaving": "#c9bda8", "WoodDark": "#6b4a30", "WoodLight": "#a87c4e", "CanvasStripeTeal": "#7fb2ae", "CanvasStripeCopper": "#d3a57e"}
 
 

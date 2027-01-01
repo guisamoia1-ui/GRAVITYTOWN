@@ -9,7 +9,7 @@ public static class Coarse
     const string Suffix = "Mid";
     // The middle distance is for houses and landmarks; street furniture and trees have their own two shapes.
     public static string MidOf(string name) { return Villa.Kinds.ContainsKey(name) || Array.IndexOf(Grand, name) >= 0 ? name + Suffix : null; }
-    static readonly string[] Grand = { "WhitePalace", "GlobeTower", "GravityCrane", "InstitutePortal", "GreatGlasshouse", "GlassDome", "Observatory", "Hangar", "RailStation", "OrbitFountain", "LowerGallery", "Institute", "InstituteHall", "InstituteDecks" };
+    static readonly string[] Grand = { "WhitePalace", "GlobeTower", "GravityCrane", "InstitutePortal", "GardenHouse", "WaterMill", "WorksShed", "CableWorks", "DyeYard", "GreatGlasshouse", "GlassDome", "Observatory", "Hangar", "RailStation", "OrbitFountain", "LowerGallery", "Institute", "InstituteHall", "InstituteDecks" };
     // Rock and houses also have their simplest shape (<Name>.far) for the far end of a large ward.
     public static bool HasEnd(string name) { return (Villa.Kinds.ContainsKey(name) || name.StartsWith("Cliff") || name.StartsWith("RockIslet") || name.StartsWith("Hill")) && Blend.HasFar(name); }
     public static bool Is(string name) { return name.EndsWith(Suffix) && MidOf(name.Substring(0, name.Length - Suffix.Length)) != null; }
