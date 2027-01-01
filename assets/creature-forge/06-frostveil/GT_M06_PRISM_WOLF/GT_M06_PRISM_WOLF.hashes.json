@@ -1,0 +1,26 @@
+{
+ "GT_M06_PRISM_WOLF.anim.cfz": {
+  "bytes": 104456,
+  "sha256": "7982aea71c6efccf272facbbf2e976abaae32937b2c04ac72110a90f8f69ff74"
+ },
+ "GT_M06_PRISM_WOLF.blend": {
+  "bytes": 1754607,
+  "sha256": "1f8be2c98b4286c52cc2afc02d6248e987c9ae77923a958a80475373ee7a7937"
+ },
+ "GT_M06_PRISM_WOLF.json": {
+  "bytes": 57155,
+  "sha256": "280870db492181012ab35db6044396d471837b9d188cf666930eb5347a125d70"
+ },
+ "GT_M06_PRISM_WOLF.lod0.cfz": {
+  "bytes": 289602,
+  "sha256": "09212d39750e44e950bf1649cce79116fa9c8d202f88a8b7bb5253c4fe08232c"
+ },
+ "GT_M06_PRISM_WOLF.lod1.cfz": {
+  "bytes": 170390,
+  "sha256": "4772ab48315819cdb3cb1929a137c962ba1401188c5728dc815f2fafeab1fc69"
+ },
+ "GT_M06_PRISM_WOLF.lod2.cfz": {
+  "bytes": 75297,
+  "sha256": "004372a314432e52fc3434d183b577ce49dff79d636cd9bd9aa0169dcb6de605"
+ }
+}

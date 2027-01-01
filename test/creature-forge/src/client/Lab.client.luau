@@ -11,6 +11,7 @@ local Sites = require(Shared:WaitForChild("Sites"))
 local Modules = script.Parent:WaitForChild("Modules")
 local Director = require(Modules:WaitForChild("Director"))
 local Effects = require(Modules:WaitForChild("Effects"))
+local Lift = require(Modules:WaitForChild("Lift"))
 local Mood = require(Modules:WaitForChild("Mood"))
 local Panel = require(Modules:WaitForChild("Panel"))
 local Puppet = require(Modules:WaitForChild("Puppet"))
@@ -18,12 +19,12 @@ local Puppet = require(Modules:WaitForChild("Puppet"))
 local remote = ReplicatedStorage:WaitForChild("CreatureForgeLabRequest") :: RemoteEvent
 local boards = workspace:WaitForChild("CF_Sites")
 
-type One = { site: Sites.Site, board: Instance, puppet: any, effects: any, distance: number }
+type One = { site: Sites.Site, board: Instance, puppet: any, effects: any, lift: any, distance: number }
 local all: { One } = {}
 for _, site in Sites.list do
 	local board = boards:FindFirstChild(site.id) or (ReplicatedStorage.CreatureForgeData:FindFirstChild(site.creature) and boards:WaitForChild(site.id, 20))
 	if board then
-		table.insert(all, { site = site, board = board, puppet = nil, effects = nil, distance = math.huge })
+		table.insert(all, { site = site, board = board, puppet = nil, effects = nil, lift = nil, distance = math.huge })
 	end
 end
 
@@ -55,9 +56,15 @@ panel = Panel.new(function(action: string, id: any?, extra: any?)
 		remote:FireServer(action, id, extra)
 	end
 end)
-remote.OnClientEvent:Connect(function(what: string, _id: string, ok: boolean, why: string)
+remote.OnClientEvent:Connect(function(what: string, id: string, ok: boolean, why: any, slot: number?)
 	if what == "Attack" then
 		panel.answer(ok, why)
+	elseif what == "Lift" then
+		for _, one in all do
+			if one.site.id == id then
+				Lift.carry(one.site, why, slot or 0)
+			end
+		end
 	end
 end)
 UserInputService.InputBegan:Connect(function(input, handled)
@@ -97,8 +104,13 @@ RunService.PreRender:Connect(function(dt)
 		if d < load and not one.puppet then
 			one.puppet = Puppet.new(one.site, one.board)
 			one.effects = Effects.new(one.puppet)
+			one.lift = Lift.new(one.site, one.puppet)
 		elseif d > load * 1.25 and one.puppet then
 			one.effects:destroy()
+			if one.lift then
+				one.lift:destroy()
+				one.lift = nil
+			end
 			one.puppet:destroy()
 			one.puppet, one.effects = nil, nil
 		end
@@ -107,6 +119,9 @@ RunService.PreRender:Connect(function(dt)
 		local puppet = one.puppet
 		if puppet then
 			puppet:update(now, dt)
+			if one.lift then
+				one.lift:update()
+			end
 			puppet:detail((watch - puppet.root.Position).Magnitude)
 			local calm = calmChoice or one.board:GetAttribute("Fast") == true
 			shake = math.max(shake, one.effects:update(calm, one.distance))

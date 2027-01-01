@@ -2,7 +2,8 @@
 -- Director: films one creature after another for the proofs, always with the same shots. Only for captures: it runs when
 -- somebody writes `workspace:SetAttribute("CF_Film", "GT_CF_...|GT_CF_...,FULL")` on this client, and it gives the camera back.
 -- Studio records 30 seconds at most, so it waits for `CF_Roll` once everything is loaded, and there are three reels: FULL and
--- FAST (sleep, discovery, awake) and MOVES (walk, attack preview, stagger, open core).
+-- FAST (sleep, discovery, awake) and MOVES (walk, attack preview, stagger, open core). PULSE is FULL once more for a site with
+-- a gravity pulse, with the opt-in of this player switched on and the camera beside the one who is lifted.
 -- The character really walks into range, so the film shows the trigger by proximity and not a button.
 
 local Players = game:GetService("Players")
@@ -19,9 +20,10 @@ local function say(text: string)
 	workspace:SetAttribute("CF_FilmState", text)
 end
 
-local function box(info: any, clip: string, perched: boolean): (Vector3, Vector3)
+local function box(info: any, clip: string, site: any): (Vector3, Vector3)
 	local b = info.bounds.swept[clip]
-	if not b or (info.bounds.active.hi[2] < 20 and not perched) then -- the small ones: the body alone, without the tree or the mound it left
+	local perched = site.lens ~= nil
+	if not b or site.lift or (info.bounds.active.hi[2] < 20 and not perched) then -- the small ones: the body alone, without the tree or the mound it left
 		b = info.bounds.active
 	end
 	local lo, hi = Vector3.new(b.lo[1], b.lo[2], b.lo[3]), Vector3.new(b.hi[1], b.hi[2], b.hi[3])
@@ -41,6 +43,7 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 	local root = character.PrimaryPart :: BasePart
 	local site, board = one.site, one.board
 	local fast = mode == "FAST"
+	local lifted = mode == "PULSE" and site.lift ~= nil
 	local function ask(action: string, extra: any?)
 		remote:FireServer(action, site.id, extra)
 		task.wait(0.15)
@@ -70,13 +73,16 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 	if (board:GetAttribute("Fast") == true) ~= fast then
 		ask("Fast")
 	end
+	if (Players.LocalPlayer:GetAttribute("CF_Pulse") == true) ~= lifted then
+		ask("Pulse")
+	end
 	say(`{site.id} loaded`)
 	repeat
 		task.wait()
 	until workspace:GetAttribute("CF_Roll") == site.id
 	workspace:SetAttribute("CF_Roll", nil)
 	local info = one.puppet.info
-	local _, whole = box(info, "ReadyIdle", site.lens ~= nil)
+	local _, whole = box(info, "ReadyIdle", site)
 	local height = math.max(whole.Y, 6)
 	local aim = CFrame.new()
 	local shot: (number) -> (Vector3, Vector3, number)
@@ -112,6 +118,16 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 		repeat
 			task.wait(0.05)
 			local state = board:GetAttribute("State")
+			if lifted and not turned and state == "EMERGE" then
+				turned = true
+				local back = root.Position
+				take(function(t) -- goes round to the side, then stays with the one who floats
+					local k = math.clamp(t / 1.4, 0, 1)
+					k = k * k * (3 - 2 * k)
+					back = back:Lerp(root.Position, 0.12)
+					return back + side:Lerp(Vector3.new(30, 9, 34), k), (site.at + goal):Lerp(back + Vector3.new(-14, 13, -44), k), 70
+				end)
+			end
 			if site.side ~= 0 and not turned and (state == "OMEN" or state == "EMERGE") then
 				turned = true -- it comes out sideways: in the second half the eye follows its head
 				local whole = info.clips.Reveal.seconds * (if fast then 1 / 1.6 else 1)
@@ -142,7 +158,7 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 		until state == "READY" or os.clock() > limit
 	end
 	say(`{site.id} {mode} ready`)
-	local middle, size = box(info, "ReadyIdle", site.lens ~= nil)
+	local middle, size = box(info, "ReadyIdle", site)
 	local lens = if site.commit then 75 else 50 -- between the trees there is less room
 	local far = fit(size, lens) + (if site.commit then 0 else size.Z * 0.35)
 	if moves and not site.commit then

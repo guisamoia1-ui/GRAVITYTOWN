@@ -1,0 +1,26 @@
+{
+ "GT_B06_GLACIAL_BEHEMOTH.anim.cfz": {
+  "bytes": 223774,
+  "sha256": "a11e88bf39f51d2114bac94414aaeaff08e03b1d99b2d06536385f39d3d80d88"
+ },
+ "GT_B06_GLACIAL_BEHEMOTH.blend": {
+  "bytes": 4488038,
+  "sha256": "1099a79f3fda5bf8a88aab99011a4dc33bb9519b0656d78ed87be80421bf5fc3"
+ },
+ "GT_B06_GLACIAL_BEHEMOTH.json": {
+  "bytes": 107971,
+  "sha256": "88f29f27c803a47bad5b9e2bbbdc308baba31f6d9a6d2e9f0952372c734c529d"
+ },
+ "GT_B06_GLACIAL_BEHEMOTH.lod0.cfz": {
+  "bytes": 849748,
+  "sha256": "c1f415b86e20061dc4e4922ba6c55821eba3ba674ada09b3c8a381adcd1f7500"
+ },
+ "GT_B06_GLACIAL_BEHEMOTH.lod1.cfz": {
+  "bytes": 374112,
+  "sha256": "894005192b1de020811345d94ba9cd5069321199e8d99f81154d78552cd58004"
+ },
+ "GT_B06_GLACIAL_BEHEMOTH.lod2.cfz": {
+  "bytes": 152350,
+  "sha256": "679f4d5b2f1bf5b3a78e8b4a4164af6c9a7d8ef31867c1f59ace6697c4baf0c9"
+ }
+}

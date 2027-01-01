@@ -26,7 +26,8 @@ end
 for region in Sites.REGIONS do
 	local centre = Vector3.new((region - 1) * Sites.SPACING, 0, 40)
 	local color = COLORS[region]
-	block("Floor", Vector3.new(700, 8, 620), CFrame.new(centre - Vector3.new(0, 4, 0)), color, MATERIALS[region])
+	local deep = if region == 6 then 760 else 620 -- the snow field of the Behemoth is longer
+	block("Floor", Vector3.new(700, 8, deep), CFrame.new(centre - Vector3.new(0, 4, (deep - 620) / 2)), color, MATERIALS[region])
 end
 for _, site in Sites.list do
 	if ReplicatedStorage.CreatureForgeData:FindFirstChild(site.creature) then
@@ -35,6 +36,17 @@ for _, site in Sites.list do
 		for a = -60, 60, 12 do
 			local r = math.rad(a)
 			block("Range", Vector3.new(site.range * 0.1, 0.12, 0.5), CFrame.new(site.at + Vector3.new(math.sin(r), 0, math.cos(r)) * site.range) * CFrame.Angles(0, r, 0) * CFrame.new(0, 0.03, 0), Color3.fromRGB(214, 174, 96), Enum.Material.SmoothPlastic).CanCollide = false
+		end
+		local lift = site.lift
+		if lift then -- the ledge where the pulse sets people down, open on every side, with a ramp down to the snow
+			local top, size = site.at + lift.to, lift.ledge
+			local stone, gold = Color3.fromRGB(122, 136, 154), Color3.fromRGB(214, 174, 96)
+			block("Ledge", size, CFrame.new(top - Vector3.new(0, size.Y / 2, 0)), stone, Enum.Material.Slate)
+			block("LedgeRim", Vector3.new(size.X + 0.8, 0.4, size.Z + 0.8), CFrame.new(top - Vector3.new(0, 0.5, 0)), gold, Enum.Material.SmoothPlastic)
+			block("LedgePillar", Vector3.new(size.X * 0.5, lift.to.Y - size.Y, size.Z * 0.5), CFrame.new(top - Vector3.new(0, (lift.to.Y + size.Y) / 2, 0)), stone, Enum.Material.Slate)
+			local slope = math.rad(28)
+			local long = lift.to.Y / math.sin(slope)
+			block("LedgeRamp", Vector3.new(14, 1.4, long + 2), CFrame.new(top + Vector3.new(0, 0, size.Z / 2)) * CFrame.Angles(slope, 0, 0) * CFrame.new(0, -0.7, long / 2), stone, Enum.Material.Slate)
 		end
 		block("Start", Vector3.new(0.2, 9, 9), CFrame.new(site.at + Vector3.new(0, 0, site.start)) * CFrame.Angles(0, 0, math.rad(90)), tint, Enum.Material.SmoothPlastic, Enum.PartType.Cylinder).CanCollide = false
 	end

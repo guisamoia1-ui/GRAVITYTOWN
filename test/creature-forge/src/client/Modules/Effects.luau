@@ -26,8 +26,10 @@ local KINDS: { [string]: Kind } = {
 
 -- One distant stroke of lightning: a broken line of light and a glow behind it. Never twice in a row, never in reduced mode.
 type Bolt = { clip: string, from: number, to: number, socket: string, size: number, parts: { Part }, shape: { CFrame }, glow: ParticleEmitter, lit: boolean }
+-- A gravity pulse: rings of light that run out over the ground and rise, each made of four curved beams.
+type Pulse = { clip: string, from: number, to: number, socket: string, size: number, part: Part, rings: { { points: { Attachment }, beams: { Beam } } }, lit: boolean }
 type Source = { clip: string, from: number, to: number, socket: string, part: Part, emitter: ParticleEmitter, rate: number }
-export type Effects = typeof(setmetatable({} :: { puppet: any, folder: Folder, sources: { Source }, bolts: { Bolt }, lamps: { { light: PointLight, part: Part, socket: string, channel: string, power: number } }, last: number, clip: string, shakes: { { at: number, power: number } } }, Effects))
+export type Effects = typeof(setmetatable({} :: { puppet: any, folder: Folder, sources: { Source }, bolts: { Bolt }, pulses: { Pulse }, lamps: { { light: PointLight, part: Part, socket: string, channel: string, power: number } }, last: number, clip: string, shakes: { { at: number, power: number } } }, Effects))
 
 local function anchor(folder: Instance, name: string): Part
 	local part = Instance.new("Part")
@@ -72,15 +74,66 @@ local function stroke(folder: Instance, clip: string, f: any): Bolt
 	return { clip = clip, from = f.t, to = f.t + f.seconds, socket = f.socket, size = size, parts = parts, shape = shape, glow = glow, lit = false }
 end
 
+local CIRCLE = 0.5523 -- of the radius: the handles with which four curves make a circle
+
+local function pulse(folder: Instance, clip: string, f: any): Pulse
+	local part = anchor(folder, `{clip}_pulse`)
+	local rings = {}
+	for i = 1, 4 do
+		local points, beams = {}, {}
+		for q = 0, 3 do
+			local point = Instance.new("Attachment")
+			point.CFrame = CFrame.Angles(0, -math.pi / 2 * q, 0) * CFrame.Angles(0, -math.pi / 2, 0)
+			point.Parent = part
+			table.insert(points, point)
+		end
+		for q = 1, 4 do
+			local beam = Instance.new("Beam")
+			beam.Attachment0, beam.Attachment1 = points[q], points[q % 4 + 1]
+			beam.Color = ColorSequence.new(Color3.fromHex(f.color or "#7ADBE9"))
+			beam.LightEmission, beam.LightInfluence, beam.Brightness = 0.6, 0, 1.2
+			beam.FaceCamera, beam.Segments, beam.Enabled = true, 14, false
+			beam.Parent = part
+			table.insert(beams, beam)
+		end
+		rings[i] = { points = points, beams = beams }
+	end
+	return { clip = clip, from = f.t, to = f.t + f.seconds, socket = f.socket, size = f.size, part = part, rings = rings, lit = false }
+end
+
+local function spread(p: Pulse, t: number, calm: boolean)
+	local whole = math.clamp((t - p.from) / (p.to - p.from), 0, 1)
+	for i, ring in p.rings do
+		local k = math.clamp(whole * 1.6 - (i - 1) * 0.2, 0, 1)
+		local on = k > 0 and k < 1 and (i == 1 or not calm)
+		local r = p.size * (1 - (1 - k) ^ 2)
+		local high = p.size * 0.03 * k * k * i
+		for q, point in ring.points do
+			local a = -math.pi / 2 * (q - 1)
+			point.Position = Vector3.new(math.cos(a) * r, high, math.sin(a) * r)
+		end
+		local clear = NumberSequence.new(1 - (if calm then 0.3 else 0.6) * math.sin(math.pi * math.sqrt(k)))
+		for _, beam in ring.beams do
+			beam.Enabled = on
+			beam.CurveSize0, beam.CurveSize1 = r * CIRCLE, r * CIRCLE
+			beam.Width0, beam.Width1 = p.size * 0.007, p.size * 0.007
+			beam.Transparency = clear
+		end
+	end
+end
+
 function Effects.new(puppet: any): Effects
 	local folder = Instance.new("Folder")
 	folder.Name = "Effects"
 	folder.Parent = puppet.board
-	local self = setmetatable({ puppet = puppet, folder = folder, sources = {}, bolts = {}, lamps = {}, last = 0, clip = "", shakes = {} }, Effects) :: any
+	local self = setmetatable({ puppet = puppet, folder = folder, sources = {}, bolts = {}, pulses = {}, lamps = {}, last = 0, clip = "", shakes = {} }, Effects) :: any
 	for clip, list in puppet.info.fx or {} do
 		for _, f in list do
 			if f.kind == "bolt" then
 				table.insert(self.bolts, stroke(folder, clip, f))
+				continue
+			elseif f.kind == "pulse" then
+				table.insert(self.pulses, pulse(folder, clip, f))
 				continue
 			end
 			local kind = KINDS[f.kind]
@@ -154,6 +207,17 @@ function Effects.update(self: Effects, calm: boolean, distance: number): number
 			end
 		end
 		b.lit = on
+	end
+	for _, p in self.pulses do
+		local on = p.clip == clip and t >= p.from and t <= p.to
+		if on and not p.lit then
+			local place = puppet:socket(p.socket)
+			p.part.CFrame = CFrame.new(if place then place.Position else Vector3.zero) * puppet.root.Rotation
+		end
+		if on or p.lit then
+			spread(p, if on then t else p.to, calm)
+		end
+		p.lit = on
 	end
 	for _, l in self.lamps do
 		local place = puppet:socket(l.socket)

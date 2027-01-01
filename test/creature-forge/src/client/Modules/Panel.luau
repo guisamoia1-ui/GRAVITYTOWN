@@ -8,7 +8,7 @@ local Panel = {}
 
 local WORDS = {
 	play = "Play reveal", commit = "Cross threshold", reset = "Reset", fast = "FAST", full = "FULL", field = "Field", walk = "Walk", action = "Attack preview", look = "Look around", stagger = "Stagger", core = "Core",
-	attack = "Voluntary attack (F)", index = "Index", far = "Visit (out of range)", near = "Visit (in range)", nextSite = "Next creature", proxies = "Proxies", hide = "Hide (H)",
+	attack = "Voluntary attack (F)", index = "Index", far = "Visit (out of range)", near = "Visit (in range)", nextSite = "Next creature", proxies = "Proxies", pulseOff = "Gravity pulse: dummy only", pulseOn = "Gravity pulse: lifts me", hide = "Hide (H)",
 	PREPARED = "PREPARED", NOT_YET = "NOT YET", UNKNOWN = "UNKNOWN",
 	level = "Recommended level: to be defined", mock = "LAB MOCK · no damage, no AI",
 	refused_NOT_READY = "It is not ready: nothing happens.", refused_NO_TARGET = "You did not aim at it.", refused_NOT_YET = "Not yet: your index is not ready. It ignores you.", refused_UNKNOWN = "Unknown creature: discover it first. It ignores you.",
@@ -91,6 +91,9 @@ function Panel.new(send: (string, any?, any?) -> ())
 	button(WORDS.stagger, act("Demo", "Stagger"))
 	local core = button(WORDS.core, act("Demo", "Core"))
 	local field = button(WORDS.field, act("Field"))
+	local pulse = button(WORDS.pulseOff, function()
+		send("Pulse")
+	end)
 	button(WORDS.proxies, act("Proxies"))
 	local index = button(WORDS.index, function()
 		self.index = self.index % 3 + 1
@@ -115,6 +118,8 @@ function Panel.new(send: (string, any?, any?) -> ())
 		fast.Text = if board:GetAttribute("Fast") then WORDS.fast else WORDS.full
 		field.Text = `{WORDS.field}: {board:GetAttribute("Field")}`
 		commit.Visible = s == "WATCHING"
+		pulse.Visible = current.lift ~= nil
+		pulse.Text = if Players.LocalPlayer:GetAttribute("CF_Pulse") then WORDS.pulseOn else WORDS.pulseOff
 		core.Visible = puppet ~= nil and puppet.info.clips.CoreOpen ~= nil
 		local mine = Players.LocalPlayer:GetAttribute("CF_Index") or "UNKNOWN"
 		index.Text = `{WORDS.index}: {(WORDS :: any)[mine]}`

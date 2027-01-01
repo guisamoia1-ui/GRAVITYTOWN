@@ -4,6 +4,8 @@
 
 local Sites = {}
 
+-- Studs from the middle of the site. The ledge is a prop of this lab, with a ramp down: the way out is always open.
+export type Lift = { from: Vector3, to: Vector3, ledge: Vector3, peak: number, seconds: number, radius: number }
 export type Site = {
 	id: string, creature: string, region: number, boss: boolean, title: string, home: string, hint: string,
 	at: Vector3, range: number, start: number, commit: { at: Vector3, size: Vector3 }?, walk: number, field: string, mood: string,
@@ -11,6 +13,7 @@ export type Site = {
 	turn: number, -- degrees about the vertical: which side of the creature the visitor meets
 	side: number, -- studs: how far the creature stands to the right of the line that the visitor walks
 	lens: number?, -- degrees of view that the film of this site needs
+	lift: Lift?, -- where the pulse of this creature puts a dummy, and a player who asked for it
 }
 
 Sites.REGIONS = { "Gravity Town", "Verdant Crown", "Azure Sanctum", "Sunfall", "Tempest Veil", "Frostveil" }
@@ -40,7 +43,8 @@ add(4, false, "GT_M04_SOLAR_LIZARD", "GT_CF_M04_GLASS_VEIN", "Solar Glass Lizard
 add(5, true, "GT_B05_STORM_RAKER", "GT_CF_B05_FOUR_FINS_PERCH", "Storm Raker", "The wind turns around it: lean with the flow.", 0, -30, 150, 210, 120)
 add(5, false, "GT_M05_RIFT_HAWK", "GT_CF_M05_WINGED_STONE", "Rift Hawk", "It falls upward from its rock.", -230, 120, 30, 46, 18, nil, nil, Vector3.new(4, 10, 0), nil, nil, 52)
 add(5, false, "GT_M05_CRAG_CRAWLER", "GT_CF_M05_LILAC_RIDGE", "Crag Crawler", "Its hooks hold on any normal.", 230, 120, 26, 42, 12)
-add(6, true, "GT_B06_GLACIAL_BEHEMOTH", "GT_CF_B06_SLEEPING_GLACIER", "Glacial Behemoth", "Its pulse turns the world upside down.", 0, 0, 100, 160, 85)
+add(6, true, "GT_B06_GLACIAL_BEHEMOTH", "GT_CF_B06_SLEEPING_GLACIER", "Glacial Behemoth", "Its pulse turns the world upside down.", 0, -70, 180, 245, 85)
+list[#list].lift = { from = Vector3.new(-30, 2.4, 152), to = Vector3.new(-96, 26, 168), ledge = Vector3.new(34, 2, 26), peak = 34, seconds = 5.6, radius = 200 }
 add(6, false, "GT_M06_PRISM_WOLF", "GT_CF_M06_PRISM_DRIFT", "Prism Wolf", "It steps where the mirror steps.", -230, 120, 30, 46, 15)
 add(6, false, "GT_M06_FROST_BORER", "GT_CF_M06_FROST_HEAVE", "Frost Borer", "It digs toward either ground.", 230, 120, 26, 42, 11)
 

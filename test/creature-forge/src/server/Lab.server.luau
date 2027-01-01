@@ -29,7 +29,7 @@ folder.Parent = workspace
 
 type Live = {
 	site: Sites.Site, state: Encounter.State, spec: Encounter.Spec, board: Folder, info: any, skeleton: Tracks.Skeleton, blob: buffer,
-	proxies: { { part: Part, joint: number, offset: CFrame, solid: boolean } }, pose: Tracks.Pose, joints: { CFrame }, walk: Tracks.Walk?, size: number, field: string, eye: Vector3,
+	proxies: { { part: Part, joint: number, offset: CFrame, solid: boolean } }, pose: Tracks.Pose, joints: { CFrame }, walk: Tracks.Walk?, size: number, field: string, eye: Vector3, pulsed: number,
 }
 local live: { Live } = {}
 
@@ -60,7 +60,7 @@ local function start(site: Sites.Site, data: Instance)
 	local size = info.size.studs[1]
 	local one: Live = {
 		site = site, state = Encounter.new(workspace:GetServerTimeNow()), spec = spec, board = board, info = info, skeleton = skeleton,
-		blob = Codec.open(data, "anim"), proxies = {}, pose = Tracks.pose(skeleton), joints = {}, walk = nil, size = math.max(size, info.size.studs[3]), field = site.field, eye = Vector3.new(0, size * 0.6, 0),
+		blob = Codec.open(data, "anim"), proxies = {}, pose = Tracks.pose(skeleton), joints = {}, walk = nil, size = math.max(size, info.size.studs[3]), field = site.field, eye = Vector3.new(0, size * 0.6, 0), pulsed = 0,
 	}
 	if info.step and clips.Locomotion then
 		one.walk = Tracks.walk(info.step, site.walk)
@@ -200,6 +200,31 @@ local function teleport(player: Player, place: Vector3, look: Vector3)
 	end
 end
 
+-- The gravity pulse: once in each discovery it lifts the players who asked for it and stand inside it. Nobody else.
+local function lift(one: Live, now: number)
+	local plan, s = one.site.lift, one.state
+	if not plan or s.clip ~= "Reveal" or one.pulsed == s.cycle then
+		return
+	end
+	local start = Tracks.mark(one.info.clips.Reveal, "PULSE_START")
+	local t = (now - s.epoch) * s.rate
+	if not start or t < start then
+		return
+	end
+	one.pulsed = s.cycle
+	if t > start + 1 then
+		return
+	end
+	local slot = 0
+	for _, player in Players:GetPlayers() do
+		local part = player:GetAttribute("CF_Pulse") == true and head(player)
+		if part and ((part.Position - one.site.at) * Vector3.new(1, 0, 1)).Magnitude <= plan.radius then
+			remote:FireClient(player, "Lift", one.site.id, true, s.rate, slot % 3 - 1)
+			slot += 1
+		end
+	end
+end
+
 local last: { [Player]: number } = {}
 remote.OnServerEvent:Connect(function(player: Player, action: any, id: any, extra: any)
 	local clock = os.clock()
@@ -211,6 +236,9 @@ remote.OnServerEvent:Connect(function(player: Player, action: any, id: any, extr
 		if table.find(INDEX, id) then
 			player:SetAttribute("CF_Index", id)
 		end
+		return
+	elseif action == "Pulse" then
+		player:SetAttribute("CF_Pulse", player:GetAttribute("CF_Pulse") ~= true)
 		return
 	end
 	local one: Live? = nil
@@ -299,6 +327,7 @@ RunService.Heartbeat:Connect(function(dt)
 			if Encounter.step(one.state, one.spec, now, observers(one, params)) then
 				publish(one)
 			end
+			lift(one, now)
 		end
 	end
 	if sinceProxy >= PROXY_STEP then

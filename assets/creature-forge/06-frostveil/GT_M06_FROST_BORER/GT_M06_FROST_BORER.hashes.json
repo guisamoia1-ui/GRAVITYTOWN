@@ -1,0 +1,26 @@
+{
+ "GT_M06_FROST_BORER.anim.cfz": {
+  "bytes": 88531,
+  "sha256": "be7adaf01de7e3cf1179ca3d1fac83b58b53afbfa00a71dca314466a3037a35d"
+ },
+ "GT_M06_FROST_BORER.blend": {
+  "bytes": 1391378,
+  "sha256": "5f4c1f8e9c355835cf6c24a919691d2dcedf30808c0f1e813a6362ca08f2700b"
+ },
+ "GT_M06_FROST_BORER.json": {
+  "bytes": 42340,
+  "sha256": "2caa11771d0d80da5f5f78f241a578b90307d35886ecaa6b4b8459fa2e612d2e"
+ },
+ "GT_M06_FROST_BORER.lod0.cfz": {
+  "bytes": 235485,
+  "sha256": "d075ce35cc34b8254627b6d4b4a784f7a242e80a8113b1ab90e36eb120a5283c"
+ },
+ "GT_M06_FROST_BORER.lod1.cfz": {
+  "bytes": 116649,
+  "sha256": "6a3c5539b11187054387b5cbbf123e00c33d4349162c1fabf637cf422408dfb8"
+ },
+ "GT_M06_FROST_BORER.lod2.cfz": {
+  "bytes": 55559,
+  "sha256": "ec595006cc8c3e7a1c0859e418cfb7a7ccda853351493a303240eaa1408e0488"
+ }
+}
