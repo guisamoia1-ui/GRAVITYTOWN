@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.24.0-master03-s00 — 2026-12-31 (GT-M03-S00, candidata local; aguardando os criadores)
+Diagnóstico da GT-RESET-03 e acabamento visual da Ilha 1. Física, relógio, contas, preços, textos e colisões não mudaram.
+
+**Added**
+- **[MASTER-PROGRESSION](development/MASTER-PROGRESSION.md)**, o registro que diz qual é a próxima etapa do plano mestre.
+- **Mar de nuvens sob o Gravity Institute**, no lugar de rocha e grama.
+- Estandartes, glicínias, bancas, mesas e flores na arcada da chegada.
+
+**Changed**
+- Luz ambiente mais clara e quente; pedra mais polida; céu de azul mais leve.
+- Piso das praças grandes em anéis de pedra e bronze.
+
+**Fixed**
+- Lâmpadas, vitrais e setas da ilha inteira pareciam apagados: o motor não deixa brilhar uma peça com textura.
+- `check-walks` parava com erro desde a GT-RESET-01.
+
+**Tests:** [relatório](development/qa/GT-M03-S00-QA.md), com a mesma falha conhecida: entregas curtas pagam demais. O engasgo de 2 s da entrada aparece também num lugar vazio: é do Studio.
+
 ## v0.23.0-living-island — 2026-12-31 (GT-RESET-03, candidata local; aguardando os criadores)
 A primeira ilha ganhou motivos para sair do caminho. Física, relógio, contas, preços e pesos do Gravity Index não mudaram.
 

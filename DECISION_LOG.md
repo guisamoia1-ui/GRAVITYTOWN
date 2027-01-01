@@ -314,6 +314,13 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### MASTER HANDOFF 03, S00 (31/12/2026)
+Escolhas técnicas do executor, sem mudar planta, regra ou identidade.
+- **D-M03-01, as nuvens do Instituto são uma malha só, sem colisão.** Partículas pesariam mais e sumiriam em gráfico baixo. Quem cai continua caindo.
+- **D-M03-02, o que emite luz não leva textura.** O motor escurece uma peça com as duas coisas. A cor vem da própria malha.
+- **D-M03-03, o limite de peso por bairro fica.** As nuvens é que emagreceram para caber.
+- **D-M03-04, o engasgo de 2 s da entrada é do cliente de teste do Studio.** Um lugar vazio tem o mesmo. Volta a ser medido no jogo publicado.
+
 ### GT-RESET-03, Ilha Viva (31/12/2026)
 Escolhas técnicas do executor dentro do documento e das pranchas da GT-RESET-03. O que é produto está em [perguntas em aberto](development/OPEN_DESIGN_QUESTIONS.md).
 - **D-RESET03-01, três massas com cinco ligações largas.** Responde ao pedido da prancha sem cortar os caminhos a pé de que bairros e contratos dependem.

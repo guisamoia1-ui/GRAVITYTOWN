@@ -22,6 +22,7 @@ Nenhuma destas é apagada, renomeada ou refeita. Uma correção gera outra build
 | Q · R | sem arquivo próprio | GT-W01 · GT-W02 | `46e350a` · `8208861` | não gerados à parte | só no Git (D-FAST-02) |
 | **S** | `GravityTown-GTW03-preview.zip` → `GravityTown-GTW03-preview.rbxlx` | GT-W03, com Q e R | `a19480f` | lugar `ed61ebf0fc2b1c13d60a308b71aa785e95ba5abdbe72b05d4b7a76c8b4ecc491` · ZIP `a6d2123d683b7cf005501a2156ab373882650e15464a7ba10dcdf89c7533dd3d` | candidata local: as duas cidades e The Divide |
 | **T1** | `GravityTown-GTB01-T1-preview.zip` → `GravityTown-GTB01-T1-preview.rbxlx` | GT-B01 / T1 | `9af3850` | lugar `23098ac5ca2c039dd01444d51bc189bf1b916a39b97ad596c65080a4792539ec` · ZIP `7541477c921dab66e7856752f608802401db470b134dfd72ddfc1c8a442573e7` | candidata local, para o playtest da T1 |
+| **GT-M03-S00** | `GravityTown-GTM03S00-preview.zip` → `GravityTown-GTM03S00-preview.rbxlx` | MASTER HANDOFF 03, S00 | `abfed41` | lugar `6840f6c817131d5a1b8a3cfb94756aed4dc828e458ffc75c032980b464f86a30` · ZIP `08911946b66fb53ec564912b5dd46cb0b794ea40020da1c35e9e429e56cb606b` | candidata local: a GT-RESET-03 com nuvens sob o Instituto, luzes acesas e chegada refeita. **Sem Downtown e The Divide** |
 | **GT-RESET-03** | `GravityTown-GTRESET03-preview.zip` → `GravityTown-GTRESET03-preview.rbxlx` | GT-RESET-03 | `c004c42` | lugar `fe7735c65dd35b4e2d8f76202f862814b9575421c575a40c6776aa07c66e6b90` · ZIP `6be132983e991e7b20e71085709bd6576f9c71e4faf38b1b90393c58041a6913` | candidata local: Ilha Viva, com três massas, Instituto adaptável, galeria, telhados, Pulso Orbital e índice de exploração. **Sem Downtown e The Divide** |
 | **GT-RESET-02** | `GravityTown-GTRESET02-preview.zip` → `GravityTown-GTRESET02-preview.rbxlx` | GT-RESET-02 | `e170759` | lugar `47df48cb820a6ddb57075c9cc542082f80c5566ae77c7d59f11f7ff00caedc34` · ZIP `a8eb2e89bf934ac10b8727cc73b6e5246a8d3de9f6a6733340a4a1c9d341e6d1` | candidata local: a primeira ilha remodelada em anel, Instituto aberto e céu próprio. **Sem Downtown e The Divide** |
 | **GT-RESET-01** | `GravityTown-GTRESET01-preview.zip` → `GravityTown-GTRESET01-preview.rbxlx` | GT-RESET-01 | `2aa8af8` | lugar `ec722aaedb24579f126fd5da6e46363ece9e2d686e11bbe17046e7bcf0b51991` · ZIP `f352131d5ec909530e7bdc018aed05e5ccf39d6d4ed7975393176479f6f6ba37` | candidata local: a primeira ilha inteira, Instituto, Primeira Ascensão, Gravity Party e guardião. **Sem Downtown e The Divide** |
@@ -38,6 +39,8 @@ O lugar passou de 104,8 MB, o limite do GitHub por arquivo. O repositório guard
 | `GravityTown-GTW03-preview.zip` (Deflate, .NET `ZipFile`, nível Optimal) | 32.848.199 | `a6d2123d683b7cf005501a2156ab373882650e15464a7ba10dcdf89c7533dd3d` |
 | `GravityTown-GTB01-T1-preview.rbxlx` | 80.196.107 | `23098ac5ca2c039dd01444d51bc189bf1b916a39b97ad596c65080a4792539ec` |
 | `GravityTown-GTB01-T1-preview.zip` (mesmo método) | 20.001.421 | `7541477c921dab66e7856752f608802401db470b134dfd72ddfc1c8a442573e7` |
+| `GravityTown-GTM03S00-preview.rbxlx` | 88.098.525 | `6840f6c817131d5a1b8a3cfb94756aed4dc828e458ffc75c032980b464f86a30` |
+| `GravityTown-GTM03S00-preview.zip` (mesmo método) | 31.910.105 | `08911946b66fb53ec564912b5dd46cb0b794ea40020da1c35e9e429e56cb606b` |
 | `GravityTown-GTRESET03-preview.rbxlx` | 86.580.029 | `fe7735c65dd35b4e2d8f76202f862814b9575421c575a40c6776aa07c66e6b90` |
 | `GravityTown-GTRESET03-preview.zip` (mesmo método) | 31.336.584 | `6be132983e991e7b20e71085709bd6576f9c71e4faf38b1b90393c58041a6913` |
 | `GravityTown-GTRESET02-preview.rbxlx` | 82.514.211 | `47df48cb820a6ddb57075c9cc542082f80c5566ae77c7d59f11f7ff00caedc34` |
@@ -51,7 +54,7 @@ O lugar passou de 104,8 MB, o limite do GitHub por arquivo. O repositório guard
 | `GravityTown-GTB01-T15-preview.rbxlx` | 81.118.952 | `1612f2c5389ac1acdf6ad32576360606997b560c59ebac20d6dff17cc766f73b` |
 | `GravityTown-GTB01-T15-preview.zip` (mesmo método) | 20.229.064 | `8c7bcf1b6d61b305f4ce5dac366a308feaff23f04b41e09c3886b396ae655514` |
 
-Para abrir: extraia o ZIP e dê dois cliques no `.rbxlx`. **Conferido na S, na T1, na T1.5, na T2.A-X, na T2.A-X.1, na GT-RESET-01, na GT-RESET-02 e na GT-RESET-03:** o arquivo foi extraído, o hash bate e ele abriu e rodou no Studio. A T1 é menor porque as malhas mudaram de formato (D-T1-05).
+Para abrir: extraia o ZIP e dê dois cliques no `.rbxlx`. **Conferido na S, na T1, na T1.5, na T2.A-X, na T2.A-X.1, na GT-RESET-01, na GT-RESET-02, na GT-RESET-03 e na GT-M03-S00:** o arquivo foi extraído, o hash bate e ele abriu e rodou no Studio. A T1 é menor porque as malhas mudaram de formato (D-T1-05).
 
 ```powershell
 Expand-Archive build/GravityTown-GTW03-preview.zip -DestinationPath build/_open

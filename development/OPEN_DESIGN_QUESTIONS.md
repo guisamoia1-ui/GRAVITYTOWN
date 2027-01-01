@@ -2,6 +2,11 @@
 
 Coisas que apareceram na construção e que **são decisão dos criadores**. Nada daqui foi posto no jogo. Correções técnicas ficam no [backlog](BACKLOG.md).
 
+## Da S00 do MASTER HANDOFF 03 (31/12/2026)
+| # | Pergunta | Hoje | Opções |
+|---|---|---|---|
+| a | **O Instituto deve ter um portal alto de frente para a chegada**, como na prancha ARRIVAL? | visto da praça, é um tambor com cúpula; a entrada olha para outro lado | manter; um portal só de fachada; girar a entrada, que mexe no caminho |
+
 ## Da GT-RESET-03 (31/12/2026)
 | # | Pergunta | Hoje | Opções |
 |---|---|---|---|

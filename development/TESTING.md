@@ -77,6 +77,16 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
 
+## Matriz MASTER HANDOFF 03, S00
+Resultados: [relatório](qa/GT-M03-S00-QA.md). Valem também os cenários da GT-RESET-03, abaixo.
+| ID | Cenário | Esperado |
+|---|---|---|
+| M01 | Olhar por cima da grade do Instituto | nuvens até os arcos, com aberturas para o céu; nada sólido |
+| M02 | Cair através das nuvens | volta ao último ponto seguro |
+| M03 | Lâmpadas, vitrais e setas, na sombra e em gráfico baixo | continuam acesos |
+| M04 | Ir de A a E e voltar, a pé | nenhum trecho barrado |
+| M05 | Peso do bairro mais rico (`Shelf_Test`) | abaixo do limite |
+
 ## Matriz GT-RESET-03
 Resultados: [relatório](qa/GT-RESET-03-QA.md). Valem também os cenários da GT-RESET-02 e da GT-RESET-01, abaixo.
 | ID | Cenário | Esperado |

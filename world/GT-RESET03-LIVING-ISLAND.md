@@ -22,6 +22,7 @@ Quem cai volta sozinho ao último ponto seguro em cerca de 4 a 5 segundos.
 | Massas | um anel contínuo, aberto ao norte | três, com vazio entre elas |
 | Centro do Coração | 0, 235, −630 | 0, 288, −630, e 42 % maior; o maior aro tem uns 375 studs |
 | Luz ambiente | (0,65 · 0,565 · 0,545), rosada | (0,46 · 0,44 · 0,49); fora (0,47 · 0,47 · 0,57), azulada |
+| Luz ambiente, na S00 do plano mestre | — | (0,53 · 0,48 · 0,465), quente; fora (0,575 · 0,525 · 0,525); brilho 2,2 |
 | Brilho · contraste · saturação | 2,6 · 0,12 · 0,06 | 2,25 · 0,15 · 0,10 |
 | Anéis do Instituto | fixos na câmara | só aparecem para quem prepara o Flight |
 | Sob a praça alta | rocha | galeria, com duas escadas |
@@ -73,7 +74,7 @@ Quem cai volta sozinho ao último ponto seguro em cerca de 4 a 5 segundos.
 | Falhar | não custa nada |
 
 ## Câmara do Instituto
-A sala fica **vazia** quando ninguém treina. O que aparece é só da pessoa que pediu; quem está ao lado continua vendo a sala livre. Nada disso tem colisão nem sombra, e o servidor não desenha nada.
+A sala fica **vazia** quando ninguém treina. Desde a S00, o fundo é um mar de nuvens, só imagem: quem cai atravessa e volta. O que aparece é só da pessoa que pediu; quem está ao lado continua vendo a sala livre. Nada disso tem colisão nem sombra, e o servidor não desenha nada.
 
 | Prova | O que aparece | Estado |
 |---|---|---|

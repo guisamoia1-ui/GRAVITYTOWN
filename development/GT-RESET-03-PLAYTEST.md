@@ -1,6 +1,8 @@
 # Playtest da GT-RESET-03, Ilha Viva (15 a 25 minutos)
 
 > Candidata local, **não publicada**. Duas perguntas: **a ilha parece viva?** e **dá vontade de sair do caminho?** Beleza e diversão são decisão de vocês, não minha.
+>
+> **Agora com a S00:** use `build/GravityTown-GTM03S00-preview.zip`. O caminho é o mesmo; a luz, a chegada e o fundo do Instituto mudaram.
 
 ## Antes de começar
 Descompacte `build/GravityTown-GTRESET03-preview.zip`, abra o `.rbxlx` no Roblox Studio e aperte **Play** (F5). Se puder, joguem em dois: aba **Test**, **2 Players**, **Start**.

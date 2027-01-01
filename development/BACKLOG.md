@@ -1,11 +1,21 @@
 # Backlog primário
 
+> **MASTER HANDOFF 03 — estado em 31/12/2026.** S00 entregue como candidata local. A ordem das etapas está em [MASTER-PROGRESSION](MASTER-PROGRESSION.md). [QA](qa/GT-M03-S00-QA.md).
+>
+> | ID | Prioridade | Estado | Tarefa |
+> |---|---|---|---|
+> | GT-M03-S00 | P0 de produto | IN_REVIEW, candidata local | diagnóstico e acabamento da Ilha 1 |
+> | GT-M03-S01 | P0 de produto | READY, espera o comando | primeira inversão, estabilizador, áudio, poses |
+> | GT-M03-PORTAL | P2 artístico | OPEN, espera decisão | portal alto do Instituto de frente para a chegada, como na prancha ARRIVAL |
+> | GT-M03-WEST | P2 artístico | OPEN, S04 | jardins suspensos no oeste e gramados lisos do leste |
+> | GT-M03-ROCK | P3 | OPEN, S05 | pontas de rocha em três arcos baixos do Instituto |
+
 > **GT-RESET-03, Ilha Viva — estado em 31/12/2026.** Candidata local à espera do [playtest dos criadores](GT-RESET-03-PLAYTEST.md). [QA](qa/GT-RESET-03-QA.md).
 >
 > | ID | Prioridade | Estado | Tarefa |
 > |---|---|---|---|
 > | GT-RESET-03-ISLE | P0 de produto | IN_REVIEW, candidata local | três massas, Instituto adaptável, agentes, galeria, telhados, Pulso, índice |
-> | GT-RESET-03-LOAD | P1 antes de publicar | OPEN | engasgo de cerca de 2 s no segundo 2 da entrada; já existia |
+> | GT-RESET-03-LOAD | P3, era P1 | OPEN | engasgo de cerca de 2 s na entrada: é do Studio, aparece num lugar vazio ([prova](qa/GT-M03-S00-QA.md)). Medir no jogo publicado |
 > | GT-RESET-03-PHONE | P1 antes de publicar | OPEN | medir em celular de verdade |
 > | GT-RESET-03-QUIET | P2 | OPEN, espera decisão | atividade própria para Bonded Stores, Tramshed e Riggers' Rest |
 > | GT-RESET-03-NAME | P3 | OPEN | nome próprio da galeria na placa do lugar |

@@ -1,0 +1,89 @@
+# MASTER-PROGRESSION — GRAVITYTOWN, MASTER HANDOFF 03
+
+> Registro vivo. Quando o criador disser **“Execute a próxima etapa do MASTER HANDOFF 03”**, leia esta página, confirme o HEAD e execute **só** a próxima etapa elegível. Nenhuma linha vira PASS sem prova.
+
+| | |
+|---|---|
+| **Próxima etapa elegível** | **S01 — primeira inversão e estabilizador** |
+| Comando | `Execute a próxima etapa do MASTER HANDOFF 03` |
+| Gate humano da Ilha 1 | **PENDING** (é a S06; só o criador aprova) |
+| Autorizado até agora | S00, em 31/12/2026 |
+| Plano | [PROMPT-MASTER-03](https://github.com/guisamoia1-ui/GRAVITYTOWN/blob/24af414e5a1c98d129cc9cd28ec1191787e2f1ee/references/visual-atlas/GT-MASTER-HANDOFF/PROMPT-MASTER-03.md), commit `24af414e5a1c98d129cc9cd28ec1191787e2f1ee`. A branch de direção não é base de código |
+| Branch do jogo | `feature/gt-m03-s00-integration`, saída de `feature/gt-reset-03-living-island` em `a5447f7` |
+| Melhor candidata | `build/GravityTown-GTM03S00-preview.zip`, código `abfed41` |
+| Última alteração | 31/12/2026 |
+
+**Estados:** PENDING · RUNNING · PARTIAL · BLOCKED · FAIL · NOT RUN · PASS · ADOPTED/PASS · WAITING-HUMAN · SKIPPED-AUTHORIZED · LOCKED · CONCEPT.
+**Regras que não mudam:** uma etapa por comando; P0 ou P1 crítico bloqueia a seguinte; sem publicar, sem merge na main, sem gasto; Ilha 2 só com aprovação explícita da Ilha 1.
+
+## Etapas
+| Etapa | Estado | Candidata · commit · QA | Falta |
+|---|---|---|---|
+| **S00** diagnóstico e acabamento | **PASS técnico; arte WAITING-HUMAN** | `GTM03S00` · `abfed41` · [QA](qa/GT-M03-S00-QA.md) | o olhar dos criadores; celular NOT RUN |
+| **S01** primeira inversão, estabilizador, áudio, poses | PENDING, **elegível** | — | comando do criador |
+| **S02** piloto das SkyLines | PENDING | — | S01 |
+| **S03** combate, Driftlings, Training Guardian | PENDING | — | S02 |
+| **S04** mundo vivo, lugares, Pulso Orbital | PENDING | — | S03 |
+| **S05** Instituto, NPCs, índice, progressão | PENDING | — | S04 |
+| **S06** gate da Ilha 1 | PENDING | — | S05; **parar aqui**: aprovação humana obrigatória |
+| **S07** Verdant Crown, a–e | LOCKED | — | Ilha 1 aprovada e despacho explícito |
+| **S08** Azure Sanctum, a–e | LOCKED | — | Ilha 2 aprovada e despacho |
+| **S09** Sunfall, a–e | LOCKED | — | Ilha 3 aprovada e despacho |
+| **S10** Tempest Veil, a–e | LOCKED | — | Ilha 4 aprovada e despacho |
+| **S11** Frostveil, a–e | LOCKED | — | Ilha 5 aprovada e despacho |
+| **S12** Meridian | CONCEPT | — | confirmar se existe |
+| **S13** Downtown, a–e | LOCKED | — | opção separada do criador |
+
+## Inventário do Prompt 2 (GT-RESET-03)
+O que já existe e não se refaz. Provas no [QA da GT-RESET-03](qa/GT-RESET-03-QA.md), salvo outra indicação.
+
+| Tarefa | Estado | Prova | O que sobra, e para onde vai |
+|---|---|---|---|
+| A1 massas, escala, chegada, Coração | ADOPTED, PARTIAL na arte | três massas, [mapa A–F](qa/GT-M03-S00-QA.md#mapa-af-ida-e-volta), folha de comparação | portal do Instituto visto da chegada: decisão do criador |
+| A2 arquitetura e materiais | ADOPTED, PARTIAL | 107 modelos; S00 refez piso, pedra e arcada | três bairros fracos e gramados lisos: S04 |
+| A2 galeria inferior | ADOPTED/PASS | descida, travessia, mapa antigo e volta, também com a gravidade para cima | nome próprio: criador |
+| A2 navio de casco liso (C03) | ADOPTED como está | o navio com balão combina com a prancha GT-P03-ART-01 | nada |
+| A3 céu e luz | ADOPTED; refeitos em parte na S00 | fotos da S00 | gosto: criador |
+| B1 câmara que monta só o treino pedido | ADOPTED/PASS | `LIVING` 31/31 | Resistência, Precisão, Força e Domínio: PROPOSED |
+| B2 sessão por pessoa, servidor valida | ADOPTED/PASS com 2 jogadores | `LIVING` | 3 e 4 jogadores: NOT RUN |
+| B3 agentes e roupas por ofício | ADOPTED/PASS na função | fotos da GT-RESET-03 | acabamento: S05 |
+| C matriz das 21 praças | ADOPTED/PASS | [Ilha Viva](../world/GT-RESET03-LIVING-ISLAND.md) | atividades novas: S04 |
+| C1 rota secreta, telhados, guardião | ADOPTED/PASS | `LIVING`, `PARTY` 34/34, filme | diversão: humano |
+| C2 Pulso Orbital | ADOPTED/PASS com 1 e 2 jogadores | `LIVING`, filme | 3 e 4: NOT RUN |
+| C3 Exploration Index | ADOPTED/PASS | 29 registros, servidor anota | o que uma descoberta dá: criador |
+| D otimização e formas de longe | ADOPTED/PASS neste computador | tabelas dos dois QA | celular: NOT RUN |
+| D cena densa com evento, medida à parte | NOT RUN | — | S04 |
+| Testes de regressão | ADOPTED/PASS | 385 de 386 | `Wards_Test`: preço, decisão do criador |
+| Playtest humano | NOT RUN | — | [roteiro](GT-RESET-03-PLAYTEST.md) |
+
+## Pendências abertas
+| Nível | O quê | Quem |
+|---|---|---|
+| P0 | nenhuma conhecida | — |
+| P1 antes de publicar | medir em celular de verdade | criadores, com o arquivo; eu leio os números |
+| P1 antes de publicar | salvamento real e internet real | precisa de autorização |
+| P2 | portal do Instituto, encostas do oeste, gramados do leste, três bairros sem atividade | criador decide o primeiro; S04 o resto |
+| P2 | entregas curtas pagam demais (`Wards_Test`) | preço, criador |
+| P3 | câmera atrás de colunas; nome da galeria; rocha em três arcos do Instituto | S01, criador, S05 |
+| P3 | engasgo de 1,5 a 2 s na entrada: é do Studio, aparece num lugar vazio | medir no jogo publicado, quando houver |
+
+## Último handoff: S00, 31/12/2026
+- **Pedido:** começar pela S00, sobre a última entrega real, sem reconstruir; criar este registro.
+- **Commit anterior:** `a5447f7`. ZIP e lugar conferidos contra o manifesto; nada por gravar.
+- **Commit do código:** `abfed41`. O commit seguinte da mesma branch traz a build, as fotos e estes documentos.
+- **Build:** `build/GravityTown-GTM03S00-preview.zip`, SHA-256 `08911946b66fb53ec564912b5dd46cb0b794ea40020da1c35e9e429e56cb606b`; lugar `6840f6c817131d5a1b8a3cfb94756aed4dc828e458ffc75c032980b464f86a30`.
+- **O que mudou:** só imagem. Nuvens sob o Instituto, lâmpadas e vitrais que brilham, luz mais quente, piso e flores da chegada, céu mais leve.
+- **Adotado:** todos os sistemas da GT-RESET-03, pela tabela acima.
+- **Testes:** unitários 385 de 386; `ENTRY` 5/5, `LIVING` 31/31, `PARTY` 34/34, `RETURN` 23/23, no Studio, com até 2 jogadores.
+- **NOT RUN:** pessoa jogando, celular, controle, outro computador, internet e salvamento reais, grupo de 3 e 4, som por ouvido humano. Como fazer: [QA](qa/GT-M03-S00-QA.md#como-testar-em-5-minutos) e [playtest](GT-RESET-03-PLAYTEST.md).
+- **Desempenho:** quadro típico igual, 16,6 ms, p95 de 18,6 a 19,4 ms contra 18,6 a 18,8; até 10 % mais triângulos; cerca de 100 MB a mais. [Tabela](qa/GT-M03-S00-QA.md#desempenho).
+- **Evidência:** oito imagens em [qa/gtm03s00](qa/gtm03s00/), a primeira com prancha, antes e agora. Sem filme novo, porque nada do que se joga mudou.
+- **Decisões que esperam o criador:** o portal do Instituto visto da chegada e as [perguntas em aberto](OPEN_DESIGN_QUESTIONS.md). Nenhuma impede a S01.
+- **Gate humano:** PENDING.
+- **Próxima etapa:** S01. Ela não foi começada.
+
+## Histórico
+| Data | Etapa | Resultado | Commit |
+|---|---|---|---|
+| 31/12/2026 | GT-RESET-03, base | candidata local entregue | `c004c42`, entrega `a5447f7` |
+| 31/12/2026 | S00 | PASS técnico, arte à espera dos criadores | `abfed41` |
