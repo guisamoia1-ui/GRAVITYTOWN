@@ -2823,6 +2823,38 @@
    "ward" : "GRAVITY_INSTITUTE"
   }
  ],
+ "paths" : [
+  {
+   "from" : [
+    397.6,
+    192.8,
+    -410
+   ],
+   "rail" : 1,
+   "to" : [
+    397.6,
+    190.55,
+    -396.4
+   ],
+   "ward" : "OBSERVATORY_QUAY",
+   "wide" : 6.4
+  },
+  {
+   "from" : [
+    38.6,
+    150.05,
+    -347.1
+   ],
+   "sign" : "way.SKYLINE",
+   "to" : [
+    62.8,
+    152.6,
+    -361.8
+   ],
+   "ward" : "WHITE_STAIRS",
+   "wide" : 7
+  }
+ ],
  "peaks" : [
   [
    -650,

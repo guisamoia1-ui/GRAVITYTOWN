@@ -32,7 +32,7 @@ public partial class WardPlan
     {
         if (ArtFolder == null) throw new InvalidOperationException("WardPlan.ArtFolder is not set"); Land = Isle.Of(ArtFolder);
         foreach (IsleNode n in Land.Nodes.Values) if (n.Ward == Id) PlaceOf(n); foreach (IsleStreet s in Land.Streets) if (s.Ward == Id) StreetPieces(s);
-        foreach (IsleLot l in Land.Lots) if (l.Ward == Id) LotPieces(l); foreach (Dictionary<string, object> h in Land.Halls) if (Str(h, "ward", "") == Id) HallPieces(h);
+        foreach (IsleLot l in Land.Lots) if (l.Ward == Id) LotPieces(l); foreach (Dictionary<string, object> h in Land.Halls) if (Str(h, "ward", "") == Id) HallPieces(h); foreach (Dictionary<string, object> o in Land.Paths) if (Str(o, "ward", "") == Id) PathPieces(o);
         Wayside();
         foreach (IsleStreet s in Land.Streets) { GateOf(s, s.From, false); GateOf(s, s.To, true); }
         foreach (IsleNode n in Land.Nodes.Values) if (n.Ward == Id) FurnishPlace(n); foreach (IsleStreet s in Land.Streets) if (s.Ward == Id) FurnishStreet(s);
@@ -200,6 +200,17 @@ public partial class WardPlan
         foreach (double s in new double[] { -1, 1 }) Run(new object[] { "sign", "sign.sky." + id.ToLowerInvariant(), 0.0, 20.6, s * 6.62, s > 0 ? 0.0 : 180.0, 9.0, 1.3 });
     }
 
+    // A way of stone from a landing down to a street, with a rail on the side where the ground falls away (1: on the left hand).
+    void PathPieces(Dictionary<string, object> o)
+    {
+        double[] a = Row(o["from"]), b = Row(o["to"]); double wide = Num(o, "wide", 6), rail = Num(o, "rail", 0), dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], flat = Math.Sqrt(dx * dx + dz * dz), l = Math.Sqrt(flat * flat + dy * dy);
+        Here(0, 0, 0, 0); Ramp("Path", a[0], a[1], a[2], b[0], b[1], b[2], wide, Said("rock", "True", "look", "way", "skirt", 4.0));
+        string sign = Str(o, "sign", ""); if (sign != "") { double side = wide / 2 + 1, px = a[0] + dz / flat * side + dx / flat * 2, pz = a[2] - dx / flat * side + dz / flat * 2; Here(px, a[1], pz, 0); Module("WayPost", 0, 0, 0, 0, null); WayArm(sign, px, a[1] + 8.3, pz, TurnTo(dx, dz)); }
+        if (rail == 0) return;
+        double e = wide / 2 - 0.35, nx = dz / flat * rail * e, nz = -dx / flat * rail * e, v = RailHeight / 2; double[] w = { dx / l, dy / l, dz / l }, u = { -dx / flat * dy / l, flat / l, -dz / flat * dy / l };
+        Lay("RAIL", "Path", new KitFrame((a[0] + b[0]) / 2 + nx + u[0] * v, (a[1] + b[1]) / 2 + u[1] * v, (a[2] + b[2]) / 2 + nz + u[2] * v, u, w), 0.2, v, l / 2 - 0.1, dy, null);
+    }
+
     // --- gates between wards ----------------------------------------------------------------------------------------------------------------
 
     void GateOf(IsleStreet s, IsleNode n, bool end)
@@ -242,7 +253,7 @@ public partial class WardPlan
     static readonly Dictionary<string, object[][]> Spots = new Dictionary<string, object[][]> {
         { "ARRIVAL", new object[][] { new object[] { "StreetTable", 14.0, 44.0, 180.0 }, new object[] { "GardenArch", 85.0, 50.0, 270.0 }, new object[] { "Hydrangea", 75.0, 47.5, 270.0 }, new object[] { "Hydrangea", 95.0, 47.5, 270.0 } } } }; // board 02 VIEWS, arrival: one walks out under blossom
     static double Room(string what) { return what.StartsWith("Tree") ? 2.4 : what.StartsWith("MarketStall") ? 3.6 : what == "PlanterLong" || what == "FlowerBed" || what == "GardenArch" ? 3 : what == "StreetTable" || what == "PlanterCypress" ? 2.4 : what.StartsWith("GardenBed") ? 7 : 1.6; }
-    void Around(IsleNode n, string cast, int count, double shift, Func<double, double> radius) { string[] of = cast.Split(' '); if (cast != "") for (int i = 0; i < count; i++) { string what = of[i % of.Length]; double g = (i + shift) * 2 * Math.PI / count, r = radius(g); if (what == "-" || Mouth(n, g, r, 1.5) != null) continue; if ((what.StartsWith("Tree") || what == "PlanterCypress") && NearReturn(n, n.X + Math.Cos(g) * r, n.Z + Math.Sin(g) * r)) what = "PlanterRound"; Set(what, n.X + Math.Cos(g) * r, n.Y, n.Z + Math.Sin(g) * r, TurnTo(-Math.Cos(g), -Math.Sin(g)), Room(what)); } }
+    void Around(IsleNode n, string cast, int count, double shift, Func<double, double> radius) { string[] of = cast.Split(' '); if (cast != "") for (int i = 0; i < count; i++) { string what = of[i % of.Length]; double g = (i + shift) * 2 * Math.PI / count, r = radius(g); if (what == "-" || Mouth(n, g, r, 1.5) != null || AtPath(n.X + Math.Cos(g) * r, n.Z + Math.Sin(g) * r)) continue; if ((what.StartsWith("Tree") || what == "PlanterCypress") && NearReturn(n, n.X + Math.Cos(g) * r, n.Z + Math.Sin(g) * r)) what = "PlanterRound"; Set(what, n.X + Math.Cos(g) * r, n.Y, n.Z + Math.Sin(g) * r, TurnTo(-Math.Cos(g), -Math.Sin(g)), Room(what)); } }
     // Where a player comes back after a fall no crown may hang between the camera and them.
     static bool NearReturn(IsleNode n, double x, double z)
     {
@@ -295,7 +306,7 @@ public partial class WardPlan
     // one for what lies beside it. It stands so that one sees it on coming in, and never on the axis of a street.
     static readonly Dictionary<string, object[][]> WaysTo = new Dictionary<string, object[][]> {
         { "ARCH", new object[][] { new object[] { "way.LOOKOUT", -184.0, -378.0 } } }, { "TRAM", new object[][] { new object[] { "way.ROOF", 290.0, -92.0 } } }, { "RIGGERS", new object[][] { new object[] { "way.MAST", 404.0, -163.0 } } },
-        { "KITE", new object[][] { new object[] { "way.RIM", -706.0, -497.0 } } }, { "PIER", new object[][] { new object[] { "way.SKYPORT", 300.0, -1092.0 } } }, { "ORBIT", new object[][] { new object[] { "way.SKYLINE", 82.0, -368.0 } } },
+        { "KITE", new object[][] { new object[] { "way.RIM", -706.0, -497.0 } } }, { "PIER", new object[][] { new object[] { "way.SKYPORT", 300.0, -1092.0 } } }, { "ORBIT", new object[][] { new object[] { "way.SKYLINE", 38.6, -347.1 } } },
         { "BOND", new object[][] { new object[] { "way.SKYLINE", 235.5, -346.9 } } }, { "INST", new object[][] { new object[] { "way.INSTITUTE", 440.0, -430.0 }, new object[] { "way.SKYLINE", 379.0, -420.0 } } } };
     void Signpost(IsleNode n)
     {
@@ -309,11 +320,14 @@ public partial class WardPlan
         }
         if (best < -1e8) return; Here(bx, n.Y, bz, 0); Module("WayPost", 0, 0, 0, 0, null);
         for (int i = 0; i < arms.Count; i++)
-        {
-            Here(bx, n.Y + 9.6 - i * 1.3, bz, TurnTo((double)arms[i][1] - bx, (double)arms[i][2] - bz) - 90); Module("WayArm", 0, 0, 0, 0, null);
-            foreach (double s in new double[] { -1, 1 }) Run(new object[] { "sign", arms[i][0], 2.75, 0.0, s * 0.235, s > 0 ? 180.0 : 0.0, 4.4, 0.8, Said("style", "way") });
-        }
+            WayArm((string)arms[i][0], bx, n.Y + 9.6 - i * 1.3, bz, TurnTo((double)arms[i][1] - bx, (double)arms[i][2] - bz));
     }
+    void WayArm(string text, double x, double y, double z, double turn)
+    {
+        Here(x, y, z, turn - 90); Module("WayArm", 0, 0, 0, 0, null);
+        foreach (double s in new double[] { -1, 1 }) Run(new object[] { "sign", text, 2.75, 0.0, s * 0.235, s > 0 ? 180.0 : 0.0, 4.4, 0.8, Said("style", "way") });
+    }
+    bool AtPath(double x, double z) { return Land.Paths.Exists(delegate(Dictionary<string, object> o) { double[] a = Row(o["from"]), b = Row(o["to"]); return Math.Min(Math.Pow(a[0] - x, 2) + Math.Pow(a[2] - z, 2), Math.Pow(b[0] - x, 2) + Math.Pow(b[2] - z, 2)) < 64; }); }
 
     // The terrace of the training guardian (board GT-P03-BOSS-01): who waits there, the line its leap never crosses (CreatureRules: 23 that
     // it goes from the middle, and not quite 5 that it hits), and two towers to catch one's breath on.
@@ -340,7 +354,7 @@ public partial class WardPlan
         {
             double a = 5 + (all - 10) * (i + 0.5) / n; string what = cast[(i + start) % cast.Length]; bool steep = Math.Abs(s.Line.At(Math.Min(all, a + 3))[1] - s.Line.At(Math.Max(0, a - 3))[1]) > 1.3; if (steep && Room(what) > 2.5) what = "PlanterRound"; if (OnBridge(s, a - 3, a + 3) && what.StartsWith("Tree")) what = "BannerMast";
             if (lanes.Count == 2) { foreach (double d in new double[] { -1, 1 }) { if (what == "Bench") continue; double[] q = s.Line.Off(a, d * (s.Wide / 2 - s.CoverWide - 1.6)); Set(Room(what) > 2 ? "PlanterRound" : what, q[0], q[1], q[2], TurnTo(q[4] * d, -q[3] * d), 1.4); } continue; }
-            double[] p = s.Line.Off(a, e * (s.Wide / 2 - (what.StartsWith("MarketStall") ? 3.4 : what == "GardenArch" ? 5 : 2.3))); if (what.StartsWith("Tree") && NearDock(p[0], p[2])) what = "PlanterRound"; Set(what, p[0], p[1], p[2], what == "GardenArch" ? TurnTo(p[3], p[4]) : TurnTo(p[4] * e, -p[3] * e), what == "GardenArch" ? 1.4 : Math.Min(3.4, Room(what)));
+            double[] p = s.Line.Off(a, e * (s.Wide / 2 - (what.StartsWith("MarketStall") ? 3.4 : what == "GardenArch" ? 5 : 2.3))); if (what.StartsWith("Tree") && NearDock(p[0], p[2])) what = "PlanterRound"; if (AtPath(p[0], p[2])) continue; Set(what, p[0], p[1], p[2], what == "GardenArch" ? TurnTo(p[3], p[4]) : TurnTo(p[4] * e, -p[3] * e), what == "GardenArch" ? 1.4 : Math.Min(3.4, Room(what)));
         }
         foreach (double d in new double[] { -1, 1 }) for (double a = 9; a < all - 8; a += 17) { if (OnBridge(s, a - 6, a + 6)) continue; double[] p = s.Line.Off(a, d * (s.Wide / 2 + 0.5)); Drape(p[0], p[1] - 0.5, p[2], -p[4] * d, p[3] * d, (int)a); }
     }
