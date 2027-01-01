@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.27.0-master03-s03 — 2027-01-01 (GT-M03-S03, candidata local; aguardando os criadores)
+A luta que se lê. Vida, dano, recompensas, gravidade e relógio não mudaram.
+
+**Added**
+- **Training Guardian novo**, feito no Blender segundo a prancha BOSS-01: fecha numa bola, abre em quatro conchas.
+- Pista do salto no chão, com a largura verdadeira do golpe, para o guardião e os Driftlings.
+- Círculo e setas do pulso de campo; círculo da ajuda em volta do amigo caído.
+- Placa no portão, faixa SAFE ENTRY e duas torres de descanso que o gancho alcança.
+
+**Changed**
+- A mira trava 0,25 a 0,28 s antes do salto (`CR-0.2`, hipótese à espera de vocês).
+
+**Fixed**
+- A linha do salto era mais estreita que o golpe.
+- O círculo do pulso não aparecia e repetia um erro a cada quadro.
+
+**Tests:** [relatório](development/qa/GT-M03-S03-QA.md), com a mesma falha conhecida: entregas curtas pagam demais.
+
 ## v0.26.0-master03-s02 — 2027-01-01 (GT-M03-S02, candidata local; aguardando os criadores)
 A primeira rota de SkyLines. Gravidade, relógio, dash, preços e recompensas não mudaram.
 

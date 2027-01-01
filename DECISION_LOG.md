@@ -314,6 +314,14 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### MASTER HANDOFF 03, S03 (01/01/2027)
+Escolhas técnicas do executor; nenhuma muda vida, dano ou prêmio:
+- **D-M03-16, a pista desenhada é o golpe.** A largura sai da mesma regra que decide o acerto; não há aviso falso.
+- **D-M03-17, a mira trava antes do salto** (`CR-0.2`): 0,28 s no guardião, 0,25 s no Driftling. Hipótese reversível, num só arquivo.
+- **D-M03-18, âmbar em vez de vermelho** para o perigo, como na prancha, junto com forma e setas: não depende só de cor.
+- **D-M03-19, as torres são descanso de verdade.** O guardião não persegue quem está a mais de 13,6 studs de altura; a torre tem 15.
+- **D-M03-20, nenhum guardião regional.** A BOSS-02 espera a aprovação da Ilha 1.
+
 ### MASTER HANDOFF 03, S02 (01/01/2027)
 - **Autorização do criador, 01/01/2027:** executar S02, S03, S04, S05 e S06 em sequência, sem pedir o comando entre elas, e parar na S06 para a aprovação da Ilha 1. Publicar, `main`, gastos, envio de áudio e Ilha 2 continuam fora.
 

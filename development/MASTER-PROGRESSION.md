@@ -4,13 +4,13 @@
 
 | | |
 |---|---|
-| **Próxima etapa elegível** | **S03 — combate, Driftlings e Training Guardian** |
+| **Próxima etapa elegível** | **S04 — mundo vivo, lugares e Pulso Orbital** |
 | Comando | `Execute a próxima etapa do MASTER HANDOFF 03` |
 | Gate humano da Ilha 1 | **PENDING** (é a S06; só o criador aprova) |
 | Autorizado até agora | S00 e S01, em 31/12/2026; **S02 a S06 em sequência, em 01/01/2027**, com parada obrigatória na S06 |
 | Plano | [PROMPT-MASTER-03](https://github.com/guisamoia1-ui/GRAVITYTOWN/blob/24af414e5a1c98d129cc9cd28ec1191787e2f1ee/references/visual-atlas/GT-MASTER-HANDOFF/PROMPT-MASTER-03.md), commit `24af414e5a1c98d129cc9cd28ec1191787e2f1ee`. A branch de direção não é base de código |
-| Branch do jogo | `feature/gt-m03-s02-skylines`, saída de `feature/gt-m03-s01-first-inversion` em `a21efee` |
-| Melhor candidata | `build/GravityTown-GTM03S02-preview.zip`, código `ea1070e` |
+| Branch do jogo | `feature/gt-m03-s03-guardian`, saída de `feature/gt-m03-s02-skylines` em `25a964e` |
+| Melhor candidata | `build/GravityTown-GTM03S03-preview.zip`, código `293ea5b` |
 | Última alteração | 01/01/2027 |
 
 **Estados:** PENDING · RUNNING · PARTIAL · BLOCKED · FAIL · NOT RUN · PASS · ADOPTED/PASS · WAITING-HUMAN · SKIPPED-AUTHORIZED · LOCKED · CONCEPT.
@@ -22,8 +22,8 @@
 | **S00** diagnóstico e acabamento | **PASS técnico; arte WAITING-HUMAN** | `GTM03S00` · `abfed41` · [QA](qa/GT-M03-S00-QA.md) | o olhar dos criadores; celular NOT RUN |
 | **S01** primeira inversão, estabilizador, áudio, poses | **PASS técnico; som PARTIAL; arte e som WAITING-HUMAN** | `GTM03S01` · `7583b5c` · [QA](qa/GT-M03-S01-QA.md) | ouvir os oito candidatos e autorizar o envio; fone, celular e pessoa jogando NOT RUN |
 | **S02** piloto das SkyLines | **PASS técnico; som PARTIAL; arte e diversão WAITING-HUMAN** | `GTM03S02` · `ea1070e` · [QA](qa/GT-M03-S02-QA.md) | pessoa jogando, celular de verdade e 3 ou mais na linha NOT RUN |
-| **S03** combate, Driftlings, Training Guardian | RUNNING, autorizada | — | — |
-| **S04** mundo vivo, lugares, Pulso Orbital | PENDING | — | S03 |
+| **S03** combate, Driftlings, Training Guardian | **PASS técnico; som PARTIAL; arte e diversão WAITING-HUMAN** | `GTM03S03` · `293ea5b` · [QA](qa/GT-M03-S03-QA.md) | grupo de 3 e 4, celular e pessoa jogando NOT RUN |
+| **S04** mundo vivo, lugares, Pulso Orbital | RUNNING, autorizada | — | S03 |
 | **S05** Instituto, NPCs, índice, progressão | PENDING | — | S04 |
 | **S06** gate da Ilha 1 | PENDING | — | S05; **parar aqui**: aprovação humana obrigatória |
 | **S07** Verdant Crown, a–e | LOCKED | — | Ilha 1 aprovada e despacho explícito |
@@ -53,7 +53,7 @@ O que já existe e não se refaz. Provas no [QA da GT-RESET-03](qa/GT-RESET-03-Q
 | C3 Exploration Index | ADOPTED/PASS | 29 registros, servidor anota | o que uma descoberta dá: criador |
 | D otimização e formas de longe | ADOPTED/PASS neste computador | tabelas dos dois QA | celular: NOT RUN |
 | D cena densa com evento, medida à parte | NOT RUN | — | S04 |
-| Testes de regressão | ADOPTED/PASS | 407 de 408 na S02 | `Wards_Test`: preço, decisão do criador |
+| Testes de regressão | ADOPTED/PASS | 408 de 409 na S03 | `Wards_Test`: preço, decisão do criador |
 | Playtest humano | NOT RUN | — | [roteiro](GT-RESET-03-PLAYTEST.md) |
 
 ## Pendências abertas
@@ -68,7 +68,20 @@ O que já existe e não se refaz. Provas no [QA da GT-RESET-03](qa/GT-RESET-03-Q
 | P3 | nome da galeria; rocha em três arcos do Instituto; o agente entrega o módulo de pé | criador, S05, S05 |
 | P3 | engasgo de 1,5 a 2 s na entrada: é do Studio, aparece num lugar vazio | medir no jogo publicado, quando houver |
 
-## Último handoff: S02, 01/01/2027
+## Último handoff: S03, 01/01/2027
+- **Pedido:** a mesma autorização da S02: seguir até a S06 sem novo comando.
+- **Commit anterior:** `25a964e`, entrega da S02.
+- **Commit do código:** `293ea5b`. O commit seguinte da mesma branch traz a build, o filme, as fotos e estes documentos.
+- **Build:** `build/GravityTown-GTM03S03-preview.zip`, SHA-256 `232a382a101a697c035059c42e5422fb2cd8e23392924089e1f032abe8c8000b`; lugar `a74aad502bd2968b2f6a5bc348e3269569933610abe33cf33d55b9ec6161d8ad`.
+- **O que mudou:** Training Guardian novo, pista do salto, trava da mira, pulso e ajuda visíveis, torres de descanso. Vida, dano e prêmio iguais.
+- **Testes:** unitários 408 de 409; `PARTY` 35/35, `LINES` 21/21, `LIVING` 31/31, `RETURN` 26/26, `ENTRY` 5/5, no Studio, com até 2 jogadores.
+- **NOT RUN:** pessoa jogando, celular, controle, outro computador, internet e salvamento reais, grupo de 3 e 4.
+- **Desempenho:** durante a luta, 18,1 ms no p95. [Tabela](qa/GT-M03-S03-QA.md#desempenho).
+- **Problemas:** nenhum P0 ou P1 de jogo; som provisório; P3 da câmera na luta.
+- **Gate humano:** PENDING.
+- **Próxima etapa:** S04, já autorizada.
+
+## Handoff anterior: S02, 01/01/2027
 - **Pedido:** “quero que voce vá até o S06, sem pedir o meu comando para liberar as etapas”. Vale para S02, S03, S04, S05 e S06; na S06 o trabalho para.
 - **Commit anterior:** `a21efee`, entrega da S01.
 - **Commit do código:** `ea1070e`. O commit seguinte da mesma branch traz a build, o filme, as fotos e estes documentos.
@@ -118,3 +131,4 @@ O que já existe e não se refaz. Provas no [QA da GT-RESET-03](qa/GT-RESET-03-Q
 | 31/12/2026 | S00 | PASS técnico, arte à espera dos criadores | `abfed41` |
 | 01/01/2027 | S01 | PASS técnico; som PARTIAL; arte e som à espera dos criadores | `7583b5c` |
 | 01/01/2027 | S02 | PASS técnico; som PARTIAL; à espera dos criadores | `ea1070e` |
+| 01/01/2027 | S03 | PASS técnico; som PARTIAL; à espera dos criadores | `293ea5b` |

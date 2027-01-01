@@ -309,4 +309,16 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2027-01-01_GT-M03-S02_d4da631_v01_skylines-pilot.mp4`, 20.8 MB, SHA-256 `fd337559d922b28f3c6b5e0272ff702411f41804a7543ea832434bf02dab67ee`.
 - **Original:** the full-quality take, its sound and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
 
+## 2027-01-01 — GT-M03-S03 v01 guardian-together
+- **Capture:** a real Studio test on one PC, one server and two clients; the picture is the first client. **One take of 54 s with no cut inside**, 1280×720, 30 fps, no colour filter, nothing sped up or slowed down.
+- **Sound:** the real sound of the game, recorded in the same take. The whole track was raised by the same 28 dB and has a short fade at both ends. **The sounds are provisional.**
+- **Controls:** two scripts play with the real actions of the game (run, dash, strike) and answer the real questions of the party. Dash and hook were given by the recording copy. This is not a manual playtest.
+- **Staged:** the second player began the fight with 30 health, set by the recording copy, and was told to stand in the way of the leap, so that the help between friends could be seen. Everything after that is the game.
+- **Timeline:** 0:01 the street to the terrace and its board · 0:05 the readiness card, two people · 0:10 the party is called, both said yes · 0:13 the lane on the floor, the aim locks, a dodge, the guardian hangs open · 0:19 the friend is hit · 0:22 the friend is down, the ring of help, and the one who helps is hit too · 0:29 first field pulse · 0:39 second field pulse · 0:49 beaten together in 38.0 s, +80 credits and one receipt each.
+- **Not shown:** three or four players, touch, gamepad, R6, reduced motion, a lost fight, a physical phone, a published experience.
+- **Five takes were thrown away:** in them the second player was not in the party, or nobody needed help.
+- **Build:** the scripts and art of code `293ea5b`, plus the recording scripts.
+- **File:** `2027-01-01_GT-M03-S03_293ea5b_v01_guardian-together.mp4`, 25.9 MB, SHA-256 `dffca706100df6407e02b94d7d90a197bdfc7a617e0f3790ed8134bbce147be7`.
+- **Original:** the full-quality take, its sound and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

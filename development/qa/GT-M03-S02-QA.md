@@ -31,7 +31,8 @@ Uma rota só, com três plataformas e um desvio: **High Square ↔ Star Grove �
 |---|---|
 | Dois jogadores na mesma linha, cada um para um lado do desvio | PASS, `LINES` |
 | Cabo de 126, 191 e 78 studs: distância do corpo ao cabo | PASS, no máximo 0,15 stud |
-| Gancho longe demais, ou sem linha de visada | PASS: recusado, com o motivo |
+| Gancho longe demais | PASS: recusado, com o motivo |
+| Gancho na argola com uma parede no meio | **NOT RUN** à parte (corrigido na S03: este relatório dizia PASS) |
 | Obstáculo na linha | PASS: solta quem vem, não o prende |
 | Linha fechada pelo servidor | PASS: recusada, com o motivo |
 | Dentro do campo pessoal de um treino | PASS: recusado, com o motivo |
@@ -39,7 +40,8 @@ Uma rota só, com três plataformas e um desvio: **High Square ↔ Star Grove �
 | Corpo R6 com movimento reduzido | PASS: pendura com os dois braços, mesma linha |
 | Celular emulado, deitado | PASS **só como emulação**: [tela](gtm03s02/02-celular-emulado-r6.jpg) |
 | Gráfico no nível baixo | PASS: cabo, torres e argolas continuam lá |
-| Voltar ao lugar seguro pendurado; sair do jogo pendurado; morrer pendurado | PASS, `LINES` |
+| Sair do jogo pendurado; morrer pendurado | PASS, `LINES` |
+| Voltar ao lugar seguro pendurado | PASS, conferido à mão |
 | Gancho antigo e o transporte antigo (`RIDING`) | PASS, nas suítes antigas |
 
 ## Defeitos achados e corrigidos

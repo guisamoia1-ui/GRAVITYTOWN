@@ -2,6 +2,14 @@
 
 Coisas que apareceram na construção e que **são decisão dos criadores**. Nada daqui foi posto no jogo. Correções técnicas ficam no [backlog](BACKLOG.md).
 
+## Da S03 do MASTER HANDOFF 03 (01/01/2027)
+| # | Pergunta | Hoje | Opções |
+|---|---|---|---|
+| a | **A mira travar antes do salto está justa?** | 0,28 s no guardião, 0,25 s no Driftling | manter; mais tempo; só no guardião |
+| b | **Em grupo, o guardião deve trocar de alvo?** | persegue a mesma pessoa até ela cair ou sair; os outros atacam livres | manter; trocar a cada abertura |
+| c | **Cor do perigo** | âmbar, como na prancha | manter; vermelho |
+| d | **Torres de descanso** | quem sobe está a salvo, sem limite de tempo | manter; limite de tempo |
+
 ## Da S02 do MASTER HANDOFF 03 (01/01/2027)
 | # | Pergunta | Hoje | Opções |
 |---|---|---|---|

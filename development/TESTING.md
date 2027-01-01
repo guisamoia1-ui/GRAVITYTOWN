@@ -77,6 +77,18 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
 
+## Matriz MASTER HANDOFF 03, S03
+Resultados: [relatório](qa/GT-M03-S03-QA.md). Suíte: `PARTY`, 2 jogadores, e o grupo unitário `GTRESET`.
+| ID | Cenário | Esperado |
+|---|---|---|
+| M24 | Ficar na pista, e um passo fora dela | dentro apanha, fora não |
+| M25 | Sair de lado depois que a mira trava | o salto passa reto e o guardião abre |
+| M26 | Atacar com ele fechado e aberto | aberto vale o dobro |
+| M27 | Pulso de campo, dentro e fora da luta | só quem luta flutua, com aviso |
+| M28 | Amigo caído | ajudado, volta com mais vida |
+| M29 | Gancho até a torre de descanso | sobe, e o guardião não o persegue |
+| M30 | Ficar parado no terraço; dar só o último golpe | não recebe; recebe conforme participou |
+
 ## Matriz MASTER HANDOFF 03, S02
 Resultados: [relatório](qa/GT-M03-S02-QA.md). Suíte: `LINES`, 2 jogadores.
 | ID | Cenário | Esperado |
