@@ -23,7 +23,8 @@ local MOST = 3 -- ways at one fork
 local PLATE = Vector2.new(168, 50)
 local SMALL = Vector2.new(128, 42)
 local GAP = 8
-local LOW = Vector2.new(-14, -10)
+local BUTTONS = 308 -- what the touch buttons take of the right side of a phone that lies
+local LOW = 10
 local STRAIGHT = math.rad(25)
 
 type Card = { frame: Frame, name: TextLabel, way: string, chosen: boolean, again: () -> () }
@@ -83,9 +84,11 @@ function ForkSign.start()
 			card.frame.Size = UDim2.fromOffset(size.X, size.Y)
 			card.name.TextSize = if compact then 12 else 15
 		end
-		-- on a phone the mission, the clock and the map fill the top: the ways lie low there, between the thumbs
-		row.AnchorPoint = Vector2.new(0.5, if compact then 1 else 0)
-		row.Position = if compact then UDim2.new(0.5, LOW.X, 1, LOW.Y) else UDim2.fromScale(0.5, 0.24)
+		-- On a phone the mission, the clock and the map fill the top. One that lies shows the ways low, between the thumbs; one
+		-- that stands shows them over the middle.
+		local lies = compact and gui.AbsoluteSize.X > gui.AbsoluteSize.Y
+		row.AnchorPoint = if lies then Vector2.new(1, 1) else Vector2.new(0.5, 0)
+		row.Position = if lies then UDim2.new(1, -BUTTONS, 1, -LOW) else UDim2.fromScale(0.5, if compact then 0.33 else 0.24)
 	end
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 	fit()
