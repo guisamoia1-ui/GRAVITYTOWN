@@ -18,3 +18,7 @@ Escopo core: 6 bosses colossais e 12 mini-bosses/fauna de combate (18 conceitos,
 Leia também [05 — Signature Discovery / Reveal](05-SIGNATURE-DISCOVERY-AND-REVEAL.md), seis pranchas cinematográficas A01–A06 e os dossiers. A descoberta por range **não ativa combate**: o colossal olha e aguarda primeiro ataque válido. A Ilha 1 tem colossal opcional, sem obrigar iniciante. Modelo + animação Roblox em harness isolado agora, mapa depois.
 
 [Catálogo completo por criatura e links para TODAS as pranchas](00-ROSTER-AND-VISUAL-INDEX.md).
+
+## Novas decisões de direção — organização espacial e gameplay gravitacional
+- [06 — Geografia de descoberta das ilhas](06-ISLAND-DISCOVERY-ZONING.md): civilização inserida em geografia artística explorável, territórios de transição e descoberta, sítio colossal separado, mapa da Ilha 1 validado antes de implantar boss. Não alterar candidata S06.1.
+- [07 — Câmera relativa à gravidade](07-GRAVITY-RELATIVE-CAMERA.md): câmera gira e avatar estabilizado permanece ereto em relação à própria gravidade, input local e testes. Protótipo posterior controlado, não acrescentar runtime ao Creature Forge.
