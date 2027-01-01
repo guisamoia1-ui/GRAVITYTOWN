@@ -101,6 +101,18 @@ return function(t: any)
 		expect.truthy(fastest > config.Cruise and fastest <= config.Fast + 0.01)
 	end)
 
+	test("a stick that points more to a side than back turns off and does not brake", function()
+		local slowest = math.huge
+		local arrived = go(SkyLine.board(net.nodes.HIGH, 0, config), function(ride, at)
+			if at < 2.5 then
+				return Vector3.zero
+			end
+			slowest = if ride.line.id == "CHASM" then math.min(slowest, math.abs(ride.v)) else slowest
+			return (flatWay(ride):Cross(Vector3.yAxis) * 0.85 - flatWay(ride) * 0.5).Unit
+		end)
+		expect.equal(arrived, net.nodes.BOND)
+		expect.truthy(slowest > config.TurnSpeed * 0.9)
+	end)
 	test("back brakes, stands for a breath, and only then goes back", function()
 		local ride = SkyLine.board(net.nodes.HIGH, 0, config)
 		local stood, turned = 0, false

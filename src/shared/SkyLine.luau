@@ -268,6 +268,7 @@ function SkyLine.advance(ride: Ride, stick: Vector3, load: number, isClosed: Clo
 	local way = tangent * sign * FLAT
 	way = if way.Magnitude > 1e-3 then way.Unit else Vector3.zAxis
 	local push, aside = stick:Dot(way), stick:Dot(way:Cross(UP))
+	local back = push < BACK and -push > math.abs(aside) -- whoever points more to a side than back wants to turn off, not to stop
 	local node, gap = ahead(ride)
 	local speed = math.abs(ride.v)
 
@@ -314,16 +315,16 @@ function SkyLine.advance(ride: Ride, stick: Vector3, load: number, isClosed: Clo
 	if now < ride.wait and speed < 1 then
 		return nil -- still clipping in, or standing for a breath before it goes back
 	end
-	local wanted = (if push > PUSH then config.Cruise + (config.Fast - config.Cruise) * math.min(push, 1) elseif push < BACK then 0 else config.Cruise) * load
+	local wanted = (if push > PUSH then config.Cruise + (config.Fast - config.Cruise) * math.min(push, 1) elseif back then 0 else config.Cruise) * load
 	if speed < wanted then
 		speed = math.min(wanted, speed + config.Gain * deltaTime)
 	else
-		speed = math.max(wanted, speed - (if push < BACK then config.Brake else config.Ease) * deltaTime)
+		speed = math.max(wanted, speed - (if back then config.Brake else config.Ease) * deltaTime)
 	end
 	if speed > limit then
 		speed = math.max(limit, math.abs(ride.v) - config.HardBrake * deltaTime)
 	end
-	if push < BACK and speed < 0.5 then
+	if back and speed < 0.5 then
 		if math.abs(ride.v) >= 0.5 then
 			ride.v, ride.wait = sign * LEAST, now + config.PauseSeconds -- it has to stand before it turns round
 		else

@@ -379,7 +379,8 @@ local function onCable(state: State, humanoid: Humanoid, root: BasePart, now: nu
 				return false
 			end
 			local s = SkyLine.nearest(line, state.HoldPoint + Vector3.new(0, lines.Hang, 0))
-			keepRide(state, SkyLine.catch(line, s, velocity, state.AirVelocity, now, lines))
+			local push = humanoid.MoveDirection * FLAT -- the stick says which way; without it the trolley goes on with the pull
+			keepRide(state, SkyLine.catch(line, s, velocity, if push.Magnitude > 0.1 then push else state.AirVelocity, now, lines))
 			return glide(state, humanoid, root, now, deltaTime, stats, lines)
 		end
 		local landing = HookWorld.landing(state.HoldPoint, state.AirVelocity.Unit, config)

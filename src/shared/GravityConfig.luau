@@ -335,7 +335,7 @@ GravityConfig.Line = {
 	KeepSpeed = 31,
 	KeepRise = 12,
 	KeepFall = 20,
-	CooldownSeconds = 0.6,
+	CooldownSeconds = 0.3,
 	LoadShare = 0.4,
 } :: LineConfig
 
