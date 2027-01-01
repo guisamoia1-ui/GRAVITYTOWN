@@ -314,6 +314,7 @@ TABLE = {
     "sunglass": (crystal, "#7A2F08", "#FFD78A", 0.0, 0.0),
     "smokestone": (deepstone, "#1A110E", "#A68B78", 0.0, 0.0),
     "redstone": (sandstone, "#45190C", "#D98D62", 0.0, 0.0),
+    "stormglass": (crystal, "#3B2F6E", "#FFFFFF", 0.0, 0.0),
 }
 
 

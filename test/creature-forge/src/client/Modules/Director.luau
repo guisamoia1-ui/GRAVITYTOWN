@@ -19,9 +19,9 @@ local function say(text: string)
 	workspace:SetAttribute("CF_FilmState", text)
 end
 
-local function box(info: any, clip: string): (Vector3, Vector3)
+local function box(info: any, clip: string, perched: boolean): (Vector3, Vector3)
 	local b = info.bounds.swept[clip]
-	if not b or info.bounds.active.hi[2] < 20 then -- the small ones: the body alone, without the tree or the mound it left
+	if not b or (info.bounds.active.hi[2] < 20 and not perched) then -- the small ones: the body alone, without the tree or the mound it left
 		b = info.bounds.active
 	end
 	local lo, hi = Vector3.new(b.lo[1], b.lo[2], b.lo[3]), Vector3.new(b.hi[1], b.hi[2], b.hi[3])
@@ -76,7 +76,7 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 	until workspace:GetAttribute("CF_Roll") == site.id
 	workspace:SetAttribute("CF_Roll", nil)
 	local info = one.puppet.info
-	local _, whole = box(info, "ReadyIdle")
+	local _, whole = box(info, "ReadyIdle", site.lens ~= nil)
 	local height = math.max(whole.Y, 6)
 	local aim = CFrame.new()
 	local shot: (number) -> (Vector3, Vector3, number)
@@ -88,7 +88,7 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 	local centre = if site.boss then height * 0.47 else height * 0.55
 	local goal = Vector3.new(0, centre, if site.boss then 0 else -4)
 	take(function(_t)
-		return root.Position + side, site.at + (site.gaze or goal), if site.boss then 70 elseif site.gaze then 36 else 52
+		return root.Position + side, site.at + (site.gaze or goal), site.lens or if site.boss then 70 elseif site.gaze then 36 else 52
 	end)
 	local connection = RunService.PreRender:Connect(function()
 		local from, to, fov = shot(os.clock() - began)
@@ -142,7 +142,7 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 		until state == "READY" or os.clock() > limit
 	end
 	say(`{site.id} {mode} ready`)
-	local middle, size = box(info, "ReadyIdle")
+	local middle, size = box(info, "ReadyIdle", site.lens ~= nil)
 	local lens = if site.commit then 75 else 50 -- between the trees there is less room
 	local far = fit(size, lens) + (if site.commit then 0 else size.Z * 0.35)
 	if moves and not site.commit then
@@ -165,7 +165,7 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 		take(function()
 			local at = one.puppet.root.Position
 			local a = hand * math.rad(if site.commit then 16 else 58)
-			return at + Vector3.new(math.sin(a) * far * 1.02, height * 0.28, math.cos(a) * far * 1.02), at + Vector3.new(0, middle.Y * 0.92, 0), lens
+			return at + Vector3.new(math.sin(a) * far * 1.02, height * 0.28, math.cos(a) * far * 1.02), at + Vector3.new(0, middle.Y * (if site.lens then 1.4 else 0.92), 0), lens
 		end)
 		task.wait(if site.boss then 6 else 3.2)
 		ask("Demo", "Action")

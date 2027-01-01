@@ -273,3 +273,15 @@ class Beast:
 def lying(rig, body, feet_at):
     """`den` from places on the ground: leg -> world place of the ankle."""
     return {leg: (tuple(arr(p) - rig.rest(leg)), r) for leg, (p, r) in feet_at.items()}
+
+
+def march(rig, c, home, path, steps, lift, toe=12.0):
+    """Feet that carry a body along a way. `path(t)` -> (x, y, yaw) of the body from where it stands at rest, turning about
+    `home`; `steps`: leg -> [(from, until, aim)]: the foot comes down where it belongs when the body is at path(aim)."""
+    q = arr((home[0], home[1], 0))
+    for leg, list_ in steps.items():
+        for t0, t1, aim in list_:
+            x, y, yaw = path(aim)
+            p = euler(0, 0, yaw) @ (rig.rest(leg) - q) + q + (x, y, 0) - rig.rest(leg)
+            c.step(t0, t1, leg, tuple(p), lift, turn=(0, 0, yaw), toe=toe)
+            c.mark(t1, "FOOT_" + leg)

@@ -10,17 +10,18 @@ export type Site = {
 	gaze: Vector3?, -- where the first thing to see appears, from the middle of the site
 	turn: number, -- degrees about the vertical: which side of the creature the visitor meets
 	side: number, -- studs: how far the creature stands to the right of the line that the visitor walks
+	lens: number?, -- degrees of view that the film of this site needs
 }
 
 Sites.REGIONS = { "Gravity Town", "Verdant Crown", "Azure Sanctum", "Sunfall", "Tempest Veil", "Frostveil" }
 Sites.SPACING = 900
 
 local list: { Site } = {}
-local function add(region: number, boss: boolean, creature: string, id: string, title: string, hint: string, x: number, z: number, range: number, start: number, walk: number, field: string?, commit: any?, gaze: Vector3?, turn: number?, side: number?)
+local function add(region: number, boss: boolean, creature: string, id: string, title: string, hint: string, x: number, z: number, range: number, start: number, walk: number, field: string?, commit: any?, gaze: Vector3?, turn: number?, side: number?, lens: number?)
 	table.insert(list, {
 		id = id, creature = creature, region = region, boss = boss, title = title, home = Sites.REGIONS[region], hint = hint,
 		at = Vector3.new((region - 1) * Sites.SPACING + x, 0, z), range = range, start = start, commit = commit, walk = walk,
-		field = field or "UP", mood = Sites.REGIONS[region], gaze = gaze, turn = turn or 0, side = side or 0,
+		field = field or "UP", mood = Sites.REGIONS[region], gaze = gaze, turn = turn or 0, side = side or 0, lens = lens,
 	})
 end
 
@@ -37,7 +38,7 @@ add(4, true, "GT_B04_DUNE_BASTION", "GT_CF_B04_UNFOLDING_CANYON", "Dune Bastion"
 add(4, false, "GT_M04_DUNE_SCARAB", "GT_CF_M04_SAND_CIRCLE", "Dune Scarab", "The sand falls toward its shell.", -230, 120, 26, 42, 11)
 add(4, false, "GT_M04_SOLAR_LIZARD", "GT_CF_M04_GLASS_VEIN", "Solar Glass Lizard", "It warms its glass, then runs.", 230, 120, 28, 44, 14)
 add(5, true, "GT_B05_STORM_RAKER", "GT_CF_B05_FOUR_FINS_PERCH", "Storm Raker", "The wind turns around it: lean with the flow.", 0, -30, 150, 210, 120)
-add(5, false, "GT_M05_RIFT_HAWK", "GT_CF_M05_WINGED_STONE", "Rift Hawk", "It falls upward from its rock.", -230, 120, 30, 46, 18)
+add(5, false, "GT_M05_RIFT_HAWK", "GT_CF_M05_WINGED_STONE", "Rift Hawk", "It falls upward from its rock.", -230, 120, 30, 46, 18, nil, nil, Vector3.new(4, 10, 0), nil, nil, 52)
 add(5, false, "GT_M05_CRAG_CRAWLER", "GT_CF_M05_LILAC_RIDGE", "Crag Crawler", "Its hooks hold on any normal.", 230, 120, 26, 42, 12)
 add(6, true, "GT_B06_GLACIAL_BEHEMOTH", "GT_CF_B06_SLEEPING_GLACIER", "Glacial Behemoth", "Its pulse turns the world upside down.", 0, 0, 100, 160, 85)
 add(6, false, "GT_M06_PRISM_WOLF", "GT_CF_M06_PRISM_DRIFT", "Prism Wolf", "It steps where the mirror steps.", -230, 120, 30, 46, 15)

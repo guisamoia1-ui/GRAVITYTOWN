@@ -1,0 +1,26 @@
+{
+ "GT_B05_STORM_RAKER.anim.cfz": {
+  "bytes": 327118,
+  "sha256": "8dd1cb25533087fae9972eae1826dbf80c4ae4fb0e630d10ce073179117dda88"
+ },
+ "GT_B05_STORM_RAKER.blend": {
+  "bytes": 4505054,
+  "sha256": "630bf2530fe65137bf70fde3de277de09b9ded5323963c33f6747029d92dab12"
+ },
+ "GT_B05_STORM_RAKER.json": {
+  "bytes": 145556,
+  "sha256": "47d5073e2510164d7753f43f4dda6bf0a2c71480c311edb3ad18b3fba59eb08e"
+ },
+ "GT_B05_STORM_RAKER.lod0.cfz": {
+  "bytes": 779730,
+  "sha256": "6339705a05258530ce44ceb03c4dfab42b5137357d26fda11426a6800a7d6580"
+ },
+ "GT_B05_STORM_RAKER.lod1.cfz": {
+  "bytes": 354018,
+  "sha256": "f47da78d7f832f9c87353b97996c0f6641c55653cd74333b9a6ed962d945218a"
+ },
+ "GT_B05_STORM_RAKER.lod2.cfz": {
+  "bytes": 257772,
+  "sha256": "601c39a9bb8688d451c2d2ea1f4ffaf4618345dab46b02d528415c7fa1e2c034"
+ }
+}

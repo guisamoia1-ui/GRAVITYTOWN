@@ -1,0 +1,26 @@
+{
+ "GT_M05_CRAG_CRAWLER.anim.cfz": {
+  "bytes": 93110,
+  "sha256": "8cd7e344bf81a094b2481dc14f305529dda703f438785ade305a552c35280761"
+ },
+ "GT_M05_CRAG_CRAWLER.blend": {
+  "bytes": 1168733,
+  "sha256": "ecbca6309fb31d01f5f05bf46931237f86cd2ae9e29951b3cab222debde54048"
+ },
+ "GT_M05_CRAG_CRAWLER.json": {
+  "bytes": 47052,
+  "sha256": "2fd34b87b373824c28725785bce29a83d69bd8aa4415af15a4c806577b75b216"
+ },
+ "GT_M05_CRAG_CRAWLER.lod0.cfz": {
+  "bytes": 196499,
+  "sha256": "acd02fc75e058bc45137083cc76bdae91db8cf4d57ca5f2de91c3a63ea7c57cd"
+ },
+ "GT_M05_CRAG_CRAWLER.lod1.cfz": {
+  "bytes": 84185,
+  "sha256": "eac75b34c50276a350b59519696aa68d1f35a942931608401e1a15d6268782c2"
+ },
+ "GT_M05_CRAG_CRAWLER.lod2.cfz": {
+  "bytes": 41761,
+  "sha256": "37fdd04ff9418ea7f323515b6f7194c1469349f49f0b4498c5cf0f3a580335d3"
+ }
+}

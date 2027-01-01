@@ -1,0 +1,26 @@
+{
+ "GT_M05_RIFT_HAWK.anim.cfz": {
+  "bytes": 62955,
+  "sha256": "cd4b8dc5a5eac9092332710a7c156ac67e111ac3279e5af31711e22414f1177a"
+ },
+ "GT_M05_RIFT_HAWK.blend": {
+  "bytes": 1097332,
+  "sha256": "03448d04bde52369cafc35f0eeab7e07114ec7b6aed0f60cc5dc99a9e85873d4"
+ },
+ "GT_M05_RIFT_HAWK.json": {
+  "bytes": 51746,
+  "sha256": "ddaf9ffaa4a506668bfe5e431126b03f3ac4a3e8858026ae41b1c3b7645be74a"
+ },
+ "GT_M05_RIFT_HAWK.lod0.cfz": {
+  "bytes": 169932,
+  "sha256": "b624ac7c2b02b16d1269c8ae45a7a144d54f108d9b9d8d5059768731f07db3f1"
+ },
+ "GT_M05_RIFT_HAWK.lod1.cfz": {
+  "bytes": 111292,
+  "sha256": "013bc3044e56eca6cce84d92dd7578ac7c5573e71812d1baeffc83931476bca9"
+ },
+ "GT_M05_RIFT_HAWK.lod2.cfz": {
+  "bytes": 51126,
+  "sha256": "9b91cf0386e6b2973afbe541eb8405cf31fff3e425caa434b316de71f1d04f24"
+ }
+}

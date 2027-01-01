@@ -11,6 +11,7 @@ local Sites = require(Shared:WaitForChild("Sites"))
 local Modules = script.Parent:WaitForChild("Modules")
 local Director = require(Modules:WaitForChild("Director"))
 local Effects = require(Modules:WaitForChild("Effects"))
+local Mood = require(Modules:WaitForChild("Mood"))
 local Panel = require(Modules:WaitForChild("Panel"))
 local Puppet = require(Modules:WaitForChild("Puppet"))
 
@@ -114,6 +115,7 @@ RunService.PreRender:Connect(function(dt)
 	Effects.shiver(shake)
 	local one = nearest
 	if one then
+		Mood.set(one.site.mood)
 		panel.update(one.site, one.board, one.puppet, one.distance)
 	end
 end)

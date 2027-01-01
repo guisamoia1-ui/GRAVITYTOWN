@@ -120,6 +120,13 @@
    "metal": 0.0,
    "loss": 0.0,
    "bytes": 447202
+  },
+  "stormglass": {
+   "dark": "#3B2F6E",
+   "light": "#FFFFFF",
+   "metal": 0.0,
+   "loss": 0.0,
+   "bytes": 127981
   }
  }
 }
