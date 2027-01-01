@@ -52,14 +52,14 @@ vec3 air(vec3 dir)
   if (h < 0.0) { // under the horizon the depth of the world
     vec3 near = mix(srgb(206.0, 230.0, 240.0), srgb(236.0, 236.0, 226.0), toSun);
     vec3 c = mix(gold, near, ramp(0.02, 0.09, -h));
-    c = mix(c, srgb(122.0, 184.0, 238.0), ramp(0.06, 0.24, -h));
-    c = mix(c, srgb(56.0, 118.0, 210.0), ramp(0.18, 0.5, -h));
-    return mix(c, srgb(28.0, 76.0, 168.0), ramp(0.44, 0.96, -h));
+    c = mix(c, srgb(134.0, 188.0, 236.0), ramp(0.06, 0.24, -h));
+    c = mix(c, srgb(76.0, 132.0, 210.0), ramp(0.18, 0.5, -h));
+    return mix(c, srgb(50.0, 96.0, 176.0), ramp(0.44, 0.96, -h));
   }
-  vec3 c = srgb(34.0, 86.0, 174.0);
-  c = mix(srgb(46.0, 107.0, 199.0), c, ramp(0.42, 0.95, h));
-  c = mix(srgb(76.0, 146.0, 226.0), c, ramp(0.2, 0.55, h));
-  c = mix(srgb(128.0, 194.0, 240.0), c, ramp(0.075, 0.31, h));
+  vec3 c = srgb(58.0, 104.0, 180.0);
+  c = mix(srgb(72.0, 124.0, 202.0), c, ramp(0.42, 0.95, h));
+  c = mix(srgb(104.0, 158.0, 224.0), c, ramp(0.2, 0.55, h));
+  c = mix(srgb(148.0, 198.0, 238.0), c, ramp(0.075, 0.31, h));
   c = mix(mix(srgb(170.0, 221.0, 241.0), srgb(194.0, 229.0, 236.0), toSun), c, ramp(0.035, 0.165, h));
   return mix(gold, c, ramp(-0.03, 0.075, h));
 }

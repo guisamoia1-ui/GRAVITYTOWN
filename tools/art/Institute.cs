@@ -14,7 +14,7 @@ public partial class WardPlan
     {
         Here(at[0], at[1], at[2], turn); Dictionary<string, object> bare = Said("solid", new object[0]);
         foreach (string part in new string[] { "Institute", "InstituteHall", "InstituteDecks" }) { Module(part, 0, 0, 0, 0, bare); foreach (double[] b in Blend.Solids(part)) Stone(b); }
-        Module("InstituteCore", 0, 112, -8, 0, null); Run(new object[] { "live", "InstituteHoops", 0.0, 112.0, -8.0, 0.0, null });
+        Module("InstituteClouds", 0, 0, 0, 0, null); Module("InstituteCore", 0, 112, -8, 0, null); Run(new object[] { "live", "InstituteHoops", 0.0, 112.0, -8.0, 0.0, null });
         // The rings, arrows and plates of a trial are not here: they come with a session and go with it (client/SessionModules).
         // the chamber is in the world, down to where nothing is left to catch a fall
         Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Chamber", F = At(0, 75, 0, 0), X = HallX + 6, Y = 119, Z = HallZ + 6 });

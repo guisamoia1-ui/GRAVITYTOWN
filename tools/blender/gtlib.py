@@ -25,7 +25,7 @@ with open(os.path.join(ROOT, "src", "gt002", "art", "catalog.json"), encoding="u
 FAMILY = {m: (n, v) for n, v in CATALOG["families"].items() for m in v["of"]}
 SEE_THROUGH = {"Glass", "DomeGlass", "GlassBelow", "HallGlass", "Leaves", "Water", "Fall", "Mist", "Shade", "Halo", "Banner"}
 FADED = {"Fall", "Mist"}
-NO_AO = {"Glass", "CoreGlass", "DomeGlass", "GlassBelow", "HallGlass", "LampLit", "HeartLit", "GlowTeal", "Glow", "GlowOwn", "SkyGlow", "Water", "Fall", "Mist", "Halo"}
+NO_AO = {"Glass", "CoreGlass", "DomeGlass", "GlassBelow", "HallGlass", "LampLit", "HeartLit", "GlowTeal", "Glow", "GlowOwn", "SkyGlow", "CloudLit", "Water", "Fall", "Mist", "Halo"}
 
 
 def rgb(hex_):
@@ -571,6 +571,11 @@ def _look(material):
     if material in ("LampLit", "HeartLit", "GlowTeal", "GlowOwn", "Glow", "SkyGlow", "Halo"):
         p.inputs["Emission Color"].default_value = (*linear(colour), 1)
         p.inputs["Emission Strength"].default_value = 3.0
+    if material == "CloudLit":  # it carries its own light
+        t.links.new(mul.outputs[2], p.inputs["Emission Color"])
+        p.inputs["Emission Strength"].default_value, p.inputs["Base Color"].default_value = 1.7, (0, 0, 0, 1)
+        for link in list(p.inputs["Base Color"].links):
+            t.links.remove(link)
     see = entry.get("transparency", 0)
     if material in ("Glass", "GlassBelow", "HallGlass"):
         p.inputs["Alpha"].default_value, p.inputs["Roughness"].default_value = 0.35, 0.08

@@ -40,7 +40,7 @@ def stage(scene, warm=True):
             o.data.energy, o.data.color = 3.4, (1.0, 0.94, 0.84)
 
 
-PARTS = [("Institute", (0, 0, 0)), ("InstituteHall", (0, 0, 0)), ("InstituteDecks", (0, 0, 0)), ("InstituteCore", tuple(CORE)), ("InstituteHoops", tuple(CORE))]
+PARTS = [("Institute", (0, 0, 0)), ("InstituteClouds", (0, 0, 0)), ("InstituteHall", (0, 0, 0)), ("InstituteDecks", (0, 0, 0)), ("InstituteCore", tuple(CORE)), ("InstituteHoops", tuple(CORE))]
 PEOPLE = [(4, -84, 0), (-9, -62, 0), (92, 20, 26), (70, 4, 26), (-60, 79, 44), (12, 90, 44), (-72, -60, 0.3), (-108, -10, 0), (3, -120, -2.9), (-12, -150, -10.5), (12, -170, -14), (30, 84, 74)]
 
 

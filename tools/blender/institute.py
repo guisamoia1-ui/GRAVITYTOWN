@@ -1,5 +1,5 @@
 """The Gravity Institute, the monument of the first island (boards GT-DPLAY10, GT-RESET02-GI-*): an open round hall in the sky.
-`blend.sh institute [Institute InstituteHall InstituteDecks InstituteCore InstituteHoops InstituteRing] [views[:n,n]] [solids[:n,n]]`
+`blend.sh institute [Institute InstituteHall InstituteDecks InstituteClouds InstituteCore InstituteHoops InstituteRing] [views[:n,n]] [solids[:n,n]]`
 builds the named models (all without a name); `views` renders the whole as the boards show it, `solids` with its collision boxes."""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -19,6 +19,8 @@ VIEWS = {
     "b": ((-330, -640, 150), (0, 0, 62), 58),
     "plan": ((0, -0.1, 470), (0, 0, 0), 40),
     "outside": ((-210, -150, 40), (0, 0, 30), 22),
+    "ledge": ((250, -120, -2), (40, 0, -22), 22),
+    "well": ((0, -54, 9.5), (0, 15, -24), 15),
     "above": ((60, -190, 230), (0, 0, 20), 24),
 }
 
@@ -37,7 +39,7 @@ if __name__ == "__main__":
     models = [n for n in names if n.startswith("Institute")]
     reset()
     TILE["IvoryStone"], TILE["WhiteStone"] = 22.0, 13.0  # big blocks: this is a monument
-    import institute_hall, institute_decks, institute_small, institute_outside, institute_solids
+    import institute_hall, institute_decks, institute_small, institute_outside, institute_solids, institute_clouds
     built = {}
     if set(models) & {"InstituteHall", "InstituteDecks", "Institute"} or not names:
         for name, module in (("InstituteHall", institute_hall), ("InstituteDecks", institute_decks), ("Institute", institute_outside)):
@@ -53,6 +55,9 @@ if __name__ == "__main__":
         for name, m in built.items():
             if not models or name in models:
                 m.save(ao=0.55, reach=18, rays=20, ground=None)
+    if not names or "InstituteClouds" in models:
+        institute_clouds.build().save(ao=0, ground=None)
+        institute_clouds.build(far=True).save(ao=0, ground=None, far=True)
     for name, make in (("InstituteCore", institute_small.core), ("InstituteHoops", institute_small.hoops), ("InstituteRing", institute_small.ring)):
         if not names or name in models:
             make().save(ao=0.5, reach=9, rays=24, ground=None, preview=[((22, -34, 9) if name == "InstituteRing" else (30, -90, -14), (0, 0, 0), 40)])

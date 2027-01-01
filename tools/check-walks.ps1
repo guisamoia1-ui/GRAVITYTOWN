@@ -13,4 +13,7 @@ foreach ($file in Get-ChildItem (Join-Path $root 'src/gt002/art/wards') -Filter 
     $id = [regex]::Match([IO.File]::ReadAllText($file.FullName), '"id":\s*"(\w+)"').Groups[1].Value; if ($Wards.Count -and $Wards -notcontains $id) { continue }
     $clock = [Diagnostics.Stopwatch]::StartNew(); $plan = [WardPlan]::Load($file.FullName); $check = New-Object WardCheck $plan, $null; $check.Reachable(); $check.Walks(); foreach ($gate in $plan.Gates) { $gateways.Add($gate) }; Show $check $id $clock
 }
-if (-not $Wards.Count -or $Wards -contains 'CLOCKGATE') { $clock = [Diagnostics.Stopwatch]::StartNew(); $check = [WardCheck]::OfClockgate((Join-Path $root 'build/art'), $gateways); $check.Walks(); Show $check 'CLOCKGATE' $clock }
+# The first island alone stands without the founding block (since GT-RESET-01): then there is nothing of Clockgate to walk on.
+$founding = Select-String -Path (Join-Path $root 'build/art/play.model.json') -Pattern 'StableZone' -Quiet
+if (-not $founding -and $Wards -contains 'CLOCKGATE') { Write-Output 'CLOCKGATE: the founding block is not in this build' }
+if ($founding -and (-not $Wards.Count -or $Wards -contains 'CLOCKGATE')) { $clock = [Diagnostics.Stopwatch]::StartNew(); $check = [WardCheck]::OfClockgate((Join-Path $root 'build/art'), $gateways); $check.Walks(); Show $check 'CLOCKGATE' $clock }

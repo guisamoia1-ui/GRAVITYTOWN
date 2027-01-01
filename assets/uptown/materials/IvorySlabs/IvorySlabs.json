@@ -3,7 +3,7 @@
  "kind": "tile",
  "about": "polished slabs of the round squares, GT-RESET02 01-MASTER",
  "generator": "tools/blender/textures.py",
- "studsPerTile": 16,
+ "studsPerTile": 14,
  "resolution": 1024,
  "baseMaterial": "Marble",
  "maps": [

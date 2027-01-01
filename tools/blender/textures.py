@@ -90,13 +90,13 @@ face, block, d = bond(4, 4, (0.0,), 0.0038, 31, 0.002)
 warp = noise(32, 2, 10)
 vein = np.exp(-np.abs(noise(33, 1, 5, 1.8)) * 40) * ramp(noise(34, 1, 5), 0.05, 0.6)
 cloud, grit = noise(35, 2, 12), noise(36, 120, 400, 0.2)
-light = (0.95 + 0.12 * (block - 0.5) + 0.05 * cloud + 0.012 * grit) * (0.62 + 0.38 * face) + 0.05 * ramp(d, 0.0038, 0.007) * (1 - ramp(d, 0.007, 0.016))
-colour = tint((211, 197, 174), light)
-colour *= 1 - 0.07 * vein[:, :, None] * np.array([0.7, 0.9, 1.1])
-rosy, grey = (block > 0.78)[:, :, None] * face[:, :, None], (block < 0.2)[:, :, None] * face[:, :, None]
-colour *= 1 + rosy * (np.array([1.0, 0.955, 0.91]) - 1) + grey * (np.array([0.94, 0.965, 1.0]) - 1)
-save("IvorySlabs", "polished slabs of the round squares, GT-RESET02 01-MASTER", 16, "Marble",
-     colour, 0.0065 * face + 0.0007 * cloud + 0.0016 * (block - 0.5) * face, 1.0, 0.4 + 0.14 * cloud * 0.5 + 0.34 * (1 - face) + 0.08 * vein)
+light = (0.955 + 0.075 * (block - 0.5) + 0.028 * cloud + 0.01 * grit) * (0.66 + 0.34 * face) + 0.06 * ramp(d, 0.0038, 0.0065) * (1 - ramp(d, 0.0065, 0.012))
+colour = tint((219, 201, 179), light)
+colour *= 1 - 0.085 * vein[:, :, None] * np.array([0.6, 0.9, 1.15])
+rosy, pale = (block > 0.72)[:, :, None] * face[:, :, None], (block < 0.24)[:, :, None] * face[:, :, None]
+colour *= 1 + rosy * (np.array([1.005, 0.945, 0.895]) - 1) + pale * (np.array([1.0, 1.015, 1.045]) - 1)
+save("IvorySlabs", "polished slabs of the round squares, GT-RESET02 01-MASTER", 14, "Marble",
+     colour, 0.0065 * face + 0.0005 * cloud + 0.0012 * (block - 0.5) * face, 1.0, 0.27 + 0.05 * cloud + 0.4 * (1 - face) + 0.06 * vein)
 
 # flags of the streets: small warm stones in courses, worn round at their edges
 face, block, d = bond(6, 4, (0.0, 0.5, 0.22), 0.0072, 41, 0.012)

@@ -17,7 +17,7 @@ public static partial class OldUptown
         {
             case "isle.street": StreetArt(k, plan, (IsleStreet)p.More["street"]); break;
             case "isle.place": PlaceArt(k, plan, (IsleNode)p.More["node"], s); break;
-            case "isle.lane": LaneArt(k, (IsleLine)p.More["line"], (double)p.More["side"], (double)p.More["half"], (int)p.More["street"], (List<double[]>)p.More["bays"], (string)p.More["style"], (string)p.More["closed"] == "True"); break;
+            case "isle.lane": LaneArt(k, (IsleLine)p.More["line"], (double)p.More["side"], (double)p.More["half"], (int)p.More["street"], (List<double[]>)p.More["bays"], (string)p.More["style"], (string)p.More["closed"] == "True", (string)p.More["gala"] == "True"); break;
             case "isle.basins": if (p.More.TryGetValue("street", out v)) BasinArt(k, (IsleStreet)v); break;
         }
         k.F = World0;
@@ -98,8 +98,8 @@ public static partial class OldUptown
 
     static void PlaceArt(CityKit k, WardPlan plan, IsleNode n, Style s)
     {
-        double r = n.R; int m = distant ? 24 : r > 40 ? 64 : 40; bool big = r > 40; double[] cover = WardPlan.CoverOf(n); double lane = r - 10.4; string floor = big ? "MarblePaving" : "StonePaving"; k.F = World0; double[] rs = big ? new double[] { 0, r * 0.3, r * 0.3 + 0.9, lane * 0.76, lane * 0.76 + 0.9, lane - 0.9, lane, r - 1.3, r } : new double[] { 0, lane * 0.62, lane * 0.62 + 0.7, lane - 0.8, lane, r - 1.2, r }; string[] of = big ? new string[] { "StonePaving", "WhiteStone", floor, "WhiteStone", "StonePaving", "WhiteStone", "MarblePaving", "WhiteStone" } : new string[] { floor, "WhiteStone", floor, "WhiteStone", "MarblePaving", "WhiteStone" };
-        for (int q = 0; q + 1 < rs.Length; q++) for (int i = 0; i < m; i++) { double g0 = i * 2 * Math.PI / m, g1 = (i + 1) * 2 * Math.PI / m; double[] a = V(n.X + Math.Cos(g0) * rs[q], n.Y, n.Z + Math.Sin(g0) * rs[q]), b = V(n.X + Math.Cos(g1) * rs[q], n.Y, n.Z + Math.Sin(g1) * rs[q]), c = V(n.X + Math.Cos(g1) * rs[q + 1], n.Y, n.Z + Math.Sin(g1) * rs[q + 1]), d = V(n.X + Math.Cos(g0) * rs[q + 1], n.Y, n.Z + Math.Sin(g0) * rs[q + 1]); if (rs[q] == 0) k.Face(of[q], a, c, d); else k.Face(of[q], a, b, c, d); }
+        double r = n.R; int m = distant ? 24 : r > 40 ? 64 : 40; bool big = r > 40; double[] cover = WardPlan.CoverOf(n); double lane = r - 10.4; string floor = big ? "MarblePaving" : "StonePaving"; k.F = World0; double[] rs = big ? new double[] { 0, r * 0.3, r * 0.3 + 0.9, r * 0.45, r * 0.45 + 0.7, lane * 0.76, lane * 0.76 + 0.9, lane - 0.9, lane, r - 1.3, r } : new double[] { 0, lane * 0.62, lane * 0.62 + 0.7, lane - 0.8, lane, r - 1.2, r }; string[] of = big ? new string[] { "StonePaving", "WhiteStone", floor, "WhiteStone", floor, "WhiteStone", "StonePaving", "WhiteStone", "MarblePaving", "WhiteStone" } : new string[] { floor, "WhiteStone", floor, "WhiteStone", "MarblePaving", "WhiteStone" };
+        for (int q = 0; q + 1 < rs.Length; q++) for (int i = 0; i < m; i++) { double g0 = i * 2 * Math.PI / m, g1 = (i + 1) * 2 * Math.PI / m; double[] a = V(n.X + Math.Cos(g0) * rs[q], n.Y, n.Z + Math.Sin(g0) * rs[q]), b = V(n.X + Math.Cos(g1) * rs[q], n.Y, n.Z + Math.Sin(g1) * rs[q]), c = V(n.X + Math.Cos(g1) * rs[q + 1], n.Y, n.Z + Math.Sin(g1) * rs[q + 1]), d = V(n.X + Math.Cos(g0) * rs[q + 1], n.Y, n.Z + Math.Sin(g0) * rs[q + 1]); if (rs[q] == 0) k.Face(of[q], a, c, d); else k.Face(big && q == 4 && i / 4 % 2 == 1 ? "StonePaving" : of[q], a, b, c, d); }
         for (int i = 0; i < m; i++)
         {
             double g0 = i * 2 * Math.PI / m, g1 = (i + 1) * 2 * Math.PI / m, gm = (g0 + g1) / 2, x = n.X + Math.Cos(gm) * (r + 3), z = n.Z + Math.Sin(gm) * (r + 3), deep = plan.Land.LandAt(x, z) ? Math.Max(3.5, Math.Min(30, plan.Land.Drop(x, z, n.Y) + 3)) : 24; double[] a = V(n.X + Math.Cos(g0) * r, n.Y, n.Z + Math.Sin(g0) * r), b = V(n.X + Math.Cos(g1) * r, n.Y, n.Z + Math.Sin(g1) * r);
@@ -107,7 +107,9 @@ public static partial class OldUptown
             k.F = new KitFrame(a[0], a[1], a[2], V(0, 1, 0), V(Math.Cos(g0), 0, Math.Sin(g0))); k.Box("IvoryStone", -0.8, -deep, 0, 0.8, -1.4, 0.9, "bdt"); k.Box("WhiteStone", -1, -1.9, 0, 1, -1.2, 1.15, "b"); k.F = World0;
         }
         if (distant) return; k.F = FlatAt(n.X, n.Y, n.Z); k.Ring(CityKit.Brass, 0, 0, lane - 1.6, lane - 1.35, 0, 0.05, 0, 360, m, 1);
-        if (big) { k.Ring(CityKit.Brass, 0, 0, lane * 0.76 + 1.5, lane * 0.76 + 1.8, 0, 0.05, 0, 360, m, 1); for (int i = 0; i < 16; i++) { double g = i * Math.PI / 8, c = Math.Cos(g), d = Math.Sin(g), r0 = r * 0.3 + 1.6, r1 = lane * (i % 2 == 0 ? 0.74 : 0.6), w = i % 2 == 0 ? 1.7 : 1.0; k.Face(i % 2 == 0 ? "WhiteStone" : CityKit.Brass, V(c * r1, d * r1, 0.035), V(-d * w + c * (r0 + 5), c * w + d * (r0 + 5), 0.035), V(c * r0, d * r0, 0.035), V(d * w + c * (r0 + 5), -c * w + d * (r0 + 5), 0.035)); } }
+        if (big) { k.Ring(CityKit.Brass, 0, 0, lane * 0.76 + 1.5, lane * 0.76 + 1.8, 0, 0.05, 0, 360, m, 1); k.Ring(CityKit.Brass, 0, 0, r * 0.3 + 1.4, r * 0.3 + 1.65, 0, 0.05, 0, 360, m, 1);
+            for (int i = 0; i < 16; i++) { double g = i * Math.PI / 8, c = Math.Cos(g), d = Math.Sin(g), r0 = r * 0.45 + 0.7, r1 = lane * 0.76; foreach (double[] w in new double[][] { new double[] { 0.42, 0.025 }, new double[] { 0.11, 0.045 } }) k.Face(w[0] > 0.2 ? "WhiteStone" : CityKit.Brass, V(c * r1 + d * w[0], d * r1 - c * w[0], w[1]), V(c * r1 - d * w[0], d * r1 + c * w[0], w[1]), V(c * r0 - d * w[0], d * r0 + c * w[0], w[1]), V(c * r0 + d * w[0], d * r0 - c * w[0], w[1])); } // board 02 VIEWS, arrival: bands and fields around the fountain
+            k.F = World0; if (r > 40) for (int i = 0; i < 4; i++) { double g = (i + 0.5) * Math.PI / 2; Inlay(k, new double[] { n.X + Math.Cos(g) * r * 0.38, n.Y + 0.01, n.Z + Math.Sin(g) * r * 0.38, Math.Cos(g), Math.Sin(g) }, 0, r * 0.05); } }
         if (WardPlan.Str(n.O, "center", "") == "Compass") { double q = r * 0.42; for (int i = 0; i < 3; i++) k.Ring(CityKit.Brass, 0, 0, q * (0.55 + i * 0.22), q * (0.55 + i * 0.22) + 0.3, 0.03, 0.06, 0, 360, 48, 1); for (int i = 0; i < 16; i++) { double g = i * Math.PI / 8 + Math.PI / 2, c = Math.Cos(g), d = Math.Sin(g), len = q * (i % 4 == 0 ? 1.15 : i % 2 == 0 ? 0.85 : 0.6), w = q * (i % 2 == 0 ? 0.1 : 0.05); if (i % 2 == 0) k.Colour(i == 0 ? "#c79a4b" : "#2f7577"); else k.Colour("#d8c9a8"); k.Face(CityKit.Paint, V(c * len, d * len, 0.07), V(-d * w, c * w, 0.07), V(0, 0, 0.07)); k.Dim(0.8); k.Face(CityKit.Paint, V(c * len, d * len, 0.07), V(0, 0, 0.07), V(d * w, -c * w, 0.07)); } k.Ball(CityKit.Brass, 0, 0, 0, 1.4, 1.4, 0.3, 16, 4); }
         k.F = World0;
     }
@@ -156,9 +158,9 @@ public static partial class OldUptown
     // --- the covered walks --------------------------------------------------------------------------------------------------------------
 
     // An arcade of round arches on piers with bands of brass (board 03 KIT, module A), a garden on every third roof.
-    static void LaneArt(CityKit k, IsleLine l, double side, double half, int street, List<double[]> bays, string style, bool closed)
+    static void LaneArt(CityKit k, IsleLine l, double side, double half, int street, List<double[]> bays, string style, bool closed, bool gala)
     {
-        bool green = style == "pergola"; double front = side + street * (half + 0.4); for (int i = 0; i < bays.Count; i++) { double[] b = bays[i]; bool planted = (green ? i % 2 == 0 : i % 3 == 1) && b[1] - b[0] < 18; Bend(k, distant ? "LaneBay.far" : planted ? "LaneBayGreen" : "LaneBay", l, b[0], b[1], street, front, -6, 6, 1.6, 1, 0, closed); }
+        bool green = style == "pergola"; double front = side + street * (half + 0.4); for (int i = 0; i < bays.Count; i++) { double[] b = bays[i]; bool whole = b[1] - b[0] < 18, planted = whole && (green || gala ? i % 2 == 0 : i % 3 == 1); Bend(k, distant ? "LaneBay.far" : planted ? "LaneBayGreen" : gala && whole ? "LaneBayBanner" : "LaneBay", l, b[0], b[1], street, front, -6, 6, 1.6, 1, 0, closed); }
         if (closed || bays.Count == 0) return; double end = street > 0 ? bays[bays.Count - 1][1] : bays[0][0]; Bend(k, distant && Blend.HasFar("LaneEnd") ? "LaneEnd.far" : "LaneEnd", l, end - 1.5, end + 1.5, street, front, -1.5, 1.5, 1.5, 1, 0, false);
     }
 

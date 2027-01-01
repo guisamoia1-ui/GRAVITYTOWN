@@ -44,7 +44,7 @@ def lane_roof(m, x0, x1):
         strip(m, TRIM, way, [(0, 0.72), (0.42, 0.92), (0.62, 0.95), (0.62, 1.45), (0.5, 1.6), (0, 1.6)])
 
 
-def lane_bay(name, green=False):
+def lane_bay(name, green=False, gala=False):
     m = Model(name)
     lane_piers(m, -6)
     lane_rib(m, -6)
@@ -60,6 +60,11 @@ def lane_bay(name, green=False):
     m.lathe("LampLit", [(0.3, z - 3.0), (0.46, z - 2.1)], (x, y, 0), 6, smooth=20, ao=False)
     m.lathe(BRASS, [(0, z - 3.35), (0.36, z - 3.05), (0.36, z - 2.95)], (x, y, 0), 6, smooth=20, ao=False)
     m.lathe(BRASS, [(0.62, z - 2.15), (0.5, z - 1.9), (0.08, z - 1.6)], (x, y, 0), 6, smooth=20, ao=False)
+    if gala:  # the banner of the town on its pier, over the heads (board 02 VIEWS, arrival)
+        m.box(BRASS, (-6, FRONT - 1.35, 10.35), (2.7, 0.16, 0.16), ao=False)
+        pennant(m, (-6, FRONT - 1.05, 10.3), 2.3, 5.9, 0, off=0.3, wave=0.12, bar=False)
+        for i in range(2):  # a little blossom at the foot of the cornice
+            wisteria(m, (1.2 - i * 4.6, -0.55, TOP + 0.05), (4.4 - i * 4.6, -0.55, TOP + 0.05), 2.4, 1.0, 1.0, seed=11 + i, green=0.45)
     if green:
         # a trough on the parapet, full of blossom that spills over the arch
         m.box(TRIM, (0, 0.75, TOP + 0.45), (9.4, 1.7, 0.9), skip="d")
@@ -114,7 +119,7 @@ def lane_end():
 
 
 def lane_sheet():
-    row = [("LaneBayGreen" if i in (1, 4) else "LaneBay", stand(i * 12)) for i in range(5)] + [("LaneEnd", stand(54))]
+    row = [("LaneBayGreen" if i in (1, 4) else "LaneBayBanner" if i == 2 else "LaneBay", stand(i * 12)) for i in range(5)] + [("LaneEnd", stand(54))]
     show("LaneSheet", row, [((-22, -30, 9), (16, 4, 6), 28), ((-12, 5.2, 5), (30, 5.2, 5.5), 22)], [(10, -5, 0), (20, 5, 0), (32, -7, 0)], floor=True)
     show("LaneFar", [(n + ".far", f) for n, f in row], [((-22, -30, 9), (16, 4, 6), 28)], [(10, -5, 0)], floor=True)
 
@@ -194,5 +199,5 @@ def viaduct_sheet():
 
 
 if __name__ == "__main__":
-    main({"LaneBay": lambda: lane_bay("LaneBay"), "LaneBayGreen": lambda: lane_bay("LaneBayGreen", True), "LaneEnd": lane_end, "ViaductBay": viaduct},
+    main({"LaneBay": lambda: lane_bay("LaneBay"), "LaneBayGreen": lambda: lane_bay("LaneBayGreen", True), "LaneBayBanner": lambda: lane_bay("LaneBayBanner", gala=True), "LaneEnd": lane_end, "ViaductBay": viaduct},
          {"LaneSheet": lane_sheet, "ViaductSheet": viaduct_sheet})
