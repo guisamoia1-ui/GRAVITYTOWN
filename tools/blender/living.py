@@ -61,6 +61,44 @@ def bay(m, r0, z, a0, a1, n, d=OUT):
 R = 13.0  # of the round front
 
 
+def wall_lamp(m, x, y, z):
+    """A lantern on a bracket of brass before a wall that looks along -y; it is read as well by who stands on the ceiling."""
+    m.box(BRASS, (x, y - 0.08, z + 0.5), (0.7, 0.16, 1.5), skip="b", ao=False)
+    m.sweep(BRASS, [Vector((x, y - 0.1, z + 0.9)), Vector((x, y - 0.8, z + 1.5)), Vector((x, y - 1.5, z + 1.35))], [(-0.09, -0.09), (0.09, -0.09), (0.09, 0.09), (-0.09, 0.09)], up=Vector((1, 0, 0)), caps=False, ao=False)
+    at = (x, y - 1.5, z)
+    m.lathe("LampLit", [(0.3, -0.75), (0.46, 0.6)], at, 6, smooth=20, ao=False)
+    m.lathe(BRASS, [(0, -1.1), (0.16, -0.95), (0.4, -0.8), (0.38, -0.7)], at, 6, smooth=20, ao=False)
+    m.lathe("EnamelTeal", [(0.66, 0.6), (0.6, 0.72), (0.28, 1.05), (0.1, 1.3), (0, 1.45)], at, 6, smooth=20)
+    for i in range(6):
+        c, s = math.cos(math.radians(i * 60)), math.sin(math.radians(i * 60))
+        m.cylinder(BRASS, (x + c * 0.34, y - 1.5 + s * 0.34, z - 0.75), (x + c * 0.5, y - 1.5 + s * 0.5, z + 0.62), 0.045, sides=4, caps=False, ao=False)
+
+
+def grown(m):
+    """What grows in the gallery (board GT-RESET02 04-LANDMARKS, "hidden route"): white flowers in troughs along the wall, green
+    that climbs down from its crown, lilac over the great openings, and a fringe under the round front, seen from the bridge."""
+    for s in (-1, 1):
+        for i, x in enumerate((35.4, 47.0, 59.0)):
+            planter(m, (s * x, -9.5, F), 5.0, 1.8, 1.5, flowers=WHITES[i % 3], seed=i + 60 + s)
+            solid(m, (s * x, -9.5, F + 0.9), (5.4, 2.2, 1.8))
+            wall_lamp(m, s * x, -IN, 9.6)
+        planter(m, (s * 11.0, -9.5, F), 2.8, 1.8, 1.5, flowers=WHITES[0], seed=70 + s)
+        solid(m, (s * 11.0, -9.5, F + 0.9), (3.2, 2.2, 1.8))
+        wall_lamp(m, s * 4.9, -IN, 9.6)
+        for i, (x0, x1, drop) in enumerate(((13.4, 20.4, 6.0), (26.0, 33.6, 7.5), (43.4, 50.6, 4.5), (55.6, 62.4, 5.5))):
+            vines(m, (s * x0, -IN, C - 0.3), (s * x1, -IN, C - 0.3), drop, 2.0, 2.2, seed=80 + i + 5 * s, flowers=WHITES[i % 3] if i % 2 else None)
+        wisteria(m, (s * 16.0, -OUT - 0.3, C - 0.3), (s * 29.4, -OUT - 0.3, C - 0.3), 4.4, 1.9, 1.5, seed=90 + s, green=0.35)
+        wisteria(m, (s * 16.0, -OUT + 2.1, C - 0.2), (s * 29.4, -OUT + 2.1, C - 0.2), 3.8, 2.1, 1.5, yaw=180, seed=94 + s, green=0.5)
+        vines(m, (s * 31, -16.9, F - 0.3), (s * 59, -16.9, F - 0.3), 5.0, 2.4, 3.4, seed=97 + s)
+    around_ = bay(m, R + 0.75, F - 0.25, 184, 356, 9)
+    for i in range(9):
+        a = 184 + 172 * (i + 0.5) / 9
+        vines(m, around_[i], around_[i + 1], 6.5 if i % 2 else 4.5, 2.3, 2.0, yaw=a + 90, seed=100 + i, flowers=WHITES[i % 3])
+    for i, a in enumerate((198, 234, 270, 306, 342)):  # a basket outside each low rail
+        p = bay(m, R + 0.1, F + 0.7, a, a, 1)[0]
+        bloom(m, (0, 0, 0), (2.5, 0.7, 0.9), 12, 8, 0.8, 0.6, WHITES if i % 2 else HYDRANGEA, seed=110 + i, matrix=Matrix.Translation(p) @ Matrix.Rotation(math.radians(a + 90), 4, "Z"))
+
+
 def gallery():
     m = Model("LowerGallery")
     # --- the lookout, level with the square
@@ -229,7 +267,8 @@ def gallery():
     m.lathe(BRASS, [(1.7, 3.2), (1.95, 3.3), (1.95, 3.6), (0, 3.6)], (0, -OUT + 1, F), 8, smooth=20, ao=False)
     solid(m, (0, -OUT + 1, 0.55), (4.8, 4.8, 1.1))
     solid(m, (0, -OUT + 1, 2.3), (2.9, 2.9, 2.6))
-    m.save(ao=0.55, reach=14, ground=None, preview=[((-62, -118, 26), (0, -14, 0), 34), ((52, -60, 8), (4, -18, 4), 46), ((0, -112, -22), (0, -14, 2), 34)])
+    grown(m)
+    m.save(ao=0.55, reach=14, ground=None, preview=[((-62, -118, 26), (0, -14, 0), 34), ((52, -60, 8), (4, -18, 4), 46), ((-58, -12, 6), (0, -16, 5), 26), ((9, -33, 7), (-14, -8, 7), 24)])
 
     def simple(f):
         slab(f, "StonePaving", -33, 33, -OUT, 9, TOP - 5, TOP)

@@ -50,7 +50,7 @@ public partial class WardPlan
     void CalmOfHall()
     {
         Calm("Entry", At(0, 6.5, 73, 0), 28, 8, 26); Calm("Launch", At(-72, 6.5, 60, 0), 13.5, 8, 13.5); Calm("Launch", At(-60, 6.5, 71, 0), 20, 8, 9);
-        Calm("Court", At(0, -8, 162, 0), 40, 10, 16); // from the arcade of the square to the foot of the stair
+        Calm("Court", At(0, -6.3, 162, 0), 40, 8.3, 16); // from the arcade of the square to the foot of the stair; it ends at the paving: a zone also clears the ground, and a hollow under the square would hold somebody
         for (int i = 0; i < 4; i++) { double z = 104 + i * 14, y = StairAt(z); Calm("Stair", At(0, y + 5, z, 0), 24, 10, 7.6); } // the great stair and the portal
         for (int i = 0; i < 23; i++) { double s = Wall.East0 + 5 + i * 10.6, h = Wall.Level(s); Way("Walk", s, 11.6, h, 13.4, 14); } // up to the gallery
         for (double s = 266; s < Wall.West + 6; s += 13) { Way("Gallery", s, 14.4, 44, 13.6, 14); if (s > Wall.High - 4) Way("Upper", s, 14.4, 74, 11.6, 13); }

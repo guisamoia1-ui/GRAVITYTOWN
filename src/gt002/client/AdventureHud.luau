@@ -27,6 +27,7 @@ local AscensionGuide = require(script.Parent.AscensionGuide)
 local Audio = require(script.Parent.Audio)
 local Courier = require(script.Parent.Courier)
 local CreatureLook = require(script.Parent.CreatureLook)
+local FightView = require(script.Parent.FightView)
 local Nudge = require(script.Parent.Nudge)
 local Reveal = require(script.Parent.Reveal)
 local Stride = require(script.Parent.Stride)
@@ -37,8 +38,9 @@ local UiKit = require(script.Parent.UiKit)
 
 local C = UiKit.Colors
 local FIGHT_STUDS = 46 -- a creature this near is worth a request, and a button for the thumb
-local PULSE_SECONDS = 0.34
-local PULSE_RINGS = 3 -- one behind the other, each wider than the one before (board GT-P03-BOSS-01, panel 04)
+local PULSE_SECONDS = 0.42
+local PULSE_RINGS = 4 -- a wide one before the palm, and three that run to the core and get smaller (board GT-P03-BOSS-01, panel 04)
+local PALM = 2.5 -- studs before the body
 local PULSE_STUDS = 760 -- from the deck of the Orbital Pulse: further away it is only seen in the sky
 local WORD_SECONDS = 0.7
 local EDGE_SECONDS = 0.55
@@ -59,6 +61,7 @@ end
 local struckAt = -math.huge
 local pulse: { ArtRig.Rig } = {}
 local pulseFrom: CFrame = CFrame.identity
+local pulseFar = 9 -- studs to what is struck
 
 local function overButton(): boolean
 	if UserInputService.PreferredInput ~= Enum.PreferredInput.KeyboardAndMouse then
@@ -88,6 +91,9 @@ function AdventureHud.strike()
 	if at and far < CreatureRules.Strike.Range + 6 then
 		local to = at - root.Position
 		way = if to.Magnitude > 0.5 then to.Unit else way
+		pulseFar = math.clamp(to.Magnitude - 2, 5, 13)
+	else
+		pulseFar = 9
 	end
 	pulseFrom = CFrame.lookAt(root.Position + Vector3.new(0, 0.6, 0), root.Position + Vector3.new(0, 0.6, 0) + way)
 	if far < FIGHT_STUDS then
@@ -101,10 +107,16 @@ local function drawPulse()
 		table.insert(pulse, ArtRig.new("TrialRing", workspace))
 	end
 	for index, ring in pulse do
-		local share = math.clamp(age * 1.3 - (index - 1) * 0.15, 0, 1)
+		local isPalm = index == 1
+		local share = if isPalm then math.clamp(age, 0, 1) else math.clamp(age * 1.45 - (index - 2) * 0.15, 0, 1)
 		local isSeen = share > 0 and share < 1
-		ArtRig.fade(ring, if isSeen then 0.2 + 0.1 * index + (0.7 - 0.1 * index) * share else 1)
-		ArtRig.place(ring, if isSeen then pulseFrom * CFrame.new(0, 0, -1.5 - (9 - index) * share) else CFrame.new(0, -4000, 0), 0.1 + (0.4 - 0.07 * index) * share)
+		local opened = 1 - (1 - share) ^ 3
+		ArtRig.fade(ring, if isSeen then 0.15 + 0.85 * share * share else 1)
+		ArtRig.place(
+			ring,
+			if isSeen then pulseFrom * CFrame.new(0, 0, if isPalm then -PALM else -PALM - (pulseFar - PALM) * share) else CFrame.new(0, -4000, 0),
+			if isPalm then 0.12 + 0.3 * opened else 0.26 - 0.13 * share
+		)
 	end
 end
 
@@ -373,8 +385,10 @@ function AdventureHud.create(gui: ScreenGui, say: Say, found: Found, newAction: 
 	RunService.PreRender:Connect(function()
 		drawPulse()
 		ringField(LocalField.of(Players.LocalPlayer, DisplayClock.now()))
+		local snapshot = Courier.getSnapshot() :: any
+		local fight = snapshot and snapshot.field and snapshot.field.encounter
+		FightView.set(fight ~= nil and fight.state == "FIGHT")
 		if FieldGauge.title then
-			local snapshot = Courier.getSnapshot() :: any
 			local ofPulse = snapshot ~= nil and snapshot.field ~= nil and snapshot.field.pulse ~= nil
 			local character = Players.LocalPlayer.Character
 			local root = if character then character:FindFirstChild("HumanoidRootPart") :: BasePart? else nil

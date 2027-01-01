@@ -36,7 +36,7 @@ public partial class WardPlan
         Wayside();
         foreach (IsleStreet s in Land.Streets) { GateOf(s, s.From, false); GateOf(s, s.To, true); }
         foreach (IsleNode n in Land.Nodes.Values) if (n.Ward == Id) FurnishPlace(n); foreach (IsleStreet s in Land.Streets) if (s.Ward == Id) FurnishStreet(s);
-        Wild(); Rims(); Falls(); BoundsOfIsle(); Here(0, 0, 0, 0);
+        foreach (double[] g in Glades(Land)) if (Land.WardOf[Land.CellAt(g[0], g[2])] == Id) Glade(g); Wild(); Rims(); Falls(); BoundsOfIsle(); Here(0, 0, 0, 0);
     }
 
     // --- what is near a point -------------------------------------------------------------------------------------------------------
@@ -183,6 +183,7 @@ public partial class WardPlan
         if (Yes(h, "air"))
         {
             Here(at[0], at[1], at[2], turn); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale)); object air; // it hangs: nothing under it but its own model
+            if (name == "LowerGallery") foreach (double[] l in new double[][] { new double[] { 0, 9.4, -12, 30, 1.0 }, new double[] { 45, 9.4, -11, 30, 0.9 }, new double[] { -45, 9.4, -11, 30, 0.9 } }) Run(new object[] { "light", l[0], l[1], l[2], l[3], l[4] }); // what its lanterns throw on the stone
             if (h.TryGetValue("bounds", out air)) { double[] b = Row(air); Bounds.Add(new WardPiece { Kind = "BOUNDS", Name = "Air", F = KitFrame.Facing(at[0], at[1] + b[1] / 2 - 6, at[2], turn, false), X = b[0], Y = b[1] / 2 + 6, Z = b[2] }); } return;
         }
         Here(at[0], at[1], at[2], turn); Dictionary<string, object> o = Said("rock", "True", "look", "way", "skirt", 4.0); double x = foot[0] / 2 + 2, z = foot[1] / 2 + 2; Floor("Hall", -x, x, 0, -z, z, o); Module(name, 0, 0, 0, 0, scale == 1 ? null : Said("scale", scale));
@@ -312,8 +313,10 @@ public partial class WardPlan
     {
         List<object[]> arms = new List<object[]>(); foreach (IsleArm a in n.Arms) { IsleNode to = a.End ? a.Street.From : a.Street.To; arms.Add(new object[] { "ex." + to.Id, n.X + Math.Cos(a.Angle) * (n.R + 6), n.Z + Math.Sin(a.Angle) * (n.R + 6) }); }
         object[][] more; if (WaysTo.TryGetValue(n.Id, out more)) arms.AddRange(more); if (arms.Count == 0) return;
-        double best = -1e9, bx = 0, bz = 0; foreach (double share in new double[] { 0.55, 0.68, 0.8 }) for (int i = 0; i < 36; i++)
+        bool ring = n.Id == "ARENA"; // one fights there: its post stands at the edge, beside the arcade one leaves by
+        double best = -1e9, bx = 0, bz = 0; foreach (double share in ring ? new double[] { 1.35 } : new double[] { 0.55, 0.68, 0.8 }) for (int i = 0; i < 36; i++)
         {
+            if (ring && (i < 15 || i > 20)) continue;
             double g = i * Math.PI / 18, r = (n.R - 10) * share, x = n.X + Math.Cos(g) * r, z = n.Z + Math.Sin(g) * r, side = 99; if (!Free(x, n.Y, z, 2.2) || NearReturn(n, x, z)) continue;
             foreach (object[] a in arms) { double ax = (double)a[1] - n.X, az = (double)a[2] - n.Z, l = Math.Sqrt(ax * ax + az * az), along = ((x - n.X) * ax + (z - n.Z) * az) / l; if (along > 0) side = Math.Min(side, Math.Abs((x - n.X) * az - (z - n.Z) * ax) / l); }
             double worth = Math.Min(side, 11) - share * 3; if (worth > best) { best = worth; bx = x; bz = z; }
@@ -366,11 +369,42 @@ public partial class WardPlan
     {
         const double step = 12; Isle o = Land; for (double z = o.Z0; z < o.Z0 + o.NZ * Isle.Cell; z += step) for (double x = o.X0; x < o.X0 + o.NX * Isle.Cell; x += step)
             {
-                double h1 = Isle.Hash(x * 0.13, z * 0.17), h2 = Isle.Hash(x * 0.31 + 5, z * 0.07), h3 = Isle.Hash(x * 0.05, z * 0.29 + 9), px = x + (h1 - 0.5) * step, pz = z + (h2 - 0.5) * step; int c = o.CellAt(px, pz); if (c < 0 || !o.Land[c] || o.WardOf[c] != Id || o.Wet[c] != 0 || o.Inner[c] < 9 || o.Away[c] < 6 || InHall(px, pz) || Land.Hollowed(px, pz)) continue;
+                double h1 = Isle.Hash(x * 0.13, z * 0.17), h2 = Isle.Hash(x * 0.31 + 5, z * 0.07), h3 = Isle.Hash(x * 0.05, z * 0.29 + 9), px = x + (h1 - 0.5) * step, pz = z + (h2 - 0.5) * step; int c = o.CellAt(px, pz); if (c < 0 || !o.Land[c] || o.WardOf[c] != Id || o.Wet[c] != 0 || o.Inner[c] < 9 || o.Away[c] < 6 || InHall(px, pz) || Land.Hollowed(px, pz) || InGlade(px, pz)) continue;
                 double y = o.HeightAt(px, pz), slope = Math.Max(Math.Abs(o.HeightAt(px + 4, pz) - y), Math.Abs(o.HeightAt(px, pz + 4) - y)) / 4, wood = 0.5 + 0.5 * Isle.Noise(px / 62, pz / 62, 31) + 0.22 * Isle.Noise(px / 21, pz / 21, 32); if (slope > 1.1) continue;
-                bool verge = o.Away[c] < 22; if (h3 > 0.26 + wood * 0.66) { if (verge && slope < 0.6 && h3 < 0.8) { Grown(h2 < 0.45 ? "Hydrangea" : h2 < 0.75 ? "Bush" : "WildFlowers", px, y - 0.15, pz, h1 * 360, 0.8 + h2 * 0.5); continue; } if (h3 > 0.93 && slope < 0.9) Grown(h1 < 0.5 ? "WildRock" : "WildRock2", px, y - 0.6, pz, h2 * 360, 0.7 + h1 * 1.1); else if (h3 > 0.76) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 0.9 + h1 * 0.6); continue; }
-                double tone = Isle.Noise(px / 90, pz / 90, 41); string kind = y > 225 || slope > 0.62 ? "WildCypress" : tone > 0.32 ? (h1 < 0.65 ? "WildRose" : "WildOlive") : tone < -0.3 ? (h1 < 0.6 ? "WildDeep" : "WildCypress") : h1 < 0.4 ? "WildDeep" : h1 < 0.72 ? "WildLeaf" : h1 < 0.88 ? "WildOlive" : "WildCypress"; Grown(kind, px, y - 0.5, pz, h2 * 360, (y > 225 ? 0.8 : 1.05) + 0.55 * h2);
+                bool verge = o.Away[c] < 22, high = y > 225; double bed = Isle.Noise(px / 44, pz / 44, 53); if (h3 > (high ? 0.2 + wood * 0.62 : 0.26 + wood * 0.66)) { if (verge && slope < 0.6 && h3 < 0.8) { Grown(h2 < 0.45 ? "Hydrangea" : h2 < 0.75 ? "Bush" : "WildFlowers", px, y - 0.15, pz, h1 * 360, 0.8 + h2 * 0.5); continue; } if (h3 > 0.93 && slope < 0.9) Grown(h1 < 0.5 ? "WildRock" : "WildRock2", px, y - 0.3, pz, h2 * 360, 0.7 + h1 * 1.1); else if (slope < 0.8 && bed > 0.08) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 1.25 + h1 * 0.7); else if (slope < 0.8 && bed < -0.3 && h2 < 0.45) Grown(h1 < 0.5 ? "Bush" : "Hydrangea", px, y - 0.2, pz, h2 * 800, 1.1 + h1 * 0.7); else if (h3 > 0.76) Grown("WildFlowers", px, y - 0.1, pz, h2 * 360, 0.9 + h1 * 0.6); continue; }
+                double tone = Isle.Noise(px / 90, pz / 90, 41); string kind = slope > 0.62 ? "WildCypress" : high ? (tone > 0.18 ? (h1 < 0.5 ? "WildRose" : h1 < 0.68 ? "WildOlive" : "WildCypress") : tone < -0.25 ? (h1 < 0.42 ? "WildDeep" : "WildCypress") : h1 < 0.26 ? "WildLeaf" : h1 < 0.44 ? "WildOlive" : h1 < 0.56 ? "WildDeep" : "WildCypress") : tone > 0.32 ? (h1 < 0.65 ? "WildRose" : "WildOlive") : tone < -0.3 ? (h1 < 0.6 ? "WildDeep" : "WildCypress") : h1 < 0.4 ? "WildDeep" : h1 < 0.72 ? "WildLeaf" : h1 < 0.88 ? "WildOlive" : "WildCypress"; Grown(kind, px, y - 0.5, pz, h2 * 360, (high ? 0.8 : 1.05) + 0.55 * h2);
             }
+    }
+
+    // The glades: on the widest level greens, where no street leads, somebody has made a place to rest under a tree, with flowers
+    // around it and a lamp that says so from afar (board GT-RESET02 01-MASTER: gardens between the houses and the rim). They are
+    // chosen by the ground itself, the same ones for every ward: the levellest first, and never two close together.
+    static List<double[]> glades; static Isle gladesOf; const double GladeRoom = 13;
+    static List<double[]> Glades(Isle o)
+    {
+        if (gladesOf == o) return glades; List<double[]> found = new List<double[]>(); for (double z = o.Z0; z < o.Z0 + o.NZ * Isle.Cell; z += 8) for (double x = o.X0; x < o.X0 + o.NX * Isle.Cell; x += 8)
+            {
+                int c = o.CellAt(x, z); if (c < 0 || !o.Land[c] || o.Inner[c] < 24 || o.Away[c] < 19 || o.Hollowed(x, z)) continue; double y = o.HeightAt(x, z), low = y, high = y; bool open = true;
+                for (int i = 0; i < 12 && open; i++) foreach (double r in new double[] { 5, 10 }) { double px = x + Math.Cos(i * Math.PI / 6) * r, pz = z + Math.Sin(i * Math.PI / 6) * r; int q = o.CellAt(px, pz); if (q < 0 || !o.Land[q] || o.Wet[q] != 0 || o.WardOf[q] != o.WardOf[c] || Taken(o, px, pz)) { open = false; break; } double h = o.HeightAt(px, pz); low = Math.Min(low, h); high = Math.Max(high, h); }
+                if (open && high - low < 5.5) found.Add(new double[] { x, y, z, high - low, 0 });
+            }
+        found.Sort(delegate(double[] a, double[] b) { int s = a[3].CompareTo(b[3]); return s != 0 ? s : a[0] != b[0] ? a[0].CompareTo(b[0]) : a[2].CompareTo(b[2]); });
+        List<double[]> kept = new List<double[]>(); foreach (double[] f in found) { bool far = kept.Count < 16; foreach (double[] k in kept) far &= Math.Pow(k[0] - f[0], 2) + Math.Pow(k[2] - f[2], 2) > 78 * 78; if (far) { f[4] = kept.Count; kept.Add(f); } }
+        gladesOf = o; glades = kept; return kept;
+    }
+    static bool Taken(Isle o, double x, double z) { foreach (Dictionary<string, object> h in o.Halls) { double[] at = Row(h["at"]), foot = Row(h["foot"]); if (Isle.FromRect(x, z, at[0], at[2], foot[0] / 2 + 6, foot[1] / 2 + 6, Num(h, "yaw", 0)) < 0) return true; } foreach (double[] r in o.Reserved) if (Isle.FromRect(x, z, r[0], r[1], r[2] + 4, r[3] + 4, r[4]) < 0) return true; return false; }
+    bool InGlade(double x, double z) { foreach (double[] g in Glades(Land)) if (Math.Pow(g[0] - x, 2) + Math.Pow(g[2] - z, 2) < GladeRoom * GladeRoom) return true; return false; }
+    void Glade(double[] g)
+    {
+        double turn = TurnTo(-g[0], -520 - g[2]); // it opens to the Heart
+        Action<string, double, double, double, double> put = delegate(string what, double a, double r, double look, double size) { double t = (turn + a) * Math.PI / 180, x = g[0] + Math.Sin(t) * r, z = g[2] + Math.Cos(t) * r; Here(x, Land.HeightAt(x, z) - 0.12, z, turn + look); Module(what, 0, 0, 0, 0, size == 1 ? null : Said("scale", size)); if (what == "OrbitLamp") Run(new object[] { "light", 0.0, 9.0, 0.0, 28.0, 0.9 }); };
+        switch ((int)g[4] % 4)
+        {
+            case 0: put("TreeRing", 0, 0, 0, 1); put("OrbitLamp", 62, 9.5, 0, 1); put("Hydrangea", 130, 9.5, 130, 1); put("Hydrangea", 230, 9.5, 230, 1); put("WildFlowers", 180, 10.5, 40, 1.4); break;
+            case 1: put("TreeRose", 180, 5.5, 0, 1.1); put("Bench", 118, 6.5, 0, 1); put("Bench", 242, 6.5, 0, 1); put("OrbitLamp", 78, 8.5, 0, 1); put("FlowerBed", 180, 10.5, 0, 1); put("WildFlowers", 300, 10, 90, 1.3); break;
+            case 2: put("GardenBedA", 180, 4.5, 0, 1); put("GardenArch", 0, 8.5, 0, 1); put("Bench", 90, 7.6, -60, 1); put("OrbitLamp", 275, 9, 0, 1); put("WildFlowers", 215, 11.5, 10, 1.3); break;
+            default: put("TreeWisteria", 180, 5, 0, 1.15); put("StreetTable", 45, 5.5, 0, 1); put("OrbitLamp", 300, 8, 0, 1); put("Hydrangea", 120, 9.5, 120, 1); put("Hydrangea", 180, 10.8, 180, 1); put("WildFlowers", 245, 10, 60, 1.3); break;
+        }
     }
     void Grown(string name, double x, double y, double z, double turn, double size) { Here(x, y, z, turn); Module(name, 0, 0, 0, 0, Said("scale", Math.Round(size, 2))); }
 

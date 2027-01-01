@@ -25,6 +25,7 @@ local STRAIGHT = 0.05 -- studs a piece of cable may miss its curve by
 local LONGEST = 16
 local BEHIND, BESIDE = 9, 4.5 -- studs: the cable behind the own trolley is not seen by a camera that is this near to it
 local LENS = 9 -- studs: nor is a ring that the camera passes through
+local PASSED, LET_GO = 6, 1.5 -- studs, seconds: right after letting go the camera comes past the cable, and it stays a shadow
 local FADE = 0.9
 local SEEN_FROM = 320 -- studs: a trolley with its rider
 local REACH = 5 -- studs along the line between the state and the drawn body that are believed
@@ -42,6 +43,7 @@ local hasArt = false
 local pieces: { [string]: { BasePart } } = {} -- of each line
 local ringParts: { BasePart } = {}
 local faded: { [BasePart]: number } = {}
+local rodeAt = -math.huge -- when this player was last on a line
 
 local function piece(from: Vector3, to: Vector3, look: typeof(CABLE)): BasePart
 	local part = Instance.new("Part")
@@ -83,6 +85,18 @@ end
 -- The camera of whoever rides is often right under the cable: what hangs between the two is then only a shadow of itself.
 local function clear(trolley: CFrame?, lineId: string?, eye: Vector3, deltaTime: number)
 	local wanted: { [BasePart]: boolean } = {}
+	rodeAt = if trolley then os.clock() else rodeAt
+	if trolley == nil and os.clock() - rodeAt < LET_GO then
+		for _, hung in pieces do
+			for _, part in hung do
+				local offset = part.CFrame:PointToObjectSpace(eye) -- a cylinder lies along its X
+				local past = math.max(math.abs(offset.X) - part.Size.X / 2, 0)
+				if Vector3.new(past, offset.Y, offset.Z).Magnitude < PASSED then
+					wanted[part] = true
+				end
+			end
+		end
+	end
 	if trolley and lineId then
 		local back = -trolley.LookVector
 		local offset = eye - trolley.Position
@@ -339,7 +353,7 @@ function SkyLook.start()
 				end
 			end
 		end
-		if own or next(faded) then
+		if own or next(faded) or os.clock() - rodeAt < LET_GO then
 			clear(own, ownLine, camera.CFrame.Position, deltaTime)
 		end
 		for _, idle in waiting do

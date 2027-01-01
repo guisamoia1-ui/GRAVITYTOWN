@@ -17,6 +17,7 @@ local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local FightView = require(script.Parent.FightView)
 local LocalAvatar = require(script.Parent.Parent:WaitForChild("GravityLabClient"):WaitForChild("LocalAvatar"))
 local SpatialGrid = require(ReplicatedStorage:WaitForChild("GravityLab"):WaitForChild("SpatialGrid"))
 
@@ -226,6 +227,11 @@ function CameraWalls.start()
 		local focus = camera.Focus.Position
 		local offset = camera.CFrame.Position - focus
 		local wanted = offset.Magnitude
+		local aside = FightView.step(camera.CFrame, wanted, deltaTime)
+		if aside ~= Vector3.zero then
+			camera.CFrame += aside
+			focus += aside
+		end
 		local known = city or CameraWalls.city(CameraWalls.boxes())
 		city = known
 		local near = CameraWalls.around(known, focus, wanted)
