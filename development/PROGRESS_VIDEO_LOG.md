@@ -10,6 +10,7 @@ The creator reported a successful hands-on test of gravity inversion and holding
 | 2026-12-26 | GT-U01 candidate / commit `89699bc`, `build/GravityTown-GTU01-preview.rbxlx` SHA-256 `621f3602…` | [v01 old-uptown-block](../progress-videos/2026-12-26_GT-U01_89699bc_v01_old-uptown-block.mp4) | The founding block: clock square, market, covered way in UP, Roof 7, bridge and lookout, Tinker Row, the net over the square | Sent to the creators first; their review is pending |
 | 2026-12-26 | GT-002.B / same build | [v01 two-couriers](../progress-videos/2026-12-26_GT-002_80eed8f_v01_two-couriers.mp4) | Two clients at once: own cargo, same anchor, own payout | Sent to the creators first; their review is pending |
 | 2026-12-26 | GT-004-U candidate / commit `ed57834`; delivered build `build/GravityTown-GT004U-preview.rbxlx` SHA-256 `04995e45…` | [v01 first-shift](../progress-videos/2026-12-26_GT-004U_ed57834_v01_first-shift.mp4) | The whole first shift: arrival, first delivery, tower clock, ring through the flip, net, market in UP, Mk II, Roof 7, return | Sent to the creators first; their review is pending |
+| 2026-12-31 | GT-M03-S01 / code `7583b5c`, `build/GravityTown-GTM03S01-preview.zip` | [v01 first-inversion](../progress-videos/2026-12-31_GT-M03-S01_7583b5c_v01_first-inversion.mp4) | First lesson with one somersault, stabilizer, second lift, dash, hook, bell and the turn of the city, with the real sound of the game | Script-driven; provisional sounds; details below |
 
 ## 2026-12-25 — GT-001 v01 gravity-test
 - **Capture:** real Studio 0.751 playtest, one client, default 60 s + 60 s cycle, nothing changed in the game. One continuous take of 1 min 27 s, 1354×762 (16:9), 60 fps, no audio. Only the idle start and end were trimmed.
@@ -283,5 +284,17 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **Build:** the delivered build GT-RESET-03 (code `c004c42`), plus the recording scripts.
 - **File:** `2026-12-31_GT-RESET-03_c004c42_v01_living-island.mp4`, 24.9 MB, SHA-256 `99eb4a7e24f4aaac3d7afe01738653b0ea62dbcf4b156422a61340441b90cd24`.
 - **Original:** the full-quality take and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
+
+## 2026-12-31 — GT-M03-S01 v01 first-inversion
+- **Capture:** a real Studio test on one PC, one server and one client. **One take of 54 s with no cut inside**, 1280×720, 30 fps, no colour filter, nothing sped up or slowed down. Only the idle start and the end were left out; the frame is the game view of the window.
+- **Sound:** the real sound of the game, recorded from the game's own process in the same take, not added later. The whole track was raised by the same 17 dB and has a short fade at both ends. **The sounds are provisional**: they are made from what every Roblox client carries. The eight original candidates are not in this film.
+- **Controls:** a script plays with the real actions of the game (run, jump, dash, hook). It knows the way and does not read. The city keeps its real cadence of 60 s. **One thing was set by the recording copy:** the hook, which a newcomer wins later in the Institute, was given right after the rings. This is not a manual playtest.
+- **Timeline:** 0:02 to the light · 0:06 the personal pull turns up, one forward somersault, and down again · 0:14 the agent gives the stabilizer · 0:20 the second lift, upright, steering · 0:28 the three rings, each with a dash · 0:33 hook to the roof of the arcade · 0:38 first stroke of the bell · 0:45 second stroke · 0:48 gravity turns UP over the city, the avatar rises, dashes under the arcade and lands.
+- **Seen in the footage:** the avatar rises for half a second only before it dashes for cover, so the turn of the city is short; inside the arcade a pillar covers part of the picture.
+- **Not shown:** skipping, stopping and repeating the lesson, the switch in the menu, reduced motion, R6, two players, touch, gamepad, a physical phone, a published experience.
+- **Two takes were thrown away.** In the first, which was only a rehearsal, the last dash came too late. In the second the city was still loading, and the outline behind a pillar was drawn on an avatar in plain sight; that defect was fixed in the game and everything was filmed again.
+- **Build:** the scripts of code `7583b5c`, plus the recording scripts.
+- **File:** `2026-12-31_GT-M03-S01_7583b5c_v01_first-inversion.mp4`, 20.5 MB, SHA-256 `fb872241688167ebacae8d03589651c53574536eb1c92401577ef4811b48c16c`.
+- **Original:** the full-quality take, its sound and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
 
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

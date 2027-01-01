@@ -1,11 +1,14 @@
 # Backlog primário
 
-> **MASTER HANDOFF 03 — estado em 31/12/2026.** S00 entregue como candidata local. A ordem das etapas está em [MASTER-PROGRESSION](MASTER-PROGRESSION.md). [QA](qa/GT-M03-S00-QA.md).
+> **MASTER HANDOFF 03 — estado em 01/01/2027.** S00 e S01 entregues como candidatas locais. A ordem das etapas está em [MASTER-PROGRESSION](MASTER-PROGRESSION.md). [QA da S01](qa/GT-M03-S01-QA.md) · [QA da S00](qa/GT-M03-S00-QA.md).
 >
 > | ID | Prioridade | Estado | Tarefa |
 > |---|---|---|---|
 > | GT-M03-S00 | P0 de produto | IN_REVIEW, candidata local | diagnóstico e acabamento da Ilha 1 |
-> | GT-M03-S01 | P0 de produto | READY, espera o comando | primeira inversão, estabilizador, áudio, poses |
+> | GT-M03-S01 | P0 de produto | IN_REVIEW, candidata local; som PARTIAL | primeira inversão, estabilizador, áudio, poses |
+> | GT-M03-S02 | P0 de produto | READY, espera o comando | piloto das SkyLines |
+> | GT-M03-AUDIO | P1 de produto | BLOCKED, espera escuta e autorização | ouvir os oito sons candidatos; depois, enviar e trocar os provisórios |
+> | GT-M03-KNEEL | P3 | OPEN | o agente entrega o módulo de pé; na prancha ele se ajoelha |
 > | GT-M03-PORTAL | P2 artístico | OPEN, espera decisão | portal alto do Instituto de frente para a chegada, como na prancha ARRIVAL |
 > | GT-M03-WEST | P2 artístico | OPEN, S04 | jardins suspensos no oeste e gramados lisos do leste |
 > | GT-M03-ROCK | P3 | OPEN, S05 | pontas de rocha em três arcos baixos do Instituto |

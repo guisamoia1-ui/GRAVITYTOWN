@@ -77,6 +77,21 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
 
+## Matriz MASTER HANDOFF 03, S01
+Resultados: [relatório](qa/GT-M03-S01-QA.md). Valem também os cenários da S00 e da GT-RESET-03, abaixo.
+| ID | Cenário | Esperado |
+|---|---|---|
+| M06 | Entrar pela primeira vez e pisar na luz | sobe, um mortal, desce; recebe o módulo; sobe de pé; ganha o dash |
+| M07 | Pular a lição no meio do mortal | o corpo endireita, desce devagar; módulo ligado e dash na mão |
+| M08 | Morrer ou parar durante a lição | nada preso: de pé, sem prêmio repetido |
+| M09 | Desligar o estabilizador no ar | recusado, com o motivo |
+| M10 | Desligar, sair e voltar | continua desligado; ligar devolve o bônus do Mk1, e só ele |
+| M11 | Um jogador com e outro sem, lado a lado | cada um com o seu |
+| M12 | Esperar a virada a céu aberto e sob um teto | sino a 10 e a 3 s; a onda só a céu aberto |
+| M13 | Tirar e pôr o som durante a virada | nada fica abafado |
+| M14 | Movimento reduzido ligado | sem mortal; a mesma lição |
+| M15 | Parar atrás de uma coluna | a câmera passa por ela, ou aparece o contorno do avatar |
+
 ## Matriz MASTER HANDOFF 03, S00
 Resultados: [relatório](qa/GT-M03-S00-QA.md). Valem também os cenários da GT-RESET-03, abaixo.
 | ID | Cenário | Esperado |

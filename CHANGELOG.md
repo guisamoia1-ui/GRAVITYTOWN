@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.25.0-master03-s01 — 2027-01-01 (GT-M03-S01, candidata local; aguardando os criadores)
+A primeira inversão. Força da gravidade, relógio de 60 s, dash, preços e recompensas não mudaram.
+
+**Added**
+- **Lição da primeira subida:** uma inversão pessoal sem ajuda, com um mortal para a frente; o agente entrega o estabilizador; a segunda subida é de pé. Dá para pular, parar e repetir.
+- **Estabilizador de Orientação (S0)**, grátis, no cinto. Liga e desliga no menu, com os pés no chão ou num anel. Fica salvo.
+- **Torre do sino** em Archive Hill, que balança e toca a 10 e a 3 segundos da virada. A virada tem uma onda na câmera e no som, só para quem está exposto.
+- Um agente da gravidade na praça, com jaleco marfim, óculos redondos de aro escuro e o emblema.
+- Oito sons originais candidatos, em `assets/audio/candidates`. **O jogo ainda não os usa.**
+
+**Changed**
+- Poses de subida, direção, dash, gancho e pouso, pela prancha FEEL-01. Só imagem: a velocidade é a mesma.
+- Com o estabilizador desligado, dirige-se 15 % menos no ar, e o bônus do Orbit Mk1 espera.
+- Os bipes dos segundos 5 a 1 saíram: ficam os dois toques do sino e o relógio na tela.
+
+**Fixed**
+- Câmera atrás de colunas: ela passa pela coluna; se não há espaço, o avatar aparece em contorno.
+- A placa do treino cobria o nome do bairro; os passantes atravessavam o disco da lição.
+
+**Tests:** [relatório](development/qa/GT-M03-S01-QA.md), com a mesma falha conhecida: entregas curtas pagam demais.
+
 ## v0.24.0-master03-s00 — 2026-12-31 (GT-M03-S00, candidata local; aguardando os criadores)
 Diagnóstico da GT-RESET-03 e acabamento visual da Ilha 1. Física, relógio, contas, preços, textos e colisões não mudaram.
 

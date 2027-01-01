@@ -314,6 +314,15 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### MASTER HANDOFF 03, S01 (01/01/2027)
+Escolhas técnicas do executor, dentro da prancha e do pedido.
+- **D-M03-05, a lição usa o campo pessoal que já existia.** Nenhum relógio, força ou serviço novo. O servidor decide cada passo; a tela só mostra.
+- **D-M03-06, o mortal é imagem.** O corpo físico não gira, e quem pediu menos movimento vê só uma inclinação e uma seta.
+- **D-M03-07, quem já jogou tem o estabilizador e não repete a lição.** Nenhuma conquista foi apagada.
+- **D-M03-08, desligado vale 0,85 da direção no ar.** O número é meu e está aberto para vocês. O bônus do Mk1 fica suspenso e volta ao ligar.
+- **D-M03-09, os sons candidatos são feitos por cálculo, no repositório.** Sem gravação, biblioteca, gerador pago ou upload. O jogo só troca depois da escuta e da autorização de vocês.
+- **D-M03-10, colado atrás de uma coluna a câmera não se mexe.** Aproximar poria a tela na nuca do avatar; aparece o contorno dele.
+
 ### MASTER HANDOFF 03, S00 (31/12/2026)
 Escolhas técnicas do executor, sem mudar planta, regra ou identidade.
 - **D-M03-01, as nuvens do Instituto são uma malha só, sem colisão.** Partículas pesariam mais e sumiriam em gráfico baixo. Quem cai continua caindo.

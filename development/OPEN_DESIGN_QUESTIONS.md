@@ -2,6 +2,14 @@
 
 Coisas que apareceram na construção e que **são decisão dos criadores**. Nada daqui foi posto no jogo. Correções técnicas ficam no [backlog](BACKLOG.md).
 
+## Da S01 do MASTER HANDOFF 03 (01/01/2027)
+| # | Pergunta | Hoje | Opções |
+|---|---|---|---|
+| a | **Os oito sons candidatos servem?** | o jogo toca sons provisórios, feitos do que o Roblox já traz | aprovar e autorizar o envio; pedir outra versão; trocar o caminho do som |
+| b | **Quanto pesa desligar o estabilizador?** | 15 % menos direção no ar; nada mais | manter; mais; só aparência |
+| c | **Nomes:** "Stabilizer", "Gravity Agent" | provisórios, os do despacho | escolher |
+| d | **Os bipes dos 5 segundos finais fazem falta?** | saíram; ficam sino a 10 e a 3 segundos e o relógio na tela | manter; um toque por segundo no fim |
+
 ## Da S00 do MASTER HANDOFF 03 (31/12/2026)
 | # | Pergunta | Hoje | Opções |
 |---|---|---|---|

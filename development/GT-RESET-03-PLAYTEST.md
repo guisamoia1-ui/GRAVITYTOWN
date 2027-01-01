@@ -2,7 +2,7 @@
 
 > Candidata local, **não publicada**. Duas perguntas: **a ilha parece viva?** e **dá vontade de sair do caminho?** Beleza e diversão são decisão de vocês, não minha.
 >
-> **Agora com a S00:** use `build/GravityTown-GTM03S00-preview.zip`. O caminho é o mesmo; a luz, a chegada e o fundo do Instituto mudaram.
+> **Agora com a S01:** use `build/GravityTown-GTM03S01-preview.zip`. O começo mudou: uma lição de meio minuto com o agente da praça. De preferência, **jogue com fone**. Perguntas novas: o mortal diverte ou enjoa? Você entendeu para que serve o estabilizador? O sino avisa a tempo?
 
 ## Antes de começar
 Descompacte `build/GravityTown-GTRESET03-preview.zip`, abra o `.rbxlx` no Roblox Studio e aperte **Play** (F5). Se puder, joguem em dois: aba **Test**, **2 Players**, **Start**.

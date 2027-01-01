@@ -4,14 +4,14 @@
 
 | | |
 |---|---|
-| **Próxima etapa elegível** | **S01 — primeira inversão e estabilizador** |
+| **Próxima etapa elegível** | **S02 — piloto das SkyLines** |
 | Comando | `Execute a próxima etapa do MASTER HANDOFF 03` |
 | Gate humano da Ilha 1 | **PENDING** (é a S06; só o criador aprova) |
-| Autorizado até agora | S00, em 31/12/2026 |
+| Autorizado até agora | S00 e S01, em 31/12/2026 |
 | Plano | [PROMPT-MASTER-03](https://github.com/guisamoia1-ui/GRAVITYTOWN/blob/24af414e5a1c98d129cc9cd28ec1191787e2f1ee/references/visual-atlas/GT-MASTER-HANDOFF/PROMPT-MASTER-03.md), commit `24af414e5a1c98d129cc9cd28ec1191787e2f1ee`. A branch de direção não é base de código |
-| Branch do jogo | `feature/gt-m03-s00-integration`, saída de `feature/gt-reset-03-living-island` em `a5447f7` |
-| Melhor candidata | `build/GravityTown-GTM03S00-preview.zip`, código `abfed41` |
-| Última alteração | 31/12/2026 |
+| Branch do jogo | `feature/gt-m03-s01-first-inversion`, saída de `feature/gt-m03-s00-integration` em `f783d8b` |
+| Melhor candidata | `build/GravityTown-GTM03S01-preview.zip`, código `7583b5c` |
+| Última alteração | 01/01/2027 |
 
 **Estados:** PENDING · RUNNING · PARTIAL · BLOCKED · FAIL · NOT RUN · PASS · ADOPTED/PASS · WAITING-HUMAN · SKIPPED-AUTHORIZED · LOCKED · CONCEPT.
 **Regras que não mudam:** uma etapa por comando; P0 ou P1 crítico bloqueia a seguinte; sem publicar, sem merge na main, sem gasto; Ilha 2 só com aprovação explícita da Ilha 1.
@@ -20,8 +20,8 @@
 | Etapa | Estado | Candidata · commit · QA | Falta |
 |---|---|---|---|
 | **S00** diagnóstico e acabamento | **PASS técnico; arte WAITING-HUMAN** | `GTM03S00` · `abfed41` · [QA](qa/GT-M03-S00-QA.md) | o olhar dos criadores; celular NOT RUN |
-| **S01** primeira inversão, estabilizador, áudio, poses | PENDING, **elegível** | — | comando do criador |
-| **S02** piloto das SkyLines | PENDING | — | S01 |
+| **S01** primeira inversão, estabilizador, áudio, poses | **PASS técnico; som PARTIAL; arte e som WAITING-HUMAN** | `GTM03S01` · `7583b5c` · [QA](qa/GT-M03-S01-QA.md) | ouvir os oito candidatos e autorizar o envio; fone, celular e pessoa jogando NOT RUN |
+| **S02** piloto das SkyLines | PENDING, **elegível** | — | comando do criador |
 | **S03** combate, Driftlings, Training Guardian | PENDING | — | S02 |
 | **S04** mundo vivo, lugares, Pulso Orbital | PENDING | — | S03 |
 | **S05** Instituto, NPCs, índice, progressão | PENDING | — | S04 |
@@ -53,7 +53,7 @@ O que já existe e não se refaz. Provas no [QA da GT-RESET-03](qa/GT-RESET-03-Q
 | C3 Exploration Index | ADOPTED/PASS | 29 registros, servidor anota | o que uma descoberta dá: criador |
 | D otimização e formas de longe | ADOPTED/PASS neste computador | tabelas dos dois QA | celular: NOT RUN |
 | D cena densa com evento, medida à parte | NOT RUN | — | S04 |
-| Testes de regressão | ADOPTED/PASS | 385 de 386 | `Wards_Test`: preço, decisão do criador |
+| Testes de regressão | ADOPTED/PASS | 395 de 396 na S01 | `Wards_Test`: preço, decisão do criador |
 | Playtest humano | NOT RUN | — | [roteiro](GT-RESET-03-PLAYTEST.md) |
 
 ## Pendências abertas
@@ -64,10 +64,26 @@ O que já existe e não se refaz. Provas no [QA da GT-RESET-03](qa/GT-RESET-03-Q
 | P1 antes de publicar | salvamento real e internet real | precisa de autorização |
 | P2 | portal do Instituto, encostas do oeste, gramados do leste, três bairros sem atividade | criador decide o primeiro; S04 o resto |
 | P2 | entregas curtas pagam demais (`Wards_Test`) | preço, criador |
-| P3 | câmera atrás de colunas; nome da galeria; rocha em três arcos do Instituto | S01, criador, S05 |
+| P1 do som | sons provisórios; oito candidatos originais prontos | criador ouve e autoriza o envio |
+| P3 | nome da galeria; rocha em três arcos do Instituto; o agente entrega o módulo de pé | criador, S05, S05 |
 | P3 | engasgo de 1,5 a 2 s na entrada: é do Studio, aparece num lugar vazio | medir no jogo publicado, quando houver |
 
-## Último handoff: S00, 31/12/2026
+## Último handoff: S01, 01/01/2027
+- **Pedido:** “execute a proxima etapa”: a S01, e só ela.
+- **Commit anterior:** `f783d8b`, entrega da S00.
+- **Commit do código:** `7583b5c`. O commit seguinte da mesma branch traz a build, o filme, as fotos e estes documentos.
+- **Build:** `build/GravityTown-GTM03S01-preview.zip`, SHA-256 `9bc928bfe2e65cc21ad58eba33ab294565424d8ef9ce4f8ee02f0794ddb32d5b`; lugar `2e2ef727809981dd517472c163e91f77a21b0de6dd77457028cb2b290c7759ac`.
+- **O que mudou:** lição da primeira subida, estabilizador S0, torre do sino com dois toques, onda da virada, poses da prancha FEEL-01, câmera atrás de colunas, oito sons candidatos.
+- **Adotado, sem refazer:** relógio, física, campo pessoal, mixer, contas, First Ascension e os sistemas da GT-RESET-03.
+- **Testes:** unitários 395 de 396; `ENTRY` 5/5, `LIVING` 31/31, `PARTY` 34/34, `RETURN` 26/26, no Studio, com até 2 jogadores.
+- **NOT RUN:** pessoa jogando, fone e ouvido humano, celular, controle, outro computador, internet e salvamento reais, grupo de 3 e 4. Como fazer: [QA](qa/GT-M03-S01-QA.md#como-testar-em-5-minutos).
+- **Desempenho:** igual ao da S00: quadro típico de 16,6 a 16,7 ms, p95 de 18,8 a 19,2. [Tabela](qa/GT-M03-S01-QA.md#desempenho).
+- **Evidência:** um filme contínuo de 54 s com o som real, [registro](PROGRESS_VIDEO_LOG.md), e as imagens de [qa/gtm03s01](qa/gtm03s01/).
+- **Decisões que esperam o criador:** os sons, o peso de desligar o estabilizador e dois nomes. [Perguntas](OPEN_DESIGN_QUESTIONS.md). Nenhuma impede a S02.
+- **Gate humano:** PENDING.
+- **Próxima etapa:** S02. Ela não foi começada. Comando: `Execute a próxima etapa do MASTER HANDOFF 03`.
+
+## Handoff anterior: S00, 31/12/2026
 - **Pedido:** começar pela S00, sobre a última entrega real, sem reconstruir; criar este registro.
 - **Commit anterior:** `a5447f7`. ZIP e lugar conferidos contra o manifesto; nada por gravar.
 - **Commit do código:** `abfed41`. O commit seguinte da mesma branch traz a build, as fotos e estes documentos.
@@ -87,3 +103,4 @@ O que já existe e não se refaz. Provas no [QA da GT-RESET-03](qa/GT-RESET-03-Q
 |---|---|---|---|
 | 31/12/2026 | GT-RESET-03, base | candidata local entregue | `c004c42`, entrega `a5447f7` |
 | 31/12/2026 | S00 | PASS técnico, arte à espera dos criadores | `abfed41` |
+| 01/01/2027 | S01 | PASS técnico; som PARTIAL; arte e som à espera dos criadores | `7583b5c` |
