@@ -1,0 +1,26 @@
+{
+ "GT_M03_REEF_MANTA.anim.cfz": {
+  "bytes": 42705,
+  "sha256": "5c7bd8cd70196d4b7475899e9771366ab2d2a85b0504844df6452bda01121c13"
+ },
+ "GT_M03_REEF_MANTA.blend": {
+  "bytes": 1406976,
+  "sha256": "44a265a23adc4421bf499b3754f08ea9f1e39ea9856936828672df0865b7383c"
+ },
+ "GT_M03_REEF_MANTA.json": {
+  "bytes": 23456,
+  "sha256": "e0a4f9ed5d0d96022ef01076a08b7f7a8e4002a6b0385b78844ff72608ba1053"
+ },
+ "GT_M03_REEF_MANTA.lod0.cfz": {
+  "bytes": 245781,
+  "sha256": "b1a2b6b4344e8ebf0ab90317ccbf68897cb918678b42f0ab1ffd873c69128cb8"
+ },
+ "GT_M03_REEF_MANTA.lod1.cfz": {
+  "bytes": 120983,
+  "sha256": "600807bf0d1336c42ddeb16dbe0f8b76ad17bebfdff0f4408e114c1d1963d02b"
+ },
+ "GT_M03_REEF_MANTA.lod2.cfz": {
+  "bytes": 42808,
+  "sha256": "99261ba2ff13c4a6371a54a38b8ac976578fffeb2ac5f148353b788a91c73a6b"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "GT_M03_SHELL_CRAB.anim.cfz": {
+  "bytes": 63105,
+  "sha256": "2de17c046a26c8b578230f6f965298d166153cd8976bc2f3e20e0f48263bf684"
+ },
+ "GT_M03_SHELL_CRAB.blend": {
+  "bytes": 1551113,
+  "sha256": "b29e6f8010b4da62d35e596517bae880360810cb14d1d12be88ddc887056dfbe"
+ },
+ "GT_M03_SHELL_CRAB.json": {
+  "bytes": 35762,
+  "sha256": "765d6f04707ecbdd6eabe91fc76ae30c30764c108c4a911e8104deff2dbce86d"
+ },
+ "GT_M03_SHELL_CRAB.lod0.cfz": {
+  "bytes": 292124,
+  "sha256": "4fa6d6491f998422148b86572811ba95b9f420ce7abaa8969fbb7bee71dc0b24"
+ },
+ "GT_M03_SHELL_CRAB.lod1.cfz": {
+  "bytes": 125329,
+  "sha256": "ed834e94316ac60302ff65d16712a0ba470f109f1ffe9be4a49b0ccfde47faab"
+ },
+ "GT_M03_SHELL_CRAB.lod2.cfz": {
+  "bytes": 62275,
+  "sha256": "02b94339f985c15aad36b57e9717c79a33d495bfd8341ad0e95fd51e642c51e9"
+ }
+}

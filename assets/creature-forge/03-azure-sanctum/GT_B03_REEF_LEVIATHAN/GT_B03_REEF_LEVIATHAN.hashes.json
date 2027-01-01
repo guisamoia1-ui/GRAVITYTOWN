@@ -1,0 +1,26 @@
+{
+ "GT_B03_REEF_LEVIATHAN.anim.cfz": {
+  "bytes": 333240,
+  "sha256": "46c2264bf9b94bec29add90716dfca747e855a3551e57fa2455b70095d8e371f"
+ },
+ "GT_B03_REEF_LEVIATHAN.blend": {
+  "bytes": 7103256,
+  "sha256": "2d1f421b6c5ac3fd9956670510cd92b6df37e69f6dd8916e68aab91aa77edc9e"
+ },
+ "GT_B03_REEF_LEVIATHAN.json": {
+  "bytes": 100870,
+  "sha256": "a36d683a9d0fc7bfa8e7ebf011ce573097fe00d53516e3226e6b82b1624b7573"
+ },
+ "GT_B03_REEF_LEVIATHAN.lod0.cfz": {
+  "bytes": 1726197,
+  "sha256": "f87d97c9a260a72d4aef18674f6b6aad19703d1494b994673bd9fc569d53f20c"
+ },
+ "GT_B03_REEF_LEVIATHAN.lod1.cfz": {
+  "bytes": 693969,
+  "sha256": "824cd89f8c3f6a76904067df030f066fcc90693300e181aa51ced90f5989355c"
+ },
+ "GT_B03_REEF_LEVIATHAN.lod2.cfz": {
+  "bytes": 243473,
+  "sha256": "429a90bd7aa13f17006e131a39458a49faabd7126410c4e21cebcd020c493502"
+ }
+}

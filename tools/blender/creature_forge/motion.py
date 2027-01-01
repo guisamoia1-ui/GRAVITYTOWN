@@ -516,3 +516,13 @@ def tilt(angle, degrees):
     t = np.array([-math.sin(a), math.cos(a), 0.0])
     k = np.array([[0, 0, t[1]], [0, 0, -t[0]], [-t[1], t[0], 0]])
     return m_euler(np.eye(3) + math.sin(b) * k + (1 - math.cos(b)) * (k @ k))
+
+
+def stand(rig, pose):
+    """World turns and places of all joints in a pose: what the builder needs to lay things on a body that is curled up."""
+    q, p = np.tile([1.0, 0, 0, 0], (len(rig.order), 1)), np.zeros((len(rig.order), 3))
+    for n, v in pose.items():
+        if n in rig.index:
+            q[rig.index[n]] = q_euler(v[:3])
+            p[rig.index[n]] = v[3:6] if len(v) > 3 else (0, 0, 0)
+    return rig.solve(q, p)

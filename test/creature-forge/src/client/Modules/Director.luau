@@ -130,6 +130,9 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 	local middle, size = box(info, "ReadyIdle")
 	local lens = if site.commit then 75 else 50 -- between the trees there is less room
 	local far = fit(size, lens) + (if site.commit then 0 else size.Z * 0.35)
+	if moves and not site.commit then
+		far *= 0.72 -- one clip at a time needs less air than the whole discovery
+	end
 	local heart = site.at + middle * Vector3.new(0.5, 1, 0.5)
 	local low = math.max(3, height * 0.10)
 	local seconds = if site.boss then 5 else 4

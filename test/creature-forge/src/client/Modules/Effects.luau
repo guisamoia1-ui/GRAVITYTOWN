@@ -11,13 +11,14 @@ local SMOKE = "rbxasset://textures/particles/smoke_main.dds"
 local SPARK = "rbxasset://textures/particles/sparkles_main.dds"
 local LAMP = 0.09 -- a lamp inside a creature tints, it must not paint the stone
 
-type Kind = { texture: string, size: { number }, life: { number }, speed: { number }, spread: number, rate: number, pull: Vector3, clear: { number }, light: number, color: Color3, spin: number, drag: number }
+type Kind = { texture: string, size: { number }, life: { number }, speed: { number }, spread: number, rate: number, pull: Vector3, clear: { number }, light: number, color: Color3, spin: number, drag: number, down: boolean? }
 local KINDS: { [string]: Kind } = {
 	dust = { texture = SMOKE, size = { 0.5, 1.6 }, life = { 1.1, 2.2 }, speed = { 0.5, 1.4 }, spread = 75, rate = 26, pull = Vector3.new(0, -0.15, 0), clear = { 0.35, 1 }, light = 0, color = Color3.fromRGB(214, 200, 176), spin = 30, drag = 1.6 },
 	mist = { texture = SMOKE, size = { 0.9, 2.2 }, life = { 2.4, 4.2 }, speed = { 0.1, 0.35 }, spread = 60, rate = 8, pull = Vector3.new(0, 0.06, 0), clear = { 0.72, 1 }, light = 0.15, color = Color3.fromRGB(214, 232, 240), spin = 14, drag = 0.4 },
 	spark = { texture = SPARK, size = { 0.13, 0.02 }, life = { 0.7, 1.6 }, speed = { 0.4, 1.3 }, spread = 180, rate = 34, pull = Vector3.new(0, 0.25, 0), clear = { 0, 0.6 }, light = 1, color = Color3.fromRGB(140, 240, 236), spin = 90, drag = 1 },
 	drop = { texture = SPARK, size = { 0.16, 0.10 }, life = { 1.4, 2.6 }, speed = { 0.2, 0.9 }, spread = 60, rate = 46, pull = Vector3.new(0, 0.55, 0), clear = { 0.15, 0.7 }, light = 0.35, color = Color3.fromRGB(150, 224, 236), spin = 0, drag = 0.6 },
 	sand = { texture = SMOKE, size = { 0.22, 0.55 }, life = { 1.2, 2.0 }, speed = { 0.1, 0.5 }, spread = 22, rate = 46, pull = Vector3.new(0, -1.3, 0), clear = { 0.25, 1 }, light = 0, color = Color3.fromRGB(226, 190, 132), spin = 20, drag = 0.2 },
+	fall = { texture = SPARK, size = { 0.10, 0.16 }, life = { 1.6, 2.3 }, speed = { 0.6, 1.4 }, spread = 5, rate = 60, pull = Vector3.new(0, -4.4, 0), clear = { 0.25, 0.7 }, light = 0.3, color = Color3.fromRGB(206, 240, 246), spin = 0, drag = 0, down = true },
 	snow = { texture = SPARK, size = { 0.14, 0.10 }, life = { 1.6, 3.0 }, speed = { 0.4, 1.5 }, spread = 120, rate = 50, pull = Vector3.new(0, -0.5, 0), clear = { 0, 0.5 }, light = 0.25, color = Color3.fromRGB(242, 250, 255), spin = 40, drag = 1.2 },
 	leaf = { texture = SPARK, size = { 0.16, 0.14 }, life = { 2.2, 3.8 }, speed = { 0.3, 1.0 }, spread = 140, rate = 20, pull = Vector3.new(0, -0.3, 0), clear = { 0, 0.4 }, light = 0, color = Color3.fromRGB(132, 176, 92), spin = 160, drag = 1.4 },
 }
@@ -60,7 +61,7 @@ function Effects.new(puppet: any): Effects
 			e.RotSpeed = NumberRange.new(-kind.spin, kind.spin)
 			e.Rotation = NumberRange.new(0, 360)
 			e.Drag = kind.drag
-			e.EmissionDirection = Enum.NormalId.Top
+			e.EmissionDirection = if kind.down then Enum.NormalId.Bottom else Enum.NormalId.Top
 			e.Rate = kind.rate * (f.rate or 1)
 			e.Enabled = false
 			e.Parent = part

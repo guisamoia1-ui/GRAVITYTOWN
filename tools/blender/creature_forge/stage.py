@@ -45,6 +45,9 @@ def material(look, folder=None):
     col.layer_name = "Col"
     b.inputs["Roughness"].default_value = look.rough
     b.inputs["Metallic"].default_value = look.metal
+    if look.alpha < 1:
+        b.inputs["Alpha"].default_value = look.alpha
+        m.surface_render_method = "BLENDED"
     if look.glow > 0:
         t.links.new(col.outputs[0], b.inputs["Base Color"])
         t.links.new(col.outputs[0], b.inputs["Emission Color"])
