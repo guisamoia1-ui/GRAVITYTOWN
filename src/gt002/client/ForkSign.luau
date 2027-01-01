@@ -122,7 +122,7 @@ function ForkSign.start()
 					end
 				end
 			elseif state.State == "GROUNDED" then
-				local look = root.CFrame.LookVector
+				local look = PlayerTraversal.sight(Players.LocalPlayer, root)
 				local dock = PlayerTraversal.findDock(root.Position, look)
 				if dock then
 					local taken, ways = SkyLine.lineOf(dock, look), {}

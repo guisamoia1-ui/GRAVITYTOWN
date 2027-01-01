@@ -45,8 +45,8 @@ return function(t: any)
 		end
 	end
 
-	test("every line of the island hangs between two nodes and every dock has one line", function()
-		expect.equal(#net.docks, 3)
+	test("every line of the island hangs between two nodes and every dock has one line or two", function()
+		expect.equal(#net.docks, 8)
 		for _, line in net.lines do
 			expect.truthy((line.points[1] - line.from.at).Magnitude < 0.01 and (line.points[#line.points] - line.to.at).Magnitude < 0.01)
 			for index = 2, #line.points do
@@ -54,8 +54,38 @@ return function(t: any)
 			end
 		end
 		for _, dock in net.docks do
-			expect.equal(#dock.lines, 1)
+			expect.truthy(#dock.lines == 1 or #dock.lines == 2)
 		end
+	end)
+
+	test("where two lines leave, the one in sight is taken, and both ways lead on", function()
+		local twice = 0
+		for _, dock in net.docks do
+			if #dock.lines == 2 then
+				twice += 1
+				for _, line in dock.lines do
+					local sight = SkyLine.outwards(line, dock)
+					expect.truthy(math.abs(sight.Magnitude - 1) < 0.01)
+					expect.equal(SkyLine.lineOf(dock, sight), line)
+					expect.equal(SkyLine.lineOf(dock, (sight + Vector3.new(0, -0.6, 0)).Unit), line)
+					local reached = SkyLine.reaches(line, dock)
+					expect.equal(#reached, 1)
+					expect.equal((go(SkyLine.board(dock, 0, config, sight), idle)), reached[1])
+				end
+			end
+		end
+		expect.equal(twice, 3)
+	end)
+
+	test("the lines of S06.1 climb from the Archive over the roofs and the north to the port, and back", function()
+		local way = { "ARCH", "ROOF", "REFUGE", "TOWER", "PORT" }
+		for index = 1, #way - 1 do
+			local from, onwards = net.nodes[way[index]], net.nodes[way[index + 1]]
+			local look = (onwards.at - from.at).Unit
+			expect.equal((go(SkyLine.board(from, 0, config, look), idle)), onwards)
+			expect.equal((go(SkyLine.board(onwards, 0, config, -look), idle)), from)
+		end
+		expect.truthy(net.nodes.ROOF.at.Y - net.nodes.ARCH.at.Y > 150)
 	end)
 
 	test("a dock knows who stands on its platform and nobody else", function()

@@ -279,6 +279,12 @@ function PlayerTraversal.rideOf(state: State): SkyLine.Ride?
 	return if line then { line = line, s = state.HoldPoint.X, v = state.HoldPoint.Y, code = state.HoldPoint.Z, wait = state.SeekUntil } else nil
 end
 
+-- The way somebody means on a dock where two lines leave: where their camera looks, as with the hook; without it, their face.
+function PlayerTraversal.sight(player: Player, root: BasePart): Vector3
+	local _, aim = HookRules.aim(player:GetCameraState().CFrame)
+	return aim or root.CFrame.LookVector
+end
+
 -- The dock where a press of the key that latches on begins a ride now, or nil and whether that is because its line is closed.
 function PlayerTraversal.findDock(position: Vector3, look: Vector3?): (SkyLine.Node?, boolean)
 	local config, net = GravityConfig.line(), WorldRegistry.getLines()
@@ -660,7 +666,7 @@ function PlayerTraversal.step(
 			return
 		end
 	elseif lines and anchorPressed and state.State ~= "ANCHORED" then
-		local look = root.CFrame.LookVector
+		local look = PlayerTraversal.sight(player, root)
 		local dock, closed = PlayerTraversal.findDock(root.Position, look)
 		if closed then
 			state.RejectReason, state.RejectAt, anchorPressed = "LINE_CLOSED", now, false

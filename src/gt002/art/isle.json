@@ -99,7 +99,7 @@
   {"ward": "GLASSHOUSE_TERRACES", "module": "GreatGlasshouse", "at": [-626, 230, -346], "foot": [38, 86], "yaw": 18},
   {"ward": "WATERSTAIR", "module": "WhitePalace", "at": [-252, 396, -990], "foot": [112, 50], "yaw": 0},
   {"ward": "ARCHIVE_HILL", "module": "BellTower", "at": [-282, 184, -250], "foot": [18, 18], "yaw": 0},
-  {"ward": "ROOFLINE", "module": "GlassDome", "at": [-298, 345, -796], "foot": [48, 48], "yaw": 90},
+  {"ward": "ROOFLINE", "module": "GlassDome", "at": [-298, 345, -815], "foot": [48, 48], "yaw": 90},
   {"ward": "OBSERVATORY_QUAY", "module": "Observatory", "at": [466, 306, -932], "foot": [44, 44], "yaw": -60},
   {"ward": "TRAMSHED", "module": "RailStation", "at": [328, 146, -92], "foot": [50, 100], "yaw": 90},
   {"ward": "LONG_PIER", "module": "Hangar", "at": [300, 290, -1058], "foot": [72, 64], "yaw": 0},
@@ -431,14 +431,13 @@
    "ward": "OBSERVATORY_QUAY",
    "at": [384, 304, -872],
    "center": "Compass",
-   "checks": [["CP_OBSERVATORY_QUAY", 80], ["CP_STAR_LANDING", 110], ["CP_OBSERVATORY", 250]],
+   "checks": [["CP_OBSERVATORY_QUAY", 305], ["CP_STAR_LANDING", 110], ["CP_OBSERVATORY", 250]],
    "cover": [224, 498],
    "kind": "circle",
    "people": [["Stargazer", "ResearcherA", 300], ["Lamplighter", 3, 30]],
    "r": 34,
    "rooms": [
-    {"id": "QUAY_OFFICE", "angle": 0, "goods": ["GoodsShelf", "SortShelf", "GoodsShelf"], "person": ["Percival", "ResearcherB"], "sides": ["Desk", "GaugeWall"], "sign": "sign.quayoffice", "top": "VT3"},
-    {"id": "OBSERVATORY", "angle": 55, "goods": ["BookShelf", "Orrery", "BookShelf"], "person": ["Elspeth", "ResearcherA"], "sides": ["Telescope", "Desk"], "sign": "sign.observatory", "top": "VT2"}
+    {"id": "QUAY_OFFICE", "angle": 0, "goods": ["GoodsShelf", "SortShelf", "GoodsShelf"], "person": ["Percival", "ResearcherB"], "sides": ["Desk", "GaugeWall"], "sign": "sign.quayoffice", "top": "VT3"}
    ]
   },
   {"id": "CROSSING", "ward": "OBSERVATORY_QUAY", "at": [92, 318, -1030], "center": "Compass", "checks": [["CP_CROSSING", 90]], "cover": [-60, 90], "kind": "terrace", "parapet": true, "r": 31},
@@ -1047,7 +1046,7 @@
    "from": "INST",
    "to": "OBS",
    "bridges": [[92, 318]],
-   "by": [[352, 195, -408], [288, -478], [264, -566], [268, -660], [300, -752], [346, -822]],
+   "by": [[352, 195, -408], [288, 206, -478], [264, -566], [268, -660], [300, -752], [346, -822]],
    "cover": "l",
    "landings": [62, 11],
    "lots": [
@@ -1080,6 +1079,9 @@
    "cover": "l",
    "lots": [
     {"gap": 2, "pool": ["VB3", "VA1", "VB1"], "set": 0.3, "side": "l"}
+   ],
+   "rooms": [
+    {"id": "OBSERVATORY", "at": 0.5, "goods": ["BookShelf", "Orrery", "BookShelf"], "person": ["Elspeth", "ResearcherA"], "side": "l", "sides": ["Telescope", "Desk"], "sign": "sign.observatory", "top": "VT2"}
    ],
    "wide": 26
   },

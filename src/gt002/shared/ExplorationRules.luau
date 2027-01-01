@@ -101,11 +101,11 @@ ExplorationRules.Roof = {
 	seconds = 90, -- from the first mark to the last
 	seen = 90, -- studs from which the first mark shows itself
 	marks = {
-		{ at = Vector3.new(-343.5, 355.6, -811), kind = "DISC", need = "HOOK", radius = 7 }, -- the walk around the square
-		{ at = Vector3.new(-316.5, 371, -799), kind = "DISC", need = "HOOK", radius = 5 }, -- the hall
-		{ at = Vector3.new(-308, 379, -797), kind = "DISC", need = "HOOK", radius = 8 }, -- its lantern
-		{ at = Vector3.new(-321, 362.7, -832.5), kind = "DISC", need = "LAND", radius = 6 }, -- a leap with a dash, over the lane
-		{ at = Vector3.new(-302, 376.9, -853.5), kind = "DISC", need = "HOOK", radius = 5 }, -- the look-out
+		{ at = Vector3.new(-353, 355.6, -831), kind = "DISC", need = "HOOK", radius = 7 }, -- the walk around the square
+		{ at = Vector3.new(-308, 371, -814), kind = "DISC", need = "HOOK", radius = 5 }, -- the glass hall
+		{ at = Vector3.new(-296, 379, -814), kind = "DISC", need = "HOOK", radius = 8 }, -- its lantern
+		{ at = Vector3.new(-343, 355.6, -819), kind = "DISC", need = "LAND", radius = 6 }, -- a leap with a dash, back over the lane
+		{ at = Vector3.new(-358.5, 364.3, -777.5), kind = "DISC", need = "HOOK", radius = 5 }, -- the roof walk over the Heart
 	} :: { AscensionRules.Mark },
 }
 

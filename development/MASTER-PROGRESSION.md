@@ -7,7 +7,7 @@
 | **Próxima etapa elegível** | **nenhuma.** A S07 só abre com a aprovação da Ilha 1 e um despacho |
 | Comando | primeiro, aprovar a Ilha 1, com o commit `3115aca` e a data; depois, o despacho da S07 |
 | Gate humano da Ilha 1 | **WAITING-HUMAN** desde 01/01/2027, sobre o código `3115aca`. Só o criador aprova |
-| Autorizado até agora | S00 e S01, em 31/12/2026; **S02 a S06 em sequência, em 01/01/2027**, com parada obrigatória na S06 |
+| Autorizado até agora | S00 e S01, em 31/12/2026; **S02 a S06 em sequência, em 01/01/2027**, com parada obrigatória na S06; **S06.1 inteira (A a D), em 01/01/2027** |
 | Plano | [PROMPT-MASTER-03](https://github.com/guisamoia1-ui/GRAVITYTOWN/blob/24af414e5a1c98d129cc9cd28ec1191787e2f1ee/references/visual-atlas/GT-MASTER-HANDOFF/PROMPT-MASTER-03.md), commit `24af414e5a1c98d129cc9cd28ec1191787e2f1ee`. A branch de direção não é base de código |
 | Branch do jogo | `feature/gt-m03-s06-island-gate`, saída de `feature/gt-m03-s05-progression` em `184454d` |
 | Melhor candidata | `build/GravityTown-GTM03S06-preview.zip`, código `3115aca` |
@@ -26,6 +26,7 @@
 | **S04** mundo vivo, lugares, Pulso Orbital | **PASS técnico; som PARTIAL; arte e diversão WAITING-HUMAN** | `GTM03S04` · `1f02c3f` · [QA](qa/GT-M03-S04-QA.md) | Pulso com 3 e 4, celular e pessoa jogando NOT RUN |
 | **S05** Instituto, NPCs, índice, progressão | **PASS técnico; som PARTIAL; arte e diversão WAITING-HUMAN** | `GTM03S05` · `b911b3a` · [QA](qa/GT-M03-S05-QA.md) | celular de verdade, grupo de 3 e 4 e pessoa jogando NOT RUN |
 | **S06** gate da Ilha 1 | **PASS técnico; som PARTIAL, exceção a confirmar; gate WAITING-HUMAN** | `GTM03S06` · `3115aca` · [QA](qa/GT-M03-S06-QA.md) | **aprovação do criador**; celular de verdade, grupo de 3 e 4 e pessoa jogando NOT RUN |
+| **S06.1** Capital Viva, reforma definitiva da Ilha 1 | **RUNNING** desde 01/01/2027, por ordem do criador | ramo `feature/gt-m03-s061-island-one-final-standard`; gate A (mapa jogável inteiro) fechado | B construção e exploração, C arte e desempenho, D integração; depois, avaliação do criador |
 | **S07** Verdant Crown, a–e | LOCKED | — | Ilha 1 aprovada e despacho explícito |
 | **S08** Azure Sanctum, a–e | LOCKED | — | Ilha 2 aprovada e despacho |
 | **S09** Sunfall, a–e | LOCKED | — | Ilha 3 aprovada e despacho |
