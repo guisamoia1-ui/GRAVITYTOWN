@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.26.0-master03-s02 — 2027-01-01 (GT-M03-S02, candidata local; aguardando os criadores)
+A primeira rota de SkyLines. Gravidade, relógio, dash, preços e recompensas não mudaram.
+
+**Added**
+- **SkyLines, rota piloto:** High Square, Star Grove e Gravity Institute, com ramal para Bonded Stores. Entra-se pela plataforma ou prendendo uma argola com o gancho; o direcional acelera, freia e escolhe o lado no desvio; o pulo solta.
+- Cinco modelos feitos no Blender: torre, pilar do desvio, poste, carrinho e argola.
+- Placas do desvio, ícones no minimapa, pose e som provisório da tirolesa, movimento reduzido.
+- Suíte `LINES`, com 21 verificações e dois jogadores.
+
+**Fixed**
+- Pular de uma linha, dar dash e lançar o gancho: a espera caiu de 0,6 para 0,3 s.
+- Empurrar na diagonal não freia mais; depois de uma argola, o direcional decide o lado.
+- No celular, as placas do desvio ficam longe da missão e dos botões.
+
+**Tests:** [relatório](development/qa/GT-M03-S02-QA.md), com a mesma falha conhecida: entregas curtas pagam demais.
+
 ## v0.25.0-master03-s01 — 2027-01-01 (GT-M03-S01, candidata local; aguardando os criadores)
 A primeira inversão. Força da gravidade, relógio de 60 s, dash, preços e recompensas não mudaram.
 

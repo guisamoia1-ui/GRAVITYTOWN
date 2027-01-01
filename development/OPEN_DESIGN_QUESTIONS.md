@@ -2,6 +2,14 @@
 
 Coisas que apareceram na construção e que **são decisão dos criadores**. Nada daqui foi posto no jogo. Correções técnicas ficam no [backlog](BACKLOG.md).
 
+## Da S02 do MASTER HANDOFF 03 (01/01/2027)
+| # | Pergunta | Hoje | Opções |
+|---|---|---|---|
+| a | **A linha é livre desde o começo?** | plataforma livre; argola só com o gancho | manter; abrir depois de uma missão |
+| b | **Velocidade** | 40 studs por segundo, 54 empurrando | manter; mais rápida; mais lenta |
+| c | **Quais as próximas rotas?** | nenhuma; só o piloto | Kite Green, Skyport, Downtown, quando vocês decidirem |
+| d | **Nomes das plataformas** | os dos bairros | manter; nomes próprios |
+
 ## Da S01 do MASTER HANDOFF 03 (01/01/2027)
 | # | Pergunta | Hoje | Opções |
 |---|---|---|---|

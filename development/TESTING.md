@@ -77,6 +77,19 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
 
+## Matriz MASTER HANDOFF 03, S02
+Resultados: [relatório](qa/GT-M03-S02-QA.md). Suíte: `LINES`, 2 jogadores.
+| ID | Cenário | Esperado |
+|---|---|---|
+| M16 | Subir numa torre e apertar `E` | pendura e desliza; quem só passa não é puxado |
+| M17 | Empurrar para um lado antes do desvio | a placa muda, e vai para lá |
+| M18 | Empurrar para trás | freia, para e volta |
+| M19 | Pular, dar dash, prender uma argola | volta a deslizar; nenhuma velocidade extra |
+| M20 | Estar pendurado na virada | continua pendurado |
+| M21 | Parede, linha fechada, campo de treino | solta ou recusa, com o motivo |
+| M22 | Morrer, sair ou pedir resgate pendurado | nada fica preso |
+| M23 | Celular deitado e de pé | placas fora dos botões e da missão |
+
 ## Matriz MASTER HANDOFF 03, S01
 Resultados: [relatório](qa/GT-M03-S01-QA.md). Valem também os cenários da S00 e da GT-RESET-03, abaixo.
 | ID | Cenário | Esperado |

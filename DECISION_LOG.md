@@ -314,6 +314,16 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### MASTER HANDOFF 03, S02 (01/01/2027)
+- **Autorização do criador, 01/01/2027:** executar S02, S03, S04, S05 e S06 em sequência, sem pedir o comando entre elas, e parar na S06 para a aprovação da Ilha 1. Publicar, `main`, gastos, envio de áudio e Ilha 2 continuam fora.
+
+Escolhas técnicas do executor:
+- **D-M03-11, a plataforma é livre; a argola pede o gancho.** A linha é caminho público, como uma escada.
+- **D-M03-12, uma rota só.** Três plataformas e um desvio. Nenhum outro bairro recebeu cabo.
+- **D-M03-13, a linha não paga nada** e não dá velocidade: solta-se com a que se tinha, até o limite do dash.
+- **D-M03-14, quem está na linha não sente a virada.** O relógio segue igual para todos.
+- **D-M03-15, um poste de 46 studs** passa por cima do telhado da Star Road, para não cortar a arcada.
+
 ### MASTER HANDOFF 03, S01 (01/01/2027)
 Escolhas técnicas do executor, dentro da prancha e do pedido.
 - **D-M03-05, a lição usa o campo pessoal que já existia.** Nenhum relógio, força ou serviço novo. O servidor decide cada passo; a tela só mostra.

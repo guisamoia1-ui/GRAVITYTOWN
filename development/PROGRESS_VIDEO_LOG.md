@@ -297,4 +297,16 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2026-12-31_GT-M03-S01_7583b5c_v01_first-inversion.mp4`, 20.5 MB, SHA-256 `fb872241688167ebacae8d03589651c53574536eb1c92401577ef4811b48c16c`.
 - **Original:** the full-quality take, its sound and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
 
+## 2027-01-01 — GT-M03-S02 v01 skylines-pilot
+- **Capture:** a real Studio test on one PC, one server and one client. **One take of 29 s with no cut inside**, 1280×720, 30 fps, no colour filter, nothing sped up or slowed down. Only the idle start and the end were left out; the frame is the game view of the window.
+- **Sound:** the real sound of the game, recorded in the same take and lined up with the picture by the clock. The whole track was raised by the same 28 dB and has a short fade at both ends. **The sounds are provisional.**
+- **Controls:** a script plays with the real actions of the game (run, ride, jump, dash, hook). It knows the way and does not read. Dash and hook were given by the recording copy. The city keeps its real cadence of 60 s. This is not a manual playtest.
+- **Timeline:** 0:01 up the steps of High Square · 0:05 the trolley closes, over the chasm · 0:08 right at the fork, to the Bonded Stores · 0:09 jump, dash, and the hook takes a ring of the same line in the air · 0:11 arrival · 0:14 back onto the line · 0:17 at the fork to the Institute · 0:18 gravity turns UP while the rider hangs · 0:19 braking and going on · 0:23 arrival at the Institute · 0:26 a step out of the shelter and up.
+- **Seen in the footage:** for half a second after the jump the cable passes close to the camera.
+- **Not shown:** two riders, touch, gamepad, R6, reduced motion, a closed line, a physical phone, a published experience.
+- **Four takes were thrown away.** They showed the hook refused right after letting go, a diagonal push that braked, and a long wait on the platform; the first two were fixed in the game.
+- **Build:** the scripts of code `d4da631`, plus the recording scripts. The delivered build `ea1070e` differs only in where the fork signs lie on a phone.
+- **File:** `2027-01-01_GT-M03-S02_d4da631_v01_skylines-pilot.mp4`, 20.8 MB, SHA-256 `fd337559d922b28f3c6b5e0272ff702411f41804a7543ea832434bf02dab67ee`.
+- **Original:** the full-quality take, its sound and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.
