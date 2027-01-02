@@ -1,0 +1,3 @@
+# ADDENDUM 09 — continuidade S06.2
+A candidata S06.1 foi auditada após o trabalho (HEAD runtime bf900528). O criador pediu entrada I separada ao sul, ponte panorâmica, ilhas à esquerda, refinamento de vegetação, câmera gravitacional e mapa com mecânicas próprias da inversão. Despacho novo, auditoria, planta baseada no mapa fonte, nova prancha e gate estão em [S06.2 — Grande Chegada](../S06.2-GRAND-ARRIVAL-GRAVITY/00-START-HERE.md). [BIG PROMPT](../S06.2-GRAND-ARRIVAL-GRAVITY/PROMPT-S062-GRANDE-CHEGADA.md).
+Complementa o addendum 08 e preserva o backlog/Creature Forge, mantendo S07/Ilha 2/publicação trancadas. NÃO é intervenção no runtime, aprovação nem commit com build. A execução deve partir da candidata feature S06.1, não desta branch design.
