@@ -162,7 +162,7 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 	local lens = if site.commit then 75 else 50 -- between the trees there is less room
 	local far = fit(size, lens) + (if site.commit then 0 else size.Z * 0.35)
 	if moves and not site.commit then
-		far *= 0.72 -- one clip at a time needs less air than the whole discovery
+		far *= if size.Y > math.max(size.X, size.Z) then 0.95 else 0.72 -- one clip at a time needs less air than the whole discovery
 	end
 	local heart = Sites.root(site, "UP", 0) * (middle * Vector3.new(0.5, 1, 0.5))
 	local hand = if site.turn < 0 then -1 else 1 -- the camera goes round towards the head
@@ -187,7 +187,7 @@ function Director.film(one: One, remote: RemoteEvent, mode: string)
 		ask("Demo", "Action")
 		say(`{site.id} {mode} action`)
 		take(function()
-			local a = if site.turn < 0 then math.rad(-64) else math.rad(if site.commit then 12 else -34)
+			local a = if site.turn < 0 then math.rad(-64) else math.rad(if site.commit then 62 else -34) -- from the side where no tree stands before it
 			return heart + Vector3.new(math.sin(a) * far * 1.08, height * 0.02, math.cos(a) * far * 1.08), heart, lens
 		end)
 		local clips = info.clips

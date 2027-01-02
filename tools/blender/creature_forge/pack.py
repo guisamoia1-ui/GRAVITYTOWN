@@ -5,7 +5,9 @@ assets/creature-forge/<region>/<ID>/
     <ID>.lod0.cfz    meshes, packed (see FORMAT below), zstd; also lod1 and lod2
     <ID>.anim.cfz    the baked clips, zstd
     <ID>.blend       RIG, GEO_HIGH, GEO_MID, GEO_FAR, DORMANT, PROXY, SOCKETS, PREVIEW_LIGHTS, with an action for each clip
-    <ID>.glb         LOD0, LOD1 and LOD2 on the same skeleton with the clips, for an importer
+
+For another program, `run.py -- glb <ID>` turns the .blend into a local .glb (one level of detail, skeleton, clips). It is made
+on demand and never kept here.
 
 FORMAT of a mesh blob, little-endian, one part after another, each part starting at `at`:
     nv x (u16 x, u16 y, u16 z)   over the box centre +- half
@@ -355,3 +357,22 @@ def thin(data, tolerance):
             keep.add(a + 1 + k)
             todo += [(a, a + 1 + k), (a + 1 + k, b)]
     return np.array(sorted(keep))
+
+
+def glb(ident, lod, out):
+    """One level of detail on its skeleton with all clips. glTF knows nothing of our mixture of vertex colour and texture:
+    the materials arrive plain, with the vertex colours."""
+    import bpy
+    os.makedirs(out, exist_ok=True)
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(folder(ident), ident + ".blend"))
+    wanted = {("GEO_HIGH", "GEO_MID", "GEO_FAR")[lod], "RIG"} | ({"DORMANT"} if lod == 0 else set())
+    for child in bpy.context.view_layer.layer_collection.children:
+        child.hide_viewport = child.name not in wanted
+    for o in bpy.context.view_layer.objects:
+        o.select_set(any(c.name in wanted for c in o.users_collection))
+    path = os.path.join(out, f"{ident}.lod{lod}.glb")
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_animations=True, export_animation_mode="ACTIONS", export_yup=True, export_materials="EXPORT", export_image_format="NONE", export_vertex_color="ACTIVE", export_all_vertex_colors=True)
+    data = open(path, "rb").read()
+    head = json.loads(data[20:20 + int.from_bytes(data[12:16], "little")])
+    tris = sum(head["accessors"][p["indices"]]["count"] // 3 for m in head["meshes"] for p in m["primitives"])
+    print(f"GLB {path}: {len(data) // 1024} KB, {len(head['meshes'])} meshes, {tris} triangles, {len(head['skins'][0]['joints'])} joints, clips {[a['name'] for a in head.get('animations', [])]}", flush=True)

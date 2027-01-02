@@ -1,0 +1,2824 @@
+{
+ "date": "2027-01-01",
+ "branch": "feature/gt-creature-forge-modeling",
+ "generated_by": "tools/blender/creature_forge/manifest.py",
+ "vocabulary": "PASS, PARTIAL, BLOCKED or NOT RUN; nothing here is a finished boss: no combat, AI, health, reward or arena exists",
+ "note": "Proposals for the map team. Names and volumes only; real coordinates wait for the approved islands.",
+ "sites": [
+  {
+   "id": "GT_CF_B01_RUIN_TWIN_TOWERS",
+   "creature": "GT_B01_ORBITAL_COLOSSUS",
+   "region": "01-GRAVITY-TOWN",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Ciclo vertical UP/DOWN real e campos locais; estabilizador, gancho e SkyLines. Sem mexer em Workspace.Gravity.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -54.8,
+      -1.4,
+      -38.3
+     ],
+     "hi": [
+      50.2,
+      96.9,
+      26.2
+     ]
+    },
+    "active": {
+     "lo": [
+      -47.1,
+      0.0,
+      -18.3
+     ],
+     "hi": [
+      42.7,
+      118.9,
+      29.8
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -103.0,
+      -12.1,
+      -38.3
+     ],
+     "hi": [
+      100.4,
+      132.5,
+      66.0
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -103.0,
+      -12.1,
+      -58.5
+     ],
+     "hi": [
+      100.4,
+      132.5,
+      71.9
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     150.0
+    ],
+    "end": [
+     0,
+     0,
+     95.0
+    ],
+    "width": 40,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     95.0
+    ],
+    "target": [
+     -2.3,
+     47.8,
+     -6.0
+    ],
+    "distance": 109.9
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 95.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 152.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 71.9,
+    "free_studs_at_trigger": 23.1,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.4,
+    "PART_RELEASE": 1.9,
+    "EYE_REVEAL": 3.15,
+    "FOOT_L": 6.75,
+    "FOOT_R": 8.25,
+    "ASSEMBLED": 8.6,
+    "AWAKE_READY": 12.9
+   },
+   "reveal_seconds": 13.0,
+   "reset_seconds": 7.0,
+   "landing": null,
+   "lod": {
+    "load_radius": 620,
+    "high_below": 230,
+    "mid_below": 430,
+    "far_beyond": 430,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     144,
+     198
+    ],
+    "free_height": 152,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M01_RAY_ORRERY",
+   "creature": "GT_M01_ORBITAL_RAY",
+   "region": "01-GRAVITY-TOWN",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Ciclo vertical UP/DOWN real e campos locais; estabilizador, gancho e SkyLines. Sem mexer em Workspace.Gravity.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -28.0,
+      -4.0,
+      -30.1
+     ],
+     "hi": [
+      28.0,
+      18.0,
+      23.6
+     ]
+    },
+    "active": {
+     "lo": [
+      -17.3,
+      5.3,
+      -14.4
+     ],
+     "hi": [
+      17.3,
+      11.4,
+      7.3
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -33.4,
+      -9.3,
+      -36.5
+     ],
+     "hi": [
+      33.4,
+      25.2,
+      23.3
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -33.4,
+      -13.4,
+      -36.6
+     ],
+     "hi": [
+      33.4,
+      28.9,
+      23.6
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     46.0
+    ],
+    "end": [
+     0,
+     0,
+     30.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     30.0
+    ],
+    "target": [
+     0.0,
+     7.0,
+     -3.2
+    ],
+    "distance": 33.3
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 30.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 48.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 23.6,
+    "free_studs_at_trigger": 6.4,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.35,
+    "PART_RELEASE": 1.0,
+    "EYE_REVEAL": 1.6,
+    "ASSEMBLED": 3.9,
+    "AWAKE_READY": 4.7
+   },
+   "reveal_seconds": 4.8,
+   "reset_seconds": 3.4,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     55,
+     76
+    ],
+    "free_height": 33,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M01_ANCHOR_PLINTH",
+   "creature": "GT_M01_ANCHOR_GARGOYLE",
+   "region": "01-GRAVITY-TOWN",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Ciclo vertical UP/DOWN real e campos locais; estabilizador, gancho e SkyLines. Sem mexer em Workspace.Gravity.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -6.4,
+      0.0,
+      -17.7
+     ],
+     "hi": [
+      4.2,
+      10.3,
+      -4.8
+     ]
+    },
+    "active": {
+     "lo": [
+      -3.5,
+      0.0,
+      -10.2
+     ],
+     "hi": [
+      3.5,
+      9.3,
+      6.7
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -6.4,
+      -0.4,
+      -17.7
+     ],
+     "hi": [
+      4.2,
+      12.7,
+      7.3
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -6.4,
+      -0.5,
+      -17.7
+     ],
+     "hi": [
+      6.6,
+      12.7,
+      8.2
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     44.0
+    ],
+    "end": [
+     0,
+     0,
+     28.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     28.0
+    ],
+    "target": [
+     -1.1,
+     5.2,
+     -11.2
+    ],
+    "distance": 39.2
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 28.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 44.8,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 8.2,
+    "free_studs_at_trigger": 19.8,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.3,
+    "EYE_REVEAL": 0.6,
+    "PART_RELEASE": 1.15,
+    "FOOT_F_L": 1.85,
+    "ASSEMBLED": 3.05,
+    "AWAKE_READY": 4.5
+   },
+   "reveal_seconds": 4.6,
+   "reset_seconds": 3.2,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     27,
+     37
+    ],
+    "free_height": 15,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_B02_WATCHING_GROVE",
+   "creature": "GT_B02_ROOT_TITAN",
+   "region": "02-VERDANT-CROWN",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Atração radicular em setores rumo à raiz/tronco; foco varia com pulso. Cipós vivos, não assumir gravidade global vertical.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -140.0,
+      -21.1,
+      -124.8
+     ],
+     "hi": [
+      111.7,
+      156.4,
+      174.8
+     ]
+    },
+    "active": {
+     "lo": [
+      -66.2,
+      -1.4,
+      -41.0
+     ],
+     "hi": [
+      66.3,
+      175.4,
+      34.6
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -140.0,
+      -21.1,
+      -124.7
+     ],
+     "hi": [
+      111.7,
+      208.4,
+      174.8
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -140.0,
+      -21.1,
+      -124.8
+     ],
+     "hi": [
+      111.7,
+      208.4,
+      174.8
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     175.0
+    ],
+    "end": [
+     0,
+     0,
+     140.0
+    ],
+    "width": 46,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     140.0
+    ],
+    "target": [
+     -16.0,
+     46.0,
+     70.0
+    ],
+    "distance": 82.9
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 140.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": {
+     "shape": "box",
+     "at": [
+      14.0,
+      10.0,
+      72.0
+     ],
+     "size": [
+      66.0,
+      24.0,
+      40.0
+     ],
+     "note": "the reveal waits at HOLD until somebody passes"
+    },
+    "release": {
+     "radius": 224.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 174.8,
+    "free_studs_at_trigger": -34.8,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": "what crosses the line is the still grove (roots and leaves on the ground), where the visitor walks; the Titan itself stays behind it"
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.3,
+    "EYE_REVEAL": 1.0,
+    "HOLD": 6.0,
+    "PART_RELEASE": 7.0,
+    "FOOT_LAND": 10.0,
+    "CROWN_JOINS": 10.9,
+    "ASSEMBLED": 12.6,
+    "FOOT_L_L": 14.2,
+    "FOOT_L_R": 14.8,
+    "AWAKE_READY": 15.6
+   },
+   "reveal_seconds": 16.0,
+   "reset_seconds": 7.0,
+   "landing": null,
+   "lod": {
+    "load_radius": 620,
+    "high_below": 230,
+    "mid_below": 430,
+    "far_beyond": 430,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     212,
+     291
+    ],
+    "free_height": 240,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M02_BREATHING_MOUND",
+   "creature": "GT_M02_ROOT_BOAR",
+   "region": "02-VERDANT-CROWN",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Atração radicular em setores rumo à raiz/tronco; foco varia com pulso. Cipós vivos, não assumir gravidade global vertical.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -9.6,
+      -3.0,
+      -20.0
+     ],
+     "hi": [
+      9.6,
+      7.7,
+      -0.7
+     ]
+    },
+    "active": {
+     "lo": [
+      -4.4,
+      0.0,
+      -9.2
+     ],
+     "hi": [
+      4.3,
+      11.3,
+      8.7
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -12.9,
+      -6.2,
+      -22.8
+     ],
+     "hi": [
+      12.8,
+      13.4,
+      9.8
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -12.9,
+      -6.2,
+      -22.8
+     ],
+     "hi": [
+      12.8,
+      13.4,
+      16.1
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     44.0
+    ],
+    "end": [
+     0,
+     0,
+     28.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     28.0
+    ],
+    "target": [
+     0.0,
+     2.4,
+     -10.3
+    ],
+    "distance": 38.4
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 28.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 44.8,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 16.1,
+    "free_studs_at_trigger": 11.9,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.3,
+    "EYE_REVEAL": 1.25,
+    "PART_RELEASE": 2.1,
+    "CLODS_FALL": 2.75,
+    "ASSEMBLED": 3.6,
+    "AWAKE_READY": 4.7
+   },
+   "reveal_seconds": 4.8,
+   "reset_seconds": 3.4,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     29,
+     39
+    ],
+    "free_height": 15,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M02_HOLLOW_TRUNK",
+   "creature": "GT_M02_HOLLOW_LYNX",
+   "region": "02-VERDANT-CROWN",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Atração radicular em setores rumo à raiz/tronco; foco varia com pulso. Cipós vivos, não assumir gravidade global vertical.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -11.4,
+      -1.5,
+      -25.6
+     ],
+     "hi": [
+      13.4,
+      26.8,
+      -0.4
+     ]
+    },
+    "active": {
+     "lo": [
+      -1.9,
+      0.0,
+      -9.8
+     ],
+     "hi": [
+      1.9,
+      8.7,
+      5.1
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -11.4,
+      -1.5,
+      -25.6
+     ],
+     "hi": [
+      13.4,
+      26.8,
+      5.2
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -11.4,
+      -1.5,
+      -25.6
+     ],
+     "hi": [
+      13.4,
+      26.8,
+      11.1
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     46.0
+    ],
+    "end": [
+     0,
+     0,
+     30.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     30.0
+    ],
+    "target": [
+     0.0,
+     7.0,
+     -7.0
+    ],
+    "distance": 37.1
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 30.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 48.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 11.1,
+    "free_studs_at_trigger": 18.9,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.25,
+    "EYE_REVEAL": 0.5,
+    "PART_RELEASE": 2.1,
+    "FOOT_ROOT": 2.75,
+    "ASSEMBLED": 3.9,
+    "AWAKE_READY": 4.5
+   },
+   "reveal_seconds": 4.6,
+   "reset_seconds": 3.2,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     24,
+     33
+    ],
+    "free_height": 31,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_B03_BREATHING_REEF",
+   "creature": "GT_B03_REEF_LEVIATHAN",
+   "region": "03-AZURE-SANCTUM",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Convergência para esfera/empuxo em campos delimitados, transição água/ar e doca seca; corrente local.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -193.8,
+      -93.5,
+      -78.9
+     ],
+     "hi": [
+      101.4,
+      326.1,
+      98.7
+     ]
+    },
+    "active": {
+     "lo": [
+      -67.0,
+      0.8,
+      -146.5
+     ],
+     "hi": [
+      67.0,
+      109.5,
+      102.3
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -196.8,
+      -113.5,
+      -172.6
+     ],
+     "hi": [
+      113.2,
+      333.5,
+      148.2
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -196.8,
+      -113.5,
+      -173.3
+     ],
+     "hi": [
+      141.0,
+      333.5,
+      148.2
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     185.0
+    ],
+    "end": [
+     0,
+     0,
+     130.0
+    ],
+    "width": 87,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     130.0
+    ],
+    "target": [
+     -46.2,
+     116.3,
+     9.9
+    ],
+    "distance": 170.5
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 130.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 208.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 148.2,
+    "free_studs_at_trigger": -18.2,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": "its two rear fins pass over the line at 37 studs or more above the ground and one shelf of the reef stands beside it; the body stays behind it"
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.35,
+    "EYE_REVEAL": 2.3,
+    "PART_RELEASE": 2.85,
+    "ROLL_START": 5.5,
+    "SHELF_LAND_1": 8.6,
+    "FINS_OPEN": 8.7,
+    "SHELF_LAND_3": 8.94,
+    "SHELF_LAND_2": 9.07,
+    "SHELF_LAND_7": 9.17,
+    "SHELF_LAND_4": 9.56,
+    "SHELF_LAND_6": 9.65,
+    "SHELF_LAND_5": 9.98,
+    "SHELF_LAND_8": 10.19,
+    "ASSEMBLED": 10.2,
+    "SHELF_LAND_9": 10.56,
+    "SHELF_LAND_10": 10.78,
+    "AWAKE_READY": 12.7
+   },
+   "reveal_seconds": 13.0,
+   "reset_seconds": 7.0,
+   "landing": null,
+   "lod": {
+    "load_radius": 620,
+    "high_below": 230,
+    "mid_below": 430,
+    "far_beyond": 430,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     398,
+     547
+    ],
+    "free_height": 384,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M03_CORAL_LEAF",
+   "creature": "GT_M03_REEF_MANTA",
+   "region": "03-AZURE-SANCTUM",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Convergência para esfera/empuxo em campos delimitados, transição água/ar e doca seca; corrente local.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -12.4,
+      -1.6,
+      -22.3
+     ],
+     "hi": [
+      12.4,
+      28.2,
+      4.6
+     ]
+    },
+    "active": {
+     "lo": [
+      -12.4,
+      4.9,
+      -15.1
+     ],
+     "hi": [
+      12.4,
+      12.1,
+      6.5
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -14.7,
+      -5.8,
+      -22.3
+     ],
+     "hi": [
+      14.7,
+      29.9,
+      6.6
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -14.7,
+      -6.7,
+      -22.3
+     ],
+     "hi": [
+      14.9,
+      29.9,
+      13.2
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     46.0
+    ],
+    "end": [
+     0,
+     0,
+     30.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     30.0
+    ],
+    "target": [
+     0.0,
+     13.3,
+     -8.9
+    ],
+    "distance": 39.9
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 30.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 48.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 13.2,
+    "free_studs_at_trigger": 16.8,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.35,
+    "EYE_REVEAL": 1.45,
+    "PART_RELEASE": 2.1,
+    "ASSEMBLED": 3.3,
+    "AWAKE_READY": 4.8
+   },
+   "reveal_seconds": 4.9,
+   "reset_seconds": 3.4,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     40,
+     55
+    ],
+    "free_height": 34,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M03_TURNING_SHELL",
+   "creature": "GT_M03_SHELL_CRAB",
+   "region": "03-AZURE-SANCTUM",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Convergência para esfera/empuxo em campos delimitados, transição água/ar e doca seca; corrente local.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -8.5,
+      -3.0,
+      -9.8
+     ],
+     "hi": [
+      8.6,
+      5.5,
+      7.5
+     ]
+    },
+    "active": {
+     "lo": [
+      -6.5,
+      -0.0,
+      -4.8
+     ],
+     "hi": [
+      7.0,
+      8.9,
+      7.3
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -8.5,
+      -3.0,
+      -9.8
+     ],
+     "hi": [
+      9.2,
+      10.4,
+      8.3
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -8.5,
+      -3.2,
+      -9.8
+     ],
+     "hi": [
+      10.5,
+      11.4,
+      9.4
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     42.0
+    ],
+    "end": [
+     0,
+     0,
+     26.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     26.0
+    ],
+    "target": [
+     0.0,
+     1.2,
+     -1.2
+    ],
+    "distance": 27.4
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 26.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 41.6,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 9.4,
+    "free_studs_at_trigger": 16.6,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.3,
+    "EYE_REVEAL": 1.35,
+    "PART_RELEASE": 1.4,
+    "FOOT_F_R": 1.73,
+    "FOOT_B_L": 1.97,
+    "FOOT_F_L": 2.21,
+    "FOOT_B_R": 2.45,
+    "ASSEMBLED": 3.6,
+    "AWAKE_READY": 4.5
+   },
+   "reveal_seconds": 4.6,
+   "reset_seconds": 3.2,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     22,
+     30
+    ],
+    "free_height": 13,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_B04_UNFOLDING_CANYON",
+   "creature": "GT_B04_DUNE_BASTION",
+   "region": "04-SUNFALL",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     125.0,
+     0,
+     0
+    ],
+    "turn_degrees": -90.0,
+    "facing": "its side to the visitor, as a wall; awake only the head turns to the visitor"
+   },
+   "law": "Atração lateral alterna parede oeste/leste; estabilizar eixo local, suporte de travessia solar.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -67.5,
+      -9.1,
+      -191.3
+     ],
+     "hi": [
+      318.1,
+      171.7,
+      -31.8
+     ]
+    },
+    "active": {
+     "lo": [
+      43.3,
+      0.0,
+      -68.4
+     ],
+     "hi": [
+      222.5,
+      123.2,
+      69.3
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -67.5,
+      -19.9,
+      -191.3
+     ],
+     "hi": [
+      318.1,
+      171.7,
+      96.5
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -67.5,
+      -19.9,
+      -191.3
+     ],
+     "hi": [
+      318.1,
+      171.7,
+      103.4
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     165.0
+    ],
+    "end": [
+     0,
+     0,
+     110.0
+    ],
+    "width": 63,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     110.0
+    ],
+    "target": [
+     112.0,
+     62.0,
+     -66.0
+    ],
+    "distance": 216.4
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 110.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 176.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 103.4,
+    "free_studs_at_trigger": 6.6,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.25,
+    "PART_RELEASE": 3.0,
+    "LEDGE_1": 4.9,
+    "LEDGE_3": 5.1,
+    "LEDGE_2": 5.25,
+    "LEDGE_4": 5.5,
+    "SHIELD_FORMED": 5.6,
+    "FOOT_M_L": 8.75,
+    "FOOT_B_L": 8.55,
+    "FOOT_F_L": 9.15,
+    "FOOT_F_R": 9.4,
+    "FOOT_B_R": 9.75,
+    "FOOT_M_R": 9.6,
+    "ASSEMBLED": 9.9,
+    "EYE_REVEAL": 10.3,
+    "CORE_EXPOSED": 11.6,
+    "AWAKE_READY": 12.9
+   },
+   "reveal_seconds": 13.0,
+   "reset_seconds": 7.0,
+   "landing": null,
+   "lod": {
+    "load_radius": 620,
+    "high_below": 230,
+    "mid_below": 430,
+    "far_beyond": 430,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     287,
+     394
+    ],
+    "free_height": 197,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M04_SAND_CIRCLE",
+   "creature": "GT_M04_DUNE_SCARAB",
+   "region": "04-SUNFALL",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Atração lateral alterna parede oeste/leste; estabilizar eixo local, suporte de travessia solar.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -8.6,
+      -3.1,
+      -11.0
+     ],
+     "hi": [
+      8.6,
+      5.1,
+      9.8
+     ]
+    },
+    "active": {
+     "lo": [
+      -5.0,
+      -0.0,
+      -7.8
+     ],
+     "hi": [
+      5.0,
+      8.0,
+      7.7
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -8.6,
+      -5.2,
+      -11.0
+     ],
+     "hi": [
+      8.6,
+      9.3,
+      9.8
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -8.6,
+      -5.2,
+      -11.0
+     ],
+     "hi": [
+      8.6,
+      11.7,
+      12.1
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     42.0
+    ],
+    "end": [
+     0,
+     0,
+     26.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     26.0
+    ],
+    "target": [
+     0.0,
+     1.0,
+     -0.6
+    ],
+    "distance": 26.8
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 26.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 41.6,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 12.1,
+    "free_studs_at_trigger": 13.9,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.2,
+    "PART_RELEASE": 1.0,
+    "SLAB_4": 1.25,
+    "SLAB_3": 1.42,
+    "SLAB_2": 1.59,
+    "SLAB_1": 1.76,
+    "FOOT_M_L": 2.17,
+    "FOOT_M_R": 2.32,
+    "EYE_REVEAL": 2.45,
+    "FOOT_F_L": 2.47,
+    "FOOT_B_R": 2.62,
+    "FOOT_F_R": 2.77,
+    "FOOT_B_L": 2.92,
+    "ASSEMBLED": 3.7,
+    "AWAKE_READY": 4.5
+   },
+   "reveal_seconds": 4.6,
+   "reset_seconds": 3.4,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     25,
+     34
+    ],
+    "free_height": 13,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M04_GLASS_VEIN",
+   "creature": "GT_M04_SOLAR_LIZARD",
+   "region": "04-SUNFALL",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Atração lateral alterna parede oeste/leste; estabilizar eixo local, suporte de travessia solar.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -12.8,
+      -0.6,
+      -12.6
+     ],
+     "hi": [
+      12.6,
+      15.9,
+      4.5
+     ]
+    },
+    "active": {
+     "lo": [
+      -2.8,
+      0.0,
+      -11.4
+     ],
+     "hi": [
+      2.8,
+      6.2,
+      8.1
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -12.8,
+      -6.7,
+      -15.6
+     ],
+     "hi": [
+      12.6,
+      15.9,
+      8.9
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -12.8,
+      -6.7,
+      -15.6
+     ],
+     "hi": [
+      12.6,
+      15.9,
+      8.9
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     44.0
+    ],
+    "end": [
+     0,
+     0,
+     28.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     28.0
+    ],
+    "target": [
+     -0.1,
+     7.7,
+     -4.0
+    ],
+    "distance": 32.2
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 28.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 44.8,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 8.9,
+    "free_studs_at_trigger": 19.1,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.3,
+    "EYE_REVEAL": 0.9,
+    "PART_RELEASE": 1.0,
+    "LEAP": 1.9,
+    "FOOT_B_L": 3.55,
+    "FOOT_B_R": 3.38,
+    "FOOT_F_L": 3.38,
+    "FOOT_F_R": 3.55,
+    "LANDED": 2.6,
+    "ASSEMBLED": 4.1,
+    "AWAKE_READY": 4.7
+   },
+   "reveal_seconds": 4.8,
+   "reset_seconds": 3.6,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     31,
+     43
+    ],
+    "free_height": 18,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_B05_FOUR_FINS_PERCH",
+   "creature": "GT_B05_STORM_RAKER",
+   "region": "05-TEMPEST-VEIL",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Corredores tangenciais/direcionais alternados, aceleração limitada; rios de vento e terra segura, sem voo ilimitado.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -159.6,
+      -24.9,
+      -111.3
+     ],
+     "hi": [
+      137.9,
+      164.7,
+      53.3
+     ]
+    },
+    "active": {
+     "lo": [
+      -127.0,
+      -0.0,
+      -86.6
+     ],
+     "hi": [
+      127.0,
+      113.6,
+      90.5
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -181.8,
+      -27.2,
+      -137.1
+     ],
+     "hi": [
+      177.7,
+      256.0,
+      125.9
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -181.8,
+      -27.2,
+      -141.9
+     ],
+     "hi": [
+      180.3,
+      256.0,
+      146.9
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     210.0
+    ],
+    "end": [
+     0,
+     0,
+     150.0
+    ],
+    "width": 89,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     150.0
+    ],
+    "target": [
+     -10.8,
+     69.9,
+     -29.0
+    ],
+    "distance": 190.9
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 150.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 240.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 146.9,
+    "free_studs_at_trigger": 3.1,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.5,
+    "EYE_REVEAL": 1.5,
+    "PART_RELEASE": 3.0,
+    "SAIL_OPEN_1": 4.35,
+    "SAIL_OPEN_2": 4.95,
+    "SAIL_OPEN_3": 5.55,
+    "SAIL_OPEN_4": 6.05,
+    "BODY_RISES": 6.2,
+    "FOOT_F_L": 9.1,
+    "FOOT_F_R": 9.5,
+    "FOOT_B_R": 9.9,
+    "ASSEMBLED": 10.3,
+    "FOOT_B_L": 10.3,
+    "AWAKE_READY": 12.6
+   },
+   "reveal_seconds": 13.0,
+   "reset_seconds": 7.5,
+   "landing": null,
+   "lod": {
+    "load_radius": 620,
+    "high_below": 230,
+    "mid_below": 430,
+    "far_beyond": 430,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     406,
+     559
+    ],
+    "free_height": 294,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M05_WINGED_STONE",
+   "creature": "GT_M05_RIFT_HAWK",
+   "region": "05-TEMPEST-VEIL",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Corredores tangenciais/direcionais alternados, aceleração limitada; rios de vento e terra segura, sem voo ilimitado.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -5.6,
+      0.0,
+      -10.2
+     ],
+     "hi": [
+      5.5,
+      21.2,
+      5.5
+     ]
+    },
+    "active": {
+     "lo": [
+      -12.9,
+      0.0,
+      -11.1
+     ],
+     "hi": [
+      12.9,
+      8.0,
+      3.8
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -13.9,
+      0.0,
+      -23.5
+     ],
+     "hi": [
+      28.9,
+      29.7,
+      21.2
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -14.9,
+      0.0,
+      -23.5
+     ],
+     "hi": [
+      29.1,
+      29.7,
+      21.2
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     46.0
+    ],
+    "end": [
+     0,
+     0,
+     30.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     30.0
+    ],
+    "target": [
+     4.0,
+     10.0,
+     0.0
+    ],
+    "distance": 30.8
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 30.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 48.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 21.2,
+    "free_studs_at_trigger": 8.8,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.3,
+    "PART_RELEASE": 0.6,
+    "EYE_REVEAL": 0.75,
+    "TAKE_OFF": 2.4,
+    "ASSEMBLED": 4.42,
+    "AWAKE_READY": 4.9
+   },
+   "reveal_seconds": 5.0,
+   "reset_seconds": 3.6,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     41,
+     57
+    ],
+    "free_height": 34,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M05_LILAC_RIDGE",
+   "creature": "GT_M05_CRAG_CRAWLER",
+   "region": "05-TEMPEST-VEIL",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "Corredores tangenciais/direcionais alternados, aceleração limitada; rios de vento e terra segura, sem voo ilimitado.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -4.5,
+      -1.1,
+      -14.0
+     ],
+     "hi": [
+      11.4,
+      5.9,
+      -2.6
+     ]
+    },
+    "active": {
+     "lo": [
+      -4.6,
+      0.0,
+      -7.6
+     ],
+     "hi": [
+      4.6,
+      7.8,
+      7.0
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -10.9,
+      -1.2,
+      -14.0
+     ],
+     "hi": [
+      11.4,
+      8.3,
+      7.4
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -10.9,
+      -1.2,
+      -14.0
+     ],
+     "hi": [
+      11.4,
+      9.6,
+      10.6
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     42.0
+    ],
+    "end": [
+     0,
+     0,
+     26.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     26.0
+    ],
+    "target": [
+     3.5,
+     2.4,
+     -8.3
+    ],
+    "distance": 34.5
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 26.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 41.6,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 10.6,
+    "free_studs_at_trigger": 15.4,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.3,
+    "PART_RELEASE": 0.4,
+    "EYE_REVEAL": 1.7,
+    "CRAWL_OUT": 1.9,
+    "FOOT_F_L": 3.76,
+    "FOOT_B_R": 3.9,
+    "FOOT_F_R": 4.08,
+    "FOOT_B_L": 4.22,
+    "ASSEMBLED": 4.25,
+    "AWAKE_READY": 4.8
+   },
+   "reveal_seconds": 4.9,
+   "reset_seconds": 4.0,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     23,
+     32
+    ],
+    "free_height": 11,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_B06_SLEEPING_GLACIER",
+   "creature": "GT_B06_GLACIAL_BEHEMOTH",
+   "region": "06-FROSTVEIL",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "UP sustenta face inferior glacial; DOWN sustenta borda externa/recuperação. Trilhas cristalinas e câmera relativas à face.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -189.0,
+      -17.2,
+      -271.5
+     ],
+     "hi": [
+      193.2,
+      88.4,
+      271.5
+     ]
+    },
+    "active": {
+     "lo": [
+      -52.2,
+      0.0,
+      -114.6
+     ],
+     "hi": [
+      52.4,
+      144.3,
+      104.3
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -189.0,
+      -39.3,
+      -271.5
+     ],
+     "hi": [
+      193.2,
+      158.6,
+      271.5
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -189.0,
+      -39.3,
+      -271.5
+     ],
+     "hi": [
+      193.2,
+      171.9,
+      271.5
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     245.0
+    ],
+    "end": [
+     0,
+     0,
+     180.0
+    ],
+    "width": 77,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     180.0
+    ],
+    "target": [
+     2.1,
+     35.6,
+     0.0
+    ],
+    "distance": 182.7
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 180.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 288.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 271.5,
+    "free_studs_at_trigger": -91.5,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": "what crosses the line is the still snow of the glacier, which is the ground the visitor walks on; the Behemoth itself stays behind it"
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.7,
+    "EYE_REVEAL": 1.75,
+    "PART_RELEASE": 3.1,
+    "FOOT_F_L": 8.75,
+    "PULSE_START": 4.8,
+    "FOOT_F_R": 9.55,
+    "FOOT_B_L": 10.0,
+    "PULSE_END": 7.7,
+    "FOOT_B_R": 10.45,
+    "ASSEMBLED": 9.0,
+    "AWAKE_READY": 12.6
+   },
+   "reveal_seconds": 13.0,
+   "reset_seconds": 7.5,
+   "landing": {
+    "opt_in": true,
+    "from": [
+     -30.0,
+     2.4,
+     152.0
+    ],
+    "to": [
+     -96.0,
+     26.0,
+     168.0
+    ],
+    "ledge": [
+     34.0,
+     2.0,
+     26.0
+    ],
+    "peak": 34.0,
+    "seconds": 5.6,
+    "radius": 200.0,
+    "note": "visible pulse for everybody; the lift only for a visitor who asked for it, without damage and with jump to let go"
+   },
+   "lod": {
+    "load_radius": 620,
+    "high_below": 230,
+    "mid_below": 430,
+    "far_beyond": 430,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     350,
+     482
+    ],
+    "free_height": 198,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M06_PRISM_DRIFT",
+   "creature": "GT_M06_PRISM_WOLF",
+   "region": "06-FROSTVEIL",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "UP sustenta face inferior glacial; DOWN sustenta borda externa/recuperação. Trilhas cristalinas e câmera relativas à face.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -11.2,
+      -1.2,
+      -18.4
+     ],
+     "hi": [
+      11.2,
+      5.6,
+      24.8
+     ]
+    },
+    "active": {
+     "lo": [
+      -2.5,
+      0.0,
+      -10.1
+     ],
+     "hi": [
+      2.4,
+      9.2,
+      7.3
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -11.2,
+      -2.9,
+      -18.4
+     ],
+     "hi": [
+      11.2,
+      9.1,
+      24.8
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -11.2,
+      -2.9,
+      -18.4
+     ],
+     "hi": [
+      11.2,
+      10.0,
+      24.8
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     46.0
+    ],
+    "end": [
+     0,
+     0,
+     30.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     30.0
+    ],
+    "target": [
+     0.0,
+     2.2,
+     3.2
+    ],
+    "distance": 26.9
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 30.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 48.0,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 24.8,
+    "free_studs_at_trigger": 5.2,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.2,
+    "EYE_REVEAL": 1.4,
+    "FOOT_F_L": 2.05,
+    "PART_RELEASE": 2.05,
+    "FOOT_F_R": 2.2,
+    "FOOT_H_L": 2.45,
+    "FOOT_H_R": 2.6,
+    "ASSEMBLED": 3.0,
+    "AWAKE_READY": 4.5
+   },
+   "reveal_seconds": 4.6,
+   "reset_seconds": 3.2,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     28,
+     38
+    ],
+    "free_height": 12,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  },
+  {
+   "id": "GT_CF_M06_FROST_HEAVE",
+   "creature": "GT_M06_FROST_BORER",
+   "region": "06-FROSTVEIL",
+   "status": "PROPOSED NAME. NOT PLACED: no coordinate of a real island",
+   "axes": "studs from the middle of the site, on the ground; +z toward the visitor who arrives, +y the local normal",
+   "creature_frame": {
+    "at": [
+     0.0,
+     0,
+     0
+    ],
+    "turn_degrees": 0.0,
+    "facing": "+z of the creature; awake it stays on its place, turned to where the visitor comes from"
+   },
+   "law": "UP sustenta face inferior glacial; DOWN sustenta borda externa/recuperação. Trilhas cristalinas e câmera relativas à face.",
+   "field": {
+    "normal": "local up, given by the map; clips hold no world direction",
+    "pulls_visitor": false
+   },
+   "bounds": {
+    "dormant": {
+     "lo": [
+      -13.6,
+      -7.4,
+      -14.9
+     ],
+     "hi": [
+      9.1,
+      2.5,
+      9.9
+     ]
+    },
+    "active": {
+     "lo": [
+      -4.7,
+      0.0,
+      -7.1
+     ],
+     "hi": [
+      4.7,
+      8.0,
+      7.6
+     ]
+    },
+    "reveal": {
+     "lo": [
+      -13.0,
+      -7.4,
+      -14.0
+     ],
+     "hi": [
+      10.2,
+      8.2,
+      10.9
+     ]
+    },
+    "all_clips": {
+     "lo": [
+      -13.6,
+      -7.4,
+      -14.9
+     ],
+     "hi": [
+      10.2,
+      10.4,
+      10.9
+     ]
+    }
+   },
+   "approach_corridor": {
+    "start": [
+     0,
+     0,
+     42.0
+    ],
+    "end": [
+     0,
+     0,
+     26.0
+    ],
+    "width": 16,
+    "free_height": 14,
+    "note": "keep the view to the viewpoint target open along it"
+   },
+   "viewpoint": {
+    "eye": [
+     0,
+     4.5,
+     26.0
+    ],
+    "target": [
+     -2.2,
+     -2.5,
+     -2.5
+    ],
+    "distance": 29.4
+   },
+   "triggers": {
+    "discover": {
+     "shape": "cylinder around the middle of the site",
+     "radius": 26.0,
+     "line_of_sight": "from the head of the visitor to the middle of the creature",
+     "hold_seconds": 0.35
+    },
+    "commit": null,
+    "release": {
+     "radius": 41.6,
+     "alone_seconds": 25,
+     "note": "only then it goes back to sleep"
+    }
+   },
+   "safe_exit": {
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "clear_from_z": 10.9,
+    "free_studs_at_trigger": 15.1,
+    "note": "the way back is the way in; nothing closes it",
+    "over_the_line": null
+   },
+   "markers": {
+    "DISCOVERED": 0.0,
+    "OMEN_START": 0.15,
+    "PART_RELEASE": 1.7,
+    "EYE_REVEAL": 2.3,
+    "FOOT_H_L": 3.05,
+    "ASSEMBLED": 3.25,
+    "FOOT_H_R": 3.25,
+    "AWAKE_READY": 4.7
+   },
+   "reveal_seconds": 4.8,
+   "reset_seconds": 3.4,
+   "landing": null,
+   "lod": {
+    "load_radius": 230,
+    "high_below": 60,
+    "mid_below": 130,
+    "far_beyond": 130,
+    "note": "distances of the lab; near x1.1 while HIGH is shown, so that it does not flicker at the border"
+   },
+   "arena_hint": {
+    "free_width": [
+     24,
+     32
+    ],
+    "free_height": 12,
+    "note": "from 02-SPAWN-AWAKENING-ARENA-CONTRACT: 1.6 to 2.2 times the largest span; to be tested with the map"
+   }
+  }
+ ]
+}

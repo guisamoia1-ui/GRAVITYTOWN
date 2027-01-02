@@ -1,0 +1,198 @@
+{
+ "source": "references/visual-atlas/CREATURE-FORGE/03-CREATURE-REGISTRY.json, branch design/gt-creature-forge, commit 2f606e5",
+ "unit": "H = 5 studs; height, span, depth",
+ "creatures": {
+  "GT_B01_ORBITAL_COLOSSUS": {
+   "name": "Colosso Orbital",
+   "region": "01-GRAVITY-TOWN",
+   "law": "Ciclo vertical UP/DOWN real e campos locais; estabilizador, gancho e SkyLines. Sem mexer em Workspace.Gravity.",
+   "H": [
+    24,
+    17,
+    12
+   ],
+   "reason": "O corpo é um arco: um torso mais fundo escondia o anel e o núcleo de quem olha do chão. Pés e manoplas dão a profundidade."
+  },
+  "GT_M01_ORBITAL_RAY": {
+   "name": "Arraia Orbital",
+   "region": "01-GRAVITY-TOWN",
+   "law": "Ciclo vertical UP/DOWN real e campos locais; estabilizador, gancho e SkyLines. Sem mexer em Workspace.Gravity.",
+   "H": [
+    2,
+    7,
+    4
+   ],
+   "reason": "Medida planando de asas niveladas; o voo com batida de asa varre 7,7 H de altura."
+  },
+  "GT_M01_ANCHOR_GARGOYLE": {
+   "name": "Fera de Âncora",
+   "region": "01-GRAVITY-TOWN",
+   "law": "Ciclo vertical UP/DOWN real e campos locais; estabilizador, gancho e SkyLines. Sem mexer em Workspace.Gravity.",
+   "H": [
+    1.8,
+    1.6,
+    3
+   ],
+   "reason": "Postura estreita de felino; a cauda em gancho alonga a medida."
+  },
+  "GT_B02_ROOT_TITAN": {
+   "name": "Titã das Raízes",
+   "region": "02-VERDANT-CROWN",
+   "law": "Atração radicular em setores rumo à raiz/tronco; foco varia com pulso. Cipós vivos, não assumir gravidade global vertical.",
+   "H": [
+    34,
+    22,
+    18
+   ],
+   "reason": "Braços abertos e copa larga; o tronco é mais raso para caber escondido atrás da árvore observada."
+  },
+  "GT_M02_ROOT_BOAR": {
+   "name": "Javali de Raiz",
+   "region": "02-VERDANT-CROWN",
+   "law": "Atração radicular em setores rumo à raiz/tronco; foco varia com pulso. Cipós vivos, não assumir gravidade global vertical.",
+   "H": [
+    2.2,
+    1.7,
+    3.5
+   ]
+  },
+  "GT_M02_HOLLOW_LYNX": {
+   "name": "Lince do Tronco",
+   "region": "02-VERDANT-CROWN",
+   "law": "Atração radicular em setores rumo à raiz/tronco; foco varia com pulso. Cipós vivos, não assumir gravidade global vertical.",
+   "H": [
+    1.5,
+    1,
+    3.2
+   ],
+   "reason": "Os galhos da cabeça contam na altura; o corpo é estreito como o de um felino."
+  },
+  "GT_B03_REEF_LEVIATHAN": {
+   "name": "Leviatã do Recife",
+   "region": "03-AZURE-SANCTUM",
+   "law": "Convergência para esfera/empuxo em campos delimitados, transição água/ar e doca seca; corrente local.",
+   "H": [
+    23,
+    25,
+    46
+   ]
+  },
+  "GT_M03_REEF_MANTA": {
+   "name": "Raia do Recife",
+   "region": "03-AZURE-SANCTUM",
+   "law": "Convergência para esfera/empuxo em campos delimitados, transição água/ar e doca seca; corrente local.",
+   "H": [
+    1.4,
+    5,
+    3.5
+   ],
+   "reason": "A cauda conta na profundidade."
+  },
+  "GT_M03_SHELL_CRAB": {
+   "name": "Caranguejo-Concha",
+   "region": "03-AZURE-SANCTUM",
+   "law": "Convergência para esfera/empuxo em campos delimitados, transição água/ar e doca seca; corrente local.",
+   "H": [
+    1.6,
+    2.8,
+    2.4
+   ],
+   "reason": "O jardim de coral sobre a concha conta na altura."
+  },
+  "GT_B04_DUNE_BASTION": {
+   "name": "Bastião das Dunas",
+   "region": "04-SUNFALL",
+   "law": "Atração lateral alterna parede oeste/leste; estabilizar eixo local, suporte de travessia solar.",
+   "H": [
+    24,
+    25,
+    38
+   ]
+  },
+  "GT_M04_DUNE_SCARAB": {
+   "name": "Escaravelho da Duna",
+   "region": "04-SUNFALL",
+   "law": "Atração lateral alterna parede oeste/leste; estabilizar eixo local, suporte de travessia solar.",
+   "H": [
+    1.6,
+    2,
+    3
+   ]
+  },
+  "GT_M04_SOLAR_LIZARD": {
+   "name": "Lagarto de Vidro Solar",
+   "region": "04-SUNFALL",
+   "law": "Atração lateral alterna parede oeste/leste; estabilizar eixo local, suporte de travessia solar.",
+   "H": [
+    1.3,
+    1,
+    4
+   ]
+  },
+  "GT_B05_STORM_RAKER": {
+   "name": "Rasgador da Tempestade",
+   "region": "05-TEMPEST-VEIL",
+   "law": "Corredores tangenciais/direcionais alternados, aceleração limitada; rios de vento e terra segura, sem voo ilimitado.",
+   "H": [
+    22,
+    50,
+    34
+   ]
+  },
+  "GT_M05_RIFT_HAWK": {
+   "name": "Gavião da Fenda",
+   "region": "05-TEMPEST-VEIL",
+   "law": "Corredores tangenciais/direcionais alternados, aceleração limitada; rios de vento e terra segura, sem voo ilimitado.",
+   "H": [
+    1.5,
+    5,
+    3
+   ]
+  },
+  "GT_M05_CRAG_CRAWLER": {
+   "name": "Rastejante de Basalto",
+   "region": "05-TEMPEST-VEIL",
+   "law": "Corredores tangenciais/direcionais alternados, aceleração limitada; rios de vento e terra segura, sem voo ilimitado.",
+   "H": [
+    1.6,
+    1.7,
+    3
+   ]
+  },
+  "GT_B06_GLACIAL_BEHEMOTH": {
+   "name": "Beemote Glacial",
+   "region": "06-FROSTVEIL",
+   "law": "UP sustenta face inferior glacial; DOWN sustenta borda externa/recuperação. Trilhas cristalinas e câmera relativas à face.",
+   "H": [
+    29,
+    19,
+    40
+   ]
+  },
+  "GT_M06_PRISM_WOLF": {
+   "name": "Lobo Prismático",
+   "region": "06-FROSTVEIL",
+   "law": "UP sustenta face inferior glacial; DOWN sustenta borda externa/recuperação. Trilhas cristalinas e câmera relativas à face.",
+   "H": [
+    1.7,
+    1,
+    3.5
+   ]
+  },
+  "GT_M06_FROST_BORER": {
+   "name": "Escavador da Geada",
+   "region": "06-FROSTVEIL",
+   "law": "UP sustenta face inferior glacial; DOWN sustenta borda externa/recuperação. Trilhas cristalinas e câmera relativas à face.",
+   "H": [
+    1.6,
+    1.8,
+    2.8
+   ]
+  }
+ },
+ "not_produced": {
+  "GT_B08_ABYSSAL_SHELL": "Concha Abissal: conceito opcional, fora do escopo aprovado",
+  "GT_M08_RIFT_SHELL": "Casco da Fratura: conceito opcional, fora do escopo aprovado",
+  "GT_M08_LUMEN_CENTIPEDE": "Lacraia Luminal: conceito opcional, fora do escopo aprovado"
+ }
+}

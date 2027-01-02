@@ -1,0 +1,95 @@
+CREATURE FORGE LAB, raw output of the runs in Roblox Studio, 2027-01-01. One player, play test, this PC.
+
+== 1. EncounterSpec (rules without a world), Edit
+EncounterSpec 13/13
+
+== 2. Each site: stay out of range, walk in, be there when it is ready, walk into it and jump for 3.2 s, ask for an attack with
+each of the three states of the index, reset
+far = state while the visitor stays out of range; woke = seconds from stepping into the range to OMEN; aim = studs to what was
+aimed at. `lateJoin` of this run is NOT a result: the puppet it was compared with was not being updated at that moment (fault
+of the test, up to 4.2 studs). Section 3 is the right measure.
+GT_B01_ORBITAL_COLOSSUS far=DORMANT woke=0.91s lateJoin=0.131 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=76 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M01_ORBITAL_RAY far=DORMANT woke=0.78s lateJoin=0.358 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=26 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M01_ANCHOR_GARGOYLE far=DORMANT woke=0.76s lateJoin=0.615 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=19 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_B02_ROOT_TITAN far=DORMANT woke=0.86s watching=true holds=WATCHING lateJoin=0.000 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=108 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M02_ROOT_BOAR far=DORMANT woke=0.73s lateJoin=1.317 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=18 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M02_HOLLOW_LYNX far=DORMANT woke=0.76s lateJoin=0.168 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=22 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_B03_REEF_LEVIATHAN far=DORMANT woke=0.91s lateJoin=4.204 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=95 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M03_REEF_MANTA far=DORMANT woke=0.80s lateJoin=0.216 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=26 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M03_SHELL_CRAB far=DORMANT woke=0.75s lateJoin=0.069 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=17 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_B04_DUNE_BASTION far=DORMANT woke=0.93s lateJoin=3.078 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=77 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M04_DUNE_SCARAB far=DORMANT woke=0.68s lateJoin=1.209 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=17 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M04_SOLAR_LIZARD far=DORMANT woke=0.79s lateJoin=0.192 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=18 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_B05_STORM_RAKER far=DORMANT woke=0.78s lateJoin=0.133 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=106 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M05_RIFT_HAWK far=DORMANT woke=0.80s lateJoin=1.524 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=27 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M05_CRAG_CRAWLER far=DORMANT woke=0.65s lateJoin=0.266 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=17 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_B06_GLACIAL_BEHEMOTH far=DORMANT woke=0.93s lateJoin=0.560 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=109 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0+LOD1
+GT_M06_PRISM_WOLF far=DORMANT woke=0.79s lateJoin=0.115 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=20 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+GT_M06_FROST_BORER far=DORMANT woke=0.74s lateJoin=4.041 ready=true passive=true health=100 unknown=false:UNKNOWN notYet=false:NOT_YET stays=READY prepared=true:ACTIVE_DEMO aim=17 demo=ACTIVE_DEMO back=true reset=true twoLods=0 seen=LOD0
+
+== 3. Late join: a second puppet made in the middle of the reveal from the attributes of the server alone, against the first
+GT_B01_ORBITAL_COLOSSUS late 4 samples, worst 0.0000 studs
+GT_M01_ORBITAL_RAY late 4 samples, worst 0.0000 studs
+GT_M01_ANCHOR_GARGOYLE late 4 samples, worst 0.0000 studs
+GT_B02_ROOT_TITAN late 4 samples, worst 0.0000 studs
+GT_M02_ROOT_BOAR late 4 samples, worst 0.0000 studs
+GT_M02_HOLLOW_LYNX late 4 samples, worst 0.0000 studs
+GT_B03_REEF_LEVIATHAN late 4 samples, worst 0.0000 studs
+GT_M03_REEF_MANTA late 4 samples, worst 0.0000 studs
+GT_M03_SHELL_CRAB late 4 samples, worst 0.0000 studs
+GT_B04_DUNE_BASTION late 4 samples, worst 0.0000 studs
+GT_M04_DUNE_SCARAB late 4 samples, worst 0.0000 studs
+GT_M04_SOLAR_LIZARD late 4 samples, worst 0.0000 studs
+GT_B05_STORM_RAKER late 4 samples, worst 0.0000 studs
+GT_M05_RIFT_HAWK late 4 samples, worst 0.0000 studs
+GT_M05_CRAG_CRAWLER late 4 samples, worst 0.0000 studs
+GT_B06_GLACIAL_BEHEMOTH late 4 samples, worst 0.0000 studs
+GT_M06_PRISM_WOLF late 4 samples, worst 0.0000 studs
+GT_M06_FROST_BORER late 4 samples, worst 0.0000 studs
+
+== 4. Walk from far to near and back, every level of detail already built
+GT_B01_ORBITAL_COLOSSUS LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 20 ms
+GT_B03_REEF_LEVIATHAN LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 19 ms
+GT_B05_STORM_RAKER LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 31 ms
+GT_B06_GLACIAL_BEHEMOTH LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 111 ms
+GT_M01_ANCHOR_GARGOYLE LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 20 ms
+GT_M06_PRISM_WOLF LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 20 ms
+GT_M01_ORBITAL_RAY LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 21 ms
+GT_B02_ROOT_TITAN LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 19 ms
+GT_M02_ROOT_BOAR LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 21 ms
+GT_M02_HOLLOW_LYNX LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 19 ms
+GT_M03_REEF_MANTA LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 28 ms
+GT_M03_SHELL_CRAB LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 19 ms
+GT_B04_DUNE_BASTION LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 20 ms
+GT_M04_DUNE_SCARAB LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 19 ms
+GT_M04_SOLAR_LIZARD LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 19 ms
+GT_M05_RIFT_HAWK LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 33 ms
+GT_M05_CRAG_CRAWLER LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 20 ms
+GT_M06_FROST_BORER LOD2>LOD1>LOD0>LOD1>LOD2, two at once 0, none 0, worst frame 145 ms
+(the 145 ms of the Frost Borer: Blender was rendering at the same time)
+
+== 5. The same walk right after a teleport, while the meshes were still being built. `with none` = frames without any model: this
+is the building time of the lab, see section 6
+GT_B01_ORBITAL_COLOSSUS LOD path LOD2, frames with two 0, with none 331
+GT_M01_ANCHOR_GARGOYLE LOD path LOD2>LOD1>LOD0, frames with two 0, with none 0
+GT_B05_STORM_RAKER LOD path LOD2, frames with two 0, with none 354
+GT_B06_GLACIAL_BEHEMOTH LOD path , frames with two 0, with none 400
+GT_M06_PRISM_WOLF LOD path LOD2, frames with two 0, with none 132
+
+== 6. Time to build the meshes after a teleport (only in this lab: nothing is uploaded)
+GT_B01_ORBITAL_COLOSSUS first 5.6 s, near model 9.9 s; build LOD2 5.553253100020811 LOD1 nil LOD0 4.230012900021393; worst frame 241 ms, 1 over 50 ms
+GT_B02_ROOT_TITAN first 2.4 s, near model 5.5 s; build LOD2 2.3420612999470904 LOD1 nil LOD0 3.081156700034626; worst frame 188 ms, 1 over 50 ms
+GT_B04_DUNE_BASTION first 5.2 s, near model 9.4 s; build LOD2 5.090981399989687 LOD1 nil LOD0 4.198396600026172; worst frame 113 ms, 1 over 50 ms
+GT_B06_GLACIAL_BEHEMOTH first 6.7 s, near model 6.7 s; build LOD2 nil LOD1 6.6675739999627694 LOD0 nil; worst frame 196 ms, 1 over 50 ms
+GT_B01_ORBITAL_COLOSSUS first 3.9 s, near model 8.1 s; build LOD2 3.8384148000041023 LOD1 nil LOD0 4.19513960002223; worst frame 95 ms, 1 over 50 ms
+
+== 7. Local fields, Anchor Gargoyle: the up axis of the body in each field, and Workspace.Gravity before and after
+UP: up of Proxy_Body 0.08 0.99 -0.08
+LATERAL: up of Proxy_Body 0.98 0.01 0.17
+RADIAL: up of Proxy_Body 0.61 0.79 0.12
+FLOW: up of Proxy_Body -0.00 0.41 0.91
+UP: up of Proxy_Body 0.00 1.00 0.06
+gravity 196.2 -> 196.2, state READY
+
+== 8. Gravity pulse of the Glacial Behemoth with the opt-in of the player switched on
+GT_CF_B06_SLEEPING_GLACIER: 24.1 s, 1446 frames, 0 slow, worst 32 ms | player at 4398 28.7 103, health 100/100, state Enum.HumanoidStateType.Running, lift left false, gravity 196.2

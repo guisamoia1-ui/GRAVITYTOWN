@@ -1,0 +1,927 @@
+{
+ "date": "2027-01-01",
+ "note": "Written from lab-validation.txt and films.txt, the raw output of the runs in Studio.",
+ "lab": {
+  "place": "test/creature-forge/build/CreatureForgeLab.rbxlx, built by tools/build-creature-lab.ps1",
+  "engine": "Roblox Studio on this PC (Windows 11, 15.8 GB of memory, two or three other Studios open)",
+  "encounter_spec": "13/13 PASS",
+  "late_join": "One player: a second puppet was made in the middle of the reveal from the attributes of the server alone and compared with the first. Two real clients: NOT RUN.",
+  "fields": "UP, LATERAL, RADIAL and FLOW shown with the Anchor Gargoyle; Workspace.Gravity 196.2 before and after",
+  "loading": "Meshes are built from the packages while the lab runs, because nothing is uploaded: 2.4 to 6.7 s to the first model and 5.5 to 9.9 s to the near one after a teleport. Published meshes would not have this cost.",
+  "not_run": [
+   "two real clients",
+   "phone or tablet",
+   "gamepad and touch",
+   "published place"
+  ]
+ },
+ "sites": {
+  "GT_B01_ORBITAL_COLOSSUS": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.91,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 20
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 23.5,
+     "frames": 1410,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 26
+    },
+    "FAST": {
+     "seconds": 18.6,
+     "frames": 1112,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    },
+    "MOVES": {
+     "seconds": 19.1,
+     "frames": 1145,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 20
+    }
+   }
+  },
+  "GT_M01_ORBITAL_RAY": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.78,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 21
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 19.5,
+     "frames": 1152,
+     "frames_over_34_ms": 2,
+     "worst_frame_ms": 187
+    },
+    "FAST": {
+     "seconds": 10.0,
+     "frames": 600,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 22
+    }
+   }
+  },
+  "GT_M01_ANCHOR_GARGOYLE": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.76,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 20
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 18.5,
+     "frames": 1108,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 21
+    },
+    "FAST": {
+     "seconds": 9.8,
+     "frames": 590,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    }
+   }
+  },
+  "GT_B02_ROOT_TITAN": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.86,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "second_threshold_holds": "WATCHING",
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 19
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 28.7,
+     "frames": 1724,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 24
+    },
+    "FAST": {
+     "seconds": 22.0,
+     "frames": 1321,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 21
+    },
+    "MOVES": {
+     "seconds": 19.2,
+     "frames": 1151,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 24
+    }
+   }
+  },
+  "GT_M02_ROOT_BOAR": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.73,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 21
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 19.6,
+     "frames": 1175,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    },
+    "FAST": {
+     "seconds": 10.0,
+     "frames": 600,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 18
+    }
+   }
+  },
+  "GT_M02_HOLLOW_LYNX": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.76,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 19
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 19.1,
+     "frames": 1129,
+     "frames_over_34_ms": 6,
+     "worst_frame_ms": 61
+    },
+    "FAST": {
+     "seconds": 9.9,
+     "frames": 592,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 18
+    }
+   }
+  },
+  "GT_B03_REEF_LEVIATHAN": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.91,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 19
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 23.5,
+     "frames": 1401,
+     "frames_over_34_ms": 1,
+     "worst_frame_ms": 167
+    },
+    "FAST": {
+     "seconds": 18.7,
+     "frames": 1121,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 24
+    },
+    "MOVES": {
+     "seconds": 19.0,
+     "frames": 1130,
+     "frames_over_34_ms": 4,
+     "worst_frame_ms": 47
+    }
+   }
+  },
+  "GT_M03_REEF_MANTA": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.8,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 28
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 19.5,
+     "frames": 1169,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 24
+    },
+    "FAST": {
+     "seconds": 10.1,
+     "frames": 606,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    }
+   }
+  },
+  "GT_M03_SHELL_CRAB": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.75,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 19
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 18.6,
+     "frames": 1114,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 20
+    },
+    "FAST": {
+     "seconds": 9.8,
+     "frames": 585,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    }
+   }
+  },
+  "GT_B04_DUNE_BASTION": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.93,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 20
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 23.5,
+     "frames": 1410,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 25
+    },
+    "FAST": {
+     "seconds": 18.5,
+     "frames": 1110,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 25
+    },
+    "MOVES": {
+     "seconds": 19.0,
+     "frames": 1141,
+     "frames_over_34_ms": 1,
+     "worst_frame_ms": 41
+    }
+   }
+  },
+  "GT_M04_DUNE_SCARAB": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.68,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 19
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 18.8,
+     "frames": 1127,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 31
+    },
+    "FAST": {
+     "seconds": 9.8,
+     "frames": 586,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    }
+   }
+  },
+  "GT_M04_SOLAR_LIZARD": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.79,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 19
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 18.6,
+     "frames": 1115,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    },
+    "FAST": {
+     "seconds": 10.0,
+     "frames": 600,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 26
+    }
+   }
+  },
+  "GT_B05_STORM_RAKER": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.78,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 31
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 23.7,
+     "frames": 1424,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 20
+    },
+    "FAST": {
+     "seconds": 18.9,
+     "frames": 1133,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 23
+    },
+    "MOVES": {
+     "seconds": 18.2,
+     "frames": 1092,
+     "frames_over_34_ms": 1,
+     "worst_frame_ms": 37
+    }
+   }
+  },
+  "GT_M05_RIFT_HAWK": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.8,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 33
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 18.6,
+     "frames": 1114,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 20
+    },
+    "FAST": {
+     "seconds": 10.0,
+     "frames": 601,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 23
+    }
+   }
+  },
+  "GT_M05_CRAG_CRAWLER": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.65,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 20
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 19.0,
+     "frames": 1140,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    },
+    "FAST": {
+     "seconds": 10.1,
+     "frames": 597,
+     "frames_over_34_ms": 3,
+     "worst_frame_ms": 119
+    }
+   }
+  },
+  "GT_B06_GLACIAL_BEHEMOTH": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.93,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 111
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 24.1,
+     "frames": 1444,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 20
+    },
+    "FAST": {
+     "seconds": 19.2,
+     "frames": 1151,
+     "frames_over_34_ms": 1,
+     "worst_frame_ms": 37
+    },
+    "MOVES": {
+     "seconds": 19.1,
+     "frames": 1145,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 21
+    },
+    "PULSE": {
+     "seconds": 24.1,
+     "frames": 1446,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 32
+    }
+   }
+  },
+  "GT_M06_PRISM_WOLF": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.79,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 20
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 19.0,
+     "frames": 1139,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    },
+    "FAST": {
+     "seconds": 9.9,
+     "frames": 592,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    }
+   }
+  },
+  "GT_M06_FROST_BORER": {
+   "gates": {
+    "reveal_in_lab": "PASS",
+    "idle_in_lab": "PASS",
+    "passive_in_lab": "PASS",
+    "attack_gate": "PASS",
+    "lod_in_lab": "PASS",
+    "late_join": "PASS",
+    "film_full": "PASS",
+    "film_fast": "PASS",
+    "two_players": "NOT RUN",
+    "mobile": "NOT RUN"
+   },
+   "measured": {
+    "out_of_range": "DORMANT",
+    "woke_after_seconds": 0.74,
+    "ready": true,
+    "passive_while_touched": true,
+    "visitor_health": 100,
+    "attack_unknown": "false:UNKNOWN",
+    "attack_not_yet": "false:NOT_YET",
+    "stays": "READY",
+    "attack_prepared": "true:ACTIVE_DEMO",
+    "returned_to_ready": true,
+    "reset_to_dormant": true,
+    "late_join_worst_studs": 0.0,
+    "lod_walk": {
+     "path": "LOD2>LOD1>LOD0>LOD1>LOD2",
+     "frames_with_two": 0,
+     "frames_with_none": 0,
+     "worst_frame_ms": 145
+    }
+   },
+   "films": {
+    "FULL": {
+     "seconds": 19.1,
+     "frames": 1148,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 23
+    },
+    "FAST": {
+     "seconds": 9.9,
+     "frames": 596,
+     "frames_over_34_ms": 0,
+     "worst_frame_ms": 19
+    }
+   }
+  }
+ }
+}

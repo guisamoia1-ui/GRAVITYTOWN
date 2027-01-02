@@ -1,0 +1,48 @@
+CREATURE FORGE LAB, the films: one row for each recording that was kept, as the client counted its own frames while Studio
+recorded. FULL and FAST: sleep, the visitor walks into the range, discovery, awake. MOVES: walk, attack preview, stagger, open
+core. PULSE: the pulse of the Behemoth with the opt-in switched on. Frames over 34 ms count as slow.
+A Blender render ran at the same time as the FULL films of region 03 and 04. 2027-01-01.
+
+GT_B01_ORBITAL_COLOSSUS FULL 23.5 s, 1410 frames, 0 slow, worst 26 ms
+GT_B01_ORBITAL_COLOSSUS FAST 18.6 s, 1112 frames, 0 slow, worst 19 ms
+GT_B01_ORBITAL_COLOSSUS MOVES 19.1 s, 1145 frames, 0 slow, worst 20 ms
+GT_M01_ORBITAL_RAY FULL 19.5 s, 1152 frames, 2 slow, worst 187 ms
+GT_M01_ORBITAL_RAY FAST 10.0 s, 600 frames, 0 slow, worst 22 ms
+GT_M01_ANCHOR_GARGOYLE FULL 18.5 s, 1108 frames, 0 slow, worst 21 ms
+GT_M01_ANCHOR_GARGOYLE FAST 9.8 s, 590 frames, 0 slow, worst 19 ms
+GT_B02_ROOT_TITAN FULL 28.7 s, 1724 frames, 0 slow, worst 24 ms
+GT_B02_ROOT_TITAN FAST 22.0 s, 1321 frames, 0 slow, worst 21 ms
+GT_B02_ROOT_TITAN MOVES 19.2 s, 1151 frames, 0 slow, worst 24 ms
+GT_M02_ROOT_BOAR FULL 19.6 s, 1175 frames, 0 slow, worst 19 ms
+GT_M02_ROOT_BOAR FAST 10.0 s, 600 frames, 0 slow, worst 18 ms
+GT_M02_HOLLOW_LYNX FULL 19.1 s, 1129 frames, 6 slow, worst 61 ms
+GT_M02_HOLLOW_LYNX FAST 9.9 s, 592 frames, 0 slow, worst 18 ms
+GT_B03_REEF_LEVIATHAN FULL 23.5 s, 1401 frames, 1 slow, worst 167 ms
+GT_B03_REEF_LEVIATHAN FAST 18.7 s, 1121 frames, 0 slow, worst 24 ms
+GT_B03_REEF_LEVIATHAN MOVES 19.0 s, 1130 frames, 4 slow, worst 47 ms
+GT_M03_REEF_MANTA FULL 19.5 s, 1169 frames, 0 slow, worst 24 ms
+GT_M03_REEF_MANTA FAST 10.1 s, 606 frames, 0 slow, worst 19 ms
+GT_M03_SHELL_CRAB FULL 18.6 s, 1114 frames, 0 slow, worst 20 ms
+GT_M03_SHELL_CRAB FAST 9.8 s, 585 frames, 0 slow, worst 19 ms
+GT_B04_DUNE_BASTION FULL 23.5 s, 1410 frames, 0 slow, worst 25 ms
+GT_B04_DUNE_BASTION FAST 18.5 s, 1110 frames, 0 slow, worst 25 ms
+GT_B04_DUNE_BASTION MOVES 19.0 s, 1141 frames, 1 slow, worst 41 ms
+GT_M04_DUNE_SCARAB FULL 18.8 s, 1127 frames, 0 slow, worst 31 ms
+GT_M04_DUNE_SCARAB FAST 9.8 s, 586 frames, 0 slow, worst 19 ms
+GT_M04_SOLAR_LIZARD FULL 18.6 s, 1115 frames, 0 slow, worst 19 ms
+GT_M04_SOLAR_LIZARD FAST 10.0 s, 600 frames, 0 slow, worst 26 ms
+GT_B05_STORM_RAKER FULL 23.7 s, 1424 frames, 0 slow, worst 20 ms
+GT_B05_STORM_RAKER FAST 18.9 s, 1133 frames, 0 slow, worst 23 ms
+GT_B05_STORM_RAKER MOVES 18.2 s, 1092 frames, 1 slow, worst 37 ms
+GT_M05_RIFT_HAWK FULL 18.6 s, 1114 frames, 0 slow, worst 20 ms
+GT_M05_RIFT_HAWK FAST 10.0 s, 601 frames, 0 slow, worst 23 ms
+GT_M05_CRAG_CRAWLER FULL 19.0 s, 1140 frames, 0 slow, worst 19 ms
+GT_M05_CRAG_CRAWLER FAST 10.1 s, 597 frames, 3 slow, worst 119 ms
+GT_B06_GLACIAL_BEHEMOTH FULL 24.1 s, 1444 frames, 0 slow, worst 20 ms
+GT_B06_GLACIAL_BEHEMOTH FAST 19.2 s, 1151 frames, 1 slow, worst 37 ms
+GT_B06_GLACIAL_BEHEMOTH MOVES 19.1 s, 1145 frames, 0 slow, worst 21 ms
+GT_B06_GLACIAL_BEHEMOTH PULSE 24.1 s, 1446 frames, 0 slow, worst 32 ms
+GT_M06_PRISM_WOLF FULL 19.0 s, 1139 frames, 0 slow, worst 19 ms
+GT_M06_PRISM_WOLF FAST 9.9 s, 592 frames, 0 slow, worst 19 ms
+GT_M06_FROST_BORER FULL 19.1 s, 1148 frames, 0 slow, worst 23 ms
+GT_M06_FROST_BORER FAST 9.9 s, 596 frames, 0 slow, worst 19 ms
