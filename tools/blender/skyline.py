@@ -41,6 +41,9 @@ def finial(m, z, r):
     m.lathe(BRASS, [(r * 0.12, z + r * 2.9), (0, z + r * 4.3)], (0, 0, 0), 6, ao=False)
 
 
+HEAD_X = 0.4  # where the stair of a tower ends: the arch over the way in goes from -4.2 to 4.2
+
+
 def gate(m, w, top):
     """Under a tower that stands higher: four great piers, an arch on every side to walk through, a vault of night blue with the orbit, and
     the stair round two of its sides. The cables leave over the front (-y) and over +x; the way up begins in the front at -x."""
@@ -75,23 +78,24 @@ def gate(m, w, top):
     for yaw in (0, 90):
         t = math.radians(yaw)
         sign(m, (math.sin(t) * (w + 0.3), -math.cos(t) * (w + 0.3), top - 2.6), 1.15, yaw)
-    # the stair: along -x to half the height, a landing on the corner, along the back to the top
-    out, rest = w + 4.5, top / 2
-    n = 13
+    # the stair: along -x, a landing on the corner, along the back to the top; it arrives in front of the arch, never behind a pier
+    out, rest, end = w + 4.5, top * 0.656, HEAD_X
+    n, k = 16, 8
+    climb, going = top - rest, w + end
     for i in range(n):
         y, z = -w + 2 * w * (i + 0.5) / n, rest * (i + 1) / n
         m.box(TRIM, (-w - 2.3, y, z - rest / n / 2 - 0.25), (4.4, 2 * w / n + 0.05, rest / n + 0.5), skip="b")
-    for i in range(n):
-        x, z = -w + (w + 4.6) * (i + 0.5) / n, rest + rest * (i + 1) / n
-        m.box(TRIM, (x, w + 2.3, z - rest / n / 2 - 0.25), ((w + 4.6) / n + 0.05, 4.4, rest / n + 0.5), skip="r")
+    for i in range(k):
+        x, z = -w + going * (i + 0.5) / k, rest + climb * (i + 1) / k
+        m.box(TRIM, (x, w + 2.3, z - climb / k / 2 - 0.25), (going / k + 0.05, 4.4, climb / k + 0.5), skip="r")
     m.box("MarblePaving", (-w - 2.3, w + 2.3, rest - 0.3), (4.6, 4.6, 0.6))
-    m.box("MarblePaving", ((4.6 + w) / 2, w + 2.3, top - 0.3), (w - 4.6, 4.6, 0.6))
+    m.box("MarblePaving", ((end + w) / 2, w + 2.3, top - 0.3), (w - end, 4.6, 0.6))
     solid(m, (-w - 2.3, w + 2.3, rest - 0.6), (4.6, 4.6, 1.2))
-    solid(m, ((4.6 + w) / 2, w + 2.3, top - 0.6), (w - 4.6, 4.6, 1.2))
+    solid(m, ((end + w) / 2, w + 2.3, top - 0.6), (w - end, 4.6, 1.2))
     lean = math.atan2(rest, 2 * w)
     m.solid_frame(Matrix.Translation((-w - 2.3, 0, rest / 2 + 0.2)) @ Matrix.Rotation(lean, 4, "X") @ Matrix.Translation((0, 0, -0.6)), (4.6, math.hypot(rest, 2 * w), 1.2))
-    lean2 = math.atan2(rest, w + 4.6)
-    m.solid_frame(Matrix.Translation(((4.6 - w) / 2, w + 2.3, rest * 1.5 + 0.2)) @ Matrix.Rotation(-lean2, 4, "Y") @ Matrix.Translation((0, 0, -0.6)), (math.hypot(rest, w + 4.6), 4.6, 1.2))
+    lean2 = math.atan2(climb, going)
+    m.solid_frame(Matrix.Translation(((end - w) / 2, w + 2.3, rest + climb / 2 + 0.2)) @ Matrix.Rotation(-lean2, 4, "Y") @ Matrix.Translation((0, 0, -0.6)), (math.hypot(climb, going), 4.6, 1.2))
     # its outer string: a wall under the first flight, flying arches under the second
     v = [(-out, -w - 0.2, 0), (-out, w + 4.6, 0), (-out, w + 4.6, rest - 0.6), (-out, w, rest - 0.6), (-out, -w - 0.2, 0.4)]
     m.mesh(ASHLAR, v + [(-w, y, z) for _, y, z in v], [(4, 3, 2, 1, 0), (5, 6, 7, 8, 9), (0, 5, 9, 4)])
@@ -104,33 +108,34 @@ def gate(m, w, top):
         for q in (-0.3, 0.3):
             for i in range(k):
                 t = i / (k - 1)
-                x, z = -w + (w + 4.6) * t, rest + rest * t
+                x, z = -w + going * t, rest + climb * t
                 v += [(x, y + q, z + 0.3), (x, y + q, z - 1.0 - 2.2 * (2 * t - 1) ** 2)]
         for i in range(k - 1):
             p, r = i * 2, i * 2 + 2
             f += [(p, p + 1, r + 1, r), (2 * k + p, 2 * k + r, 2 * k + r + 1, 2 * k + p + 1), (p, r, 2 * k + r, 2 * k + p), (p + 1, 2 * k + p + 1, 2 * k + r + 1, r + 1)]
         m.mesh(STONE, v, f, smooth=20)
-    for x in (4.9, w - 0.6):
+    for x in (end + 0.4, (end + w) / 2, w - 0.6):
         m.box(STONE, (x, w + 2.3, top - 1.3), (0.9, 4.4, 1.6), skip="t")
     rail(m, [(-out + 0.4, -w + 0.4, 1.0), (-out + 0.4, w, rest + 0.1)], every=8, high=3.0)
     rail(m, [(-out + 0.4, w, rest), (-out + 0.4, w + 4.2, rest), (-w, w + 4.2, rest)], every=8, high=3.0, lamps=False)
-    rail(m, [(-w, w + 4.2, rest + 0.4), (4.6, w + 4.2, top + 0.1)], every=8, high=3.0)
-    rail(m, [(4.6, w + 4.2, top), (w - 0.2, w + 4.2, top), (w - 0.2, w, top)], every=8, high=3.0, lamps=False)
+    rail(m, [(-w, w + 4.2, rest + 0.4), (end, w + 4.2, top + 0.1)], every=8, high=3.0)
+    rail(m, [(end, w + 4.2, top), (w - 0.2, w + 4.2, top), (w - 0.2, w, top)], every=8, high=3.0, lamps=False)
     solid(m, (-out + 0.4, w + 2.2, rest + 1.6), (0.9, 5, 3.2))
     solid(m, (-w - 2.2, w + 4.2, rest + 1.6), (5, 0.9, 3.2))
-    solid(m, ((4.6 + w) / 2, w + 4.2, top + 1.6), (w - 4.2, 0.9, 3.2))
+    solid(m, ((end + w) / 2, w + 4.2, top + 1.6), (w - end + 0.4, 0.9, 3.2))
     solid(m, (w - 0.2, w + 2.2, top + 1.6), (0.9, 5, 3.2))
     m.solid_frame(Matrix.Translation((-out + 0.4, 0, rest / 2 + 1.9)) @ Matrix.Rotation(lean, 4, "X"), (0.9, math.hypot(rest, 2 * w), 2.6))
-    m.solid_frame(Matrix.Translation(((4.6 - w) / 2, w + 4.2, rest * 1.5 + 1.9)) @ Matrix.Rotation(-lean2, 4, "Y"), (math.hypot(rest, w + 4.6), 0.9, 2.6))
+    m.solid_frame(Matrix.Translation(((end - w) / 2, w + 4.2, rest + climb / 2 + 1.9)) @ Matrix.Rotation(-lean2, 4, "Y"), (math.hypot(climb, going), 0.9, 2.6))
     # the deck: closed but for the two ways of the cables and the head of the stair
     e = w - 0.6
-    for line in ([(-3.6, -e, top), (-e, -e, top), (-e, e, top), (4.0, e, top)], [(3.6, -e, top), (e, -e, top), (e, -3.6, top)], [(e, 3.6, top), (e, e, top)]):
+    for line in ([(-3.6, -e, top), (-e, -e, top), (-e, e, top), (end, e, top)], [(3.6, -e, top), (e, -e, top), (e, -3.6, top)], [(e, 3.6, top), (e, e, top), (4.5, e, top)]):
         rail(m, line, False, 3.2, 6.5, lamps=True, w=1.0)
     solid(m, (-e, 0, top + 1.6), (1.0, 2 * w - 0.8, 3.2))
     for s in (-1, 1):
         solid(m, (s * 5.6, -e, top + 1.6), (4.4, 1.0, 3.2))
         solid(m, (e, s * 5.6, top + 1.6), (1.0, 4.4, 3.2))
-    solid(m, (-1.7, e, top + 1.6), (11.4, 1.0, 3.2))
+    solid(m, ((end - e - 0.4) / 2, e, top + 1.6), (end + e + 0.4, 1.0, 3.2))
+    solid(m, ((4.3 + w) / 2, e, top + 1.6), (w - 4.3, 1.0, 3.2))
 
 
 def dock(name="SkyDock", up=0.0):

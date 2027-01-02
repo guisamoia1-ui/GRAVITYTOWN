@@ -166,7 +166,7 @@ public partial class WardPlan
         if (l.Type == "ROOM")
         {
             Dictionary<string, object> q = new Dictionary<string, object>(); foreach (string key in new string[] { "person", "goods", "sides", "sign", "signWide", "floor", "counter" }) if (l.O.ContainsKey(key)) q[key] = l.O[key]; q["terminal"] = Str(l.O, "terminal", l.Room); q["dir"] = "-z"; q["bare"] = "1"; q["high"] = 12.0; q["mat"] = Str(l.O, "wall", "Ivory");
-            Here(l.X, l.Y, l.Z, l.Yaw + 180); Lodge(l.Room, new double[] { -l.W / 2, l.W / 2, 0, l.D }, 0, q); string top = Str(l.O, "top", "VT4"); Villa over = Villa.Kinds[top]; double sx = l.W / over.Wide, sz = l.D / over.Deep; Here(l.X, l.Y + 13, l.Z, l.Yaw); Modules.Add(new WardModule { Name = top, P = new double[] { l.X, l.Y + 13, l.Z }, Yaw = l.Yaw, S = new double[] { sx, 1, sz }, Tint = TintOf(l) }); Body(over, l.W, l.D, TintOf(l)); return;
+            Here(l.X, l.Y, l.Z, l.Yaw + 180); Lodge(l.Room, new double[] { -l.W / 2, l.W / 2, 0, l.D }, 0, q); Box("BOX", l.Room + "Base", 0.05 - l.W / 2, l.W / 2 - 0.05, -5, -1.02, 0.05, l.D - 0.05, Said("look", "base", "mat", "Ashlar")); /* where the ground goes down beside it */ string top = Str(l.O, "top", "VT4"); Villa over = Villa.Kinds[top]; double sx = l.W / over.Wide, sz = l.D / over.Deep; Here(l.X, l.Y + 13, l.Z, l.Yaw); Modules.Add(new WardModule { Name = top, P = new double[] { l.X, l.Y + 13, l.Z }, Yaw = l.Yaw, S = new double[] { sx, 1, sz }, Tint = TintOf(l) }); Body(over, l.W, l.D, TintOf(l)); return;
         }
         Villa v = Villa.Kinds[l.Type]; Here(l.X, l.Y, l.Z, l.Yaw); Modules.Add(new WardModule { Name = l.Type, P = new double[] { l.X, l.Y, l.Z }, Yaw = l.Yaw, Tint = TintOf(l) }); Body(v, l.W, l.D, TintOf(l));
     }

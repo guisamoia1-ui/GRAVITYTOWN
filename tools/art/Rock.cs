@@ -66,6 +66,7 @@ public class Rock
         r.region = o.Land; r.top = o.Height; r.inner = o.Inner; r.foot = new bool[r.cols]; r.isle = new int[r.cols]; r.thick = new double[r.cols]; r.refer = new double[r.cols]; r.deepest = new List<double>(new double[] { 0, o.Most() });
         for (int c = 0; c < r.cols; c++) if (o.Land[c]) { r.isle[c] = 1; r.refer[c] = o.Refer(o.Height[c]); }
         r.Fill(islets, -262); foreach (WardPiece p in room) r.Carve(p, p.Kind == "HOLLOW" ? 0 : 1.2, p.Kind == "ZONE" || p.Kind == "HOLLOW" ? 0.5 : 13, 0);
+        foreach (WardPiece p in room) if (p.Kind == "FLOOR" || p.Kind == "RAMP") r.Pare(p);
         object carve; if (o.Raw.TryGetValue("carve", out carve)) foreach (object item in (object[])carve) { double[] b = Row(item); r.Carve(Block(b[0], b[1], b[2], b[3], b[4], b[5]), 0, 0, 0); } // under what brings its own floor
         r.Clear(); r.Loose(); r.Dress(); r.Clothe(); return r;
     }
@@ -186,6 +187,18 @@ public class Rock
                 {
                     int a = At(i, j, k); if (Full[a] == 0) continue; double[] l = p.Local(new double[] { X0 + (i + 0.5) * Cell, Y0 + (j + 0.5) * Cell, Z0 + (k + 0.5) * Cell }); if (Math.Abs(l[0]) > p.X + side || Math.Abs(l[2]) > p.Z + side || l[1] > p.Y + up) continue;
                     if (floor && down == 0) { double above = (l[1] + p.Y + 1.4) / Cell; if (above <= -0.5) continue; Full[a] = (byte)Math.Min((int)Full[a], (int)(Math.Max(0, 0.5 - above) * 250)); } else if (l[1] >= -p.Y - down) Full[a] = 0;
+                }
+    }
+
+    // The engine draws the ground evenly from one cell to the next: a bank that begins right behind a wall comes in over the floor.
+    // So the first cells around a floor end a little under it.
+    void Pare(WardPiece p)
+    {
+        double[] q = p.Reach(13); int i0 = Math.Max(0, (int)((p.F.O[0] - q[0] - X0) / Cell)), i1 = Math.Min(NX - 1, (int)((p.F.O[0] + q[0] - X0) / Cell)), j0 = Math.Max(0, (int)((p.F.O[1] - q[1] - Y0) / Cell)), j1 = Math.Min(NY - 1, (int)((p.F.O[1] + q[1] - Y0) / Cell)), k0 = Math.Max(0, (int)((p.F.O[2] - q[2] - Z0) / Cell)), k1 = Math.Min(NZ - 1, (int)((p.F.O[2] + q[2] - Z0) / Cell));
+        for (int j = j0; j <= j1; j++) for (int k = k0; k <= k1; k++) for (int i = i0; i <= i1; i++)
+                {
+                    int a = At(i, j, k); if (Full[a] == 0) continue; double[] l = p.Local(new double[] { X0 + (i + 0.5) * Cell, Y0 + (j + 0.5) * Cell, Z0 + (k + 0.5) * Cell }); double out_ = Math.Max(Math.Abs(l[0]) - p.X, Math.Abs(l[2]) - p.Z); if (out_ > 3.8 || l[1] > p.Y + 13) continue;
+                    double above = (l[1] - p.Y + (out_ < 2 ? 2.3 : 1.5)) / Cell; if (above > -0.5) Full[a] = (byte)Math.Min((int)Full[a], (int)(Math.Max(0, 0.5 - above) * 250));
                 }
     }
 

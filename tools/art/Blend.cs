@@ -43,6 +43,17 @@ public static class Blend
         }
     }
 
+    // The points of a model alone, in its own axes: for the plans, which ask where it would stand out.
+    public static List<double[]> Points(string name)
+    {
+        byte[] raw; using (FileStream file = File.OpenRead(At(name))) using (DeflateStream open = new DeflateStream(file, CompressionMode.Decompress)) using (MemoryStream all = new MemoryStream()) { open.CopyTo(all); raw = all.ToArray(); }
+        List<double[]> list = new List<double[]>(); int at = 8; for (int n = BitConverter.ToInt32(raw, 4); n > 0; n--)
+        {
+            at += 1 + raw[at]; int points = BitConverter.ToInt32(raw, at), faces = BitConverter.ToInt32(raw, at + 4); at += 8; for (int i = 0; i < points; i++, at += 28) list.Add(new double[] { BitConverter.ToSingle(raw, at), BitConverter.ToSingle(raw, at + 4), BitConverter.ToSingle(raw, at + 8) }); at += faces * 12;
+        }
+        return list;
+    }
+
     // Its simple shape for far away, when it has one.
     public static bool HasFar(string name) { return Has(name + ".far"); }
     // Every model that has collision boxes tells the plans (WardPlan.Props) what of it is solid.

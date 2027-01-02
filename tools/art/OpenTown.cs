@@ -226,6 +226,12 @@ public partial class WardPlan
 
     // --- a shop one can enter: counter, somebody behind it, goods, lanterns and the name over the door ------------------------
 
+    // How far a thing of the kit reaches to its sides, to its back and to its front, as its collision boxes say.
+    static double[] Reach(string name)
+    {
+        double[] r = { 2, 0, 0 }; object[] boxes; if (Props.TryGetValue(name, out boxes)) foreach (object item in boxes) { double[] e = Row(item); double a = (e.Length > 6 ? e[6] : 0) * Math.PI / 180, c = Math.Abs(Math.Cos(a)), s = Math.Abs(Math.Sin(a)); r[0] = Math.Max(r[0], Math.Abs(e[0]) + e[3] / 2 * c + e[5] / 2 * s); r[1] = Math.Max(r[1], e[5] / 2 * c + e[3] / 2 * s - e[2]); r[2] = Math.Max(r[2], e[5] / 2 * c + e[3] / 2 * s + e[2]); } return r;
+    }
+
     // Options: terminal, person [id, asset, options], goods [names along the back wall], sides [names along the side walls],
     // sign (key), signWide.
     void Shop(double[] b, double y, Dictionary<string, object> q, string dir, double door)
@@ -236,11 +242,16 @@ public partial class WardPlan
         if (q.ContainsKey("terminal"))
         {
             double[] p = at(c0, counter - 0.9), r = at(c1, counter + 0.9); Box("BOX", "Counter", p[0], r[0], y, y + 3, p[1], r[1], Plain("look", "counter")); double[] t = at((c0 + c1) / 2, counter - 3.5); Run(new object[] { "terminal", q["terminal"], t[0], y, t[1] });
-            if (q.TryGetValue("person", out v)) { object[] who = (object[])v; double[] s = at((c0 + c1) / 2, counter + 3.2); Run(new object[] { "person", who[0], who[1], s[0], y, s[1], turn + 180, who.Length > 2 ? who[2] : new Dictionary<string, object>() }); }
+            if (q.TryGetValue("person", out v)) { object[] who = (object[])v; double behind = counter + 3.2; object shelf; if (q.TryGetValue("goods", out shelf) && ((object[])shelf).Length % 2 == 1) { double[] far = Reach((string)((object[])shelf)[((object[])shelf).Length / 2]); behind = Math.Max(counter + 2.1, Math.Min(behind, deep - Math.Max(2, far[1] + 0.3) - far[2] - 1.3)); } double[] s = at((c0 + c1) / 2, behind); Run(new object[] { "person", who[0], who[1], s[0], y, s[1], turn + 180, who.Length > 2 ? who[2] : new Dictionary<string, object>() }); }
         }
         else if (q.TryGetValue("person", out v)) { object[] who = (object[])v; double[] s = at(mid, deep * 0.6); Run(new object[] { "person", who[0], who[1], s[0], y, s[1], turn + 180, who.Length > 2 ? who[2] : new Dictionary<string, object>() }); }
-        if (q.TryGetValue("goods", out v)) { object[] list = (object[])v; for (int i = 0; i < list.Length; i++) { double[] s = at(lo + wide * (i + 0.5) / list.Length, deep - 2); Module((string)list[i], s[0], y, s[1], turn, null); } }
-        if (q.TryGetValue("sides", out v)) { object[] list = (object[])v; for (int i = 0; i < list.Length; i++) { bool left = i % 2 == 0; double[] s = at(left ? lo + 2.6 : hi - 2.6, Math.Min(deep - 5, 5.5 + (i / 2) * 6)); Module((string)list[i], s[0], y, s[1], turn + (left ? -90 : 90), null); } }
+        if (q.TryGetValue("goods", out v))
+        {
+            // side by side from wall to wall: what is together wider than the room becomes narrower, so that nothing goes through a wall or its neighbour
+            object[] list = (object[])v; double room = wide - 2.4, all = 0, from; double[] wides = new double[list.Length]; for (int i = 0; i < list.Length; i++) { wides[i] = Reach((string)list[i])[0] * 2 + 0.3; all += wides[i]; }
+            double thin = Math.Min(1, room / all), gap = (room - all * thin) / list.Length; from = lo + 1.2; for (int i = 0; i < list.Length; i++) { double own = wides[i] * thin + gap; double[] s = at(from + own / 2, deep - Math.Max(2, Reach((string)list[i])[1] + 0.3)); from += own; Module((string)list[i], s[0], y, s[1], turn, thin < 1 ? Plain("scale", new object[] { Math.Round(thin, 3), 1.0, 1.0 }) : null); }
+        }
+        if (q.TryGetValue("sides", out v)) { object[] list = (object[])v; for (int i = 0; i < list.Length; i++) { bool left = i % 2 == 0; double[] far = Reach((string)list[i]); double off = Math.Max(2.6, far[1] + 0.6); double[] s = at(left ? lo + off : hi - off, Math.Max(far[0] + 0.5, Math.Min(deep - 5, 5.5 + (i / 2) * 6))); Module((string)list[i], s[0], y, s[1], turn + (left ? -90 : 90), null); } }
         foreach (double u in new double[] { mid - wide * 0.22, mid + wide * 0.22 }) { double[] s = at(u, counter - 2); Run(new object[] { "lantern", s[0], y + high, s[1] }); }
         if (q.TryGetValue("sign", out v)) { double[] s = at(Math.Max(lo + 6, Math.Min(hi - 6, 0)), -0.66); Run(new object[] { "sign", v, s[0], y + high - 1.4, s[1], turn + 180, Num(q, "signWide", 11), 1.4, new Dictionary<string, object>() }); }
         double[] f0 = at(-3.6, -7), f1 = at(3.6, 3); Passage(f0[0], f1[0], y - 1, y + 9, f0[1], f1[1]);

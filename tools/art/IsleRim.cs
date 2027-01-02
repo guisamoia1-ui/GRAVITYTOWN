@@ -69,13 +69,39 @@ public partial class Isle
         foreach (IsleCrag g in Crags) foreach (IsleCrag h in Crags) if (g != h && Far2(new double[] { g.B[0], g.B[2] }, new double[] { h.A[0], h.A[2] }) < 1) { g.B[1] = h.A[1] = (g.B[1] + h.A[1]) / 2; break; } // two neighbours meet at one height: no slab stands out of the lawn on its edge
         foreach (IsleCrag g in Crags) { double l = Math.Sqrt(Far2(new double[] { g.A[0], g.A[2] }, new double[] { g.B[0], g.B[2] })); g.P[1] = (g.A[1] + g.B[1]) / 2; g.Roll = Math.Atan2(g.A[1] - g.B[1], l) * 180 / Math.PI; }
         foreach (IsleCrag g in Crags) { bool under = false; for (double t = 0; t <= 1; t += 0.05) { double x = g.A[0] + (g.B[0] - g.A[0]) * t, z = g.A[2] + (g.B[2] - g.A[2]) * t; if (!Hollowed(x, z)) continue; under = true; } if (under) g.P[1] -= Sunk; } // its crown of grass stays under the floor that covers it
-        double[] most = new double[NX * NZ];
+        Bury(); double[] most = new double[NX * NZ];
         foreach (IsleCrag g in Crags)
         {
             if (chamber != null && Shaft((g.A[0] + g.B[0]) / 2, (g.A[2] + g.B[2]) / 2, 0) < 1.2) { g.A[1] = g.B[1] = g.P[1] = chamber[6] + 1; g.Roll = 0; continue; } // around the chamber the rock begins at the foot of its lower arcade
             double dx = g.B[0] - g.A[0], dz = g.B[2] - g.A[2], l = Math.Sqrt(dx * dx + dz * dz); dx /= l; dz /= l; int i0 = (int)((Math.Min(g.A[0], g.B[0]) - 18 - X0) / Cell), i1 = (int)((Math.Max(g.A[0], g.B[0]) + 18 - X0) / Cell), k0 = (int)((Math.Min(g.A[2], g.B[2]) - 18 - Z0) / Cell), k1 = (int)((Math.Max(g.A[2], g.B[2]) + 18 - Z0) / Cell);
             for (int k = Math.Max(0, k0); k <= Math.Min(NZ - 1, k1); k++) for (int i = Math.Max(0, i0); i <= Math.Min(NX - 1, i1); i++) { int c = k * NX + i; if (!Land[c] || fixedAt[c] < 0.5 || Wet[c] != 0) continue; double x = X0 + (i + 0.5) * Cell - g.A[0], z = Z0 + (k + 0.5) * Cell - g.A[2], t = (x * dx + z * dz) / l, d = -x * dz + z * dx; if (t < 0 || t > 1 || d < -4 || d > 18) continue; double near = 1 - Ease((d - 6) / 12); if (near <= most[c]) continue; double y = g.A[1] + (g.B[1] - g.A[1]) * t - 0.5; Height[c] = Height[c] * (1 - near) + y * near; most[c] = near; }
         }
+    }
+
+    // Where an avenue or a square goes over the rim, no rock and no lawn of the curtain may come up through its paving.
+    double PavedAt(double x, double z)
+    {
+        double low = double.NaN; foreach (IsleNode n in Nodes.Values) if ((n.X - x) * (n.X - x) + (n.Z - z) * (n.Z - z) < n.R * n.R) low = n.Y;
+        foreach (IsleStreet s in Streets) { double at, d = s.Line.Near(x, z, out at); if (d > s.Wide / 2 + 0.6) continue; double y = s.Line.At(at)[1]; if (double.IsNaN(low) || y < low) low = y; } return low;
+    }
+    void Bury()
+    {
+        Dictionary<string, List<double[]>> shapes = new Dictionary<string, List<double[]>>(); foreach (IsleCrag g in Crags)
+        {
+            List<double[]> all; if (!shapes.TryGetValue(g.Model, out all)) { shapes[g.Model] = all = new List<double[]>(); HashSet<long> seen = new HashSet<long>(); foreach (double[] p in Blend.Points(g.Model)) if (p[1] > -26 && seen.Add((long)(p[0] * 2 + 4000) * 100000000 + (long)(p[1] * 2 + 4000) * 10000 + (long)(p[2] * 2 + 4000))) all.Add(p); }
+            // the end that is nearer to the place goes down more, until nothing of the crown is above the paving
+            double l2 = Far2(new double[] { g.A[0], g.A[2] }, new double[] { g.B[0], g.B[2] }), sunk = g.P[1] - (g.A[1] + g.B[1]) / 2; for (int round = 0; round < 12; round++)
+            {
+                double[] worst; double need = Over(g, all, out worst); if (worst == null) break; if (round == 11) { Console.WriteLine("problem: a cliff of {0} stands {1:0.0} over the paving at {2:0}, {3:0}, {4:0}", g.Ward, need, worst[0], worst[1], worst[2]); break; }
+                double t = Math.Max(0, Math.Min(1, ((worst[0] - g.A[0]) * (g.B[0] - g.A[0]) + (worst[2] - g.A[2]) * (g.B[2] - g.A[2])) / l2)), k = (need + 0.1) / ((1 - t) * (1 - t) + t * t); g.A[1] -= k * (1 - t); g.B[1] -= k * t; g.P[1] = (g.A[1] + g.B[1]) / 2 + sunk; g.Roll = Math.Atan2(g.A[1] - g.B[1], Math.Sqrt(l2)) * 180 / Math.PI;
+            }
+        }
+    }
+    // How far the crown of a curtain stands out of a paving (or lies less than 0.9 under it), and where.
+    double Over(IsleCrag g, List<double[]> all, out double[] worst)
+    {
+        KitFrame f = KitFrame.Facing(g.P[0], g.P[1], g.P[2], g.Yaw, false); double a = g.Roll * Math.PI / 180, need = 0; f = new KitFrame(f.O[0], f.O[1], f.O[2], f.Turn(new double[] { -Math.Sin(a), Math.Cos(a), 0 }), f.W); worst = null;
+        foreach (double[] p in all) { double[] w = f.Point(new double[] { p[0] * g.Wide, p[1] * g.Tall, p[2] }); if (w[1] < g.P[1] - 24) continue; double y = PavedAt(w[0], w[2]); if (double.IsNaN(y) || w[1] - y + 0.9 <= need) continue; need = w[1] - y + 0.9; worst = w; } return need;
     }
 
     // How deep the rock goes under a place that is `inner` studs from the rim; Rock.cs shapes it, the stalactites hang from it.
