@@ -1,6 +1,6 @@
 # Backlog primário
 
-> **MASTER HANDOFF 03 — estado em 01/01/2027.** S00 a S06 entregues como candidatas locais; o gate da Ilha 1 espera o criador. A ordem das etapas está em [MASTER-PROGRESSION](MASTER-PROGRESSION.md). [QA da S06](qa/GT-M03-S06-QA.md) · [QA da S05](qa/GT-M03-S05-QA.md) · [QA da S04](qa/GT-M03-S04-QA.md) · [QA da S03](qa/GT-M03-S03-QA.md) · [QA da S02](qa/GT-M03-S02-QA.md) · [QA da S01](qa/GT-M03-S01-QA.md) · [QA da S00](qa/GT-M03-S00-QA.md).
+> **MASTER HANDOFF 03 — estado em 01/01/2027.** S00 a S06.1 entregues como candidatas locais; o gate da Ilha 1 espera o criador. A ordem das etapas está em [MASTER-PROGRESSION](MASTER-PROGRESSION.md). [QA da S06.1](qa/GT-M03-S061-QA.md) · [QA da S06](qa/GT-M03-S06-QA.md) · [QA da S05](qa/GT-M03-S05-QA.md) · [QA da S04](qa/GT-M03-S04-QA.md) · [QA da S03](qa/GT-M03-S03-QA.md) · [QA da S02](qa/GT-M03-S02-QA.md) · [QA da S01](qa/GT-M03-S01-QA.md) · [QA da S00](qa/GT-M03-S00-QA.md).
 >
 > | ID | Prioridade | Estado | Tarefa |
 > |---|---|---|---|
@@ -10,19 +10,24 @@
 > | GT-M03-S03 | P0 de produto | IN_REVIEW, candidata local | combate, Driftlings, Training Guardian |
 > | GT-M03-S04 | P0 de produto | IN_REVIEW, candidata local | mundo vivo, lugares e Pulso Orbital |
 > | GT-M03-S05 | P0 de produto | IN_REVIEW, candidata local | Instituto, agentes, índice e progressão |
-> | GT-M03-S06 | P0 de produto | IN_REVIEW; **gate WAITING-HUMAN** | revisão final da Ilha 1; a Ilha 2 só começa com a aprovação dela |
+> | GT-M03-S06 | P0 de produto | não aprovada; seguida pela S06.1 | revisão final da Ilha 1 |
+> | GT-M03-S061 | P0 de produto | IN_REVIEW; **gate WAITING-HUMAN** | Capital Viva, a reforma da Ilha 1; a Ilha 2 só começa com a aprovação dela |
 > | GT-M03-PIER-GRASS | P2 | DONE, S05 | no fim do Long Pier a grama invade o piso do mirante |
 > | GT-M03-HORIZON | P2 | NÃO REPRODUZIDO na S06 | faixa clara de borda dura no horizonte, vista do pier |
 > | GT-M03-CAM-FIGHT | P3 | DONE, S06 | na luta, o corpo do jogador às vezes cobre o guardião |
 > | GT-M03-CABLE | P3 | DONE, S06 | ao soltar da linha, o cabo cruza a tela de perto por meio segundo |
 > | GT-M03-AUDIO | P1 de produto | BLOCKED, espera escuta e autorização | ouvir os oito sons candidatos; depois, enviar e trocar os provisórios |
 > | GT-M03-KNEEL | P3 | DONE, S05 | o agente entrega o módulo de pé; na prancha ele se ajoelha |
-> | GT-M03-PORTAL | P2 artístico | OPEN, espera decisão | portal alto do Instituto de frente para a chegada, como na prancha ARRIVAL |
-> | GT-M03-WEST | P2 artístico | PARTIAL, S06 | encostas e gramados plantados; os jardins em terraços do oeste não foram feitos |
-> | GT-M03-SHAPE | P2 artístico | OPEN, espera decisão | ilha em degraus e meias-luas vistas de longe, como em FLANK e ARRIVAL; muda o mapa |
-> | GT-M03-UNDERSIDE | P2 artístico | OPEN, espera decisão | pontes de arco e anéis no ar sob a ilha, como em LOWER FACE |
+> | GT-M03-PORTAL | P2 artístico | PARTIAL, S06.1 | portal novo na praça do Instituto; da chegada se vê a cúpula, não o portal |
+> | GT-M03-WEST | P2 artístico | DONE, S06.1 | jardins em terraços nas encostas do oeste |
+> | GT-M03-SHAPE | P2 artístico | DONE, S06.1; gosto do criador | ilha em degraus e meias-luas vistas de longe, como em FLANK e ARRIVAL; muda o mapa |
+> | GT-M03-UNDERSIDE | P2 artístico | DONE, S06.1; gosto do criador | pontes de arco e anéis no ar sob a ilha, como em LOWER FACE |
 > | GT-M03-LENS | P3 | OPEN | a câmera entra na copa de uma árvore e mostra parede lisa nas pontas da galeria |
-> | GT-M03-FLAKE | P3 | OPEN | o grupo unitário `GTU07` falhou em 1 de 15 rodadas; causa não achada |
+> | GT-M03-FLAKE | P3 | CAUSA ACHADA, S06.1 | um teste do `GTU07` espera 3 s de relógio, pouco com o computador carregado. É do teste, não do jogo |
+> | GT-M03-STREAM | P2 | OPEN | ao chegar rápido a um bairro, as casas ficam na versão simples por 15 a 40 s; a primeira passagem tem quadros mais lentos |
+> | GT-M03-RAYCAM | P3 | OPEN | com a Arraia muito perto, o corpo dela enche a tela por instantes |
+> | GT-M03-STONES | P3 | OPEN | a suíte `STONES` falhou em 1 de 6 rodadas, em dois itens; agora ela escreve o motivo |
+> | GT-M03-PAY | P2 | OPEN, espera decisão | `LENS_CASE` paga 340 por 104 studs; ver perguntas abertas |
 > | GT-M03-ROCK | P3 | DONE, S05 | pontas de rocha em três arcos baixos do Instituto |
 
 > **GT-RESET-03, Ilha Viva — estado em 31/12/2026.** Candidata local à espera do [playtest dos criadores](GT-RESET-03-PLAYTEST.md). [QA](qa/GT-RESET-03-QA.md).
@@ -32,7 +37,7 @@
 > | GT-RESET-03-ISLE | P0 de produto | IN_REVIEW, candidata local | três massas, Instituto adaptável, agentes, galeria, telhados, Pulso, índice |
 > | GT-RESET-03-LOAD | P3, era P1 | OPEN | engasgo de cerca de 2 s na entrada: é do Studio, aparece num lugar vazio ([prova](qa/GT-M03-S00-QA.md)). Medir no jogo publicado |
 > | GT-RESET-03-PHONE | P1 antes de publicar | OPEN | medir em celular de verdade |
-> | GT-RESET-03-QUIET | P2 | OPEN, espera decisão | atividade própria para Bonded Stores, Tramshed e Riggers' Rest |
+> | GT-RESET-03-QUIET | P2 | PARTIAL, S06.1 | Bonded Stores tem a carga à deriva; Tramshed e Riggers' Rest seguem sem atividade própria |
 > | GT-RESET-03-NAME | P3 | OPEN | nome próprio da galeria na placa do lugar |
 > | GT-RESET-02-MASS · UNDER · PERF | — | DONE nesta entrega, menos o celular | massas, galeria e triângulos |
 

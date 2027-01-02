@@ -77,6 +77,18 @@ Para cada milestone, registrar captura real curta conforme [política](PROGRESS_
 ## Gate visual e importação GT-002
 A01–A09 definidos em [GT-002-ASSET-INTEGRATION.md](GT-002-ASSET-INTEGRATION.md): rebuild limpo, fidelidade, proxies, caixa independente, fase visual, multiplayer, câmera, performance e autoria. Complementam G/D, todos NOT RUN até testes na build real. Verificar 3D Importer/alternativa local persistente e reabrir place; não assumir que GLB reaberto ou screenshot de place vazio comprova jogo integrado. Manter relatório por asset e fallback, aprovação estrita para upload permanente.
 
+## Matriz MASTER HANDOFF 03, S06.1
+Resultados: [relatório](qa/GT-M03-S061-QA.md). Suítes: as sete, no arquivo final, e os doze grupos unitários.
+| ID | Cenário | Esperado |
+|---|---|---|
+| M48 | Ir da torre da Archive Hill ao Long Pier só por SkyLine, e voltar | sete docas, ninguém preso, subida a pé em cada torre |
+| M49 | Andar L01 a L05 com a gravidade para baixo e para cima | há chão dos dois lados e volta para a cidade |
+| M50 | Arraia sozinho e em dupla | só se alcança com a cidade para cima; os dois recebem o registro |
+| M51 | Morrer com uma caixa da carga à deriva | a caixa volta ao lugar, nada se perde |
+| M52 | Ligar e desligar o Fast Mode na mesma praça | as mesmas formas, sem sombras; volta tudo ao desligar |
+| M53 | Jogar 20 minutos pelos 17 bairros | a memória não cresce, nenhum erro |
+| M54 | Entrar a pé nas lojas em ladeira | chão limpo, móvel nenhum atravessa parede |
+
 ## Matriz MASTER HANDOFF 03, S06
 Resultados: [relatório](qa/GT-M03-S06-QA.md). Suítes: as seis, no arquivo final, e o grupo unitário `GTRESET`.
 | ID | Cenário | Esperado |

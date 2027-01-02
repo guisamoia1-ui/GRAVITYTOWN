@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.31.0-master03-s061 — 2027-01-01 (GT-M03-S06.1 Capital Viva, candidata local; gate da Ilha 1 à espera do criador)
+Reforma definitiva da Ilha 1, pelo contrato espacial do criador. Nenhum preço, prêmio ou perfil salvo mudou.
+
+**Added**
+- Alturas novas: o oeste sobe em degraus até o palácio, 246 studs acima da praça do Coração.
+- Quatro SkyLines altas, quatro torres de embarque e um refúgio no céu, ao norte.
+- Dois arcos e duas torres de poço embaixo da ilha, andados nos dois sentidos da gravidade.
+- **Arraia Orbital**: só se enfrenta com a cidade para cima, no teto do refúgio. Guarda as feridas de uma virada para outra.
+- **Carga à deriva** nos Bonded Stores: três caixas que fugiram do cais.
+- Oito casas novas, cores por bairro, ofícios, torre do globo, guindaste e portal do Instituto.
+- Três quedas-d'água para fora da ilha; folhas, galhos e capim; vento.
+- Fast Mode com botão próprio, sem sombras projetadas.
+- Suíte `ALOFT`, com 36 itens.
+
+**Changed**
+- Rocha em blocos inclinados, no lugar das pontas repetidas.
+- HARBOR_ROAD pertence ao bairro do Observatório.
+
+**Fixed**
+- Escada das torres de embarque, que deixava um quarto de stud para passar.
+- Rocha atravessando avenidas, terra sobre pisos de loja, móveis atravessando paredes.
+
+**Tests:** [relatório](development/qa/GT-M03-S061-QA.md), com a mesma falha conhecida: entregas curtas pagam demais.
+
 ## v0.30.0-master03-s06 — 2027-01-01 (GT-M03-S06, candidata local; gate da Ilha 1 à espera do criador)
 Revisão final da Ilha 1. Nenhum sistema, valor ou rota mudou.
 

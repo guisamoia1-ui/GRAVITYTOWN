@@ -351,4 +351,14 @@ The creator reported a successful hands-on test of gravity inversion and holding
 - **File:** `2027-01-01_GT-M03-S06_3115aca_v01_island-one-tour.mp4`, 39.1 MB, SHA-256 `d714105ee54a2f95ed1c8d7bcc39a8dd8ba7f273955843e6538e4a8180f436e4`.
 - **Original:** the full-quality take, its sound and the scripts that repeat it are kept outside the repository, on the PC that recorded them.
 
+## 2027-01-01 — GT-M03-S06.1 v01 living-capital-tour
+- **Capture:** real Studio tests on one PC, one server and one client. 2:28, 1280×720, 30 fps, no colour filter, nothing sped up or slowed down. Made with a recording copy of commit `414b42f`.
+- **Sound:** the real sound of the game, recorded with the takes, raised by 28 dB, with short fades. **The sounds are provisional.**
+- **Controls:** a script plays with the real actions of the game. This is not a manual playtest. From 0:00 to 1:59 it is **one take, and the player is never set down somewhere else**; two waits were cut out, 6 s under the roof of the refuge and about 23 s until gravity turned back. The scenes after 1:59 begin where the script put the player. The test door of the recording copy gives dash and hook, which a new player has to earn.
+- **Timeline:** 0:00 the arrival square, the boulevard, the Archive Hill tower on foot · 0:27 the climb west by SkyLine, over the gardens to Rooftops · 0:41 past the Orbital Heart to the north refuge · 0:56 the town turns up · 1:00 the Orbital Ray on the round ceiling, calmed alone in about 25 s · 1:31 down again, two more SkyLines to the Observatory and the Long Pier · 1:59 the lower gallery, down and then up · 2:11 the same square in High and in Fast Mode.
+- **Not shown:** the floating cargo, the trials, the guardian, the Orbital Pulse, touch, gamepad, a second player, a physical phone, a published experience.
+- **File:** `2027-01-01_GT-M03-S061_414b42f_v01_living-capital-tour.mp4`, 34.3 MB, SHA-256 `f7592c8816bed1a1e46698d04981c14e9a3ee3a8261144a27aae1e935bd30c4f`.
+- **Short clip:** `2027-01-01_GT-M03-S061_414b42f_v01_wind-high-and-fast.mp4`, 1.9 MB, SHA-256 `9b9af9dfea975d0bbb35d2b49fbbb94aba1299db7b371fe6ece89290d8e5a12f`. Ten seconds of the same trees and grass in the wind, without sound: High on the left, Fast Mode on the right.
+- **Original:** the full-quality takes, their sound and the scripts that repeat them are kept outside the repository, on the PC that recorded them.
+
 Append entries instead of removing historical footage. Compare future build against this baseline using the same scene/action where possible.

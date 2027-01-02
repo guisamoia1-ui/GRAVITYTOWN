@@ -2,6 +2,18 @@
 
 Coisas que apareceram na construção e que **são decisão dos criadores**. Nada daqui foi posto no jogo. Correções técnicas ficam no [backlog](BACKLOG.md).
 
+## Da S06.1 do MASTER HANDOFF 03, Capital Viva (01/01/2027)
+| # | Pergunta | Hoje | Opções |
+|---|---|---|---|
+| a | **Aprovar a Ilha 1?** | reforma completa no Studio, à espera | aprovar; aprovar com ressalvas; pedir mudanças |
+| b | **`LENS_CASE` paga demais** | 340 créditos por 104 studs: 1.628 por minuto. O balcão do Observatório ficou no meio do caminho novo | levar o balcão para junto da cúpula; baixar o valor; deixar |
+| c | **Outras entregas altas** | por minuto: CLOSED_FILES 761, FIRST_HIDES 650, WINTER_SEED 640, CAST_OFF 586; as livres, até 266 | rever tudo de uma vez; deixar, já que entrega é atividade secundária |
+| d | **O que a Arraia dá?** | um registro no índice; nenhum crédito | um visual; uma marca; como está |
+| e | **Vista do palácio** | a praça ganhou casas e loja; o panorama ficou mais fechado | abrir a borda; como está |
+| f | **Sons** | provisórios | ouvir os oito candidatos e autorizar o envio |
+
+As perguntas b e c da S06, sobre a forma da ilha e o lado de baixo, foram atendidas nesta etapa.
+
 ## Da S06 do MASTER HANDOFF 03 (01/01/2027)
 | # | Pergunta | Hoje | Opções |
 |---|---|---|---|

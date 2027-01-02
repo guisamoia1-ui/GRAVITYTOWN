@@ -314,6 +314,16 @@ Criador reforça fidelidade à referência original e metrópole em escala RPG c
 - **D-T2AX-13, conta por pessoa e por troca de gravidade.** Cada posto vale uma vez por fase, para fazer o time circular. A meta é por cabeça, então um time menor não perde por ser menor.
 - **D-T2AX-14, um lado não bloqueia o outro.** O mesmo posto serve aos dois ao mesmo tempo. Com um só lado, vira cooperação.
 
+### MASTER HANDOFF 03, S06.1 Capital Viva (01/01/2027)
+**Do criador:** reforma espacial e arquitetônica autorizada, em ordem única, da A à D, sem parar entre elas; parada no fim para avaliação.
+Escolhas técnicas do executor, dentro do contrato:
+- **D-M03-33, as alturas seguem o contrato.** LAKE, PALACE e ROOFLINE diferem de 4 a 7 studs, para as ladeiras continuarem andáveis. Encerra a D-M03-31.
+- **D-M03-34, a Arraia fica sobre o refúgio do norte**, a 58 studs do ponto pedido, porque ali há teto para ficar em pé. Não paga crédito. Conta quem ajudou, não o último golpe. Desce só com a cidade para cima e guarda as feridas.
+- **D-M03-35, a carga à deriva não paga crédito.** Cada pessoa tem as suas caixas.
+- **D-M03-36, o Fast Mode não projeta sombras.** Silhueta, água, sinais e avisos de golpe ficam iguais.
+- **D-M03-37, bolsões estáveis nos pontos de retorno novos.** Ninguém volta de uma queda para cair de novo.
+- **D-M03-38, nenhum preço mudou.** `LENS_CASE` ficou mais curta e paga demais por minuto: é pergunta ao criador.
+
 ### MASTER HANDOFF 03, S06 (01/01/2027)
 Escolhas técnicas do executor; nenhuma muda valor, regra ou perfil salvo:
 - **D-M03-29, a câmera da luta desloca, não gira.** Só perto do guardião, 3,6 studs para o lado. O jogador continua dono da câmera; com movimento reduzido ela chega mais devagar.
